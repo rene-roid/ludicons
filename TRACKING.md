@@ -231,6 +231,16 @@ alphabetical order lucide.dev/icons lists them.
 | 151 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down and pressed flat a beat, then springs back and settles stuck | ✅ done |
 | 152 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | written by hand, like armenian-dram: the bar is rubbed out, the pen rewinds the sign halfway up its stem, writes it again down and round into the curl, strikes the bar across, then the sign pops like a coin landing | ✅ done |
 
+## Batch 10 — up to `beaker` (157 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 153 | `banknote` | `banknote.tsx` | tossed bill: flicked up into the air, it rocks down side to side like a falling leaf, each glide tipping its leading edge low, and lands flat with a little skid | ✅ done |
+| 154 | `banknote-arrow-down` | `banknote-arrow-down.tsx` | money coming in: the bill is tossed and flutters down like banknote; once it lands the arrow is hoisted up and stabbed down hard, squashing at the bottom | ✅ done |
+| 155 | `banknote-arrow-up` | `banknote-arrow-up.tsx` | money going out: the bill is tossed and flutters down like banknote; once it lands the arrow crouches and shoots up, then drops back and squashes into place | ✅ done |
+| 156 | `banknote-check` | `banknote-check.tsx` | payment approved: the toss wipes the tick off while the bill flutters down; once it lands the tick is drawn back on, short stroke first, and pops | ✅ done |
+| 157 | `banknote-x` | `banknote-x.tsx` | payment declined: the toss knocks the X off while the bill flutters down; once it lands the X is stamped back on from above with a twist and the bill jolts under it | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
