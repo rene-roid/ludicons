@@ -6,7 +6,7 @@ export interface ArchiveArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Filed in: the lid pops up, the arrow dives into the box from under it and bounces, the box squashes under the weight, the lid slams back on and the air it traps puffs out of the seam.
+// Filed in: the lid pops up and the arrow is lifted out, then it dives back into the box from under the lid and bounces, the box squashes under the weight, the lid slams back on and the air it traps puffs out of the seam.
 const css = `
 .la-archive-arrow-down { overflow: visible; }
 .la-archive-arrow-down__lid { transform-box: fill-box; transform-origin: center; }
@@ -14,7 +14,7 @@ const css = `
 .la-archive-arrow-down__fx-puff-l, .la-archive-arrow-down__fx-puff-r, .la-archive-arrow-down__fx-puff-l2, .la-archive-arrow-down__fx-puff-r2 { opacity: 0; }
 .la-archive-arrow-down:hover .la-archive-arrow-down__lid, .la-archive-arrow-down.la-on .la-archive-arrow-down__lid { animation: la-archive-arrow-down-lid 1.1s both; }
 .la-archive-arrow-down:hover .la-archive-arrow-down__box, .la-archive-arrow-down.la-on .la-archive-arrow-down__box { animation: la-archive-arrow-down-box 1.1s ease-in-out both; }
-.la-archive-arrow-down:hover .la-archive-arrow-down__arrow, .la-archive-arrow-down.la-on .la-archive-arrow-down__arrow { animation: la-archive-arrow-down-drop .6s .16s both; }
+.la-archive-arrow-down:hover .la-archive-arrow-down__arrow, .la-archive-arrow-down.la-on .la-archive-arrow-down__arrow { animation: la-archive-arrow-down-drop 1.1s both; }
 .la-archive-arrow-down:hover .la-archive-arrow-down__fx-puff-l, .la-archive-arrow-down.la-on .la-archive-arrow-down__fx-puff-l { animation: la-archive-arrow-down-puff .45s .72s ease-out both; }
 .la-archive-arrow-down:hover .la-archive-arrow-down__fx-puff-r, .la-archive-arrow-down.la-on .la-archive-arrow-down__fx-puff-r { animation: la-archive-arrow-down-puff .45s .75s ease-out both; }
 @keyframes la-archive-arrow-down-lid {
@@ -34,18 +34,19 @@ const css = `
   86% { transform: none; }
 }
 @keyframes la-archive-arrow-down-drop {
-  0%   { transform: translateY(-14px); animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
-  50%  { transform: translateY(.6px); animation-timing-function: ease-out; }
-  70%  { transform: translateY(-2.4px); animation-timing-function: ease-in; }
-  86%  { transform: none; animation-timing-function: ease-out; }
-  93%  { transform: translateY(-.5px); animation-timing-function: ease-in; }
-  100% { transform: none; }
+  0%   { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  14%, 20% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
+  42%  { transform: translateY(.6px); animation-timing-function: ease-out; }
+  54%  { transform: translateY(-2.4px); animation-timing-function: ease-in; }
+  64%  { transform: none; animation-timing-function: ease-out; }
+  70%  { transform: translateY(-.5px); animation-timing-function: ease-in; }
+  76%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-down-puff {
-  0%   { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   12%  { opacity: 1; }
-  45%  { opacity: 1; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: -1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-archive-arrow-down .la-archive-arrow-down__lid, .la-archive-arrow-down .la-archive-arrow-down__box, .la-archive-arrow-down .la-archive-arrow-down__arrow, .la-archive-arrow-down .la-archive-arrow-down__fx-puff-l, .la-archive-arrow-down .la-archive-arrow-down__fx-puff-r { animation: none !important; } }
 `

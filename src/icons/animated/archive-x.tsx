@@ -6,7 +6,7 @@ export interface ArchiveXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Rejected: the box strains and rattles as the lid fights to open, then a big X is stamped onto it; the impact squashes the box and the lid hops before it all settles.
+// Rejected: the X peels off and the box strains and rattles as the lid fights to open, then the X is stamped back on hard; the impact squashes the box and the lid hops before it all settles.
 const css = `
 .la-archive-x { overflow: visible; }
 .la-archive-x__lid { transform-box: fill-box; transform-origin: center; }
@@ -41,7 +41,9 @@ const css = `
   86% { transform: none; }
 }
 @keyframes la-archive-x-stamp {
-  0%, 36% { transform: scale(2.6) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+  12% { transform: scale(1.6) rotate(-12deg); opacity: 0; }
+  12.1%, 36% { transform: scale(2.6) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
   40% { opacity: 1; }
   48% { transform: scale(.85); animation-timing-function: ease-out; }
   58% { transform: scale(1.12) rotate(4deg); animation-timing-function: ease-in-out; }

@@ -1,13 +1,14 @@
 ---
 name: animate-lucide-icon
-description: How to create high-quality animated Lucide icons in this repo (src/icons/animated/*.tsx). Use it every time you create, animate, redesign, fix or improve an animated icon here — including requests like "do the next N icons", "haz los siguientes", "anima X", "mejora las animaciones", "make it more expressive", or working through TRACKING.md batches. Covers picking the next icons, brainstorming an original idea, designing an expressive animation that means something (anticipation, squash and stretch, follow-through, props), the exact file format, the fidelity/convention check, visually verifying frames in headless Chromium, and updating tracking.
+description: How to create high-quality animated Lucide icons in this repo (src/icons/animated/*.tsx). Use it every time you create, animate, redesign, fix or improve an animated icon here — including requests like "do the next N icons", "haz los siguientes", "anima X", "mejora las animaciones", "make it more expressive", or working through TRACKING.md batches. Covers picking the next icons, brainstorming an original idea, designing an expressive animation that means something (anticipation, squash and stretch, follow-through, props), the exact file format, the fidelity/convention check, visually verifying frames in headless Chromium, the frame-by-frame audit (no lines sliced at the frame edge, seamless start and end of the loop), and updating tracking.
 ---
 
 # Animating Lucide icons (quality bar)
 
-Goal of the repo: every Lucide icon gets a hover **entry animation**, shipped as one self-contained
-React file a user can copy into their project. Quality beats speed: an animation must make sense for
-the object, read clearly at 24px, and end exactly on the original icon.
+Goal of the repo: every Lucide icon gets a hover animation, shipped as one self-contained React file
+a user can copy into their project. Quality beats speed: an animation must make sense for the object,
+read clearly at 24px, **never slice a line at the frame edge**, and **leave from and return to the
+original icon seamlessly** (the site loops it, so both ends of every play touch the static icon).
 
 **The bar is high: every animation should be expressive and original**, a tiny cartoon with a
 setup, a punchline and a reaction, that makes someone smile and could only belong to *this* icon. A
@@ -49,10 +50,20 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
    - **Original?** Does it look like any other icon's animation that is not its sibling? Would the
      user call it "another slide / bounce"? If so, go back to the brainstorm.
    Iterate until every row passes. Never report an animation as done without looking at its filmstrip.
-7. **Build:** `bun run build` must pass.
-8. **Track:** add a batch table to `TRACKING.md` (`# | icon | file | one-line animation | status`) and
+   The filmstrip is shared: another session may overwrite `.filmstrip/filmstrip.png` between your render
+   and your Read, so copy it to your scratchpad right after rendering and read the copy.
+7. **Audit every frame:** `bun run audit <names>` must report nothing but `OVERFLOW (intentional)`.
+   It renders the whole timeline every 16ms and flags:
+   - `BLEED`: ink crossing the 24×24 edge, which the svg slices off on the site (a cut cap, half a puff,
+     a leg chopped at the border, an arrow sliced while passing through the edge).
+   - `START JUMP`: frame 0 differs from the static icon, so every loop begins with a teleport.
+   - `END DIFFERS`: the finished animation differs from the static icon, so it snaps when it ends.
+   Read `.filmstrip/audit-motion.png` (rest | frame 0 | worst bleed frame with the frame in red | last
+   frame) to see where. `bun run audit-ends` zooms into the last 120ms if an end needs more detail.
+8. **Build:** `bun run build` must pass.
+9. **Track:** add a batch table to `TRACKING.md` (`# | icon | file | one-line animation | status`) and
    update the batch heading count. `bun run status` must agree.
-9. **Commit** with a descriptive message and push. The user's global rules forbid any attribution or
+10. **Commit** with a descriptive message and push. The user's global rules forbid any attribution or
    co-author lines. The dev server (`bun run dev`) hot-reloads, so the user can check it on the site.
 
 ## Design rules
@@ -78,17 +89,31 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
   fast `ease-in` (`cubic-bezier(.6,0,1,.6)`) for falls and strikes, a snappy out-curve
   (`cubic-bezier(.2,.9,.3,1)`) for pops and launches. Stagger related parts by 35–200ms so they
   overlap instead of moving in lockstep.
-- **One play, ending exactly at rest**, with no infinite loops in the icon itself. The website loops
-  it while hovered (and on mobile while autoplay is on): play, wait for the end, rest 1s, play again
-  (`useAnimationLoop` in `src/App.tsx`). So never hold an end state: anything that changed must ease
-  back before the last frame (apple's bites slide back out and the edge refills), or the loop snaps it
-  away abruptly. A play is never cut short when the mouse leaves, so don't design around that.
-- **Stay inside the 24×24 frame.** The svg clips at the viewBox, and motion that leaves it looks
-  broken on the site. Before writing any translate, compute each part's extremes (geometry ± stroke
-  width 1) and keep them within 0–24. Small boxes have room; full-height parts have almost none, so
-  move the *other* parts instead. Only if leaving the frame *is* the story (amphora's lid popping off)
-  set `.la-<name> { overflow: visible; }` in that icon's CSS, keep it brief, and never do it just to
-  fit a bigger motion.
+- **Seamless loop: one play that starts *and* ends exactly at rest**, with no infinite loops in the
+  icon itself. The website loops it while hovered (and on mobile while autoplay is on): play, wait for
+  the end, rest 1s, play again (`useAnimationLoop` in `src/App.tsx`). So:
+  - **Frame 0 is the static icon.** Never start in a pre-state (a hidden stroke, a part parked off to
+    the side, an invisible symbol): the loop would teleport into it at every play. *Travel* to the
+    pre-state as part of the story instead: the pen rewinds the stroke before rewriting it
+    (armenian-dram), the X peels off before it is stamped back (archive-x), the arrow is lifted out
+    before it is dropped in (archive-arrow-down) or sucked up behind its line before it is released
+    (arrow-down-from-line), the sorted pair is shuffled before it is sorted (arrow-down-0-1). These
+    "exits" make the animation more expressive, not less.
+  - **The last frame is the static icon.** Anything that changed eases back before 100%: rotations end
+    at `none`, scales at 1, opacity at 1, dashes at offset 0 with a 1.05 dash. Prefer a damped settle
+    (overshoot, smaller overshoot, rest) so the motion decelerates into the static icon instead of
+    stopping on a non-zero velocity.
+  - A play is never cut short when the mouse leaves, so don't design around that.
+- **No bleeding lines: nothing is ever sliced by the frame edge.** The svg clips at the viewBox, so
+  a stroke that crosses it is cut off on the site. Before writing any translate, scale or rotate,
+  compute each part's extremes at the peak of the motion (geometry, ± stroke width 1, × any scale, plus
+  rotation swing ≈ radius × sin θ) and keep them within 0–24. Squash and stretch grow the stroke too.
+  Small parts have room; full-height parts have almost none, so move the *other* parts, or move by
+  scaling instead of translating. To travel "through" the frame (big arrows), don't cross the edge:
+  zoom away into the distance (shrink toward a point while moving in the direction) and rush back in
+  from the other side, growing. Only when breaking out of the frame *is* the story (a lid popping off,
+  a hammer swinging in, puffs escaping) set `.la-<name> { overflow: visible; }` so the part is shown
+  whole instead of sliced. `bun run audit` enforces this.
 
 ## Finding an original idea
 
@@ -164,6 +189,10 @@ the story (a lid popping off, a prop swinging in).
 - **`fill-mode: both` + delay shows the 0% keyframe during the delay.** Design the 0% frame as the
   correct pre-state. For example, a flashing light must start at opacity 1, not dimmed (this was the
   alarm-smoke bug).
+- **Hidden strokes leave a dot.** A dash that ends exactly at the path's start (offset = dash length)
+  still renders its round cap as a dot, which shows whenever a stroke is held fully erased. Use offset
+  **1.1** (a hair past the 1.05 dash) for a stroke that is held hidden; 1.05 → 0 is fine for a draw
+  that starts immediately.
 - **Only set `stroke-dasharray` inside keyframes.** At rest the stroke must be solid. With
   `pathLength={1}`: `dasharray 1.05 1.05` + offset `1.05 → 0` draws from the path's *start*, offset
   `-1.05 → 0` draws from its *end*. For "flow" (a drain-then-refill that looks like travel), animate
@@ -179,10 +208,10 @@ the story (a lid popping off, a prop swinging in).
   12px 13px` (real coordinates) for rotating around a known point such as a clock centre or a hinge.
 - **Avoid non-uniform scale on strokes** (`scaleY(.4)` distorts stroke width). Prefer translate or
   rotate, or keep the scale near 1. The exception is short straight lines, like the minus `scaleX(0→1)`.
-- **The svg clips at the viewBox.** Use it on purpose, e.g. airplay's triangle enters from below the
-  frame. But if a part *starts* partly outside the frame, its clipped pre-state reads as a broken shape
-  (a tall box looked like a "U"). Fade it in over the first ~15% (`opacity: 0` at 0%) so it only shows
-  while it is already moving fast (align-end-*).
+- **The svg clips at the viewBox, and a clipped part reads as broken** (a tall box sliced into a "U",
+  an arrow sliced while passing through the edge, airplay's triangle cut while rising from below the
+  frame). Never use clipping as an effect. Masks *inside* the frame are fine for hiding (an arrow
+  emerging from behind a line or under a lid), because the cut lines up with a real edge of the icon.
 - **"Bunched" or "off-axis" starting states must not overlap strokes.** Overlapping outlines turn into
   a messy blob at 24px, so keep starting offsets small enough that parts at most touch
   (distribute-center uses ±1.5px, not ±3px).

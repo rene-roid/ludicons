@@ -37,7 +37,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 6 | `air-vent` | `air-vent.tsx` | air leaves the vent, flows down and curls out; vent hums; second puff follows | ✅ done |
-| 7 | `airplay` | `airplay.tsx` | cast triangle slides up from below, screen pulses as it receives it | ✅ done |
+| 7 | `airplay` | `airplay.tsx` | the device crouches and fires its stream up into the screen, which catches it with a pulse; it drops back and squashes | ✅ done |
 | 8 | `alarm-clock` | `alarm-clock.tsx` | rings: clock rattles, bells get hammered, hands spin a full turn | ✅ done |
 | 9 | `alarm-clock-check` | `alarm-clock-check.tsx` | rings, then the check is ticked off (draws) | ✅ done |
 | 10 | `alarm-clock-minus` | `alarm-clock-minus.tsx` | rings, then the minus grows out from the center | ✅ done |
@@ -112,24 +112,24 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 54 | `archive` | `archive.tsx` | overstuffed: squeezed from both sides, the lid pops off with a wobble as air puffs out of the seam, drops back on with a thud | ✅ done |
-| 55 | `archive-arrow-down` | `archive-arrow-down.tsx` | lid pops up, the arrow dives in and bounces, the box squashes, the lid slams back on and puffs out air | ✅ done |
+| 55 | `archive-arrow-down` | `archive-arrow-down.tsx` | lid pops up and the arrow is lifted out, then it dives back in and bounces, the box squashes, the lid slams back on and puffs out air | ✅ done |
 | 56 | `archive-arrow-up` | `archive-arrow-up.tsx` | the arrow punches up from inside and knocks the lid flying with a puff, then punches again weaker | ✅ done |
-| 57 | `archive-x` | `archive-x.tsx` | rejected: the box rattles as the lid fights to open, then a big X is stamped on, squashing the box | ✅ done |
+| 57 | `archive-x` | `archive-x.tsx` | rejected: the X peels off, the box rattles as the lid fights to open, then the X is stamped back on hard, squashing the box | ✅ done |
 | 58 | `armchair` | `armchair.tsx` | someone flops in: squashes hard, legs splay, dust puffs at the feet, springs back and rocks side to side | ✅ done |
-| 59 | `armenian-dram` | `armenian-dram.tsx` | written by hand, bars struck through, then pops like a coin landing on the counter | ✅ done |
-| 60 | `arrow-big-down` | `arrow-big-down.tsx` | winds up, stretches out the bottom of the frame, shoots back in from the top and squashes as it brakes | ✅ done |
+| 59 | `armenian-dram` | `armenian-dram.tsx` | the pen rewinds the sign and writes it again, bars struck through, then it pops like a coin landing on the counter | ✅ done |
+| 60 | `arrow-big-down` | `arrow-big-down.tsx` | winds up, zooms off into the distance downward, rushes back in from the top growing, squashes as it brakes | ✅ done |
 | 61 | `arrow-big-down-dash` | `arrow-big-down-dash.tsx` | squashes against its dash, launches down while the dash kicks back and twangs | ✅ done |
-| 62 | `arrow-big-left` | `arrow-big-left.tsx` | winds up, stretches out the left edge, shoots back in from the right and squashes as it brakes | ✅ done |
+| 62 | `arrow-big-left` | `arrow-big-left.tsx` | winds up, zooms off into the distance to the left, rushes back in from the right growing, squashes as it brakes | ✅ done |
 | 63 | `arrow-big-left-dash` | `arrow-big-left-dash.tsx` | squashes against its dash, launches left while the dash kicks back and twangs | ✅ done |
-| 64 | `arrow-big-right` | `arrow-big-right.tsx` | winds up, stretches out the right edge, shoots back in from the left and squashes as it brakes | ✅ done |
+| 64 | `arrow-big-right` | `arrow-big-right.tsx` | winds up, zooms off into the distance to the right, rushes back in from the left growing, squashes as it brakes | ✅ done |
 | 65 | `arrow-big-right-dash` | `arrow-big-right-dash.tsx` | squashes against its dash, launches right while the dash kicks back and twangs | ✅ done |
-| 66 | `arrow-big-up` | `arrow-big-up.tsx` | winds up, stretches out the top of the frame, shoots back in from the bottom and squashes as it brakes | ✅ done |
+| 66 | `arrow-big-up` | `arrow-big-up.tsx` | winds up, zooms off into the distance upward, rushes back in from the bottom growing, squashes as it brakes | ✅ done |
 | 67 | `arrow-big-up-dash` | `arrow-big-up-dash.tsx` | squashes against its dash, launches up while the dash kicks back and twangs | ✅ done |
 | 68 | `arrow-down` | `arrow-down.tsx` | this way! winds back, then jabs down twice, the second jab shorter | ✅ done |
-| 69 | `arrow-down-0-1` | `arrow-down-0-1.tsx` | sorting: 1 and 0 appear out of order and get juggled past each other into 0-1, the arrow pumps down | ✅ done |
-| 70 | `arrow-down-1-0` | `arrow-down-1-0.tsx` | sorting: 0 and 1 appear out of order and get juggled past each other into 1-0, the arrow pumps down | ✅ done |
-| 71 | `arrow-down-a-z` | `arrow-down-a-z.tsx` | sorting: Z and A appear out of order and get juggled past each other into A-Z, the arrow pumps down | ✅ done |
-| 72 | `arrow-down-from-line` | `arrow-down-from-line.tsx` | the line twangs as it lets go, the arrow drops out from behind it, squashes and bounces twice | ✅ done |
+| 69 | `arrow-down-0-1` | `arrow-down-0-1.tsx` | sorting: 0 and 1 get shuffled out of order, then juggled back past each other into 0-1, the arrow pumps down | ✅ done |
+| 70 | `arrow-down-1-0` | `arrow-down-1-0.tsx` | sorting: 1 and 0 get shuffled out of order, then juggled back past each other into 1-0, the arrow pumps down | ✅ done |
+| 71 | `arrow-down-a-z` | `arrow-down-a-z.tsx` | sorting: A and Z get shuffled out of order, then juggled back past each other into A-Z, the arrow pumps down | ✅ done |
+| 72 | `arrow-down-from-line` | `arrow-down-from-line.tsx` | reloaded and released: sucked up behind the line, the line twangs, the arrow drops back out, squashes and bounces twice | ✅ done |
 | 73 | `arrow-down-left` | `arrow-down-left.tsx` | winds back, then jabs toward the bottom-left twice, the second jab shorter | ✅ done |
 
 ## Conventions for an animated icon file

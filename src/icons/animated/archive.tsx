@@ -37,10 +37,10 @@ const css = `
   82%, 100% { transform: none; }
 }
 @keyframes la-archive-puff {
-  0%   { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   12%  { opacity: 1; }
-  45%  { opacity: 1; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: -1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-archive .la-archive__lid, .la-archive .la-archive__box, .la-archive .la-archive__fx-puff-l, .la-archive .la-archive__fx-puff-r, .la-archive .la-archive__fx-puff-l2, .la-archive .la-archive__fx-puff-r2 { animation: none !important; } }
 `

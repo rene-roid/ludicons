@@ -6,22 +6,33 @@ export interface ArmenianDramIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Written by hand: the arch rises from the right foot and curls over, the two bars are struck through, then the sign pops like a coin landing on the counter.
+// Written by hand: the pen rewinds the sign (bars, then the arch, back to the right foot), writes the arch up and over again, strikes both bars, then the sign pops like a coin landing on the counter.
 const css = `
 .la-armenian-dram__sign { transform-box: view-box; transform-origin: 12px 20px; }
-.la-armenian-dram:hover .la-armenian-dram__arch, .la-armenian-dram.la-on .la-armenian-dram__arch { animation: la-armenian-dram-draw .45s ease-in-out both; }
-.la-armenian-dram:hover .la-armenian-dram__bar1, .la-armenian-dram.la-on .la-armenian-dram__bar1 { animation: la-armenian-dram-draw .16s .38s ease-out both; }
-.la-armenian-dram:hover .la-armenian-dram__bar2, .la-armenian-dram.la-on .la-armenian-dram__bar2 { animation: la-armenian-dram-draw .16s .5s ease-out both; }
-.la-armenian-dram:hover .la-armenian-dram__sign, .la-armenian-dram.la-on .la-armenian-dram__sign { animation: la-armenian-dram-ching 1s both; }
-@keyframes la-armenian-dram-draw {
-  from { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  to   { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+.la-armenian-dram:hover .la-armenian-dram__arch, .la-armenian-dram.la-on .la-armenian-dram__arch { animation: la-armenian-dram-arch 1.25s both; }
+.la-armenian-dram:hover .la-armenian-dram__bar1, .la-armenian-dram.la-on .la-armenian-dram__bar1 { animation: la-armenian-dram-bar1 1.25s both; }
+.la-armenian-dram:hover .la-armenian-dram__bar2, .la-armenian-dram.la-on .la-armenian-dram__bar2 { animation: la-armenian-dram-bar2 1.25s both; }
+.la-armenian-dram:hover .la-armenian-dram__sign, .la-armenian-dram.la-on .la-armenian-dram__sign { animation: la-armenian-dram-ching 1.25s both; }
+@keyframes la-armenian-dram-arch {
+  0%, 7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  20%, 24% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-in-out; }
+  54%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-armenian-dram-bar1 {
+  0%, 2% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  9%, 54% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-out; }
+  63%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-armenian-dram-bar2 {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  6%, 63% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-out; }
+  72%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-armenian-dram-ching {
-  0%, 64% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  74% { transform: translateY(-.5px) scale(1.1) rotate(-7deg); animation-timing-function: ease-in-out; }
-  84% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
-  92% { transform: rotate(-1deg); }
+  0%, 72% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  81% { transform: translateY(-.5px) scale(1.1) rotate(-7deg); animation-timing-function: ease-in-out; }
+  89% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
+  95% { transform: rotate(-1deg); }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-armenian-dram .la-armenian-dram__sign, .la-armenian-dram .la-armenian-dram__arch, .la-armenian-dram .la-armenian-dram__bar1, .la-armenian-dram .la-armenian-dram__bar2 { animation: none !important; } }

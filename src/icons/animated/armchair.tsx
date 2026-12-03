@@ -51,10 +51,10 @@ const css = `
   100% { transform: none; }
 }
 @keyframes la-armchair-dust {
-  0%   { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   10%  { opacity: 1; }
-  45%  { opacity: 1; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: -1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-armchair .la-armchair__rock, .la-armchair .la-armchair__seat, .la-armchair .la-armchair__leg-l, .la-armchair .la-armchair__leg-r, .la-armchair .la-armchair__fx-dust-l, .la-armchair .la-armchair__fx-dust-r { animation: none !important; } }
 `

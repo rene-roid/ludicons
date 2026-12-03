@@ -6,33 +6,35 @@ export interface ArrowDown10IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Sorting: the pair appears in the wrong order and the two are juggled past each other into place, spinning as they pass, while the arrow pumps down.
+// Sorting: the pair gets shuffled out of order, then juggled back past each other into place, spinning as they pass, while the arrow pumps down.
 const css = `
 .la-arrow-down-1-0__top, .la-arrow-down-1-0__bottom { transform-box: fill-box; transform-origin: center; }
-.la-arrow-down-1-0:hover .la-arrow-down-1-0__arrow, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__arrow { animation: la-arrow-down-1-0-nudge .9s ease-in-out both; }
-.la-arrow-down-1-0:hover .la-arrow-down-1-0__top, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__top { animation: la-arrow-down-1-0-up .9s both; }
-.la-arrow-down-1-0:hover .la-arrow-down-1-0__bottom, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__bottom { animation: la-arrow-down-1-0-down .9s both; }
+.la-arrow-down-1-0:hover .la-arrow-down-1-0__arrow, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__arrow { animation: la-arrow-down-1-0-nudge 1.3s ease-in-out both; }
+.la-arrow-down-1-0:hover .la-arrow-down-1-0__top, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__top { animation: la-arrow-down-1-0-up 1.3s both; }
+.la-arrow-down-1-0:hover .la-arrow-down-1-0__bottom, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__bottom { animation: la-arrow-down-1-0-down 1.3s both; }
 @keyframes la-arrow-down-1-0-nudge {
-  0%, 100% { transform: none; }
-  20% { transform: translateY(-1.2px); }
-  46% { transform: translateY(2.4px); }
-  68% { transform: translateY(-.6px); }
-  84% { transform: translateY(.2px); }
+  0%, 40%, 100% { transform: none; }
+  50% { transform: translateY(-1.2px); }
+  66% { transform: translateY(2.4px); }
+  80% { transform: translateY(-.6px); }
+  90% { transform: translateY(.2px); }
 }
 @keyframes la-arrow-down-1-0-up {
-  0%   { transform: translateY(10px); opacity: 0; }
-  16%  { transform: translateY(10px); opacity: 1; animation-timing-function: ease-in-out; }
-  52%  { transform: translate(3px, 5px) scale(.8) rotate(-25deg); animation-timing-function: ease-out; }
-  80%  { transform: translateY(-1.4px) rotate(6deg); animation-timing-function: ease-in-out; }
-  91%  { transform: translateY(.3px) rotate(-2deg); }
+  0%   { transform: none; animation-timing-function: ease-in-out; }
+  16%  { transform: translate(3px, 5px) scale(.8) rotate(25deg); animation-timing-function: ease-out; }
+  30%, 36% { transform: translateY(10px); animation-timing-function: ease-in-out; }
+  64%  { transform: translate(3px, 5px) scale(.8) rotate(-25deg); animation-timing-function: ease-out; }
+  84%  { transform: translateY(-1.4px) rotate(6deg); animation-timing-function: ease-in-out; }
+  93%  { transform: translateY(.3px) rotate(-2deg); }
   100% { transform: none; }
 }
 @keyframes la-arrow-down-1-0-down {
-  0%   { transform: translateY(-10px); opacity: 0; }
-  16%  { transform: translateY(-10px); opacity: 1; animation-timing-function: ease-in-out; }
-  52%  { transform: translate(-2px, -5px) scale(.8) rotate(25deg); animation-timing-function: ease-out; }
-  80%  { transform: translateY(1.2px) rotate(-6deg); animation-timing-function: ease-in-out; }
-  91%  { transform: translateY(-.3px) rotate(2deg); }
+  0%   { transform: none; animation-timing-function: ease-in-out; }
+  16%  { transform: translate(-2px, -5px) scale(.8) rotate(-25deg); animation-timing-function: ease-out; }
+  30%, 36% { transform: translateY(-10px); animation-timing-function: ease-in-out; }
+  64%  { transform: translate(-2px, -5px) scale(.8) rotate(25deg); animation-timing-function: ease-out; }
+  84%  { transform: translateY(1.2px) rotate(-6deg); animation-timing-function: ease-in-out; }
+  93%  { transform: translateY(-.3px) rotate(2deg); }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-down-1-0 .la-arrow-down-1-0__arrow, .la-arrow-down-1-0 .la-arrow-down-1-0__top, .la-arrow-down-1-0 .la-arrow-down-1-0__bottom { animation: none !important; } }

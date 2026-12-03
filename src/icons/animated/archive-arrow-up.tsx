@@ -44,10 +44,10 @@ const css = `
   80% { transform: none; }
 }
 @keyframes la-archive-arrow-up-puff {
-  0%   { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   12%  { opacity: 1; }
-  45%  { opacity: 1; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: -1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-archive-arrow-up .la-archive-arrow-up__lid, .la-archive-arrow-up .la-archive-arrow-up__arrow, .la-archive-arrow-up .la-archive-arrow-up__box, .la-archive-arrow-up .la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up .la-archive-arrow-up__fx-puff-r { animation: none !important; } }
 `

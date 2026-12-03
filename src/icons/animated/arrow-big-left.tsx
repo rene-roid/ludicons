@@ -6,18 +6,20 @@ export interface ArrowBigLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Travels the way it points: it winds up, stretches out of the frame, shoots back in from the opposite edge and squashes as it brakes, wobbling into place.
+// Travels the way it points without leaving the frame: it winds up, zooms off into the distance in its direction, then rushes back in from the opposite side, growing toward you, and squashes as it brakes.
 const css = `
 .la-arrow-big-left__arrow { transform-box: fill-box; transform-origin: center; }
-.la-arrow-big-left:hover .la-arrow-big-left__arrow, .la-arrow-big-left.la-on .la-arrow-big-left__arrow { animation: la-arrow-big-left-through .9s both; }
+.la-arrow-big-left:hover .la-arrow-big-left__arrow, .la-arrow-big-left.la-on .la-arrow-big-left__arrow { animation: la-arrow-big-left-through .95s both; }
 @keyframes la-arrow-big-left-through {
   0%     { transform: none; animation-timing-function: ease-in-out; }
-  10%    { transform: translateX(1.5px) scaleX(.88); animation-timing-function: cubic-bezier(.55, 0, .85, .35); }
-  30%    { transform: translateX(-21px) scaleX(1.25); }
-  30.1%  { transform: translateX(21px) scaleX(1.25); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  62%    { transform: translateX(-2px) scaleX(.86) scaleY(1.06); animation-timing-function: ease-in-out; }
-  78%    { transform: translateX(0.8px) scaleX(1.04); animation-timing-function: ease-in-out; }
-  90%    { transform: translateX(-0.2px); }
+  12%    { transform: translateX(1.5px) scaleX(.88); animation-timing-function: cubic-bezier(.55, 0, .85, .35); }
+  32%    { transform: translateX(-7px) scale(.12); opacity: 1; }
+  33%    { transform: translateX(-7px) scale(.12); opacity: 0; }
+  34%    { transform: translateX(7px) scale(.12); opacity: 0; }
+  35%    { transform: translateX(7px) scale(.12); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  64%    { transform: translateX(-1.6px) scaleX(.88) scaleY(1.06); animation-timing-function: ease-in-out; }
+  80%    { transform: translateX(0.6px) scaleX(1.03); animation-timing-function: ease-in-out; }
+  91%    { transform: translateX(-0.15px); }
   100%   { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-left .la-arrow-big-left__arrow { animation: none !important; } }

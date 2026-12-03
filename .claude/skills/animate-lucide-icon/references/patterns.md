@@ -8,7 +8,7 @@ reference implementations in `src/icons/animated/`.
 
 | Object / icon family | Story | Motion |
 |---|---|---|
-| Arrows, chevrons, carets | moves the way it points | slide in from the opposite side with a spring (`a-arrow-down`) |
+| Arrows, chevrons, carets | moves the way it points | wind up, dart the way it points, overshoot and settle; never park it off to the side at frame 0 |
 | Letters / text (`a-large-small`, `ad`) | gets typed / set | pop up from the baseline (`origin 50% 100%`), staggered; frames draw first |
 | Lines, graphs, signals (`activity`) | gets traced | `draw` along the path |
 | Alarm clocks, bells, phones ringing | rings | `rattle` the body + `bell` on the clappers; hands `spin` |
@@ -19,7 +19,7 @@ reference implementations in `src/icons/animated/`.
 | X / close | crosses out | draw the two strokes one after another |
 | Air, wind, smoke, steam, water | leaves its source | `flow` along the physical direction, staggered per stream |
 | Alarms / warning lights | alerts | `flash` with `steps(1,end)`, after the trigger arrives |
-| Cast / upload / send | travels to the target, the target reacts | `cast` slide in + `receive` pulse on the target |
+| Cast / upload / send | travels to the target, the target reacts | the sender crouches and fires toward the target (squash, stretch), the target catches it with a pulse, the sender drops back and squashes (`airplay`) |
 | Align center | buoys | boxes bob on the line in damped oscillation (`align-center-*`) |
 | Align start / end (a wall or floor line) | impact | the short box drops into the edge, the edge gives and the other box hops (`align-end-*`, `align-start-*`) |
 | Distribute center (ticks through boxes) | pistons | boxes slide along their sticks in opposite phase, damped |
@@ -41,11 +41,11 @@ reference implementations in `src/icons/animated/`.
 | Glyphs / letters (&) | handwriting | draw the main stroke with an ease-in-out, then the flick; doubles clone out from behind |
 | Windows | open / focus | zoom open + ruled bars; traffic lights pop in sequence; symbols act on the window (minus minimises, plus grows, x shakes) |
 | Boxes with lids (archive) | under pressure | like amphora: the box squeezes, the lid pops off with a wobble (overflow visible), `__fx` puffs curl out of the seam; "down" drops the arrow in through a mask under the lid; "up" punches the lid off from inside; "x" rattles, then the X is *stamped* (scale 2.6 → 1, rotate, fade in) and squashes the box |
-| Big arrows | travel through | wind up, stretch out of the frame the way they point, re-enter from the opposite edge (a 0.1% keyframe jump), squash as they brake |
+| Big arrows | travel through | wind up, zoom off into the distance the way they point (shrink to .12 while moving 7px), swap sides while invisible, rush back in growing, squash as they brake. Never cross the frame edge |
 | Arrows with a dash / bar | launch | squash toward the dash, spring away, the dash kicks back and twangs (stretches along its length) |
 | Plain arrows | "this way" | wind back, then two jabs in the pointing direction, the second shorter |
-| Sort arrows (0-1, a-z…) | juggle | the pair fades in swapped, then they pass side by side (scaled .8, offset in x, spinning ±25°) into order; the arrow pumps |
-| Arrows from a line | release | the line twangs, the arrow emerges from behind it through a mask, squashes on landing and bounces |
+| Sort arrows (0-1, a-z…) | juggle | from rest the pair is shuffled out of order, then juggled back side by side (scaled .8, offset in x, spinning ±25°) into order; the arrow pumps |
+| Arrows from a line | reload + release | the arrow is sucked up behind the line (mask), the line twangs as it lets go, the arrow drops back out, squashes and bounces |
 | Furniture (armchair) | flopped into | the seat squashes hard (origin at the leg tops), legs splay from their tops, `__fx` dust at the feet, spring back, rock side to side on the legs |
 | Screens / devices (whole object) | powers on | the screen flickers on with `steps(1,end)`, the content blooms out from the centre, the frame gives a small kick (≤1.1) and settles |
 | Symbols stamped on (x, check on a box) | stamp | the symbol falls from `scale(2.6) rotate(-25deg)` with an ease-in, the base squashes on impact, the symbol overshoots and settles |
@@ -162,16 +162,23 @@ license to reuse its physics on unrelated icons: new families need their own mec
 /* snap: aligning parts. One part from -4px, the other from +4px, spring .65s, 80ms stagger. */
 @keyframes P-from-up { from { transform: translateY(-4px); } to { transform: none; } }
 
-/* cast + receive: the thing arrives from outside the viewBox, then the target pulses. */
-@keyframes P-cast { from { transform: translateY(9px); } to { transform: none; } }
-@keyframes P-receive { 0%, 100% { transform: none; } 45% { transform: scale(1.07); } }
+/* receive: the target catches something with a pulse (airplay's screen). */
+@keyframes P-receive { 0%, 26%, 72%, 100% { transform: none; } 36% { transform: scale(1.06); } 48% { transform: scale(.98); } 60% { transform: scale(1.015); } }
 
-/* impact: gravity drop / push into a wall. Fade in first so a part starting outside the frame isn't
-   seen clipped. Use translateX for walls. Duration ~.5s, stagger 80ms. */
+/* rewind + redraw: a stroke that must be "written" starts drawn (seamless loop), is erased back to its
+   start, then drawn again. Hidden = offset 1.1 so no cap dot is left at the start. */
+@keyframes P-rewrite {
+  0%, 7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  20%, 24% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-in-out; }
+  54%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+
+/* impact: lift, then a gravity drop / push into a wall. Starts at rest (seamless loop) and never leaves
+   the frame: compute the lift from the part's top edge. Use translateX for walls. */
 @keyframes P-fall {
-  0%   { transform: translateY(-6px); opacity: 0; animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
-  15%  { opacity: 1; }
-  50%  { transform: none; animation-timing-function: ease-out; }
+  0%   { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20%  { transform: translateY(-3px); animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
+  50%  { transform: translateY(.4px) scale(1.06, .9); animation-timing-function: ease-out; }
   72%  { transform: translateY(-1.2px); animation-timing-function: ease-in; }
   100% { transform: none; }
 }

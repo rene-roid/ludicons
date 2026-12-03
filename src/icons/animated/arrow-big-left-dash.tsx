@@ -15,7 +15,7 @@ const css = `
 @keyframes la-arrow-big-left-dash-launch {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   28%  { transform: translateX(1.3px) scaleX(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44%  { transform: translateX(-2.6px) scaleX(1.1); animation-timing-function: ease-in-out; }
+  44%  { transform: translateX(-1.7px) scaleX(1.05); animation-timing-function: ease-in-out; }
   62%  { transform: translateX(0.8px) scaleX(.96); animation-timing-function: ease-in-out; }
   78%  { transform: translateX(-0.3px); animation-timing-function: ease-in-out; }
   100% { transform: none; }

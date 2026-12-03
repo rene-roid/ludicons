@@ -6,17 +6,30 @@ export interface AirplayIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
+// The triangle (the device) crouches, then fires its stream up into the screen, which catches it with a
+// pulse; the triangle drops back into its slot and squashes as it lands. Nothing crosses the frame edge
+// and both ends of the play are the static icon, so the site's loop is seamless.
 const css = `
 .la-airplay .la-airplay__screen { transform-box: view-box; transform-origin: 12px 10px; }
-.la-airplay:hover .la-airplay__tri, .la-airplay.la-on .la-airplay__tri { animation: la-airplay-cast .6s cubic-bezier(.34,1.56,.64,1) both; }
-.la-airplay:hover .la-airplay__screen, .la-airplay.la-on .la-airplay__screen { animation: la-airplay-receive .45s .3s ease-out both; }
+.la-airplay .la-airplay__tri { transform-box: fill-box; transform-origin: 50% 100%; }
+.la-airplay:hover .la-airplay__tri, .la-airplay.la-on .la-airplay__tri { animation: la-airplay-cast 1s both; }
+.la-airplay:hover .la-airplay__screen, .la-airplay.la-on .la-airplay__screen { animation: la-airplay-receive 1s ease-in-out both; }
 @keyframes la-airplay-cast {
-  0%   { transform: translateY(9px); }
+  0%   { transform: none; animation-timing-function: ease-in-out; }
+  14%  { transform: translateY(.8px) scale(1.12, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%  { transform: translateY(-4px) scale(.88, 1.12); animation-timing-function: ease-out; }
+  42%  { transform: translateY(-4.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58%  { transform: translateY(.3px) scale(1.1, .86); animation-timing-function: ease-out; }
+  72%  { transform: translateY(-1px) scale(.97, 1.03); animation-timing-function: ease-in; }
+  84%  { transform: scale(1.02, .98); }
   100% { transform: none; }
 }
 @keyframes la-airplay-receive {
-  0%, 100% { transform: none; }
-  45% { transform: scale(1.07); }
+  0%, 26%, 100% { transform: none; }
+  36% { transform: scale(1.06); }
+  48% { transform: scale(.98); }
+  60% { transform: scale(1.015); }
+  72% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-airplay .la-airplay__screen, .la-airplay .la-airplay__tri { animation: none !important; } }
 `
