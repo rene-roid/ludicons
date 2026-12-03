@@ -14,7 +14,8 @@
     "audit-ends": "bun scripts/audit-ends.tsx",
     "audit": "bun scripts/audit-motion.tsx",
     "lint-anim": "bun scripts/lint-animations.mjs",
-    "critique-sheet": "bun scripts/critique-sheet.tsx"
+    "critique-sheet": "bun scripts/critique-sheet.tsx",
+    "readme": "bun scripts/readme-assets.tsx"
   },
   "dependencies": {
     "react": "^19.3.1",
