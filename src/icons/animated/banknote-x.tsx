@@ -74,9 +74,9 @@ export function BanknoteXIcon({ size = 24, animate, className, ...props }: Bankn
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-14" width="52" height="52">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <rect x="1" y="5" width="22" height="14" rx="3" fill="black" />
+        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-26" width="52" height="64">
+          <rect x="-14" y="-26" width="52" height="64" fill="white" />
+          <rect x=".6" y="4.6" width="22.8" height="14.8" rx="3.2" fill="black" />
         </mask>
       </defs>
       <g mask={`url(#${uid}-stack)`}>

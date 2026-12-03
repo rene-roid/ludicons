@@ -6,8 +6,8 @@ export interface BanknoteCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Payment approved: the bills fan out and snap shut like banknote, and as they slam together the tick is
-// quickly re-ticked, short stroke first, and pops.
+// Payment approved: the bills fan out like banknote; as they snap shut the tick rears up big and is
+// stamped down hard with a twist, overshoots and settles.
 const css = `
 .la-banknote-check { overflow: visible; }
 .la-banknote-check__fx-bill-1, .la-banknote-check__fx-bill-2 { opacity: 0; transform-box: view-box; transform-origin: 3px 17px; }
@@ -44,12 +44,12 @@ const css = `
 .la-banknote-check__check { transform-box: fill-box; transform-origin: center; }
 .la-banknote-check:hover .la-banknote-check__check, .la-banknote-check.la-on .la-banknote-check__check { animation: la-banknote-check-tick 1.1s both; }
 @keyframes la-banknote-check-tick {
-  0%, 40% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
-  50%, 53% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; transform: none; animation-timing-function: ease-out; }
-  66% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(1.3) rotate(-6deg); animation-timing-function: ease-in-out; }
-  85% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(.94); animation-timing-function: ease-in-out; }
-  100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  0%, 44% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52% { transform: translateY(-1.2px) scale(1.55) rotate(-12deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58% { transform: scale(.8) rotate(2deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68% { transform: scale(1.14) rotate(-3deg); animation-timing-function: ease-in-out; }
+  79% { transform: scale(.96); animation-timing-function: ease-in-out; }
+  90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-banknote-check .la-banknote-check__bill, .la-banknote-check .la-banknote-check__fx-bill-1, .la-banknote-check .la-banknote-check__fx-bill-2, .la-banknote-check .la-banknote-check__check { animation: none !important; } }
 `
@@ -72,9 +72,9 @@ export function BanknoteCheckIcon({ size = 24, animate, className, ...props }: B
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-14" width="52" height="52">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <rect x="1" y="5" width="22" height="14" rx="3" fill="black" />
+        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-26" width="52" height="64">
+          <rect x="-14" y="-26" width="52" height="64" fill="white" />
+          <rect x=".6" y="4.6" width="22.8" height="14.8" rx="3.2" fill="black" />
         </mask>
       </defs>
       <g mask={`url(#${uid}-stack)`}>
@@ -83,7 +83,7 @@ export function BanknoteCheckIcon({ size = 24, animate, className, ...props }: B
       </g>
       <g className="la-banknote-check__bill">
         <path d="M11.748 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4.875" />
-        <path className="la-banknote-check__check" pathLength={1} d="m16 19 2 2 4-4" />
+        <path className="la-banknote-check__check" d="m16 19 2 2 4-4" />
         <path d="M18 12h.01" />
         <path d="M6 12h.01" />
         <circle cx="12" cy="12" r="2" />

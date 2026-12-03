@@ -16,10 +16,9 @@ const css = `
 .la-banknote-arrow-up:hover .la-banknote-arrow-up__bill, .la-banknote-arrow-up.la-on .la-banknote-arrow-up__bill { animation: la-banknote-arrow-up-thud 1.05s both; }
 @keyframes la-banknote-arrow-up-travel {
   0%, 22% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .4); }
-  52% { opacity: 1; transform: translateY(-10px); animation-timing-function: linear; }
-  62% { opacity: 0; transform: translateY(-17px); animation-timing-function: steps(1, end); }
-  63%, 100% { opacity: 0; transform: none; }
+  23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  60% { opacity: 1; transform: translateY(-20px); animation-timing-function: steps(1, end); }
+  61%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-banknote-arrow-up-thud {
   0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -60,13 +59,15 @@ export function BanknoteArrowUpIcon({ size = 24, animate, className, ...props }:
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-14" width="52" height="52">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <rect x="1" y="5" width="22" height="14" rx="3" fill="black" />
+        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-26" width="52" height="64">
+          <rect x="-14" y="-26" width="52" height="64" fill="white" />
+          <rect x=".6" y="4.6" width="22.8" height="14.8" rx="3.2" fill="black" />
         </mask>
       </defs>
       <g mask={`url(#${uid}-stack)`}>
         <rect className="la-banknote-arrow-up__fx-bill-1" width="20" height="12" x="2" y="6" rx="2" />
+        <circle className="la-banknote-arrow-up__fx-bill-1" cx="12" cy="12" r="2" />
+        <path className="la-banknote-arrow-up__fx-bill-1" d="M6 12h.01M18 12h.01" />
       </g>
       <g className="la-banknote-arrow-up__bill">
         <path d="M12 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5" />

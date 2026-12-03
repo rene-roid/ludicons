@@ -6,7 +6,7 @@ export interface BanknoteArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Money coming in: the arrow winds up, a bill drops in from above and lands on the stack as the arrow
+// Money coming in: the arrow winds up, a whole bill drops in from above the frame and lands on the stack as the arrow
 // stabs down; the stack thuds under it and the arrow squashes at the bottom before it settles.
 const css = `
 .la-banknote-arrow-down { overflow: visible; }
@@ -15,8 +15,8 @@ const css = `
 .la-banknote-arrow-down:hover .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__fx-bill-1 { animation: la-banknote-arrow-down-travel 1.05s both; }
 .la-banknote-arrow-down:hover .la-banknote-arrow-down__bill, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__bill { animation: la-banknote-arrow-down-thud 1.05s both; }
 @keyframes la-banknote-arrow-down-travel {
-  0%, 12% { opacity: 0; transform: translateY(-12px); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
-  18% { opacity: 1; }
+  0%, 12% { opacity: 0; transform: translateY(-20px); animation-timing-function: steps(1, end); }
+  13% { opacity: 1; transform: translateY(-20px); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
   40% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   41%, 100% { opacity: 0; transform: none; }
 }
@@ -58,13 +58,15 @@ export function BanknoteArrowDownIcon({ size = 24, animate, className, ...props 
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-14" width="52" height="52">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <rect x="1" y="5" width="22" height="14" rx="3" fill="black" />
+        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-26" width="52" height="64">
+          <rect x="-14" y="-26" width="52" height="64" fill="white" />
+          <rect x=".6" y="4.6" width="22.8" height="14.8" rx="3.2" fill="black" />
         </mask>
       </defs>
       <g mask={`url(#${uid}-stack)`}>
         <rect className="la-banknote-arrow-down__fx-bill-1" width="20" height="12" x="2" y="6" rx="2" />
+        <circle className="la-banknote-arrow-down__fx-bill-1" cx="12" cy="12" r="2" />
+        <path className="la-banknote-arrow-down__fx-bill-1" d="M6 12h.01M18 12h.01" />
       </g>
       <g className="la-banknote-arrow-down__bill">
         <path d="M12 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5" />
