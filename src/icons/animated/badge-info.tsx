@@ -50,7 +50,7 @@ const css = `
 @keyframes la-badge-info-hop {
   0% { transform: none; animation-timing-function: ease-in-out; }
   18.18%, 25.45% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.18% { transform: translateY(-2.1px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  38.18% { transform: translateY(-2.6px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
   49.09% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   52.73% { transform: translateY(.96px) scale(1.4, .7); animation-timing-function: ease-in-out; }
   58.18% { transform: translateY(-.2px); animation-timing-function: ease-out; }

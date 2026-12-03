@@ -207,6 +207,31 @@ alphabetical order lucide.dev/icons lists them.
 | 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
 | 133 | `badge-exclamation-point` | `badge-exclamation-point.tsx` | seal stamp; the slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first and dying away | ✅ done |
 
+## Batch 9 — up to `bangladeshi-taka` (153 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 134 | `badge-indian-rupee` | `badge-indian-rupee.tsx` | seal stamp; then the rupee sign spins like a coin on the spot: winds back, whirls a full turn, overshoots and settles | ✅ done |
+| 135 | `badge-info` | `badge-info.tsx` | seal stamp; the "i" crouches while lifted, the slam flings its head (the dot) up off its body, it drops back and squashes the stem, then a smaller second hop | ✅ done |
+| 136 | `badge-japanese-yen` | `badge-japanese-yen.tsx` | seal stamp; then the yen sign spins like a coin on the spot | ✅ done |
+| 137 | `badge-minus` | `badge-minus.tsx` | seal stamp; the minus is a plucked string: pulled down into a V while the badge is lifted, let go on the slam so it twangs and dies away, then a lighter second pluck | ✅ done |
+| 138 | `badge-percent` | `badge-percent.tsx` | seal stamp; a price cut: the slash is half drawn back like a blade, slices down on the slam and knocks the two dots flying apart; they bounce back past their places and rock to rest | ✅ done |
+| 139 | `badge-plus` | `badge-plus.tsx` | seal stamp; the plus is built: sucked into a dot while lifted, then the upright and the crossbar shoot out one after the other with a boing, and the cross is screwed home with a twist | ✅ done |
+| 140 | `badge-pound-sterling` | `badge-pound-sterling.tsx` | seal stamp; then the pound sign spins like a coin on the spot | ✅ done |
+| 141 | `badge-question-mark` | `badge-question-mark.tsx` | seal stamp; "huh?": the hook perks up tall while lifted, is squashed by the slam, tilts its head slowly to one side, ponders, flips to the other side and straightens | ✅ done |
+| 142 | `badge-russian-ruble` | `badge-russian-ruble.tsx` | seal stamp; then the ruble sign spins like a coin on the spot | ✅ done |
+| 143 | `badge-swiss-franc` | `badge-swiss-franc.tsx` | seal stamp; then the franc sign spins like a coin on the spot | ✅ done |
+| 144 | `badge-turkish-lira` | `badge-turkish-lira.tsx` | seal stamp; then the lira sign spins like a coin on the spot | ✅ done |
+| 145 | `badge-x` | `badge-x.tsx` | seal stamp; rejected: the X is wiped off while lifted, slashed back on stroke by stroke after the slam, then shakes its head "no" | ✅ done |
+| 146 | `baggage-claim` | `baggage-claim.tsx` | loading the trolley: the case is hoisted onto one corner, dropped flat with a thud, the frame sinks onto the squashed wheels and the telescoping handle plunges into the case (masked) and springs back | ✅ done |
+| 147 | `balcony` | `balcony.tsx` | fresh air: the French doors are rattled, flung open so they bang off the walls and bounce, left open a beat, then blow shut with a slam that shakes the balcony (door-seam stand-ins) | ✅ done |
+| 148 | `ball-wave` | `ball-wave.tsx` | beach ball: pushed under the water (a wave-shaped mask hides what is submerged) and held, let go so it shoots up spinning and splashes to both sides, drops back with a squash and bobs on the swell | ✅ done |
+| 149 | `balloon` | `balloon.tsx` | let go before it was tied: swells a hair, farts its air out in two puffs while sputtering about and shrinking, hangs limp, then is blown back up in three breaths, the last past its size, and wobbles into shape | ✅ done |
+| 150 | `ban` | `ban.tsx` | deadbolt: the bar is slid back out through the ring, straining, then shot home so hard it pokes through the far side; the ring buckles along the bolt and wobbles round | ✅ done |
+| 151 | `banana` | `banana.tsx` | banana-peel gag: it flinches, is stomped flat, squirts out spinning a full turn, lands with a squash and skids to and fro | ✅ done |
+| 152 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down so it squashes and the holes splay, then a thumb rubs it in (skew) until it sticks | ✅ done |
+| 153 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | roly-poly toy: flicked on the head, it rolls far over on its round belly (translate = radius × angle), swings back past upright and rocks to a stop, the crossbar flailing a beat behind | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,

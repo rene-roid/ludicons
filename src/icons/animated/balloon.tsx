@@ -19,32 +19,32 @@ const css = `
 @keyframes la-balloon-sputter {
   0% { transform: none; animation-timing-function: ease-in-out; }
   7% { transform: scale(1.04); animation-timing-function: ease-in; }
-  10% { transform: rotate(9deg) scale(.92); animation-timing-function: ease-in-out; }
-  13% { transform: rotate(-11deg) scale(.84); animation-timing-function: ease-in-out; }
-  16% { transform: rotate(10deg) scale(.77); animation-timing-function: ease-in-out; }
-  19% { transform: rotate(-8deg) scale(.71); animation-timing-function: ease-in-out; }
-  22% { transform: rotate(6deg) scale(.67); animation-timing-function: ease-in-out; }
-  25% { transform: rotate(-3deg) scale(.65); animation-timing-function: ease-out; }
-  29%, 36% { transform: rotate(4deg) scale(.64); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43% { transform: scale(.8); animation-timing-function: ease-in-out; }
-  48%, 51% { transform: scale(.77); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58% { transform: scale(.93); animation-timing-function: ease-in-out; }
+  11% { transform: rotate(10deg) scale(.9); animation-timing-function: ease-in-out; }
+  15% { transform: rotate(-12deg) scale(.81); animation-timing-function: ease-in-out; }
+  19% { transform: rotate(10deg) scale(.74); animation-timing-function: ease-in-out; }
+  23% { transform: rotate(-8deg) scale(.69); animation-timing-function: ease-in-out; }
+  27% { transform: rotate(5deg) scale(.66); animation-timing-function: ease-out; }
+  31%, 37% { transform: rotate(3deg) scale(.64); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { transform: scale(.8); animation-timing-function: ease-in-out; }
+  48%, 52% { transform: scale(.77); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59% { transform: scale(.93); animation-timing-function: ease-in-out; }
   63%, 66% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   74% { transform: scale(1.07, 1.04); animation-timing-function: ease-in-out; }
   81% { transform: scale(.97, 1); animation-timing-function: ease-in-out; }
   88% { transform: scale(1.02, .99); animation-timing-function: ease-in-out; }
   94%, 100% { transform: none; }
 }
+
 @keyframes la-balloon-whip {
   0%, 7% { transform: none; animation-timing-function: ease-in-out; }
-  10% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  13% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  16% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  19% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
-  22% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  25% { transform: rotate(2deg); animation-timing-function: ease-in-out; }
-  29%, 100% { transform: none; }
+  11% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
+  15% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+  19% { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
+  23% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
+  27% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
+  31%, 100% { transform: none; }
 }
+
 @keyframes la-balloon-puff-1 {
   0%, 8% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   10% { opacity: 1; }

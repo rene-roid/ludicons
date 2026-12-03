@@ -6,8 +6,8 @@ export interface BananaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The banana-peel gag: it flinches, is stomped flat, squirts out from under the foot spinning a full turn
-// like a slipped peel, skids, and lands with a squash.
+// The banana-peel gag: it flinches, is stomped flat, squirts out from under the foot spinning a full turn,
+// lands with a squash and skids to and fro before it comes to rest.
 const css = `
 .la-banana .la-banana__squash { transform-box: view-box; transform-origin: 12px 22px; }
 .la-banana .la-banana__spin { transform-box: view-box; transform-origin: 12px 12.5px; }
@@ -16,23 +16,25 @@ const css = `
 @keyframes la-banana-stomp {
   0% { transform: none; animation-timing-function: ease-in-out; }
   8% { transform: scale(.98, 1.04); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  14%, 20% { transform: scale(1.04, .72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: scale(.96, 1.04); animation-timing-function: ease-in-out; }
-  36%, 74% { transform: none; animation-timing-function: ease-out; }
-  78% { transform: scale(1.03, .9); animation-timing-function: ease-in-out; }
-  85% { transform: scale(.99, 1.03); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+  14%, 20% { transform: scale(1.03, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28% { transform: scale(.97, 1.03); animation-timing-function: ease-in-out; }
+  36%, 52% { transform: none; animation-timing-function: ease-out; }
+  57% { transform: scale(1.03, .9); animation-timing-function: ease-in-out; }
+  64% { transform: scale(.99, 1.03); animation-timing-function: ease-in-out; }
+  71%, 100% { transform: none; }
 }
+
 @keyframes la-banana-slip {
-  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.25, .8, .4, 1); }
-  28% { transform: translate(-1px, -.5px) rotate(-70deg) scale(.78); animation-timing-function: linear; }
-  52% { transform: translate(.6px, 0) rotate(-260deg) scale(.78); animation-timing-function: ease-out; }
-  64% { transform: translate(.3px, 0) rotate(-335deg) scale(.82); animation-timing-function: ease-in-out; }
-  72% { transform: rotate(-368deg) scale(.9); animation-timing-function: ease-in-out; }
-  78% { transform: rotate(-357deg); animation-timing-function: ease-in-out; }
-  85% { transform: rotate(-361deg); animation-timing-function: ease-in-out; }
-  91% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  92%, 100% { transform: none; }
+  0%, 19% { transform: none; animation-timing-function: ease-out; }
+  22% { transform: translate(-.3px, -.1px) rotate(-12deg) scale(.86); animation-timing-function: linear; }
+  27% { transform: translate(-.8px, -.4px) rotate(-90deg) scale(.86); animation-timing-function: linear; }
+  41% { transform: translate(.4px, -.2px) rotate(-290deg) scale(.86); animation-timing-function: ease-out; }
+  52% { transform: translate(1.2px, 0) rotate(-362deg) scale(.95); animation-timing-function: ease-in-out; }
+  58% { transform: translate(1.5px, 0) rotate(-358deg); animation-timing-function: ease-in-out; }
+  70% { transform: translate(-.5px, 0) rotate(-361deg); animation-timing-function: ease-in-out; }
+  80% { transform: translate(.2px, 0) rotate(-360deg); animation-timing-function: ease-in-out; }
+  88% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  89%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-banana .la-banana__squash, .la-banana .la-banana__spin { animation: none !important; } }
 `

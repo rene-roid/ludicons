@@ -8,9 +8,9 @@ export interface BadgePercentIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it jiggles like soft wax before it sets.
-// A price cut: while the badge is lifted the slash is drawn back up into its top end like a blade and the
-// two dots huddle in, then the slam slices it down through the badge and the cut knocks the dots apart; they
-// spring back into place.
+// A price cut: while the badge is lifted the slash is half drawn back up into its top end like a blade and
+// the two dots huddle in, then the slam slices it down through the badge and the cut knocks the dots flying
+// apart; they bounce back past their places and rock to rest on either side of the cut.
 const css = `
 .la-badge-percent .la-badge-percent__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-percent .la-badge-percent__fx-tick { opacity: 0; }
@@ -37,24 +37,26 @@ const css = `
 .la-badge-percent:hover .la-badge-percent__dot-b, .la-badge-percent.la-on .la-badge-percent__dot-b { animation: la-badge-percent-fly-b 1.1s both; }
 @keyframes la-badge-percent-slice {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  16.36%, 25.45% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
-  31.82%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  16.36%, 25.45% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .55; animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
+  30.91%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-badge-percent-fly-a {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  18.18%, 28.18% { transform: translate(.7px, .7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.55% { transform: translate(-1.7px, -1.7px); animation-timing-function: ease-in-out; }
-  42.73% { transform: translate(.5px, .5px); animation-timing-function: ease-in-out; }
-  50% { transform: translate(-.2px, -.2px); animation-timing-function: ease-in-out; }
-  56.36%, 100% { transform: none; }
+  18.18%, 27.27% { transform: translate(.6px, .6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34.55% { transform: translate(-1.9px, -1.9px); animation-timing-function: ease-in-out; }
+  45.45% { transform: translate(.6px, .6px); animation-timing-function: ease-in-out; }
+  55.45% { transform: translate(-.5px, -.5px); animation-timing-function: ease-in-out; }
+  65.45% { transform: translate(.25px, .25px); animation-timing-function: ease-in-out; }
+  75.45%, 100% { transform: none; }
 }
 @keyframes la-badge-percent-fly-b {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  18.18%, 29.09% { transform: translate(-.7px, -.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  35.45% { transform: translate(1.7px, 1.7px); animation-timing-function: ease-in-out; }
-  43.64% { transform: translate(-.5px, -.5px); animation-timing-function: ease-in-out; }
-  50.91% { transform: translate(.2px, .2px); animation-timing-function: ease-in-out; }
-  57.27%, 100% { transform: none; }
+  18.18%, 28.18% { transform: translate(-.6px, -.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  35.45% { transform: translate(1.9px, 1.9px); animation-timing-function: ease-in-out; }
+  46.36% { transform: translate(-.6px, -.6px); animation-timing-function: ease-in-out; }
+  56.36% { transform: translate(.5px, .5px); animation-timing-function: ease-in-out; }
+  66.36% { transform: translate(-.25px, -.25px); animation-timing-function: ease-in-out; }
+  76.36%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-percent .la-badge-percent__seal, .la-badge-percent .la-badge-percent__fx-tick, .la-badge-percent .la-badge-percent__slash, .la-badge-percent .la-badge-percent__dot-a, .la-badge-percent .la-badge-percent__dot-b { animation: none !important; } }
 `

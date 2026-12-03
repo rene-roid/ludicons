@@ -19,7 +19,7 @@ const css = `
 .la-baggage-claim:hover .la-baggage-claim__wheel, .la-baggage-claim.la-on .la-baggage-claim__wheel { animation: la-baggage-claim-squash 1s both; }
 @keyframes la-baggage-claim-drop {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  22%, 27% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  22%, 27% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   33% { transform: scale(1.05, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   41% { transform: scale(.98, 1.05); animation-timing-function: ease-in-out; }
   49% { transform: rotate(-1.5deg); animation-timing-function: ease-in; }
