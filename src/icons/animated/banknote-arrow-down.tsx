@@ -12,8 +12,8 @@ const css = `
 .la-banknote-arrow-down { overflow: visible; }
 .la-banknote-arrow-down__fx-bill-1 { opacity: 0; }
 .la-banknote-arrow-down__bill { transform-box: view-box; transform-origin: 12px 18px; }
-.la-banknote-arrow-down:hover .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__fx-bill-1 { animation: la-banknote-arrow-down-travel 1.05s both; }
 .la-banknote-arrow-down:hover .la-banknote-arrow-down__bill, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__bill { animation: la-banknote-arrow-down-thud 1.05s both; }
+.la-banknote-arrow-down:hover .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__fx-bill-1 { animation: la-banknote-arrow-down-travel 1.05s both; }
 @keyframes la-banknote-arrow-down-travel {
   0%, 12% { opacity: 0; transform: translateY(-20px); animation-timing-function: steps(1, end); }
   13% { opacity: 1; transform: translateY(-20px); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
@@ -58,13 +58,11 @@ export function BanknoteArrowDownIcon({ size = 24, animate, className, ...props 
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-26" width="52" height="64">
-          <rect x="-14" y="-26" width="52" height="64" fill="white" />
-          <rect x=".6" y="4.6" width="22.8" height="14.8" rx="3.2" fill="black" />
-          <rect x="-14" y="4.6" width="16" height="26" fill="black" />
-        </mask>
+        <clipPath id={`${uid}-stack`}>
+          <path clipRule="evenodd" d="M-14-26h52v64h-52zM4 4.5h16a3.5 3.5 0 0 1 3.5 3.5v8a3.5 3.5 0 0 1-3.5 3.5H4a3.5 3.5 0 0 1-3.5-3.5V8A3.5 3.5 0 0 1 4 4.5z" />
+        </clipPath>
       </defs>
-      <g mask={`url(#${uid}-stack)`}>
+      <g clipPath={`url(#${uid}-stack)`}>
         <rect className="la-banknote-arrow-down__fx-bill-1" width="20" height="12" x="2" y="6" rx="2" />
         <circle className="la-banknote-arrow-down__fx-bill-1" cx="12" cy="12" r="2" />
         <path className="la-banknote-arrow-down__fx-bill-1" d="M6 12h.01M18 12h.01" />
