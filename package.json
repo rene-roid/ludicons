@@ -11,7 +11,8 @@
     "status": "bun scripts/status.mjs",
     "check": "bun scripts/check-icons.mjs",
     "filmstrip": "bun scripts/filmstrip.tsx",
-    "audit-ends": "bun scripts/audit-ends.tsx"
+    "audit-ends": "bun scripts/audit-ends.tsx",
+    "audit": "bun scripts/audit-motion.tsx"
   },
   "dependencies": {
     "react": "^19.3.1",
