@@ -43,11 +43,11 @@ body {
 a { color: inherit; text-underline-offset: 3px; }
 
 /* ---------- Header: hero that collapses into a navbar ----------
-   --p goes 0 (hero) -> 1 (navbar). useCollapsedHeader() flips data-collapsed past a scroll threshold
+   --p goes 0 (hero) -> 1 (navbar). useCollapsedHeader() flips data-collapsed from the scroll direction
    and the registered --p transitions on its own, driving every interpolated value below. */
 :root[data-collapsed='true'] { --p: 1; }
 :root {
-  transition: --p .75s cubic-bezier(.65, 0, .35, 1);
+  transition: --p .28s cubic-bezier(.2, .8, .2, 1);
   --h-full: 340px;
   --h-min: 68px;
   --fs-full: 64px;
@@ -84,11 +84,11 @@ a { color: inherit; text-underline-offset: 3px; }
   overflow: hidden;
 }
 .top__bg {
+  /* opaque as a hero so the grid never shows through the title mid-morph; frosted as a navbar */
   position: absolute; inset: 0;
-  opacity: var(--p);
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  background: color-mix(in srgb, var(--bg) calc(100% - var(--p) * 18%), transparent);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) calc(var(--p) * 100%), transparent);
 }
 .top__glow {
   position: absolute; inset: -30% -10% auto; height: 120%;

@@ -9,22 +9,29 @@ const icons = data.icons as { name: string; tags: string[]; nodes: IconNode }[]
 const animatedCount = icons.filter((i) => animatedIcons[i.name]).length
 
 /**
- * Toggles the hero <-> navbar state once the page passes a scroll threshold. The morph itself is a CSS
- * transition on the registered --p property, so it always plays through smoothly on its own.
- * Hysteresis (collapse past 40px, expand under 8px) keeps it from flickering around the threshold.
+ * Toggles hero <-> navbar from the scroll *direction*, so it reacts before you get anywhere:
+ * the first bit of downward scroll collapses it, and scrolling up expands it a little before the top
+ * (EXPAND_BELOW), so the hero is already open when you arrive. The morph itself is a short CSS
+ * transition on the registered --p property.
  */
+const EXPAND_BELOW = 120
+
 function useCollapsedHeader() {
   useEffect(() => {
     const root = document.documentElement
-    let collapsed = window.scrollY > 40
+    let lastY = window.scrollY
+    let collapsed = lastY > 0
     root.dataset.collapsed = String(collapsed)
 
     const onScroll = () => {
       const y = window.scrollY
-      if (!collapsed && y > 40) collapsed = true
-      else if (collapsed && y < 8) collapsed = false
-      else return
-      root.dataset.collapsed = String(collapsed)
+      const down = y > lastY
+      lastY = y
+      const next = y <= 0 ? false : down ? true : y < EXPAND_BELOW ? false : collapsed
+      if (next !== collapsed) {
+        collapsed = next
+        root.dataset.collapsed = String(collapsed)
+      }
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -104,8 +111,8 @@ export function App() {
   return (
     <>
       <header className="top" id="top">
-        <div className="top__glow" aria-hidden="true" />
         <div className="top__bg" aria-hidden="true" />
+        <div className="top__glow" aria-hidden="true" />
         <div className="top__progress" aria-hidden="true" style={{ width: `${Math.max(pct, 0.6)}%` }} />
 
         <Logo />
