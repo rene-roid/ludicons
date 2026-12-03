@@ -6,58 +6,49 @@ export interface BalloonIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Let go before it was tied: the balloon swells a hair, then the air rushes out of the neck in two farts
-// and it sputters about, shrinking, while the string whips. It hangs limp a beat, then is blown back up in
-// three big breaths, the last one stretching it past its size, and it wobbles into shape.
+// Caught by a gust: a puff of wind streaks in from the left, the balloon dips into it, then is blown over
+// on its string (pivoting where the string is held), swings back past upright and bobs to rest. The balloon
+// lags behind its string, tilting about the knot, so it reads as light and floaty.
 const css = `
-.la-balloon .la-balloon__body, .la-balloon .la-balloon__string { transform-box: view-box; transform-origin: 12px 16px; }
-.la-balloon .la-balloon__fx-puff { opacity: 0; }
-.la-balloon:hover .la-balloon__body, .la-balloon.la-on .la-balloon__body { animation: la-balloon-sputter 1.2s both; }
-.la-balloon:hover .la-balloon__string, .la-balloon.la-on .la-balloon__string { animation: la-balloon-whip 1.2s both; }
-.la-balloon:hover .la-balloon__fx-puff-1, .la-balloon.la-on .la-balloon__fx-puff-1 { animation: la-balloon-puff-1 1.2s ease-out both; }
-.la-balloon:hover .la-balloon__fx-puff-2, .la-balloon.la-on .la-balloon__fx-puff-2 { animation: la-balloon-puff-2 1.2s ease-out both; }
-@keyframes la-balloon-sputter {
+.la-balloon .la-balloon__whole { transform-box: view-box; transform-origin: 17px 22px; }
+.la-balloon .la-balloon__body { transform-box: view-box; transform-origin: 12px 16px; }
+.la-balloon .la-balloon__fx-gust-1, .la-balloon .la-balloon__fx-gust-2 { opacity: 0; }
+.la-balloon:hover .la-balloon__whole, .la-balloon.la-on .la-balloon__whole { animation: la-balloon-sway 1.2s both; }
+.la-balloon:hover .la-balloon__body, .la-balloon.la-on .la-balloon__body { animation: la-balloon-lag 1.2s both; }
+.la-balloon:hover .la-balloon__fx-gust-1, .la-balloon.la-on .la-balloon__fx-gust-1 { animation: la-balloon-gust-1 1.2s ease-out both; }
+.la-balloon:hover .la-balloon__fx-gust-2, .la-balloon.la-on .la-balloon__fx-gust-2 { animation: la-balloon-gust-2 1.2s ease-out both; }
+@keyframes la-balloon-sway {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  7% { transform: scale(1.04); animation-timing-function: ease-in; }
-  11% { transform: rotate(10deg) scale(.9); animation-timing-function: ease-in-out; }
-  15% { transform: rotate(-12deg) scale(.81); animation-timing-function: ease-in-out; }
-  19% { transform: rotate(10deg) scale(.74); animation-timing-function: ease-in-out; }
-  23% { transform: rotate(-8deg) scale(.69); animation-timing-function: ease-in-out; }
-  27% { transform: rotate(5deg) scale(.66); animation-timing-function: ease-out; }
-  31%, 37% { transform: rotate(3deg) scale(.64); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44% { transform: scale(.8); animation-timing-function: ease-in-out; }
-  48%, 52% { transform: scale(.77); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59% { transform: scale(.93); animation-timing-function: ease-in-out; }
-  63%, 66% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74% { transform: scale(1.07, 1.04); animation-timing-function: ease-in-out; }
-  81% { transform: scale(.97, 1); animation-timing-function: ease-in-out; }
-  88% { transform: scale(1.02, .99); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
+  12% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
+  28% { transform: rotate(13deg); animation-timing-function: ease-in-out; }
+  46% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
+  62% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
+  76% { transform: rotate(-2.5deg); animation-timing-function: ease-in-out; }
+  88% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
 }
-
-@keyframes la-balloon-whip {
-  0%, 7% { transform: none; animation-timing-function: ease-in-out; }
-  11% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  15% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  19% { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
-  23% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  27% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  31%, 100% { transform: none; }
+@keyframes la-balloon-lag {
+  0%, 12% { transform: none; animation-timing-function: ease-in-out; }
+  20% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
+  36% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
+  52% { transform: rotate(-6deg); animation-timing-function: ease-in-out; }
+  68% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
+  82% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: none; }
 }
-
-@keyframes la-balloon-puff-1 {
-  0%, 8% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  10% { opacity: 1; }
-  16% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  26%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+@keyframes la-balloon-gust-1 {
+  0%, 4% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; transform: none; }
+  7% { opacity: 1; }
+  16% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateX(.6px); }
+  28%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; transform: translateX(1.4px); }
 }
-@keyframes la-balloon-puff-2 {
-  0%, 14% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  16% { opacity: 1; }
-  22% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  33%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+@keyframes la-balloon-gust-2 {
+  0%, 8% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; transform: none; }
+  11% { opacity: 1; }
+  20% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateX(.6px); }
+  32%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; transform: translateX(1.4px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-balloon .la-balloon__body, .la-balloon .la-balloon__string, .la-balloon .la-balloon__fx-puff-1, .la-balloon .la-balloon__fx-puff-2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-balloon .la-balloon__whole, .la-balloon .la-balloon__body, .la-balloon .la-balloon__fx-gust-1, .la-balloon .la-balloon__fx-gust-2 { animation: none !important; } }
 `
 
 export function BalloonIcon({ size = 24, animate, className, ...props }: BalloonIconProps) {
@@ -76,13 +67,15 @@ export function BalloonIcon({ size = 24, animate, className, ...props }: Balloon
       {...props}
     >
       <style>{css}</style>
-      <path className="la-balloon__string" d="M12 16v1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v1" />
-      <g className="la-balloon__body">
-        <path d="M18 8c0 4-3.5 8-6 8s-6-4-6-8a6 6 0 0 1 12 0" />
-        <path d="M12 6a2 2 0 0 1 2 2" />
+      <g className="la-balloon__whole">
+        <path d="M12 16v1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v1" />
+        <g className="la-balloon__body">
+          <path d="M18 8c0 4-3.5 8-6 8s-6-4-6-8a6 6 0 0 1 12 0" />
+          <path d="M12 6a2 2 0 0 1 2 2" />
+        </g>
       </g>
-      <path className="la-balloon__fx-puff la-balloon__fx-puff-1" pathLength={1} strokeWidth={1.5} d="M10.5 17.3c-.6.6-1.5.5-2.1 1.3" />
-      <path className="la-balloon__fx-puff la-balloon__fx-puff-2" pathLength={1} strokeWidth={1.5} d="M10.6 19.4c-.6.5-1.4.3-2 1.1" />
+      <path className="la-balloon__fx-gust-1" pathLength={1} strokeWidth={1.5} d="M1.2 11.5h2.3c.8 0 1.2-.5 1.2-1.1" />
+      <path className="la-balloon__fx-gust-2" pathLength={1} strokeWidth={1.5} d="M1.2 15h2.6" />
     </svg>
   )
 }

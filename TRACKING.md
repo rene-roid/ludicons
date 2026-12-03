@@ -223,14 +223,14 @@ alphabetical order lucide.dev/icons lists them.
 | 143 | `badge-swiss-franc` | `badge-swiss-franc.tsx` | seal stamp; then the franc sign spins like a coin on the spot | ✅ done |
 | 144 | `badge-turkish-lira` | `badge-turkish-lira.tsx` | seal stamp; then the lira sign spins like a coin on the spot | ✅ done |
 | 145 | `badge-x` | `badge-x.tsx` | seal stamp; "no!": the X stays on, rears back with a twist as the badge is lifted, is slammed flat with it, then shakes its head hard side to side, dying away | ✅ done |
-| 146 | `baggage-claim` | `baggage-claim.tsx` | loading the trolley: the case is hoisted onto one corner, dropped flat with a thud, the frame sinks onto the squashed wheels and the telescoping handle plunges into the case (masked) and springs back | ✅ done |
-| 147 | `balcony` | `balcony.tsx` | fresh air: the French doors are rattled, flung open so they bang off the walls and bounce, left open a beat, then blow shut with a slam that shakes the balcony (door-seam stand-ins) | ✅ done |
+| 146 | `baggage-claim` | `baggage-claim.tsx` | loading the trolley: the case is hoisted onto one corner, hangs a beat, and is dropped flat with a thud; it squashes, the frame sinks onto the squashed wheels and the impact rolls the trolley forward before it rocks back | ✅ done |
+| 147 | `balcony` | `balcony.tsx` | fresh air: the French doors are rattled, flung wide so they bang against the walls and bounce, a curtain billows in the open doorway (seen only through a mask that follows the doors), then the doors slam shut on it and the balcony shakes | ✅ done |
 | 148 | `ball-wave` | `ball-wave.tsx` | beach ball: pushed under the water (a wave-shaped mask hides what is submerged) and held, let go so it shoots up spinning and splashes to both sides, drops back with a squash and bobs on the swell | ✅ done |
-| 149 | `balloon` | `balloon.tsx` | let go before it was tied: swells a hair, farts its air out in two puffs while sputtering about and shrinking, hangs limp, then is blown back up in three breaths, the last past its size, and wobbles into shape | ✅ done |
-| 150 | `ban` | `ban.tsx` | deadbolt: the bar is slid back out through the ring, straining, then shot home so hard it pokes through the far side; the ring buckles along the bolt and wobbles round | ✅ done |
-| 151 | `banana` | `banana.tsx` | banana-peel gag: it flinches, is stomped flat, squirts out spinning a full turn, lands with a squash and skids to and fro | ✅ done |
-| 152 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down so it squashes and the holes splay, then a thumb rubs it in (skew) until it sticks | ✅ done |
-| 153 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | roly-poly toy: flicked on the head, it rolls far over on its round belly (translate = radius × angle), swings back past upright and rocks to a stop, the crossbar flailing a beat behind | ✅ done |
+| 149 | `balloon` | `balloon.tsx` | caught by a gust: wind streaks in from the left, the balloon dips into it, is blown over on its string (pivoting where the string is held) with the balloon lagging about its knot, swings back past upright and bobs to rest | ✅ done |
+| 150 | `ban` | `ban.tsx` | not allowed: the bar is hauled up to stand upright in the ring, held there trembling, then slammed down across it; it bounces on its pivot and the ring shudders along the bar | ✅ done |
+| 151 | `banana` | `banana.tsx` | peeled: the peel is zipped back up so it's a whole banana, then yanked open in one pull; the flaps unroll from where they part, flop down past their place and bounce, and the fruit jolts from the tug | ✅ done |
+| 152 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), then slapped back down so it squashes flat and the pad's holes splay apart, and it settles stuck | ✅ done |
+| 153 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | written by hand, like armenian-dram: the bar is rubbed out, the pen rewinds the sign to its top curl, writes it again down the stem and round into the curl, strikes the bar across, then the sign pops like a coin landing | ✅ done |
 
 ## Conventions for an animated icon file
 

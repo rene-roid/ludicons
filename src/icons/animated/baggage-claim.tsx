@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BaggageClaimIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,14 +7,14 @@ export interface BaggageClaimIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 }
 
 // Loading the trolley: the suitcase is hoisted up onto one corner, hangs there a beat, and is dropped
-// flat with a thud. It squashes, the frame sinks onto the squashed wheels, and the telescoping handle keeps
-// going, plunges into the case and springs back up.
+// flat with a thud. It squashes, the frame sinks onto the squashed wheels, and the impact rolls the whole
+// trolley forward a little before it rocks back.
 const css = `
 .la-baggage-claim .la-baggage-claim__case { transform-box: view-box; transform-origin: 8px 14px; }
 .la-baggage-claim .la-baggage-claim__frame { transform-box: view-box; transform-origin: 12px 18px; }
 .la-baggage-claim .la-baggage-claim__wheel { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-baggage-claim:hover .la-baggage-claim__case, .la-baggage-claim.la-on .la-baggage-claim__case { animation: la-baggage-claim-drop 1s both; }
-.la-baggage-claim:hover .la-baggage-claim__handle, .la-baggage-claim.la-on .la-baggage-claim__handle { animation: la-baggage-claim-plunge 1s both; }
+.la-baggage-claim:hover .la-baggage-claim__roll, .la-baggage-claim.la-on .la-baggage-claim__roll { animation: la-baggage-claim-roll 1s both; }
 .la-baggage-claim:hover .la-baggage-claim__frame, .la-baggage-claim.la-on .la-baggage-claim__frame { animation: la-baggage-claim-sink 1s both; }
 .la-baggage-claim:hover .la-baggage-claim__wheel, .la-baggage-claim.la-on .la-baggage-claim__wheel { animation: la-baggage-claim-squash 1s both; }
 @keyframes la-baggage-claim-drop {
@@ -26,13 +26,12 @@ const css = `
   56% { transform: scale(1.01, .98); animation-timing-function: ease-in-out; }
   64%, 100% { transform: none; }
 }
-@keyframes la-baggage-claim-plunge {
+@keyframes la-baggage-claim-roll {
   0%, 33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { transform: translateY(2.2px); animation-timing-function: ease-in-out; }
-  51% { transform: translateY(-.5px); animation-timing-function: ease-in-out; }
-  60% { transform: translateY(.4px); animation-timing-function: ease-in-out; }
-  68% { transform: translateY(-.1px); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  41% { transform: translateX(.9px); animation-timing-function: ease-in-out; }
+  50% { transform: translateX(-.35px); animation-timing-function: ease-in-out; }
+  58% { transform: translateX(.12px); animation-timing-function: ease-in-out; }
+  66%, 100% { transform: none; }
 }
 @keyframes la-baggage-claim-sink {
   0%, 33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -48,12 +47,10 @@ const css = `
   54% { transform: scale(1.02, .98); animation-timing-function: ease-in-out; }
   61%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-baggage-claim .la-baggage-claim__case, .la-baggage-claim .la-baggage-claim__handle, .la-baggage-claim .la-baggage-claim__frame, .la-baggage-claim .la-baggage-claim__wheel { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-baggage-claim .la-baggage-claim__roll, .la-baggage-claim .la-baggage-claim__case, .la-baggage-claim .la-baggage-claim__frame, .la-baggage-claim .la-baggage-claim__wheel { animation: none !important; } }
 `
 
 export function BaggageClaimIcon({ size = 24, animate, className, ...props }: BaggageClaimIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const handleId = `la-baggage-claim-handle-${uid}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,19 +66,14 @@ export function BaggageClaimIcon({ size = 24, animate, className, ...props }: Ba
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={handleId} maskUnits="userSpaceOnUse" x="0" y="-4" width="24" height="18">
-          <rect x="0" y="-4" width="24" height="18" fill="#fff" stroke="none" />
-        </mask>
-      </defs>
-      <path className="la-baggage-claim__frame" d="M22 18H6a2 2 0 0 1-2-2V7a2 2 0 0 0-2-2" />
-      <circle className="la-baggage-claim__wheel" cx="18" cy="20" r="2" />
-      <circle className="la-baggage-claim__wheel" cx="9" cy="20" r="2" />
-      <g className="la-baggage-claim__case">
-        <g mask={`url(#${handleId})`}>
-          <path className="la-baggage-claim__handle" d="M17 14V4a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v10" />
+      <g className="la-baggage-claim__roll">
+        <path className="la-baggage-claim__frame" d="M22 18H6a2 2 0 0 1-2-2V7a2 2 0 0 0-2-2" />
+        <circle className="la-baggage-claim__wheel" cx="18" cy="20" r="2" />
+        <circle className="la-baggage-claim__wheel" cx="9" cy="20" r="2" />
+        <g className="la-baggage-claim__case">
+          <path d="M17 14V4a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v10" />
+          <rect width="13" height="8" x="8" y="6" rx="1" />
         </g>
-        <rect width="13" height="8" x="8" y="6" rx="1" />
       </g>
     </svg>
   )

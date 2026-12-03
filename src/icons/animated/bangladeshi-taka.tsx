@@ -6,36 +6,32 @@ export interface BangladeshiTakaIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Roly-poly toy: the taka stands on its round belly like a weighted toy. Flicked on the head, it rolls far
-// over on its bottom, swings back past upright and rocks to a stop, the crossbar flailing a beat behind like
-// arms. It rolls (translates by radius × angle) instead of pivoting, so the belly stays on the floor.
+// Written by hand, like armenian-dram: the pen rubs out the bar, rewinds the sign back up to its top curl,
+// writes it again down the stem and round into the curl, strikes the bar across, then the sign pops like a
+// coin landing on the counter. The curl stays as a stub while rewound, so the frame is never empty.
 const css = `
-.la-bangladeshi-taka .la-bangladeshi-taka__toy { transform-box: view-box; transform-origin: 14px 17px; }
-.la-bangladeshi-taka .la-bangladeshi-taka__bar { transform-box: view-box; transform-origin: 10px 9px; }
-.la-bangladeshi-taka:hover .la-bangladeshi-taka__toy, .la-bangladeshi-taka.la-on .la-bangladeshi-taka__toy { animation: la-bangladeshi-taka-rock 1.2s both; }
-.la-bangladeshi-taka:hover .la-bangladeshi-taka__bar, .la-bangladeshi-taka.la-on .la-bangladeshi-taka__bar { animation: la-bangladeshi-taka-flail 1.2s both; }
-@keyframes la-bangladeshi-taka-rock {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  10% { transform: translateX(-.35px) rotate(-4deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { transform: translateX(1.75px) rotate(20deg); animation-timing-function: ease-in-out; }
-  42% { transform: translateX(-1.31px) rotate(-15deg); animation-timing-function: ease-in-out; }
-  57% { transform: translateX(.87px) rotate(10deg); animation-timing-function: ease-in-out; }
-  70% { transform: translateX(-.52px) rotate(-6deg); animation-timing-function: ease-in-out; }
-  81% { transform: translateX(.26px) rotate(3deg); animation-timing-function: ease-in-out; }
-  90% { transform: translateX(-.09px) rotate(-1deg); animation-timing-function: ease-in-out; }
+.la-bangladeshi-taka .la-bangladeshi-taka__sign { transform-box: view-box; transform-origin: 12px 21px; }
+.la-bangladeshi-taka:hover .la-bangladeshi-taka__stroke, .la-bangladeshi-taka.la-on .la-bangladeshi-taka__stroke { animation: la-bangladeshi-taka-write 1.25s both; }
+.la-bangladeshi-taka:hover .la-bangladeshi-taka__bar, .la-bangladeshi-taka.la-on .la-bangladeshi-taka__bar { animation: la-bangladeshi-taka-strike 1.25s both; }
+.la-bangladeshi-taka:hover .la-bangladeshi-taka__sign, .la-bangladeshi-taka.la-on .la-bangladeshi-taka__sign { animation: la-bangladeshi-taka-ching 1.25s both; }
+@keyframes la-bangladeshi-taka-write {
+  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  20%, 23% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .78; animation-timing-function: ease-in-out; }
+  52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-bangladeshi-taka-strike {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  9%, 61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-out; }
+  70%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-bangladeshi-taka-ching {
+  0%, 70% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  79% { transform: translateY(-.4px) scale(1.07) rotate(-7deg); animation-timing-function: ease-in-out; }
+  87% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
+  94% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
-@keyframes la-bangladeshi-taka-flail {
-  0%, 10% { transform: none; animation-timing-function: ease-in-out; }
-  17% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
-  31% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
-  47% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  61% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  74% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  85% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-bangladeshi-taka .la-bangladeshi-taka__toy, .la-bangladeshi-taka .la-bangladeshi-taka__bar { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bangladeshi-taka .la-bangladeshi-taka__sign, .la-bangladeshi-taka .la-bangladeshi-taka__stroke, .la-bangladeshi-taka .la-bangladeshi-taka__bar { animation: none !important; } }
 `
 
 export function BangladeshiTakaIcon({ size = 24, animate, className, ...props }: BangladeshiTakaIconProps) {
@@ -54,9 +50,9 @@ export function BangladeshiTakaIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bangladeshi-taka__toy">
-        <path d="M6 5a2 2 0 0 1 4 0v12a4 4 0 0 0 8 0 2 2 0 0 0-4 0" />
-        <path className="la-bangladeshi-taka__bar" d="M6 9h12" />
+      <g className="la-bangladeshi-taka__sign">
+        <path className="la-bangladeshi-taka__stroke" pathLength={1} d="M6 5a2 2 0 0 1 4 0v12a4 4 0 0 0 8 0 2 2 0 0 0-4 0" />
+        <path className="la-bangladeshi-taka__bar" pathLength={1} d="M6 9h12" />
       </g>
     </svg>
   )

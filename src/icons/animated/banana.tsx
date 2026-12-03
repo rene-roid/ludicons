@@ -6,37 +6,34 @@ export interface BananaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The banana-peel gag: it flinches, is stomped flat, squirts out from under the foot spinning a full turn,
-// lands with a squash and skids to and fro before it comes to rest.
+// Peeled: the peel is zipped back up around the fruit (both flaps shrink toward the point where they part
+// and fade out as short stubs, never a dot), the fruit stands up straight, then the peel is yanked open in one pull: the flaps unroll out
+// from that point, flop down past where they hang and bounce, and the fruit jolts from the tug.
+// The path's midpoint by length is the junction (14, 15), so a centred dash closes and opens it from there.
 const css = `
-.la-banana .la-banana__squash { transform-box: view-box; transform-origin: 12px 22px; }
-.la-banana .la-banana__spin { transform-box: view-box; transform-origin: 12px 12.5px; }
-.la-banana:hover .la-banana__squash, .la-banana.la-on .la-banana__squash { animation: la-banana-stomp 1.2s both; }
-.la-banana:hover .la-banana__spin, .la-banana.la-on .la-banana__spin { animation: la-banana-slip 1.2s both; }
-@keyframes la-banana-stomp {
+.la-banana .la-banana__fruit { transform-box: view-box; transform-origin: 12px 22px; }
+.la-banana .la-banana__peel { transform-box: view-box; transform-origin: 14px 15px; }
+.la-banana:hover .la-banana__fruit, .la-banana.la-on .la-banana__fruit { animation: la-banana-tug 1.1s both; }
+.la-banana:hover .la-banana__peel, .la-banana.la-on .la-banana__peel { animation: la-banana-peel 1.1s both; }
+@keyframes la-banana-peel {
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in-out; }
+  20% { opacity: 1; stroke-dasharray: .3 2; stroke-dashoffset: -.35; transform: none; animation-timing-function: linear; }
+  24%, 36% { opacity: 0; stroke-dasharray: .24 2; stroke-dashoffset: -.38; transform: none; animation-timing-function: linear; }
+  38% { opacity: 1; stroke-dasharray: .36 2; stroke-dashoffset: -.32; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
+  55% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scale(1.06, 1.14); animation-timing-function: ease-in-out; }
+  63% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scale(.98, .93); animation-timing-function: ease-in-out; }
+  71% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scale(1.01, 1.03); animation-timing-function: ease-in-out; }
+  79%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
+}
+@keyframes la-banana-tug {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  8% { transform: scale(.98, 1.04); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  14%, 20% { transform: scale(1.03, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: scale(.97, 1.03); animation-timing-function: ease-in-out; }
-  36%, 52% { transform: none; animation-timing-function: ease-out; }
-  57% { transform: scale(1.03, .9); animation-timing-function: ease-in-out; }
-  64% { transform: scale(.99, 1.03); animation-timing-function: ease-in-out; }
-  71%, 100% { transform: none; }
+  28%, 37% { transform: scale(.97, 1.03); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43% { transform: scale(1.04, .92); animation-timing-function: ease-in-out; }
+  51% { transform: scale(.98, 1.02); animation-timing-function: ease-in-out; }
+  59%, 100% { transform: none; }
 }
-
-@keyframes la-banana-slip {
-  0%, 19% { transform: none; animation-timing-function: ease-out; }
-  22% { transform: translate(-.3px, -.1px) rotate(-12deg) scale(.86); animation-timing-function: linear; }
-  27% { transform: translate(-.8px, -.4px) rotate(-90deg) scale(.86); animation-timing-function: linear; }
-  41% { transform: translate(.4px, -.2px) rotate(-290deg) scale(.86); animation-timing-function: ease-out; }
-  52% { transform: translate(1.2px, 0) rotate(-362deg) scale(.95); animation-timing-function: ease-in-out; }
-  58% { transform: translate(1.5px, 0) rotate(-358deg); animation-timing-function: ease-in-out; }
-  70% { transform: translate(-.5px, 0) rotate(-361deg); animation-timing-function: ease-in-out; }
-  80% { transform: translate(.2px, 0) rotate(-360deg); animation-timing-function: ease-in-out; }
-  88% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  89%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-banana .la-banana__squash, .la-banana .la-banana__spin { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-banana .la-banana__fruit, .la-banana .la-banana__peel { animation: none !important; } }
 `
 
 export function BananaIcon({ size = 24, animate, className, ...props }: BananaIconProps) {
@@ -55,11 +52,9 @@ export function BananaIcon({ size = 24, animate, className, ...props }: BananaIc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-banana__squash">
-        <g className="la-banana__spin">
-          <path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5" />
-          <path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11" />
-        </g>
+      <g className="la-banana__fruit">
+        <path className="la-banana__peel" pathLength={1} d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5" />
+        <path d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11" />
       </g>
     </svg>
   )
