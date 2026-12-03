@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "dev": "bunx --bun vite",
     "build": "tsc --noEmit && bunx --bun vite build",
     "preview": "bunx --bun vite preview",

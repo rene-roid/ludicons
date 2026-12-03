@@ -1,5 +1,6 @@
 // Builds the animated SVGs the README shows (assets/readme/*.svg) and refreshes the progress numbers in
-// README.md, counting only icons that are committed (run it after committing a batch). Every animated icon is rendered in headless Chromium, its CSS animations are read back with
+// README.md. Runs by itself from the pre-commit hook (.githooks/pre-commit) on any commit that touches an
+// icon, so it counts icons in git's index (committed or staged) and never untracked work in progress. Every animated icon is rendered in headless Chromium, its CSS animations are read back with
 // the Web Animations API, and each one is rewritten as an infinite loop (action, then a rest on the
 // static icon), so the icons keep playing inside a plain <img> on GitHub, where nothing can be hovered.
 //
@@ -22,7 +23,7 @@ const { version, icons } = JSON.parse(readFileSync(join(root, 'src/generated/ico
   icons: { name: string }[]
 }
 const allNames = icons.map((i) => i.name)
-// only committed icons, so work in progress in the tree never lands in the README
+// icons in git's index (committed or being committed), so untracked work in progress never lands in the README
 const committed = Bun.spawnSync(['git', 'ls-files', 'src/icons/animated'], { cwd: root }).stdout.toString()
 const done = committed
   .split('\n')

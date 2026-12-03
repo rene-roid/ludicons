@@ -66,8 +66,8 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
 9. **Build:** `bun run build` must pass.
 10. **Track:** add a batch table to `TRACKING.md` (`# | icon | file | one-line animation | status`) and
    update the batch heading count. `bun run status` must agree.
-11. **Commit** with a descriptive message, then run `bun run readme` (it only counts committed icons)
-   and commit the refreshed README cards and numbers too. Push. The user's global rules forbid any attribution or
+11. **Commit** with a descriptive message and push. A pre-commit hook refreshes the README's animated
+   cards and numbers and adds them to the commit, so don't run `bun run readme` by hand. The user's global rules forbid any attribution or
    co-author lines. The dev server (`bun run dev`) hot-reloads, so the user can check it on the site.
 
 ## Design rules

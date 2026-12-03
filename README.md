@@ -140,7 +140,7 @@ bun run build        # production build -> dist/
 | `bun run audit-ends` | Zooms into the last 120ms of each animation |
 | `bun run lint-anim` | Lints the animation CSS |
 | `bun run critique-sheet` | Contact sheet for reviewing a batch |
-| `bun run readme` | Regenerates the animated README cards in `assets/readme/` and the numbers above |
+| `bun run readme` | Regenerates the animated README cards in `assets/readme/` and the numbers above (runs by itself on commit) |
 | `bun run sync-icons` | Re-vendors the base icons from `lucide-static` |
 
 ## 🤝 Contributing
@@ -152,7 +152,7 @@ at 24px, never clip at the frame edge, and return seamlessly to the static icon.
 2. Read the playbook in [`.claude/skills/animate-lucide-icon`](.claude/skills/animate-lucide-icon/SKILL.md),
    which covers brainstorming, the file template, and a cookbook of motion patterns.
 3. Gate it with `bun run check <name>` and look at it with `bun run filmstrip <name>`.
-4. Log it in [TRACKING.md](TRACKING.md) and run `bun run readme` so the progress card picks it up.
+4. Log it in [TRACKING.md](TRACKING.md) and commit. A pre-commit hook refreshes the progress card for you.
 
 ## 📄 License
 
