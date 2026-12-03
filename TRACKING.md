@@ -93,7 +93,7 @@ alphabetical order lucide.dev/icons lists them.
 | 50 | `app-window-minus` | `app-window-minus.tsx` | minus appears, window minimises toward it and springs back | ✅ done |
 | 51 | `app-window-plus` | `app-window-plus.tsx` | plus spins in, window grows from its top-left corner | ✅ done |
 | 52 | `app-window-x` | `app-window-x.tsx` | x is crossed out, window shakes as it closes | ✅ done |
-| 53 | `apple` | `apple.tsx` | chomp, chomp: two bites are taken out of the right side, apple recoils, stem shivers (bite holds while hovered) | ✅ done |
+| 53 | `apple` | `apple.tsx` | chomp, chomp: two bites are taken out of the right side, apple recoils, stem shivers, then the bites slide back out and the edge refills | ✅ done |
 
 **Reworked in this batch** (motion used to leave the 24×24 frame and got clipped, and the designs were too samey):
 

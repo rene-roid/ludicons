@@ -57,10 +57,11 @@ the object, read clearly at 24px, and end exactly on the original icon.
 - **Timing:** total .4–1.1s. Use a spring (`cubic-bezier(.34,1.56,.64,1)`) for things settling into
   place, `ease-in-out` for oscillation, `ease-out` for draws, and a fast `ease-in` for strikes.
   Stagger related parts by 35–200ms.
-- **Plays once per hover** (entry animation), with no infinite loops. It ends exactly at rest, with
-  one exception: a *meaningful end state* may hold while hovered (apple's bite stays bitten) and drops
-  back to the original when hover ends. The website plays every animation to its end even if the mouse
-  leaves early (`usePlayThroughHover` in `src/App.tsx`), so don't design around being cut off.
+- **One play, ending exactly at rest**, with no infinite loops in the icon itself. The website loops
+  it while hovered (and on mobile while autoplay is on): play, wait for the end, rest 1s, play again
+  (`useAnimationLoop` in `src/App.tsx`). So never hold an end state: anything that changed must ease
+  back before the last frame (apple's bites slide back out and the edge refills), or the loop snaps it
+  away abruptly. A play is never cut short when the mouse leaves, so don't design around that.
 - **Stay inside the 24×24 frame.** The svg clips at the viewBox, and motion that leaves it looks
   broken on the site. Before writing any translate, compute each part's extremes (geometry ± stroke
   width 1) and keep them within 0–24. Small boxes have room; full-height parts have almost none, so

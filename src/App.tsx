@@ -6,62 +6,70 @@ import { animatedIcons } from './icons/animated'
 type Filter = 'all' | 'animated' | 'todo'
 
 const icons = data.icons as { name: string; tags: string[]; nodes: IconNode }[]
+const MOBILE_QUERY = '(max-width: 900px), (hover: none)'
 const animatedCount = icons.filter((i) => animatedIcons[i.name]).length
 
+const REST_MS = 1000
+
+const finiteAnimations = (el: Element | null) =>
+  (el?.getAnimations({ subtree: true }) ?? []).filter(
+    (a) => a.effect?.getComputedTiming().iterations !== Infinity,
+  )
+
 /**
- * Toggles hero <-> navbar from the scroll *direction*, so it reacts before you get anywhere:
- * the first bit of downward scroll collapses it, and scrolling up expands it a little before the top
- * (EXPAND_BELOW), so the hero is already open when you arrive. The morph itself is a short CSS
- * transition on the registered --p property.
+ * Loops an icon's entry animation while `active`: play, wait for it to end, rest REST_MS, play again.
+ * Turning it off never cuts a play short; the current one finishes first. Infinite animations
+ * (like the rainbow border) are ignored.
  */
-const EXPAND_BELOW = 120
+function useAnimationLoop<T extends HTMLElement>(active: boolean) {
+  const ref = useRef<T>(null)
+  const [on, setOn] = useState(false)
+  const activeRef = useRef(active)
+  const mounted = useRef(false)
+  const looping = useRef(false)
+  activeRef.current = active
 
-function useCollapsedHeader() {
   useEffect(() => {
-    const root = document.documentElement
-    let lastY = window.scrollY
-    let collapsed = lastY > 0
-    root.dataset.collapsed = String(collapsed)
-
-    const onScroll = () => {
-      const y = window.scrollY
-      const down = y > lastY
-      lastY = y
-      const next = y <= 0 ? false : down ? true : y < EXPAND_BELOW ? false : collapsed
-      if (next !== collapsed) {
-        collapsed = next
-        root.dataset.collapsed = String(collapsed)
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    mounted.current = true
+    return () => void (mounted.current = false)
   }, [])
+
+  useEffect(() => {
+    if (!active || looping.current) return
+    looping.current = true
+    const loop = async () => {
+      const keepGoing = () => activeRef.current && mounted.current
+      while (keepGoing()) {
+        setOn(true)
+        // two frames: React commits the class, then the browser creates the CSS animations
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+        await Promise.all(finiteAnimations(ref.current).map((a) => a.finished.catch(() => undefined)))
+        setOn(false)
+        if (!keepGoing()) break
+        await new Promise((r) => setTimeout(r, REST_MS))
+      }
+      looping.current = false
+    }
+    loop()
+  }, [active])
+
+  return { ref, animate: on }
 }
 
-/**
- * Hover state for an animated icon that never cuts an animation short: leaving starts no new
- * animation, but the current one plays to the end before `animate` drops back to false.
- * Infinite animations (like the rainbow border) are ignored.
- */
-function usePlayThroughHover<T extends HTMLElement>() {
-  const ref = useRef<T>(null)
-  const inside = useRef(false)
-  const [animate, setAnimate] = useState(false)
+function useHover() {
+  const [hover, setHover] = useState(false)
+  return { hover, handlers: { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false) } }
+}
 
-  const onMouseEnter = () => {
-    inside.current = true
-    setAnimate(true)
-  }
-  const onMouseLeave = () => {
-    inside.current = false
-    const running = (ref.current?.getAnimations({ subtree: true }) ?? []).filter(
-      (a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity,
-    )
-    Promise.all(running.map((a) => a.finished.catch(() => undefined))).then(() => {
-      if (!inside.current) setAnimate(false)
-    })
-  }
-  return { ref, animate, handlers: { onMouseEnter, onMouseLeave } }
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setMatches(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [query])
+  return matches
 }
 
 function AnimatedWord({ text }: { text: string }) {
@@ -77,7 +85,8 @@ function AnimatedWord({ text }: { text: string }) {
 }
 
 function Logo() {
-  const { ref, animate, handlers } = usePlayThroughHover<HTMLAnchorElement>()
+  const { hover, handlers } = useHover()
+  const { ref, animate } = useAnimationLoop<HTMLAnchorElement>(hover)
   const Activity = animatedIcons['activity']
   return (
     <a
@@ -92,23 +101,19 @@ function Logo() {
       {...handlers}
     >
       <span className="logo__inner">
-        <Activity size={18} animate={animate} />
+        <Activity size={22} strokeWidth={2.25} animate={animate} />
       </span>
     </a>
   )
 }
 
-function IconCard({ name, nodes }: { name: string; nodes: IconNode }) {
-  const { ref, animate, handlers } = usePlayThroughHover<HTMLDivElement>()
+function IconCard({ name, nodes, autoplay }: { name: string; nodes: IconNode; autoplay: boolean }) {
+  const { hover, handlers } = useHover()
   const Animated = animatedIcons[name]
+  const { ref, animate } = useAnimationLoop<HTMLDivElement>(Boolean(Animated) && (hover || autoplay))
 
   return (
-    <div
-      ref={ref}
-      className={`card${Animated ? ' card--animated' : ''}`}
-      {...handlers}
-      title={Animated ? `${name} — animated, hover to play` : name}
-    >
+    <div ref={ref} className={`card${Animated ? ' card--animated' : ''}`} {...handlers}>
       <div className="card__inner">
         {Animated ? <Animated size={32} animate={animate} /> : <BaseIcon nodes={nodes} size={32} />}
         <span className="card__name">{name}</span>
@@ -117,10 +122,29 @@ function IconCard({ name, nodes }: { name: string; nodes: IconNode }) {
   )
 }
 
+const nodesOf = (name: string) => icons.find((i) => i.name === name)!.nodes
+
+function PlayToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <button
+      className="play-toggle"
+      aria-pressed={on}
+      aria-label={on ? 'Pause animations' : 'Play animations'}
+      onClick={() => onChange(!on)}
+    >
+      <BaseIcon nodes={nodesOf(on ? 'pause' : 'play')} size={16} />
+      <span>{on ? 'Playing' : 'Play'}</span>
+    </button>
+  )
+}
+
 export function App() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
-  useCollapsedHeader()
+  // touch screens have no hover, so there the icons can autoplay instead
+  const mobile = useMediaQuery(MOBILE_QUERY)
+  const [autoplayOn, setAutoplayOn] = useState(true)
+  const autoplay = mobile && autoplayOn
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -136,34 +160,24 @@ export function App() {
 
   return (
     <>
-      <header className="top" id="top">
-        <div className="top__bg" aria-hidden="true" />
-        <div className="top__glow" aria-hidden="true" />
-        <div className="top__progress" aria-hidden="true" style={{ width: `${Math.max(pct, 0.6)}%` }} />
-
-        <Logo />
-
-        <h1 className="title">
-          <span>Lucide</span> <AnimatedWord text="Animated" />
-        </h1>
-
-        <div className="intro">
-          <p>
-            Every <a href="https://lucide.dev/icons/">Lucide</a> icon, getting a hover animation one by one. Icons with
-            a rainbow border are animated — hover them.
-          </p>
-          <div className="meter" aria-label={`${animatedCount} of ${icons.length} icons animated`}>
-            <div className="meter__bar" style={{ width: `${Math.max(pct, 0.6)}%` }} />
+      <header className="nav" id="top">
+        <div className="nav__brand">
+          <Logo />
+          <div className="brand__text">
+            <h1 className="title">
+              <span>Lucide</span> <AnimatedWord text="Animated" />
+            </h1>
+            <span className="nav__count">
+              <strong>{animatedCount}</strong> of {icons.length} animated
+            </span>
           </div>
-          <p className="meter__label">
-            <strong>{animatedCount}</strong> / {icons.length} animated
-          </p>
+          {mobile && <PlayToggle on={autoplayOn} onChange={setAutoplayOn} />}
         </div>
 
         <div className="controls">
           <input
             type="search"
-            placeholder={`Search ${icons.length} icons…`}
+            placeholder="Search icons…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search icons"
@@ -183,14 +197,13 @@ export function App() {
             ))}
           </div>
         </div>
-      </header>
 
-      {/* The header is fixed; this spacer shrinks with it so the grid stays glued to its bottom edge. */}
-      <div className="spacer" aria-hidden="true" />
+        <div className="nav__progress" aria-hidden="true" style={{ width: `${Math.max(pct, 0.6)}%` }} />
+      </header>
 
       <main className="grid">
         {visible.map((i) => (
-          <IconCard key={i.name} name={i.name} nodes={i.nodes} />
+          <IconCard key={i.name} name={i.name} nodes={i.nodes} autoplay={autoplay} />
         ))}
         {visible.length === 0 && <p className="empty">No icons match “{query}”.</p>}
       </main>
