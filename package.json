@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && bunx --bun vite build",
     "preview": "bunx --bun vite preview",
     "sync-icons": "bun scripts/sync-icons.mjs",
-    "status": "bun scripts/status.mjs"
+    "status": "bun scripts/status.mjs",
+    "check": "bun scripts/check-icons.mjs",
+    "filmstrip": "bun scripts/filmstrip.tsx"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -19,6 +21,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "lucide-static": "^1.87.0",
+    "playwright-core": "^1.65.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
   }

@@ -12,7 +12,10 @@ bun install
 bun run dev          # website
 bun run build        # production build -> dist/
 bun run status       # animation progress
+bun run check        # animated icons match Lucide exactly + follow conventions
+bun run filmstrip    # render animation frames to .filmstrip/filmstrip.png
 bun run sync-icons   # re-vendor icons from lucide-static
 ```
 
-Progress and conventions: [TRACKING.md](TRACKING.md).
+Progress and conventions: [TRACKING.md](TRACKING.md). How to make a good animated icon:
+[.claude/skills/animate-lucide-icon](.claude/skills/animate-lucide-icon/SKILL.md).
