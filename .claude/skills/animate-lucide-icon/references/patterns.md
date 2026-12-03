@@ -43,16 +43,16 @@ reference implementations in `src/icons/animated/`.
 | Boxes with lids (archive) | under pressure | like amphora: the box squeezes, the lid pops off with a wobble (overflow visible), `__fx` puffs curl out of the seam; "down" drops the arrow in through a mask under the lid; "up" punches the lid off from inside; "x" rattles, then the X is *stamped* (scale 2.6 → 1, rotate, fade in) and squashes the box |
 | Big arrows | travel through | wind up, zoom off into the distance the way they point (shrink to .12 while moving 7px), swap sides while invisible, rush back in growing, squash as they brake. Never cross the frame edge |
 | Arrows with a dash / bar | launch | squash toward the dash, spring away, the dash kicks back and twangs (stretches along its length) |
-| Plain arrows | "this way" | wind back, then two jabs in the pointing direction, the second shorter |
+| Plain arrows | thwack | drawn back 2px, flies 3.8px the way it points and sticks (3.4px), quivers ±9° → ±1° about its tip (inner `__quiver` group, origin at the tip), springs back. Nothing else may use the stuck-arrow quiver |
 | Sort arrows (0-1, a-z…) | juggle | from rest the pair is shuffled out of order, then juggled back side by side (scaled .8, offset in x, spinning ±25°) into order; the arrow pumps |
-| Arrows from a line | reload + release | the arrow is sucked up behind the line (mask), the line twangs as it lets go, the arrow drops back out, squashes and bounces |
+| Arrows from a line | reload + release | the arrow is sucked behind the line (mask) only until its tip peeks out (never an empty frame), the line twangs as it lets go, the arrow shoots back out fast, squashes and rocks to rest with ease-in-out |
 | Furniture (armchair) | flopped into | the seat squashes hard (origin at the leg tops), legs splay from their tops, `__fx` dust at the feet, spring back, rock side to side on the legs |
 | Screens / devices (whole object) | powers on | the screen flickers on with `steps(1,end)`, the content blooms out from the centre, the frame gives a small kick (≤1.1) and settles |
 | Symbols stamped on (x, check on a box) | stamp | the symbol falls from `scale(2.6) rotate(-25deg)` with an ease-in, the base squashes on impact, the symbol overshoots and settles |
 | Sort by size (narrow-wide bars) | tape measures | each bar is tugged (`scaleX` 1.1 from its left end), snaps back into it (dash offset 0 → 1.1, fast ease-in, staggered), the arrow jolts per snap, then the bars are pulled out again (offset → 0) and overshoot `scaleX(1.12)` with a damped wobble |
 | Arrow to a dot | spring plunger | shaft `scaleY` from its top (view-box origin) with the head translated by `length × (s − 1)` on the **same** easing so they stay joined: coil .75, strike 1.17; the dot squashes `scale(1.7, .5)` from its bottom and `__fx` ellipse ripples expand and fade |
 | Arrow to a line / wall | trampoline | hide the line with `steps(1,end)` opacity and swap in two `__fx` halves that rotate about the line's outer ends (±13°) so it sags into a V under the landing arrow, flings it back, second smaller landing |
-| Two opposite arrows (down-up, left-right) | revolving door | the icon is 180°-symmetric: wind back, spin to 192° while scaling to .78 and back, then a `steps(1,end)` segment jumps 192° → 12° (identical image) and the wobble settles to `none`; each arrow then pumps the way it points |
+| Two opposite arrows (down-up, left-right) | revolving door | the icon is 180°-symmetric: wind back, spin to 192° while scaling to .78 and back, then a `steps(1,end)` segment jumps 192° → 12° (identical image) and the wobble settles to `none`; then each arrow crouches .8px and shoots 2.2px the way it points, the second 40ms later |
 
 Extend this table when you invent a good new pattern. A row is a *starting point* for a family, not a
 license to reuse its physics on unrelated icons: new families need their own mechanism.
