@@ -7,16 +7,26 @@ export interface AlignEndVerticalIconProps extends Omit<SVGProps<SVGSVGElement>,
 }
 
 const css = `
-.la-align-end-vertical:hover .la-align-end-vertical__long, .la-align-end-vertical.la-on .la-align-end-vertical__long { animation: la-align-end-vertical-hit .5s both; }
-.la-align-end-vertical:hover .la-align-end-vertical__short, .la-align-end-vertical.la-on .la-align-end-vertical__short { animation: la-align-end-vertical-hit .5s .08s both; }
-@keyframes la-align-end-vertical-hit {
-  0%   { transform: translateX(-6px); opacity: 0; animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
-  15%  { opacity: 1; }
-  50%  { transform: none; animation-timing-function: ease-out; }
-  72%  { transform: translateX(-1.2px); animation-timing-function: ease-in; }
-  100% { transform: none; }
+.la-align-end-vertical:hover .la-align-end-vertical__mover, .la-align-end-vertical.la-on .la-align-end-vertical__mover { animation: la-align-end-vertical-drop .75s both; }
+.la-align-end-vertical:hover .la-align-end-vertical__edge, .la-align-end-vertical.la-on .la-align-end-vertical__edge { animation: la-align-end-vertical-give .75s ease-out both; }
+.la-align-end-vertical:hover .la-align-end-vertical__other, .la-align-end-vertical.la-on .la-align-end-vertical__other { animation: la-align-end-vertical-hop .75s ease-out both; }
+@keyframes la-align-end-vertical-drop {
+  0% { transform: translateX(-7px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  42% { transform: none; animation-timing-function: ease-out; }
+  58% { transform: translateX(-1.1px); animation-timing-function: ease-in; }
+  72%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-align-end-vertical .la-align-end-vertical__long, .la-align-end-vertical .la-align-end-vertical__short { animation: none !important; } }
+@keyframes la-align-end-vertical-give {
+  0%, 40%, 78%, 100% { transform: none; }
+  50% { transform: translateX(1px); }
+  64% { transform: translateX(-0.3px); }
+}
+@keyframes la-align-end-vertical-hop {
+  0%, 42%, 68%, 88%, 100% { transform: none; }
+  54% { transform: translateX(-1px); }
+  78% { transform: translateX(-0.3px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-align-end-vertical .la-align-end-vertical__mover, .la-align-end-vertical .la-align-end-vertical__edge, .la-align-end-vertical .la-align-end-vertical__other { animation: none !important; } }
 `
 
 export function AlignEndVerticalIcon({ size = 24, animate, className, ...props }: AlignEndVerticalIconProps) {
@@ -35,9 +45,9 @@ export function AlignEndVerticalIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-end-vertical__long" width="16" height="6" x="2" y="4" rx="2" />
-      <rect className="la-align-end-vertical__short" width="9" height="6" x="9" y="14" rx="2" />
-      <path d="M22 22V2" />
+      <rect className="la-align-end-vertical__other" width="16" height="6" x="2" y="4" rx="2" />
+      <rect className="la-align-end-vertical__mover" width="9" height="6" x="9" y="14" rx="2" />
+      <path className="la-align-end-vertical__edge" d="M22 22V2" />
     </svg>
   )
 }

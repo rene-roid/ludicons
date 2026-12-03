@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import data from './generated/icons.json'
 import { BaseIcon, type IconNode } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
@@ -38,6 +38,32 @@ function useCollapsedHeader() {
   }, [])
 }
 
+/**
+ * Hover state for an animated icon that never cuts an animation short: leaving starts no new
+ * animation, but the current one plays to the end before `animate` drops back to false.
+ * Infinite animations (like the rainbow border) are ignored.
+ */
+function usePlayThroughHover<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const inside = useRef(false)
+  const [animate, setAnimate] = useState(false)
+
+  const onMouseEnter = () => {
+    inside.current = true
+    setAnimate(true)
+  }
+  const onMouseLeave = () => {
+    inside.current = false
+    const running = (ref.current?.getAnimations({ subtree: true }) ?? []).filter(
+      (a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity,
+    )
+    Promise.all(running.map((a) => a.finished.catch(() => undefined))).then(() => {
+      if (!inside.current) setAnimate(false)
+    })
+  }
+  return { ref, animate, handlers: { onMouseEnter, onMouseLeave } }
+}
+
 function AnimatedWord({ text }: { text: string }) {
   return (
     <span className="word" aria-label={text}>
@@ -51,10 +77,11 @@ function AnimatedWord({ text }: { text: string }) {
 }
 
 function Logo() {
-  const [hovered, setHovered] = useState(false)
+  const { ref, animate, handlers } = usePlayThroughHover<HTMLAnchorElement>()
   const Activity = animatedIcons['activity']
   return (
     <a
+      ref={ref}
       className="logo"
       href="#top"
       aria-label="Lucide Animated — back to top"
@@ -62,29 +89,28 @@ function Logo() {
         e.preventDefault()
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      {...handlers}
     >
       <span className="logo__inner">
-        <Activity size={18} animate={hovered} />
+        <Activity size={18} animate={animate} />
       </span>
     </a>
   )
 }
 
 function IconCard({ name, nodes }: { name: string; nodes: IconNode }) {
-  const [hovered, setHovered] = useState(false)
+  const { ref, animate, handlers } = usePlayThroughHover<HTMLDivElement>()
   const Animated = animatedIcons[name]
 
   return (
     <div
+      ref={ref}
       className={`card${Animated ? ' card--animated' : ''}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      {...handlers}
       title={Animated ? `${name} — animated, hover to play` : name}
     >
       <div className="card__inner">
-        {Animated ? <Animated size={32} animate={hovered} /> : <BaseIcon nodes={nodes} size={32} />}
+        {Animated ? <Animated size={32} animate={animate} /> : <BaseIcon nodes={nodes} size={32} />}
         <span className="card__name">{name}</span>
       </div>
     </div>

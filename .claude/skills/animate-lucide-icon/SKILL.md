@@ -49,10 +49,24 @@ the object, read clearly at 24px, and end exactly on the original icon.
   stops dead when the slash lands).
 - **Families stay consistent, members differ.** All alarm-clock-* rattle the same way, and only the
   symbol beat differs. Share keyframe *shapes* between siblings, but each file still embeds its own copy.
+- **Be original. "Slide in from the side" is not a design.** The user rejected samey slides. Give each
+  icon its own little piece of physics: pistons, elevators, a seesaw, Newton's cradle, ping-pong,
+  springs, buoys, a cork popping, a hammer blow, a camera iris. When siblings differ only by axis
+  (horizontal/vertical), they share the physics. When they differ in meaning (center/start/end,
+  distribute/justify/space), they each get different physics.
 - **Timing:** total .4–1.1s. Use a spring (`cubic-bezier(.34,1.56,.64,1)`) for things settling into
   place, `ease-in-out` for oscillation, `ease-out` for draws, and a fast `ease-in` for strikes.
   Stagger related parts by 35–200ms.
-- **Plays once per hover** (entry animation). It must end exactly at rest, with no infinite loops.
+- **Plays once per hover** (entry animation), with no infinite loops. It ends exactly at rest, with
+  one exception: a *meaningful end state* may hold while hovered (apple's bite stays bitten) and drops
+  back to the original when hover ends. The website plays every animation to its end even if the mouse
+  leaves early (`usePlayThroughHover` in `src/App.tsx`), so don't design around being cut off.
+- **Stay inside the 24×24 frame.** The svg clips at the viewBox, and motion that leaves it looks
+  broken on the site. Before writing any translate, compute each part's extremes (geometry ± stroke
+  width 1) and keep them within 0–24. Small boxes have room; full-height parts have almost none, so
+  move the *other* parts instead. Only if leaving the frame *is* the story (amphora's lid popping off)
+  set `.la-<name> { overflow: visible; }` in that icon's CSS, keep it brief, and never do it just to
+  fit a bigger motion.
 - **Restraint:** prefer small amplitudes (rotations of 5–16°, translations of 1–9px in 24px space). The
   icon must stay recognisable the whole time.
 
@@ -60,8 +74,13 @@ the object, read clearly at 24px, and end exactly on the original icon.
 
 - File name = the canonical Lucide name. Exports `<Pascal>Icon` (named and default). The only import
   allowed is a `react` *type* import.
-- **Geometry is sacred:** you may regroup shapes in `<g>`, reorder them, and add `className` or
-  `pathLength={1}`. You must never edit `d`, coordinates or other attributes.
+- **Geometry is sacred:** you may regroup shapes in `<g>`, reorder them, and add `className`,
+  `pathLength={1}` or `mask`. You must never edit `d`, coordinates or other attributes.
+- **Helper shapes:** masks and clip paths go in `<defs>`, and the check ignores them. Give them unique
+  ids with `useId()` (sanitised), because two copies of the icon on a page must not share a mask.
+  Visible effect shapes that don't exist in Lucide (apple's bitten edge) need a `className` containing
+  `__fx-`, and their CSS **must** hide them at rest (`transform: scale(0)` or `opacity: 0`). The check
+  skips them, so the rest state is your responsibility.
 - The root `<svg>` has the class `la-<name>` plus `la-on` when `animate` is set. Every animation rule
   is selected by both `.la-<name>:hover .x` and `.la-<name>.la-on .x`.
 - Part classes are `la-<name>__<part>` and keyframes are `la-<name>-<motion>`. The CSS sits in a
@@ -93,5 +112,10 @@ the object, read clearly at 24px, and end exactly on the original icon.
   (distribute-center uses ±1.5px, not ±3px).
 - **Ease-in falls start slow.** A gravity drop spends most of its time near the start position, so
   keep the whole drop at about .5s, otherwise it looks stuck.
+- **Cutting a piece out:** to make something look bitten or broken, a mask circle only removes the
+  outline, which reads as a gap ("C"), not a bite. Also draw the concave edge with an `__fx-` stroke
+  circle clipped to the object's interior (`clipPath` of the same path) and kept inside the same mask.
+- **The filmstrip renders each row in one React root**, so `useId` masks work there. If a mask effect
+  doesn't show up, check the ids before blaming the CSS.
 - Nested groups compose: a symbol inside a rattling body moves with the body *and* runs its own
   animation. Use this instead of duplicating motion.

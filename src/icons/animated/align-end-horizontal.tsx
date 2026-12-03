@@ -7,16 +7,26 @@ export interface AlignEndHorizontalIconProps extends Omit<SVGProps<SVGSVGElement
 }
 
 const css = `
-.la-align-end-horizontal:hover .la-align-end-horizontal__tall, .la-align-end-horizontal.la-on .la-align-end-horizontal__tall { animation: la-align-end-horizontal-fall .5s both; }
-.la-align-end-horizontal:hover .la-align-end-horizontal__short, .la-align-end-horizontal.la-on .la-align-end-horizontal__short { animation: la-align-end-horizontal-fall .5s .08s both; }
-@keyframes la-align-end-horizontal-fall {
-  0%   { transform: translateY(-6px); opacity: 0; animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
-  15%  { opacity: 1; }
-  50%  { transform: none; animation-timing-function: ease-out; }
-  72%  { transform: translateY(-1.2px); animation-timing-function: ease-in; }
-  100% { transform: none; }
+.la-align-end-horizontal:hover .la-align-end-horizontal__mover, .la-align-end-horizontal.la-on .la-align-end-horizontal__mover { animation: la-align-end-horizontal-drop .75s both; }
+.la-align-end-horizontal:hover .la-align-end-horizontal__edge, .la-align-end-horizontal.la-on .la-align-end-horizontal__edge { animation: la-align-end-horizontal-give .75s ease-out both; }
+.la-align-end-horizontal:hover .la-align-end-horizontal__other, .la-align-end-horizontal.la-on .la-align-end-horizontal__other { animation: la-align-end-horizontal-hop .75s ease-out both; }
+@keyframes la-align-end-horizontal-drop {
+  0% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  42% { transform: none; animation-timing-function: ease-out; }
+  58% { transform: translateY(-1.1px); animation-timing-function: ease-in; }
+  72%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-align-end-horizontal .la-align-end-horizontal__tall, .la-align-end-horizontal .la-align-end-horizontal__short { animation: none !important; } }
+@keyframes la-align-end-horizontal-give {
+  0%, 40%, 78%, 100% { transform: none; }
+  50% { transform: translateY(1px); }
+  64% { transform: translateY(-0.3px); }
+}
+@keyframes la-align-end-horizontal-hop {
+  0%, 42%, 68%, 88%, 100% { transform: none; }
+  54% { transform: translateY(-1px); }
+  78% { transform: translateY(-0.3px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-align-end-horizontal .la-align-end-horizontal__mover, .la-align-end-horizontal .la-align-end-horizontal__edge, .la-align-end-horizontal .la-align-end-horizontal__other { animation: none !important; } }
 `
 
 export function AlignEndHorizontalIcon({ size = 24, animate, className, ...props }: AlignEndHorizontalIconProps) {
@@ -35,9 +45,9 @@ export function AlignEndHorizontalIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-end-horizontal__tall" width="6" height="16" x="4" y="2" rx="2" />
-      <rect className="la-align-end-horizontal__short" width="6" height="9" x="14" y="9" rx="2" />
-      <path d="M22 22H2" />
+      <rect className="la-align-end-horizontal__other" width="6" height="16" x="4" y="2" rx="2" />
+      <rect className="la-align-end-horizontal__mover" width="6" height="9" x="14" y="9" rx="2" />
+      <path className="la-align-end-horizontal__edge" d="M22 22H2" />
     </svg>
   )
 }

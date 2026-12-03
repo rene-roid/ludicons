@@ -13,18 +13,22 @@ const { icons } = JSON.parse(readFileSync(join(root, 'src/generated/icons.json')
 const byName = Object.fromEntries(icons.map((i) => [i.name, i]))
 const only = process.argv[2]?.split(',')
 const pascal = (n) => n.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase()) + 'Icon'
-const IGNORED_ATTRS = new Set(['className', 'pathLength'])
+const IGNORED_ATTRS = new Set(['className', 'pathLength', 'mask'])
 
 let failures = 0
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsx')).sort()) {
   const name = file.replace(/\.tsx$/, '')
   if (only && !only.includes(name)) continue
   const src = readFileSync(join(dir, file), 'utf8')
+  // helper shapes inside <defs> (masks, clip paths) never render directly, so they're not compared
+  const visible = src.replace(/<defs>[\s\S]*?<\/defs>/g, '')
   const problems = []
   const icon = byName[name]
   if (!icon) problems.push('not a canonical Lucide icon name')
   else {
-    const shapes = [...src.matchAll(/<(path|circle|rect|line|polyline|polygon|ellipse)\b([^>]*?)\/>/g)]
+    const shapes = [...visible.matchAll(/<(path|circle|rect|line|polyline|polygon|ellipse)\b([^>]*?)\/>/g)]
+      // effect shapes (className *__fx-*) only exist mid-animation; they must be hidden at rest
+      .filter(([, , a]) => !/className="[^"]*__fx-/.test(a))
       .map(([, tag, a]) => tag + JSON.stringify([...a.matchAll(/(\w[\w-]*)="([^"]*)"/g)].filter(([, k]) => !IGNORED_ATTRS.has(k)).map(([, k, v]) => [k, v]).sort()))
       .sort()
     const camel = (k) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())

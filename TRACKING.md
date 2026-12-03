@@ -44,18 +44,68 @@ alphabetical order lucide.dev/icons lists them.
 | 11 | `alarm-clock-off` | `alarm-clock-off.tsx` | starts ringing, slash strikes through and the ringing stops dead | ✅ done |
 | 12 | `alarm-clock-plus` | `alarm-clock-plus.tsx` | rings, then the plus spins in | ✅ done |
 | 13 | `alarm-smoke` | `alarm-smoke.tsx` | smoke rises from below into the detector, then its light flashes | ✅ done |
-| 14 | `align-center-horizontal` | `align-center-horizontal.tsx` | both boxes start off-center (one high, one low) and snap onto the line | ✅ done |
-| 15 | `align-center-vertical` | `align-center-vertical.tsx` | both boxes start off-center (one left, one right) and snap onto the line | ✅ done |
+| 14 | `align-center-horizontal` | `align-center-horizontal.tsx` | buoys: boxes bob on the line and settle | ✅ done |
+| 15 | `align-center-vertical` | `align-center-vertical.tsx` | buoys, sideways | ✅ done |
 
 ## Batch 3 — next 5 icons (20 / 2177)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 16 | `align-end-horizontal` | `align-end-horizontal.tsx` | boxes fall onto the floor line, land with a small rebound, staggered | ✅ done |
-| 17 | `align-end-vertical` | `align-end-vertical.tsx` | boxes slide right and hit the wall with a small rebound, staggered | ✅ done |
-| 18 | `align-horizontal-distribute-center` | `align-horizontal-distribute-center.tsx` | boxes start bunched in the middle and spread to even spacing (centre ticks ride along) | ✅ done |
-| 19 | `align-horizontal-distribute-end` | `align-horizontal-distribute-end.tsx` | guides draw top→bottom, then each box snaps its right edge onto its guide | ✅ done |
-| 20 | `align-horizontal-distribute-start` | `align-horizontal-distribute-start.tsx` | guides draw top→bottom, then each box snaps its left edge onto its guide | ✅ done |
+| 16 | `align-end-horizontal` | `align-end-horizontal.tsx` | short box drops onto the floor, the floor gives, the tall box hops | ✅ done |
+| 17 | `align-end-vertical` | `align-end-vertical.tsx` | short box slams into the wall, the wall gives, the long box hops | ✅ done |
+| 18 | `align-horizontal-distribute-center` | `align-horizontal-distribute-center.tsx` | pistons: each box slides up/down through its stick, opposite phase, damped | ✅ done |
+| 19 | `align-horizontal-distribute-end` | `align-horizontal-distribute-end.tsx` | elevators: one box rides its rail up and back, then the other rides down | ✅ done |
+| 20 | `align-horizontal-distribute-start` | `align-horizontal-distribute-start.tsx` | wave: boxes undulate along their rails, the second following the first | ✅ done |
+
+## Batch 4 — up to `apple` (53 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 21 | `align-horizontal-justify-center` | `align-horizontal-justify-center.tsx` | seesaw: one box rises as the other sinks, tilting over the centre line | ✅ done |
+| 22 | `align-horizontal-justify-end` | `align-horizontal-justify-end.tsx` | Newton's cradle: the left box knocks the right one into the wall, which shudders | ✅ done |
+| 23 | `align-horizontal-justify-start` | `align-horizontal-justify-start.tsx` | Newton's cradle toward the left wall | ✅ done |
+| 24 | `align-horizontal-space-around` | `align-horizontal-space-around.tsx` | ping-pong: the box bounces between the rails, each rail jolts on the hit | ✅ done |
+| 25 | `align-horizontal-space-between` | `align-horizontal-space-between.tsx` | spring apart: boxes start squeezed together and fly out onto their rails | ✅ done |
+| 26 | `align-start-horizontal` | `align-start-horizontal.tsx` | short box shoots up into the ceiling, the ceiling gives, the tall box hops | ✅ done |
+| 27 | `align-start-vertical` | `align-start-vertical.tsx` | short box slams left into the wall, the wall gives, the long box hops | ✅ done |
+| 28 | `align-vertical-distribute-center` | `align-vertical-distribute-center.tsx` | pistons: boxes slide along their ticks in opposite phase, damped | ✅ done |
+| 29 | `align-vertical-distribute-end` | `align-vertical-distribute-end.tsx` | elevators: one box rides its rail and back, then the other | ✅ done |
+| 30 | `align-vertical-distribute-start` | `align-vertical-distribute-start.tsx` | wave: boxes undulate along their rails, the second following the first | ✅ done |
+| 31 | `align-vertical-justify-center` | `align-vertical-justify-center.tsx` | seesaw over the centre line | ✅ done |
+| 32 | `align-vertical-justify-end` | `align-vertical-justify-end.tsx` | Newton's cradle down into the floor | ✅ done |
+| 33 | `align-vertical-justify-start` | `align-vertical-justify-start.tsx` | Newton's cradle up into the ceiling | ✅ done |
+| 34 | `align-vertical-space-around` | `align-vertical-space-around.tsx` | ping-pong between the rails | ✅ done |
+| 35 | `align-vertical-space-between` | `align-vertical-space-between.tsx` | spring apart onto the rails | ✅ done |
+| 36 | `ambulance` | `ambulance.tsx` | drives over two bumps while the cross flashes like a siren | ✅ done |
+| 37 | `ampersand` | `ampersand.tsx` | written by hand in one stroke, then the crossbar flick | ✅ done |
+| 38 | `ampersands` | `ampersands.tsx` | the first & is written, then a copy slides out from behind it | ✅ done |
+| 39 | `amphora` | `amphora.tsx` | squeezed from both sides; the pressure pops the lid off the top, it flips and drops back | ✅ done |
+| 40 | `anchor` | `anchor.tsx` | hangs from its ring and sways like it is on a chain | ✅ done |
+| 41 | `angle` | `angle.tsx` | the legs are ruled in, then the arc sweeps across to measure it | ✅ done |
+| 42 | `antenna` | `antenna.tsx` | a signal wave sweeps across the dipoles, each swaying on its base | ✅ done |
+| 43 | `anvil` | `anvil.tsx` | in use: two hammer blows (clang, clang), the top takes the hit and rings, the base thuds | ✅ done |
+| 44 | `aperture` | `aperture.tsx` | the iris closes while turning and reopens one blade further | ✅ done |
+| 45 | `app-window` | `app-window.tsx` | window zooms open, title bar is ruled in, tab buttons drop in | ✅ done |
+| 46 | `app-window-mac` | `app-window-mac.tsx` | window takes focus, traffic lights switch on one by one | ✅ done |
+| 47 | `app-window-mac-minus` | `app-window-mac-minus.tsx` | minus appears, window minimises toward it and springs back | ✅ done |
+| 48 | `app-window-mac-plus` | `app-window-mac-plus.tsx` | plus spins in, window grows from its top-left corner | ✅ done |
+| 49 | `app-window-mac-x` | `app-window-mac-x.tsx` | x is crossed out, window shakes as it closes | ✅ done |
+| 50 | `app-window-minus` | `app-window-minus.tsx` | minus appears, window minimises toward it and springs back | ✅ done |
+| 51 | `app-window-plus` | `app-window-plus.tsx` | plus spins in, window grows from its top-left corner | ✅ done |
+| 52 | `app-window-x` | `app-window-x.tsx` | x is crossed out, window shakes as it closes | ✅ done |
+| 53 | `apple` | `apple.tsx` | chomp, chomp: two bites are taken out of the right side, apple recoils, stem shivers (bite holds while hovered) | ✅ done |
+
+**Reworked in this batch** (motion used to leave the 24×24 frame and got clipped, and the designs were too samey):
+
+| Icon | New animation |
+|------|---------------|
+| `align-center-horizontal` | buoys: boxes bob on the line and settle |
+| `align-center-vertical` | buoys, sideways |
+| `align-end-horizontal` | short box drops onto the floor, the floor gives, the tall box hops |
+| `align-end-vertical` | short box slams into the wall, the wall gives, the long box hops |
+| `align-horizontal-distribute-center` | pistons: each box slides up/down through its stick, opposite phase, damped |
+| `align-horizontal-distribute-end` | elevators: one box rides its rail up and back, then the other rides down |
+| `align-horizontal-distribute-start` | wave: boxes undulate along their rails, the second following the first |
 
 ## Conventions for an animated icon file
 

@@ -7,11 +7,25 @@ export interface AlignCenterHorizontalIconProps extends Omit<SVGProps<SVGSVGElem
 }
 
 const css = `
-.la-align-center-horizontal:hover .la-align-center-horizontal__box-l, .la-align-center-horizontal.la-on .la-align-center-horizontal__box-l { animation: la-align-center-horizontal-from-up .65s cubic-bezier(.34,1.56,.64,1) both; }
-.la-align-center-horizontal:hover .la-align-center-horizontal__box-r, .la-align-center-horizontal.la-on .la-align-center-horizontal__box-r { animation: la-align-center-horizontal-from-down .65s .08s cubic-bezier(.34,1.56,.64,1) both; }
-@keyframes la-align-center-horizontal-from-up { from { transform: translateY(-4px); } to { transform: none; } }
-@keyframes la-align-center-horizontal-from-down { from { transform: translateY(4px); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .la-align-center-horizontal .la-align-center-horizontal__box-l, .la-align-center-horizontal .la-align-center-horizontal__box-r { animation: none !important; } }
+.la-align-center-horizontal:hover .la-align-center-horizontal__a, .la-align-center-horizontal.la-on .la-align-center-horizontal__a { animation: la-align-center-horizontal-bob-a 1s .08s ease-in-out both; }
+.la-align-center-horizontal:hover .la-align-center-horizontal__b, .la-align-center-horizontal.la-on .la-align-center-horizontal__b { animation: la-align-center-horizontal-bob-b 1s ease-in-out both; }
+@keyframes la-align-center-horizontal-bob-a {
+  0%, 100% { transform: none; }
+  14% { transform: translateY(1px); }
+  32% { transform: translateY(-0.75px); }
+  50% { transform: translateY(0.45px); }
+  67% { transform: translateY(-0.22px); }
+  83% { transform: translateY(0.08px); }
+}
+@keyframes la-align-center-horizontal-bob-b {
+  0%, 100% { transform: none; }
+  14% { transform: translateY(-3px); }
+  32% { transform: translateY(2.25px); }
+  50% { transform: translateY(-1.35px); }
+  67% { transform: translateY(0.66px); }
+  83% { transform: translateY(-0.24px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-align-center-horizontal .la-align-center-horizontal__a, .la-align-center-horizontal .la-align-center-horizontal__b { animation: none !important; } }
 `
 
 export function AlignCenterHorizontalIcon({ size = 24, animate, className, ...props }: AlignCenterHorizontalIconProps) {
@@ -31,11 +45,11 @@ export function AlignCenterHorizontalIcon({ size = 24, animate, className, ...pr
     >
       <style>{css}</style>
       <path d="M2 12h20" />
-      <g className="la-align-center-horizontal__box-l">
+      <g className="la-align-center-horizontal__a">
         <path d="M10 8V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v4" />
         <path d="M10 16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4" />
       </g>
-      <g className="la-align-center-horizontal__box-r">
+      <g className="la-align-center-horizontal__b">
         <path d="M14 8V7c0-1.1.9-2 2-2h2a2 2 0 0 1 2 2v1" />
         <path d="M20 16v1a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-1" />
       </g>

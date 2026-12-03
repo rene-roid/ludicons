@@ -7,16 +7,23 @@ export interface AlignHorizontalDistributeStartIconProps extends Omit<SVGProps<S
 }
 
 const css = `
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__guide-a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__guide-a { animation: la-align-horizontal-distribute-start-draw .35s ease-out both; }
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__guide-b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__guide-b { animation: la-align-horizontal-distribute-start-draw .35s .06s ease-out both; }
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__box-a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__box-a { animation: la-align-horizontal-distribute-start-snap .5s .22s cubic-bezier(.34,1.56,.64,1) both; }
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__box-b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__box-b { animation: la-align-horizontal-distribute-start-snap .5s .3s cubic-bezier(.34,1.56,.64,1) both; }
-@keyframes la-align-horizontal-distribute-start-draw {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  to   { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__a { animation: la-align-horizontal-distribute-start-wave-a .95s ease-in-out both; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__b { animation: la-align-horizontal-distribute-start-wave-b .95s .14s ease-in-out both; }
+@keyframes la-align-horizontal-distribute-start-wave-a {
+  0%, 100% { transform: none; }
+  18% { transform: translateY(-2.5px); }
+  42% { transform: translateY(1.75px); }
+  62% { transform: translateY(-0.75px); }
+  80% { transform: translateY(0.25px); }
 }
-@keyframes la-align-horizontal-distribute-start-snap { from { transform: translateX(3px); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__guide-a, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__guide-b, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__box-a, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__box-b { animation: none !important; } }
+@keyframes la-align-horizontal-distribute-start-wave-b {
+  0%, 100% { transform: none; }
+  18% { transform: translateY(-4px); }
+  42% { transform: translateY(2.8px); }
+  62% { transform: translateY(-1.2px); }
+  80% { transform: translateY(0.4px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__a, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__b { animation: none !important; } }
 `
 
 export function AlignHorizontalDistributeStartIcon({ size = 24, animate, className, ...props }: AlignHorizontalDistributeStartIconProps) {
@@ -35,10 +42,10 @@ export function AlignHorizontalDistributeStartIcon({ size = 24, animate, classNa
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-horizontal-distribute-start__box-a" width="6" height="14" x="4" y="5" rx="2" />
-      <rect className="la-align-horizontal-distribute-start__box-b" width="6" height="10" x="14" y="7" rx="2" />
-      <path className="la-align-horizontal-distribute-start__guide-a" pathLength={1} d="M4 2v20" />
-      <path className="la-align-horizontal-distribute-start__guide-b" pathLength={1} d="M14 2v20" />
+      <rect className="la-align-horizontal-distribute-start__a" width="6" height="14" x="4" y="5" rx="2" />
+      <rect className="la-align-horizontal-distribute-start__b" width="6" height="10" x="14" y="7" rx="2" />
+      <path d="M4 2v20" />
+      <path d="M14 2v20" />
     </svg>
   )
 }

@@ -7,11 +7,25 @@ export interface AlignHorizontalDistributeCenterIconProps extends Omit<SVGProps<
 }
 
 const css = `
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__left, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__left { animation: la-align-horizontal-distribute-center-spread-l .6s cubic-bezier(.34,1.56,.64,1) both; }
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__right, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__right { animation: la-align-horizontal-distribute-center-spread-r .6s cubic-bezier(.34,1.56,.64,1) both; }
-@keyframes la-align-horizontal-distribute-center-spread-l { from { transform: translateX(1.5px); } to { transform: none; } }
-@keyframes la-align-horizontal-distribute-center-spread-r { from { transform: translateX(-1.5px); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__left, .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__right { animation: none !important; } }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__a, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__a { animation: la-align-horizontal-distribute-center-stroke-a .95s ease-in-out both; }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__b, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__b { animation: la-align-horizontal-distribute-center-stroke-b .95s ease-in-out both; }
+@keyframes la-align-horizontal-distribute-center-stroke-a {
+  0%, 100% { transform: none; }
+  12% { transform: translateY(-2.5px); }
+  30% { transform: translateY(2.5px); }
+  48% { transform: translateY(-1.37px); }
+  65% { transform: translateY(0.63px); }
+  82% { transform: translateY(-0.2px); }
+}
+@keyframes la-align-horizontal-distribute-center-stroke-b {
+  0%, 100% { transform: none; }
+  12% { transform: translateY(4px); }
+  30% { transform: translateY(-4px); }
+  48% { transform: translateY(2.2px); }
+  65% { transform: translateY(-1px); }
+  82% { transform: translateY(0.32px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__a, .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__b { animation: none !important; } }
 `
 
 export function AlignHorizontalDistributeCenterIcon({ size = 24, animate, className, ...props }: AlignHorizontalDistributeCenterIconProps) {
@@ -30,16 +44,12 @@ export function AlignHorizontalDistributeCenterIcon({ size = 24, animate, classN
       {...props}
     >
       <style>{css}</style>
-      <g className="la-align-horizontal-distribute-center__left">
-        <rect width="6" height="14" x="4" y="5" rx="2" />
-        <path d="M7 22v-3" />
-        <path d="M7 5V2" />
-      </g>
-      <g className="la-align-horizontal-distribute-center__right">
-        <rect width="6" height="10" x="14" y="7" rx="2" />
-        <path d="M17 22v-5" />
-        <path d="M17 7V2" />
-      </g>
+      <rect className="la-align-horizontal-distribute-center__a" width="6" height="14" x="4" y="5" rx="2" />
+      <rect className="la-align-horizontal-distribute-center__b" width="6" height="10" x="14" y="7" rx="2" />
+      <path d="M17 22v-5" />
+      <path d="M17 7V2" />
+      <path d="M7 22v-3" />
+      <path d="M7 5V2" />
     </svg>
   )
 }

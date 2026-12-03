@@ -40,7 +40,16 @@ if (!files.length) throw new Error(`No animated icons match ${only}`)
 let rows = ''
 for (const f of files) {
   const Icon = (await import(join(dir, f))).default
-  const cells = times.map((t) => `<td data-t="${t}">${renderToString(<Icon size={size} animate />)}</td>`).join('')
+  // one render root per row so useId() gives every frame its own ids (masks, gradients)
+  const cells = renderToString(
+    <>
+      {times.map((t) => (
+        <td key={t} data-t={t}>
+          <Icon size={size} animate />
+        </td>
+      ))}
+    </>,
+  )
   rows += `<tr><th>${f.replace('.tsx', '')}</th>${cells}</tr>`
 }
 const html = `<!doctype html><body style="margin:0;background:#fff;color:#111;font:12px system-ui">

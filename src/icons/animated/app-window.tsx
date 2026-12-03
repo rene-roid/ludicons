@@ -1,0 +1,51 @@
+import type { SVGProps } from 'react'
+
+export interface AppWindowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  size?: number
+  /** Force the animation to play (e.g. while a parent card is hovered). Hovering the icon itself always works. */
+  animate?: boolean
+}
+
+const css = `
+.la-app-window__frame { transform-box: view-box; transform-origin: 12px 12px; }
+.la-app-window:hover .la-app-window__frame, .la-app-window.la-on .la-app-window__frame { animation: la-app-window-open .45s cubic-bezier(.34,1.56,.64,1) both; }
+.la-app-window:hover .la-app-window__bar, .la-app-window.la-on .la-app-window__bar { animation: la-app-window-draw .3s .25s ease-out both; }
+.la-app-window:hover .la-app-window__b1, .la-app-window.la-on .la-app-window__b1 { animation: la-app-window-draw .2s .45s ease-out both; }
+.la-app-window:hover .la-app-window__b2, .la-app-window.la-on .la-app-window__b2 { animation: la-app-window-draw .2s .53s ease-out both; }
+@keyframes la-app-window-open {
+  0% { transform: scale(.6); opacity: .35; }
+  40% { opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes la-app-window-draw {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-app-window .la-app-window__frame, .la-app-window .la-app-window__bar, .la-app-window .la-app-window__b1, .la-app-window .la-app-window__b2 { animation: none !important; } }
+`
+
+export function AppWindowIcon({ size = 24, animate, className, ...props }: AppWindowIconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`la-app-window${animate ? ' la-on' : ''}${className ? ` ${className}` : ''}`}
+      {...props}
+    >
+      <style>{css}</style>
+      <rect className="la-app-window__frame" x="2" y="4" width="20" height="16" rx="2" />
+      <path className="la-app-window__b1" pathLength={1} d="M14 4v4" />
+      <path className="la-app-window__b2" pathLength={1} d="M18 4v4" />
+      <path className="la-app-window__bar" pathLength={1} d="M2 8h20" />
+    </svg>
+  )
+}
+
+export default AppWindowIcon

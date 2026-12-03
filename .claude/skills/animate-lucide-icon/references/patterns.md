@@ -20,10 +20,24 @@ reference implementations in `src/icons/animated/`.
 | Air, wind, smoke, steam, water | leaves its source | `flow` along the physical direction, staggered per stream |
 | Alarms / warning lights | alerts | `flash` with `steps(1,end)`, after the trigger arrives |
 | Cast / upload / send | travels to the target, the target reacts | `cast` slide in + `receive` pulse on the target |
-| Align center | gets aligned | parts start off the axis in opposite directions and `snap` onto it |
-| Align start / end (a wall or floor line) | pushed against the edge | `impact`: accelerate into the line, small rebound, staggered (`align-end-*`) |
-| Distribute center | spread evenly | parts start bunched (just touching) and spread apart with a spring |
-| Distribute start / end (guide lines) | snap to guides | guides `draw` first, then each part `snap`s its edge onto its guide |
+| Align center | buoys | boxes bob on the line in damped oscillation (`align-center-*`) |
+| Align start / end (a wall or floor line) | impact | the short box drops into the edge, the edge gives and the other box hops (`align-end-*`, `align-start-*`) |
+| Distribute center (ticks through boxes) | pistons | boxes slide along their sticks in opposite phase, damped |
+| Distribute end | elevators | one box rides its rail and back, then the other |
+| Distribute start | wave | same undulation, the second box follows the first |
+| Justify center | seesaw | one side up, the other down, with a tilt, over the pivot line |
+| Justify start / end | Newton's cradle | the hitter knocks the other box into the wall, which shudders |
+| Space around | ping-pong | the box bounces between the rails, each rail jolts when hit |
+| Space between | spring apart | boxes start squeezed together and fly out onto their rails |
+| Vessels / containers under pressure (amphora) | squeeze + pop | the sides pinch in, the lid pops off (overflow visible), flips and drops back |
+| Tools being used (anvil) | blows | two strikes: the struck part dips and rings (fast decaying x-vibration), the base thuds |
+| Food (apple) | bite | mask circles plus a clipped concave `__fx` edge snap open; the bite holds while hovered |
+| Hanging things (anchor) | sway | rotate around the hanging point (view-box origin), damped |
+| Camera iris (aperture) | iris | the blade group rotates 60° (6-fold symmetric, so it ends identical) while scaling down and back up |
+| Antennas / receivers | signal | the elements sway on their base in a staggered wave |
+| Vehicles | drive | the body bumps (wheels stay planted), lights flash with `steps(1,end)` |
+| Glyphs / letters (&) | handwriting | draw the main stroke with an ease-in-out, then the flick; doubles clone out from behind |
+| Windows | open / focus | zoom open + ruled bars; traffic lights pop in sequence; symbols act on the window (minus minimises, plus grows, x shakes) |
 | Screens / devices (whole object) | wakes up | a short scale pulse (≤1.07), never a big bounce |
 
 Extend this table when you invent a good new pattern.
