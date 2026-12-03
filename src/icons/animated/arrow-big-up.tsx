@@ -6,15 +6,18 @@ export interface ArrowBigUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Travels the way it points: it slides out of the frame, re-enters from the opposite edge and lands with a little overshoot.
+// Travels the way it points: it winds up, stretches out of the frame, shoots back in from the opposite edge and squashes as it brakes, wobbling into place.
 const css = `
-.la-arrow-big-up:hover .la-arrow-big-up__arrow, .la-arrow-big-up.la-on .la-arrow-big-up__arrow { animation: la-arrow-big-up-through .8s both; }
+.la-arrow-big-up__arrow { transform-box: fill-box; transform-origin: center; }
+.la-arrow-big-up:hover .la-arrow-big-up__arrow, .la-arrow-big-up.la-on .la-arrow-big-up__arrow { animation: la-arrow-big-up-through .9s both; }
 @keyframes la-arrow-big-up-through {
-  0%     { transform: none; animation-timing-function: cubic-bezier(.55, 0, .85, .35); }
-  27%    { transform: translateY(-21px); }
-  27.1%  { transform: translateY(21px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  76%    { transform: translateY(-1.2px); animation-timing-function: ease-in-out; }
-  90%    { transform: translateY(0.3px); }
+  0%     { transform: none; animation-timing-function: ease-in-out; }
+  10%    { transform: translateY(1.5px) scaleY(.88); animation-timing-function: cubic-bezier(.55, 0, .85, .35); }
+  30%    { transform: translateY(-21px) scaleY(1.25); }
+  30.1%  { transform: translateY(21px) scaleY(1.25); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  62%    { transform: translateY(-2px) scaleY(.86) scaleX(1.06); animation-timing-function: ease-in-out; }
+  78%    { transform: translateY(0.8px) scaleY(1.04); animation-timing-function: ease-in-out; }
+  90%    { transform: translateY(-0.2px); }
   100%   { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-up .la-arrow-big-up__arrow { animation: none !important; } }

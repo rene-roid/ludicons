@@ -6,26 +6,43 @@ export interface ArchiveIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The lid flips open on its left hinge, the box dips as something is filed in, then the lid shuts with a thud.
+// Overstuffed: the box is squeezed from both sides, the lid pops straight off with a wobble while air puffs out of the seam, then the lid drops back on and the box thuds.
 const css = `
-.la-archive__lid { transform-box: view-box; transform-origin: 2px 8px; }
+.la-archive { overflow: visible; }
+.la-archive__lid { transform-box: fill-box; transform-origin: center; }
 .la-archive__box { transform-box: view-box; transform-origin: 12px 21px; }
-.la-archive:hover .la-archive__lid, .la-archive.la-on .la-archive__lid { animation: la-archive-lid 1s ease-in-out both; }
-.la-archive:hover .la-archive__box, .la-archive.la-on .la-archive__box { animation: la-archive-box 1s ease-in-out both; }
-@keyframes la-archive-lid {
+.la-archive__fx-puff-l, .la-archive__fx-puff-r, .la-archive__fx-puff-l2, .la-archive__fx-puff-r2 { opacity: 0; }
+.la-archive:hover .la-archive__box, .la-archive.la-on .la-archive__box { animation: la-archive-squeeze 1s ease-in-out both; }
+.la-archive:hover .la-archive__lid, .la-archive.la-on .la-archive__lid { animation: la-archive-pop 1s both; }
+.la-archive:hover .la-archive__fx-puff-l, .la-archive.la-on .la-archive__fx-puff-l { animation: la-archive-puff .55s .26s ease-out both; }
+.la-archive:hover .la-archive__fx-puff-r, .la-archive.la-on .la-archive__fx-puff-r { animation: la-archive-puff .55s .29s ease-out both; }
+.la-archive:hover .la-archive__fx-puff-l2, .la-archive.la-on .la-archive__fx-puff-l2 { animation: la-archive-puff .45s .32s ease-out both; }
+.la-archive:hover .la-archive__fx-puff-r2, .la-archive.la-on .la-archive__fx-puff-r2 { animation: la-archive-puff .45s .35s ease-out both; }
+@keyframes la-archive-squeeze {
   0%, 100% { transform: none; }
-  22%, 46% { transform: rotate(-6deg); animation-timing-function: ease-in; }
-  60% { transform: rotate(.6deg); animation-timing-function: ease-out; }
-  70% { transform: rotate(-1.6deg); animation-timing-function: ease-in; }
-  80% { transform: none; }
+  8% { transform: scale(1.03, .97); }
+  20%, 28% { transform: scale(.85, 1.06); }
+  42% { transform: scale(1.06, .96); }
+  54% { transform: none; }
+  66% { transform: scale(1.04, .95); }
+  76% { transform: scale(.99, 1.01); }
+  86% { transform: none; }
 }
-@keyframes la-archive-box {
-  0%, 28%, 50%, 100% { transform: none; }
-  36% { transform: translateY(.6px); }
-  62% { transform: translateY(.5px) scaleX(1.02); }
-  74% { transform: translateY(-.2px); }
+@keyframes la-archive-pop {
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36% { transform: translateY(-4.5px) rotate(-12deg); }
+  48% { transform: translateY(-5px) rotate(8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64% { transform: none; animation-timing-function: ease-out; }
+  73% { transform: translateY(-1.2px) rotate(-3deg); animation-timing-function: ease-in; }
+  82%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-archive .la-archive__lid, .la-archive .la-archive__box { animation: none !important; } }
+@keyframes la-archive-puff {
+  0%   { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-archive .la-archive__lid, .la-archive .la-archive__box, .la-archive .la-archive__fx-puff-l, .la-archive .la-archive__fx-puff-r, .la-archive .la-archive__fx-puff-l2, .la-archive .la-archive__fx-puff-r2 { animation: none !important; } }
 `
 
 export function ArchiveIcon({ size = 24, animate, className, ...props }: ArchiveIconProps) {
@@ -49,6 +66,10 @@ export function ArchiveIcon({ size = 24, animate, className, ...props }: Archive
         <path d="M10 12h4" />
       </g>
       <rect className="la-archive__lid" width="20" height="5" x="2" y="3" rx="1" />
+      <path className="la-archive__fx-puff-l" pathLength={1} strokeWidth={1.5} d="M4.5 7.5c-1.4 0-2.8-.8-3.6-2.1" />
+      <path className="la-archive__fx-puff-r" pathLength={1} strokeWidth={1.5} d="M19.5 7.5c1.4 0 2.8-.8 3.6-2.1" />
+      <path className="la-archive__fx-puff-l2" pathLength={1} strokeWidth={1.5} d="M8 7c-.6-.9-.8-1.9-.5-2.9" />
+      <path className="la-archive__fx-puff-r2" pathLength={1} strokeWidth={1.5} d="M16 7c.6-.9.8-1.9.5-2.9" />
     </svg>
   )
 }

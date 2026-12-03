@@ -6,33 +6,50 @@ export interface ArchiveArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// The arrow pushes up from inside the box and knocks the lid up off the box twice, the second knock weaker.
+// Bursting out: the arrow punches up from inside and knocks the lid flying with a puff of air, then punches again weaker; the lid lands back on each time.
 const css = `
+.la-archive-arrow-up { overflow: visible; }
+.la-archive-arrow-up__lid { transform-box: fill-box; transform-origin: center; }
 .la-archive-arrow-up__box { transform-box: view-box; transform-origin: 12px 21px; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__arrow, .la-archive-arrow-up.la-on .la-archive-arrow-up__arrow { animation: la-archive-arrow-up-push .9s both; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__lid, .la-archive-arrow-up.la-on .la-archive-arrow-up__lid { animation: la-archive-arrow-up-knock .9s both; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__box, .la-archive-arrow-up.la-on .la-archive-arrow-up__box { animation: la-archive-arrow-up-box .9s ease-in-out both; }
-@keyframes la-archive-arrow-up-push {
+.la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up__fx-puff-r, .la-archive-arrow-up__fx-puff-l2, .la-archive-arrow-up__fx-puff-r2 { opacity: 0; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__arrow, .la-archive-arrow-up.la-on .la-archive-arrow-up__arrow { animation: la-archive-arrow-up-punch 1s both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__lid, .la-archive-arrow-up.la-on .la-archive-arrow-up__lid { animation: la-archive-arrow-up-knock 1s both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__box, .la-archive-arrow-up.la-on .la-archive-arrow-up__box { animation: la-archive-arrow-up-box 1s ease-in-out both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-l { animation: la-archive-arrow-up-puff .45s .16s ease-out both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-r, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-r { animation: la-archive-arrow-up-puff .45s .19s ease-out both; }
+@keyframes la-archive-arrow-up-punch {
   0%   { transform: none; animation-timing-function: ease-in; }
-  18%  { transform: translateY(-2.6px); animation-timing-function: ease-in-out; }
-  38%  { transform: none; animation-timing-function: ease-in; }
-  52%  { transform: translateY(-1.8px); animation-timing-function: ease-in-out; }
-  72%, 100% { transform: none; }
+  8%   { transform: translateY(.8px) scaleY(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18%  { transform: translateY(-3px); animation-timing-function: ease-in-out; }
+  36%  { transform: none; animation-timing-function: ease-in; }
+  50%  { transform: translateY(-2.2px); animation-timing-function: ease-in-out; }
+  68%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-up-knock {
-  0%, 16% { transform: none; animation-timing-function: ease-out; }
-  28% { transform: translateY(-2px); animation-timing-function: ease-in; }
+  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28% { transform: translateY(-4.5px) rotate(11deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   40% { transform: none; animation-timing-function: ease-out; }
-  50% { transform: none; animation-timing-function: ease-out; }
-  60% { transform: translateY(-1.2px); animation-timing-function: ease-in; }
-  70%, 100% { transform: none; }
+  48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57% { transform: translateY(-2.4px) rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  67% { transform: none; animation-timing-function: ease-out; }
+  74% { transform: translateY(-.6px) rotate(2deg); animation-timing-function: ease-in; }
+  80%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-up-box {
-  0%, 36%, 46%, 66%, 80%, 100% { transform: none; }
-  41% { transform: translateY(.4px); }
-  71% { transform: translateY(.25px); }
+  0%, 36%, 66%, 100% { transform: none; }
+  8% { transform: scale(1.03, .96); }
+  18% { transform: scale(.98, 1.03); }
+  41% { transform: scale(1.03, .96); }
+  71% { transform: scale(1.02, .97); }
+  80% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-archive-arrow-up .la-archive-arrow-up__lid, .la-archive-arrow-up .la-archive-arrow-up__arrow, .la-archive-arrow-up .la-archive-arrow-up__box { animation: none !important; } }
+@keyframes la-archive-arrow-up-puff {
+  0%   { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1 2; stroke-dashoffset: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-archive-arrow-up .la-archive-arrow-up__lid, .la-archive-arrow-up .la-archive-arrow-up__arrow, .la-archive-arrow-up .la-archive-arrow-up__box, .la-archive-arrow-up .la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up .la-archive-arrow-up__fx-puff-r { animation: none !important; } }
 `
 
 export function ArchiveArrowUpIcon({ size = 24, animate, className, ...props }: ArchiveArrowUpIconProps) {
@@ -60,6 +77,8 @@ export function ArchiveArrowUpIcon({ size = 24, animate, className, ...props }: 
         </g>
       </g>
       <rect className="la-archive-arrow-up__lid" x="2" y="3" width="20" height="5" rx="1" />
+      <path className="la-archive-arrow-up__fx-puff-l" pathLength={1} strokeWidth={1.5} d="M4.5 7.5c-1.4 0-2.8-.8-3.6-2.1" />
+      <path className="la-archive-arrow-up__fx-puff-r" pathLength={1} strokeWidth={1.5} d="M19.5 7.5c1.4 0 2.8-.8 3.6-2.1" />
     </svg>
   )
 }

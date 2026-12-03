@@ -6,14 +6,17 @@ export interface ArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Points the way twice: two quick taps in its direction, the second one shorter, like a "this way" hint.
+// This way! It winds back, then jabs twice in its direction, the second jab shorter.
 const css = `
-.la-arrow-down:hover .la-arrow-down__arrow, .la-arrow-down.la-on .la-arrow-down__arrow { animation: la-arrow-down-tap .8s both; }
+.la-arrow-down:hover .la-arrow-down__arrow, .la-arrow-down.la-on .la-arrow-down__arrow { animation: la-arrow-down-tap .85s both; }
 @keyframes la-arrow-down-tap {
-  0%, 30%, 62% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
-  14% { transform: translate(0px, 3px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  46% { transform: translate(0px, 1.7999999999999998px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  78% { transform: translate(0px, -0.36px); animation-timing-function: ease-in-out; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  12% { transform: translate(0px, -1.2800000000000002px); animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
+  24% { transform: translate(0px, 3.2px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  40% { transform: translate(0px, -0.48px); animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
+  54% { transform: translate(0px, 2.2399999999999998px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  72% { transform: translate(0px, -0.48px); animation-timing-function: ease-in-out; }
+  86% { transform: translate(0px, 0.16000000000000003px); }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-down .la-arrow-down__arrow { animation: none !important; } }

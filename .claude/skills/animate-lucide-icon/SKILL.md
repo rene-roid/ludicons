@@ -70,7 +70,11 @@ the object, read clearly at 24px, and end exactly on the original icon.
   move the *other* parts instead. Only if leaving the frame *is* the story (amphora's lid popping off)
   set `.la-<name> { overflow: visible; }` in that icon's CSS, keep it brief, and never do it just to
   fit a bigger motion.
-- **Restraint:** prefer small amplitudes (rotations of 5–16°, translations of 1–9px in 24px space). The
+- **Expressive, not timid.** The user asked for bolder animations: use anticipation (wind up before the
+  move), squash and stretch (scale ≤ ~15% along the motion, near-1 across it), overshoot, follow-through
+  and props (`__fx-` puffs, dust, stamps). amphora, archive and armchair are the reference level. Keep it
+  readable: the icon must stay recognisable, and every part must stay inside the frame unless leaving it
+  *is* the story.
   icon must stay recognisable the whole time.
 
 ## Hard rules for the file (enforced by `bun run check`)

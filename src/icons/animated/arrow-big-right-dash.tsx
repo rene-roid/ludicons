@@ -6,24 +6,27 @@ export interface ArrowBigRightDashIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Launches off its dash: the arrow crouches against it, springs away the way it points while the dash recoils, and both settle.
+// Launches off its dash: the arrow squashes down against it, springs away the way it points while the dash kicks back and twangs, and both settle.
 const css = `
-.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__arrow, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__arrow { animation: la-arrow-big-right-dash-launch .8s both; }
-.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__dash, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__dash { animation: la-arrow-big-right-dash-recoil .8s both; }
+.la-arrow-big-right-dash__arrow { transform-box: fill-box; transform-origin: center; }
+.la-arrow-big-right-dash__dash { transform-box: fill-box; transform-origin: center; }
+.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__arrow, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__arrow { animation: la-arrow-big-right-dash-launch .9s both; }
+.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__dash, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__dash { animation: la-arrow-big-right-dash-recoil .9s both; }
 @keyframes la-arrow-big-right-dash-launch {
   0%   { transform: none; animation-timing-function: ease-in-out; }
-  26%  { transform: translateX(-1px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  46%  { transform: translateX(2.4px); animation-timing-function: ease-in-out; }
-  66%  { transform: translateX(-0.5px); animation-timing-function: ease-in-out; }
-  82%  { transform: translateX(0.15px); }
+  28%  { transform: translateX(-1.3px) scaleX(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44%  { transform: translateX(2.6px) scaleX(1.1); animation-timing-function: ease-in-out; }
+  62%  { transform: translateX(-0.8px) scaleX(.96); animation-timing-function: ease-in-out; }
+  78%  { transform: translateX(0.3px); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
 @keyframes la-arrow-big-right-dash-recoil {
   0%   { transform: none; animation-timing-function: ease-in-out; }
-  26%  { transform: translateX(-0.4px); animation-timing-function: ease-out; }
-  40%  { transform: translateX(-1.3px); animation-timing-function: ease-in-out; }
-  62%  { transform: translateX(0.3px); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  28%  { transform: translateX(-0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38%  { transform: translateX(-2px) scaleY(1.3); animation-timing-function: ease-in-out; }
+  58%  { transform: translateX(0.6px) scaleY(.9); animation-timing-function: ease-in-out; }
+  74%  { transform: translateX(-0.2px); }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-right-dash .la-arrow-big-right-dash__arrow, .la-arrow-big-right-dash .la-arrow-big-right-dash__dash { animation: none !important; } }
 `

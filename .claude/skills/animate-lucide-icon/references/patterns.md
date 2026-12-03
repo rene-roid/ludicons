@@ -40,13 +40,13 @@ reference implementations in `src/icons/animated/`.
 | Vehicles | drive | the body bumps (wheels stay planted), lights flash with `steps(1,end)` |
 | Glyphs / letters (&) | handwriting | draw the main stroke with an ease-in-out, then the flick; doubles clone out from behind |
 | Windows | open / focus | zoom open + ruled bars; traffic lights pop in sequence; symbols act on the window (minus minimises, plus grows, x shakes) |
-| Boxes with lids (archive) | filing | the lid hinges open at its left end (≤6°), contents drop in through a mask under the lid, lid shuts with a thud; "up" variants knock the lid up from inside; "x" jolts locked |
-| Big arrows | travel through | exit the frame the way they point, re-enter from the opposite edge (a 0.1% keyframe jump), overshoot |
-| Arrows with a dash / bar | launch | crouch toward the dash, spring away, the dash recoils the opposite way |
-| Plain arrows | "this way" | two quick taps in the pointing direction, the second shorter |
-| Sort arrows (0-1, a-z…) | sort | the pair fades in swapped, then they pass side by side (scaled .8, offset in x) into order |
-| Arrows from a line | release | the arrow emerges from behind the line through a mask and drops into place |
-| Furniture (armchair) | sat on | squash onto the legs from the seat's base (origin at the leg tops), spring back |
+| Boxes with lids (archive) | under pressure | like amphora: the box squeezes, the lid pops off with a wobble (overflow visible), `__fx` puffs curl out of the seam; "down" drops the arrow in through a mask under the lid; "up" punches the lid off from inside; "x" rattles, then the X is *stamped* (scale 2.6 → 1, rotate, fade in) and squashes the box |
+| Big arrows | travel through | wind up, stretch out of the frame the way they point, re-enter from the opposite edge (a 0.1% keyframe jump), squash as they brake |
+| Arrows with a dash / bar | launch | squash toward the dash, spring away, the dash kicks back and twangs (stretches along its length) |
+| Plain arrows | "this way" | wind back, then two jabs in the pointing direction, the second shorter |
+| Sort arrows (0-1, a-z…) | juggle | the pair fades in swapped, then they pass side by side (scaled .8, offset in x, spinning ±25°) into order; the arrow pumps |
+| Arrows from a line | release | the line twangs, the arrow emerges from behind it through a mask, squashes on landing and bounces |
+| Furniture (armchair) | flopped into | the seat squashes hard (origin at the leg tops), legs splay from their tops, `__fx` dust at the feet, spring back, rock side to side on the legs |
 | Screens / devices (whole object) | wakes up | a short scale pulse (≤1.07), never a big bounce |
 
 Extend this table when you invent a good new pattern.
