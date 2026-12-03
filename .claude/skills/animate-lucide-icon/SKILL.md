@@ -85,6 +85,13 @@ the object, read clearly at 24px, and end exactly on the original icon.
 - **Avoid non-uniform scale on strokes** (`scaleY(.4)` distorts stroke width). Prefer translate or
   rotate, or keep the scale near 1. The exception is short straight lines, like the minus `scaleX(0→1)`.
 - **The svg clips at the viewBox.** Use it on purpose, e.g. airplay's triangle enters from below the
-  frame.
+  frame. But if a part *starts* partly outside the frame, its clipped pre-state reads as a broken shape
+  (a tall box looked like a "U"). Fade it in over the first ~15% (`opacity: 0` at 0%) so it only shows
+  while it is already moving fast (align-end-*).
+- **"Bunched" or "off-axis" starting states must not overlap strokes.** Overlapping outlines turn into
+  a messy blob at 24px, so keep starting offsets small enough that parts at most touch
+  (distribute-center uses ±1.5px, not ±3px).
+- **Ease-in falls start slow.** A gravity drop spends most of its time near the start position, so
+  keep the whole drop at about .5s, otherwise it looks stuck.
 - Nested groups compose: a symbol inside a rattling body moves with the body *and* runs its own
   animation. Use this instead of duplicating motion.

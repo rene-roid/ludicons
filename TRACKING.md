@@ -47,6 +47,16 @@ alphabetical order lucide.dev/icons lists them.
 | 14 | `align-center-horizontal` | `align-center-horizontal.tsx` | both boxes start off-center (one high, one low) and snap onto the line | ✅ done |
 | 15 | `align-center-vertical` | `align-center-vertical.tsx` | both boxes start off-center (one left, one right) and snap onto the line | ✅ done |
 
+## Batch 3 — next 5 icons (20 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 16 | `align-end-horizontal` | `align-end-horizontal.tsx` | boxes fall onto the floor line, land with a small rebound, staggered | ✅ done |
+| 17 | `align-end-vertical` | `align-end-vertical.tsx` | boxes slide right and hit the wall with a small rebound, staggered | ✅ done |
+| 18 | `align-horizontal-distribute-center` | `align-horizontal-distribute-center.tsx` | boxes start bunched in the middle and spread to even spacing (centre ticks ride along) | ✅ done |
+| 19 | `align-horizontal-distribute-end` | `align-horizontal-distribute-end.tsx` | guides draw top→bottom, then each box snaps its right edge onto its guide | ✅ done |
+| 20 | `align-horizontal-distribute-start` | `align-horizontal-distribute-start.tsx` | guides draw top→bottom, then each box snaps its left edge onto its guide | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,

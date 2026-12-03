@@ -20,7 +20,10 @@ reference implementations in `src/icons/animated/`.
 | Air, wind, smoke, steam, water | leaves its source | `flow` along the physical direction, staggered per stream |
 | Alarms / warning lights | alerts | `flash` with `steps(1,end)`, after the trigger arrives |
 | Cast / upload / send | travels to the target, the target reacts | `cast` slide in + `receive` pulse on the target |
-| Align / distribute / justify | gets aligned | parts start off the axis in opposite directions and `snap` onto it |
+| Align center | gets aligned | parts start off the axis in opposite directions and `snap` onto it |
+| Align start / end (a wall or floor line) | pushed against the edge | `impact`: accelerate into the line, small rebound, staggered (`align-end-*`) |
+| Distribute center | spread evenly | parts start bunched (just touching) and spread apart with a spring |
+| Distribute start / end (guide lines) | snap to guides | guides `draw` first, then each part `snap`s its edge onto its guide |
 | Screens / devices (whole object) | wakes up | a short scale pulse (≤1.07), never a big bounce |
 
 Extend this table when you invent a good new pattern.
@@ -77,6 +80,16 @@ Extend this table when you invent a good new pattern.
 /* cast + receive: the thing arrives from outside the viewBox, then the target pulses. */
 @keyframes P-cast { from { transform: translateY(9px); } to { transform: none; } }
 @keyframes P-receive { 0%, 100% { transform: none; } 45% { transform: scale(1.07); } }
+
+/* impact: gravity drop / push into a wall. Fade in first so a part starting outside the frame isn't
+   seen clipped. Use translateX for walls. Duration ~.5s, stagger 80ms. */
+@keyframes P-fall {
+  0%   { transform: translateY(-6px); opacity: 0; animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
+  15%  { opacity: 1; }
+  50%  { transform: none; animation-timing-function: ease-out; }
+  72%  { transform: translateY(-1.2px); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
 
 /* flash: alarm light, steps(1,end). Starts at full opacity so the delayed pre-state isn't dimmed. */
 @keyframes P-flash {
