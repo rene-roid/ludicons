@@ -1,0 +1,213 @@
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --bg: #fafafa;
+  --fg: #18181b;
+  --muted: #71717a;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --accent: #dc2626;
+  --rainbow: conic-gradient(from var(--angle), #ff3b3b, #ff9f1c, #ffe14d, #3ddc84, #2ec4f1, #6c5ce7, #e056fd, #ff3b3b);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0e;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --card: #15151a;
+    --border: #26262d;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 3px; }
+
+/* ---------- Header: hero that collapses into a navbar ----------
+   --p is scroll progress 0 (hero) -> 1 (navbar), written by useCollapseProgress(). */
+:root {
+  --p: 0;
+  --h-full: 340px;
+  --h-min: 68px;
+  --fs-full: 64px;
+  --fs-min: 22px;
+  --controls-w: 640px;
+  --controls-top-full: 276px;
+  --controls-top-min: 12px;
+  --title-top-full: 76px;
+  --title-top-min: 23px;
+  --title-left-min: 70px;
+  /* how far the controls travel right when they dock in the navbar */
+  --controls-shift: calc(50% - var(--controls-w) / 2 - 20px);
+}
+@media (max-width: 900px) {
+  :root {
+    --h-full: 348px;
+    --h-min: 112px;
+    --fs-full: 40px;
+    --fs-min: 20px;
+    --controls-w: calc(100% - 32px);
+    --controls-top-full: 286px;
+    --controls-top-min: 58px;
+    --title-top-full: 64px;
+    --title-top-min: 18px;
+    --controls-shift: 0px;
+  }
+}
+
+.spacer { height: var(--h-full); }
+
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  height: calc((1 - var(--p)) * var(--h-full) + var(--p) * var(--h-min));
+  overflow: hidden;
+}
+.top__bg {
+  position: absolute; inset: 0;
+  opacity: var(--p);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.top__glow {
+  position: absolute; inset: -30% -10% auto; height: 120%;
+  opacity: calc((1 - var(--p)) * .55);
+  background:
+    radial-gradient(40% 50% at 30% 30%, #ff3b3b33, transparent 70%),
+    radial-gradient(40% 50% at 70% 20%, #6c5ce733, transparent 70%),
+    radial-gradient(40% 50% at 50% 60%, #2ec4f133, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+/* progress, as a rainbow line along the bottom of the navbar */
+.top__progress {
+  position: absolute; left: 0; bottom: 0; height: 2px;
+  opacity: var(--p);
+  background: linear-gradient(90deg, #ff3b3b, #ff9f1c, #ffe14d, #3ddc84, #2ec4f1, #6c5ce7, #e056fd);
+}
+
+.logo {
+  position: absolute; z-index: 1;
+  left: 20px; top: calc((var(--h-min) - 36px) / 2);
+  width: 36px; height: 36px; padding: 2px; border-radius: 11px;
+  background: var(--rainbow); animation: spin-angle 4s linear infinite;
+  opacity: var(--p);
+  transform: scale(calc(.4 + var(--p) * .6)) rotate(calc((1 - var(--p)) * -90deg));
+  pointer-events: none;
+}
+:root[data-collapsed='true'] .logo { pointer-events: auto; }
+@media (max-width: 900px) { .logo { top: calc((56px - 36px) / 2 + 2px); } }
+.logo__inner { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 9px; background: var(--card); }
+
+.title {
+  position: absolute; margin: 0; white-space: nowrap; line-height: 1;
+  font-weight: 800; letter-spacing: -0.035em;
+  font-size: calc((1 - var(--p)) * var(--fs-full) + var(--p) * var(--fs-min));
+  top: calc((1 - var(--p)) * var(--title-top-full) + var(--p) * var(--title-top-min));
+  left: calc((1 - var(--p)) * 50% + var(--p) * var(--title-left-min));
+  transform: translateX(calc((1 - var(--p)) * -50%));
+}
+@media (max-width: 900px) { :root { --title-left-min: 64px; } }
+
+/* "Animated": per-letter flowing rainbow, staggered drop-in, wave on hover */
+.word { display: inline-block; }
+.word__letter {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff3b3b, #ff9f1c, #ffe14d, #3ddc84, #2ec4f1, #6c5ce7, #e056fd, #ff3b3b);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation:
+    letter-drop .7s calc(var(--i) * 70ms) cubic-bezier(.34, 1.56, .64, 1) backwards,
+    flow 4.5s calc(var(--i) * -.45s) linear infinite;
+}
+.title:hover .word__letter {
+  animation:
+    letter-drop .7s calc(var(--i) * 70ms) cubic-bezier(.34, 1.56, .64, 1) backwards,
+    flow 4.5s calc(var(--i) * -.45s) linear infinite,
+    letter-hop .55s calc(var(--i) * 45ms) ease-out;
+}
+@keyframes letter-drop {
+  from { transform: translateY(-.5em) scale(.6) rotate(-12deg); opacity: 0; filter: blur(4px); }
+  to   { transform: none; opacity: 1; filter: none; }
+}
+@keyframes letter-hop {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-.22em) scale(1.12); }
+}
+@keyframes flow { from { background-position-x: 0%; } to { background-position-x: 200%; } }
+
+.intro {
+  position: absolute; left: 0; right: 0; top: 168px; padding: 0 16px; text-align: center;
+  opacity: max(0, calc(1 - var(--p) * 3));
+  transform: translateY(calc(var(--p) * -36px));
+  pointer-events: none;
+}
+.intro p { color: var(--muted); margin: 0 auto; max-width: 560px; line-height: 1.6; }
+.intro a { pointer-events: auto; }
+.meter { height: 6px; max-width: 320px; margin: 18px auto 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.meter__bar { height: 100%; border-radius: inherit; background: var(--rainbow); animation: spin 6s linear infinite; }
+.intro .meter__label { font-size: 0.85rem; }
+.meter__label strong { color: var(--fg); }
+@media (max-width: 900px) { .intro { top: 124px; } }
+
+.controls {
+  position: absolute; display: flex; gap: 10px; align-items: center;
+  width: var(--controls-w);
+  top: calc((1 - var(--p)) * var(--controls-top-full) + var(--p) * var(--controls-top-min));
+  left: calc(50% - var(--controls-w) / 2 + var(--p) * var(--controls-shift));
+}
+.controls input {
+  flex: 1 1 auto; min-width: 0; height: 44px;
+  padding: 0 14px; border-radius: 12px; font: inherit;
+  border: 1px solid var(--border); background: var(--card); color: var(--fg);
+}
+.controls input:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; flex: none; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); }
+.tabs button {
+  padding: 7px 11px; border: 0; border-radius: 8px; font: inherit; font-size: 0.8125rem; white-space: nowrap;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.tabs button[aria-selected='true'] { background: var(--fg); color: var(--bg); }
+@media (max-width: 560px) {
+  .tabs button { padding: 7px 9px; }
+  .tabs__count { display: none; }
+}
+
+.grid {
+  max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px;
+}
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+
+.card {
+  border-radius: 14px; padding: 1px; background: var(--border);
+  content-visibility: auto; contain-intrinsic-size: 112px 104px;
+}
+.card__inner {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  height: 100%; min-height: 102px; padding: 16px 6px 12px; border-radius: 13px; background: var(--card);
+}
+.card__name { font-size: 0.7rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card--animated { padding: 2px; background: var(--rainbow); animation: spin-angle 4s linear infinite; }
+.card--animated .card__inner { border-radius: 12px; }
+.card--animated .card__name { color: var(--fg); }
+
+.footer { text-align: center; padding: 24px 16px 48px; color: var(--muted); font-size: 0.85rem; }
+
+@keyframes spin-angle { to { --angle: 360deg; } }
+@keyframes spin { to { filter: hue-rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .card--animated, .meter__bar, .logo { animation: none; }
+  .word__letter, .title:hover .word__letter { animation: none; }
+}
