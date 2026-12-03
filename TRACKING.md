@@ -231,7 +231,7 @@ alphabetical order lucide.dev/icons lists them.
 | 151 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down and pressed flat a beat, then springs back and settles stuck | ✅ done |
 | 152 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | written by hand, like armenian-dram: the bar is rubbed out, the pen rewinds the sign halfway up its stem, writes it again down and round into the curl, strikes the bar across, then the sign pops like a coin landing | ✅ done |
 
-## Batch 10 — up to `beaker` (165 / 2177)
+## Batch 10 — up to `beaker` (172 / 2177)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -246,8 +246,15 @@ alphabetical order lucide.dev/icons lists them.
 | 161 | `baseline` | `baseline.tsx` | snap to the baseline: the letter is pulled up off its line and dangles, tilting, while the line strains up toward it; then it is yanked back down feet first like a magnet, clacks flush with a squash and the line gives under it | ✅ done |
 | 162 | `basketball` | `basketball.tsx` | dribbled: scooped up into the hand, slapped down so it squashes flat on the floor, springs back up stretched and is slapped down again, softer, the seams rolling with each bounce, before it settles round | ✅ done |
 | 163 | `bath` | `bath.tsx` | running a bath: the tap coughs and splutters, then pours a stream of drops into the tub, and bubbles foam up over the rim one after another and pop | ✅ done |
-| 164 | `beach-ball` | `beach-ball.tsx` | slapped: smacked from the top-left, the light ball dents flat along the blow and is shoved a little, its band whirls half a turn, and the soft vinyl jiggles back and forth before it settles round | ✅ done |
-| 165 | `beaker` | `beaker.tsx` | swirled: held by the rim, the beaker swings out one way and back like a pendulum, and the liquid lags behind, sloshing up the opposite wall at each turn before it levels out | ✅ done |
+| 164 | `battery` | `battery.tsx` | dead battery: shaken hard to squeeze out the last of its charge, a single bar flickers on for a moment and dies, and the battery slumps with a sigh | ✅ done |
+| 165 | `battery-charging` | `battery-charging.tsx` | charging: the bolt is sucked back up to its top, then strikes down through the battery like lightning and flashes twice; the battery jumps with each flash and the terminal sparks | ✅ done |
+| 166 | `battery-exclamation-point` | `battery-exclamation-point.tsx` | battery warning: the battery gives a sick shudder, the exclamation mark jumps up through the gap in its top, slams back down with a squash and flashes twice like a warning light | ✅ done |
+| 167 | `battery-full` | `battery-full.tsx` | charged up: the three bars drain away from the right, power comes in at the terminal, and they charge back up one by one from the left, each shooting past full; the last one makes the battery jump | ✅ done |
+| 168 | `battery-low` | `battery-low.tsx` | running low: the last bar drains away, the terminal sparks weakly, and the bar sputters back on like a dying bulb before it catches and just holds; the battery gives a feeble shiver | ✅ done |
+| 169 | `battery-medium` | `battery-medium.tsx` | half charged: the two bars drain away from the right, power comes in at the terminal, and they charge back up one by one from the left, each shooting past full as the battery jumps; the third slot stays empty | ✅ done |
+| 170 | `battery-plus` | `battery-plus.tsx` | power added: the plus is pressed in like a button, held a beat, then springs back out past its size with a small twist; the battery jumps with the charge and the terminal sparks | ✅ done |
+| 171 | `beach-ball` | `beach-ball.tsx` | slapped: smacked from the top-left, the light ball dents flat along the blow and is shoved a little, its band whirls half a turn, and the soft vinyl jiggles back and forth before it settles round | ✅ done |
+| 172 | `beaker` | `beaker.tsx` | swirled: held by the rim, the beaker swings out one way and back like a pendulum, and the liquid lags behind, sloshing up the opposite wall at each turn before it levels out | ✅ done |
 
 ## Conventions for an animated icon file
 
