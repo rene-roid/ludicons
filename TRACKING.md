@@ -180,7 +180,7 @@ alphabetical order lucide.dev/icons lists them.
 | 110 | `arrows-up-from-line` | `arrows-up-from-line.tsx` | double barrel: both arrows are sucked down behind the line, then fire one after the other; the line twangs with each shot | ✅ done |
 | 111 | `asterisk` | `asterisk.tsx` | firework: twists back and curls up tight like a burning fuse, bursts open flinging sparks between its spokes, spins to rest | ✅ done |
 | 112 | `asterism` | `asterism.tsx` | turning sky: the three stars wheel clockwise round the triangle, each spinning half a turn into the next one's place, overshoot and settle | ✅ done |
-| 113 | `astroid` | `astroid.tsx` | boomerang throwing star: winds back, is flung spinning away, curves round and whirls back from the other side, thunks into place and quivers | ✅ done |
+| 113 | `astroid` | `astroid.tsx` | boomerang throwing star: cocked back, flung out on one smooth looping flight that shrinks into the distance at the far end, sails home from the other side and drifts past before settling | ✅ done |
 
 ## Conventions for an animated icon file
 
