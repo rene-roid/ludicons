@@ -16,23 +16,25 @@ const css = `
 .la-baseline:hover .la-baseline__line, .la-baseline.la-on .la-baseline__line { animation: la-baseline-give 1s both; }
 @keyframes la-baseline-snap {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  20% { transform: translateY(-2.6px) rotate(-11deg); animation-timing-function: ease-in-out; }
-  30% { transform: translateY(-2.7px) rotate(7deg); animation-timing-function: ease-in-out; }
-  39% { transform: translateY(-2.6px) rotate(-3deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  45% { transform: translateY(-1px) scale(.92, 1.1); animation-timing-function: linear; }
-  48% { transform: translateY(.5px) scale(1.14, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { transform: translateY(-.5px) scale(.96, 1.05); animation-timing-function: ease-in-out; }
-  72% { transform: scale(1.03, .98); animation-timing-function: ease-in-out; }
-  84% { transform: scale(.995, 1.005); animation-timing-function: ease-in-out; }
+  20% { transform: translateY(-2.6px) rotate(-14deg); animation-timing-function: ease-in-out; }
+  30% { transform: translateY(-2.7px) rotate(9deg); animation-timing-function: ease-in-out; }
+  39% { transform: translateY(-2.6px) rotate(-4deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
+  45% { transform: translateY(-.6px) scale(.9, 1.12); animation-timing-function: linear; }
+  48% { transform: translateY(1.6px) scale(1.18, .78); animation-timing-function: ease-out; }
+  56% { transform: translateY(1.4px) scale(1.14, .82); animation-timing-function: cubic-bezier(.3, .8, .4, 1); }
+  67% { transform: translateY(-.8px) scale(.95, 1.06); animation-timing-function: ease-in-out; }
+  77% { transform: translateY(.2px) scale(1.03, .98); animation-timing-function: ease-in-out; }
+  88% { transform: scale(.995, 1.005); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
 @keyframes la-baseline-give {
   0%, 26% { transform: none; animation-timing-function: ease-in-out; }
   40% { transform: translateY(-1.5px) scaleX(.94); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  48% { transform: translateY(.9px) scaleX(1.04); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { transform: translateY(-.3px); animation-timing-function: ease-in-out; }
-  72% { transform: translateY(.1px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  48% { transform: translateY(1.7px) scaleX(1.07); animation-timing-function: ease-out; }
+  56% { transform: translateY(1.5px) scaleX(1.06); animation-timing-function: cubic-bezier(.3, .8, .4, 1); }
+  67% { transform: translateY(-.7px) scaleX(.98); animation-timing-function: ease-in-out; }
+  77% { transform: translateY(.2px); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-baseline .la-baseline__letter, .la-baseline .la-baseline__line { animation: none !important; } }
 `

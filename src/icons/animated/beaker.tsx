@@ -26,7 +26,7 @@ const css = `
 @keyframes la-beaker-slosh {
   0% { transform: none; }
   9% { transform: rotate(4deg); }
-  25% { transform: rotate(-12deg) scaleX(1.03); }
+  25% { transform: rotate(-18deg) scaleX(1.05); }
   33% { transform: rotate(-24deg) scaleX(1.06); }
   42% { transform: rotate(6deg); }
   50% { transform: rotate(20deg) scaleX(1.05); }

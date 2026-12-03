@@ -17,10 +17,10 @@ const css = `
 .la-battery-low:hover .la-battery-low__bar, .la-battery-low.la-on .la-battery-low__bar { animation: la-battery-low-sputter 1.05s both; }
 @keyframes la-battery-low-shiver {
   0%, 66% { transform: none; }
-  70% { transform: translateY(-.8px) rotate(-2.5deg); }
-  75% { transform: translateY(-.4px) rotate(2deg); }
-  80% { transform: rotate(-1.4deg); }
-  85% { transform: rotate(.8deg); }
+  70% { transform: translateY(-1px) rotate(-5deg); }
+  75% { transform: translateY(-.5px) rotate(4.5deg); }
+  80% { transform: rotate(-3deg); }
+  85% { transform: rotate(1.6deg); }
   91%, 100% { transform: none; }
 }
 @keyframes la-battery-low-spark {

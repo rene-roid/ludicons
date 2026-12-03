@@ -6,34 +6,31 @@ export interface BarcodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Scanned at the checkout: a laser line sweeps down across the stripes and back up to the middle, blinks
-// twice as it beeps, and the stripes jump one after another from left to right as they are read.
+// Scanned at the checkout: a thin laser line flicks on above the stripes, sweeps quickly down past them and
+// back up to the middle, then zips shut to a point like a scanner switching off; the stripes give one sharp jolt
+// together as the code is read (beep).
 const css = `
-.la-barcode__bar-0, .la-barcode__bar-1, .la-barcode__bar-2, .la-barcode__bar-3, .la-barcode__bar-4 { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-barcode__fx-laser { opacity: 0; }
-.la-barcode:hover .la-barcode__fx-laser, .la-barcode.la-on .la-barcode__fx-laser { animation: la-barcode-sweep .62s both; }
-.la-barcode:hover .la-barcode__bar-0, .la-barcode.la-on .la-barcode__bar-0 { animation: la-barcode-read .45s 0.60s both; }
-.la-barcode:hover .la-barcode__bar-1, .la-barcode.la-on .la-barcode__bar-1 { animation: la-barcode-read .45s 0.65s both; }
-.la-barcode:hover .la-barcode__bar-2, .la-barcode.la-on .la-barcode__bar-2 { animation: la-barcode-read .45s 0.70s both; }
-.la-barcode:hover .la-barcode__bar-3, .la-barcode.la-on .la-barcode__bar-3 { animation: la-barcode-read .45s 0.75s both; }
-.la-barcode:hover .la-barcode__bar-4, .la-barcode.la-on .la-barcode__bar-4 { animation: la-barcode-read .45s 0.80s both; }
+.la-barcode__bars { transform-box: view-box; transform-origin: 12px 19px; }
+.la-barcode__fx-laser { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-barcode:hover .la-barcode__fx-laser, .la-barcode.la-on .la-barcode__fx-laser { animation: la-barcode-sweep 1s both; }
+.la-barcode:hover .la-barcode__bars, .la-barcode.la-on .la-barcode__bars { animation: la-barcode-beep 1s both; }
 @keyframes la-barcode-sweep {
-  0% { opacity: 0; transform: translateY(-8.6px); animation-timing-function: ease-in-out; }
-  6% { opacity: 1; transform: translateY(-8.6px); animation-timing-function: ease-in-out; }
-  46% { opacity: 1; transform: translateY(8.6px); animation-timing-function: ease-in-out; }
-  72% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  78% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  90%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: translateY(-9.3px) scaleX(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  6% { opacity: 1; transform: translateY(-9.3px); animation-timing-function: ease-in-out; }
+  28% { opacity: 1; transform: translateY(9.3px); animation-timing-function: ease-in-out; }
+  46%, 52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60% { opacity: 1; transform: scaleX(0); animation-timing-function: steps(1, end); }
+  61%, 100% { opacity: 0; transform: scaleX(0); }
 }
-@keyframes la-barcode-read {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30% { transform: translateY(-2px) scaleY(1.06); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  55% { transform: scaleY(.88); animation-timing-function: ease-out; }
-  75% { transform: scaleY(1.03); animation-timing-function: ease-in-out; }
+@keyframes la-barcode-beep {
+  0%, 54% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60% { transform: scaleY(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70% { transform: translateY(-1.6px) scale(1.02, 1.08); animation-timing-function: ease-in-out; }
+  80% { transform: scaleY(.96); animation-timing-function: ease-in-out; }
+  90% { transform: scaleY(1.01); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-barcode .la-barcode__fx-laser, .la-barcode .la-barcode__bar-0, .la-barcode .la-barcode__bar-1, .la-barcode .la-barcode__bar-2, .la-barcode .la-barcode__bar-3, .la-barcode .la-barcode__bar-4 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-barcode .la-barcode__fx-laser, .la-barcode .la-barcode__bars { animation: none !important; } }
 `
 
 export function BarcodeIcon({ size = 24, animate, className, ...props }: BarcodeIconProps) {
@@ -52,13 +49,15 @@ export function BarcodeIcon({ size = 24, animate, className, ...props }: Barcode
       {...props}
     >
       <style>{css}</style>
-      <path className="la-barcode__bar-0" d="M3 5v14" />
-      <path className="la-barcode__bar-1" d="M8 5v14" />
-      <path className="la-barcode__bar-2" d="M12 5v14" />
-      <path className="la-barcode__bar-3" d="M17 5v14" />
-      <path className="la-barcode__bar-4" d="M21 5v14" />
+      <g className="la-barcode__bars">
+        <path d="M3 5v14" />
+        <path d="M8 5v14" />
+        <path d="M12 5v14" />
+        <path d="M17 5v14" />
+        <path d="M21 5v14" />
+      </g>
       {/* the scanner's laser line: only exists while scanning */}
-      <path className="la-barcode__fx-laser" strokeWidth={1.25} d="M1 12h22" />
+      <path className="la-barcode__fx-laser" strokeWidth={1} d="M.6 12h22.8" />
     </svg>
   )
 }
