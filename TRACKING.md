@@ -84,7 +84,7 @@ alphabetical order lucide.dev/icons lists them.
 | 41 | `angle` | `angle.tsx` | it opens: the vertical leg swings up from lying flat, hinged at the corner, and the arc grows with it like a protractor | ✅ done |
 | 42 | `antenna` | `antenna.tsx` | a signal wave sweeps across the dipoles, each swaying on its base | ✅ done |
 | 43 | `anvil` | `anvil.tsx` | in use: a hammer appears, strikes the face twice with sparks flying, the anvil dips and rings, the base thuds | ✅ done |
-| 44 | `aperture` | `aperture.tsx` | the shutter fires: every blade swings in on its rim pin until the hole seals, then springs back open | ✅ done |
+| 44 | `aperture` | `aperture.tsx` | a photo is taken: the iris opens a touch, snaps shut with a swirl as the camera kicks back and the flash glints, then springs back open | ✅ done |
 | 45 | `app-window` | `app-window.tsx` | window zooms open, title bar is ruled in, tab buttons drop in | ✅ done |
 | 46 | `app-window-mac` | `app-window-mac.tsx` | window takes focus, traffic lights switch on one by one | ✅ done |
 | 47 | `app-window-mac-minus` | `app-window-mac-minus.tsx` | minus appears, window minimises toward it and springs back | ✅ done |
