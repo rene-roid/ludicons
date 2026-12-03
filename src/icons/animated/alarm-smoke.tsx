@@ -12,8 +12,8 @@ const css = `
 .la-alarm-smoke:hover .la-alarm-smoke__s3, .la-alarm-smoke.la-on .la-alarm-smoke__s3 { animation: la-alarm-smoke-rise .9s .16s ease-in-out both; }
 .la-alarm-smoke:hover .la-alarm-smoke__light, .la-alarm-smoke.la-on .la-alarm-smoke__light { animation: la-alarm-smoke-flash .5s .5s steps(1, end) both; }
 @keyframes la-alarm-smoke-rise {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-  to   { stroke-dasharray: 1 1; stroke-dashoffset: -2; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: -2.1; }
 }
 @keyframes la-alarm-smoke-flash {
   0%, 40%, 80%, 100% { opacity: 1; }

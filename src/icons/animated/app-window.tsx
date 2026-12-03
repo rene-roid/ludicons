@@ -18,8 +18,8 @@ const css = `
   100% { transform: none; opacity: 1; }
 }
 @keyframes la-app-window-draw {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  to { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-app-window .la-app-window__frame, .la-app-window .la-app-window__bar, .la-app-window .la-app-window__b1, .la-app-window .la-app-window__b2 { animation: none !important; } }
 `

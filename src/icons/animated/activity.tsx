@@ -9,8 +9,8 @@ export interface ActivityIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 const css = `
 .la-activity:hover .la-line, .la-activity.la-on .la-line { animation: la-activity-draw .9s ease-out both; }
 @keyframes la-activity-draw {
-  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  to   { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-activity .la-line { animation: none !important; } }
 `

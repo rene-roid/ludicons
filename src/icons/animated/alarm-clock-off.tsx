@@ -29,8 +29,8 @@ const css = `
   18%, 36% { transform: translateY(-.5px) rotate(16deg); }
 }
 @keyframes la-alarm-clock-off-draw {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  to   { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-alarm-clock-off .la-alarm-clock-off__body, .la-alarm-clock-off .la-alarm-clock-off__bell-l, .la-alarm-clock-off .la-alarm-clock-off__bell-r, .la-alarm-clock-off .la-alarm-clock-off__slash { animation: none !important; } }
 `

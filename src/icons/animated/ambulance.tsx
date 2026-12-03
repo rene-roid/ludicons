@@ -15,7 +15,7 @@ const css = `
   45% { transform: translateY(-.8px) rotate(1.5deg); }
 }
 @keyframes la-ambulance-siren {
-  0%, 30%, 60%, 100% { opacity: 1; }
+  0%, 30%, 60%, 90%, 100% { opacity: 1; }
   15%, 45%, 75% { opacity: .15; }
 }
 .la-ambulance__body { transform-box: view-box; transform-origin: 7px 18px; }

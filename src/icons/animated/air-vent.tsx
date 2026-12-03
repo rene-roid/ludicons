@@ -12,8 +12,8 @@ const css = `
 .la-air-vent:hover .la-air-vent__air-a, .la-air-vent.la-on .la-air-vent__air-a { animation: la-air-vent-out 1s .05s ease-in-out both; }
 .la-air-vent:hover .la-air-vent__air-b, .la-air-vent.la-on .la-air-vent__air-b { animation: la-air-vent-out 1s .2s ease-in-out both; }
 @keyframes la-air-vent-out {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-  to   { stroke-dasharray: 1 1; stroke-dashoffset: 2; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 2.1; }
 }
 @keyframes la-air-vent-hum {
   0%, 60%, 100% { transform: none; }

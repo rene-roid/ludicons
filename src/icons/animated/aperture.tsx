@@ -12,8 +12,8 @@ const css = `
 .la-aperture:hover .la-aperture__ring, .la-aperture.la-on .la-aperture__ring { animation: la-aperture-click .8s ease-in-out both; }
 @keyframes la-aperture-iris {
   0% { transform: none; }
-  50% { transform: rotate(40deg) scale(.55); }
-  100% { transform: rotate(60deg); }
+  50% { transform: rotate(30deg) scale(.55); }
+  100% { transform: none; }
 }
 @keyframes la-aperture-click {
   0%, 100% { transform: none; }

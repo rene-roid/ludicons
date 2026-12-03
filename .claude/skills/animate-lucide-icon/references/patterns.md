@@ -54,18 +54,21 @@ Extend this table when you invent a good new pattern.
 ## Keyframes
 
 ```css
-/* draw: trace a stroke from its start. Needs pathLength={1} on the shape. Use a 1 2 dasharray: with
-   1 1 the next dash starts exactly at the path end and its round cap shows as a dot at frame 0. */
+/* draw: trace a stroke from its start. Needs pathLength={1} on the shape. Use 1.05, never 1: Chrome's
+   dash of exactly 1 stops a hair short of the path end, so the last frame is missing a sliver of the end
+   cap and it pops back when the animation ends; and with a 1 1 dasharray the next dash starts exactly at
+   the path end, so its round cap shows as a dot at frame 0. From the end instead: offset -1.05 -> 0. */
 @keyframes P-draw {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  to   { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 
 /* flow: the stroke drains out along its direction and refills behind it, so it reads as travelling.
-   Use `to 2` for flow in the d-path's direction, `to -2` against it. Needs pathLength={1}. */
+   Use `to 2.1` for flow in the d-path's direction, `to -2.1` against it (one full 1.05 + 1.05 period).
+   Needs pathLength={1}. */
 @keyframes P-flow {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-  to   { stroke-dasharray: 1 1; stroke-dashoffset: 2; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 2.1; }
 }
 
 /* rattle: a ringing object. Use view-box origin at the body centre (clock: 12px 13px), .9s ease-in-out. */

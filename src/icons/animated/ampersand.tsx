@@ -10,8 +10,8 @@ const css = `
 .la-ampersand:hover .la-ampersand__stroke, .la-ampersand.la-on .la-ampersand__stroke { animation: la-ampersand-write .75s cubic-bezier(.45, 0, .25, 1) both; }
 .la-ampersand:hover .la-ampersand__bar, .la-ampersand.la-on .la-ampersand__bar { animation: la-ampersand-write .2s .68s ease-out both; }
 @keyframes la-ampersand-write {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  to { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-ampersand .la-ampersand__stroke, .la-ampersand .la-ampersand__bar { animation: none !important; } }
 `

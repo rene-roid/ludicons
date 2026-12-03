@@ -12,8 +12,8 @@ const css = `
 .la-armenian-dram:hover .la-armenian-dram__bar1, .la-armenian-dram.la-on .la-armenian-dram__bar1 { animation: la-armenian-dram-draw .2s .42s ease-out both; }
 .la-armenian-dram:hover .la-armenian-dram__bar2, .la-armenian-dram.la-on .la-armenian-dram__bar2 { animation: la-armenian-dram-draw .2s .56s ease-out both; }
 @keyframes la-armenian-dram-draw {
-  from { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
-  to   { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 2; stroke-dashoffset: 1.05; }
+  to   { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-armenian-dram .la-armenian-dram__arch, .la-armenian-dram .la-armenian-dram__bar1, .la-armenian-dram .la-armenian-dram__bar2 { animation: none !important; } }
 `

@@ -11,8 +11,8 @@ const css = `
 .la-ad:hover .la-a, .la-ad.la-on .la-a { animation: la-ad-rise .4s .35s ease-out both; }
 .la-ad:hover .la-d, .la-ad.la-on .la-d { animation: la-ad-rise .4s .5s ease-out both; }
 @keyframes la-ad-draw {
-  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  to   { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @keyframes la-ad-rise {
   from { transform: translateY(3px); opacity: 0; }

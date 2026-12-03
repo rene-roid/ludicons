@@ -30,7 +30,9 @@ the object, read clearly at 24px, and end exactly on the original icon.
    - Frame 0: does anything flash, dim, or sit in a weird pre-state before its delay starts?
    - Direction: does flow (air, smoke, water, signal, arrows) travel the way it does in reality?
    - Sequencing: does the cause happen before the effect (the object reacts, then the symbol is applied)?
-   - Last frame: is it identical to the static icon?
+   - Last frame: is it identical to the static icon? Run `bun run audit-ends <names>`, which pixel-diffs
+     the last frames against the static render; any row flagged `END DIFFERS` snaps visibly when the
+     animation ends. Read `.filmstrip/audit.png` (rest | last frame | diffs) to see where.
    - Is the motion readable at small size, or too subtle or too chaotic?
    Iterate until every row passes. Never report an animation as done without looking at its filmstrip.
 7. **Build:** `bun run build` must pass.
@@ -94,9 +96,13 @@ the object, read clearly at 24px, and end exactly on the original icon.
   correct pre-state. For example, a flashing light must start at opacity 1, not dimmed (this was the
   alarm-smoke bug).
 - **Only set `stroke-dasharray` inside keyframes.** At rest the stroke must be solid. With
-  `pathLength={1}`: `dasharray 1 1` + offset `1 → 0` draws from the path's *start*, offset `-1 → 0`
-  draws from its *end*. For "flow" (a drain-then-refill that looks like travel), animate offset
-  `0 → 2` for flow along the path direction, or `0 → -2` for flow against it. **Check which end the `d`
+  `pathLength={1}`: `dasharray 1.05 1.05` + offset `1.05 → 0` draws from the path's *start*, offset
+  `-1.05 → 0` draws from its *end*. For "flow" (a drain-then-refill that looks like travel), animate
+  offset `0 → 2.1` for flow along the path direction, or `0 → -2.1` for flow against it. **Never use
+  1:** Chrome's dash of exactly 1 ends a hair short of the path end, so the end cap is clipped on the
+  last frame and pops back when the animation ends; it also leaves a stray cap dot at frame 0. Chrome
+  also mis-measures tiny `a` arcs under dashes (angle's 2px corner): draw an `__fx-` stand-in with the
+  equivalent cubic instead. **Check which end the `d`
   starts at** (the first `M`), because Lucide's paths often run opposite to the physical flow (the
   air-vent swirls start at the curl tip, not at the vent).
 - **Transform origins:** use `transform-box: fill-box; transform-origin: center` for parts that
@@ -113,6 +119,11 @@ the object, read clearly at 24px, and end exactly on the original icon.
   (distribute-center uses ±1.5px, not ±3px).
 - **Ease-in falls start slow.** A gravity drop spends most of its time near the start position, so
   keep the whole drop at about .5s, otherwise it looks stuck.
+- **Stand-ins must match the original exactly on the last frame**, including rounded corners and
+  joins: angle's first stand-in had a sharp corner where Lucide's L is rounded, so the corner visibly
+  jumped at the handoff. Rotating parts must also end at `none`, not a symmetric angle like
+  `rotate(60deg)` (aperture), because the rotated copy rasterizes differently. Blinks must end on, with
+  the last "on" a beat before 100%, not exactly at it (ambulance).
 - **Props and stand-ins (`__fx-`):** an icon can gain a temporary actor that tells the story: anvil
   gets a hammer that strikes it (with sparks), and amphora gets puffs of air. When a motion needs to
   hinge a part that Lucide drew as one path (angle's L), hide the original with

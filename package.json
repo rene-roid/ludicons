@@ -10,7 +10,8 @@
     "sync-icons": "bun scripts/sync-icons.mjs",
     "status": "bun scripts/status.mjs",
     "check": "bun scripts/check-icons.mjs",
-    "filmstrip": "bun scripts/filmstrip.tsx"
+    "filmstrip": "bun scripts/filmstrip.tsx",
+    "audit-ends": "bun scripts/audit-ends.tsx"
   },
   "dependencies": {
     "react": "^19.3.1",
