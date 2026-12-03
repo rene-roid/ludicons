@@ -8,10 +8,8 @@ export interface BadgePercentIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it jiggles like soft wax before it sets.
-// The two dots of the percent swap places: they wind back while the badge is lifted, and once the seal has
-// landed they swing round each other, bowing out wide to pass the ends of the slash, overshoot their new spots
-// and click in. After half a turn each dot sits exactly where the other was, so the last step to `none` is
-// invisible.
+// The percent is put together: its two dots are tossed up as the badge is lifted and, once the seal has
+// landed, drop back into place one after the other, each landing with a plop (squash, a small bounce).
 const css = `
 .la-badge-percent .la-badge-percent__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-percent .la-badge-percent__fx-tick { opacity: 0; }
@@ -33,31 +31,30 @@ const css = `
   34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-.la-badge-percent .la-badge-percent__orbit-a, .la-badge-percent .la-badge-percent__orbit-b { transform-box: view-box; transform-origin: 12px 12px; }
-.la-badge-percent:hover .la-badge-percent__orbit-a, .la-badge-percent.la-on .la-badge-percent__orbit-a { animation: la-badge-percent-swap 1.1s both; }
-.la-badge-percent:hover .la-badge-percent__orbit-b, .la-badge-percent.la-on .la-badge-percent__orbit-b { animation: la-badge-percent-swap 1.1s both; }
-.la-badge-percent:hover .la-badge-percent__out-a, .la-badge-percent.la-on .la-badge-percent__out-a { animation: la-badge-percent-bow-a 1.1s both; }
-.la-badge-percent:hover .la-badge-percent__out-b, .la-badge-percent.la-on .la-badge-percent__out-b { animation: la-badge-percent-bow-b 1.1s both; }
-@keyframes la-badge-percent-swap {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18.18%, 32.73% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  65.45% { transform: rotate(193deg); animation-timing-function: ease-in-out; }
-  73.64% { transform: rotate(175deg); animation-timing-function: ease-in-out; }
-  80.91% { transform: rotate(182deg); animation-timing-function: ease-in-out; }
-  87.27% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  88.18%, 100% { transform: none; }
+.la-badge-percent .la-badge-percent__dot-a, .la-badge-percent .la-badge-percent__dot-b { transform-box: fill-box; transform-origin: 50% 100%; }
+.la-badge-percent:hover .la-badge-percent__dot-a, .la-badge-percent.la-on .la-badge-percent__dot-a { animation: la-badge-percent-plop-a 1.1s both; }
+.la-badge-percent:hover .la-badge-percent__dot-b, .la-badge-percent.la-on .la-badge-percent__dot-b { animation: la-badge-percent-plop-b 1.1s both; }
+@keyframes la-badge-percent-plop-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14% { transform: translateY(-2.6px); animation-timing-function: ease-in-out; }
+  29.09% { transform: translateY(-2.9px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  37.27% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40% { transform: scale(1.5, .6); animation-timing-function: ease-out; }
+  44.55% { transform: translateY(-1px) scale(.9, 1.15); animation-timing-function: ease-in; }
+  49.09% { transform: scale(1.15, .85); animation-timing-function: ease-out; }
+  53.64%, 100% { transform: none; }
 }
-@keyframes la-badge-percent-bow-a {
-  0%, 32.73% { transform: none; animation-timing-function: ease-in-out; }
-  49.09% { transform: translate(-2.1px, -2.1px); animation-timing-function: ease-in-out; }
-  65.45%, 100% { transform: none; }
+@keyframes la-badge-percent-plop-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14% { transform: translateY(-2.6px); animation-timing-function: ease-in-out; }
+  41.82% { transform: translateY(-2.9px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  50% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.73% { transform: scale(1.5, .6); animation-timing-function: ease-out; }
+  57.27% { transform: translateY(-1px) scale(.9, 1.15); animation-timing-function: ease-in; }
+  61.82% { transform: scale(1.15, .85); animation-timing-function: ease-out; }
+  66.36%, 100% { transform: none; }
 }
-@keyframes la-badge-percent-bow-b {
-  0%, 32.73% { transform: none; animation-timing-function: ease-in-out; }
-  49.09% { transform: translate(2.1px, 2.1px); animation-timing-function: ease-in-out; }
-  65.45%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-badge-percent .la-badge-percent__seal, .la-badge-percent .la-badge-percent__fx-tick, .la-badge-percent .la-badge-percent__orbit-a, .la-badge-percent .la-badge-percent__orbit-b, .la-badge-percent .la-badge-percent__out-a, .la-badge-percent .la-badge-percent__out-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-percent .la-badge-percent__seal, .la-badge-percent .la-badge-percent__fx-tick, .la-badge-percent .la-badge-percent__dot-a, .la-badge-percent .la-badge-percent__dot-b { animation: none !important; } }
 `
 
 export function BadgePercentIcon({ size = 24, animate, className, ...props }: BadgePercentIconProps) {
@@ -79,12 +76,8 @@ export function BadgePercentIcon({ size = 24, animate, className, ...props }: Ba
       <g className="la-badge-percent__seal">
         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
         <path d="m15 9-6 6" />
-        <g className="la-badge-percent__orbit-a">
-          <path className="la-badge-percent__out-a" d="M9 9h.01" />
-        </g>
-        <g className="la-badge-percent__orbit-b">
-          <path className="la-badge-percent__out-b" d="M15 15h.01" />
-        </g>
+        <path className="la-badge-percent__dot-a" d="M9 9h.01" />
+        <path className="la-badge-percent__dot-b" d="M15 15h.01" />
       </g>
       <path className="la-badge-percent__fx-tick" pathLength={1} strokeWidth={1.5} d="M20.9 3.1l1.4-1.4" />
       <path className="la-badge-percent__fx-tick" pathLength={1} strokeWidth={1.5} d="M3.1 3.1 1.7 1.7" />

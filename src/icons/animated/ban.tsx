@@ -14,23 +14,22 @@ const css = `
 .la-ban:hover .la-ban__bar, .la-ban.la-on .la-ban__bar { animation: la-ban-slam 1s both; }
 @keyframes la-ban-slam {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  24% { transform: rotate(48deg); animation-timing-function: ease-in-out; }
-  28% { transform: rotate(45deg); animation-timing-function: ease-in-out; }
-  32% { transform: rotate(49deg); animation-timing-function: ease-in-out; }
-  35% { transform: rotate(47deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  42% { transform: rotate(-10deg); animation-timing-function: ease-out; }
-  50% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
-  58% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  66% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  74%, 100% { transform: none; }
+  22% { transform: rotate(48deg); animation-timing-function: ease-in-out; }
+  26% { transform: rotate(45deg); animation-timing-function: ease-in-out; }
+  29% { transform: rotate(49deg); animation-timing-function: ease-in-out; }
+  31% { transform: rotate(47deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  38% { transform: rotate(-10deg); animation-timing-function: ease-out; }
+  46% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
+  54% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
+  62% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
 }
 @keyframes la-ban-shudder {
-  0%, 41% { transform: none; animation-timing-function: ease-out; }
-  45% { transform: rotate(45deg) scale(1.08, .91) rotate(-45deg); animation-timing-function: ease-in-out; }
-  53% { transform: rotate(45deg) scale(.95, 1.05) rotate(-45deg); animation-timing-function: ease-in-out; }
-  61% { transform: rotate(45deg) scale(1.03, .98) rotate(-45deg); animation-timing-function: ease-in-out; }
-  69% { transform: rotate(45deg) scale(.99, 1.01) rotate(-45deg); animation-timing-function: ease-in-out; }
-  77%, 100% { transform: none; }
+  0%, 37% { transform: none; animation-timing-function: ease-out; }
+  41% { transform: rotate(45deg) scale(1.08, .91) rotate(-45deg); animation-timing-function: ease-in-out; }
+  49% { transform: rotate(45deg) scale(1, 1.04) rotate(-45deg); animation-timing-function: ease-in-out; }
+  57% { transform: rotate(45deg) scale(1.03, .98) rotate(-45deg); animation-timing-function: ease-in-out; }
+  65%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-ban .la-ban__ring, .la-ban .la-ban__bar { animation: none !important; } }
 `

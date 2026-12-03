@@ -6,9 +6,9 @@ export interface BangladeshiTakaIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Written by hand, like armenian-dram: the pen rubs out the bar, rewinds the sign back up to its top curl,
+// Written by hand, like armenian-dram: the pen rubs out the bar, rewinds the sign halfway up its stem,
 // writes it again down the stem and round into the curl, strikes the bar across, then the sign pops like a
-// coin landing on the counter. The curl stays as a stub while rewound, so the frame is never empty.
+// coin landing on the counter. The top curl and half the stem stay while rewound, so the frame is never empty.
 const css = `
 .la-bangladeshi-taka .la-bangladeshi-taka__sign { transform-box: view-box; transform-origin: 12px 21px; }
 .la-bangladeshi-taka:hover .la-bangladeshi-taka__stroke, .la-bangladeshi-taka.la-on .la-bangladeshi-taka__stroke { animation: la-bangladeshi-taka-write 1.25s both; }
@@ -16,19 +16,20 @@ const css = `
 .la-bangladeshi-taka:hover .la-bangladeshi-taka__sign, .la-bangladeshi-taka.la-on .la-bangladeshi-taka__sign { animation: la-bangladeshi-taka-ching 1.25s both; }
 @keyframes la-bangladeshi-taka-write {
   0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  20%, 23% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .78; animation-timing-function: ease-in-out; }
-  52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  16%, 19% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .5; animation-timing-function: ease-in-out; }
+  46%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-bangladeshi-taka-strike {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  9%, 61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-out; }
-  70%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  9%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-out; }
+  59%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-bangladeshi-taka-ching {
-  0%, 70% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  79% { transform: translateY(-.4px) scale(1.07) rotate(-7deg); animation-timing-function: ease-in-out; }
-  87% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
-  94% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
+  0%, 59% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  69% { transform: translateY(-.4px) scale(1.07) rotate(-7deg); animation-timing-function: ease-in-out; }
+  78% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
+  87% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
+  94% { transform: rotate(.3deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bangladeshi-taka .la-bangladeshi-taka__sign, .la-bangladeshi-taka .la-bangladeshi-taka__stroke, .la-bangladeshi-taka .la-bangladeshi-taka__bar { animation: none !important; } }

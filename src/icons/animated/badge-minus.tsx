@@ -40,9 +40,9 @@ const css = `
   30.91% { stroke-dasharray: .3 2; stroke-dashoffset: -.35; transform: none; animation-timing-function: ease-in-out; }
   37.27% { stroke-dasharray: .38 2; stroke-dashoffset: -.31; transform: none; animation-timing-function: ease-in-out; }
   50% { stroke-dasharray: .32 2; stroke-dashoffset: -.34; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.82% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.14); animation-timing-function: ease-in-out; }
-  70% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(.94); animation-timing-function: ease-in-out; }
-  78.18% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.03); animation-timing-function: ease-in-out; }
+  61.82% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.25); animation-timing-function: ease-in-out; }
+  70% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(.9); animation-timing-function: ease-in-out; }
+  78.18% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.06); animation-timing-function: ease-in-out; }
   86.36%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-minus .la-badge-minus__seal, .la-badge-minus .la-badge-minus__fx-tick, .la-badge-minus .la-badge-minus__minus { animation: none !important; } }

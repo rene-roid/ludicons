@@ -9,7 +9,7 @@ export interface BadgeXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it jiggles like soft wax before it sets.
 // "No!": the X stays on the badge the whole time. It rears back with a twist as the badge is lifted, is
-// slammed flat with it, then shakes its head hard, side to side, dying away.
+// slammed flat with it, and once the badge has set it shakes its head hard, side to side, dying away.
 const css = `
 .la-badge-x .la-badge-x__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-x .la-badge-x__fx-tick { opacity: 0; }
@@ -37,14 +37,13 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   18.18% { transform: rotate(-14deg) scale(1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.82% { transform: none; animation-timing-function: ease-in-out; }
-  38.18% { transform: translateX(-1.6px) rotate(-18deg); animation-timing-function: ease-in-out; }
-  45.45% { transform: translateX(1.5px) rotate(16deg); animation-timing-function: ease-in-out; }
-  52.73% { transform: translateX(-1.2px) rotate(-12deg); animation-timing-function: ease-in-out; }
-  60% { transform: translateX(.9px) rotate(8deg); animation-timing-function: ease-in-out; }
-  67.27% { transform: translateX(-.5px) rotate(-4deg); animation-timing-function: ease-in-out; }
-  74.55% { transform: translateX(.2px) rotate(1.5deg); animation-timing-function: ease-in-out; }
-  81.82%, 100% { transform: none; }
+  31.82%, 55.45% { transform: none; animation-timing-function: ease-in-out; }
+  60.91% { transform: translateX(-1.8px) rotate(-7deg); animation-timing-function: ease-in-out; }
+  66.36% { transform: translateX(1.7px) rotate(6deg); animation-timing-function: ease-in-out; }
+  71.82% { transform: translateX(-1.2px) rotate(-4deg); animation-timing-function: ease-in-out; }
+  77.27% { transform: translateX(.7px) rotate(2deg); animation-timing-function: ease-in-out; }
+  82.73% { transform: translateX(-.25px); animation-timing-function: ease-in-out; }
+  88.18%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-x .la-badge-x__seal, .la-badge-x .la-badge-x__fx-tick, .la-badge-x .la-badge-x__x { animation: none !important; } }
 `

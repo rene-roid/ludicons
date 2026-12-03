@@ -38,10 +38,10 @@ const css = `
   18.18% { transform: scaleY(1.12); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scaleY(.82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   31.82% { transform: none; animation-timing-function: ease-in-out; }
-  45.45%, 55.45% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  66.36%, 72.73% { transform: rotate(27deg); animation-timing-function: ease-in-out; }
-  81.82% { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  47.27%, 66.36% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
+  74.55% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+  81.82% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
+  88.18%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-question-mark .la-badge-question-mark__seal, .la-badge-question-mark .la-badge-question-mark__fx-tick, .la-badge-question-mark .la-badge-question-mark__hook { animation: none !important; } }
 `
