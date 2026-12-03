@@ -212,17 +212,17 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 134 | `badge-indian-rupee` | `badge-indian-rupee.tsx` | seal stamp; then the rupee sign spins like a coin on the spot: winds back, whirls a full turn, overshoots and settles | ✅ done |
-| 135 | `badge-info` | `badge-info.tsx` | seal stamp; the "i" crouches while lifted, the slam flings its head (the dot) up off its body, it drops back and squashes the stem, then a smaller second hop | ✅ done |
+| 135 | `badge-info` | `badge-info.tsx` | seal stamp; the "i" crouches while the badge is lifted and holds through the slam, then pops its dot up high with a stretch, catches it on the stem with a squash, and gives a smaller second hop | ✅ done |
 | 136 | `badge-japanese-yen` | `badge-japanese-yen.tsx` | seal stamp; then the yen sign spins like a coin on the spot | ✅ done |
-| 137 | `badge-minus` | `badge-minus.tsx` | seal stamp; the minus is a plucked string: pulled down into a V while the badge is lifted, let go on the slam so it twangs and dies away, then a lighter second pluck | ✅ done |
-| 138 | `badge-percent` | `badge-percent.tsx` | seal stamp; a price cut: the slash is half drawn back like a blade, slices down on the slam and knocks the two dots flying apart; they bounce back past their places and rock to rest | ✅ done |
+| 137 | `badge-minus` | `badge-minus.tsx` | seal stamp; less: the minus is pulled taut while lifted, the slam squeezes it to a short stub (centred dash), it holds a beat, then springs back out to length and settles | ✅ done |
+| 138 | `badge-percent` | `badge-percent.tsx` | seal stamp; the two dots wind back, then swing round each other half a turn, bowing out wide past the ends of the slash, overshoot their new spots and click in | ✅ done |
 | 139 | `badge-plus` | `badge-plus.tsx` | seal stamp; the plus is built: sucked into a dot while lifted, then the upright and the crossbar shoot out one after the other with a boing, and the cross is screwed home with a twist | ✅ done |
 | 140 | `badge-pound-sterling` | `badge-pound-sterling.tsx` | seal stamp; then the pound sign spins like a coin on the spot | ✅ done |
-| 141 | `badge-question-mark` | `badge-question-mark.tsx` | seal stamp; "huh?": the hook perks up tall while lifted, is squashed by the slam, tilts its head slowly to one side, ponders, flips to the other side and straightens | ✅ done |
+| 141 | `badge-question-mark` | `badge-question-mark.tsx` | seal stamp; "huh?": the hook perks up tall while lifted, is squashed by the slam, tilts its head far to one side (34°), ponders, flips to the other side and straightens | ✅ done |
 | 142 | `badge-russian-ruble` | `badge-russian-ruble.tsx` | seal stamp; then the ruble sign spins like a coin on the spot | ✅ done |
 | 143 | `badge-swiss-franc` | `badge-swiss-franc.tsx` | seal stamp; then the franc sign spins like a coin on the spot | ✅ done |
 | 144 | `badge-turkish-lira` | `badge-turkish-lira.tsx` | seal stamp; then the lira sign spins like a coin on the spot | ✅ done |
-| 145 | `badge-x` | `badge-x.tsx` | seal stamp; rejected: the X is wiped off while lifted, slashed back on stroke by stroke after the slam, then shakes its head "no" | ✅ done |
+| 145 | `badge-x` | `badge-x.tsx` | seal stamp; "no!": the X stays on, rears back with a twist as the badge is lifted, is slammed flat with it, then shakes its head hard side to side, dying away | ✅ done |
 | 146 | `baggage-claim` | `baggage-claim.tsx` | loading the trolley: the case is hoisted onto one corner, dropped flat with a thud, the frame sinks onto the squashed wheels and the telescoping handle plunges into the case (masked) and springs back | ✅ done |
 | 147 | `balcony` | `balcony.tsx` | fresh air: the French doors are rattled, flung open so they bang off the walls and bounce, left open a beat, then blow shut with a slam that shakes the balcony (door-seam stand-ins) | ✅ done |
 | 148 | `ball-wave` | `ball-wave.tsx` | beach ball: pushed under the water (a wave-shaped mask hides what is submerged) and held, let go so it shoots up spinning and splashes to both sides, drops back with a squash and bobs on the swell | ✅ done |

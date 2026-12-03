@@ -8,8 +8,8 @@ export interface BadgeInfoIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it jiggles like soft wax before it sets.
-// The "i" is a little figure: it crouches while the badge is lifted, the slam flings its head (the dot)
-// up off its body, the head drops back and squashes the stem, and a smaller second hop settles it.
+// Here's the info: the "i" crouches while the badge is lifted and holds through the slam, then pops its dot
+// up high with a stretch, catches it on the stem with a squash, and gives a smaller second hop.
 const css = `
 .la-badge-info .la-badge-info__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-info .la-badge-info__fx-tick { opacity: 0; }
@@ -37,29 +37,30 @@ const css = `
 .la-badge-info:hover .la-badge-info__dot, .la-badge-info.la-on .la-badge-info__dot { animation: la-badge-info-hop 1.1s both; }
 @keyframes la-badge-info-stem {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  18.18%, 25.45% { transform: scaleY(.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.82% { transform: scaleY(1.12); animation-timing-function: ease-in-out; }
-  40%, 49.09% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.73% { transform: scaleY(.76); animation-timing-function: ease-in-out; }
-  58.18% { transform: scaleY(1.05); animation-timing-function: ease-in-out; }
-  62.73%, 70% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72.73% { transform: scaleY(.9); animation-timing-function: ease-in-out; }
-  78.18% { transform: scaleY(1.02); animation-timing-function: ease-in-out; }
-  83.64%, 100% { transform: none; }
+  18.18%, 36.36% { transform: scaleY(.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.91% { transform: scaleY(1.14); animation-timing-function: ease-in-out; }
+  46.36%, 56.36% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.55% { transform: scaleY(.76); animation-timing-function: ease-in-out; }
+  64.09% { transform: scaleY(1.05); animation-timing-function: ease-in-out; }
+  68.18%, 73.18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  75.45% { transform: scaleY(.9); animation-timing-function: ease-in-out; }
+  80% { transform: scaleY(1.02); animation-timing-function: ease-in-out; }
+  85.45%, 100% { transform: none; }
 }
 @keyframes la-badge-info-hop {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  18.18%, 25.45% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.18% { transform: translateY(-2.6px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  49.09% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.73% { transform: translateY(.96px) scale(1.4, .7); animation-timing-function: ease-in-out; }
-  58.18% { transform: translateY(-.2px); animation-timing-function: ease-out; }
-  65% { transform: translateY(-1.3px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  70% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72.73% { transform: translateY(.4px) scale(1.2, .85); animation-timing-function: ease-in-out; }
-  78.18% { transform: translateY(-.08px); animation-timing-function: ease-in-out; }
-  83.64%, 100% { transform: none; }
-}
+  18.18%, 36.36% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.91% { transform: translateY(-1.6px) scale(.8, 1.4); animation-timing-function: ease-out; }
+  46.36% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  56.36% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.55% { transform: translateY(.96px) scale(1.4, .7); animation-timing-function: ease-in-out; }
+  64.09% { transform: translateY(-.2px); animation-timing-function: ease-out; }
+  68.18% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  73.18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  75.45% { transform: translateY(.4px) scale(1.2, .85); animation-timing-function: ease-in-out; }
+  80% { transform: translateY(-.08px); animation-timing-function: ease-in-out; }
+  85.45%, 100% { transform: none; }
+}}
 @media (prefers-reduced-motion: reduce) { .la-badge-info .la-badge-info__seal, .la-badge-info .la-badge-info__fx-tick, .la-badge-info .la-badge-info__stem, .la-badge-info .la-badge-info__dot { animation: none !important; } }
 `
 
