@@ -32,7 +32,7 @@ const css = `
 }
 @keyframes la-at-sign-cinch {
   0%, 54% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61% { transform: scale(.62); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   72% { transform: scale(1.14); animation-timing-function: ease-in-out; }
   82% { transform: scale(.95); animation-timing-function: ease-in-out; }
   91%, 100% { transform: none; }

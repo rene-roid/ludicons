@@ -6,51 +6,47 @@ export interface BadgeCentIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Spun like a coin on a table: pinched and wound back, the badge is flicked into a whirl, slows, and
-// starts to wobble like a settling coin, the wobble racing round faster and flatter until it clacks down
-// flat with a little squash.
-// The bar of the cent is pulled up out of the C as it is wound up and, once the badge lies still, it
-// drops back down through the C like a pin, and the C flinches.
+// A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
+// impact lines burst from the corners, and it jiggles like soft wax before it sets.
+// Then the cent sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash
+// (the badge dips under it) and settles.
 const css = `
-.la-badge-cent .la-badge-cent__wobble, .la-badge-cent .la-badge-cent__spin { transform-box: view-box; transform-origin: 12px 12px; }
-.la-badge-cent:hover .la-badge-cent__wobble, .la-badge-cent.la-on .la-badge-cent__wobble { animation: la-badge-cent-wobble 1.2s both; }
-.la-badge-cent:hover .la-badge-cent__spin, .la-badge-cent.la-on .la-badge-cent__spin { animation: la-badge-cent-spin 1.2s both; }
-.la-badge-cent .la-badge-cent__c { transform-box: fill-box; transform-origin: center; }
-.la-badge-cent:hover .la-badge-cent__bar, .la-badge-cent.la-on .la-badge-cent__bar { animation: la-badge-cent-drop 1.2s both; }
-.la-badge-cent:hover .la-badge-cent__c, .la-badge-cent.la-on .la-badge-cent__c { animation: la-badge-cent-flinch 1.2s both; }
-@keyframes la-badge-cent-spin {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  11.67% { transform: rotate(-30deg) scale(.93); animation-timing-function: cubic-bezier(.15, .75, .35, 1); }
-  38.33% { transform: rotate(630deg) scale(1); animation-timing-function: ease-out; }
-  63.33% { transform: rotate(720deg) scale(1); animation-timing-function: steps(1, end); }
-  63.83%, 100% { transform: none; }
+.la-badge-cent .la-badge-cent__seal { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-cent .la-badge-cent__fx-tick { opacity: 0; }
+.la-badge-cent:hover .la-badge-cent__seal, .la-badge-cent.la-on .la-badge-cent__seal { animation: la-badge-cent-seal 1.1s both; }
+.la-badge-cent:hover .la-badge-cent__fx-tick, .la-badge-cent.la-on .la-badge-cent__fx-tick { animation: la-badge-cent-tick 1.1s ease-out both; }
+.la-badge-cent .la-badge-cent__coin { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-cent:hover .la-badge-cent__coin, .la-badge-cent.la-on .la-badge-cent__coin { animation: la-badge-cent-toss 1.1s both; }
+@keyframes la-badge-cent-seal {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.36% { transform: scale(1.09, .91); animation-timing-function: ease-in-out; }
+  37.73% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
+  44.09% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
+  50.45% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
+  56.82%, 75.45% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  78.18% { transform: scale(.95); animation-timing-function: ease-out; }
+  85.45% { transform: scale(1.015); animation-timing-function: ease-in-out; }
+  91.82%, 100% { transform: none; }
 }
-@keyframes la-badge-cent-wobble {
-  0%, 33.33% { transform: none; animation-timing-function: ease-out; }
-  39.17% { transform: rotate(0deg) scaleX(0.85) rotate(0deg); animation-timing-function: linear; }
-  46.33% { transform: rotate(180deg) scaleX(0.88) rotate(-180deg); animation-timing-function: linear; }
-  52.5% { transform: rotate(360deg) scaleX(0.91) rotate(-360deg); animation-timing-function: linear; }
-  57.5% { transform: rotate(540deg) scaleX(0.94) rotate(-540deg); animation-timing-function: linear; }
-  61.5% { transform: rotate(720deg) scaleX(0.97) rotate(-720deg); animation-timing-function: linear; }
-  64.5% { transform: rotate(900deg) scaleX(1) rotate(-900deg); animation-timing-function: steps(1, end); }
-  65% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  67.5% { transform: scale(.93); animation-timing-function: ease-out; }
-  72.5% { transform: scale(1.03); animation-timing-function: ease-in-out; }
-  77.5% { transform: scale(.995); animation-timing-function: ease-in-out; }
-  81.67%, 100% { transform: none; }
+@keyframes la-badge-cent-tick {
+  0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  26.36% { opacity: 1; }
+  34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@keyframes la-badge-cent-drop {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  10%, 68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-badge-cent-toss {
+  0%, 50.91% { transform: none; animation-timing-function: ease-in-out; }
+  56.36% { transform: translateY(.6px) scale(1.12, .85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  67.27% { transform: translateY(-1.6px) rotate(-200deg) scale(.92); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  77.27% { transform: translateY(.5px) rotate(-360deg) scale(1.14, .86); animation-timing-function: ease-in-out; }
+  84.55% { transform: translateY(-.3px) rotate(-360deg) scale(.96, 1.04); animation-timing-function: ease-in-out; }
+  91.82% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  92.73% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-badge-cent-flinch {
-  0%, 75% { transform: none; animation-timing-function: ease-out; }
-  79% { transform: translateY(.6px) scale(1.1, .86); animation-timing-function: ease-in-out; }
-  86% { transform: translateY(-.3px) scale(.96, 1.05); animation-timing-function: ease-in-out; }
-  93%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-badge-cent .la-badge-cent__spin, .la-badge-cent .la-badge-cent__wobble, .la-badge-cent .la-badge-cent__bar, .la-badge-cent .la-badge-cent__c { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-cent .la-badge-cent__seal, .la-badge-cent .la-badge-cent__fx-tick, .la-badge-cent .la-badge-cent__coin { animation: none !important; } }
 `
 
 export function BadgeCentIcon({ size = 24, animate, className, ...props }: BadgeCentIconProps) {
@@ -69,13 +65,17 @@ export function BadgeCentIcon({ size = 24, animate, className, ...props }: Badge
       {...props}
     >
       <style>{css}</style>
-      <g className="la-badge-cent__wobble">
-        <g className="la-badge-cent__spin">
-          <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-          <path className="la-badge-cent__bar" pathLength={1} d="M12 7v10" />
-          <path className="la-badge-cent__c" d="M15.4 10a4 4 0 1 0 0 4" />
+      <g className="la-badge-cent__seal">
+        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+        <g className="la-badge-cent__coin">
+          <path d="M12 7v10" />
+          <path d="M15.4 10a4 4 0 1 0 0 4" />
         </g>
       </g>
+      <path className="la-badge-cent__fx-tick" pathLength={1} strokeWidth={1.5} d="M20.9 3.1l1.4-1.4" />
+      <path className="la-badge-cent__fx-tick" pathLength={1} strokeWidth={1.5} d="M3.1 3.1 1.7 1.7" />
+      <path className="la-badge-cent__fx-tick" pathLength={1} strokeWidth={1.5} d="M20.9 20.9l1.4 1.4" />
+      <path className="la-badge-cent__fx-tick" pathLength={1} strokeWidth={1.5} d="M3.1 20.9l-1.4 1.4" />
     </svg>
   )
 }

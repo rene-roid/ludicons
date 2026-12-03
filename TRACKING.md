@@ -187,25 +187,25 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 114 | `at-sign` | `at-sign.tsx` | rope trick: the swirl reels in to the stem while the sign winds back, is cast out round the "a" in one whip, cinches it tight and the sign is yanked back and forth | ✅ done |
-| 115 | `atom` | `atom.tsx` | charged up: the nucleus crouches and flares, an electron races round each orbit while the orbits whirl a full turn in opposite directions, overshoot and settle | ✅ done |
+| 115 | `atom` | `atom.tsx` | charged up: the nucleus crouches and flares while two electron beads race round the orbits in opposite directions and the whole atom swings a quarter turn like a gyroscope, overshoots and settles | ✅ done |
 | 116 | `audio-lines` | `audio-lines.tsx` | the beat drops: every bar sinks to a stub and holds its breath, then the bass kicks them back past their height in a shockwave from the tallest bar, bouncing twice | ✅ done |
-| 117 | `audio-lines-off` | `audio-lines-off.tsx` | pulling the plug: the slash lifts off and the music blares in a wave, then it slices back down and each bar collapses to a stub as it is cut, and limps back | ✅ done |
-| 118 | `audio-lines-x` | `audio-lines-x.tsx` | muted: the X peels off and the music blares in a wave, then the X is stamped back down and the hush spreads leftward, each bar sinking to a stub before it timidly regrows | ✅ done |
-| 119 | `audio-waveform` | `audio-waveform.tsx` | plucked string: pulled taut and let go, it twangs as a standing wave flipping through its centre line, dies away, and the note swells back with a soft overshoot | ✅ done |
-| 120 | `avocado` | `avocado.tsx` | slippery seed: pinched from the sides, the pit squirts up into the neck, clonks and rattles there, slides back into its hollow and lands with a jiggling plop | ✅ done |
-| 121 | `award` | `award.tsx` | torsion pendulum: twisted up on its ribbon and let go, it spins round twice like a turning coin with the tails a beat behind, unwinds, swings back and rests with a glint | ✅ done |
-| 122 | `axe` | `axe.tsx` | lumberjack: heaved back slowly over the shoulder, it hacks down and bites into an unseen log, wood chips fly off the blade and the handle judders | ✅ done |
-| 123 | `axis-3d` | `axis-3d.tsx` | runway lights: the frame braces and the z-axis ticks streak two steps into the distance, the far one shrinking away and a new one budding from the corner, then they brake | ✅ done |
-| 124 | `azerbaijani-manat` | `azerbaijani-manat.tsx` | hand bell: the arch swings from the top of its handle while the stem-clapper lags a beat behind and knocks the right wall, then the left, each with a sound curl | ✅ done |
+| 117 | `audio-lines-off` | `audio-lines-off.tsx` | pulling the plug: the slash lifts off and the cut bars heal whole, the music plays the beat drop, then the slash slices back down and each bar is cut as it passes and shudders dead | ✅ done |
+| 118 | `audio-lines-x` | `audio-lines-x.tsx` | muted: the X peels off and the two bars it cramped stretch to full length, the music plays the beat drop, then the X is stamped back, knocking them short, and the hush spreads leftward as each bar shudders dead | ✅ done |
+| 119 | `audio-waveform` | `audio-waveform.tsx` | a word travels down the line: a ripple runs left to right, each hump in turn ducks flat and springs back out past its height (arc and run stand-ins driven by shared custom properties, so the joints never part) | ✅ done |
+| 120 | `avocado` | `avocado.tsx` | corked: squeezed, the pit squirts up and jams in the neck, the fruit is shaken hard to free it, the pit drops back into its hollow with a plop and the fruit jiggles | ✅ done |
+| 121 | `award` | `award.tsx` | presented: the ribbon tails roll up under the medal as it crouches, the medal puffs up proudly, the tails drop and unroll like a banner, bounce and flutter, and a glint sweeps across the medal | ✅ done |
+| 122 | `axe` | `axe.tsx` | lumberjack: heaved back slowly over the shoulder, it hacks down and bites into an unseen log, three wood chips fly off the blade and the handle judders | ✅ done |
+| 123 | `axis-3d` | `axis-3d.tsx` | jack-in-the-box: the z-axis ticks are a spring pushed down into the corner, straining while the frame braces, then let go: they sproing out past their places, the frame kicks back, and they bob to rest | ✅ done |
+| 124 | `azerbaijani-manat` | `azerbaijani-manat.tsx` | hand bell: the arch swings from the top of its handle while the stem-clapper hangs nearly plumb inside, so the walls knock it right then left, each with a sound curl | ✅ done |
 | 125 | `baby` | `baby.tsx` | bounced on a knee: crouches, bounces up twice squashing on each landing, squeezes its eyes shut and grins wide, then rocks side to side giggling | ✅ done |
-| 126 | `backpack` | `backpack.tsx` | grabbed by the loop: the heavy pack stretches as it is hoisted, dangles and swings with the front pocket sloshing a beat behind, set down with a thump and two dust puffs | ✅ done |
+| 126 | `backpack` | `backpack.tsx` | grabbed by the loop: the heavy pack stretches as it is hoisted, dangles and swings with the front pocket sloshing a beat behind, set down with a thump and two curls of dust | ✅ done |
 | 127 | `bacon` | `bacon.tsx` | in the pan: the strip sizzles and spits grease, crouches and is flipped in a full somersault over its long side, lands with a squash and a last spit | ✅ done |
-| 128 | `badge` | `badge.tsx` | spun like a coin: wound back and flicked into a whirl (a glint rides round with it), it slows into a settling-coin wobble that races faster and flatter until it clacks flat | ✅ done |
-| 129 | `badge-cent` | `badge-cent.tsx` | coin spin; the bar is pulled up out of the C as it winds up and, once the badge lies still, drops back through the C like a pin and the C flinches | ✅ done |
-| 130 | `badge-check` | `badge-check.tsx` | coin spin; the check is wiped off as it winds up and, once the badge lies still, is ticked back on from its short stroke and pops | ✅ done |
-| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | coin spin; once the badge lies still the S is a spring threaded on the bar: squashed down, it boings up past its height and wobbles to rest | ✅ done |
-| 132 | `badge-euro` | `badge-euro.tsx` | coin spin; once the badge lies still the C rolls a full turn round the end of its bar like a wheel, overshoots, rocks back and settles | ✅ done |
-| 133 | `badge-exclamation-point` | `badge-exclamation-point.tsx` | coin spin; once the badge lies still the exclamation mark is startled: the stroke crouches and leaps up stretched, the dot bounces after it | ✅ done |
+| 128 | `badge` | `badge.tsx` | a seal stamped into wax: lifted toward you with a twist, slammed down flat, impact lines burst from the corners and it jiggles like soft wax before it sets | ✅ done |
+| 129 | `badge-cent` | `badge-cent.tsx` | seal stamp; then the cent sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash and the badge dips under it | ✅ done |
+| 130 | `badge-check` | `badge-check.tsx` | seal stamp; the check is wiped off as the badge is lifted and, once the seal has landed, it is ticked back on from its short stroke and pops | ✅ done |
+| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | seal stamp; then the dollar sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash and the badge dips under it | ✅ done |
+| 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash and the badge dips under it | ✅ done |
+| 133 | `badge-exclamation-point` | `badge-exclamation-point.tsx` | seal stamp; the slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first and dying away | ✅ done |
 
 ## Conventions for an animated icon file
 

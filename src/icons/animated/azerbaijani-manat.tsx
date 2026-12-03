@@ -7,24 +7,32 @@ export interface AzerbaijaniManatIconProps extends Omit<SVGProps<SVGSVGElement>,
 }
 
 // Hand bell: the arch is the bell and the stem its handle and clapper. Rung from the handle, the bell
-// swings back and forth while the clapper lags a beat behind, so it knocks the right wall, then the
-// left (each knock rings out a little sound curl), and the swing dies away.
+// swings back and forth while the clapper hangs nearly plumb inside it, so the walls knock into it,
+// right then left (each knock rings out a little sound curl), and the swing dies away.
 const css = `
 .la-azerbaijani-manat .la-azerbaijani-manat__bell, .la-azerbaijani-manat .la-azerbaijani-manat__clapper { transform-box: view-box; transform-origin: 12px 4px; }
 .la-azerbaijani-manat .la-azerbaijani-manat__fx-ding-r, .la-azerbaijani-manat .la-azerbaijani-manat__fx-ding-l { transform-box: fill-box; transform-origin: center; opacity: 0; }
 .la-azerbaijani-manat:hover .la-azerbaijani-manat__bell, .la-azerbaijani-manat.la-on .la-azerbaijani-manat__bell { animation: la-azerbaijani-manat-swing 1.1s both; }
-.la-azerbaijani-manat:hover .la-azerbaijani-manat__clapper, .la-azerbaijani-manat.la-on .la-azerbaijani-manat__clapper { animation: la-azerbaijani-manat-swing 1.1s .09s both; }
+.la-azerbaijani-manat:hover .la-azerbaijani-manat__clapper, .la-azerbaijani-manat.la-on .la-azerbaijani-manat__clapper { animation: la-azerbaijani-manat-hang 1.1s both; }
 .la-azerbaijani-manat:hover .la-azerbaijani-manat__fx-ding-r, .la-azerbaijani-manat.la-on .la-azerbaijani-manat__fx-ding-r { animation: la-azerbaijani-manat-ding-r 1.1s ease-out both; }
 .la-azerbaijani-manat:hover .la-azerbaijani-manat__fx-ding-l, .la-azerbaijani-manat.la-on .la-azerbaijani-manat__fx-ding-l { animation: la-azerbaijani-manat-ding-l 1.1s ease-out both; }
 @keyframes la-azerbaijani-manat-swing {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  30% { transform: rotate(16deg); animation-timing-function: ease-in-out; }
-  48% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
+  14% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
+  30% { transform: rotate(14deg); animation-timing-function: ease-in-out; }
+  48% { transform: rotate(-14deg); animation-timing-function: ease-in-out; }
   64% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
   78% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
   90% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
+}
+@keyframes la-azerbaijani-manat-hang {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
+  38% { transform: rotate(2deg); animation-timing-function: ease-in-out; }
+  56% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
+  72% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
 }
 @keyframes la-azerbaijani-manat-ding-r {
   0%, 27% { opacity: 0; transform: translateX(-.6px) scale(.7); }

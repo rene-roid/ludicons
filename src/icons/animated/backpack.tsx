@@ -12,12 +12,13 @@ export interface BackpackIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 const css = `
 .la-backpack .la-backpack__thump { transform-box: view-box; transform-origin: 12px 22px; }
 .la-backpack .la-backpack__swing { transform-box: view-box; transform-origin: 12px 2px; }
-.la-backpack .la-backpack__pocket { transform-box: view-box; transform-origin: 12px 14px; }
-.la-backpack .la-backpack__fx-dust { opacity: 0; }
+.la-backpack .la-backpack__pocket { transform-box: view-box; transform-origin: 12px 22px; }
+.la-backpack .la-backpack__fx-dust-l, .la-backpack .la-backpack__fx-dust-r { opacity: 0; }
 .la-backpack:hover .la-backpack__thump, .la-backpack.la-on .la-backpack__thump { animation: la-backpack-thump 1.15s both; }
 .la-backpack:hover .la-backpack__swing, .la-backpack.la-on .la-backpack__swing { animation: la-backpack-swing 1.15s both; }
 .la-backpack:hover .la-backpack__pocket, .la-backpack.la-on .la-backpack__pocket { animation: la-backpack-slosh 1.15s both; }
-.la-backpack:hover .la-backpack__fx-dust, .la-backpack.la-on .la-backpack__fx-dust { animation: la-backpack-dust 1.15s ease-out both; }
+.la-backpack:hover .la-backpack__fx-dust-l, .la-backpack.la-on .la-backpack__fx-dust-l { animation: la-backpack-dust-l 1.15s ease-out both; }
+.la-backpack:hover .la-backpack__fx-dust-r, .la-backpack.la-on .la-backpack__fx-dust-r { animation: la-backpack-dust-r 1.15s ease-out both; }
 @keyframes la-backpack-swing {
   0% { transform: none; animation-timing-function: ease-in; }
   13% { transform: scaleY(1.04); animation-timing-function: ease-in-out; }
@@ -41,13 +42,19 @@ const css = `
   87% { transform: scale(.98, 1.02); animation-timing-function: ease-in-out; }
   94%, 100% { transform: none; }
 }
-@keyframes la-backpack-dust {
-  0%, 77% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+@keyframes la-backpack-dust-l {
+  0%, 77% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   80% { opacity: 1; }
   88% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  100% { opacity: 0; transform: translate(-.8px, -.6px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@media (prefers-reduced-motion: reduce) { .la-backpack .la-backpack__thump, .la-backpack .la-backpack__swing, .la-backpack .la-backpack__pocket, .la-backpack .la-backpack__fx-dust { animation: none !important; } }
+@keyframes la-backpack-dust-r {
+  0%, 77% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  80% { opacity: 1; }
+  88% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translate(.8px, -.6px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+}
+@media (prefers-reduced-motion: reduce) { .la-backpack .la-backpack__thump, .la-backpack .la-backpack__swing, .la-backpack .la-backpack__pocket, .la-backpack .la-backpack__fx-dust-l, .la-backpack .la-backpack__fx-dust-r { animation: none !important; } }
 `
 
 export function BackpackIcon({ size = 24, animate, className, ...props }: BackpackIconProps) {
@@ -77,8 +84,8 @@ export function BackpackIcon({ size = 24, animate, className, ...props }: Backpa
           <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
         </g>
       </g>
-      <path className="la-backpack__fx-dust" pathLength={1} strokeWidth={1.5} d="M2.3 22.2c-.7 0-1.1-.4-1.2-1" />
-      <path className="la-backpack__fx-dust" pathLength={1} strokeWidth={1.5} d="M21.7 22.2c.7 0 1.1-.4 1.2-1" />
+      <path className="la-backpack__fx-dust-l" pathLength={1} strokeWidth={1.5} d="M1.8 21c-.6-.3-.9-.8-.9-1.4" />
+      <path className="la-backpack__fx-dust-r" pathLength={1} strokeWidth={1.5} d="M22.2 21c.6-.3.9-.8.9-1.4" />
     </svg>
   )
 }

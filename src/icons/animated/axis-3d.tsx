@@ -6,61 +6,64 @@ export interface Axis3dIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Into the depth: the z-axis ticks are runway lights. The frame braces, then the ticks streak two steps
-// away from the origin, stretching as they rush; each step the far tick shrinks into the distance and a new one buds out of the
-// corner. On the last step they brake, sliding a hair past their places and settling back.
+// Jack-in-the-box: the z-axis ticks are a spring. They are pushed down into the corner, bunching up and
+// straining while the frame braces, then the spring is let go: the ticks sproing out along the axis past
+// their places (the far one a beat behind), the frame kicks back, and they bob in a damped oscillation
+// until they settle.
 const css = `
-.la-axis-3d .la-axis-3d__frame, .la-axis-3d .la-axis-3d__z2, .la-axis-3d .la-axis-3d__z3 { transform-box: fill-box; transform-origin: center; }
-.la-axis-3d .la-axis-3d__z1 { transform-box: view-box; transform-origin: 4.3px 19.7px; }
-.la-axis-3d:hover .la-axis-3d__frame, .la-axis-3d.la-on .la-axis-3d__frame { animation: la-axis-3d-brace 1s both; }
-.la-axis-3d:hover .la-axis-3d__z1, .la-axis-3d.la-on .la-axis-3d__z1 { animation: la-axis-3d-z1 1s both; }
-.la-axis-3d:hover .la-axis-3d__z2, .la-axis-3d.la-on .la-axis-3d__z2 { animation: la-axis-3d-z2 1s both; }
-.la-axis-3d:hover .la-axis-3d__z3, .la-axis-3d.la-on .la-axis-3d__z3 { animation: la-axis-3d-z3 1s both; }
+.la-axis-3d .la-axis-3d__frame, .la-axis-3d .la-axis-3d__z1, .la-axis-3d .la-axis-3d__z2, .la-axis-3d .la-axis-3d__z3 { transform-box: fill-box; transform-origin: center; }
+.la-axis-3d:hover .la-axis-3d__frame, .la-axis-3d.la-on .la-axis-3d__frame { animation: la-axis-3d-brace 1.15s both; }
+.la-axis-3d:hover .la-axis-3d__z1, .la-axis-3d.la-on .la-axis-3d__z1 { animation: la-axis-3d-z1 1.15s both; }
+.la-axis-3d:hover .la-axis-3d__z2, .la-axis-3d.la-on .la-axis-3d__z2 { animation: la-axis-3d-z2 1.15s .015s both; }
+.la-axis-3d:hover .la-axis-3d__z3, .la-axis-3d.la-on .la-axis-3d__z3 { animation: la-axis-3d-z3 1.15s .035s both; }
 @keyframes la-axis-3d-brace {
-  0% { transform: none; animation-timing-function: ease-out; }
-  9% { transform: translate(-.8px, .8px); animation-timing-function: ease-in-out; }
-  22%, 57% { transform: none; animation-timing-function: ease-out; }
-  64% { transform: translate(.5px, -.5px); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20%, 29% { transform: translate(-.4px, .4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34% { transform: translate(-.9px, .9px); animation-timing-function: ease-in-out; }
+  44% { transform: translate(.3px, -.3px); animation-timing-function: ease-in-out; }
+  54%, 100% { transform: none; }
 }
 @keyframes la-axis-3d-z1 {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  9% { transform: translate(-.3px, .3px) rotate(-45deg) scaleX(0.8) rotate(45deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  19% { transform: translate(2.2px, -2.2px) rotate(-45deg) scaleX(1.7) rotate(45deg); animation-timing-function: cubic-bezier(.1, .3, .5, 1); }
-  28% { transform: translate(4.6px, -4.6px) rotate(-45deg) scaleX(1) rotate(45deg); animation-timing-function: steps(1, end); }
-  28.5% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  48% { transform: translate(2.2px, -2.2px) rotate(-45deg) scaleX(1.7) rotate(45deg); animation-timing-function: cubic-bezier(.1, .3, .5, 1); }
-  57% { transform: translate(4.6px, -4.6px) rotate(-45deg) scaleX(1) rotate(45deg); animation-timing-function: steps(1, end); }
-  57.5% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72% { transform: scale(1.18); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  20% { transform: translate(-0.27px, 0.27px) rotate(-45deg) scaleX(0.618) rotate(45deg); animation-timing-function: linear; }
+  23% { transform: translate(-0.26px, 0.26px) rotate(-45deg) scaleX(0.639) rotate(45deg); animation-timing-function: linear; }
+  26% { transform: translate(-0.28px, 0.28px) rotate(-45deg) scaleX(0.609) rotate(45deg); animation-timing-function: linear; }
+  29% { transform: translate(-0.26px, 0.26px) rotate(-45deg) scaleX(0.626) rotate(45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38% { transform: translate(0.18px, -0.18px) rotate(-45deg) scaleX(1.255) rotate(45deg); animation-timing-function: ease-in-out; }
+  46% { transform: translate(-0.09px, 0.09px) rotate(-45deg) scaleX(0.873) rotate(45deg); animation-timing-function: ease-in-out; }
+  54% { transform: translate(0.07px, -0.07px) rotate(-45deg) scaleX(1.102) rotate(45deg); animation-timing-function: ease-in-out; }
+  62% { transform: translate(-0.03px, 0.03px) rotate(-45deg) scaleX(0.958) rotate(45deg); animation-timing-function: ease-in-out; }
+  70% { transform: translate(0.02px, -0.02px) rotate(-45deg) scaleX(1.026) rotate(45deg); animation-timing-function: ease-in-out; }
+  78% { transform: translate(-0.01px, 0.01px) rotate(-45deg) scaleX(0.992) rotate(45deg); animation-timing-function: ease-in-out; }
+  86%, 100% { transform: none; }
 }
 @keyframes la-axis-3d-z2 {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  9% { transform: translate(-.3px, .3px) rotate(-45deg) scaleX(0.8) rotate(45deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  19% { transform: translate(2.2px, -2.2px) rotate(-45deg) scaleX(1.7) rotate(45deg); animation-timing-function: cubic-bezier(.1, .3, .5, 1); }
-  28% { transform: translate(4.5px, -4.5px) rotate(-45deg) scaleX(1) rotate(45deg); animation-timing-function: steps(1, end); }
-  28.5%, 39% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  48% { transform: translate(2.2px, -2.2px) rotate(-45deg) scaleX(1.7) rotate(45deg); animation-timing-function: cubic-bezier(.1, .3, .5, 1); }
-  57% { transform: translate(4.5px, -4.5px) rotate(-45deg) scaleX(1) rotate(45deg); animation-timing-function: steps(1, end); }
-  57.5% { transform: none; animation-timing-function: ease-out; }
-  66% { transform: translate(.6px, -.6px); animation-timing-function: ease-in-out; }
-  76% { transform: translate(-.2px, .2px); animation-timing-function: ease-in-out; }
+  20% { transform: translate(-2.59px, 2.59px) rotate(-45deg) scaleX(0.618) rotate(45deg); animation-timing-function: linear; }
+  23% { transform: translate(-2.44px, 2.44px) rotate(-45deg) scaleX(0.639) rotate(45deg); animation-timing-function: linear; }
+  26% { transform: translate(-2.64px, 2.64px) rotate(-45deg) scaleX(0.609) rotate(45deg); animation-timing-function: linear; }
+  29% { transform: translate(-2.53px, 2.53px) rotate(-45deg) scaleX(0.626) rotate(45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38% { transform: translate(1.73px, -1.73px) rotate(-45deg) scaleX(1.255) rotate(45deg); animation-timing-function: ease-in-out; }
+  46% { transform: translate(-0.86px, 0.86px) rotate(-45deg) scaleX(0.873) rotate(45deg); animation-timing-function: ease-in-out; }
+  54% { transform: translate(0.69px, -0.69px) rotate(-45deg) scaleX(1.102) rotate(45deg); animation-timing-function: ease-in-out; }
+  62% { transform: translate(-0.29px, 0.29px) rotate(-45deg) scaleX(0.958) rotate(45deg); animation-timing-function: ease-in-out; }
+  70% { transform: translate(0.17px, -0.17px) rotate(-45deg) scaleX(1.026) rotate(45deg); animation-timing-function: ease-in-out; }
+  78% { transform: translate(-0.06px, 0.06px) rotate(-45deg) scaleX(0.992) rotate(45deg); animation-timing-function: ease-in-out; }
   86%, 100% { transform: none; }
 }
 @keyframes la-axis-3d-z3 {
-  0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
-  9% { transform: translate(-.3px, .3px) rotate(-45deg) scaleX(0.8) rotate(45deg) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  19% { transform: translate(2.2px, -2.2px) rotate(-45deg) scaleX(1.5) rotate(45deg) scale(.7); opacity: .8; animation-timing-function: cubic-bezier(.1, .3, .5, 1); }
-  28% { transform: translate(4.5px, -4.5px) rotate(-45deg) scaleX(1) rotate(45deg) scale(.25); opacity: 0; animation-timing-function: steps(1, end); }
-  28.5%, 39% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  48% { transform: translate(2.2px, -2.2px) rotate(-45deg) scaleX(1.5) rotate(45deg) scale(.7); opacity: .8; animation-timing-function: cubic-bezier(.1, .3, .5, 1); }
-  57% { transform: translate(4.5px, -4.5px) rotate(-45deg) scaleX(1) rotate(45deg) scale(.25); opacity: 0; animation-timing-function: steps(1, end); }
-  57.5% { transform: none; opacity: 1; animation-timing-function: ease-out; }
-  66% { transform: translate(.6px, -.6px); animation-timing-function: ease-in-out; }
-  76% { transform: translate(-.2px, .2px); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: none; opacity: 1; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20% { transform: translate(-4.61px, 4.61px) rotate(-45deg) scaleX(0.618) rotate(45deg); animation-timing-function: linear; }
+  23% { transform: translate(-4.36px, 4.36px) rotate(-45deg) scaleX(0.639) rotate(45deg); animation-timing-function: linear; }
+  26% { transform: translate(-4.71px, 4.71px) rotate(-45deg) scaleX(0.609) rotate(45deg); animation-timing-function: linear; }
+  29% { transform: translate(-4.51px, 4.51px) rotate(-45deg) scaleX(0.626) rotate(45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38% { transform: translate(3.08px, -3.08px) rotate(-45deg) scaleX(1.255) rotate(45deg); animation-timing-function: ease-in-out; }
+  46% { transform: translate(-1.54px, 1.54px) rotate(-45deg) scaleX(0.873) rotate(45deg); animation-timing-function: ease-in-out; }
+  54% { transform: translate(1.23px, -1.23px) rotate(-45deg) scaleX(1.102) rotate(45deg); animation-timing-function: ease-in-out; }
+  62% { transform: translate(-0.51px, 0.51px) rotate(-45deg) scaleX(0.958) rotate(45deg); animation-timing-function: ease-in-out; }
+  70% { transform: translate(0.31px, -0.31px) rotate(-45deg) scaleX(1.026) rotate(45deg); animation-timing-function: ease-in-out; }
+  78% { transform: translate(-0.10px, 0.10px) rotate(-45deg) scaleX(0.992) rotate(45deg); animation-timing-function: ease-in-out; }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-axis-3d .la-axis-3d__frame, .la-axis-3d .la-axis-3d__z1, .la-axis-3d .la-axis-3d__z2, .la-axis-3d .la-axis-3d__z3 { animation: none !important; } }
 `

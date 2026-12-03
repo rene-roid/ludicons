@@ -61,7 +61,13 @@ with a one-line description of each animation, is logged in [TRACKING.md](TRACKI
 
 ## ⚡ Quick start
 
-1. Grab the file for the icon you want from [`src/icons/animated/`](src/icons/animated) and drop it into your project.
+1. Get the icon you want, any of these ways:
+   - **From the gallery**: click an animated icon to open its code. Copy or download it as **TSX**, **JSX**
+     (types stripped) or a plain **SVG** that animates on hover without React. The small copy button on each
+     card copies the TSX in one click.
+   - **With the shadcn CLI**: every icon is a registry item at `/r/<name>.json` on the gallery site, so
+     `npx shadcn@latest add "<gallery-url>/r/alarm-clock.json"` adds it to `components/ui`.
+   - **From the repo**: take the file from [`src/icons/animated/`](src/icons/animated) and drop it into your project.
 2. Use it like any Lucide icon:
 
 ```tsx
