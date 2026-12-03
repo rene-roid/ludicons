@@ -231,7 +231,7 @@ alphabetical order lucide.dev/icons lists them.
 | 151 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down and pressed flat a beat, then springs back and settles stuck | ✅ done |
 | 152 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | written by hand, like armenian-dram: the bar is rubbed out, the pen rewinds the sign halfway up its stem, writes it again down and round into the curl, strikes the bar across, then the sign pops like a coin landing | ✅ done |
 
-## Batch 10 — up to `beaker` (164 / 2177)
+## Batch 10 — up to `beaker` (165 / 2177)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -247,6 +247,7 @@ alphabetical order lucide.dev/icons lists them.
 | 162 | `basketball` | `basketball.tsx` | dribbled: scooped up into the hand, slapped down so it squashes flat on the floor, springs back up stretched and is slapped down again, softer, the seams rolling with each bounce, before it settles round | ✅ done |
 | 163 | `bath` | `bath.tsx` | running a bath: the tap coughs and splutters, then pours a stream of drops into the tub, and bubbles foam up over the rim one after another and pop | ✅ done |
 | 164 | `beach-ball` | `beach-ball.tsx` | slapped: smacked from the top-left, the light ball dents flat along the blow and is shoved a little, its band whirls half a turn, and the soft vinyl jiggles back and forth before it settles round | ✅ done |
+| 165 | `beaker` | `beaker.tsx` | swirled: held by the rim, the beaker swings out one way and back like a pendulum, and the liquid lags behind, sloshing up the opposite wall at each turn before it levels out | ✅ done |
 
 ## Conventions for an animated icon file
 
