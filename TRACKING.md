@@ -235,8 +235,8 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 153 | `banknote-arrow-down` | `banknote-arrow-down.tsx` | money coming in: the arrow winds up, a whole bill drops in from above the frame and lands on the stack as the arrow stabs down; the stack thuds and the arrow squashes at the bottom | ✅ done |
-| 154 | `banknote-arrow-up` | `banknote-arrow-up.tsx` | money going out: the arrow crouches and shoots up, and a whole bill is pulled up off the stack with it and keeps flying up out of the frame, thinning out as it goes; the stack behind is cut out with a hairline gap | ✅ done |
+| 153 | `banknote-arrow-down` | `banknote-arrow-down.tsx` | money coming in: the arrow coils up, a whole bill drops in from above the frame and lands on the stack as the arrow stabs down; the stack thuds and the arrow squashes at the bottom | ✅ done |
+| 154 | `banknote-arrow-up` | `banknote-arrow-up.tsx` | money going out: the arrow crouches and kicks up, and a whole bill is shot up off the stack with it, decelerating as it keeps flying up out of the frame, thinning out as it goes; the stack behind is cut out with a hairline gap | ✅ done |
 | 155 | `barcode` | `barcode.tsx` | scanned at the checkout: a thin laser line flicks on above the stripes, sweeps quickly down past them and back up to the middle, then zips shut to a point; the stripes give one sharp jolt together as the code is read (beep) | ✅ done |
 | 156 | `barrel` | `barrel.tsx` | heavy barrel: heaved slowly up onto its right rim, it teeters there, then is let go, crashes back down past upright onto its other rim and lands flat with a thud that squashes it while the loose hoops jump | ✅ done |
 | 157 | `baseball` | `baseball.tsx` | playing catch: wound back and lobbed off up and to the right, it shrinks into the distance, is fired back along the same arc spinning hard on its seams and smacks into your mitt with a burst of impact lines, recoils and settles | ✅ done |

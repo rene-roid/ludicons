@@ -6,7 +6,7 @@ export interface BanknoteArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Money going out: the arrow crouches and shoots up, and a bill is pulled up off the stack with it and
+// Money going out: the arrow crouches and kicks up, and a bill is shot up off the stack with it and
 // keeps flying up out of the frame, thinning out as it goes.
 const css = `
 .la-banknote-arrow-up { overflow: visible; }
@@ -14,8 +14,8 @@ const css = `
 .la-banknote-arrow-up:hover .la-banknote-arrow-up__fx-bill-1, .la-banknote-arrow-up.la-on .la-banknote-arrow-up__fx-bill-1 { animation: la-banknote-arrow-up-travel 1.05s both; }
 @keyframes la-banknote-arrow-up-travel {
   0%, 22% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  52% { opacity: 1; transform: translateY(-16px); animation-timing-function: linear; }
+  23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  48% { opacity: 1; transform: translateY(-18px); animation-timing-function: cubic-bezier(.3, .6, .6, 1); }
   64% { opacity: 0; transform: translateY(-25px); animation-timing-function: steps(1, end); }
   65%, 100% { opacity: 0; transform: none; }
 }
@@ -24,8 +24,8 @@ const css = `
 @keyframes la-banknote-arrow-up-launch {
   0% { transform: none; animation-timing-function: ease-in-out; }
   16% { transform: scale(1.22, .72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26% { transform: translateY(-2px) scale(.86, 1.14); animation-timing-function: ease-in-out; }
-  38% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  26% { transform: translateY(-.4px) scale(.9, 1.1); animation-timing-function: ease-in-out; }
+  38% { transform: translateY(-.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   52% { transform: scale(1.12, .86); animation-timing-function: ease-in-out; }
   64% { transform: translateY(-.4px) scale(.98, 1.02); animation-timing-function: ease-in-out; }
   76%, 100% { transform: none; }
