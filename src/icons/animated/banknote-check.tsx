@@ -9,38 +9,37 @@ export interface BanknoteCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // Payment approved: the bills fan out and snap shut like banknote, and as they slam together the tick is
 // quickly re-ticked, short stroke first, and pops.
 const css = `
+.la-banknote-check { overflow: visible; }
 .la-banknote-check__fx-bill-1, .la-banknote-check__fx-bill-2 { opacity: 0; transform-box: view-box; transform-origin: 3px 17px; }
-.la-banknote-check__bill { transform-box: view-box; transform-origin: 12px 18px; }
+.la-banknote-check__bill { transform-box: view-box; transform-origin: 3px 17px; }
 .la-banknote-check:hover .la-banknote-check__fx-bill-1, .la-banknote-check.la-on .la-banknote-check__fx-bill-1 { animation: la-banknote-check-fan-1 1.1s both; }
 .la-banknote-check:hover .la-banknote-check__fx-bill-2, .la-banknote-check.la-on .la-banknote-check__fx-bill-2 { animation: la-banknote-check-fan-2 1.1s both; }
-.la-banknote-check:hover .la-banknote-check__bill, .la-banknote-check.la-on .la-banknote-check__bill { animation: la-banknote-check-thwack 1.1s both; }
+.la-banknote-check:hover .la-banknote-check__bill, .la-banknote-check.la-on .la-banknote-check__bill { animation: la-banknote-check-knock 1.1s both; }
 @keyframes la-banknote-check-fan-1 {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26% { opacity: 1; transform: translateX(.7px) rotate(-10deg); animation-timing-function: ease-in-out; }
-  35% { opacity: 1; transform: translateX(.5px) rotate(-7.5deg); animation-timing-function: ease-in-out; }
-  44% { opacity: 1; transform: translateX(.6px) rotate(-8.5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { opacity: 1; transform: translateX(1px) rotate(-14deg); animation-timing-function: ease-in-out; }
+  33% { opacity: 1; transform: translateX(.8px) rotate(-11deg); animation-timing-function: ease-in-out; }
+  44% { opacity: 1; transform: translateX(.9px) rotate(-12deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   53% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   54%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-banknote-check-fan-2 {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29% { opacity: 1; transform: translateX(1.1px) rotate(-14.5deg); animation-timing-function: ease-in-out; }
-  38% { opacity: 1; transform: translateX(.9px) rotate(-12.2deg); animation-timing-function: ease-in-out; }
-  44% { opacity: 1; transform: translateX(1px) rotate(-13deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28% { opacity: 1; transform: translateX(1.8px) rotate(-28deg); animation-timing-function: ease-in-out; }
+  37% { opacity: 1; transform: translateX(1.5px) rotate(-22deg); animation-timing-function: ease-in-out; }
+  44% { opacity: 1; transform: translateX(1.6px) rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   53% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   54%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-banknote-check-thwack {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  8% { transform: translateY(.5px) scale(1.01, .96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22%, 46% { transform: none; animation-timing-function: ease-in; }
+@keyframes la-banknote-check-knock {
+  0%, 46% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   53% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { transform: translateY(.4px) scale(1.03, .9) rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  66% { transform: scale(.99, 1.03) rotate(.8deg); animation-timing-function: ease-in-out; }
-  76% { transform: scale(1.01, .99); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: none; }
+  59% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
+  69% { transform: rotate(-1.6deg); animation-timing-function: ease-in-out; }
+  79% { transform: rotate(.6deg); animation-timing-function: ease-in-out; }
+  89%, 100% { transform: none; }
 }
 .la-banknote-check__check { transform-box: fill-box; transform-origin: center; }
 .la-banknote-check:hover .la-banknote-check__check, .la-banknote-check.la-on .la-banknote-check__check { animation: la-banknote-check-tick 1.1s both; }
@@ -73,8 +72,8 @@ export function BanknoteCheckIcon({ size = 24, animate, className, ...props }: B
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect x="-4" y="-4" width="32" height="32" fill="white" />
+        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-14" width="52" height="52">
+          <rect x="-14" y="-14" width="52" height="52" fill="white" />
           <rect x="1" y="5" width="22" height="14" rx="3" fill="black" />
         </mask>
       </defs>

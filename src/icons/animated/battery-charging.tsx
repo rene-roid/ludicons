@@ -6,62 +6,73 @@ export interface BatteryChargingIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Charging: the bolt is sucked back up to its top, then strikes down through the battery like lightning
-// and keeps crackling, kicking out bigger and twisting with each surge; the battery jumps with every surge and the
-// terminal sparks.
+// Charging: the bolt is sucked back up to its top, then falls from above and strikes down through the
+// battery like lightning, and keeps hammering power in, squashing down with each surge; the battery jumps with
+// every surge, each weaker than the last, and the terminal sparks.
 const css = `
 .la-battery-charging__cell { transform-box: view-box; transform-origin: 12px 18px; }
 .la-battery-charging__nub { transform-box: fill-box; transform-origin: center; }
-.la-battery-charging__bolt { transform-box: fill-box; transform-origin: center; }
+.la-battery-charging__bolt { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-battery-charging:hover .la-battery-charging__cell, .la-battery-charging.la-on .la-battery-charging__cell { animation: la-battery-charging-jolt 1.05s ease-in-out both; }
 .la-battery-charging:hover .la-battery-charging__nub, .la-battery-charging.la-on .la-battery-charging__nub { animation: la-battery-charging-spark 1.05s ease-in-out both; }
 .la-battery-charging:hover .la-battery-charging__bolt, .la-battery-charging.la-on .la-battery-charging__bolt { animation: la-battery-charging-strike 1.05s both; }
 @keyframes la-battery-charging-jolt {
   0% { transform: none; }
-  26.5% { transform: none; }
-  29.5% { transform: translateY(-1.4px); }
-  33% { transform: translateY(0.7px); }
-  36.5% { transform: translateY(-0.3px); }
-  40% { transform: none; }
-  42.5% { transform: none; }
-  45.5% { transform: translateY(-1.0499999999999998px); }
-  49% { transform: translateY(0.5249999999999999px); }
-  52.5% { transform: translateY(-0.22499999999999998px); }
-  56% { transform: none; }
-  57.5% { transform: none; }
-  60.5% { transform: translateY(-0.63px); }
-  64% { transform: translateY(0.315px); }
-  67.5% { transform: translateY(-0.135px); }
-  71% { transform: none; }
+  28.5% { transform: none; }
+  31.5% { transform: translateY(-1.4px); }
+  35% { transform: translateY(0.7px); }
+  38.5% { transform: translateY(-0.3px); }
+  42% { transform: none; }
+  44.5% { transform: none; }
+  47.5% { transform: translateY(-1.0499999999999998px); }
+  51% { transform: translateY(0.5249999999999999px); }
+  54.5% { transform: translateY(-0.22499999999999998px); }
+  58% { transform: none; }
+  59.5% { transform: none; }
+  62.5% { transform: translateY(-0.7px); }
+  66% { transform: translateY(0.35px); }
+  69.5% { transform: translateY(-0.15px); }
+  73% { transform: none; }
+  75.5% { transform: none; }
+  78.5% { transform: translateY(-0.42px); }
+  82% { transform: translateY(0.21px); }
+  85.5% { transform: translateY(-0.09px); }
+  89% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-battery-charging-spark {
   0% { transform: none; }
-  26.5% { transform: none; }
-  29.5% { transform: scaleY(1.5); }
-  34% { transform: scaleY(0.85); }
-  38% { transform: none; }
-  42.5% { transform: none; }
-  45.5% { transform: scaleY(1.375); }
-  50% { transform: scaleY(0.8875); }
-  54% { transform: none; }
-  57.5% { transform: none; }
-  60.5% { transform: scaleY(1.225); }
-  65% { transform: scaleY(0.9325); }
-  69% { transform: none; }
+  28.5% { transform: none; }
+  31.5% { transform: scaleY(1.5); }
+  36% { transform: scaleY(0.85); }
+  40% { transform: none; }
+  44.5% { transform: none; }
+  47.5% { transform: scaleY(1.375); }
+  52% { transform: scaleY(0.8875); }
+  56% { transform: none; }
+  59.5% { transform: none; }
+  62.5% { transform: scaleY(1.25); }
+  67% { transform: scaleY(0.925); }
+  71% { transform: none; }
+  75.5% { transform: none; }
+  78.5% { transform: scaleY(1.15); }
+  83% { transform: scaleY(0.955); }
+  87% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-battery-charging-strike {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
-  13%, 19% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
-  27% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(1.28) rotate(-9deg); animation-timing-function: ease-in-out; }
-  38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(.94) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(1.2) rotate(8deg); animation-timing-function: ease-in-out; }
-  53% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(.96) rotate(-4deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(1.1) rotate(-4deg); animation-timing-function: ease-in-out; }
-  70% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(.98) rotate(1deg); animation-timing-function: ease-in-out; }
-  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; transform: none; animation-timing-function: steps(1, end); }
+  12% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; transform: translateY(-3px); animation-timing-function: cubic-bezier(.55, 0, 1, .6); }
+  28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateY(1px) scale(1.25, .82); animation-timing-function: ease-in-out; }
+  39% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateY(-.8px) scale(.92, 1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateY(.9px) scale(1.2, .85); animation-timing-function: ease-in-out; }
+  54% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateY(-.6px) scale(.95, 1.06); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateY(.6px) scale(1.12, .9); animation-timing-function: ease-in-out; }
+  70% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateY(-.3px) scale(.97, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  78% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateY(.3px) scale(1.05, .96); animation-timing-function: ease-in-out; }
+  88%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-battery-charging .la-battery-charging__cell, .la-battery-charging .la-battery-charging__nub, .la-battery-charging .la-battery-charging__bolt { animation: none !important; } }
 `

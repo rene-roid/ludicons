@@ -6,37 +6,36 @@ export interface BanknoteArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Money coming in: a second bill rises up out of the stack, hangs above it, then is slammed down into it as the
-// arrow is driven down; the stack thuds and the arrow squashes at the bottom before it settles.
+// Money coming in: the arrow winds up, a bill drops in from above and lands on the stack as the arrow
+// stabs down; the stack thuds under it and the arrow squashes at the bottom before it settles.
 const css = `
+.la-banknote-arrow-down { overflow: visible; }
 .la-banknote-arrow-down__fx-bill-1 { opacity: 0; }
 .la-banknote-arrow-down__bill { transform-box: view-box; transform-origin: 12px 18px; }
-.la-banknote-arrow-down:hover .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__fx-bill-1 { animation: la-banknote-arrow-down-slide-1 1.1s both; }
-.la-banknote-arrow-down:hover .la-banknote-arrow-down__bill, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__bill { animation: la-banknote-arrow-down-thwack 1.1s both; }
-@keyframes la-banknote-arrow-down-slide-1 {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
-  30%, 38% { opacity: 1; transform: translateY(-3.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  46%, 100% { opacity: 0; transform: none; }
+.la-banknote-arrow-down:hover .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__fx-bill-1 { animation: la-banknote-arrow-down-travel 1.05s both; }
+.la-banknote-arrow-down:hover .la-banknote-arrow-down__bill, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__bill { animation: la-banknote-arrow-down-thud 1.05s both; }
+@keyframes la-banknote-arrow-down-travel {
+  0%, 12% { opacity: 0; transform: translateY(-12px); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
+  18% { opacity: 1; }
+  40% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  41%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-banknote-arrow-down-thwack {
-  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: translateY(.5px) scale(1.03, .9); animation-timing-function: ease-in-out; }
-  60% { transform: scale(.99, 1.03); animation-timing-function: ease-in-out; }
-  70% { transform: scale(1.01, .99); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+@keyframes la-banknote-arrow-down-thud {
+  0%, 40% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45% { transform: translateY(.6px) scale(1.03, .88); animation-timing-function: ease-in-out; }
+  56% { transform: translateY(-.4px) scale(.99, 1.03); animation-timing-function: ease-in-out; }
+  66% { transform: scale(1.01, .99); animation-timing-function: ease-in-out; }
+  76%, 100% { transform: none; }
 }
 .la-banknote-arrow-down__arrow { transform-box: view-box; transform-origin: 19px 22px; }
-.la-banknote-arrow-down:hover .la-banknote-arrow-down__arrow, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__arrow { animation: la-banknote-arrow-down-stab 1.1s both; }
+.la-banknote-arrow-down:hover .la-banknote-arrow-down__arrow, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__arrow { animation: la-banknote-arrow-down-stab 1.05s both; }
 @keyframes la-banknote-arrow-down-stab {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  30%, 38% { transform: translateY(-1.8px) scale(.9, 1.06); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46% { transform: translateY(.8px) scale(1.2, .76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { transform: translateY(-.8px) scale(.95, 1.06); animation-timing-function: ease-in-out; }
-  66% { transform: translateY(.25px) scale(1.04, .96); animation-timing-function: ease-in-out; }
-  78%, 100% { transform: none; }
+  26%, 31% { transform: translateY(-2px) scale(.88, 1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40% { transform: translateY(.9px) scale(1.24, .72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52% { transform: translateY(-.9px) scale(.94, 1.08); animation-timing-function: ease-in-out; }
+  63% { transform: translateY(.3px) scale(1.05, .95); animation-timing-function: ease-in-out; }
+  76%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-banknote-arrow-down .la-banknote-arrow-down__bill, .la-banknote-arrow-down .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down .la-banknote-arrow-down__arrow { animation: none !important; } }
 `
@@ -59,8 +58,8 @@ export function BanknoteArrowDownIcon({ size = 24, animate, className, ...props 
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect x="-4" y="-4" width="32" height="32" fill="white" />
+        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-14" width="52" height="52">
+          <rect x="-14" y="-14" width="52" height="52" fill="white" />
           <rect x="1" y="5" width="22" height="14" rx="3" fill="black" />
         </mask>
       </defs>
