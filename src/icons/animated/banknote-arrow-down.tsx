@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface BanknoteArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,36 +6,43 @@ export interface BanknoteArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Money coming in: the bill is flicked up and rocks down like a falling leaf (as banknote), and once it has
-// landed the arrow is hoisted up, stretched, and stabbed down hard, squashing at the bottom before it settles.
+// Money coming in: a second bill rises up out of the stack, hangs above it, then is slammed down into it as the
+// arrow is driven down; the stack thuds and the arrow squashes at the bottom before it settles.
 const css = `
-.la-banknote-arrow-down__bill { transform-box: view-box; transform-origin: 12px 12px; }
+.la-banknote-arrow-down__fx-bill-1 { opacity: 0; }
+.la-banknote-arrow-down__bill { transform-box: view-box; transform-origin: 12px 18px; }
+.la-banknote-arrow-down:hover .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__fx-bill-1 { animation: la-banknote-arrow-down-slide-1 1.1s both; }
+.la-banknote-arrow-down:hover .la-banknote-arrow-down__bill, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__bill { animation: la-banknote-arrow-down-thwack 1.1s both; }
+@keyframes la-banknote-arrow-down-slide-1 {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
+  30%, 38% { opacity: 1; transform: translateY(-3.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  46%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-banknote-arrow-down-thwack {
+  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  46% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50% { transform: translateY(.5px) scale(1.03, .9); animation-timing-function: ease-in-out; }
+  60% { transform: scale(.99, 1.03); animation-timing-function: ease-in-out; }
+  70% { transform: scale(1.01, .99); animation-timing-function: ease-in-out; }
+  80%, 100% { transform: none; }
+}
 .la-banknote-arrow-down__arrow { transform-box: view-box; transform-origin: 19px 22px; }
-.la-banknote-arrow-down:hover .la-banknote-arrow-down__bill, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__bill { animation: la-banknote-arrow-down-flutter .95s both; }
-.la-banknote-arrow-down:hover .la-banknote-arrow-down__arrow, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__arrow { animation: la-banknote-arrow-down-stab 1.25s both; }
-@keyframes la-banknote-arrow-down-flutter {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  9% { transform: translateY(1px) rotate(-4deg) scale(1.02, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { transform: translateY(-3.4px) rotate(9deg) scale(.86); animation-timing-function: ease-in-out; }
-  41% { transform: translate(-1.3px, -2px) rotate(-12deg) scale(.86); animation-timing-function: ease-in-out; }
-  58% { transform: translate(1.3px, -.8px) rotate(11deg) scale(.9); animation-timing-function: ease-in-out; }
-  73% { transform: translate(-.6px, .2px) rotate(-5deg) scale(.96); animation-timing-function: ease-in; }
-  82% { transform: translate(.4px, .3px) scale(1.01, .97); animation-timing-function: ease-out; }
-  91% { transform: translateX(-.15px) rotate(-.6deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
-}
+.la-banknote-arrow-down:hover .la-banknote-arrow-down__arrow, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__arrow { animation: la-banknote-arrow-down-stab 1.1s both; }
 @keyframes la-banknote-arrow-down-stab {
-  0%, 62% { transform: none; animation-timing-function: ease-in-out; }
-  72% { transform: translateY(-2.2px) scale(.9, 1.08); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  78% { transform: translateY(.6px) scale(1.16, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86% { transform: translateY(-.7px) scale(.96, 1.05); animation-timing-function: ease-in-out; }
-  93% { transform: translateY(.15px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  30%, 38% { transform: translateY(-1.8px) scale(.9, 1.06); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  46% { transform: translateY(.8px) scale(1.2, .76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { transform: translateY(-.8px) scale(.95, 1.06); animation-timing-function: ease-in-out; }
+  66% { transform: translateY(.25px) scale(1.04, .96); animation-timing-function: ease-in-out; }
+  78%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-banknote-arrow-down .la-banknote-arrow-down__bill, .la-banknote-arrow-down .la-banknote-arrow-down__arrow { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-banknote-arrow-down .la-banknote-arrow-down__bill, .la-banknote-arrow-down .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down .la-banknote-arrow-down__arrow { animation: none !important; } }
 `
 
 export function BanknoteArrowDownIcon({ size = 24, animate, className, ...props }: BanknoteArrowDownIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -51,6 +58,15 @@ export function BanknoteArrowDownIcon({ size = 24, animate, className, ...props 
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+          <rect x="-4" y="-4" width="32" height="32" fill="white" />
+          <rect x="1" y="5" width="22" height="14" rx="3" fill="black" />
+        </mask>
+      </defs>
+      <g mask={`url(#${uid}-stack)`}>
+        <rect className="la-banknote-arrow-down__fx-bill-1" width="20" height="12" x="2" y="6" rx="2" />
+      </g>
       <g className="la-banknote-arrow-down__bill">
         <path d="M12 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5" />
         <path d="M18 12h.01" />
