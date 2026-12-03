@@ -22,8 +22,11 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
    are not canonical, so skip them.
 2. **Read the geometry.** `icons/svg/<name>.svg` has the exact shapes. Work out what each shape *is*
    (body, hands, bells, legs, symbol, motion lines…) before designing anything.
-3. **Brainstorm, then write the story.** For each icon, jot down **three different ideas** before
-   choosing (see *Finding an original idea* below). Throw away the first one if it is a generic verb
+3. **Brainstorm, then write the story.** Run the `icon-animation-ideas` skill
+   (`.claude/skills/icon-animation-ideas/SKILL.md`) for the icon, family or batch. It picks the
+   level of ambition (Crisp / Action / Gag), scores candidates, and rejects both boring and weird
+   ideas. Don't write code until it has given a pick for every icon. In short: jot down **three
+   different ideas** before choosing (see also *Finding an original idea* below). Throw away the first one if it is a generic verb
    (slide, bounce, pulse, wiggle, fade, nudge). Pick the idea that is most *specific to this object* and
    most fun, then write it as one line: *what happens, in what order, and how does the object react?*
    Examples that shipped: "overstuffed archive: squeezed from both sides, the lid pops off with a wobble
@@ -120,6 +123,9 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
   whole instead of sliced. `bun run audit` enforces this.
 
 ## Finding an original idea
+
+The full procedure (ambition levels, scoring, automatic rejects for weird ideas, families) is in the
+`icon-animation-ideas` skill. This section is the short version.
 
 Work through these questions for each icon and write down three candidate stories:
 

@@ -105,6 +105,9 @@ Go through every category for every icon. Note the frame time for everything you
 - Order: cause before effect; the object acts, then the symbol is applied; "-off" slashes interrupt.
 - Physics: hinges at the hinge, gravity accelerates, things land with weight, linked parts share
   duration and easing.
+- Weird? Check it against the automatic rejects in the `icon-animation-ideas` skill: a lookalike
+  metaphor, context you can't see, more than three beats, the wrong material, an identity change. Any
+  of these means **redesign**, even if every frame is technically clean.
 
 ### D. Expressiveness (major if timid, minor if just flat)
 - Anticipation before the main action? A clear peak frame that tells the story on its own?
