@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-    <img src="assets/readme/hero-light.svg" alt="lucide animated: every Lucide icon, hand-animated" width="100%">
+    <img src="assets/readme/hero-light.svg" alt="Ludicons: every Lucide icon, hand-animated" width="100%">
   </picture>
 </p>
 
@@ -29,7 +29,7 @@
 
 <br>
 
-**lucide-animated** gives every one of [Lucide](https://lucide.dev/icons/)'s 2,000+ icons its own hover animation.
+**Ludicons** gives every one of [Lucide](https://lucide.dev/icons/)'s 2,000+ icons its own hover animation.
 Each one is a little cartoon with a setup, a punchline and a reaction: the alarm clock rattles and its hands
 spin, the anvil gets hammered and throws sparks, the armchair squashes when someone flops into it.
 
@@ -157,6 +157,7 @@ at 24px, never clip at the frame edge, and return seamlessly to the static icon.
 ## 📄 License
 
 The icon designs are [Lucide](https://lucide.dev)'s, used under the [ISC License](LICENSE-lucide).
+Ludicons is an independent project and isn't affiliated with or endorsed by Lucide.
 
 <br>
 

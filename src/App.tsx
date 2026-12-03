@@ -93,7 +93,7 @@ function Logo() {
       ref={ref}
       className="logo"
       href="#top"
-      aria-label="Lucide Animated — back to top"
+      aria-label="Ludicons — back to top"
       onClick={(e) => {
         e.preventDefault()
         window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -165,7 +165,7 @@ export function App() {
           <Logo />
           <div className="brand__text">
             <h1 className="title">
-              <span>Lucide</span> <AnimatedWord text="Animated" />
+              <span>Lud</span><AnimatedWord text="icons" />
             </h1>
             <span className="nav__count">
               <strong>{animatedCount}</strong> of {icons.length} animated

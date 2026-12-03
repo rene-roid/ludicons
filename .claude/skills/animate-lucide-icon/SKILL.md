@@ -65,9 +65,9 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
    For a batch you designed yourself, a fresh subagent running that skill catches more than you will.
 9. **Build:** `bun run build` must pass.
 10. **Track:** add a batch table to `TRACKING.md` (`# | icon | file | one-line animation | status`) and
-   update the batch heading count. `bun run status` must agree. Then `bun run readme` to refresh the
-   README's animated progress card and numbers.
-11. **Commit** with a descriptive message and push. The user's global rules forbid any attribution or
+   update the batch heading count. `bun run status` must agree.
+11. **Commit** with a descriptive message, then run `bun run readme` (it only counts committed icons)
+   and commit the refreshed README cards and numbers too. Push. The user's global rules forbid any attribution or
    co-author lines. The dev server (`bun run dev`) hot-reloads, so the user can check it on the site.
 
 ## Design rules

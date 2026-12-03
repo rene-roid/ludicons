@@ -1,5 +1,5 @@
 // Builds the animated SVGs the README shows (assets/readme/*.svg) and refreshes the progress numbers in
-// README.md. Every animated icon is rendered in headless Chromium, its CSS animations are read back with
+// README.md, counting only icons that are committed (run it after committing a batch). Every animated icon is rendered in headless Chromium, its CSS animations are read back with
 // the Web Animations API, and each one is rewritten as an infinite loop (action, then a rest on the
 // static icon), so the icons keep playing inside a plain <img> on GitHub, where nothing can be hovered.
 //
@@ -22,9 +22,12 @@ const { version, icons } = JSON.parse(readFileSync(join(root, 'src/generated/ico
   icons: { name: string }[]
 }
 const allNames = icons.map((i) => i.name)
-const done = readdirSync(animatedDir)
+// only committed icons, so work in progress in the tree never lands in the README
+const committed = Bun.spawnSync(['git', 'ls-files', 'src/icons/animated'], { cwd: root }).stdout.toString()
+const done = committed
+  .split('\n')
   .filter((f) => f.endsWith('.tsx'))
-  .map((f) => f.replace(/\.tsx$/, ''))
+  .map((f) => f.replace(/^.*\/|\.tsx$/g, ''))
   .sort((a, b) => allNames.indexOf(a) - allNames.indexOf(b))
 const total = allNames.length
 const pct = (done.length / total) * 100
@@ -170,9 +173,9 @@ function hero(t: Theme) {
     tiles += iconUse(e, cls, x + 15, y + 15, 30, (col + row) * 140, t.fg)
   })
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${font}">
-<title>Lucide Animated: every Lucide icon, hand-animated</title>
+<title>Ludicons: every Lucide icon, hand-animated</title>
 <defs>
-  ${rainbowGradient('rb-word', 56, 380)}
+  ${rainbowGradient('rb-word', 200, 480)}
   ${rainbowGradient('rb-grid', gx, gx + 420, 8)}
   <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="${t.border}"/></pattern>
   <radialGradient id="glow"><stop offset="0" stop-color="#e056fd" stop-opacity=".22"/><stop offset="1" stop-color="#e056fd" stop-opacity="0"/></radialGradient>
@@ -191,10 +194,9 @@ function hero(t: Theme) {
   <rect y="58" width="${pillText.length * 7.6 + 44}" height="28" rx="14" fill="${t.card}" stroke="${t.border}"/>
   <circle cx="16" cy="72" r="4" fill="#3ddc84"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
   <text x="28" y="77" font-size="13" font-weight="600" fill="${t.muted}">${pillText}</text>
-  <text y="156" font-size="68" font-weight="800" letter-spacing="-2.5" fill="${t.fg}">lucide</text>
-  <text y="222" font-size="68" font-weight="800" letter-spacing="-2.5" fill="url(#rb-word)">animated</text>
-  <text y="260" font-size="16" fill="${t.muted}">Every Lucide icon, hand-animated.</text>
-  <text y="284" font-size="16" fill="${t.muted}">One self-contained React file each. CSS only, zero deps.</text>
+  <text y="190" font-size="92" font-weight="800" letter-spacing="-3.5"><tspan fill="${t.fg}">lud</tspan><tspan fill="url(#rb-word)">icons</tspan></text>
+  <text y="248" font-size="16" fill="${t.muted}">Lucide icons, at play. Every one hand-animated.</text>
+  <text y="272" font-size="16" fill="${t.muted}">One self-contained React file each. CSS only, zero deps.</text>
 </g>
 ${tiles}
 </svg>`
