@@ -7,21 +7,39 @@ export interface AnvilIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 const css = `
-.la-anvil:hover .la-anvil__top, .la-anvil.la-on .la-anvil__top { animation: la-anvil-clang 1s ease-out both; }
-.la-anvil:hover .la-anvil__base, .la-anvil.la-on .la-anvil__base { animation: la-anvil-thud 1s ease-out both; }
-@keyframes la-anvil-clang {
-  0%, 44%, 92%, 100% { transform: none; }
-  6%, 52% { transform: translateY(1.3px); }
-  14%, 60% { transform: translate(-.5px, .2px); }
-  22%, 68% { transform: translateX(.5px); }
-  30%, 76% { transform: translateX(-.3px); }
-  38%, 84% { transform: translateX(.15px); }
+.la-anvil { overflow: visible; }
+.la-anvil__fx-hammer, .la-anvil__fx-spark-l, .la-anvil__fx-spark-r { opacity: 0; }
+.la-anvil__fx-hammer { transform-box: view-box; transform-origin: 24px .1px; }
+.la-anvil:hover .la-anvil__fx-hammer, .la-anvil.la-on .la-anvil__fx-hammer { animation: la-anvil-swing 1.1s both; }
+.la-anvil:hover .la-anvil__top, .la-anvil.la-on .la-anvil__top { animation: la-anvil-ring 1.1s ease-out both; }
+.la-anvil:hover .la-anvil__base, .la-anvil.la-on .la-anvil__base { animation: la-anvil-thud 1.1s ease-out both; }
+.la-anvil:hover .la-anvil__fx-spark-l, .la-anvil.la-on .la-anvil__fx-spark-l { animation: la-anvil-spark 1.1s ease-out both; }
+.la-anvil:hover .la-anvil__fx-spark-r, .la-anvil.la-on .la-anvil__fx-spark-r { animation: la-anvil-spark 1.1s ease-out both; }
+@keyframes la-anvil-swing {
+  0% { opacity: 0; transform: rotate(48deg); }
+  10% { opacity: 1; transform: rotate(48deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  28% { opacity: 1; transform: none; animation-timing-function: ease-out; }
+  40% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  56% { opacity: 1; transform: none; animation-timing-function: ease-out; }
+  72% { opacity: 1; transform: rotate(38deg); }
+  86%, 100% { opacity: 0; transform: rotate(48deg); }
+}
+@keyframes la-anvil-ring {
+  0%, 27%, 48%, 55%, 78%, 100% { transform: none; }
+  30%, 58% { transform: translateY(.6px); }
+  36%, 64% { transform: translateX(-.3px); }
+  42%, 70% { transform: translateX(.2px); }
 }
 @keyframes la-anvil-thud {
-  0%, 18%, 46%, 64%, 100% { transform: none; }
-  8%, 54% { transform: translateY(.5px); }
+  0%, 27%, 38%, 55%, 66%, 100% { transform: none; }
+  30%, 58% { transform: translateY(.4px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-anvil .la-anvil__top, .la-anvil .la-anvil__base { animation: none !important; } }
+@keyframes la-anvil-spark {
+  0%, 27%, 55% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  30%, 58% { opacity: 1; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  42%, 70%, 100% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-anvil .la-anvil__top, .la-anvil .la-anvil__base, .la-anvil .la-anvil__fx-hammer, .la-anvil .la-anvil__fx-spark-l, .la-anvil .la-anvil__fx-spark-r { animation: none !important; } }
 `
 
 export function AnvilIcon({ size = 24, animate, className, ...props }: AnvilIconProps) {
@@ -47,6 +65,13 @@ export function AnvilIcon({ size = 24, animate, className, ...props }: AnvilIcon
       <path d="M9 12v5" />
       <path d="M15 12v5" />
       <path className="la-anvil__base" d="M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1" />
+      {/* hammer + sparks: only exist while animating */}
+      <g className="la-anvil__fx-hammer">
+        <rect className="la-anvil__fx-hammer-head" x="12.6" y="-2.6" width="4" height="5.4" rx="1" />
+        <path className="la-anvil__fx-hammer-handle" d="M16.6 .1h7.4" />
+      </g>
+      <path className="la-anvil__fx-spark-l" pathLength={1} strokeWidth={1.5} d="M11.6 2.4 9.6 .8" />
+      <path className="la-anvil__fx-spark-r" pathLength={1} strokeWidth={1.5} d="M18 3.2l2.2-.6" />
     </svg>
   )
 }

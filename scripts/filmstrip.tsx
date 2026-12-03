@@ -53,7 +53,7 @@ for (const f of files) {
   rows += `<tr><th>${f.replace('.tsx', '')}</th>${cells}</tr>`
 }
 const html = `<!doctype html><body style="margin:0;background:#fff;color:#111;font:12px system-ui">
-<table style="border-collapse:collapse"><tr><th></th>${times.map((t) => `<th>${t}ms</th>`).join('')}</tr>${rows}</table>`
+<style>td{padding:14px 8px}</style><table style="border-collapse:collapse"><tr><th></th>${times.map((t) => `<th>${t}ms</th>`).join('')}</tr>${rows}</table>`
 writeFileSync(join(outDir, 'filmstrip.html'), html)
 
 const browser = await chromium.launch({ executablePath: findChrome() })

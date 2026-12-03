@@ -9,31 +9,36 @@ export interface AmphoraIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 const css = `
 .la-amphora { overflow: visible; }
 .la-amphora__lid { transform-box: fill-box; transform-origin: center; }
-.la-amphora:hover .la-amphora__left, .la-amphora.la-on .la-amphora__left { animation: la-amphora-squeeze-l 1s ease-in-out both; }
-.la-amphora:hover .la-amphora__right, .la-amphora.la-on .la-amphora__right { animation: la-amphora-squeeze-r 1s ease-in-out both; }
-.la-amphora:hover .la-amphora__lid, .la-amphora.la-on .la-amphora__lid { animation: la-amphora-pop 1s both; }
+.la-amphora__fx-puff-l, .la-amphora__fx-puff-r { opacity: 0; }
+.la-amphora:hover .la-amphora__left, .la-amphora.la-on .la-amphora__left { animation: la-amphora-squeeze-l .95s ease-in-out both; }
+.la-amphora:hover .la-amphora__right, .la-amphora.la-on .la-amphora__right { animation: la-amphora-squeeze-r .95s ease-in-out both; }
+.la-amphora:hover .la-amphora__lid, .la-amphora.la-on .la-amphora__lid { animation: la-amphora-pop .95s both; }
+.la-amphora:hover .la-amphora__fx-puff-l, .la-amphora.la-on .la-amphora__fx-puff-l { animation: la-amphora-puff .95s ease-out both; }
+.la-amphora:hover .la-amphora__fx-puff-r, .la-amphora.la-on .la-amphora__fx-puff-r { animation: la-amphora-puff .95s .04s ease-out both; }
 @keyframes la-amphora-squeeze-l {
-  0%, 100% { transform: none; }
-  22%, 34% { transform: translateX(1px); }
-  48% { transform: translateX(-.5px); }
-  64% { transform: translateX(.2px); }
-  80% { transform: none; }
+  0%, 62%, 100% { transform: none; }
+  22%, 30% { transform: translateX(.7px); }
+  45% { transform: translateX(-.3px); }
 }
 @keyframes la-amphora-squeeze-r {
-  0%, 100% { transform: none; }
-  22%, 34% { transform: translateX(-1px); }
-  48% { transform: translateX(.5px); }
-  64% { transform: translateX(-.2px); }
-  80% { transform: none; }
+  0%, 62%, 100% { transform: none; }
+  22%, 30% { transform: translateX(-.7px); }
+  45% { transform: translateX(.3px); }
 }
 @keyframes la-amphora-pop {
-  0%, 28% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  48% { transform: translateY(-4.5px) rotate(-200deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  68% { transform: rotate(-360deg); animation-timing-function: ease-out; }
-  78% { transform: translateY(-.8px) rotate(-360deg); animation-timing-function: ease-in; }
-  88%, 100% { transform: rotate(-360deg); }
+  0%, 24% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38% { transform: translateY(-3.5px) rotate(-12deg); }
+  50% { transform: translateY(-3.8px) rotate(7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  66% { transform: none; animation-timing-function: ease-out; }
+  75% { transform: translateY(-.8px) rotate(-3deg); animation-timing-function: ease-in; }
+  84%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-amphora .la-amphora__left, .la-amphora .la-amphora__right, .la-amphora .la-amphora__lid { animation: none !important; } }
+@keyframes la-amphora-puff {
+  0%, 26% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  36% { opacity: 1; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  60%, 100% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-amphora .la-amphora__left, .la-amphora .la-amphora__right, .la-amphora .la-amphora__lid, .la-amphora .la-amphora__fx-puff-l, .la-amphora .la-amphora__fx-puff-r { animation: none !important; } }
 `
 
 export function AmphoraIcon({ size = 24, animate, className, ...props }: AmphoraIconProps) {
@@ -62,6 +67,9 @@ export function AmphoraIcon({ size = 24, animate, className, ...props }: Amphora
       </g>
       <path d="M18 22H6" />
       <path className="la-amphora__lid" d="M9 2h6" />
+      {/* air escaping from the mouth: only exists while the lid is off */}
+      <path className="la-amphora__fx-puff-l" pathLength={1} strokeWidth={1.5} d="M10.5 1.5c-.5-1-1.5-1.3-2.6-1.4" />
+      <path className="la-amphora__fx-puff-r" pathLength={1} strokeWidth={1.5} d="M13.5 1.5c.5-1 1.5-1.3 2.6-1.4" />
     </svg>
   )
 }

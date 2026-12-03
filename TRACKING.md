@@ -68,7 +68,7 @@ alphabetical order lucide.dev/icons lists them.
 | 25 | `align-horizontal-space-between` | `align-horizontal-space-between.tsx` | spring apart: boxes start squeezed together and fly out onto their rails | ✅ done |
 | 26 | `align-start-horizontal` | `align-start-horizontal.tsx` | short box shoots up into the ceiling, the ceiling gives, the tall box hops | ✅ done |
 | 27 | `align-start-vertical` | `align-start-vertical.tsx` | short box slams left into the wall, the wall gives, the long box hops | ✅ done |
-| 28 | `align-vertical-distribute-center` | `align-vertical-distribute-center.tsx` | pistons: boxes slide along their ticks in opposite phase, damped | ✅ done |
+| 28 | `align-vertical-distribute-center` | `align-vertical-distribute-center.tsx` | springs: each box hangs between two springs to the walls and oscillates; one compresses while the other stretches | ✅ done |
 | 29 | `align-vertical-distribute-end` | `align-vertical-distribute-end.tsx` | elevators: one box rides its rail and back, then the other | ✅ done |
 | 30 | `align-vertical-distribute-start` | `align-vertical-distribute-start.tsx` | wave: boxes undulate along their rails, the second following the first | ✅ done |
 | 31 | `align-vertical-justify-center` | `align-vertical-justify-center.tsx` | seesaw over the centre line | ✅ done |
@@ -79,11 +79,11 @@ alphabetical order lucide.dev/icons lists them.
 | 36 | `ambulance` | `ambulance.tsx` | drives over two bumps while the cross flashes like a siren | ✅ done |
 | 37 | `ampersand` | `ampersand.tsx` | written by hand in one stroke, then the crossbar flick | ✅ done |
 | 38 | `ampersands` | `ampersands.tsx` | the first & is written, then a copy slides out from behind it | ✅ done |
-| 39 | `amphora` | `amphora.tsx` | squeezed from both sides; the pressure pops the lid off the top, it flips and drops back | ✅ done |
+| 39 | `amphora` | `amphora.tsx` | squeezed from both sides; the lid pops straight up with a wobble, two puffs of air escape from the mouth, the lid drops back on | ✅ done |
 | 40 | `anchor` | `anchor.tsx` | hangs from its ring and sways like it is on a chain | ✅ done |
-| 41 | `angle` | `angle.tsx` | the legs are ruled in, then the arc sweeps across to measure it | ✅ done |
+| 41 | `angle` | `angle.tsx` | it opens: the vertical leg swings up from lying flat, hinged at the corner, and the arc grows with it like a protractor | ✅ done |
 | 42 | `antenna` | `antenna.tsx` | a signal wave sweeps across the dipoles, each swaying on its base | ✅ done |
-| 43 | `anvil` | `anvil.tsx` | in use: two hammer blows (clang, clang), the top takes the hit and rings, the base thuds | ✅ done |
+| 43 | `anvil` | `anvil.tsx` | in use: a hammer appears, strikes the face twice with sparks flying, the anvil dips and rings, the base thuds | ✅ done |
 | 44 | `aperture` | `aperture.tsx` | the iris closes while turning and reopens one blade further | ✅ done |
 | 45 | `app-window` | `app-window.tsx` | window zooms open, title bar is ruled in, tab buttons drop in | ✅ done |
 | 46 | `app-window-mac` | `app-window-mac.tsx` | window takes focus, traffic lights switch on one by one | ✅ done |

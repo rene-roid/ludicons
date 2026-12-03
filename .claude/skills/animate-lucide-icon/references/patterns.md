@@ -29,8 +29,10 @@ reference implementations in `src/icons/animated/`.
 | Justify start / end | Newton's cradle | the hitter knocks the other box into the wall, which shudders |
 | Space around | ping-pong | the box bounces between the rails, each rail jolts when hit |
 | Space between | spring apart | boxes start squeezed together and fly out onto their rails |
-| Vessels / containers under pressure (amphora) | squeeze + pop | the sides pinch in, the lid pops off (overflow visible), flips and drops back |
-| Tools being used (anvil) | blows | two strikes: the struck part dips and rings (fast decaying x-vibration), the base thuds |
+| Vessels / containers under pressure (amphora) | squeeze + pop | the sides pinch in ≤.7px, the lid pops straight up with a wobble (overflow visible), `__fx` air puffs escape and fade, the lid drops back on |
+| Angles / hinges / things that open (angle) | opens | an `__fx` stand-in leg swings up around the corner from lying flat; the arc reveals from its far end with the **same** easing |
+| Distribute center, side ticks (vertical) | springs | each box hangs between spring ticks anchored to the walls; the ticks `scaleX` from their wall end, one compresses while the other stretches |
+| Tools being used (anvil) | in use | an `__fx` hammer appears raised, swings from the hand and strikes twice; sparks flow off each blow; the anvil dips ≤.6px and rings, the base thuds |
 | Food (apple) | bite | mask circles plus a clipped concave `__fx` edge snap open; the bite holds while hovered |
 | Hanging things (anchor) | sway | rotate around the hanging point (view-box origin), damped |
 | Camera iris (aperture) | iris | the blade group rotates 60° (6-fold symmetric, so it ends identical) while scaling down and back up |

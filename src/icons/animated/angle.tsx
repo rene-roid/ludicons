@@ -7,13 +7,29 @@ export interface AngleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 const css = `
-.la-angle:hover .la-angle__legs, .la-angle.la-on .la-angle__legs { animation: la-angle-draw .5s cubic-bezier(.45, 0, .25, 1) both; }
-.la-angle:hover .la-angle__arc, .la-angle.la-on .la-angle__arc { animation: la-angle-draw .45s .38s ease-out both; }
-@keyframes la-angle-draw {
-  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.la-angle__fx-leg, .la-angle__fx-floor { opacity: 0; }
+.la-angle__fx-leg { transform-box: view-box; transform-origin: 3px 21px; }
+.la-angle:hover .la-angle__legs, .la-angle.la-on .la-angle__legs { animation: la-angle-reveal .7s steps(1, end) both; }
+.la-angle:hover .la-angle__fx-floor, .la-angle.la-on .la-angle__fx-floor { animation: la-angle-stand-in .7s steps(1, end) both; }
+.la-angle:hover .la-angle__fx-leg, .la-angle.la-on .la-angle__fx-leg { animation: la-angle-stand-in .7s steps(1, end) both, la-angle-swing .7s cubic-bezier(.3, .8, .35, 1) both; }
+.la-angle:hover .la-angle__arc, .la-angle.la-on .la-angle__arc { animation: la-angle-sweep .7s cubic-bezier(.3, .8, .35, 1) both; }
+@keyframes la-angle-reveal {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes la-angle-stand-in {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes la-angle-swing {
+  from { transform: rotate(90deg); }
+  to { transform: none; }
+}
+@keyframes la-angle-sweep {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: -1; }
   to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-angle .la-angle__legs, .la-angle .la-angle__arc { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-angle .la-angle__legs, .la-angle .la-angle__arc, .la-angle .la-angle__fx-leg, .la-angle .la-angle__fx-floor { animation: none !important; } }
 `
 
 export function AngleIcon({ size = 24, animate, className, ...props }: AngleIconProps) {
@@ -32,8 +48,10 @@ export function AngleIcon({ size = 24, animate, className, ...props }: AngleIcon
       {...props}
     >
       <style>{css}</style>
-      <path className="la-angle__legs" pathLength={1} d="M3 3v16a2 2 0 0 0 2 2h16" />
+      <path className="la-angle__legs" d="M3 3v16a2 2 0 0 0 2 2h16" />
       <path className="la-angle__arc" pathLength={1} d="M3 11a10 10 0 0 1 10 10" />
+      <path className="la-angle__fx-floor" d="M3 21h18" />
+      <path className="la-angle__fx-leg" d="M3 21V3" />
     </svg>
   )
 }

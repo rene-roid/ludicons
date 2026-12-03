@@ -112,10 +112,19 @@ the object, read clearly at 24px, and end exactly on the original icon.
   (distribute-center uses ±1.5px, not ±3px).
 - **Ease-in falls start slow.** A gravity drop spends most of its time near the start position, so
   keep the whole drop at about .5s, otherwise it looks stuck.
+- **Props and stand-ins (`__fx-`):** an icon can gain a temporary actor that tells the story: anvil
+  gets a hammer that strikes it (with sparks), and amphora gets puffs of air. When a motion needs to
+  hinge a part that Lucide drew as one path (angle's L), hide the original with
+  `steps(1, end)` opacity and animate `__fx-` stand-ins that match it, then hand back to the original
+  path on the last frame. Props that need room may use `overflow: visible`.
+- **Don't detach connected parts.** If the top of an object dips while the legs stay put, it visibly
+  separates (anvil's first version). Keep such moves ≤ .6px, or move the connected parts together.
+- **Sync what is linked.** Two animations that represent one physical thing (a rotating leg and the
+  arc it sweeps) must share the exact duration *and* easing. A spring on one of them breaks the link.
 - **Cutting a piece out:** to make something look bitten or broken, a mask circle only removes the
   outline, which reads as a gap ("C"), not a bite. Also draw the concave edge with an `__fx-` stroke
   circle clipped to the object's interior (`clipPath` of the same path) and kept inside the same mask.
-- **The filmstrip renders each row in one React root**, so `useId` masks work there. If a mask effect
+- **The filmstrip pads every cell** so `overflow: visible` motion is visible there. It renders each row in one React root, so `useId` masks work there. If a mask effect
   doesn't show up, check the ids before blaming the CSS.
 - Nested groups compose: a symbol inside a rattling body moves with the body *and* runs its own
   animation. Use this instead of duplicating motion.
