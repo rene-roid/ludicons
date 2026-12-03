@@ -577,7 +577,7 @@
 <g transform="translate(56 0)">
   <rect y="58" width="272" height="28" rx="14" fill="#ffffff" stroke="#e4e4e7"/>
   <circle cx="16" cy="72" r="4" fill="#3ddc84"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
-  <text x="28" y="77" font-size="13" font-weight="600" fill="#71717a">113 / 2,177 icons and counting</text>
+  <text x="28" y="77" font-size="13" font-weight="600" fill="#71717a">133 / 2,177 icons and counting</text>
   <text y="190" font-size="92" font-weight="800" letter-spacing="-3.5"><tspan fill="#18181b">lud</tspan><tspan fill="url(#rb-word)">icons</tspan></text>
   <text y="248" font-size="16" fill="#71717a">Lucide icons, at play. Every one hand-animated.</text>
   <text y="272" font-size="16" fill="#71717a">One self-contained React file each. CSS only, zero deps.</text>
