@@ -47,13 +47,71 @@ reference implementations in `src/icons/animated/`.
 | Sort arrows (0-1, a-z…) | juggle | the pair fades in swapped, then they pass side by side (scaled .8, offset in x, spinning ±25°) into order; the arrow pumps |
 | Arrows from a line | release | the line twangs, the arrow emerges from behind it through a mask, squashes on landing and bounces |
 | Furniture (armchair) | flopped into | the seat squashes hard (origin at the leg tops), legs splay from their tops, `__fx` dust at the feet, spring back, rock side to side on the legs |
-| Screens / devices (whole object) | wakes up | a short scale pulse (≤1.07), never a big bounce |
+| Screens / devices (whole object) | powers on | the screen flickers on with `steps(1,end)`, the content blooms out from the centre, the frame gives a small kick (≤1.1) and settles |
+| Symbols stamped on (x, check on a box) | stamp | the symbol falls from `scale(2.6) rotate(-25deg)` with an ease-in, the base squashes on impact, the symbol overshoots and settles |
 
-Extend this table when you invent a good new pattern.
+Extend this table when you invent a good new pattern. A row is a *starting point* for a family, not a
+license to reuse its physics on unrelated icons: new families need their own mechanism.
 
 ## Keyframes
 
 ```css
+/* ---- expressive building blocks: adapt amplitudes and origins, don't paste blindly ---- */
+
+/* pop: a lid or cap bursts off with a wobble and drops back on (amphora, archive).
+   fill-box centre origin, the svg needs overflow: visible. */
+@keyframes P-pop {
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36% { transform: translateY(-4.5px) rotate(-12deg); }
+  48% { transform: translateY(-5px) rotate(8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64% { transform: none; animation-timing-function: ease-out; }
+  73% { transform: translateY(-1.2px) rotate(-3deg); animation-timing-function: ease-in; }
+  82%, 100% { transform: none; }
+}
+
+/* flop: a body squashes on impact and springs back (armchair). Origin at the contact point. */
+@keyframes P-flop {
+  0%   { transform: none; animation-timing-function: ease-out; }
+  10%  { transform: scale(.97, 1.04); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
+  22%  { transform: scale(1.1, .8); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  38%  { transform: scale(.95, 1.08); }
+  52%  { transform: scale(1.03, .96); }
+  64%  { transform: scale(.99, 1.01); }
+  74%, 100% { transform: none; }
+}
+
+/* stamp: a symbol slams down onto the object (archive-x). fill-box centre. */
+@keyframes P-stamp {
+  0%, 36% { transform: scale(2.6) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  40% { opacity: 1; }
+  48% { transform: scale(.85); animation-timing-function: ease-out; }
+  58% { transform: scale(1.12) rotate(4deg); }
+  70% { transform: scale(.96) rotate(-1deg); }
+  82%, 100% { transform: none; opacity: 1; }
+}
+
+/* puff / dust: a short __fx stroke that draws out from its source and fades away. Hidden at rest
+   (.P__fx-puff { opacity: 0; }), strokeWidth 1.5, pathLength 1, d starting at the source. */
+@keyframes P-puff {
+  0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+}
+
+/* launch: crouch toward a base, spring away, wobble back (arrow-big-*-dash). The base kicks back the
+   other way and stretches along its length (twang). */
+@keyframes P-launch {
+  0%   { transform: none; animation-timing-function: ease-in-out; }
+  28%  { transform: translateY(1.3px) scaleY(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44%  { transform: translateY(-2.6px) scaleY(1.1); }
+  62%  { transform: translateY(.8px) scaleY(.96); }
+  78%  { transform: translateY(-.3px); }
+  100% { transform: none; }
+}
+
+/* ---- basics ---- */
+
 /* draw: trace a stroke from its start. Needs pathLength={1} on the shape. Use 1.05, never 1: Chrome's
    dash of exactly 1 stops a hair short of the path end, so the last frame is missing a sliver of the end
    cap and it pops back when the animation ends; and with a 1 1 dasharray the next dash starts exactly at

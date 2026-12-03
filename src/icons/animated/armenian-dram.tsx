@@ -14,8 +14,8 @@ const css = `
 .la-armenian-dram:hover .la-armenian-dram__bar2, .la-armenian-dram.la-on .la-armenian-dram__bar2 { animation: la-armenian-dram-draw .16s .5s ease-out both; }
 .la-armenian-dram:hover .la-armenian-dram__sign, .la-armenian-dram.la-on .la-armenian-dram__sign { animation: la-armenian-dram-ching 1s both; }
 @keyframes la-armenian-dram-draw {
-  from { stroke-dasharray: 1 2; stroke-dashoffset: 1; }
-  to   { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  to   { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-armenian-dram-ching {
   0%, 64% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }

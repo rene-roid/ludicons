@@ -1,6 +1,6 @@
 ---
 name: animate-lucide-icon
-description: How to create high-quality animated Lucide icons in this repo (src/icons/animated/*.tsx). Use it every time you create, animate, redesign, fix or improve an animated icon here — including requests like "do the next N icons", "haz los siguientes", "anima X", "mejora las animaciones", or working through TRACKING.md batches. Covers picking the next icons, designing an animation that means something, the exact file format, the fidelity/convention check, visually verifying frames in headless Chromium, and updating tracking.
+description: How to create high-quality animated Lucide icons in this repo (src/icons/animated/*.tsx). Use it every time you create, animate, redesign, fix or improve an animated icon here — including requests like "do the next N icons", "haz los siguientes", "anima X", "mejora las animaciones", "make it more expressive", or working through TRACKING.md batches. Covers picking the next icons, brainstorming an original idea, designing an expressive animation that means something (anticipation, squash and stretch, follow-through, props), the exact file format, the fidelity/convention check, visually verifying frames in headless Chromium, and updating tracking.
 ---
 
 # Animating Lucide icons (quality bar)
@@ -9,6 +9,11 @@ Goal of the repo: every Lucide icon gets a hover **entry animation**, shipped as
 React file a user can copy into their project. Quality beats speed: an animation must make sense for
 the object, read clearly at 24px, and end exactly on the original icon.
 
+**The bar is high: every animation should be expressive and original**, a tiny cartoon with a
+setup, a punchline and a reaction, that makes someone smile and could only belong to *this* icon. A
+correct but timid or generic animation (a nudge, a pulse, a fade, a slide) is a failure, even if it
+passes every check. The user has rejected both "samey slides" and "too subtle" batches.
+
 ## Workflow (do every step, for every icon)
 
 1. **Pick the icons.** `bun run status` prints progress and the next icons in lucide.dev's canonical
@@ -16,10 +21,15 @@ the object, read clearly at 24px, and end exactly on the original icon.
    are not canonical, so skip them.
 2. **Read the geometry.** `icons/svg/<name>.svg` has the exact shapes. Work out what each shape *is*
    (body, hands, bells, legs, symbol, motion lines…) before designing anything.
-3. **Write the story first**, one line per icon: *what does this thing do in real life, and in what
-   order?* Examples that shipped: "alarm clock rings: the body rattles, the bells get hammered, the hands
-   spin a full turn"; "smoke rises from below into the detector, then its light flashes"; "boxes start
-   off-centre and snap onto the axis". If you can't say it in one line, the animation is not designed yet.
+3. **Brainstorm, then write the story.** For each icon, jot down **three different ideas** before
+   choosing (see *Finding an original idea* below). Throw away the first one if it is a generic verb
+   (slide, bounce, pulse, wiggle, fade, nudge). Pick the idea that is most *specific to this object* and
+   most fun, then write it as one line: *what happens, in what order, and how does the object react?*
+   Examples that shipped: "overstuffed archive: squeezed from both sides, the lid pops off with a wobble
+   as air puffs out of the seam, drops back on with a thud"; "someone flops into the armchair: it
+   squashes, its legs splay, dust puffs at the feet, it rocks side to side"; "anvil in use: a hammer
+   appears and strikes twice, sparks fly, the anvil rings". If you can't say it in one line, the
+   animation is not designed yet. If it could be pasted onto another icon unchanged, it is not original.
 4. **Build the file** from [references/template.tsx](references/template.tsx). Pick motions from
    [references/patterns.md](references/patterns.md), which has a cookbook of proven keyframes and a
    table of what to do for each kind of object.
@@ -34,6 +44,10 @@ the object, read clearly at 24px, and end exactly on the original icon.
      the last frames against the static render; any row flagged `END DIFFERS` snaps visibly when the
      animation ends. Read `.filmstrip/audit.png` (rest | last frame | diffs) to see where.
    - Is the motion readable at small size, or too subtle or too chaotic?
+   - **Expressive?** Is there anticipation before the main action, a clear peak, and a reaction or
+     follow-through after it? Would the peak frame alone tell you what is happening?
+   - **Original?** Does it look like any other icon's animation that is not its sibling? Would the
+     user call it "another slide / bounce"? If so, go back to the brainstorm.
    Iterate until every row passes. Never report an animation as done without looking at its filmstrip.
 7. **Build:** `bun run build` must pass.
 8. **Track:** add a batch table to `TRACKING.md` (`# | icon | file | one-line animation | status`) and
@@ -43,9 +57,10 @@ the object, read clearly at 24px, and end exactly on the original icon.
 
 ## Design rules
 
-- **Meaning over motion.** Animate what the object does: clocks ring, bells swing from their top,
-  arrows move in the direction they point, air and smoke leave their source, checks get *drawn*,
-  plus signs spin in, alignment icons *align*. Never pick a generic bounce because it's easy.
+- **Meaning over motion.** Animate what the object does, or what is done to it: clocks ring, bells
+  swing from their top, arrows move the way they point, air and smoke leave their source, boxes get
+  stuffed, chairs get sat in, anvils get hammered, checks get *drawn*, X marks get *stamped*. Never pick
+  a generic bounce because it's easy.
 - **Cause, then effect.** Animate the base object first, then the modifier symbol (check/plus/minus/x/
   slash) with a delay of about .3–.45s. For "-off" variants, the slash interrupts the action (the ringing
   stops dead when the slash lands).
@@ -56,9 +71,13 @@ the object, read clearly at 24px, and end exactly on the original icon.
   springs, buoys, a cork popping, a hammer blow, a camera iris. When siblings differ only by axis
   (horizontal/vertical), they share the physics. When they differ in meaning (center/start/end,
   distribute/justify/space), they each get different physics.
-- **Timing:** total .4–1.1s. Use a spring (`cubic-bezier(.34,1.56,.64,1)`) for things settling into
-  place, `ease-in-out` for oscillation, `ease-out` for draws, and a fast `ease-in` for strikes.
-  Stagger related parts by 35–200ms.
+- **Timing:** total .7–1.2s, built as three beats: **setup** (anticipation, ~15–25%), **action** (the
+  fast part, ~15–25%), **reaction** (overshoot, wobble, thud, settle: the rest). Contrast is what makes
+  it lively: a slow wind-up and a fast strike, never one even speed. Use a spring
+  (`cubic-bezier(.34,1.56,.64,1)`) for settling, `ease-in-out` for oscillation, `ease-out` for draws, a
+  fast `ease-in` (`cubic-bezier(.6,0,1,.6)`) for falls and strikes, a snappy out-curve
+  (`cubic-bezier(.2,.9,.3,1)`) for pops and launches. Stagger related parts by 35–200ms so they
+  overlap instead of moving in lockstep.
 - **One play, ending exactly at rest**, with no infinite loops in the icon itself. The website loops
   it while hovered (and on mobile while autoplay is on): play, wait for the end, rest 1s, play again
   (`useAnimationLoop` in `src/App.tsx`). So never hold an end state: anything that changed must ease
@@ -70,12 +89,58 @@ the object, read clearly at 24px, and end exactly on the original icon.
   move the *other* parts instead. Only if leaving the frame *is* the story (amphora's lid popping off)
   set `.la-<name> { overflow: visible; }` in that icon's CSS, keep it brief, and never do it just to
   fit a bigger motion.
-- **Expressive, not timid.** The user asked for bolder animations: use anticipation (wind up before the
-  move), squash and stretch (scale ≤ ~15% along the motion, near-1 across it), overshoot, follow-through
-  and props (`__fx-` puffs, dust, stamps). amphora, archive and armchair are the reference level. Keep it
-  readable: the icon must stay recognisable, and every part must stay inside the frame unless leaving it
-  *is* the story.
-  icon must stay recognisable the whole time.
+
+## Finding an original idea
+
+Work through these questions for each icon and write down three candidate stories:
+
+1. **What does it do?** Its job in real life (a clock rings, a fan spins, a key turns in a lock).
+2. **What is done to it?** Someone uses it, sits on it, stuffs it, hits it, opens it, presses it.
+3. **What could go wrong or be funny?** It is overstuffed and bursts open, jammed and rattles, too
+   eager and overshoots, slammed and dust flies, locked and refuses.
+4. **What would a cartoon animator add?** A prop or actor that only appears mid-animation (`__fx-`): a
+   hammer, puffs of air, dust, sparks, speed lines, a stamp, a ripple, a falling drop.
+5. **What is its physics?** Pick a specific mechanism over a generic move: hinge, spring, piston,
+   pendulum, seesaw, catapult, rubber band, cork pop, juggling, gravity with bounces, a pressure burst.
+
+Then choose the candidate that is the most specific to this object and the most fun to watch. A good
+test: describe it to someone without naming the icon. If they can guess the object, it is original.
+
+**Banned as the whole idea** (they may appear as *part* of a richer story): sliding in from a side,
+fading in, a scale pulse, a generic bounce, a wiggle, a small nudge, drawing every stroke in order.
+
+**Variety across a batch.** Before finishing, list the physics used in the batch and in the previous
+one (TRACKING.md). Non-sibling icons must not share a mechanism. If two do, redesign one.
+
+## Making it expressive
+
+Use the classic animation principles, scaled to 24px:
+
+- **Anticipation:** move a little the *opposite* way first (wind back 1–1.5px, crouch, squash) so the
+  main action reads. Almost every action needs it.
+- **Squash and stretch:** squash on impact, stretch during fast motion. Up to ~15–20% along the motion
+  (`scale(1.1, .8)` for a hard landing), with the other axis going the opposite way so the volume
+  stays the same. Set the origin at the contact point (the floor, the leg tops, the hinge).
+- **Overshoot and settle:** go past the rest position and come back in a damped oscillation (2–3
+  swings that shrink), instead of stopping dead.
+- **Follow-through and overlap:** loose parts (lids, legs, handles, stems, dashes) keep moving after
+  the body stops, and are delayed 40–120ms behind it. Legs splay, lids hop, stems shiver.
+- **Secondary action and reaction:** the rest of the object reacts to the main action: the box thuds
+  when the lid lands, the floor line gives under an impact, the dash kicks back when the arrow launches,
+  the line twangs (stretches along its length) as it lets go.
+- **Exaggeration:** amplitudes that read at 24px are bigger than they feel: rotations 8–30°,
+  translations 2–6px, pops of 4–5px with `overflow: visible`, a stamp from `scale(2.6)` down to 1.
+- **Props (`__fx-`):** puffs of air out of a seam, dust at the feet, sparks off a strike, a stamp, a
+  hammer. They appear only for their beat and are hidden (opacity 0) at rest and at the end.
+- **Staging:** one clear peak moment. Don't let three parts do unrelated big things at once; sequence
+  them (cause, then effect, then reaction).
+
+Reference implementations at the expected level: `amphora`, `archive`, `archive-x`, `armchair`,
+`anvil`, `apple`, `alarm-clock`. Read one before designing a new family.
+
+Expressive still means readable: the icon must stay recognisable throughout, strokes of separate
+parts must not pile up into a blob, and every part stays inside the frame unless leaving it *is*
+the story (a lid popping off, a prop swinging in).
 
 ## Hard rules for the file (enforced by `bun run check`)
 
