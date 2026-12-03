@@ -53,7 +53,7 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 16 | `align-end-horizontal` | `align-end-horizontal.tsx` | short box drops onto the floor, the floor gives, the tall box hops | ✅ done |
 | 17 | `align-end-vertical` | `align-end-vertical.tsx` | short box slams into the wall, the wall gives, the long box hops | ✅ done |
-| 18 | `align-horizontal-distribute-center` | `align-horizontal-distribute-center.tsx` | pistons: each box slides up/down through its stick, opposite phase, damped | ✅ done |
+| 18 | `align-horizontal-distribute-center` | `align-horizontal-distribute-center.tsx` | springs: each box hangs between its two sticks, which stretch and compress as it oscillates (opposite phase, damped) | ✅ done |
 | 19 | `align-horizontal-distribute-end` | `align-horizontal-distribute-end.tsx` | elevators: one box rides its rail up and back, then the other rides down | ✅ done |
 | 20 | `align-horizontal-distribute-start` | `align-horizontal-distribute-start.tsx` | wave: boxes undulate along their rails, the second following the first | ✅ done |
 
@@ -103,7 +103,7 @@ alphabetical order lucide.dev/icons lists them.
 | `align-center-vertical` | buoys, sideways |
 | `align-end-horizontal` | short box drops onto the floor, the floor gives, the tall box hops |
 | `align-end-vertical` | short box slams into the wall, the wall gives, the long box hops |
-| `align-horizontal-distribute-center` | pistons: each box slides up/down through its stick, opposite phase, damped |
+| `align-horizontal-distribute-center` | springs: each box hangs between its two sticks, which stretch and compress as it oscillates (opposite phase, damped) |
 | `align-horizontal-distribute-end` | elevators: one box rides its rail up and back, then the other rides down |
 | `align-horizontal-distribute-start` | wave: boxes undulate along their rails, the second following the first |
 
