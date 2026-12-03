@@ -38,10 +38,10 @@ const css = `
   18.18% { transform: rotate(-14deg) scale(1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   31.82%, 55.45% { transform: none; animation-timing-function: ease-in-out; }
-  60.91% { transform: translateX(-1.8px) rotate(-7deg); animation-timing-function: ease-in-out; }
-  66.36% { transform: translateX(1.7px) rotate(6deg); animation-timing-function: ease-in-out; }
-  71.82% { transform: translateX(-1.2px) rotate(-4deg); animation-timing-function: ease-in-out; }
-  77.27% { transform: translateX(.7px) rotate(2deg); animation-timing-function: ease-in-out; }
+  60.91% { transform: translateX(-2.4px) rotate(-9deg); animation-timing-function: ease-in-out; }
+  66.36% { transform: translateX(2.3px) rotate(8deg); animation-timing-function: ease-in-out; }
+  71.82% { transform: translateX(-1.6px) rotate(-5deg); animation-timing-function: ease-in-out; }
+  77.27% { transform: translateX(.9px) rotate(2deg); animation-timing-function: ease-in-out; }
   82.73% { transform: translateX(-.25px); animation-timing-function: ease-in-out; }
   88.18%, 100% { transform: none; }
 }

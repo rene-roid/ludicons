@@ -34,8 +34,8 @@ const css = `
 }
 @keyframes la-banana-grow {
   0%, 16% { transform: none; animation-timing-function: steps(1, end); }
-  17%, 26% { transform: scale(.01) rotate(-25deg); animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
-  46% { transform: scale(.7) rotate(9deg); animation-timing-function: ease-in-out; }
+  17% { transform: scale(.01) rotate(-25deg); animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
+  42% { transform: scale(.7) rotate(9deg); animation-timing-function: ease-in-out; }
   58% { transform: scale(1.03); animation-timing-function: ease-in-out; }
   67% { transform: scale(.97); animation-timing-function: ease-in-out; }
   76% { transform: scale(1.01); animation-timing-function: ease-in-out; }
