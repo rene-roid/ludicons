@@ -231,7 +231,7 @@ alphabetical order lucide.dev/icons lists them.
 | 151 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down and pressed flat a beat, then springs back and settles stuck | ✅ done |
 | 152 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | written by hand, like armenian-dram: the bar is rubbed out, the pen rewinds the sign halfway up its stem, writes it again down and round into the curl, strikes the bar across, then the sign pops like a coin landing | ✅ done |
 
-## Batch 10 — up to `beaker` (160 / 2177)
+## Batch 10 — up to `beaker` (161 / 2177)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -243,6 +243,7 @@ alphabetical order lucide.dev/icons lists them.
 | 158 | `barcode` | `barcode.tsx` | scanned at the checkout: a laser line sweeps down across the stripes and back up to the middle, blinks twice as it beeps, and the stripes jump one after another from left to right as they are read | ✅ done |
 | 159 | `barrel` | `barrel.tsx` | cooper's work: the hoops slip loose toward the ends, tilting and rattling, and the staves splay out; then the top and bottom hoops are slammed back toward the belly one after the other, each squeezing the staves tight, and the barrel rings and settles | ✅ done |
 | 160 | `baseball` | `baseball.tsx` | playing catch: wound back and lobbed off to the pitcher, it shrinks into the distance in a lazy arc, is fired straight back spinning hard on its seams and smacks into your mitt, recoils and settles | ✅ done |
+| 161 | `baseline` | `baseline.tsx` | snap to the baseline: the letter is pulled up off its line and dangles, tilting, while the line strains up toward it; then it is yanked back down feet first like a magnet, clacks flush with a squash and the line gives under it | ✅ done |
 
 ## Conventions for an animated icon file
 
