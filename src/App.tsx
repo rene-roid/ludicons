@@ -8,40 +8,26 @@ type Filter = 'all' | 'animated' | 'todo'
 const icons = data.icons as { name: string; tags: string[]; nodes: IconNode }[]
 const animatedCount = icons.filter((i) => animatedIcons[i.name]).length
 
-/** Drives the hero -> navbar morph: writes scroll progress (0..1) to the --p CSS variable. */
-function useCollapseProgress() {
+/**
+ * Toggles the hero <-> navbar state once the page passes a scroll threshold. The morph itself is a CSS
+ * transition on the registered --p property, so it always plays through smoothly on its own.
+ * Hysteresis (collapse past 40px, expand under 8px) keeps it from flickering around the threshold.
+ */
+function useCollapsedHeader() {
   useEffect(() => {
     const root = document.documentElement
-    let distance = 1
-    let frame = 0
+    let collapsed = window.scrollY > 40
+    root.dataset.collapsed = String(collapsed)
 
-    const measure = () => {
-      const css = getComputedStyle(root)
-      distance = Math.max(1, parseFloat(css.getPropertyValue('--h-full')) - parseFloat(css.getPropertyValue('--h-min')))
-    }
-    const update = () => {
-      frame = 0
-      const p = Math.min(1, Math.max(0, window.scrollY / distance))
-      root.style.setProperty('--p', p.toFixed(4))
-      root.dataset.collapsed = String(p >= 0.98)
-    }
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+      const y = window.scrollY
+      if (!collapsed && y > 40) collapsed = true
+      else if (collapsed && y < 8) collapsed = false
+      else return
+      root.dataset.collapsed = String(collapsed)
     }
-    const onResize = () => {
-      measure()
-      onScroll()
-    }
-
-    measure()
-    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
-      cancelAnimationFrame(frame)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 }
 
@@ -101,7 +87,7 @@ function IconCard({ name, nodes }: { name: string; nodes: IconNode }) {
 export function App() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
-  useCollapseProgress()
+  useCollapsedHeader()
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -166,7 +152,7 @@ export function App() {
         </div>
       </header>
 
-      {/* The header is fixed; this spacer keeps the document height constant while it collapses. */}
+      {/* The header is fixed; this spacer shrinks with it so the grid stays glued to its bottom edge. */}
       <div className="spacer" aria-hidden="true" />
 
       <main className="grid">

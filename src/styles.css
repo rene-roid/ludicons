@@ -1,3 +1,9 @@
+@property --p {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}
+
 @property --angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -31,13 +37,17 @@ body {
   color: var(--fg);
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
+  /* the spacer changes height during the morph; don't let the browser fight it */
+  overflow-anchor: none;
 }
 a { color: inherit; text-underline-offset: 3px; }
 
 /* ---------- Header: hero that collapses into a navbar ----------
-   --p is scroll progress 0 (hero) -> 1 (navbar), written by useCollapseProgress(). */
+   --p goes 0 (hero) -> 1 (navbar). useCollapsedHeader() flips data-collapsed past a scroll threshold
+   and the registered --p transitions on its own, driving every interpolated value below. */
+:root[data-collapsed='true'] { --p: 1; }
 :root {
-  --p: 0;
+  transition: --p .75s cubic-bezier(.65, 0, .35, 1);
   --h-full: 340px;
   --h-min: 68px;
   --fs-full: 64px;
@@ -66,7 +76,7 @@ a { color: inherit; text-underline-offset: 3px; }
   }
 }
 
-.spacer { height: var(--h-full); }
+.spacer { height: calc((1 - var(--p)) * var(--h-full) + var(--p) * var(--h-min)); }
 
 .top {
   position: fixed; inset: 0 0 auto 0; z-index: 10;
@@ -187,6 +197,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .grid {
   max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px;
+  align-content: start;
+  /* keeps the page scrollable past the threshold even with few search results, so it can't bounce */
+  min-height: 100dvh;
 }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
 
@@ -208,6 +221,7 @@ a { color: inherit; text-underline-offset: 3px; }
 @keyframes spin-angle { to { --angle: 360deg; } }
 @keyframes spin { to { filter: hue-rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
+  :root { transition-duration: .01s; }
   .card--animated, .meter__bar, .logo { animation: none; }
   .word__letter, .title:hover .word__letter { animation: none; }
 }
