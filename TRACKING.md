@@ -107,6 +107,31 @@ alphabetical order lucide.dev/icons lists them.
 | `align-horizontal-distribute-end` | elevators: one box rides its rail up and back, then the other rides down |
 | `align-horizontal-distribute-start` | wave: boxes undulate along their rails, the second following the first |
 
+## Batch 5 — up to `arrow-down-left` (73 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 54 | `archive` | `archive.tsx` | the lid flips open on its hinge, the box dips as something is filed in, the lid shuts with a thud | ✅ done |
+| 55 | `archive-arrow-down` | `archive-arrow-down.tsx` | the lid flips open, the arrow drops into the box from under it and bounces, the lid shuts | ✅ done |
+| 56 | `archive-arrow-up` | `archive-arrow-up.tsx` | the arrow pushes up from inside and knocks the lid up twice, the second knock weaker | ✅ done |
+| 57 | `archive-x` | `archive-x.tsx` | locked: the lid jolts twice but won't open, then the X is crossed onto the box | ✅ done |
+| 58 | `armchair` | `armchair.tsx` | someone plops down: the chair squashes onto its legs, springs back and settles | ✅ done |
+| 59 | `armenian-dram` | `armenian-dram.tsx` | written by hand: the arch rises from the right foot and curls over, then both bars are struck | ✅ done |
+| 60 | `arrow-big-down` | `arrow-big-down.tsx` | slides out the bottom of the frame and drops back in from the top with an overshoot | ✅ done |
+| 61 | `arrow-big-down-dash` | `arrow-big-down-dash.tsx` | launches off its dash: crouches against it, springs down while the dash recoils | ✅ done |
+| 62 | `arrow-big-left` | `arrow-big-left.tsx` | slides out the left edge and comes back in from the right with an overshoot | ✅ done |
+| 63 | `arrow-big-left-dash` | `arrow-big-left-dash.tsx` | launches off its dash: crouches against it, springs left while the dash recoils | ✅ done |
+| 64 | `arrow-big-right` | `arrow-big-right.tsx` | slides out the right edge and comes back in from the left with an overshoot | ✅ done |
+| 65 | `arrow-big-right-dash` | `arrow-big-right-dash.tsx` | launches off its dash: crouches against it, springs right while the dash recoils | ✅ done |
+| 66 | `arrow-big-up` | `arrow-big-up.tsx` | slides out the top of the frame and comes back up from the bottom with an overshoot | ✅ done |
+| 67 | `arrow-big-up-dash` | `arrow-big-up-dash.tsx` | launches off its dash: crouches against it, springs up while the dash recoils | ✅ done |
+| 68 | `arrow-down` | `arrow-down.tsx` | two quick taps downward, the second shorter, like a "this way" hint | ✅ done |
+| 69 | `arrow-down-0-1` | `arrow-down-0-1.tsx` | sorting: 1 and 0 appear out of order and swap past each other into 0-1, the arrow nudges down | ✅ done |
+| 70 | `arrow-down-1-0` | `arrow-down-1-0.tsx` | sorting: 0 and 1 appear out of order and swap past each other into 1-0, the arrow nudges down | ✅ done |
+| 71 | `arrow-down-a-z` | `arrow-down-a-z.tsx` | sorting: Z and A appear out of order and swap past each other into A-Z, the arrow nudges down | ✅ done |
+| 72 | `arrow-down-from-line` | `arrow-down-from-line.tsx` | released: the arrow slides out from behind the line and falls into place, the line springs | ✅ done |
+| 73 | `arrow-down-left` | `arrow-down-left.tsx` | two quick taps toward the bottom-left, the second shorter | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,

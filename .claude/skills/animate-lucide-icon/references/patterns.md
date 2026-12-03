@@ -40,6 +40,13 @@ reference implementations in `src/icons/animated/`.
 | Vehicles | drive | the body bumps (wheels stay planted), lights flash with `steps(1,end)` |
 | Glyphs / letters (&) | handwriting | draw the main stroke with an ease-in-out, then the flick; doubles clone out from behind |
 | Windows | open / focus | zoom open + ruled bars; traffic lights pop in sequence; symbols act on the window (minus minimises, plus grows, x shakes) |
+| Boxes with lids (archive) | filing | the lid hinges open at its left end (≤6°), contents drop in through a mask under the lid, lid shuts with a thud; "up" variants knock the lid up from inside; "x" jolts locked |
+| Big arrows | travel through | exit the frame the way they point, re-enter from the opposite edge (a 0.1% keyframe jump), overshoot |
+| Arrows with a dash / bar | launch | crouch toward the dash, spring away, the dash recoils the opposite way |
+| Plain arrows | "this way" | two quick taps in the pointing direction, the second shorter |
+| Sort arrows (0-1, a-z…) | sort | the pair fades in swapped, then they pass side by side (scaled .8, offset in x) into order |
+| Arrows from a line | release | the arrow emerges from behind the line through a mask and drops into place |
+| Furniture (armchair) | sat on | squash onto the legs from the seat's base (origin at the leg tops), spring back |
 | Screens / devices (whole object) | wakes up | a short scale pulse (≤1.07), never a big bounce |
 
 Extend this table when you invent a good new pattern.
@@ -47,7 +54,8 @@ Extend this table when you invent a good new pattern.
 ## Keyframes
 
 ```css
-/* draw: trace a stroke from its start. Needs pathLength={1} on the shape. */
+/* draw: trace a stroke from its start. Needs pathLength={1} on the shape. Use a 1 2 dasharray: with
+   1 1 the next dash starts exactly at the path end and its round cap shows as a dot at frame 0. */
 @keyframes P-draw {
   from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
   to   { stroke-dasharray: 1 1; stroke-dashoffset: 0; }

@@ -1,0 +1,68 @@
+import { type SVGProps } from 'react'
+
+export interface ArrowDown10IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  size?: number
+  /** Force the animation to play (e.g. while a parent card is hovered). Hovering the icon itself always works. */
+  animate?: boolean
+}
+
+// Sorting: the pair appears in the wrong order and the two swap places, passing each other side by side, while the arrow nudges down.
+const css = `
+.la-arrow-down-1-0__top, .la-arrow-down-1-0__bottom { transform-box: fill-box; transform-origin: center; }
+.la-arrow-down-1-0:hover .la-arrow-down-1-0__arrow, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__arrow { animation: la-arrow-down-1-0-nudge .9s ease-in-out both; }
+.la-arrow-down-1-0:hover .la-arrow-down-1-0__top, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__top { animation: la-arrow-down-1-0-up .9s both; }
+.la-arrow-down-1-0:hover .la-arrow-down-1-0__bottom, .la-arrow-down-1-0.la-on .la-arrow-down-1-0__bottom { animation: la-arrow-down-1-0-down .9s both; }
+@keyframes la-arrow-down-1-0-nudge {
+  0%, 100% { transform: none; }
+  42% { transform: translateY(2px); }
+  70% { transform: translateY(-.4px); }
+}
+@keyframes la-arrow-down-1-0-up {
+  0%   { transform: translateY(10px); opacity: 0; }
+  16%  { transform: translateY(10px); opacity: 1; animation-timing-function: ease-in-out; }
+  52%  { transform: translate(3px, 5px) scale(.8); animation-timing-function: ease-out; }
+  84%  { transform: translateY(-.8px); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes la-arrow-down-1-0-down {
+  0%   { transform: translateY(-10px); opacity: 0; }
+  16%  { transform: translateY(-10px); opacity: 1; animation-timing-function: ease-in-out; }
+  52%  { transform: translate(-2px, -5px) scale(.8); animation-timing-function: ease-out; }
+  84%  { transform: translateY(.8px); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-arrow-down-1-0 .la-arrow-down-1-0__arrow, .la-arrow-down-1-0 .la-arrow-down-1-0__top, .la-arrow-down-1-0 .la-arrow-down-1-0__bottom { animation: none !important; } }
+`
+
+export function ArrowDown10Icon({ size = 24, animate, className, ...props }: ArrowDown10IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`la-arrow-down-1-0${animate ? ' la-on' : ''}${className ? ` ${className}` : ''}`}
+      {...props}
+    >
+      <style>{css}</style>
+      <g className="la-arrow-down-1-0__arrow">
+        <path d="m3 16 4 4 4-4" />
+        <path d="M7 20V4" />
+      </g>
+      <g className="la-arrow-down-1-0__top">
+        <path d="M17 10V4h-2" />
+        <path d="M15 10h4" />
+      </g>
+      <g className="la-arrow-down-1-0__bottom">
+        <rect x="15" y="14" width="4" height="6" ry="2" />
+      </g>
+    </svg>
+  )
+}
+
+export default ArrowDown10Icon
