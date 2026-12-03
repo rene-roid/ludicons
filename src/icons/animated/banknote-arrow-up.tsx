@@ -17,15 +17,12 @@ const css = `
 @keyframes la-banknote-arrow-up-travel {
   0%, 22% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  60% { opacity: 1; transform: translateY(-20px); animation-timing-function: steps(1, end); }
-  61%, 100% { opacity: 0; transform: none; }
+  52% { opacity: 1; transform: translateY(-16px); animation-timing-function: linear; }
+  64% { opacity: 0; transform: translateY(-25px); animation-timing-function: steps(1, end); }
+  65%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-banknote-arrow-up-thud {
-  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30% { transform: translateY(-.8px) scale(.99, 1.05); animation-timing-function: ease-in-out; }
-  40% { transform: translateY(.3px) scale(1.02, .96); animation-timing-function: ease-in-out; }
-  50% { transform: scale(.995, 1.01); animation-timing-function: ease-in-out; }
-  60%, 100% { transform: none; }
+  0%, 100% { transform: none; }
 }
 .la-banknote-arrow-up__arrow { transform-box: view-box; transform-origin: 19px 22px; }
 .la-banknote-arrow-up:hover .la-banknote-arrow-up__arrow, .la-banknote-arrow-up.la-on .la-banknote-arrow-up__arrow { animation: la-banknote-arrow-up-launch 1.05s both; }
@@ -62,6 +59,7 @@ export function BanknoteArrowUpIcon({ size = 24, animate, className, ...props }:
         <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-26" width="52" height="64">
           <rect x="-14" y="-26" width="52" height="64" fill="white" />
           <rect x=".6" y="4.6" width="22.8" height="14.8" rx="3.2" fill="black" />
+          <rect x="-14" y="4.6" width="16" height="26" fill="black" />
         </mask>
       </defs>
       <g mask={`url(#${uid}-stack)`}>

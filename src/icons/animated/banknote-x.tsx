@@ -18,18 +18,20 @@ const css = `
 @keyframes la-banknote-x-fan-1 {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { opacity: 1; transform: translateX(1px) rotate(-14deg); animation-timing-function: ease-in-out; }
-  33% { opacity: 1; transform: translateX(.8px) rotate(-11deg); animation-timing-function: ease-in-out; }
-  44% { opacity: 1; transform: translateX(.9px) rotate(-12deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  20% { opacity: 1; transform: translateX(1px) rotate(-14deg); animation-timing-function: ease-in-out; }
+  28% { opacity: 1; transform: translateX(.6px) rotate(-8deg); animation-timing-function: ease-in-out; }
+  36% { opacity: 1; transform: translateX(1px) rotate(-14deg); animation-timing-function: ease-in-out; }
+  44% { opacity: 1; transform: translateX(.7px) rotate(-10deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   53% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   54%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-banknote-x-fan-2 {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { opacity: 1; transform: translateX(1.8px) rotate(-28deg); animation-timing-function: ease-in-out; }
-  37% { opacity: 1; transform: translateX(1.5px) rotate(-22deg); animation-timing-function: ease-in-out; }
-  44% { opacity: 1; transform: translateX(1.6px) rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  23% { opacity: 1; transform: translateX(1.8px) rotate(-28deg); animation-timing-function: ease-in-out; }
+  31% { opacity: 1; transform: translateX(1.2px) rotate(-18deg); animation-timing-function: ease-in-out; }
+  39% { opacity: 1; transform: translateX(1.8px) rotate(-27deg); animation-timing-function: ease-in-out; }
+  46% { opacity: 1; transform: translateX(1.4px) rotate(-21deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   53% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   54%, 100% { opacity: 0; transform: none; }
 }
@@ -77,6 +79,7 @@ export function BanknoteXIcon({ size = 24, animate, className, ...props }: Bankn
         <mask id={`${uid}-stack`} maskUnits="userSpaceOnUse" x="-14" y="-26" width="52" height="64">
           <rect x="-14" y="-26" width="52" height="64" fill="white" />
           <rect x=".6" y="4.6" width="22.8" height="14.8" rx="3.2" fill="black" />
+          <rect x="-14" y="4.6" width="16" height="26" fill="black" />
         </mask>
       </defs>
       <g mask={`url(#${uid}-stack)`}>
