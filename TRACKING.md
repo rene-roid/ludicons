@@ -201,10 +201,10 @@ alphabetical order lucide.dev/icons lists them.
 | 126 | `backpack` | `backpack.tsx` | grabbed by the loop: the heavy pack stretches as it is hoisted, dangles and swings with the front pocket sloshing a beat behind, set down with a thump and two curls of dust | ✅ done |
 | 127 | `bacon` | `bacon.tsx` | in the pan: the strip sizzles and spits grease, crouches and is flipped in a full somersault over its long side, lands with a squash and a last spit | ✅ done |
 | 128 | `badge` | `badge.tsx` | a seal stamped into wax: lifted toward you with a twist, slammed down flat, impact lines burst from the corners and it jiggles like soft wax before it sets | ✅ done |
-| 129 | `badge-cent` | `badge-cent.tsx` | seal stamp; then the cent sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash and the badge dips under it | ✅ done |
+| 129 | `badge-cent` | `badge-cent.tsx` | seal stamp; then the cent sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
 | 130 | `badge-check` | `badge-check.tsx` | seal stamp; the check is wiped off as the badge is lifted and, once the seal has landed, it is ticked back on from its short stroke and pops | ✅ done |
-| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | seal stamp; then the dollar sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash and the badge dips under it | ✅ done |
-| 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash and the badge dips under it | ✅ done |
+| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | seal stamp; then the dollar sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
+| 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
 | 133 | `badge-exclamation-point` | `badge-exclamation-point.tsx` | seal stamp; the slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first and dying away | ✅ done |
 
 ## Conventions for an animated icon file
