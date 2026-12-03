@@ -36,10 +36,10 @@ const css = `
   24%, 100% { transform: none; }
 }
 @keyframes la-bath-pour {
-  0%, 9% { opacity: 0; stroke-dasharray: .1 .3; stroke-dashoffset: 0; }
+  0%, 9% { opacity: 0; stroke-dasharray: .1 .34; stroke-dashoffset: 0; }
   12% { opacity: 1; }
   62% { opacity: 1; }
-  70%, 100% { opacity: 0; stroke-dasharray: .1 .3; stroke-dashoffset: -1.6; }
+  70%, 100% { opacity: 0; stroke-dasharray: .1 .34; stroke-dashoffset: -1.76; }
 }
 @keyframes la-bath-foam {
   0% { opacity: 0; transform: translateY(2.4px) scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -77,10 +77,10 @@ export function BathIcon({ size = 24, animate, className, ...props }: BathIconPr
         <path d="M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
       </g>
       {/* water and bubbles: only exist while the bath runs */}
-      <path className="la-bath__fx-stream" pathLength={1} strokeWidth={1.25} d="M10.6 6.8c.9.9 1.3 2.2 1.3 3.8" />
-      <circle className="la-bath__fx-bubble-0" strokeWidth={1.25} cx="14.8" cy="8.1" r="1.7" />
-      <circle className="la-bath__fx-bubble-1" strokeWidth={1.25} cx="18.5" cy="6.4" r="1.4" />
-      <circle className="la-bath__fx-bubble-2" strokeWidth={1.25} cx="20.6" cy="9.2" r="1.1" />
+      <path className="la-bath__fx-stream" pathLength={1} strokeWidth={1.6} d="M10.6 6.8c.9.9 1.3 2.2 1.3 3.8" />
+      <circle className="la-bath__fx-bubble-0" strokeWidth={1.25} cx="15.4" cy="8.4" r="1.6" />
+      <circle className="la-bath__fx-bubble-1" strokeWidth={1.25} cx="19" cy="5.6" r="1.35" />
+      <circle className="la-bath__fx-bubble-2" strokeWidth={1.25} cx="21" cy="9.4" r="1" />
     </svg>
   )
 }
