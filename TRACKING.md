@@ -207,7 +207,7 @@ alphabetical order lucide.dev/icons lists them.
 | 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
 | 133 | `badge-exclamation-point` | `badge-exclamation-point.tsx` | seal stamp; the slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first and dying away | ✅ done |
 
-## Batch 9 — up to `bangladeshi-taka` (153 / 2177)
+## Batch 9 — up to `bangladeshi-taka` (152 / 2177; `balcony` dropped for now, needs human input)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -224,13 +224,12 @@ alphabetical order lucide.dev/icons lists them.
 | 144 | `badge-turkish-lira` | `badge-turkish-lira.tsx` | seal stamp; then the lira sign spins like a coin on the spot | ✅ done |
 | 145 | `badge-x` | `badge-x.tsx` | seal stamp; "no!": the X stays on, rears back with a twist as the badge is lifted, is slammed flat with it, and once the badge has set it shakes its head hard side to side (±2.4px), dying away | ✅ done |
 | 146 | `baggage-claim` | `baggage-claim.tsx` | loading the trolley: the case is hoisted onto one corner, hangs a beat, and is dropped flat with a thud; it squashes, the frame sinks onto the squashed wheels and the impact rolls the trolley forward before it rocks back | ✅ done |
-| 147 | `balcony` | `balcony.tsx` | fresh air: the French doors are rattled, flung wide so they bang against the walls and bounce, the drapes tied at the door edges billow in on the breeze, then the doors slam shut and the balcony shakes | ✅ done |
-| 148 | `ball-wave` | `ball-wave.tsx` | beach ball: pushed under the water (a wave-shaped mask hides what is submerged) and held, let go so it shoots up spinning and splashes to both sides, drops back with a squash and bobs on the swell | ✅ done |
-| 149 | `balloon` | `balloon.tsx` | pop!: over-inflated, it strains and trembles past its size, then bursts in a ring of burst lines while the string jumps, and a new one is blown back up from the knot in two breaths and settles | ✅ done |
-| 150 | `ban` | `ban.tsx` | not allowed: the bar is hauled up to stand upright in the ring, trembles there a beat, then is slammed down across it; it bounces on its pivot and the ring shudders along the bar | ✅ done |
-| 151 | `banana` | `banana.tsx` | banana launcher: it crouches and is fired off at full size, spinning up and out through the top-right corner (overflow visible), while a fresh one sprouts from the stem point, swinging as it grows, and swells into place | ✅ done |
-| 152 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down and pressed flat a beat, then springs back and settles stuck | ✅ done |
-| 153 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | written by hand, like armenian-dram: the bar is rubbed out, the pen rewinds the sign halfway up its stem, writes it again down and round into the curl, strikes the bar across, then the sign pops like a coin landing | ✅ done |
+| 147 | `ball-wave` | `ball-wave.tsx` | beach ball: pushed under the water (a wave-shaped mask hides what is submerged) and held, let go so it shoots up spinning and splashes to both sides, drops back with a squash and bobs on the swell | ✅ done |
+| 148 | `balloon` | `balloon.tsx` | pop!: over-inflated, it strains and trembles past its size, then bursts in a ring of burst lines while the string jumps, and a new one is blown back up from the knot in two breaths and settles | ✅ done |
+| 149 | `ban` | `ban.tsx` | not allowed: the bar is hauled up to stand upright in the ring, trembles there a beat, then is slammed down across it; it bounces on its pivot and the ring shudders along the bar | ✅ done |
+| 150 | `banana` | `banana.tsx` | banana launcher: it crouches and is fired off at full size, spinning up and out through the top-right corner (overflow visible), while a fresh one sprouts from the stem point, swinging as it grows, and swells into place | ✅ done |
+| 151 | `bandage` | `bandage.tsx` | patched up: the right end is peeled up off the skin (hinged at the left pad), slapped back down and pressed flat a beat, then springs back and settles stuck | ✅ done |
+| 152 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | written by hand, like armenian-dram: the bar is rubbed out, the pen rewinds the sign halfway up its stem, writes it again down and round into the curl, strikes the bar across, then the sign pops like a coin landing | ✅ done |
 
 ## Conventions for an animated icon file
 
