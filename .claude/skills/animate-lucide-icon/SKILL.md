@@ -227,6 +227,12 @@ the story (a lid popping off, a prop swinging in).
   hinge a part that Lucide drew as one path (angle's L), hide the original with
   `steps(1, end)` opacity and animate `__fx-` stand-ins that match it, then hand back to the original
   path on the last frame. Props that need room may use `overflow: visible`.
+- **Props must not read as part of the icon.** A puff that starts at the end of a box wall and curls
+  outward looks like the wall flaring out (archive's first version). Start every `__fx-` prop clear of
+  the icon's strokes (a gap of about a stroke width), give it a shape the icon doesn't have (a curl, a
+  wisp), and make it *drift* away while it fades, so it reads as something leaving. Check it against
+  every moving part over its whole lifetime, not just its own peak frame: a slammed lid's corners reach
+  out to x = 1 and 23, so the slam puffs go below the seam (archive-arrow-down).
 - **Don't detach connected parts.** If the top of an object dips while the legs stay put, it visibly
   separates (anvil's first version). Keep such moves ≤ .6px, or move the connected parts together.
 - **Sync what is linked.** Two animations that represent one physical thing (a rotating leg and the

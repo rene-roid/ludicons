@@ -15,8 +15,8 @@ const css = `
 .la-archive-arrow-down:hover .la-archive-arrow-down__lid, .la-archive-arrow-down.la-on .la-archive-arrow-down__lid { animation: la-archive-arrow-down-lid 1.1s both; }
 .la-archive-arrow-down:hover .la-archive-arrow-down__box, .la-archive-arrow-down.la-on .la-archive-arrow-down__box { animation: la-archive-arrow-down-box 1.1s ease-in-out both; }
 .la-archive-arrow-down:hover .la-archive-arrow-down__arrow, .la-archive-arrow-down.la-on .la-archive-arrow-down__arrow { animation: la-archive-arrow-down-drop 1.1s both; }
-.la-archive-arrow-down:hover .la-archive-arrow-down__fx-puff-l, .la-archive-arrow-down.la-on .la-archive-arrow-down__fx-puff-l { animation: la-archive-arrow-down-puff .45s .72s ease-out both; }
-.la-archive-arrow-down:hover .la-archive-arrow-down__fx-puff-r, .la-archive-arrow-down.la-on .la-archive-arrow-down__fx-puff-r { animation: la-archive-arrow-down-puff .45s .75s ease-out both; }
+.la-archive-arrow-down:hover .la-archive-arrow-down__fx-puff-l, .la-archive-arrow-down.la-on .la-archive-arrow-down__fx-puff-l { animation: la-archive-arrow-down-slam-l .45s .72s ease-out both; }
+.la-archive-arrow-down:hover .la-archive-arrow-down__fx-puff-r, .la-archive-arrow-down.la-on .la-archive-arrow-down__fx-puff-r { animation: la-archive-arrow-down-slam-r .45s .75s ease-out both; }
 @keyframes la-archive-arrow-down-lid {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   14% { transform: translateY(-4px) rotate(-10deg); animation-timing-function: ease-in-out; }
@@ -42,11 +42,35 @@ const css = `
   70%  { transform: translateY(-.5px); animation-timing-function: ease-in; }
   76%, 100% { transform: none; }
 }
+@keyframes la-archive-arrow-down-wisp-l {
+  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translate(-1.6px, -1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+}
+@keyframes la-archive-arrow-down-wisp-r {
+  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translate(1.6px, -1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+}
 @keyframes la-archive-arrow-down-puff {
   0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   12%  { opacity: 1; }
   45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+}
+@keyframes la-archive-arrow-down-slam-l {
+  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translate(-1.4px, 0.8px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+}
+@keyframes la-archive-arrow-down-slam-r {
+  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translate(1.4px, 0.8px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-archive-arrow-down .la-archive-arrow-down__lid, .la-archive-arrow-down .la-archive-arrow-down__box, .la-archive-arrow-down .la-archive-arrow-down__arrow, .la-archive-arrow-down .la-archive-arrow-down__fx-puff-l, .la-archive-arrow-down .la-archive-arrow-down__fx-puff-r { animation: none !important; } }
 `
@@ -86,8 +110,8 @@ export function ArchiveArrowDownIcon({ size = 24, animate, className, ...props }
         </g>
       </g>
       <rect className="la-archive-arrow-down__lid" x="2" y="3" width="20" height="5" rx="1" />
-      <path className="la-archive-arrow-down__fx-puff-l" pathLength={1} strokeWidth={1.5} d="M4.5 7.5c-1.4 0-2.8-.8-3.6-2.1" />
-      <path className="la-archive-arrow-down__fx-puff-r" pathLength={1} strokeWidth={1.5} d="M19.5 7.5c1.4 0 2.8-.8 3.6-2.1" />
+      <path className="la-archive-arrow-down__fx-puff-l" pathLength={1} strokeWidth={1.5} d="M1.7 10.4c-1 .1-1.6.7-1.5 1.5.1.7.9.9 1.3.4" />
+      <path className="la-archive-arrow-down__fx-puff-r" pathLength={1} strokeWidth={1.5} d="M22.3 10.4c1 .1 1.6.7 1.5 1.5-.1.7-.9.9-1.3.4" />
     </svg>
   )
 }

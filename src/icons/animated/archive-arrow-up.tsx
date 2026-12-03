@@ -15,8 +15,8 @@ const css = `
 .la-archive-arrow-up:hover .la-archive-arrow-up__arrow, .la-archive-arrow-up.la-on .la-archive-arrow-up__arrow { animation: la-archive-arrow-up-punch 1s both; }
 .la-archive-arrow-up:hover .la-archive-arrow-up__lid, .la-archive-arrow-up.la-on .la-archive-arrow-up__lid { animation: la-archive-arrow-up-knock 1s both; }
 .la-archive-arrow-up:hover .la-archive-arrow-up__box, .la-archive-arrow-up.la-on .la-archive-arrow-up__box { animation: la-archive-arrow-up-box 1s ease-in-out both; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-l { animation: la-archive-arrow-up-puff .45s .16s ease-out both; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-r, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-r { animation: la-archive-arrow-up-puff .45s .19s ease-out both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-l { animation: la-archive-arrow-up-wisp-l .26s .15s ease-out both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-r, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-r { animation: la-archive-arrow-up-wisp-r .26s .17s ease-out both; }
 @keyframes la-archive-arrow-up-punch {
   0%   { transform: none; animation-timing-function: ease-in; }
   8%   { transform: translateY(.8px) scaleY(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -42,6 +42,18 @@ const css = `
   41% { transform: scale(1.03, .96); }
   71% { transform: scale(1.02, .97); }
   80% { transform: none; }
+}
+@keyframes la-archive-arrow-up-wisp-l {
+  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translate(-1.6px, -1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+}
+@keyframes la-archive-arrow-up-wisp-r {
+  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
+  12%  { opacity: 1; }
+  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translate(1.6px, -1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
 }
 @keyframes la-archive-arrow-up-puff {
   0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
@@ -77,8 +89,8 @@ export function ArchiveArrowUpIcon({ size = 24, animate, className, ...props }: 
         </g>
       </g>
       <rect className="la-archive-arrow-up__lid" x="2" y="3" width="20" height="5" rx="1" />
-      <path className="la-archive-arrow-up__fx-puff-l" pathLength={1} strokeWidth={1.5} d="M4.5 7.5c-1.4 0-2.8-.8-3.6-2.1" />
-      <path className="la-archive-arrow-up__fx-puff-r" pathLength={1} strokeWidth={1.5} d="M19.5 7.5c1.4 0 2.8-.8 3.6-2.1" />
+      <path className="la-archive-arrow-up__fx-puff-l" pathLength={1} strokeWidth={1.5} d="M2.2 6.6c-1-.1-1.6-.8-1.5-1.6.1-.7.9-.9 1.3-.4" />
+      <path className="la-archive-arrow-up__fx-puff-r" pathLength={1} strokeWidth={1.5} d="M21.8 6.6c1-.1 1.6-.8 1.5-1.6-.1-.7-.9-.9-1.3-.4" />
     </svg>
   )
 }
