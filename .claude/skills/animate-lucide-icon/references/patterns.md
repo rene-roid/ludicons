@@ -49,6 +49,10 @@ reference implementations in `src/icons/animated/`.
 | Furniture (armchair) | flopped into | the seat squashes hard (origin at the leg tops), legs splay from their tops, `__fx` dust at the feet, spring back, rock side to side on the legs |
 | Screens / devices (whole object) | powers on | the screen flickers on with `steps(1,end)`, the content blooms out from the centre, the frame gives a small kick (≤1.1) and settles |
 | Symbols stamped on (x, check on a box) | stamp | the symbol falls from `scale(2.6) rotate(-25deg)` with an ease-in, the base squashes on impact, the symbol overshoots and settles |
+| Sort by size (narrow-wide bars) | tape measures | each bar is tugged (`scaleX` 1.1 from its left end), snaps back into it (dash offset 0 → 1.1, fast ease-in, staggered), the arrow jolts per snap, then the bars are pulled out again (offset → 0) and overshoot `scaleX(1.12)` with a damped wobble |
+| Arrow to a dot | spring plunger | shaft `scaleY` from its top (view-box origin) with the head translated by `length × (s − 1)` on the **same** easing so they stay joined: coil .75, strike 1.17; the dot squashes `scale(1.7, .5)` from its bottom and `__fx` ellipse ripples expand and fade |
+| Arrow to a line / wall | trampoline | hide the line with `steps(1,end)` opacity and swap in two `__fx` halves that rotate about the line's outer ends (±13°) so it sags into a V under the landing arrow, flings it back, second smaller landing |
+| Two opposite arrows (down-up, left-right) | revolving door | the icon is 180°-symmetric: wind back, spin to 192° while scaling to .78 and back, then a `steps(1,end)` segment jumps 192° → 12° (identical image) and the wobble settles to `none`; each arrow then pumps the way it points |
 
 Extend this table when you invent a good new pattern. A row is a *starting point* for a family, not a
 license to reuse its physics on unrelated icons: new families need their own mechanism.

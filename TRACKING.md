@@ -132,6 +132,31 @@ alphabetical order lucide.dev/icons lists them.
 | 72 | `arrow-down-from-line` | `arrow-down-from-line.tsx` | reloaded and released: sucked up behind the line, the line twangs, the arrow drops back out, squashes and bounces twice | ✅ done |
 | 73 | `arrow-down-left` | `arrow-down-left.tsx` | winds back, then jabs toward the bottom-left twice, the second jab shorter | ✅ done |
 
+## Batch 6 — up to `arrow-up-down` (93 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 74 | `arrow-down-narrow-wide` | `arrow-down-narrow-wide.tsx` | tape measures: each bar is tugged and snaps back into its left end, the arrow jolts with each snap, then the bars are pulled out again top to bottom and wobble into length | ✅ done |
+| 75 | `arrow-down-right` | `arrow-down-right.tsx` | winds back, then jabs toward the bottom-right twice, the second jab shorter | ✅ done |
+| 76 | `arrow-down-to-dot` | `arrow-down-to-dot.tsx` | spring plunger: the arrow coils up, shoots down and pokes the dot, which squashes flat and rings out ripples; the arrow recoils | ✅ done |
+| 77 | `arrow-down-to-line` | `arrow-down-to-line.tsx` | trampoline: the arrow hops, drops onto the line, which sags into a V and flings it back; a smaller second landing | ✅ done |
+| 78 | `arrow-down-up` | `arrow-down-up.tsx` | revolving door: the pair winds back, spins half a turn sinking into depth so the arrows trade places, rocks to rest, each arrow pumps its way | ✅ done |
+| 79 | `arrow-down-wide-narrow` | `arrow-down-wide-narrow.tsx` | tape measures: the bars snap back into their left end, then are pulled out again top to bottom and wobble into length | ✅ done |
+| 80 | `arrow-down-z-a` | `arrow-down-z-a.tsx` | sorting: Z and A get shuffled out of order, then juggled back past each other into Z-A, the arrow pumps down | ✅ done |
+| 81 | `arrow-left` | `arrow-left.tsx` | winds back, then jabs left twice, the second jab shorter | ✅ done |
+| 82 | `arrow-left-from-line` | `arrow-left-from-line.tsx` | reloaded and released: sucked back behind the line, the line twangs, the arrow shoots back out and bounces twice | ✅ done |
+| 83 | `arrow-left-right` | `arrow-left-right.tsx` | revolving door: the pair spins half a turn so the arrows trade places, rocks to rest, each arrow pumps its way | ✅ done |
+| 84 | `arrow-left-to-line` | `arrow-left-to-line.tsx` | trampoline: the arrow drops onto the wall, which bows into a V and flings it back; a smaller second landing | ✅ done |
+| 85 | `arrow-right` | `arrow-right.tsx` | winds back, then jabs right twice, the second jab shorter | ✅ done |
+| 86 | `arrow-right-from-line` | `arrow-right-from-line.tsx` | reloaded and released: sucked back behind the line, the line twangs, the arrow shoots back out and bounces twice | ✅ done |
+| 87 | `arrow-right-left` | `arrow-right-left.tsx` | revolving door: the pair spins half a turn so the arrows trade places, rocks to rest, each arrow pumps its way | ✅ done |
+| 88 | `arrow-right-to-line` | `arrow-right-to-line.tsx` | trampoline: the arrow drops onto the wall, which bows into a V and flings it back; a smaller second landing | ✅ done |
+| 89 | `arrow-up` | `arrow-up.tsx` | winds back, then jabs up twice, the second jab shorter | ✅ done |
+| 90 | `arrow-up-0-1` | `arrow-up-0-1.tsx` | sorting: 0 and 1 get shuffled out of order, then juggled back into 0-1, the arrow pumps up | ✅ done |
+| 91 | `arrow-up-1-0` | `arrow-up-1-0.tsx` | sorting: 1 and 0 get shuffled out of order, then juggled back into 1-0, the arrow pumps up | ✅ done |
+| 92 | `arrow-up-a-z` | `arrow-up-a-z.tsx` | sorting: A and Z get shuffled out of order, then juggled back into A-Z, the arrow pumps up | ✅ done |
+| 93 | `arrow-up-down` | `arrow-up-down.tsx` | revolving door: the pair spins half a turn so the arrows trade places, rocks to rest, each arrow pumps its way | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
