@@ -60,10 +60,13 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
    - `END DIFFERS`: the finished animation differs from the static icon, so it snaps when it ends.
    Read `.filmstrip/audit-motion.png` (rest | frame 0 | worst bleed frame with the frame in red | last
    frame) to see where. `bun run audit-ends` zooms into the last 120ms if an end needs more detail.
-8. **Build:** `bun run build` must pass.
-9. **Track:** add a batch table to `TRACKING.md` (`# | icon | file | one-line animation | status`) and
+8. **Critique before you call it done:** run the `critique-lucide-animation` skill on the batch
+   (`bun run lint-anim` + the critique sheet + its checklist) and fix every blocker and major finding.
+   For a batch you designed yourself, a fresh subagent running that skill catches more than you will.
+9. **Build:** `bun run build` must pass.
+10. **Track:** add a batch table to `TRACKING.md` (`# | icon | file | one-line animation | status`) and
    update the batch heading count. `bun run status` must agree.
-10. **Commit** with a descriptive message and push. The user's global rules forbid any attribution or
+11. **Commit** with a descriptive message and push. The user's global rules forbid any attribution or
    co-author lines. The dev server (`bun run dev`) hot-reloads, so the user can check it on the site.
 
 ## Design rules

@@ -42,24 +42,6 @@ const css = `
   70%  { transform: translateY(-.5px); animation-timing-function: ease-in; }
   76%, 100% { transform: none; }
 }
-@keyframes la-archive-arrow-down-wisp-l {
-  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
-  12%  { opacity: 1; }
-  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; transform: translate(-1.6px, -1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
-}
-@keyframes la-archive-arrow-down-wisp-r {
-  0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
-  12%  { opacity: 1; }
-  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; transform: translate(1.6px, -1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
-}
-@keyframes la-archive-arrow-down-puff {
-  0%   { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  12%  { opacity: 1; }
-  45%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
-}
 @keyframes la-archive-arrow-down-slam-l {
   0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
   12%  { opacity: 1; }

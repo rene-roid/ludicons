@@ -12,7 +12,9 @@
     "check": "bun scripts/check-icons.mjs",
     "filmstrip": "bun scripts/filmstrip.tsx",
     "audit-ends": "bun scripts/audit-ends.tsx",
-    "audit": "bun scripts/audit-motion.tsx"
+    "audit": "bun scripts/audit-motion.tsx",
+    "lint-anim": "bun scripts/lint-animations.mjs",
+    "critique-sheet": "bun scripts/critique-sheet.tsx"
   },
   "dependencies": {
     "react": "^19.3.1",
