@@ -1,128 +1,78 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import data from './generated/icons.json'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { BaseIcon, type IconNode } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
+import { icons, nodesOf, version } from './data'
+import { useAnimationLoop, useHover, useMediaQuery } from './hooks'
+import { CopyButton, IconPanel } from './IconPanel'
+import { loadSource } from './source'
 
 type Filter = 'all' | 'animated' | 'todo'
 
-const icons = data.icons as { name: string; tags: string[]; nodes: IconNode }[]
 const MOBILE_QUERY = '(max-width: 900px), (hover: none)'
 const animatedCount = icons.filter((i) => animatedIcons[i.name]).length
 
-const REST_MS = 1000
-
-const finiteAnimations = (el: Element | null) =>
-  (el?.getAnimations({ subtree: true }) ?? []).filter(
-    (a) => a.effect?.getComputedTiming().iterations !== Infinity,
-  )
-
-/**
- * Loops an icon's entry animation while `active`: play, wait for it to end, rest REST_MS, play again.
- * Turning it off never cuts a play short; the current one finishes first. Infinite animations
- * (like the rainbow border) are ignored.
- */
-function useAnimationLoop<T extends HTMLElement>(active: boolean) {
-  const ref = useRef<T>(null)
-  const [on, setOn] = useState(false)
-  const activeRef = useRef(active)
-  const mounted = useRef(false)
-  const looping = useRef(false)
-  activeRef.current = active
-
-  useEffect(() => {
-    mounted.current = true
-    return () => void (mounted.current = false)
-  }, [])
-
-  useEffect(() => {
-    if (!active || looping.current) return
-    looping.current = true
-    const loop = async () => {
-      const keepGoing = () => activeRef.current && mounted.current
-      while (keepGoing()) {
-        setOn(true)
-        // two frames: React commits the class, then the browser creates the CSS animations
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
-        await Promise.all(finiteAnimations(ref.current).map((a) => a.finished.catch(() => undefined)))
-        setOn(false)
-        if (!keepGoing()) break
-        await new Promise((r) => setTimeout(r, REST_MS))
-      }
-      looping.current = false
-    }
-    loop()
-  }, [active])
-
-  return { ref, animate: on }
-}
-
-function useHover() {
-  const [hover, setHover] = useState(false)
-  return { hover, handlers: { onMouseEnter: () => setHover(true), onMouseLeave: () => setHover(false) } }
-}
-
-function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(query)
-    const onChange = () => setMatches(mq.matches)
-    mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
-  }, [query])
-  return matches
-}
-
-function AnimatedWord({ text }: { text: string }) {
-  return (
-    <span className="word" aria-label={text}>
-      {[...text].map((char, i) => (
-        <span key={i} className="word__letter" aria-hidden="true" style={{ '--i': i } as CSSProperties}>
-          {char}
-        </span>
-      ))}
-    </span>
-  )
-}
-
-function Logo() {
-  const { hover, handlers } = useHover()
-  const { ref, animate } = useAnimationLoop<HTMLAnchorElement>(hover)
-  const Activity = animatedIcons['activity']
+/** The dot of the i hops once on load, then once per hover. A hover mid-hop doesn't restart it. */
+function Wordmark() {
+  const [hopping, setHopping] = useState(true)
   return (
     <a
-      ref={ref}
-      className="logo"
+      className={`title${hopping ? ' title--hop' : ''}`}
       href="#top"
       aria-label="Ludicons — back to top"
       onClick={(e) => {
         e.preventDefault()
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }}
-      {...handlers}
+      onMouseEnter={() => setHopping(true)}
+      onAnimationEnd={(e) => e.animationName === 'tittle' && setHopping(false)}
     >
-      <span className="logo__inner">
-        <Activity size={22} strokeWidth={2.25} animate={animate} />
+      <span aria-hidden="true">
+        lud<span className="title__i">ı<span className="title__dot" /></span><span className="title__accent">cons</span>
       </span>
     </a>
   )
 }
 
-function IconCard({ name, nodes, autoplay }: { name: string; nodes: IconNode; autoplay: boolean }) {
+function IconCard({
+  name,
+  nodes,
+  autoplay,
+  onOpen,
+}: {
+  name: string
+  nodes: IconNode
+  autoplay: boolean
+  onOpen: (name: string) => void
+}) {
   const { hover, handlers } = useHover()
   const Animated = animatedIcons[name]
   const { ref, animate } = useAnimationLoop<HTMLDivElement>(Boolean(Animated) && (hover || autoplay))
 
-  return (
-    <div ref={ref} className={`card${Animated ? ' card--animated' : ''}`} {...handlers}>
-      <div className="card__inner">
-        {Animated ? <Animated size={32} animate={animate} /> : <BaseIcon nodes={nodes} size={32} />}
-        <span className="card__name">{name}</span>
+  if (!Animated)
+    return (
+      <div className="card">
+        <div className="card__inner">
+          <BaseIcon nodes={nodes} size={32} />
+          <span className="card__name">{name}</span>
+        </div>
       </div>
+    )
+
+  return (
+    <div ref={ref} className="card card--animated" {...handlers}>
+      <button type="button" className="card__inner" onClick={() => onOpen(name)} aria-label={`${name}: view code`}>
+        <Animated size={32} animate={animate} />
+        <span className="card__name">{name}</span>
+      </button>
+      <CopyButton className="card__copy" iconOnly label="Copy TSX" getText={() => loadSource(name, 'tsx')} />
     </div>
   )
 }
 
-const nodesOf = (name: string) => icons.find((i) => i.name === name)!.nodes
+const iconFromUrl = () => {
+  const name = new URLSearchParams(location.search).get('icon')
+  return name && animatedIcons[name] ? name : null
+}
 
 function PlayToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
   return (
@@ -145,6 +95,16 @@ export function App() {
   const mobile = useMediaQuery(MOBILE_QUERY)
   const [autoplayOn, setAutoplayOn] = useState(true)
   const autoplay = mobile && autoplayOn
+  const [open, setOpen] = useState<string | null>(iconFromUrl)
+
+  // keep ?icon=<name> in the address bar so an open icon can be linked to
+  useEffect(() => {
+    const url = new URL(location.href)
+    if (open) url.searchParams.set('icon', open)
+    else url.searchParams.delete('icon')
+    history.replaceState(null, '', url)
+  }, [open])
+  const close = useCallback(() => setOpen(null), [])
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -162,10 +122,9 @@ export function App() {
     <>
       <header className="nav" id="top">
         <div className="nav__brand">
-          <Logo />
           <div className="brand__text">
-            <h1 className="title">
-              <span>Lud</span><AnimatedWord text="icons" />
+            <h1 className="title-wrap">
+              <Wordmark />
             </h1>
             <span className="nav__count">
               <strong>{animatedCount}</strong> of {icons.length} animated
@@ -203,13 +162,15 @@ export function App() {
 
       <main className="grid">
         {visible.map((i) => (
-          <IconCard key={i.name} name={i.name} nodes={i.nodes} autoplay={autoplay} />
+          <IconCard key={i.name} name={i.name} nodes={i.nodes} autoplay={autoplay && !open} onOpen={setOpen} />
         ))}
         {visible.length === 0 && <p className="empty">No icons match “{query}”.</p>}
       </main>
 
+      {open && <IconPanel key={open} name={open} onClose={close} />}
+
       <footer className="footer">
-        Icons by <a href="https://lucide.dev">Lucide</a> (ISC, v{data.version}).
+        Icons by <a href="https://lucide.dev">Lucide</a> (ISC, v{version}).
       </footer>
     </>
   )

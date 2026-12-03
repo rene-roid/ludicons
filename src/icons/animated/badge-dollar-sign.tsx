@@ -8,8 +8,8 @@ export interface BadgeDollarSignIconProps extends Omit<SVGProps<SVGSVGElement>, 
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it jiggles like soft wax before it sets.
-// Then the dollar sign is tossed like a coin: it crouches, hops up spinning a full turn, lands with a squash
-// (the badge dips under it) and settles.
+// Then the dollar sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and
+// settles.
 const css = `
 .la-badge-dollar-sign .la-badge-dollar-sign__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-dollar-sign .la-badge-dollar-sign__fx-tick { opacity: 0; }
@@ -25,10 +25,7 @@ const css = `
   37.73% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
   44.09% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
   50.45% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
-  56.82%, 75.45% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  78.18% { transform: scale(.95); animation-timing-function: ease-out; }
-  85.45% { transform: scale(1.015); animation-timing-function: ease-in-out; }
-  91.82%, 100% { transform: none; }
+  56.82%, 100% { transform: none; }
 }
 @keyframes la-badge-dollar-sign-tick {
   0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
@@ -38,12 +35,11 @@ const css = `
 }
 @keyframes la-badge-dollar-sign-toss {
   0%, 50.91% { transform: none; animation-timing-function: ease-in-out; }
-  56.36% { transform: translateY(.6px) scale(1.12, .85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67.27% { transform: translateY(-1.6px) rotate(-200deg) scale(.92); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
-  77.27% { transform: translateY(.5px) rotate(-360deg) scale(1.14, .86); animation-timing-function: ease-in-out; }
-  84.55% { transform: translateY(-.3px) rotate(-360deg) scale(.96, 1.04); animation-timing-function: ease-in-out; }
-  91.82% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  92.73% { transform: none; }
+  57.27% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  78.18% { transform: rotate(-375deg) scale(1.04); animation-timing-function: ease-in-out; }
+  86.36% { transform: rotate(-356deg); animation-timing-function: ease-in-out; }
+  92.73% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  93.64% { transform: none; }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-dollar-sign .la-badge-dollar-sign__seal, .la-badge-dollar-sign .la-badge-dollar-sign__fx-tick, .la-badge-dollar-sign .la-badge-dollar-sign__coin { animation: none !important; } }
