@@ -311,6 +311,7 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
+| 214 | `bone-fracture` | `bone-fracture.tsx` | snap!: the two halves slide together until the break closes and the crack lines are drawn back in; the mended bone is bent into a bow, strains and snaps, the halves jerking apart past their places and recoiling while the crack lines shoot out | ✅ done |
 | 215 | `book` | `book.tsx` | opened and slammed: the front cover swings open on the spine, its free edge curling up as it narrows (like book-open's page turn), showing a page of text, then slams shut past flat and the book jolts | ✅ done |
 | 216 | `book-a` | `book-a.tsx` | opened and slammed like book; the A is rubbed out while the cover is open and, after the slam, written again in one stroke up and down with the crossbar struck across | ✅ done |
 | 217 | `book-audio` | `book-audio.tsx` | audiobook: opened and slammed like book, then it plays: the three level bars bounce against each other (middle down while the sides jump up, then back), dying away | ✅ done |
