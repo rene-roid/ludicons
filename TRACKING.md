@@ -324,6 +324,9 @@ alphabetical order lucide.dev/icons lists them.
 | 227 | `book-key` | `book-key.tsx` | unlocked: the key is pushed in and jiggled, then turned hard with a click, the book springs open at the corner and slaps shut, and the key swings back | ✅ done |
 | 228 | `book-lock` | `book-lock.tsx` | locked: two tries to open it; the corner only lifts a crack before the padlock yanks it shut, the shackle snapping taut and the lock clanking about, and the book shakes its head | ✅ done |
 | 229 | `book-minus` | `book-minus.tsx` | a book taken away: the minus is pulled in to nothing while the pages flick, then struck back across from its middle with an overshoot | ✅ done |
+| 230 | `book-open` | `book-open.tsx` | leafing through: a page lifts off the right with its edge curling up, swings over the spine and flops onto the left page, a second page right on its heels; the book bumps as each lands | ✅ done |
+| 231 | `book-open-check` | `book-open-check.tsx` | finished: the last page lifts and turns over onto the left, the book bumps, and the check that was rubbed out as the page lifted is ticked again with a pop | ✅ done |
+| 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
 | 233 | `book-plus` | `book-plus.tsx` | a book added: the plus spins away with the flicking pages, then spins back in after the slap and overshoots | ✅ done |
 
 ## Conventions for an animated icon file
