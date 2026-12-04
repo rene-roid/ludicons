@@ -260,6 +260,7 @@ alphabetical order lucide.dev/icons lists them.
 | 172 | `bed` | `bed.tsx` | fast asleep: the mattress swells slowly from the headboard as the sleeper draws a deep breath, a snore squashes it and rattles the frame, and two z's puff out of the pillow end and drift up and away | ✅ done |
 | 173 | `bed-double` | `bed-double.tsx` | fast asleep: the bed swells as the sleeper draws a deep breath, a snore squashes it and rattles the frame, and two z's puff out beside the pillows and drift off | ✅ done |
 | 174 | `bed-single` | `bed-single.tsx` | fast asleep, like bed-double: a deep breath swells it, a snore squashes and rattles it, two z's drift off | ✅ done |
+| 175 | `beef` | `beef.tsx` | on the grill: the steak is peeled up by one end and slapped down flat; it lands floppy and jiggles like raw meat, the bone wobbling a beat behind, while wisps of steam curl up off the hot grill beside it | ✅ done |
 | 177 | `beer` | `beer.tsx` | cheers: the mug is drawn back and swung forward into a clink (impact lines flash off the glass); the foam head carries on with the jolt, leaps off the glass and slops back down with a squash while the mug rocks to rest | ✅ done |
 | 180 | `bell` | `bell.tsx` | rung: yanked to one side, the bell swings hard from the top of its dome while the clapper trails behind and knocks each side, and the swings die away | ✅ done |
 | 181 | `bell-check` | `bell-check.tsx` | the bell rings; as the ringing dies the check is wiped off and ticked back on, short stroke first, and pops as it lands (seen) | ✅ done |
