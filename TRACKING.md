@@ -312,7 +312,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 214 | `bone-fracture` | `bone-fracture.tsx` | snap!: the two halves slide together until the break closes and the crack lines are drawn back in; the mended bone is bent into a bow, strains and snaps, the halves jerking apart past their places and recoiling while the crack lines shoot out | ✅ done |
-| 215 | `book` | `book.tsx` | opened and slammed: the front cover swings open on the spine, its free edge curling up as it narrows (like book-open's page turn), showing a page of text, then slams shut past flat and the book jolts | ✅ done |
+| 215 | `book` | `book.tsx` | opened and slammed: the book pulls back to make room while its front cover swings all the way over the spine to the left (like book-open's page turn), showing the first page of text; the cover swings back, the book comes forward and the cover slams shut with a jolt | ✅ done |
 | 216 | `book-a` | `book-a.tsx` | opened and slammed like book; the A is rubbed out while the cover is open and, after the slam, written again in one stroke up and down with the crossbar struck across | ✅ done |
 | 217 | `book-audio` | `book-audio.tsx` | audiobook: opened and slammed like book, then it plays: the three level bars bounce against each other (middle down while the sides jump up, then back), dying away | ✅ done |
 | 218 | `book-bookmark` | `book-bookmark.tsx` | opened at the bookmark: the ribbon is tugged down and let go, snaps back up, and the cover swings open at the marked page, slams shut, and the ribbon jumps | ✅ done |
@@ -328,7 +328,7 @@ alphabetical order lucide.dev/icons lists them.
 | 228 | `book-lock` | `book-lock.tsx` | locked: two tries to open it; the cover only lifts a crack before the padlock yanks it shut, the shackle snapping taut and the lock clanking about, and the book shakes its head | ✅ done |
 | 229 | `book-minus` | `book-minus.tsx` | a book taken away: the minus is pulled in to nothing as the cover swings open, and struck back across from its middle after the slam | ✅ done |
 | 230 | `book-open` | `book-open.tsx` | leafing through: a page lifts off the right with its edge curling up, swings over the spine and flops onto the left page, a second page right on its heels; the book bumps as each lands | ✅ done |
-| 231 | `book-open-check` | `book-open-check.tsx` | finished: the last page lifts and turns over onto the left, the book bumps, and the check that was rubbed out as the page lifted is ticked again with a pop | ✅ done |
+| 231 | `book-open-check` | `book-open-check.tsx` | finished: the last page lifts and turns over onto the left, passing under the check, the book bumps, then the check is half rubbed out and ticked again with a pop | ✅ done |
 | 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
 | 233 | `book-plus` | `book-plus.tsx` | a book added: the plus spins away as the cover swings open, and spins back in after the slam with an overshoot | ✅ done |
 
