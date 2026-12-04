@@ -258,6 +258,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 170 | `bean` | `bean.tsx` | jumping bean: something inside kicks it, so it jerks one way, then the other, crouches and leaps, tumbling a full turn in the air, lands with a squash and rocks to rest | ✅ done |
+| 171 | `bean-off` | `bean-off.tsx` | no beans: the slash pulls back and the cuts heal; the jumping bean jerks one way, then the other and crouches to leap, but the slash slices back down as it rises and pins it, cut again, with one dead thud | ✅ done |
 | 172 | `bed` | `bed.tsx` | fast asleep: the mattress swells slowly from the headboard as the sleeper draws a deep breath, a snore squashes it and rattles the frame, and two z's puff out of the pillow end and drift up and away | ✅ done |
 | 173 | `bed-double` | `bed-double.tsx` | fast asleep: the bed swells as the sleeper draws a deep breath, a snore squashes it and rattles the frame, and two z's puff out beside the pillows and drift off | ✅ done |
 | 174 | `bed-single` | `bed-single.tsx` | fast asleep, like bed-double: a deep breath swells it, a snore squashes and rattles it, two z's drift off | ✅ done |
