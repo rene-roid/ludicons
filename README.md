@@ -7,7 +7,7 @@
 
 <!-- progress:start -->
 <p align="center">
-  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-230%20%2F%202177-ff3b3b?style=flat-square" alt="230 of 2177 icons animated"></a>
+  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-232%20%2F%202177-ff3b3b?style=flat-square" alt="232 of 2177 icons animated"></a>
   <img src="https://img.shields.io/badge/lucide-1.87.0-f56565?style=flat-square" alt="Lucide 1.87.0">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
@@ -55,7 +55,7 @@ package to install, no animation library, no runtime dependencies.
 </p>
 
 <!-- next:start -->
-**230** of **2,177** icons animated (10.6%). Up next: `bone-fracture`, `book-copy`, `book-dashed`, `book-search`, `book-text`.
+**232** of **2,177** icons animated (10.7%). Up next: `bone-fracture`, `book-search`, `book-text`, `book-type`, `book-up`.
 <!-- next:end -->
 
 Icons are animated in the same alphabetical order [lucide.dev](https://lucide.dev/icons/) lists them. Every batch,
