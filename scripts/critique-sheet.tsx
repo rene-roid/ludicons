@@ -17,7 +17,7 @@ import { chromium } from 'playwright-core'
 
 const root = join(import.meta.dir, '..')
 const dir = join(root, 'src/icons/animated')
-const outDir = join(root, '.filmstrip')
+const outDir = process.env.OUTDIR ?? join(root, '.filmstrip')
 mkdirSync(outDir, { recursive: true })
 const only = process.argv[2]?.split(',')
 const S = Number(process.env.SIZE ?? 72)
