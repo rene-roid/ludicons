@@ -257,6 +257,13 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
+| 180 | `bell` | `bell.tsx` | rung: yanked to one side, the bell swings hard from the top of its dome while the clapper trails behind and knocks each side, and the swings die away | ✅ done |
+| 181 | `bell-check` | `bell-check.tsx` | the bell rings; as the ringing dies the check is wiped off and ticked back on, short stroke first, and pops as it lands (seen) | ✅ done |
+| 182 | `bell-dot` | `bell-dot.tsx` | a notification lands: the dot is sucked away and pops back in swollen, and its jolt sets the bell ringing | ✅ done |
+| 184 | `bell-minus` | `bell-minus.tsx` | the bell rings; as the ringing dies the minus is squeezed to nothing and shoots back out past its length (one taken off) | ✅ done |
+| 185 | `bell-off` | `bell-off.tsx` | silenced: the slash pulls back and the cuts heal, the bell is yanked and swings; the slash slices down just as it passes upright and it stops dead, cut again, while only the clapper swings on and dies away | ✅ done |
+| 186 | `bell-plus` | `bell-plus.tsx` | the bell rings; as the ringing dies the plus is twisted out of its notch, spins back in and is screwed home with a spring (added) | ✅ done |
+| 187 | `bell-ring` | `bell-ring.tsx` | the bell rings, and each time its mouth swings out to a side that side's sound wave is knocked out again: pulled in toward the bell and thrown back out | ✅ done |
 | 188 | `between-horizontal-end` | `between-horizontal-end.tsx` | a wedge: the chevron winds back and is rammed into the gap, prying the two rows open at its end; it pulls back out and the rows clack shut | ✅ done |
 | 189 | `between-horizontal-start` | `between-horizontal-start.tsx` | a wedge, mirrored: the chevron is rammed in from the left, prying the rows open, pulls out and they clack shut | ✅ done |
 
