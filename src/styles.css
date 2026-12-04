@@ -19,6 +19,7 @@
   --tok-attr: #b45309;
   --tok-number: #0369a1;
   --rainbow: conic-gradient(from var(--angle), #ff3b3b, #ff9f1c, #ffe14d, #3ddc84, #2ec4f1, #6c5ce7, #e056fd, #ff3b3b);
+  --drawer-w: clamp(340px, 36vw, 520px);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -49,6 +50,10 @@ body {
 }
 a { color: inherit; text-underline-offset: 3px; }
 
+/* the page; it makes room for the docked drawer, and its children respond to its width, not the window's */
+.app { container: app / inline-size; }
+.app--drawer { margin-right: var(--drawer-w); }
+
 /* ---------- Navbar ---------- */
 .nav {
   position: sticky; top: 0; z-index: 10;
@@ -57,6 +62,10 @@ a { color: inherit; text-underline-offset: 3px; }
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+}
+/* blurring whatever scrolls under the bar is costly on phones; a near-solid bar looks the same there */
+@media (max-width: 900px), (hover: none) {
+  .nav { background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: none; }
 }
 /* progress, as a rainbow line along the bottom of the navbar */
 .nav__progress {
@@ -118,8 +127,8 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 .tabs button[aria-selected='true'] { background: var(--fg); color: var(--bg); }
 
-/* ---------- Mobile: brand row (+ play toggle), then search, then full-width tabs ---------- */
-@media (max-width: 900px) {
+/* ---------- Narrow: brand row (+ play toggle), then search, then full-width tabs ---------- */
+@container app (max-width: 900px) {
   .nav { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 16px 12px; }
   .nav__brand { flex: auto; }
   .controls { flex-direction: column; align-items: stretch; gap: 8px; max-width: none; margin: 0; }
@@ -127,26 +136,27 @@ a { color: inherit; text-underline-offset: 3px; }
   .tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
   .tabs button { padding: 7px 4px; }
 }
-@media (max-width: 400px) {
+@container app (max-width: 400px) {
   .tabs__count { display: none; }
   .play-toggle { width: 34px; padding: 0; justify-content: center; }
   .play-toggle span { display: none; }
 }
 
+/* the grid is virtualized (VirtualGrid.tsx): only rows near the viewport are mounted, laid out from these */
 .grid {
+  --cell-min: 112px; --gap: 10px; --row: 104px;
   max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px;
-  align-content: start;
 }
-.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+.grid__cells { position: relative; }
+.vgrid__window { display: grid; grid-auto-rows: var(--row); gap: var(--gap); }
+.empty { text-align: center; color: var(--muted); }
 
 .card {
   border-radius: 14px; padding: 1px; background: var(--border);
-  content-visibility: auto; contain-intrinsic-size: 112px 104px;
 }
 .card__inner {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  height: 100%; min-height: 102px; padding: 16px 6px 12px; border-radius: 13px; background: var(--card);
+  height: 100%; padding: 16px 6px 12px; border-radius: 13px; background: var(--card);
 }
 .card__name { font-size: 0.7rem; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .card { position: relative; }
@@ -160,7 +170,17 @@ button.card__inner:focus-visible { outline: 2px solid var(--accent); outline-off
 }
 .card:hover .card__copy, .card__copy:focus-visible, .card__copy[data-state='copied'] { opacity: 1; }
 @media (hover: none) { .card__copy { display: none; } }
-.card--animated { padding: 2px; background: var(--rainbow); animation: spin-angle 4s linear infinite; }
+/* the spinning rainbow border: a conic gradient behind the card that turns with a transform, so the
+   compositor spins it without repainting; animating the gradient's angle repainted every card every frame */
+.card--animated { padding: 2px; background: none; overflow: hidden; isolation: isolate; }
+.card--animated::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 160%; aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(#ff3b3b, #ff9f1c, #ffe14d, #3ddc84, #2ec4f1, #6c5ce7, #e056fd, #ff3b3b);
+  animation: spin-turn 4s linear infinite;
+}
+@keyframes spin-turn { to { rotate: 1turn; } }
+.card--selected { outline: 2px solid var(--fg); outline-offset: 2px; }
 .card svg { pointer-events: none; }
 .card--animated .card__inner { border-radius: 12px; }
 .card--animated .card__name { color: var(--fg); }
@@ -168,14 +188,13 @@ button.card__inner:focus-visible { outline: 2px solid var(--accent); outline-off
 .footer { text-align: center; padding: 24px 16px 48px; color: var(--muted); font-size: 0.85rem; }
 
 @keyframes spin-angle { to { --angle: 360deg; } }
-@keyframes spin { to { filter: hue-rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .card--animated, .play-toggle, .title__dot { animation: none !important; }
+  .card--animated::before, .play-toggle, .title__dot { animation: none !important; }
   .panel, .panel::backdrop { animation: none !important; }
 }
 
-@media (max-width: 900px) {
-  .grid { padding: 14px 12px 32px; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+@container app (max-width: 900px) {
+  .grid { --cell-min: 100px; --gap: 8px; padding: 14px 12px 32px; }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -257,3 +276,21 @@ button.card__inner:focus-visible { outline: 2px solid var(--accent); outline-off
   .panel__code { padding: 14px 16px 20px; }
   .code { max-height: 46dvh; }
 }
+
+/* ---------- Docked drawer (tablets and desktops) ---------- */
+.panel.panel--drawer {
+  position: fixed; inset: 0 0 0 auto; z-index: 20; width: var(--drawer-w); max-width: none; max-height: none;
+  border: 0; border-left: 1px solid var(--border); border-radius: 0; box-shadow: -12px 0 40px -24px rgb(0 0 0 / .35);
+  outline: none; animation: drawer-in .26s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes drawer-in { from { transform: translateX(32px); opacity: 0; } }
+.panel--drawer .panel__inner { height: 100%; max-height: none; }
+.panel--drawer .panel__head { padding: 14px 12px 12px 18px; }
+.panel--drawer .panel__body { display: flex; flex-direction: column; flex: 1; overscroll-behavior: contain; }
+.panel--drawer .panel__body > * { flex: none; }
+.panel--drawer .panel__preview {
+  position: static; align-self: stretch; min-height: 0; padding: 28px 16px; flex-direction: row; gap: 32px;
+  border-right: 0; border-bottom: 1px solid var(--border);
+}
+.panel--drawer .panel__code { padding: 16px 18px 22px; }
+.panel--drawer .code { max-height: 56vh; }

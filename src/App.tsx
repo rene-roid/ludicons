@@ -1,14 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BaseIcon, type IconNode } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
 import { icons, nodesOf, version } from './data'
 import { useAnimationLoop, useHover, useMediaQuery } from './hooks'
-import { CopyButton, IconPanel } from './IconPanel'
+import { CopyButton, IconDialog, IconDrawer } from './IconPanel'
 import { loadSource } from './source'
+import { VirtualGrid } from './VirtualGrid'
 
 type Filter = 'all' | 'animated' | 'todo'
 
 const MOBILE_QUERY = '(max-width: 900px), (hover: none)'
+// wide enough to keep the grid beside a docked drawer; narrower screens get a bottom sheet
+const DOCKED_QUERY = '(min-width: 721px)'
 const animatedCount = icons.filter((i) => animatedIcons[i.name]).length
 
 /** The dot of the i hops once on load, then once per hover. A hover mid-hop doesn't restart it. */
@@ -33,15 +36,17 @@ function Wordmark() {
   )
 }
 
-function IconCard({
+const IconCard = memo(function IconCard({
   name,
   nodes,
   autoplay,
+  selected,
   onOpen,
 }: {
   name: string
   nodes: IconNode
   autoplay: boolean
+  selected: boolean
   onOpen: (name: string) => void
 }) {
   const { hover, handlers } = useHover()
@@ -59,15 +64,21 @@ function IconCard({
     )
 
   return (
-    <div ref={ref} className="card card--animated" {...handlers}>
-      <button type="button" className="card__inner" onClick={() => onOpen(name)} aria-label={`${name}: view code`}>
+    <div ref={ref} className={`card card--animated${selected ? ' card--selected' : ''}`} data-icon={name} {...handlers}>
+      <button
+        type="button"
+        className="card__inner"
+        onClick={() => onOpen(name)}
+        aria-label={`${name}: view code`}
+        aria-current={selected || undefined}
+      >
         <Animated size={32} animate={animate} />
         <span className="card__name">{name}</span>
       </button>
       <CopyButton className="card__copy" iconOnly label="Copy TSX" getText={() => loadSource(name, 'tsx')} />
     </div>
   )
-}
+})
 
 const iconFromUrl = () => {
   const name = new URLSearchParams(location.search).get('icon')
@@ -96,6 +107,8 @@ export function App() {
   const [autoplayOn, setAutoplayOn] = useState(true)
   const autoplay = mobile && autoplayOn
   const [open, setOpen] = useState<string | null>(iconFromUrl)
+  const docked = useMediaQuery(DOCKED_QUERY)
+  const deferredQuery = useDeferredValue(query)
 
   // keep ?icon=<name> in the address bar so an open icon can be linked to
   useEffect(() => {
@@ -106,72 +119,102 @@ export function App() {
   }, [open])
   const close = useCallback(() => setOpen(null), [])
 
+  // when the drawer closes, hand focus back to the card it was showing
+  const lastOpen = useRef(open)
+  useEffect(() => {
+    const prev = lastOpen.current
+    lastOpen.current = open
+    if (open || !prev || (document.activeElement && document.activeElement !== document.body)) return
+    document.querySelector<HTMLElement>(`[data-icon="${CSS.escape(prev)}"] .card__inner`)?.focus({ preventScroll: true })
+  }, [open])
+
   const visible = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = deferredQuery.trim().toLowerCase()
     return icons.filter((i) => {
       const isAnimated = Boolean(animatedIcons[i.name])
       if (filter === 'animated' && !isAnimated) return false
       if (filter === 'todo' && isAnimated) return false
       return !q || i.name.includes(q) || i.tags.some((t) => t.toLowerCase().includes(q))
     })
-  }, [query, filter])
+  }, [deferredQuery, filter])
 
   const pct = (animatedCount / icons.length) * 100
 
+  // the grid keeps this icon in place when the drawer opening or closing reflows the columns
+  const lastPicked = useRef(open)
+  if (open) lastPicked.current = open
+
+  const drawerOpen = Boolean(open && docked)
+  const cardsAutoplay = autoplay && !(open && !docked)
+
   return (
     <>
-      <header className="nav" id="top">
-        <div className="nav__brand">
-          <div className="brand__text">
-            <h1 className="title-wrap">
-              <Wordmark />
-            </h1>
-            <span className="nav__count">
-              <strong>{animatedCount}</strong> of {icons.length} animated
-            </span>
+      <div className={`app${drawerOpen ? ' app--drawer' : ''}`}>
+        <header className="nav" id="top">
+          <div className="nav__brand">
+            <div className="brand__text">
+              <h1 className="title-wrap">
+                <Wordmark />
+              </h1>
+              <span className="nav__count">
+                <strong>{animatedCount}</strong> of {icons.length} animated
+              </span>
+            </div>
+            {mobile && <PlayToggle on={autoplayOn} onChange={setAutoplayOn} />}
           </div>
-          {mobile && <PlayToggle on={autoplayOn} onChange={setAutoplayOn} />}
-        </div>
 
-        <div className="controls">
-          <input
-            type="search"
-            placeholder="Search icons…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search icons"
+          <div className="controls">
+            <input
+              type="search"
+              placeholder="Search icons…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search icons"
+            />
+            <div className="tabs" role="tablist">
+              {(
+                [
+                  ['all', 'All', icons.length],
+                  ['animated', 'Animated', animatedCount],
+                  ['todo', 'To do', icons.length - animatedCount],
+                ] as const
+              ).map(([key, label, count]) => (
+                <button key={key} role="tab" aria-selected={filter === key} onClick={() => setFilter(key)}>
+                  {label}
+                  <span className="tabs__count"> ({count})</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="nav__progress" aria-hidden="true" style={{ width: `${Math.max(pct, 0.6)}%` }} />
+        </header>
+
+        <main className="grid">
+          <VirtualGrid
+            className="grid__cells"
+            items={visible}
+            getKey={(i) => i.name}
+            anchor={lastPicked.current}
+            render={(i) => (
+              <IconCard
+                name={i.name}
+                nodes={i.nodes}
+                autoplay={cardsAutoplay}
+                selected={drawerOpen && open === i.name}
+                onOpen={setOpen}
+              />
+            )}
           />
-          <div className="tabs" role="tablist">
-            {(
-              [
-                ['all', 'All', icons.length],
-                ['animated', 'Animated', animatedCount],
-                ['todo', 'To do', icons.length - animatedCount],
-              ] as const
-            ).map(([key, label, count]) => (
-              <button key={key} role="tab" aria-selected={filter === key} onClick={() => setFilter(key)}>
-                {label}
-                <span className="tabs__count"> ({count})</span>
-              </button>
-            ))}
-          </div>
-        </div>
+          {visible.length === 0 && <p className="empty">No icons match “{deferredQuery}”.</p>}
+        </main>
 
-        <div className="nav__progress" aria-hidden="true" style={{ width: `${Math.max(pct, 0.6)}%` }} />
-      </header>
+        <footer className="footer">
+          Icons by <a href="https://lucide.dev">Lucide</a> (ISC, v{version}).
+        </footer>
+      </div>
 
-      <main className="grid">
-        {visible.map((i) => (
-          <IconCard key={i.name} name={i.name} nodes={i.nodes} autoplay={autoplay && !open} onOpen={setOpen} />
-        ))}
-        {visible.length === 0 && <p className="empty">No icons match “{query}”.</p>}
-      </main>
-
-      {open && <IconPanel key={open} name={open} onClose={close} />}
-
-      <footer className="footer">
-        Icons by <a href="https://lucide.dev">Lucide</a> (ISC, v{version}).
-      </footer>
+      {open && (docked ? <IconDrawer name={open} onClose={close} /> : <IconDialog key={open} name={open} onClose={close} />)}
     </>
   )
 }
