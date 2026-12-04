@@ -271,6 +271,42 @@ alphabetical order lucide.dev/icons lists them.
 | 181 | `between-horizontal-end` | `between-horizontal-end.tsx` | a wedge: the chevron winds back and is rammed into the gap, prying the two rows apart (they spread and tip open at its end, clear of its arms); it pulls back out and the rows clack shut | ✅ done |
 | 182 | `between-horizontal-start` | `between-horizontal-start.tsx` | a wedge, mirrored: the chevron is rammed in from the left, prying the rows apart, pulls out and they clack shut | ✅ done |
 
+## Batch 12 — up to `bone` (213 / 2177; brings back `balcony`, the `banknote` trio, the beds, `belarusian-ruble`, `bell-electric`, `bell-minus` and `bell-ring`)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 183 | `balcony` | `balcony.tsx` | sun glint: two bold shine streaks creep onto the arched glass, ease back, then whip across the panes (clipped to the glass); as they leave, the handrail rings with a sharp jolt and a damped shiver | ✅ done |
+| 184 | `banknote` | `banknote.tsx` | freshly minted: the medallion is lifted up off the note as the press rises, then struck back down hard; the note jolts and rebounds, and the two ink dots pop on one after the other | ✅ done |
+| 185 | `banknote-check` | `banknote-check.tsx` | minted like banknote, then passed as genuine: the check pulls its long stroke back to the short leg and flicks it out with a pop | ✅ done |
+| 186 | `banknote-x` | `banknote-x.tsx` | the X is snatched off as the press lifts, the note is minted, then the X is stamped back on as a counterfeit and the note shudders "no" | ✅ done |
+| 187 | `bed` | `bed.tsx` | making the bed, side view: the mattress is hauled up by its foot, hinged at the headboard, hangs a beat and drops with a thud; the foot leg bounces and the headboard post rattles | ✅ done |
+| 188 | `bed-double` | `bed-double.tsx` | making the bed: the pillows are fluffed in place from their bottom edge (squeeze, puff, squeeze, puff) while rocking side to side, and a last firm squash thuds the frame | ✅ done |
+| 189 | `bed-single` | `bed-single.tsx` | making the bed: the pillow is fluffed in place, rocking side to side, and a last firm squash thuds the frame | ✅ done |
+| 190 | `belarusian-ruble` | `belarusian-ruble.tsx` | written by hand, like armenian-dram: the crossbar is rubbed out, the pen rewinds up the stem and writes the Б again (top bar, stem, bottom, bowl), strikes the crossbar across, and the sign pops like a coin landing | ✅ done |
+| 191 | `bell-electric` | `bell-electric.tsx` | school bell: the button is pushed in and held, one pulse of current runs down the wire, the gong rattles hard on its mount in four strikes while the sound wave is kicked out and redrawn on each one; the button pops back up and the ringing dies | ✅ done |
+| 192 | `bell-minus` | `bell-minus.tsx` | hushed: the bell is already ringing hard when the minus is jabbed into it like a button; the ringing stops dead with a shudder and the minus springs back out | ✅ done |
+| 193 | `bell-ring` | `bell-ring.tsx` | rung with speed lines: both arcs are wiped back as the bell is yanked, then at each turn of the swing the arc on the side it swings toward draws back out while the other is wiped; both end drawn as the swing dies | ✅ done |
+| 194 | `between-vertical-end` | `between-vertical-end.tsx` | a wedge, upright: the chevron is rammed up into the gap, prying the two columns apart; it pulls out and they clack shut | ✅ done |
+| 195 | `between-vertical-start` | `between-vertical-start.tsx` | a wedge, upright and mirrored: the chevron is rammed down from the top, prying the columns apart, pulls out and they clack shut | ✅ done |
+| 196 | `biceps-flexed` | `biceps-flexed.tsx` | flex!: the arm leans back as the bicep flattens, then curls in and the bicep swells big and round out of the elbow crook with an overshoot, pumps a second time, holds shivering with effort and relaxes | ✅ done |
+| 197 | `binary` | `binary.tsx` | bits shuffled like a dial: the digits wind back, orbit the centre half a turn while staying upright and shrinking in transit, overshoot and fall into their slots with a pop | ✅ done |
+| 198 | `binoculars` | `binoculars.tsx` | lookout: they scan one way and the other, tilting, snap back to the middle (spotted!), jolt, and the eyepieces telescope out and see-saw as the focus is twisted in | ✅ done |
+| 199 | `biohazard` | `biohazard.tsx` | hazard burst: the core swells and the three blades are blown outward along their axes with their ticks, the ring pieces a beat behind; everything is sucked back in past rest and locks with a thump | ✅ done |
+| 200 | `bird` | `bird.tsx` | songbird: it crouches, hops up leaning forward with a flap (legs trailing), lands with a bob on bending legs, then lifts its head and chirps twice, the beak snapping open and the wing flicking each time | ✅ done |
+| 201 | `birdhouse` | `birdhouse.tsx` | knocked on a springy pole: it leans the other way, is knocked hard over, springs back past upright and wobbles to rest, the roof lagging a beat behind the walls | ✅ done |
+| 202 | `bitcoin` | `bitcoin.tsx` | mined: a pickaxe swings in and strikes the coin's shoulder twice, sparks flying and the coin knocked back each time; then the fresh coin hops and lands with a glint | ✅ done |
+| 203 | `blend` | `blend.tsx` | blended: the circles lean apart, are rammed together into one circle at the centre, hold, then spring apart past their places and settle with a damped wobble | ✅ done |
+| 204 | `blender` | `blender.tsx` | blending: the button is pressed, the motor spins up and the jar hums with an even rattle on its base while the liquid churns in slow tilts and the lid gives two soft hops; then a long smooth wind-down | ✅ done |
+| 205 | `blinds` | `blinds.tsx` | pulling the cord: the knob is yanked down, the slats ride up and bunch under the top rail, hold, then the cord is let go and the slats drop back one by one, each landing with a bounce, while the knob swings | ✅ done |
+| 206 | `blocks` | `blocks.tsx` | building blocks: the loose block is picked up, tumbles a quarter turn in the air and drops back into its spot with a thud; the stack jolts | ✅ done |
+| 207 | `bluetooth` | `bluetooth.tsx` | broadcasting: the rune recoils like a transmitter and sends a solid radio wave out of each side, twice | ✅ done |
+| 208 | `bluetooth-connected` | `bluetooth-connected.tsx` | paired: the two devices slide away to the edges while the rune broadcasts, then shoot back in and lock on with a click, one after the other | ✅ done |
+| 209 | `bluetooth-off` | `bluetooth-off.tsx` | turned off: the slash pulls back and the cuts heal, the rune starts to broadcast, but the slash slices back down and knocks it over; the waves vanish and it wobbles back, cut again | ✅ done |
+| 210 | `bluetooth-searching` | `bluetooth-searching.tsx` | searching: the rune leans toward its signal and recoils twice like a transmitter, each pulse knocking the dot and the arc outward, with no answer | ✅ done |
+| 211 | `bolt` | `bolt.tsx` | torqued: the nut is ratcheted on in two hard cranks, each winding back and snapping round with a jolt, then a final strained twist judders it tight | ✅ done |
+| 212 | `bomb` | `bomb.tsx` | boom!: the fuse spits sparks while the bomb trembles and swells, then it blows: gone in one frame, a jagged pow star and blast lines burst out, and a fresh bomb slams back in huge and tilted, like ban's stamp, and rocks to rest | ✅ done |
+| 213 | `bone` | `bone.tsx` | fetch!: the bone is cocked back and hurled away along the diagonal, spinning end over end into the distance, comes back spinning and lands with a clatter, a bounce and a rock | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
