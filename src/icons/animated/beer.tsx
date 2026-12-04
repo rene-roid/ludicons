@@ -9,7 +9,6 @@ export interface BeerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // Cheers: the mug is drawn back and swung forward into a clink (a spark flashes off its rim); the foam head
 // carries on with the jolt, leaps off the glass and slops back down with a squash while the mug rocks to rest.
 const css = `
-.la-beer { overflow: visible; }
 .la-beer .la-beer__mug { transform-box: view-box; transform-origin: 11px 13px; }
 .la-beer .la-beer__foam { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-beer .la-beer__fx-spark { opacity: 0; }
