@@ -6,80 +6,63 @@ export interface BookBookmarkIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Thumbed through (shared by the closed books): a thumb peels the cover's bottom-right corner up as the book
-// tips toward it, the corner flutters as the pages riffle past, then slaps flat and the book rocks back level.
-// The fold is a flap that grows from the corner (scale s about 20,17, stroke-width 2/s so it keeps its weight)
-// while a mask cuts the corner off along the same fold line (cut line x + y = 39 − (2 + F)s), on the same stops.
-// Opened at the bookmark: the ribbon is tugged down and let go, it snaps back up past its rest and the book
-// flips open at the marked page (the corner peels up), then slaps shut.
+// Opened and slammed (shared by the closed books): the front cover swings open on the spine, its free edge
+// curling up as it narrows toward the spine (like book-open's page turn), showing a page of text underneath,
+// then slams shut past flat and the book jolts. The cover is a stand-in for the parts of Lucide's outline that
+// belong to it; a mask moving with it uncovers the page's lines.
+// Opened at the bookmark: the ribbon is tugged down and let go, it snaps back up past rest and the cover swings
+// open at the marked page, then slams shut and the ribbon jumps.
 const css = `
-.la-book-bookmark__body { transform-box: view-box; transform-origin: 12px 12px; }
-.la-book-bookmark__fx-flap { opacity: 0; }
-.la-book-bookmark__fx-flap-fold { transform-box: view-box; transform-origin: 20px 17px; }
-.la-book-bookmark__cut { transform-box: view-box; transform-origin: 0 0; }
-.la-book-bookmark__cover { transform-box: view-box; transform-origin: 20px 17px; transform: scale(0); }
+.la-book-bookmark__body { transform-box: view-box; transform-origin: 12px 22px; }
+.la-book-bookmark__cover, .la-book-bookmark__shade { transform-box: view-box; transform-origin: 4px 12px; }
+.la-book-bookmark__fx-lid, .la-book-bookmark__fx-text { opacity: 0; }
 .la-book-bookmark__ribbon { transform-box: view-box; transform-origin: 13px 2px; }
-.la-book-bookmark:hover .la-book-bookmark__body, .la-book-bookmark.la-on .la-book-bookmark__body { animation: la-book-bookmark-tip 1.1s both; }
-.la-book-bookmark:hover .la-book-bookmark__fx-flap, .la-book-bookmark.la-on .la-book-bookmark__fx-flap { animation: la-book-bookmark-show 1.1s linear both; }
-.la-book-bookmark:hover .la-book-bookmark__fx-flap-fold, .la-book-bookmark.la-on .la-book-bookmark__fx-flap-fold { animation: la-book-bookmark-flap 1.1s both; }
-.la-book-bookmark:hover .la-book-bookmark__cut, .la-book-bookmark.la-on .la-book-bookmark__cut { animation: la-book-bookmark-cut 1.1s both; }
-.la-book-bookmark:hover .la-book-bookmark__cover, .la-book-bookmark.la-on .la-book-bookmark__cover { animation: la-book-bookmark-cover 1.1s both; }
-.la-book-bookmark:hover .la-book-bookmark__ribbon, .la-book-bookmark.la-on .la-book-bookmark__ribbon { animation: la-book-bookmark-tug 1.1s both; }
-@keyframes la-book-bookmark-tip {
-  0% { transform: none; }
-  27.27% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  41.82% { transform: rotate(-3deg); }
-  58.18% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64.55% { transform: rotate(2.5deg); animation-timing-function: ease-in-out; }
-  73.64% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  83.64% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
-  94.55%, 100% { transform: none; }
+.la-book-bookmark:hover .la-book-bookmark__body, .la-book-bookmark.la-on .la-book-bookmark__body { animation: la-book-bookmark-jolt 1.2s both; }
+.la-book-bookmark:hover .la-book-bookmark__cover, .la-book-bookmark.la-on .la-book-bookmark__cover { animation: la-book-bookmark-swing 1.2s both; }
+.la-book-bookmark:hover .la-book-bookmark__shade, .la-book-bookmark.la-on .la-book-bookmark__shade { animation: la-book-bookmark-swing 1.2s both; }
+.la-book-bookmark:hover .la-book-bookmark__fx-lid, .la-book-bookmark.la-on .la-book-bookmark__fx-lid { animation: la-book-bookmark-show 1.2s linear both; }
+.la-book-bookmark:hover .la-book-bookmark__fx-text, .la-book-bookmark.la-on .la-book-bookmark__fx-text { animation: la-book-bookmark-show 1.2s linear both; }
+.la-book-bookmark:hover .la-book-bookmark__ribbon, .la-book-bookmark.la-on .la-book-bookmark__ribbon { animation: la-book-bookmark-tug 1.2s both; }
+@keyframes la-book-bookmark-swing {
+  0%, 0% { transform: none; }
+  20.83% { transform: none; animation-timing-function: ease-in-out; }
+  27.5% { transform: skewY(-3deg) scaleX(0.93); animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  45% { transform: skewY(-14deg) scaleX(0.15); animation-timing-function: ease-out; }
+  50.83% { transform: skewY(-11deg) scaleX(0.2); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  59.17% { transform: skewY(2deg) scaleX(1.04); animation-timing-function: ease-out; }
+  65% { transform: skewY(-1deg) scaleX(0.98); animation-timing-function: ease-in-out; }
+  71.67%, 100% { transform: none; }
 }
 @keyframes la-book-bookmark-show {
-  0%, 27.27% { opacity: 0; }
-  27.37%, 63.64% { opacity: 1; }
-  63.74%, 100% { opacity: 0; }
+  0%, 22.5% { opacity: 0; }
+  22.6%, 70% { opacity: 1; }
+  70.1%, 100% { opacity: 0; }
 }
-@keyframes la-book-bookmark-flap {
-  0%, 27.27% { transform: scale(0.62); stroke-width: 3.23px; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  41.82% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
-  50.91% { transform: scale(0.8); stroke-width: 2.5px; animation-timing-function: ease-in-out; }
-  58.18% { transform: none; stroke-width: 2px; animation-timing-function: ease-in; }
-  63.64%, 100% { transform: scale(0.8); stroke-width: 2.5px; }
-}
-@keyframes la-book-bookmark-cut {
-  0%, 27.27% { transform: none; }
-  27.37% { transform: translateX(-4.34px); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  41.82% { transform: translateX(-7px); animation-timing-function: ease-in-out; }
-  50.91% { transform: translateX(-5.6px); animation-timing-function: ease-in-out; }
-  58.18% { transform: translateX(-7px); animation-timing-function: ease-in; }
-  63.64% { transform: translateX(-5.6px); }
-  63.74%, 100% { transform: none; }
-}
-@keyframes la-book-bookmark-cover {
-  0%, 27.27% { transform: scale(0); }
-  27.37% { transform: scale(0.62); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  41.82% { transform: none; animation-timing-function: ease-in-out; }
-  50.91% { transform: scale(0.8); animation-timing-function: ease-in-out; }
-  58.18% { transform: none; animation-timing-function: ease-in; }
-  63.64% { transform: scale(0.8); }
-  63.74%, 100% { transform: scale(0); }
+@keyframes la-book-bookmark-jolt {
+  0%, 0% { transform: none; }
+  58.75% { transform: none; animation-timing-function: ease-out; }
+  62.5% { transform: rotate(2.2deg); animation-timing-function: ease-in-out; }
+  70% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
+  78.33% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
+  86.67%, 100% { transform: none; }
 }
 @keyframes la-book-bookmark-tug {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  19.09%, 22.73% { transform: scaleY(1.45); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29.09% { transform: scaleY(.8); animation-timing-function: ease-in-out; }
-  38.18% { transform: scaleY(1.1); animation-timing-function: ease-in-out; }
-  46.36% { transform: scaleY(.96); animation-timing-function: ease-in-out; }
-  54.55%, 100% { transform: none; }
+  16.67%, 20% { transform: scaleY(1.45); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  25% { transform: scaleY(.8); animation-timing-function: ease-in-out; }
+  32.5% { transform: scaleY(1.08); animation-timing-function: ease-in-out; }
+  39.17% { transform: none; animation-timing-function: ease-in; }
+  59.17% { transform: none; animation-timing-function: ease-out; }
+  64.17% { transform: scaleY(.84); animation-timing-function: ease-in-out; }
+  71.67% { transform: scaleY(1.06); animation-timing-function: ease-in-out; }
+  79.17%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-bookmark .la-book-bookmark__body, .la-book-bookmark .la-book-bookmark__fx-flap, .la-book-bookmark .la-book-bookmark__fx-flap-fold, .la-book-bookmark .la-book-bookmark__cut, .la-book-bookmark .la-book-bookmark__cover, .la-book-bookmark .la-book-bookmark__ribbon { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-bookmark .la-book-bookmark__body, .la-book-bookmark .la-book-bookmark__cover, .la-book-bookmark .la-book-bookmark__shade, .la-book-bookmark .la-book-bookmark__fx-lid, .la-book-bookmark .la-book-bookmark__fx-text, .la-book-bookmark .la-book-bookmark__ribbon { animation: none !important; } }
 `
 
 export function BookBookmarkIcon({ size = 24, animate, className, ...props }: BookBookmarkIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const cutId = `la-book-bookmark-cut-${uid}`
-  const coverId = `la-book-bookmark-cover-${uid}`
+  const shadeId = `la-book-bookmark-shade-${uid}`
 
   return (
     <svg
@@ -97,25 +80,17 @@ export function BookBookmarkIcon({ size = 24, animate, className, ...props }: Bo
     >
       <style>{css}</style>
       <defs>
-        <mask id={cutId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+        <mask id={shadeId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
           <rect x="-4" y="-4" width="32" height="32" fill="white" />
-          <path className="la-book-bookmark__cut" d="M21 18H40V-1z" fill="black" stroke="none" />
-        </mask>
-        <mask id={coverId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect x="-4" y="-4" width="32" height="32" fill="white" />
-          <rect className="la-book-bookmark__cover" x="14.65" y="11.65" width="6.85" height="6.85" fill="black" stroke="none" />
+          <rect className="la-book-bookmark__shade" x="3" y="1" width="18" height="16.9" fill="black" stroke="none" />
         </mask>
       </defs>
       <g className="la-book-bookmark__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" mask={`url(#${cutId})`} />
-        <g mask={`url(#${coverId})`}>
-  <path className="la-book-bookmark__ribbon" d="M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2" />
-        </g>
-        <g className="la-book-bookmark__fx-flap">
-          <g className="la-book-bookmark__fx-flap-fold">
-            <path className="la-book-bookmark__fx-flap-crease" d="M15 17 20 12" />
-            <path className="la-book-bookmark__fx-flap-curl" d="M15 17Q14.65 12.85 15.35 12.35 15.85 11.65 20 12" />
-          </g>
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+        <path className="la-book-bookmark__fx-text" d="M7.5 12.5h9M7.5 15h5" mask={`url(#${shadeId})`} />
+        <path className="la-book-bookmark__ribbon" d="M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2" />
+        <g className="la-book-bookmark__cover">
+          <path className="la-book-bookmark__fx-lid" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v14H6.5" />
         </g>
       </g>
     </svg>

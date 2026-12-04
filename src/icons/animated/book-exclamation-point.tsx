@@ -6,91 +6,78 @@ export interface BookExclamationPointIconProps extends Omit<SVGProps<SVGSVGEleme
   animate?: boolean
 }
 
-// Thumbed through (shared by the closed books): a thumb peels the cover's bottom-right corner up as the book
-// tips toward it, the corner flutters as the pages riffle past, then slaps flat and the book rocks back level.
-// The fold is a flap that grows from the corner (scale s about 20,17, stroke-width 2/s so it keeps its weight)
-// while a mask cuts the corner off along the same fold line (cut line x + y = 39 − (2 + F)s), on the same stops.
-// Alarm while reading: the pages are flicking when the ! crouches and leaps up stretched, the startled corner
-// slaps shut, and the ! slams back down with a squash that jolts the book and bounces the dot.
+// Opened and slammed (shared by the closed books): the front cover swings open on the spine, its free edge
+// curling up as it narrows toward the spine (like book-open's page turn), showing a page of text underneath,
+// then slams shut past flat and the book jolts. The cover is a stand-in for the parts of Lucide's outline that
+// belong to it; a mask moving with it uncovers the page's lines.
+// Alarm: right after the slam the ! crouches and leaps up stretched, then slams back down with a squash that jolts
+// the book and bounces the dot.
 const css = `
-.la-book-exclamation-point__body { transform-box: view-box; transform-origin: 12px 12px; }
-.la-book-exclamation-point__fx-flap { opacity: 0; }
-.la-book-exclamation-point__fx-flap-fold { transform-box: view-box; transform-origin: 20px 17px; }
-.la-book-exclamation-point__cut { transform-box: view-box; transform-origin: 0 0; }
-.la-book-exclamation-point__cover { transform-box: view-box; transform-origin: 20px 17px; transform: scale(0); }
+.la-book-exclamation-point__body { transform-box: view-box; transform-origin: 12px 22px; }
+.la-book-exclamation-point__cover, .la-book-exclamation-point__shade { transform-box: view-box; transform-origin: 4px 12px; }
+.la-book-exclamation-point__fx-lid, .la-book-exclamation-point__fx-text { opacity: 0; }
 .la-book-exclamation-point__stem { transform-box: view-box; transform-origin: 12px 9px; }
 .la-book-exclamation-point__dot { transform-box: fill-box; transform-origin: center; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__body, .la-book-exclamation-point.la-on .la-book-exclamation-point__body { animation: la-book-exclamation-point-tip 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__fx-flap, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-flap { animation: la-book-exclamation-point-show 1.15s linear both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__fx-flap-fold, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-flap-fold { animation: la-book-exclamation-point-flap 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__cut, .la-book-exclamation-point.la-on .la-book-exclamation-point__cut { animation: la-book-exclamation-point-cut 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__cover, .la-book-exclamation-point.la-on .la-book-exclamation-point__cover { animation: la-book-exclamation-point-cover 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__stem, .la-book-exclamation-point.la-on .la-book-exclamation-point__stem { animation: la-book-exclamation-point-leap 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__dot, .la-book-exclamation-point.la-on .la-book-exclamation-point__dot { animation: la-book-exclamation-point-hop 1.15s both; }
-@keyframes la-book-exclamation-point-tip {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  17.39% { transform: rotate(-3deg); }
-  30% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  35.65% { transform: rotate(2.5deg); animation-timing-function: ease-in-out; }
-  43.48% { transform: rotate(-1deg); animation-timing-function: ease-in; }
-  52.17% { transform: rotate(1.6deg); animation-timing-function: ease-out; }
-  60% { transform: rotate(-0.8deg); animation-timing-function: ease-in-out; }
-  68.7% { transform: rotate(0.3deg); animation-timing-function: ease-in-out; }
-  77.39%, 100% { transform: none; }
+.la-book-exclamation-point__shake { transform-box: view-box; transform-origin: 12px 22px; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__body, .la-book-exclamation-point.la-on .la-book-exclamation-point__body { animation: la-book-exclamation-point-jolt 1.2s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__cover, .la-book-exclamation-point.la-on .la-book-exclamation-point__cover { animation: la-book-exclamation-point-swing 1.2s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__shade, .la-book-exclamation-point.la-on .la-book-exclamation-point__shade { animation: la-book-exclamation-point-swing 1.2s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__fx-lid, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-lid { animation: la-book-exclamation-point-show 1.2s linear both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__fx-text, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-text { animation: la-book-exclamation-point-show 1.2s linear both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__stem, .la-book-exclamation-point.la-on .la-book-exclamation-point__stem { animation: la-book-exclamation-point-leap 1.2s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__dot, .la-book-exclamation-point.la-on .la-book-exclamation-point__dot { animation: la-book-exclamation-point-hop 1.2s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__shake, .la-book-exclamation-point.la-on .la-book-exclamation-point__shake { animation: la-book-exclamation-point-shake 1.2s both; }
+@keyframes la-book-exclamation-point-swing {
+  0%, 0% { transform: none; animation-timing-function: ease-in-out; }
+  8.33% { transform: skewY(-3deg) scaleX(0.93); animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  26.67% { transform: skewY(-14deg) scaleX(0.15); animation-timing-function: ease-out; }
+  32.5% { transform: skewY(-11deg) scaleX(0.2); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.83% { transform: skewY(2deg) scaleX(1.04); animation-timing-function: ease-out; }
+  46.67% { transform: skewY(-1deg) scaleX(0.98); animation-timing-function: ease-in-out; }
+  53.33%, 100% { transform: none; }
 }
 @keyframes la-book-exclamation-point-show {
-  0%, 2.61% { opacity: 0; }
-  2.71%, 34.78% { opacity: 1; }
-  34.88%, 100% { opacity: 0; }
+  0%, 1.67% { opacity: 0; }
+  1.77%, 51.67% { opacity: 1; }
+  51.77%, 100% { opacity: 0; }
 }
-@keyframes la-book-exclamation-point-flap {
-  0%, 2.61% { transform: scale(0.62); stroke-width: 3.23px; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  17.39% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
-  24.35% { transform: scale(0.75); stroke-width: 2.67px; animation-timing-function: ease-in-out; }
-  30% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34.78%, 100% { transform: scale(0.8); stroke-width: 2.5px; }
-}
-@keyframes la-book-exclamation-point-cut {
-  0%, 2.61% { transform: none; }
-  2.71% { transform: translateX(-4.34px); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  17.39% { transform: translateX(-7px); animation-timing-function: ease-in-out; }
-  24.35% { transform: translateX(-5.25px); animation-timing-function: ease-in-out; }
-  30% { transform: translateX(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34.78% { transform: translateX(-5.6px); }
-  34.88%, 100% { transform: none; }
-}
-@keyframes la-book-exclamation-point-cover {
-  0%, 2.61% { transform: scale(0); }
-  2.71% { transform: scale(0.62); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  17.39% { transform: none; animation-timing-function: ease-in-out; }
-  24.35% { transform: scale(0.75); animation-timing-function: ease-in-out; }
-  30% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34.78% { transform: scale(0.8); }
-  34.88%, 100% { transform: scale(0); }
+@keyframes la-book-exclamation-point-jolt {
+  0%, 0% { transform: none; }
+  40.42% { transform: none; animation-timing-function: ease-out; }
+  44.17% { transform: rotate(2.2deg); animation-timing-function: ease-in-out; }
+  51.67% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
+  60% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
+  68.33%, 100% { transform: none; }
 }
 @keyframes la-book-exclamation-point-leap {
-  0%, 24.35% { transform: none; animation-timing-function: ease-in-out; }
-  30% { transform: scaleY(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37.39%, 43.48% { transform: translateY(-1.1px) scaleY(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52.17% { transform: translateY(.6px) scaleY(.72); animation-timing-function: ease-out; }
-  60% { transform: translateY(-.5px) scaleY(1.08); animation-timing-function: ease-in-out; }
-  67.83% { transform: scaleY(.96); animation-timing-function: ease-in-out; }
-  74.78%, 100% { transform: none; }
+  0%, 43.33% { transform: none; animation-timing-function: ease-in-out; }
+  49.17% { transform: scaleY(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.83%, 60.83% { transform: translateY(-1.1px) scaleY(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68.33% { transform: translateY(.6px) scaleY(.72); animation-timing-function: ease-out; }
+  75.83% { transform: translateY(-.5px) scaleY(1.08); animation-timing-function: ease-in-out; }
+  83.33% { transform: scaleY(.96); animation-timing-function: ease-in-out; }
+  90%, 100% { transform: none; }
 }
 @keyframes la-book-exclamation-point-hop {
-  0%, 52.17% { transform: none; animation-timing-function: ease-out; }
-  58.26% { transform: translateY(-1px); animation-timing-function: ease-in; }
-  64.35% { transform: none; animation-timing-function: ease-out; }
-  68.7% { transform: translateY(-.4px); animation-timing-function: ease-in; }
-  73.04%, 100% { transform: none; }
+  0%, 68.33% { transform: none; animation-timing-function: ease-out; }
+  74.17% { transform: translateY(-1px); animation-timing-function: ease-in; }
+  80% { transform: none; animation-timing-function: ease-out; }
+  84.17% { transform: translateY(-.4px); animation-timing-function: ease-in; }
+  88.33%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-exclamation-point .la-book-exclamation-point__body, .la-book-exclamation-point .la-book-exclamation-point__fx-flap, .la-book-exclamation-point .la-book-exclamation-point__fx-flap-fold, .la-book-exclamation-point .la-book-exclamation-point__cut, .la-book-exclamation-point .la-book-exclamation-point__cover, .la-book-exclamation-point .la-book-exclamation-point__stem, .la-book-exclamation-point .la-book-exclamation-point__dot { animation: none !important; } }
+@keyframes la-book-exclamation-point-shake {
+  0%, 67.5% { transform: none; animation-timing-function: ease-out; }
+  70.83% { transform: rotate(-1.8deg); animation-timing-function: ease-in-out; }
+  76.67% { transform: rotate(1.2deg); animation-timing-function: ease-in-out; }
+  82.5% { transform: rotate(-.5deg); animation-timing-function: ease-in-out; }
+  88.33%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-exclamation-point .la-book-exclamation-point__body, .la-book-exclamation-point .la-book-exclamation-point__cover, .la-book-exclamation-point .la-book-exclamation-point__shade, .la-book-exclamation-point .la-book-exclamation-point__fx-lid, .la-book-exclamation-point .la-book-exclamation-point__fx-text, .la-book-exclamation-point .la-book-exclamation-point__stem, .la-book-exclamation-point .la-book-exclamation-point__dot, .la-book-exclamation-point .la-book-exclamation-point__shake { animation: none !important; } }
 `
 
 export function BookExclamationPointIcon({ size = 24, animate, className, ...props }: BookExclamationPointIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const cutId = `la-book-exclamation-point-cut-${uid}`
-  const coverId = `la-book-exclamation-point-cover-${uid}`
+  const shadeId = `la-book-exclamation-point-shade-${uid}`
 
   return (
     <svg
@@ -108,26 +95,20 @@ export function BookExclamationPointIcon({ size = 24, animate, className, ...pro
     >
       <style>{css}</style>
       <defs>
-        <mask id={cutId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+        <mask id={shadeId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
           <rect x="-4" y="-4" width="32" height="32" fill="white" />
-          <path className="la-book-exclamation-point__cut" d="M21 18H40V-1z" fill="black" stroke="none" />
-        </mask>
-        <mask id={coverId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect x="-4" y="-4" width="32" height="32" fill="white" />
-          <rect className="la-book-exclamation-point__cover" x="14.65" y="11.65" width="6.85" height="6.85" fill="black" stroke="none" />
+          <rect className="la-book-exclamation-point__shade" x="3" y="1" width="18" height="16.9" fill="black" stroke="none" />
         </mask>
       </defs>
       <g className="la-book-exclamation-point__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" mask={`url(#${cutId})`} />
-        <g mask={`url(#${coverId})`}>
-  <path className="la-book-exclamation-point__stem" d="M12 6v3" />
-  <path className="la-book-exclamation-point__dot" d="M12 13h.01" />
+        <g className="la-book-exclamation-point__shake">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
         </g>
-        <g className="la-book-exclamation-point__fx-flap">
-          <g className="la-book-exclamation-point__fx-flap-fold">
-            <path className="la-book-exclamation-point__fx-flap-crease" d="M15 17 20 12" />
-            <path className="la-book-exclamation-point__fx-flap-curl" d="M15 17Q14.65 12.85 15.35 12.35 15.85 11.65 20 12" />
-          </g>
+        <path className="la-book-exclamation-point__fx-text" d="M8 6.5h8M8 10h8M8 13.5h5" mask={`url(#${shadeId})`} />
+        <g className="la-book-exclamation-point__cover">
+          <path className="la-book-exclamation-point__fx-lid" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v14H6.5" />
+          <path className="la-book-exclamation-point__stem" d="M12 6v3" />
+          <path className="la-book-exclamation-point__dot" d="M12 13h.01" />
         </g>
       </g>
     </svg>

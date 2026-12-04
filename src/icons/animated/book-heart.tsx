@@ -6,79 +6,59 @@ export interface BookHeartIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Thumbed through (shared by the closed books): a thumb peels the cover's bottom-right corner up as the book
-// tips toward it, the corner flutters as the pages riffle past, then slaps flat and the book rocks back level.
-// The fold is a flap that grows from the corner (scale s about 20,17, stroke-width 2/s so it keeps its weight)
-// while a mask cuts the corner off along the same fold line (cut line x + y = 39 − (2 + F)s), on the same stops.
-// A favourite: once the book slaps shut, the heart on the cover beats twice, lub-dub, and settles.
+// Opened and slammed (shared by the closed books): the front cover swings open on the spine, its free edge
+// curling up as it narrows toward the spine (like book-open's page turn), showing a page of text underneath,
+// then slams shut past flat and the book jolts. The cover is a stand-in for the parts of Lucide's outline that
+// belong to it; a mask moving with it uncovers the page's lines.
+// A favourite: after the slam, the heart on the cover beats twice, lub-dub, and settles.
 const css = `
-.la-book-heart__body { transform-box: view-box; transform-origin: 12px 12px; }
-.la-book-heart__fx-flap { opacity: 0; }
-.la-book-heart__fx-flap-fold { transform-box: view-box; transform-origin: 20px 17px; }
-.la-book-heart__cut { transform-box: view-box; transform-origin: 0 0; }
-.la-book-heart__cover { transform-box: view-box; transform-origin: 20px 17px; transform: scale(0); }
+.la-book-heart__body { transform-box: view-box; transform-origin: 12px 22px; }
+.la-book-heart__cover, .la-book-heart__shade { transform-box: view-box; transform-origin: 4px 12px; }
+.la-book-heart__fx-lid, .la-book-heart__fx-text { opacity: 0; }
 .la-book-heart__heart { transform-box: fill-box; transform-origin: 50% 70%; }
-.la-book-heart:hover .la-book-heart__body, .la-book-heart.la-on .la-book-heart__body { animation: la-book-heart-tip 1.2s both; }
-.la-book-heart:hover .la-book-heart__fx-flap, .la-book-heart.la-on .la-book-heart__fx-flap { animation: la-book-heart-show 1.2s linear both; }
-.la-book-heart:hover .la-book-heart__fx-flap-fold, .la-book-heart.la-on .la-book-heart__fx-flap-fold { animation: la-book-heart-flap 1.2s both; }
-.la-book-heart:hover .la-book-heart__cut, .la-book-heart.la-on .la-book-heart__cut { animation: la-book-heart-cut 1.2s both; }
-.la-book-heart:hover .la-book-heart__cover, .la-book-heart.la-on .la-book-heart__cover { animation: la-book-heart-cover 1.2s both; }
+.la-book-heart:hover .la-book-heart__body, .la-book-heart.la-on .la-book-heart__body { animation: la-book-heart-jolt 1.2s both; }
+.la-book-heart:hover .la-book-heart__cover, .la-book-heart.la-on .la-book-heart__cover { animation: la-book-heart-swing 1.2s both; }
+.la-book-heart:hover .la-book-heart__shade, .la-book-heart.la-on .la-book-heart__shade { animation: la-book-heart-swing 1.2s both; }
+.la-book-heart:hover .la-book-heart__fx-lid, .la-book-heart.la-on .la-book-heart__fx-lid { animation: la-book-heart-show 1.2s linear both; }
+.la-book-heart:hover .la-book-heart__fx-text, .la-book-heart.la-on .la-book-heart__fx-text { animation: la-book-heart-show 1.2s linear both; }
 .la-book-heart:hover .la-book-heart__heart, .la-book-heart.la-on .la-book-heart__heart { animation: la-book-heart-beat 1.2s both; }
-@keyframes la-book-heart-tip {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  16.67% { transform: rotate(-3deg); }
-  30% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  35.83% { transform: rotate(2.5deg); animation-timing-function: ease-in-out; }
-  44.17% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  53.33% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
-  63.33%, 100% { transform: none; }
+@keyframes la-book-heart-swing {
+  0%, 0% { transform: none; animation-timing-function: ease-in-out; }
+  8.33% { transform: skewY(-3deg) scaleX(0.93); animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  26.67% { transform: skewY(-14deg) scaleX(0.15); animation-timing-function: ease-out; }
+  32.5% { transform: skewY(-11deg) scaleX(0.2); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.83% { transform: skewY(2deg) scaleX(1.04); animation-timing-function: ease-out; }
+  46.67% { transform: skewY(-1deg) scaleX(0.98); animation-timing-function: ease-in-out; }
+  53.33%, 100% { transform: none; }
 }
 @keyframes la-book-heart-show {
-  0%, 2.5% { opacity: 0; }
-  2.6%, 35% { opacity: 1; }
-  35.1%, 100% { opacity: 0; }
+  0%, 1.67% { opacity: 0; }
+  1.77%, 51.67% { opacity: 1; }
+  51.77%, 100% { opacity: 0; }
 }
-@keyframes la-book-heart-flap {
-  0%, 2.5% { transform: scale(0.62); stroke-width: 3.23px; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  16.67% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
-  23.33% { transform: scale(0.75); stroke-width: 2.67px; animation-timing-function: ease-in-out; }
-  30% { transform: none; stroke-width: 2px; animation-timing-function: ease-in; }
-  35%, 100% { transform: scale(0.8); stroke-width: 2.5px; }
-}
-@keyframes la-book-heart-cut {
-  0%, 2.5% { transform: none; }
-  2.6% { transform: translateX(-4.34px); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  16.67% { transform: translateX(-7px); animation-timing-function: ease-in-out; }
-  23.33% { transform: translateX(-5.25px); animation-timing-function: ease-in-out; }
-  30% { transform: translateX(-7px); animation-timing-function: ease-in; }
-  35% { transform: translateX(-5.6px); }
-  35.1%, 100% { transform: none; }
-}
-@keyframes la-book-heart-cover {
-  0%, 2.5% { transform: scale(0); }
-  2.6% { transform: scale(0.62); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  16.67% { transform: none; animation-timing-function: ease-in-out; }
-  23.33% { transform: scale(0.75); animation-timing-function: ease-in-out; }
-  30% { transform: none; animation-timing-function: ease-in; }
-  35% { transform: scale(0.8); }
-  35.1%, 100% { transform: scale(0); }
+@keyframes la-book-heart-jolt {
+  0%, 0% { transform: none; }
+  40.42% { transform: none; animation-timing-function: ease-out; }
+  44.17% { transform: rotate(2.2deg); animation-timing-function: ease-in-out; }
+  51.67% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
+  60% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
+  68.33%, 100% { transform: none; }
 }
 @keyframes la-book-heart-beat {
-  0%, 35.83% { transform: none; animation-timing-function: ease-in; }
-  40% { transform: scale(.88, .84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.67% { transform: scale(1.26); animation-timing-function: ease-in-out; }
-  53.33% { transform: scale(.95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59.17% { transform: scale(1.16); animation-timing-function: ease-in-out; }
-  68.33% { transform: scale(.97); animation-timing-function: ease-in-out; }
-  77.5%, 100% { transform: none; }
+  0%, 45% { transform: none; animation-timing-function: ease-in; }
+  49.17% { transform: scale(.88, .84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.83% { transform: scale(1.28); animation-timing-function: ease-in-out; }
+  62.5% { transform: scale(.95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68.33% { transform: scale(1.17); animation-timing-function: ease-in-out; }
+  77.5% { transform: scale(.97); animation-timing-function: ease-in-out; }
+  86.67%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-heart .la-book-heart__body, .la-book-heart .la-book-heart__fx-flap, .la-book-heart .la-book-heart__fx-flap-fold, .la-book-heart .la-book-heart__cut, .la-book-heart .la-book-heart__cover, .la-book-heart .la-book-heart__heart { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-heart .la-book-heart__body, .la-book-heart .la-book-heart__cover, .la-book-heart .la-book-heart__shade, .la-book-heart .la-book-heart__fx-lid, .la-book-heart .la-book-heart__fx-text, .la-book-heart .la-book-heart__heart { animation: none !important; } }
 `
 
 export function BookHeartIcon({ size = 24, animate, className, ...props }: BookHeartIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const cutId = `la-book-heart-cut-${uid}`
-  const coverId = `la-book-heart-cover-${uid}`
+  const shadeId = `la-book-heart-shade-${uid}`
 
   return (
     <svg
@@ -96,25 +76,17 @@ export function BookHeartIcon({ size = 24, animate, className, ...props }: BookH
     >
       <style>{css}</style>
       <defs>
-        <mask id={cutId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+        <mask id={shadeId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
           <rect x="-4" y="-4" width="32" height="32" fill="white" />
-          <path className="la-book-heart__cut" d="M21 18H40V-1z" fill="black" stroke="none" />
-        </mask>
-        <mask id={coverId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect x="-4" y="-4" width="32" height="32" fill="white" />
-          <rect className="la-book-heart__cover" x="14.65" y="11.65" width="6.85" height="6.85" fill="black" stroke="none" />
+          <rect className="la-book-heart__shade" x="3" y="1" width="18" height="16.9" fill="black" stroke="none" />
         </mask>
       </defs>
       <g className="la-book-heart__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" mask={`url(#${cutId})`} />
-        <g mask={`url(#${coverId})`}>
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+        <path className="la-book-heart__fx-text" d="M8 6.5h8M8 10h8M8 13.5h5" mask={`url(#${shadeId})`} />
+        <g className="la-book-heart__cover">
+          <path className="la-book-heart__fx-lid" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v14H6.5" />
           <path className="la-book-heart__heart" d="M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" />
-        </g>
-        <g className="la-book-heart__fx-flap">
-          <g className="la-book-heart__fx-flap-fold">
-            <path className="la-book-heart__fx-flap-crease" d="M15 17 20 12" />
-            <path className="la-book-heart__fx-flap-curl" d="M15 17Q14.65 12.85 15.35 12.35 15.85 11.65 20 12" />
-          </g>
         </g>
       </g>
     </svg>
