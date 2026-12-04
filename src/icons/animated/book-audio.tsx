@@ -6,76 +6,47 @@ export interface BookAudioIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Opened (shared by the closed books): the book pulls back to make room while its front half, page edges and all,
-// swings over the spine to the left like book-open's page turn, so it lies open on two thick halves; then the
-// front half swings back, the book comes forward again and it slams shut with a jolt. The swinging half is a
-// stand-in copy of Lucide's outline; a mask moving with it uncovers the page underneath.
-// Audiobook: after the slam it starts playing, and the three level bars bounce against each other, the middle one
+// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
+// moment, and drops flat with a thud, bouncing once before it settles. While it is up it shrinks a little
+// (stroke-width kept at 2), so the raised corner stays in the frame.
+// Audiobook: after the thud it starts playing, and the three level bars bounce against each other, the middle one
 // down while the sides jump up, and back, dying away.
 const css = `
 .la-book-audio__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-audio__book { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-audio__cover { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-audio__fx-lid { opacity: 0; }
 .la-book-audio__mid, .la-book-audio__side-l, .la-book-audio__side-r { transform-box: fill-box; transform-origin: center; }
-.la-book-audio:hover .la-book-audio__body, .la-book-audio.la-on .la-book-audio__body { animation: la-book-audio-jolt 1.2s both; }
-.la-book-audio:hover .la-book-audio__book, .la-book-audio.la-on .la-book-audio__book { animation: la-book-audio-zoom 1.2s both; }
-.la-book-audio:hover .la-book-audio__cover, .la-book-audio.la-on .la-book-audio__cover { animation: la-book-audio-swing 1.2s both; }
-.la-book-audio:hover .la-book-audio__fx-lid, .la-book-audio.la-on .la-book-audio__fx-lid { animation: la-book-audio-lid 1.2s linear both; }
-.la-book-audio:hover .la-book-audio__mid, .la-book-audio.la-on .la-book-audio__mid { animation: la-book-audio-mid 1.2s both; }
-.la-book-audio:hover .la-book-audio__side-l, .la-book-audio.la-on .la-book-audio__side-l { animation: la-book-audio-side 1.2s both; }
-.la-book-audio:hover .la-book-audio__side-r, .la-book-audio.la-on .la-book-audio__side-r { animation: la-book-audio-side 1.2s .04s both; }
-@keyframes la-book-audio-zoom {
-  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  14.17% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; }
-  39.67% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  53.83%, 100% { transform: none; stroke-width: 2px; }
-}
-@keyframes la-book-audio-swing {
-  0%, 0% { transform: none; animation-timing-function: ease-in-out; }
-  7.08% { transform: skewY(-5deg) scaleX(0.88); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  17% { transform: skewY(-6deg) scaleX(0.04); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  26.17% { transform: skewY(2.5deg) scaleX(-1.03); animation-timing-function: ease-in-out; }
-  29.75% { transform: skewY(-1deg) scaleX(-0.99); animation-timing-function: ease-in-out; }
-  32.58% { transform: scaleX(-1); animation-timing-function: ease-in-out; }
-  36.83% { transform: skewY(6deg) scaleX(-0.86); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  43.92% { transform: scaleX(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52.42% { transform: skewY(-2.5deg) scaleX(1.04); animation-timing-function: ease-out; }
-  56% { transform: skewY(1deg) scaleX(0.98); animation-timing-function: ease-in-out; }
-  60.92%, 100% { transform: none; }
-}
-@keyframes la-book-audio-lid {
-  0%, 1.42% { opacity: 0; }
-  1.52%, 60.17% { opacity: 1; }
-  60.27%, 100% { opacity: 0; }
-}
-@keyframes la-book-audio-jolt {
-  0%, 0% { transform: none; }
-  52.08% { transform: none; animation-timing-function: ease-out; }
-  55.25% { transform: rotate(2.2deg); animation-timing-function: ease-in-out; }
-  60.92% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  67.33% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
-  73.67%, 100% { transform: none; }
+.la-book-audio:hover .la-book-audio__body, .la-book-audio.la-on .la-book-audio__body { animation: la-book-audio-tip 1s both; }
+.la-book-audio:hover .la-book-audio__mid, .la-book-audio.la-on .la-book-audio__mid { animation: la-book-audio-mid 1s both; }
+.la-book-audio:hover .la-book-audio__side-l, .la-book-audio.la-on .la-book-audio__side-l { animation: la-book-audio-side 1s both; }
+.la-book-audio:hover .la-book-audio__side-r, .la-book-audio.la-on .la-book-audio__side-r { animation: la-book-audio-side 1s .04s both; }
+@keyframes la-book-audio-tip {
+  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
+  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  52% { transform: translateX(7.36px) rotate(2.4deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  58% { transform: none; stroke-width: 2px; animation-timing-function: ease-out; }
+  63% { transform: translateX(7.36px) rotate(0.6deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: ease-in; }
+  68%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-audio-mid {
-  0%, 54.92% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  61.58% { transform: scaleY(0.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.08% { transform: scaleY(1.18); animation-timing-function: ease-in-out; }
-  76.58% { transform: scaleY(0.6); animation-timing-function: ease-in-out; }
-  83.25% { transform: scaleY(1.08); animation-timing-function: ease-in-out; }
-  89.08% { transform: scaleY(0.92); animation-timing-function: ease-in-out; }
-  94.08%, 100% { transform: none; }
+  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  56% { transform: scaleY(0.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65% { transform: scaleY(1.18); animation-timing-function: ease-in-out; }
+  74% { transform: scaleY(0.6); animation-timing-function: ease-in-out; }
+  82% { transform: scaleY(1.08); animation-timing-function: ease-in-out; }
+  89% { transform: scaleY(0.92); animation-timing-function: ease-in-out; }
+  95%, 100% { transform: none; }
 }
 @keyframes la-book-audio-side {
-  0%, 54.92% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  61.58% { transform: scaleY(1.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.08% { transform: scaleY(0.55); animation-timing-function: ease-in-out; }
-  76.58% { transform: scaleY(1.55); animation-timing-function: ease-in-out; }
-  83.25% { transform: scaleY(0.82); animation-timing-function: ease-in-out; }
-  89.08% { transform: scaleY(1.1); animation-timing-function: ease-in-out; }
-  94.08%, 100% { transform: none; }
+  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  56% { transform: scaleY(1.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65% { transform: scaleY(0.55); animation-timing-function: ease-in-out; }
+  74% { transform: scaleY(1.55); animation-timing-function: ease-in-out; }
+  82% { transform: scaleY(0.82); animation-timing-function: ease-in-out; }
+  89% { transform: scaleY(1.1); animation-timing-function: ease-in-out; }
+  95%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-audio .la-book-audio__body, .la-book-audio .la-book-audio__book, .la-book-audio .la-book-audio__cover, .la-book-audio .la-book-audio__fx-lid, .la-book-audio .la-book-audio__mid, .la-book-audio .la-book-audio__side-l, .la-book-audio .la-book-audio__side-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-audio .la-book-audio__body, .la-book-audio .la-book-audio__mid, .la-book-audio .la-book-audio__side-l, .la-book-audio .la-book-audio__side-r { animation: none !important; } }
 `
 
 export function BookAudioIcon({ size = 24, animate, className, ...props }: BookAudioIconProps) {
@@ -95,15 +66,10 @@ export function BookAudioIcon({ size = 24, animate, className, ...props }: BookA
     >
       <style>{css}</style>
       <g className="la-book-audio__body">
-        <g className="la-book-audio__book">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-          <path className="la-book-audio__side-l" d="M8 8v3" />
-          <path className="la-book-audio__mid" d="M12 6v7" />
-          <path className="la-book-audio__side-r" d="M16 8v3" />
-          <g className="la-book-audio__cover">
-            <path className="la-book-audio__fx-lid" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-          </g>
-        </g>
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+        <path className="la-book-audio__side-l" d="M8 8v3" />
+        <path className="la-book-audio__mid" d="M12 6v7" />
+        <path className="la-book-audio__side-r" d="M16 8v3" />
       </g>
     </svg>
   )

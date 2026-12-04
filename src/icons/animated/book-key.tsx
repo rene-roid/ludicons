@@ -6,74 +6,36 @@ export interface BookKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Opened (shared by the closed books): the book pulls back to make room while its front half, page edges and all,
-// swings over the spine to the left like book-open's page turn, so it lies open on two thick halves; then the
-// front half swings back, the book comes forward again and it slams shut with a jolt. The swinging half is a
-// stand-in copy of Lucide's outline; a mask moving with it uncovers the page underneath.
-// Unlocked: the key is pushed in and jiggled, then turned hard with a click and springs back; the book opens, and
-// the cover slams shut again.
+// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
+// moment, and drops flat with a thud, bouncing once before it settles. While it is up it shrinks a little
+// (stroke-width kept at 2), so the raised corner stays in the frame.
+// Unlocked: after the thud the key is jiggled, then turned hard with a click and springs back.
 const css = `
 .la-book-key__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-key__book { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-key__cover { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-key__fx-lid { opacity: 0; }
-.la-book-key__fx-fill { opacity: 0; }
 .la-book-key__key { transform-box: view-box; transform-origin: 17px 3px; }
-.la-book-key:hover .la-book-key__body, .la-book-key.la-on .la-book-key__body { animation: la-book-key-jolt 1.15s both; }
-.la-book-key:hover .la-book-key__book, .la-book-key.la-on .la-book-key__book { animation: la-book-key-zoom 1.15s both; }
-.la-book-key:hover .la-book-key__cover, .la-book-key.la-on .la-book-key__cover { animation: la-book-key-swing 1.15s both; }
-.la-book-key:hover .la-book-key__fx-lid, .la-book-key.la-on .la-book-key__fx-lid { animation: la-book-key-lid 1.15s linear both; }
-.la-book-key:hover .la-book-key__fx-fill, .la-book-key.la-on .la-book-key__fx-fill { animation: la-book-key-fill 1.15s linear both; }
-.la-book-key:hover .la-book-key__key, .la-book-key.la-on .la-book-key__key { animation: la-book-key-turn 1.15s both; }
-@keyframes la-book-key-zoom {
-  0%, 24.35% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  38.26% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; }
-  63.3% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  77.22%, 100% { transform: none; stroke-width: 2px; }
-}
-@keyframes la-book-key-swing {
-  0%, 24.35% { transform: none; animation-timing-function: ease-in-out; }
-  31.3% { transform: skewY(-5deg) scaleX(0.88); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  41.04% { transform: skewY(-6deg) scaleX(0.04); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  50.09% { transform: skewY(2.5deg) scaleX(-1.03); animation-timing-function: ease-in-out; }
-  53.57% { transform: skewY(-1deg) scaleX(-0.99); animation-timing-function: ease-in-out; }
-  56.35% { transform: scaleX(-1); animation-timing-function: ease-in-out; }
-  60.52% { transform: skewY(6deg) scaleX(-0.86); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  67.48% { transform: scaleX(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  75.83% { transform: skewY(-2.5deg) scaleX(1.04); animation-timing-function: ease-out; }
-  79.3% { transform: skewY(1deg) scaleX(0.98); animation-timing-function: ease-in-out; }
-  84.17%, 100% { transform: none; }
-}
-@keyframes la-book-key-lid {
-  0%, 25.74% { opacity: 0; }
-  25.84%, 83.48% { opacity: 1; }
-  83.58%, 100% { opacity: 0; }
-}
-@keyframes la-book-key-jolt {
-  0%, 0% { transform: none; }
-  75.48% { transform: none; animation-timing-function: ease-out; }
-  78.61% { transform: rotate(2.2deg); animation-timing-function: ease-in-out; }
-  84.17% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  90.43% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
-  96.7%, 100% { transform: none; }
-}
-@keyframes la-book-key-fill {
-  0%, 40.87% { opacity: 0; }
-  40.97%, 67.48% { opacity: 1; }
-  67.58%, 100% { opacity: 0; }
+.la-book-key:hover .la-book-key__body, .la-book-key.la-on .la-book-key__body { animation: la-book-key-tip 1s both; }
+.la-book-key:hover .la-book-key__key, .la-book-key.la-on .la-book-key__key { animation: la-book-key-turn 1s both; }
+@keyframes la-book-key-tip {
+  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
+  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  52% { transform: translateX(7.36px) rotate(2.4deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  58% { transform: none; stroke-width: 2px; animation-timing-function: ease-out; }
+  63% { transform: translateX(7.36px) rotate(0.6deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: ease-in; }
+  68%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-key-turn {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  6.09% { transform: translateY(-.7px) rotate(-10deg); animation-timing-function: ease-in-out; }
-  12.17% { transform: translateY(-.7px) rotate(10deg); animation-timing-function: ease-in-out; }
-  16.52% { transform: translateY(-.7px) rotate(-6deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  25.22% { transform: translateY(-.7px) rotate(50deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27.83% { transform: translateY(-.7px) rotate(44deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.52% { transform: rotate(-6deg); animation-timing-function: ease-in-out; }
-  42.61% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
-  48.7%, 100% { transform: none; }
+  0%, 47% { transform: none; animation-timing-function: ease-in-out; }
+  53% { transform: translateY(-.7px) rotate(-10deg); animation-timing-function: ease-in-out; }
+  59% { transform: translateY(-.7px) rotate(8deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  69% { transform: translateY(-.7px) rotate(50deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72% { transform: translateY(-.7px) rotate(44deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83% { transform: rotate(-6deg); animation-timing-function: ease-in-out; }
+  90% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
+  97%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-key .la-book-key__body, .la-book-key .la-book-key__book, .la-book-key .la-book-key__cover, .la-book-key .la-book-key__fx-lid, .la-book-key .la-book-key__fx-fill, .la-book-key .la-book-key__key { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-key .la-book-key__body, .la-book-key .la-book-key__key { animation: none !important; } }
 `
 
 export function BookKeyIcon({ size = 24, animate, className, ...props }: BookKeyIconProps) {
@@ -93,17 +55,12 @@ export function BookKeyIcon({ size = 24, animate, className, ...props }: BookKey
     >
       <style>{css}</style>
       <g className="la-book-key__body">
-        <g className="la-book-key__book">
-<path d="M13 2H6.5A2.5 2.5 0 0 0 4 4.5v15" />
-<path d="M20 15.2V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />          <g className="la-book-key__key">
-          <path d="M17 2v6" />
-          <path d="M17 4h2" />
-          <circle cx="17" cy="10" r="2" />
-          </g>
-          <g className="la-book-key__cover">
-            <path className="la-book-key__fx-lid" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H13M20 15.2V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-            <path className="la-book-key__fx-fill" d="M13 2H19a1 1 0 0 1 1 1V15.2" />
-          </g>
+        <path d="M13 2H6.5A2.5 2.5 0 0 0 4 4.5v15" />
+        <path d="M20 15.2V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+        <g className="la-book-key__key">
+        <path d="M17 2v6" />
+        <path d="M17 4h2" />
+        <circle cx="17" cy="10" r="2" />
         </g>
       </g>
     </svg>

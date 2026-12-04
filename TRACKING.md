@@ -312,25 +312,25 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 214 | `bone-fracture` | `bone-fracture.tsx` | snap!: the two halves slide together until the break closes and the crack lines are drawn back in; the mended bone is bent into a sharp bow, strains and snaps, the halves flying apart past their places and recoiling while the crack lines shoot out | ✅ done |
-| 215 | `book` | `book.tsx` | opened and slammed: the book pulls back to make room while its front half, page edges and all, swings over the spine (like book-open's page turn) so it lies open on two thick halves with text on both pages; it swings back, the book comes forward and it slams shut with a jolt | ✅ done |
-| 216 | `book-a` | `book-a.tsx` | opened and slammed like book, the A staying on the first page; the cover covers it as it swings back, and after the slam the A is written on the cover in one stroke up and down with the crossbar struck across | ✅ done |
-| 217 | `book-audio` | `book-audio.tsx` | audiobook: opened and slammed like book, the bars on the first page, then it plays: the three level bars bounce against each other (middle down while the sides jump up, then back), dying away | ✅ done |
-| 218 | `book-bookmark` | `book-bookmark.tsx` | opened at the bookmark: the ribbon is tugged down and let go, snaps back up, and the cover swings open at the marked page where the ribbon lies, slams shut, and the ribbon jumps | ✅ done |
-| 219 | `book-check` | `book-check.tsx` | read to the end: opened and slammed like book with the check on the first page; the cover covers it as it swings back, and after the slam the check is ticked on the cover with a pop | ✅ done |
+| 215 | `book` | `book.tsx` | thumped down: the book is tipped up onto its bottom-right corner, hangs there a moment, and drops flat with a thud, bouncing once before it settles | ✅ done |
+| 216 | `book-a` | `book-a.tsx` | thumped down like book; the A is rubbed out while it is lifted and, after the thud, written again in one stroke up and down with the crossbar struck across | ✅ done |
+| 217 | `book-audio` | `book-audio.tsx` | audiobook: thumped down like book, then it plays: the three level bars bounce against each other (middle down while the sides jump up, then back), dying away | ✅ done |
+| 218 | `book-bookmark` | `book-bookmark.tsx` | marked: thumped down like book; the ribbon hanging from the top flops on the landing, stretching down and springing back up | ✅ done |
+| 219 | `book-check` | `book-check.tsx` | read to the end: thumped down like book; the check is rubbed out while it is lifted and ticked again after the thud with a pop | ✅ done |
 | 220 | `book-copy` | `book-copy.tsx` | copied: the copy behind is drawn up into the original until the two are one book, the original presses down on it (ka-chunk), and the copy is shoved back out down-left, overshooting while the original recoils | ✅ done |
 | 221 | `book-dashed` | `book-dashed.tsx` | made real: the placeholder's dashes stretch forward along the outline until they join into a solid book, which drops into place with a rock, then shrink back into dashes | ✅ done |
-| 222 | `book-down` | `book-down.tsx` | downloading: opened and slammed like book (the arrow stays on the first page), then the arrow winds up and stabs down into it twice, the book thudding under each push | ✅ done |
-| 223 | `book-exclamation-point` | `book-exclamation-point.tsx` | alarm: opened and slammed like book, then the ! crouches and leaps up stretched and slams back down with a squash that shakes the book and bounces the dot | ✅ done |
-| 224 | `book-headphones` | `book-headphones.tsx` | listening: opened and slammed like book, then the music starts and the headphones nod to the beat, tipping one way and the other with a dip on each beat while the cups thump | ✅ done |
-| 225 | `book-heart` | `book-heart.tsx` | a favourite: opened and slammed like book, then the heart on the cover beats twice, lub-dub, and settles | ✅ done |
-| 226 | `book-image` | `book-image.tsx` | pop-up picture: opened and slammed like book with the picture on the first page; the slam presses it flat, then the hill springs up past its height and the sun pops back | ✅ done |
-| 227 | `book-key` | `book-key.tsx` | unlocked: the key is pushed in and jiggled, turned hard with a click and springs back, then the cover swings open and slams shut | ✅ done |
-| 228 | `book-lock` | `book-lock.tsx` | locked: the cover is yanked twice and the whole book jerks up at its free edge, the shackle snapping taut each time; the padlock holds and swings and clanks, dying away | ✅ done |
-| 229 | `book-minus` | `book-minus.tsx` | a book taken away: opened and slammed like book with the minus on the first page; the cover covers it as it swings back, and after the slam the minus is struck across from its middle | ✅ done |
+| 222 | `book-down` | `book-down.tsx` | downloading: thumped down like book, then the arrow winds up and stabs down into it twice | ✅ done |
+| 223 | `book-exclamation-point` | `book-exclamation-point.tsx` | alarm: thumped down like book, then the ! crouches and leaps up stretched and slams back down with a squash that bounces the dot | ✅ done |
+| 224 | `book-headphones` | `book-headphones.tsx` | listening: thumped down like book, then the music starts and the headphones nod to the beat, tipping one way and the other with a dip on each beat while the cups thump | ✅ done |
+| 225 | `book-heart` | `book-heart.tsx` | a favourite: thumped down like book, then the heart on the cover beats twice, lub-dub, and settles | ✅ done |
+| 226 | `book-image` | `book-image.tsx` | pop-up picture: thumped down like book; the thud presses the picture flat, then the hill springs up past its height and the sun pops back | ✅ done |
+| 227 | `book-key` | `book-key.tsx` | unlocked: thumped down like book, then the key is jiggled, turned hard with a click and springs back | ✅ done |
+| 228 | `book-lock` | `book-lock.tsx` | locked: thumped down like book; the padlock hangs on as it is lifted, and the thud sets it swinging and clanking with the shackle jerking taut | ✅ done |
+| 229 | `book-minus` | `book-minus.tsx` | a book taken away: thumped down like book; the minus is pulled in to nothing while it is lifted and struck back across from its middle after the thud | ✅ done |
 | 230 | `book-open` | `book-open.tsx` | leafing through: a page lifts off the right with its edge curling up, swings over the spine and flops onto the left page, a second page right on its heels; the book bumps as each lands | ✅ done |
 | 231 | `book-open-check` | `book-open-check.tsx` | finished: the last page lifts and turns over onto the left, passing under the check, the book bumps, then the check is half rubbed out and ticked again with a pop | ✅ done |
 | 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
-| 233 | `book-plus` | `book-plus.tsx` | a book added: opened and slammed like book with the plus on the first page; the cover covers it as it swings back, and after the slam the plus spins in with an overshoot | ✅ done |
+| 233 | `book-plus` | `book-plus.tsx` | a book added: thumped down like book; the plus spins away while it is lifted and spins back in after the thud with an overshoot | ✅ done |
 
 ## Conventions for an animated icon file
 
