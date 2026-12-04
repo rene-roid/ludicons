@@ -8,7 +8,7 @@ export interface BatteryFullIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 
 // Full to the brim: the three bars crouch, then a wave of charge surges through them from left to right,
 // each one stretching up against the walls, and a second, bigger wave right after; there is no room left, so
-// the terminal pops out like a cork and the whole battery hops for joy, lands and settles.
+// the terminal sparks and the whole battery hops for joy, lands and settles.
 const css = `
 .la-battery-full__cell { transform-box: view-box; transform-origin: 12px 18px; }
 .la-battery-full__nub { transform-box: fill-box; transform-origin: 0% 50%; }
@@ -30,7 +30,7 @@ const css = `
 }
 @keyframes la-battery-full-pop {
   0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47% { transform: translateX(.8px) scaleY(1.35); animation-timing-function: ease-in-out; }
+  47% { transform: translateX(.8px) scaleY(1.7); animation-timing-function: ease-in-out; }
   55% { transform: translateX(-.3px) scaleY(.9); animation-timing-function: ease-in-out; }
   62%, 100% { transform: none; }
 }

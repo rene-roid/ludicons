@@ -14,9 +14,9 @@ const css = `
 .la-battery-charging__cell { transform-box: view-box; transform-origin: 12px 18px; }
 .la-battery-charging__nub { transform-box: fill-box; transform-origin: center; }
 .la-battery-charging__bolt { transform-box: fill-box; transform-origin: center; }
-.la-battery-charging:hover .la-battery-charging__cell, .la-battery-charging.la-on .la-battery-charging__cell { animation: la-battery-charging-perk 1.4s both; }
-.la-battery-charging:hover .la-battery-charging__nub, .la-battery-charging.la-on .la-battery-charging__nub { animation: la-battery-charging-spark 1.4s both; }
-.la-battery-charging:hover .la-battery-charging__bolt, .la-battery-charging.la-on .la-battery-charging__bolt { animation: la-battery-charging-level 1.4s both; }
+.la-battery-charging:hover .la-battery-charging__cell, .la-battery-charging.la-on .la-battery-charging__cell { animation: la-battery-charging-perk 1.25s both; }
+.la-battery-charging:hover .la-battery-charging__nub, .la-battery-charging.la-on .la-battery-charging__nub { animation: la-battery-charging-spark 1.25s both; }
+.la-battery-charging:hover .la-battery-charging__bolt, .la-battery-charging.la-on .la-battery-charging__bolt { animation: la-battery-charging-level 1.25s both; }
 @keyframes la-battery-charging-level {
   0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.45, 0, .8, .6); }
   26%, 37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

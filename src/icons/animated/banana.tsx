@@ -42,7 +42,7 @@ const css = `
 @keyframes la-banana-shot {
   0%, 12% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   13% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, .6, .5, 1); }
-  25% { opacity: 1; transform: translate(4px, -13px) rotate(28deg); animation-timing-function: linear; }
+  25% { opacity: 1; transform: translate(6px, -12px) rotate(28deg); animation-timing-function: linear; }
   34% { opacity: 0; transform: translate(7px, -24px) rotate(70deg) scale(.85); animation-timing-function: steps(1, end); }
   35%, 100% { opacity: 0; transform: none; }
 }

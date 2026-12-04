@@ -7,7 +7,7 @@ export interface BanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Rubber stamp: the sign crouches, then is yanked up off the page toward you, huge and tilted like a stamp
-// in a fist, hovers a beat, and slams back onto the page at its real size; impact ticks burst off the corners and it rocks
+// in a fist, hovers a beat, and slams back onto the page at its real size; impact ticks burst off its four sides and it rocks
 // on the hit before it settles. Looming over the page is the story, so overflow is visible.
 const css = `
 .la-ban { overflow: visible; }
@@ -28,11 +28,11 @@ const css = `
   80%, 100% { transform: none; }
 }
 @keyframes la-ban-impact {
-  0%, 44% { transform: scale(.86); opacity: 0; animation-timing-function: steps(1, end); }
-  45% { transform: scale(.86); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { transform: scale(1.06); opacity: 1; animation-timing-function: ease-in; }
-  64% { transform: scale(1.1); opacity: 0; }
-  100% { transform: scale(1.1); opacity: 0; }
+  0%, 44% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
+  45% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { transform: scale(1.08); opacity: 1; animation-timing-function: ease-in; }
+  64% { transform: scale(1.12); opacity: 0; }
+  100% { transform: scale(1.12); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-ban .la-ban__stamp, .la-ban .la-ban__fx-ticks { animation: none !important; } }
 `
@@ -57,8 +57,8 @@ export function BanIcon({ size = 24, animate, className, ...props }: BanIconProp
         <circle cx="12" cy="12" r="10" />
         <path d="M4.929 4.929 19.07 19.071" />
       </g>
-      {/* impact ticks off the four corners: only exist for the hit */}
-      <path className="la-ban__fx-ticks" strokeWidth={1.5} d="M20.4 3.6 22.2 1.8M3.6 3.6 1.8 1.8M20.4 20.4 22.2 22.2M3.6 20.4 1.8 22.2" />
+      {/* impact ticks off the four sides: only exist for the hit */}
+      <path className="la-ban__fx-ticks" strokeWidth={1.5} d="M12 -.4v-1.6M12 24.4v1.6M-.4 12h-1.6M24.4 12h1.6" />
     </svg>
   )
 }

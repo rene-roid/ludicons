@@ -83,7 +83,7 @@ export function BathIcon({ size = 24, animate, className, ...props }: BathIconPr
       <path className="la-bath__fx-stream" pathLength={1} strokeWidth={1.6} d="M10.6 6.8c.9.9 1.3 2.2 1.3 3.8" />
       <circle className="la-bath__fx-bubble-0" strokeWidth={1.25} cx="15.4" cy="8.4" r="1.6" />
       <circle className="la-bath__fx-bubble-1" strokeWidth={1.25} cx="19" cy="5.6" r="1.35" />
-      <circle className="la-bath__fx-bubble-2" strokeWidth={1.25} cx="21" cy="9.4" r="1" />
+      <circle className="la-bath__fx-bubble-2" strokeWidth={1.25} cx="21" cy="9.4" r="1.3" />
     </svg>
   )
 }

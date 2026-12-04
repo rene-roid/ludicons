@@ -47,16 +47,16 @@ const css = `
 @keyframes la-battery-medium-try {
   0%, 6% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
   7% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  21% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .52; animation-timing-function: ease-in-out; }
-  25% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .6; animation-timing-function: ease-in-out; }
-  29% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .5; animation-timing-function: ease-in-out; }
-  32% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .55; animation-timing-function: ease-in; }
+  21% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .62; animation-timing-function: ease-in-out; }
+  25% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .7; animation-timing-function: ease-in-out; }
+  29% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .6; animation-timing-function: ease-in-out; }
+  32% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .65; animation-timing-function: ease-in; }
   41% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
   46% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  61% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .14; animation-timing-function: ease-in-out; }
-  64% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .24; animation-timing-function: ease-in-out; }
-  67% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .12; animation-timing-function: ease-in-out; }
-  70% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .3; animation-timing-function: ease-in-out; }
+  64% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .4; animation-timing-function: ease-in-out; }
+  67% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .28; animation-timing-function: ease-in-out; }
+  70% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .36; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   78% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
   79%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
 }
