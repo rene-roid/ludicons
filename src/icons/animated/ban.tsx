@@ -6,32 +6,35 @@ export interface BanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// "Not allowed": the bar is hauled up to stand upright in the ring, held there trembling, then slammed
-// down across it; it bounces on its pivot and the ring shudders along the bar.
+// Rubber stamp: the sign crouches, then is yanked up off the page toward you, huge and tilted like a stamp
+// in a fist, hovers a beat, and slams back onto the page at its real size; impact ticks burst off the corners and it rocks
+// on the hit before it settles. Looming over the page is the story, so overflow is visible.
 const css = `
-.la-ban .la-ban__ring, .la-ban .la-ban__bar { transform-box: view-box; transform-origin: 12px 12px; }
-.la-ban:hover .la-ban__ring, .la-ban.la-on .la-ban__ring { animation: la-ban-shudder 1s both; }
-.la-ban:hover .la-ban__bar, .la-ban.la-on .la-ban__bar { animation: la-ban-slam 1s both; }
-@keyframes la-ban-slam {
+.la-ban { overflow: visible; }
+.la-ban .la-ban__stamp, .la-ban .la-ban__fx-ticks { transform-box: view-box; transform-origin: 12px 12px; }
+.la-ban .la-ban__fx-ticks { opacity: 0; }
+.la-ban:hover .la-ban__stamp, .la-ban.la-on .la-ban__stamp { animation: la-ban-stamp 1.1s both; }
+.la-ban:hover .la-ban__fx-ticks, .la-ban.la-on .la-ban__fx-ticks { animation: la-ban-impact 1.1s both; }
+@keyframes la-ban-stamp {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  22% { transform: rotate(48deg); animation-timing-function: ease-in-out; }
-  26% { transform: rotate(45deg); animation-timing-function: ease-in-out; }
-  29% { transform: rotate(49deg); animation-timing-function: ease-in-out; }
-  31% { transform: rotate(47deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  38% { transform: rotate(-10deg); animation-timing-function: ease-out; }
-  46% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
-  54% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  62% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  70%, 100% { transform: none; }
+  10% { transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { transform: scale(1.75) rotate(-20deg); animation-timing-function: ease-in-out; }
+  30% { transform: scale(1.68) rotate(-17deg); animation-timing-function: ease-in-out; }
+  36% { transform: scale(1.75) rotate(-21deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45% { transform: scale(.9) rotate(2deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54% { transform: scale(1.05) rotate(-3deg); animation-timing-function: ease-in-out; }
+  63% { transform: scale(.98) rotate(1.5deg); animation-timing-function: ease-in-out; }
+  72% { transform: scale(1.01) rotate(-.5deg); animation-timing-function: ease-in-out; }
+  80%, 100% { transform: none; }
 }
-@keyframes la-ban-shudder {
-  0%, 37% { transform: none; animation-timing-function: ease-out; }
-  41% { transform: rotate(45deg) scale(1.08, .91) rotate(-45deg); animation-timing-function: ease-in-out; }
-  49% { transform: rotate(45deg) scale(1, 1.04) rotate(-45deg); animation-timing-function: ease-in-out; }
-  57% { transform: rotate(45deg) scale(1.03, .98) rotate(-45deg); animation-timing-function: ease-in-out; }
-  65%, 100% { transform: none; }
+@keyframes la-ban-impact {
+  0%, 44% { transform: scale(.86); opacity: 0; animation-timing-function: steps(1, end); }
+  45% { transform: scale(.86); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { transform: scale(1.06); opacity: 1; animation-timing-function: ease-in; }
+  64% { transform: scale(1.1); opacity: 0; }
+  100% { transform: scale(1.1); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-ban .la-ban__ring, .la-ban .la-ban__bar { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-ban .la-ban__stamp, .la-ban .la-ban__fx-ticks { animation: none !important; } }
 `
 
 export function BanIcon({ size = 24, animate, className, ...props }: BanIconProps) {
@@ -50,8 +53,12 @@ export function BanIcon({ size = 24, animate, className, ...props }: BanIconProp
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-ban__ring" cx="12" cy="12" r="10" />
-      <path className="la-ban__bar" d="M4.929 4.929 19.07 19.071" />
+      <g className="la-ban__stamp">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M4.929 4.929 19.07 19.071" />
+      </g>
+      {/* impact ticks off the four corners: only exist for the hit */}
+      <path className="la-ban__fx-ticks" strokeWidth={1.5} d="M20.4 3.6 22.2 1.8M3.6 3.6 1.8 1.8M20.4 20.4 22.2 22.2M3.6 20.4 1.8 22.2" />
     </svg>
   )
 }

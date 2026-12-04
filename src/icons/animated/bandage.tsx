@@ -6,21 +6,28 @@ export interface BandageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Patched up: the plaster's right end is peeled up off the skin (hinged at the left pad, foreshortened as it
-// lifts), then slapped back down and pressed flat a beat, then springs back and settles stuck.
+// Putting on a plaster: it is peeled up by its right end and lifted clear of the skin, held there at a tilt
+// while it is lined up, then lowered: the left end sticks first, the rest is smoothed down onto the skin with a
+// slap, and a thumb presses it flat twice so it stays stuck. Held above the skin is the story, so overflow is
+// visible.
 const css = `
+.la-bandage { overflow: visible; }
 .la-bandage .la-bandage__strip { transform-box: view-box; transform-origin: 4px 12px; }
-.la-bandage:hover .la-bandage__strip, .la-bandage.la-on .la-bandage__strip { animation: la-bandage-slap 1s both; }
-@keyframes la-bandage-slap {
+.la-bandage:hover .la-bandage__strip, .la-bandage.la-on .la-bandage__strip { animation: la-bandage-place 1.2s both; }
+@keyframes la-bandage-place {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  22% { transform: rotate(-6deg) scaleX(.96); animation-timing-function: ease-in-out; }
-  32%, 38% { transform: rotate(-10deg) scaleX(.92); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: rotate(1.5deg) scale(1.01, .84); animation-timing-function: ease-in-out; }
-  54% { transform: scale(1.01, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62% { transform: scale(1, 1.07); animation-timing-function: ease-in-out; }
-  70% { transform: scale(1, .97); animation-timing-function: ease-in-out; }
-  78% { transform: scale(1, 1.01); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: none; }
+  12% { transform: rotate(-11deg) scaleX(.95); animation-timing-function: ease-in-out; }
+  24% { transform: translate(.5px, -3.5px) rotate(-13deg) scaleX(.97); animation-timing-function: ease-in-out; }
+  31% { transform: translate(-.5px, -3px) rotate(-15deg); animation-timing-function: ease-in-out; }
+  37% { transform: translate(0, -3.5px) rotate(-13deg); animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  46% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  54% { transform: rotate(1deg) scale(1.01, .9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61% { transform: scale(1, 1.03); animation-timing-function: ease-in-out; }
+  67% { transform: scale(1.015, .9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  74% { transform: scale(1, 1.03); animation-timing-function: ease-in-out; }
+  80% { transform: scale(1.01, .93); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88% { transform: scale(1, 1.01); animation-timing-function: ease-in-out; }
+  94%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bandage .la-bandage__strip { animation: none !important; } }
 `

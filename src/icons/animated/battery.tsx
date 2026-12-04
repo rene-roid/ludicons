@@ -6,35 +6,35 @@ export interface BatteryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Dead battery: it is shaken hard to squeeze out the last of its charge, a bar sputters on, holds for a
-// moment, then drains away to nothing, and the battery slumps.
+// Dead battery: it is shaken hard to squeeze out the last of its charge, a bar sputters on for a blink and
+// dies, and the battery faints: it keels over and drops with a thud, lies there a beat, then picks itself up.
 const css = `
 .la-battery__cell { transform-box: view-box; transform-origin: 12px 12px; }
 .la-battery__fx-bar { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
-.la-battery:hover .la-battery__cell, .la-battery.la-on .la-battery__cell { animation: la-battery-shake 1.15s ease-in-out both; }
-.la-battery:hover .la-battery__fx-bar, .la-battery.la-on .la-battery__fx-bar { animation: la-battery-flicker 1.15s both; }
-@keyframes la-battery-shake {
-  0% { transform: none; }
-  6% { transform: rotate(-9deg); }
-  12% { transform: rotate(9deg); }
-  18% { transform: rotate(-9deg); }
-  24% { transform: rotate(8deg); }
-  30% { transform: rotate(-6deg); }
-  36% { transform: rotate(3deg); }
-  42%, 76% { transform: none; }
-  84% { transform: translateY(1.2px) scale(1.02, .88); }
-  92% { transform: translateY(-.2px) scale(1, 1.01); }
+.la-battery:hover .la-battery__cell, .la-battery.la-on .la-battery__cell { animation: la-battery-faint 1.3s both; }
+.la-battery:hover .la-battery__fx-bar, .la-battery.la-on .la-battery__fx-bar { animation: la-battery-flicker 1.3s both; }
+@keyframes la-battery-faint {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  5% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
+  10% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+  15% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
+  20% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
+  25% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
+  30%, 52% { transform: none; animation-timing-function: ease-in-out; }
+  58% { transform: translateY(-.8px) rotate(3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  66% { transform: translateY(3.2px) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70% { transform: translateY(2.4px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  74%, 82% { transform: translateY(3px) rotate(-6deg); animation-timing-function: ease-in-out; }
+  93% { transform: translateY(-.3px) rotate(.6deg); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
 @keyframes la-battery-flicker {
-  0%, 42% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(.6); animation-timing-function: steps(1, end); }
-  44% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(.6); animation-timing-function: steps(1, end); }
-  48% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(.6); animation-timing-function: steps(1, end); }
-  51% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(1.12); animation-timing-function: ease-in-out; }
-  63%, 67% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
-  78% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; transform: none; animation-timing-function: steps(1, end); }
-  79%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; transform: none; }
+  0%, 31% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  36% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  39% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  50% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
+  51%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-battery .la-battery__cell, .la-battery .la-battery__fx-bar { animation: none !important; } }
 `

@@ -6,8 +6,9 @@ export interface BathIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Running a bath: the tap coughs and splutters, then pours a stream of drops into the tub, which settles
-// under the weight of the water, and big bubbles foam up over the rim one after another, swell and pop.
+// Running a bath: the tap coughs and splutters, then pours one steady stream into the tub (it runs out from
+// the top when the tap shuts off); the tub settles under the weight of the water, and big bubbles foam up over
+// the rim one after another, swell and pop.
 const css = `
 .la-bath__tub { transform-box: view-box; transform-origin: 12px 21px; }
 .la-bath__spout { transform-box: fill-box; transform-origin: center; }
@@ -15,7 +16,7 @@ const css = `
 .la-bath__fx-bubble-0, .la-bath__fx-bubble-1, .la-bath__fx-bubble-2 { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
 .la-bath:hover .la-bath__tub, .la-bath.la-on .la-bath__tub { animation: la-bath-fill 1.15s ease-in-out both; }
 .la-bath:hover .la-bath__spout, .la-bath.la-on .la-bath__spout { animation: la-bath-cough 1.15s ease-in-out both; }
-.la-bath:hover .la-bath__fx-stream, .la-bath.la-on .la-bath__fx-stream { animation: la-bath-pour 1.15s linear both; }
+.la-bath:hover .la-bath__fx-stream, .la-bath.la-on .la-bath__fx-stream { animation: la-bath-pour 1.15s both; }
 .la-bath:hover .la-bath__fx-bubble-0, .la-bath.la-on .la-bath__fx-bubble-0 { animation: la-bath-foam .6s 0.3s both; }
 .la-bath:hover .la-bath__fx-bubble-1, .la-bath.la-on .la-bath__fx-bubble-1 { animation: la-bath-foam .6s 0.4s both; }
 .la-bath:hover .la-bath__fx-bubble-2, .la-bath.la-on .la-bath__fx-bubble-2 { animation: la-bath-foam .6s 0.5s both; }
@@ -36,10 +37,12 @@ const css = `
   24%, 100% { transform: none; }
 }
 @keyframes la-bath-pour {
-  0%, 9% { opacity: 0; stroke-dasharray: .1 .34; stroke-dashoffset: 0; }
-  12% { opacity: 1; }
-  62% { opacity: 1; }
-  70%, 100% { opacity: 0; stroke-dasharray: .1 .34; stroke-dashoffset: -1.76; }
+  0%, 9% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
+  10% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  20% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: linear; }
+  60% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  70% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; animation-timing-function: steps(1, end); }
+  71%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; }
 }
 @keyframes la-bath-foam {
   0% { opacity: 0; transform: translateY(2.4px) scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
