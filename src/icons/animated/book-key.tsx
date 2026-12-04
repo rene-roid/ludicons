@@ -6,24 +6,23 @@ export interface BookKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Opened (shared by the closed books): the book pulls back to make room while its front cover swings all the way
-// over the spine to the left, like book-open's page turn, showing the first page; then the cover swings back,
-// the book comes forward again and the cover slams shut with a jolt. The cover is a stand-in for the parts of
-// Lucide's outline that belong to it; a mask moving with it uncovers the page's lines.
+// Opened (shared by the closed books): the book pulls back to make room while its front half, page edges and all,
+// swings over the spine to the left like book-open's page turn, so it lies open on two thick halves; then the
+// front half swings back, the book comes forward again and it slams shut with a jolt. The swinging half is a
+// stand-in copy of Lucide's outline; a mask moving with it uncovers the page underneath.
 // Unlocked: the key is pushed in and jiggled, then turned hard with a click and springs back; the book opens, and
 // the cover slams shut again.
 const css = `
 .la-book-key__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-key__book { transform-box: view-box; transform-origin: 4px 12px; }
 .la-book-key__cover { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-key__fx-lid, .la-book-key__fx-foot { opacity: 0; }
+.la-book-key__fx-lid { opacity: 0; }
 .la-book-key__fx-fill { opacity: 0; }
 .la-book-key__key { transform-box: view-box; transform-origin: 17px 3px; }
 .la-book-key:hover .la-book-key__body, .la-book-key.la-on .la-book-key__body { animation: la-book-key-jolt 1.15s both; }
 .la-book-key:hover .la-book-key__book, .la-book-key.la-on .la-book-key__book { animation: la-book-key-zoom 1.15s both; }
 .la-book-key:hover .la-book-key__cover, .la-book-key.la-on .la-book-key__cover { animation: la-book-key-swing 1.15s both; }
 .la-book-key:hover .la-book-key__fx-lid, .la-book-key.la-on .la-book-key__fx-lid { animation: la-book-key-lid 1.15s linear both; }
-.la-book-key:hover .la-book-key__fx-foot, .la-book-key.la-on .la-book-key__fx-foot { animation: la-book-key-foot 1.15s linear both; }
 .la-book-key:hover .la-book-key__fx-fill, .la-book-key.la-on .la-book-key__fx-fill { animation: la-book-key-fill 1.15s linear both; }
 .la-book-key:hover .la-book-key__key, .la-book-key.la-on .la-book-key__key { animation: la-book-key-turn 1.15s both; }
 @keyframes la-book-key-zoom {
@@ -50,11 +49,6 @@ const css = `
   25.84%, 83.48% { opacity: 1; }
   83.58%, 100% { opacity: 0; }
 }
-@keyframes la-book-key-foot {
-  0%, 34.78% { opacity: 0; }
-  34.88%, 73.04% { opacity: 1; }
-  73.14%, 100% { opacity: 0; }
-}
 @keyframes la-book-key-jolt {
   0%, 0% { transform: none; }
   75.48% { transform: none; animation-timing-function: ease-out; }
@@ -79,7 +73,7 @@ const css = `
   42.61% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
   48.7%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-key .la-book-key__body, .la-book-key .la-book-key__book, .la-book-key .la-book-key__cover, .la-book-key .la-book-key__fx-lid, .la-book-key .la-book-key__fx-foot, .la-book-key .la-book-key__fx-fill, .la-book-key .la-book-key__key { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-key .la-book-key__body, .la-book-key .la-book-key__book, .la-book-key .la-book-key__cover, .la-book-key .la-book-key__fx-lid, .la-book-key .la-book-key__fx-fill, .la-book-key .la-book-key__key { animation: none !important; } }
 `
 
 export function BookKeyIcon({ size = 24, animate, className, ...props }: BookKeyIconProps) {
@@ -107,8 +101,7 @@ export function BookKeyIcon({ size = 24, animate, className, ...props }: BookKey
           <circle cx="17" cy="10" r="2" />
           </g>
           <g className="la-book-key__cover">
-            <path className="la-book-key__fx-lid" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H13M20 15.2V17H6.5" />
-            <path className="la-book-key__fx-foot" d="M6.5 17H4" />
+            <path className="la-book-key__fx-lid" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H13M20 15.2V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
             <path className="la-book-key__fx-fill" d="M13 2H19a1 1 0 0 1 1 1V15.2" />
           </g>
         </g>

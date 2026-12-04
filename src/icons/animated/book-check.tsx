@@ -6,24 +6,23 @@ export interface BookCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Opened (shared by the closed books): the book pulls back to make room while its front cover swings all the way
-// over the spine to the left, like book-open's page turn, showing the first page; then the cover swings back,
-// the book comes forward again and the cover slams shut with a jolt. The cover is a stand-in for the parts of
-// Lucide's outline that belong to it; a mask moving with it uncovers the page's lines.
+// Opened (shared by the closed books): the book pulls back to make room while its front half, page edges and all,
+// swings over the spine to the left like book-open's page turn, so it lies open on two thick halves; then the
+// front half swings back, the book comes forward again and it slams shut with a jolt. The swinging half is a
+// stand-in copy of Lucide's outline; a mask moving with it uncovers the page underneath.
 // Read to the end: the check sits on the first page and is covered by the cover as it swings back; after the slam
 // it is ticked on the cover, with a pop.
 const css = `
 .la-book-check__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-check__book { transform-box: view-box; transform-origin: 4px 12px; }
 .la-book-check__cover { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-check__fx-lid, .la-book-check__fx-foot { opacity: 0; }
+.la-book-check__fx-lid { opacity: 0; }
 .la-book-check__fx-wipe { transform-box: view-box; transform-origin: 4px 12px; opacity: 0; }
 .la-book-check__tick { transform-box: fill-box; transform-origin: center; }
 .la-book-check:hover .la-book-check__body, .la-book-check.la-on .la-book-check__body { animation: la-book-check-jolt 1.2s both; }
 .la-book-check:hover .la-book-check__book, .la-book-check.la-on .la-book-check__book { animation: la-book-check-zoom 1.2s both; }
 .la-book-check:hover .la-book-check__cover, .la-book-check.la-on .la-book-check__cover { animation: la-book-check-swing 1.2s both; }
 .la-book-check:hover .la-book-check__fx-lid, .la-book-check.la-on .la-book-check__fx-lid { animation: la-book-check-lid 1.2s linear both; }
-.la-book-check:hover .la-book-check__fx-foot, .la-book-check.la-on .la-book-check__fx-foot { animation: la-book-check-foot 1.2s linear both; }
 .la-book-check:hover .la-book-check__fx-wipe, .la-book-check.la-on .la-book-check__fx-wipe { animation: la-book-check-wipe 1.2s both; }
 .la-book-check:hover .la-book-check__check, .la-book-check.la-on .la-book-check__check { animation: la-book-check-tick 1.2s both; }
 .la-book-check:hover .la-book-check__tick, .la-book-check.la-on .la-book-check__tick { animation: la-book-check-pop 1.2s both; }
@@ -51,11 +50,6 @@ const css = `
   1.52%, 60.17% { opacity: 1; }
   60.27%, 100% { opacity: 0; }
 }
-@keyframes la-book-check-foot {
-  0%, 10.67% { opacity: 0; }
-  10.77%, 49.58% { opacity: 1; }
-  49.68%, 100% { opacity: 0; }
-}
 @keyframes la-book-check-jolt {
   0%, 0% { transform: none; }
   52.08% { transform: none; animation-timing-function: ease-out; }
@@ -80,7 +74,7 @@ const css = `
   85.75% { transform: scale(.94) rotate(2deg); animation-timing-function: ease-in-out; }
   91.58%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-check .la-book-check__body, .la-book-check .la-book-check__book, .la-book-check .la-book-check__cover, .la-book-check .la-book-check__fx-lid, .la-book-check .la-book-check__fx-foot, .la-book-check .la-book-check__fx-wipe, .la-book-check .la-book-check__check, .la-book-check .la-book-check__tick { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-check .la-book-check__body, .la-book-check .la-book-check__book, .la-book-check .la-book-check__cover, .la-book-check .la-book-check__fx-lid, .la-book-check .la-book-check__fx-wipe, .la-book-check .la-book-check__check, .la-book-check .la-book-check__tick { animation: none !important; } }
 `
 
 export function BookCheckIcon({ size = 24, animate, className, ...props }: BookCheckIconProps) {
@@ -117,8 +111,7 @@ export function BookCheckIcon({ size = 24, animate, className, ...props }: BookC
             </g>
           </g>
           <g className="la-book-check__cover">
-            <path className="la-book-check__fx-lid" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v14H6.5" />
-            <path className="la-book-check__fx-foot" d="M6.5 17H4" />
+            <path className="la-book-check__fx-lid" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
           </g>
         </g>
       </g>

@@ -6,24 +6,23 @@ export interface BookHeadphonesIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Opened (shared by the closed books): the book pulls back to make room while its front cover swings all the way
-// over the spine to the left, like book-open's page turn, showing the first page; then the cover swings back,
-// the book comes forward again and the cover slams shut with a jolt. The cover is a stand-in for the parts of
-// Lucide's outline that belong to it; a mask moving with it uncovers the page's lines.
+// Opened (shared by the closed books): the book pulls back to make room while its front half, page edges and all,
+// swings over the spine to the left like book-open's page turn, so it lies open on two thick halves; then the
+// front half swings back, the book comes forward again and it slams shut with a jolt. The swinging half is a
+// stand-in copy of Lucide's outline; a mask moving with it uncovers the page underneath.
 // Listening: after the slam the music starts and the headphones nod to the beat, tipping one way and the other
 // with a dip on each beat while the ear cups thump.
 const css = `
 .la-book-headphones__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-headphones__book { transform-box: view-box; transform-origin: 4px 12px; }
 .la-book-headphones__cover { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-headphones__fx-lid, .la-book-headphones__fx-foot { opacity: 0; }
+.la-book-headphones__fx-lid { opacity: 0; }
 .la-book-headphones__phones { transform-box: view-box; transform-origin: 12px 12px; }
 .la-book-headphones__cup { transform-box: fill-box; transform-origin: center; }
 .la-book-headphones:hover .la-book-headphones__body, .la-book-headphones.la-on .la-book-headphones__body { animation: la-book-headphones-jolt 1.2s both; }
 .la-book-headphones:hover .la-book-headphones__book, .la-book-headphones.la-on .la-book-headphones__book { animation: la-book-headphones-zoom 1.2s both; }
 .la-book-headphones:hover .la-book-headphones__cover, .la-book-headphones.la-on .la-book-headphones__cover { animation: la-book-headphones-swing 1.2s both; }
 .la-book-headphones:hover .la-book-headphones__fx-lid, .la-book-headphones.la-on .la-book-headphones__fx-lid { animation: la-book-headphones-lid 1.2s linear both; }
-.la-book-headphones:hover .la-book-headphones__fx-foot, .la-book-headphones.la-on .la-book-headphones__fx-foot { animation: la-book-headphones-foot 1.2s linear both; }
 .la-book-headphones:hover .la-book-headphones__phones, .la-book-headphones.la-on .la-book-headphones__phones { animation: la-book-headphones-bob 1.2s both; }
 .la-book-headphones:hover .la-book-headphones__cup, .la-book-headphones.la-on .la-book-headphones__cup { animation: la-book-headphones-thump 1.2s both; }
 @keyframes la-book-headphones-zoom {
@@ -50,11 +49,6 @@ const css = `
   1.52%, 60.17% { opacity: 1; }
   60.27%, 100% { opacity: 0; }
 }
-@keyframes la-book-headphones-foot {
-  0%, 10.67% { opacity: 0; }
-  10.77%, 49.58% { opacity: 1; }
-  49.68%, 100% { opacity: 0; }
-}
 @keyframes la-book-headphones-jolt {
   0%, 0% { transform: none; }
   52.08% { transform: none; animation-timing-function: ease-out; }
@@ -78,7 +72,7 @@ const css = `
   79.92% { transform: scale(1.18); animation-timing-function: ease-out; }
   88.25%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-headphones .la-book-headphones__body, .la-book-headphones .la-book-headphones__book, .la-book-headphones .la-book-headphones__cover, .la-book-headphones .la-book-headphones__fx-lid, .la-book-headphones .la-book-headphones__fx-foot, .la-book-headphones .la-book-headphones__phones, .la-book-headphones .la-book-headphones__cup { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-headphones .la-book-headphones__body, .la-book-headphones .la-book-headphones__book, .la-book-headphones .la-book-headphones__cover, .la-book-headphones .la-book-headphones__fx-lid, .la-book-headphones .la-book-headphones__phones, .la-book-headphones .la-book-headphones__cup { animation: none !important; } }
 `
 
 export function BookHeadphonesIcon({ size = 24, animate, className, ...props }: BookHeadphonesIconProps) {
@@ -106,8 +100,7 @@ export function BookHeadphonesIcon({ size = 24, animate, className, ...props }: 
           <circle className="la-book-headphones__cup" cx="9" cy="12" r="1" />
           </g>
           <g className="la-book-headphones__cover">
-            <path className="la-book-headphones__fx-lid" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v14H6.5" />
-            <path className="la-book-headphones__fx-foot" d="M6.5 17H4" />
+            <path className="la-book-headphones__fx-lid" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
           </g>
         </g>
       </g>

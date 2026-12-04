@@ -6,24 +6,23 @@ export interface BookExclamationPointIconProps extends Omit<SVGProps<SVGSVGEleme
   animate?: boolean
 }
 
-// Opened (shared by the closed books): the book pulls back to make room while its front cover swings all the way
-// over the spine to the left, like book-open's page turn, showing the first page; then the cover swings back,
-// the book comes forward again and the cover slams shut with a jolt. The cover is a stand-in for the parts of
-// Lucide's outline that belong to it; a mask moving with it uncovers the page's lines.
+// Opened (shared by the closed books): the book pulls back to make room while its front half, page edges and all,
+// swings over the spine to the left like book-open's page turn, so it lies open on two thick halves; then the
+// front half swings back, the book comes forward again and it slams shut with a jolt. The swinging half is a
+// stand-in copy of Lucide's outline; a mask moving with it uncovers the page underneath.
 // Alarm: right after the slam the ! crouches and leaps up stretched, then slams back down with a squash that
 // bounces the dot.
 const css = `
 .la-book-exclamation-point__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-exclamation-point__book { transform-box: view-box; transform-origin: 4px 12px; }
 .la-book-exclamation-point__cover { transform-box: view-box; transform-origin: 4px 12px; }
-.la-book-exclamation-point__fx-lid, .la-book-exclamation-point__fx-foot { opacity: 0; }
+.la-book-exclamation-point__fx-lid { opacity: 0; }
 .la-book-exclamation-point__stem { transform-box: view-box; transform-origin: 12px 9px; }
 .la-book-exclamation-point__dot { transform-box: fill-box; transform-origin: center; }
 .la-book-exclamation-point:hover .la-book-exclamation-point__body, .la-book-exclamation-point.la-on .la-book-exclamation-point__body { animation: la-book-exclamation-point-jolt 1.2s both; }
 .la-book-exclamation-point:hover .la-book-exclamation-point__book, .la-book-exclamation-point.la-on .la-book-exclamation-point__book { animation: la-book-exclamation-point-zoom 1.2s both; }
 .la-book-exclamation-point:hover .la-book-exclamation-point__cover, .la-book-exclamation-point.la-on .la-book-exclamation-point__cover { animation: la-book-exclamation-point-swing 1.2s both; }
 .la-book-exclamation-point:hover .la-book-exclamation-point__fx-lid, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-lid { animation: la-book-exclamation-point-lid 1.2s linear both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__fx-foot, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-foot { animation: la-book-exclamation-point-foot 1.2s linear both; }
 .la-book-exclamation-point:hover .la-book-exclamation-point__stem, .la-book-exclamation-point.la-on .la-book-exclamation-point__stem { animation: la-book-exclamation-point-leap 1.2s both; }
 .la-book-exclamation-point:hover .la-book-exclamation-point__dot, .la-book-exclamation-point.la-on .la-book-exclamation-point__dot { animation: la-book-exclamation-point-hop 1.2s both; }
 @keyframes la-book-exclamation-point-zoom {
@@ -50,11 +49,6 @@ const css = `
   1.52%, 60.17% { opacity: 1; }
   60.27%, 100% { opacity: 0; }
 }
-@keyframes la-book-exclamation-point-foot {
-  0%, 10.67% { opacity: 0; }
-  10.77%, 49.58% { opacity: 1; }
-  49.68%, 100% { opacity: 0; }
-}
 @keyframes la-book-exclamation-point-jolt {
   0%, 0% { transform: none; }
   52.08% { transform: none; animation-timing-function: ease-out; }
@@ -79,7 +73,7 @@ const css = `
   89.92% { transform: translateY(-.4px); animation-timing-function: ease-in; }
   93.25%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-exclamation-point .la-book-exclamation-point__body, .la-book-exclamation-point .la-book-exclamation-point__book, .la-book-exclamation-point .la-book-exclamation-point__cover, .la-book-exclamation-point .la-book-exclamation-point__fx-lid, .la-book-exclamation-point .la-book-exclamation-point__fx-foot, .la-book-exclamation-point .la-book-exclamation-point__stem, .la-book-exclamation-point .la-book-exclamation-point__dot { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-exclamation-point .la-book-exclamation-point__body, .la-book-exclamation-point .la-book-exclamation-point__book, .la-book-exclamation-point .la-book-exclamation-point__cover, .la-book-exclamation-point .la-book-exclamation-point__fx-lid, .la-book-exclamation-point .la-book-exclamation-point__stem, .la-book-exclamation-point .la-book-exclamation-point__dot { animation: none !important; } }
 `
 
 export function BookExclamationPointIcon({ size = 24, animate, className, ...props }: BookExclamationPointIconProps) {
@@ -104,8 +98,7 @@ export function BookExclamationPointIcon({ size = 24, animate, className, ...pro
           <path className="la-book-exclamation-point__stem" d="M12 6v3" />
           <path className="la-book-exclamation-point__dot" d="M12 13h.01" />
           <g className="la-book-exclamation-point__cover">
-            <path className="la-book-exclamation-point__fx-lid" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v14H6.5" />
-            <path className="la-book-exclamation-point__fx-foot" d="M6.5 17H4" />
+            <path className="la-book-exclamation-point__fx-lid" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
           </g>
         </g>
       </g>
