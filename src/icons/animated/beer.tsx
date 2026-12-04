@@ -12,12 +12,12 @@ const css = `
 .la-beer .la-beer__mug { transform-box: view-box; transform-origin: 11px 13px; }
 .la-beer .la-beer__foam { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-beer .la-beer__fx-spark { opacity: 0; }
-.la-beer:hover .la-beer__mug, .la-beer.la-on .la-beer__mug { animation: la-beer-clink 1s both; }
-.la-beer:hover .la-beer__foam, .la-beer.la-on .la-beer__foam { animation: la-beer-slop 1s both; }
-.la-beer:hover .la-beer__fx-spark, .la-beer.la-on .la-beer__fx-spark { animation: la-beer-spark 1s ease-out both; }
+.la-beer:hover .la-beer__mug, .la-beer.la-on .la-beer__mug { animation: la-beer-clink .9s both; }
+.la-beer:hover .la-beer__foam, .la-beer.la-on .la-beer__foam { animation: la-beer-slop .9s both; }
+.la-beer:hover .la-beer__fx-spark, .la-beer.la-on .la-beer__fx-spark { animation: la-beer-spark .9s ease-out both; }
 @keyframes la-beer-clink {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  24% { transform: translateX(.6px) rotate(10deg) scale(.95); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  24% { transform: translateX(.6px) rotate(16deg) scale(.92); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   36% { transform: translateX(-1px) rotate(-14deg) scale(.9); animation-timing-function: ease-out; }
   45% { transform: translateX(-.4px) rotate(-4deg) scale(.93); animation-timing-function: ease-in-out; }
   57% { transform: rotate(4deg) scale(.97); animation-timing-function: ease-in-out; }
@@ -27,8 +27,9 @@ const css = `
 }
 @keyframes la-beer-slop {
   0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47% { transform: translate(-.9px, -2.1px) rotate(-8deg) scale(1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  58% { transform: translate(.3px, .3px) scale(1.1, .75); animation-timing-function: ease-out; }
+  44% { transform: translate(-.8px, -1.4px) rotate(-10deg); animation-timing-function: ease-in-out; }
+  52% { transform: translate(-.9px, -1.5px) rotate(-11deg) scale(1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60% { transform: translate(.3px, .3px) scale(1.12, .74); animation-timing-function: ease-out; }
   68% { transform: translateY(-.7px) scale(.95, 1.07); animation-timing-function: ease-in-out; }
   78% { transform: scale(1.02, .97); animation-timing-function: ease-in-out; }
   88%, 100% { transform: none; }
@@ -36,8 +37,9 @@ const css = `
 @keyframes la-beer-spark {
   0%, 35% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   37% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .5; }
-  46% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  60%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  44% { opacity: 1; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-out; }
+  51% { opacity: 1; transform: translateX(-.7px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  51.5%, 100% { opacity: 0; transform: translateX(-.7px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-beer .la-beer__mug, .la-beer .la-beer__foam, .la-beer .la-beer__fx-spark { animation: none !important; } }
 `

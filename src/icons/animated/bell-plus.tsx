@@ -6,83 +6,85 @@ export interface BellPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// A reminder is added: the plus is twisted out to a point and screwed back in, spinning, and lands with a clunk that sets the bell ringing: it swings hard from the top of its dome, the clapper strikes the side at every turn and the bell shivers with each blow until it hangs still.
+// A reminder is added: the plus is pressed in like a button and springs back out, and the press sets the bell ringing: it swings hard from the top of its dome, the trailing clapper whacks the side at every turn and the bell shivers with each blow until it hangs still.
 const css = `
 .la-bell-plus .la-bell-plus__swing, .la-bell-plus .la-bell-plus__shiver { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-plus .la-bell-plus__clapper { transform-box: view-box; transform-origin: 12px 5px; }
-.la-bell-plus:hover .la-bell-plus__swing, .la-bell-plus.la-on .la-bell-plus__swing { animation: la-bell-plus-swing 1.2s both; }
-.la-bell-plus:hover .la-bell-plus__shiver, .la-bell-plus.la-on .la-bell-plus__shiver { animation: la-bell-plus-shiver 1.2s linear both; }
-.la-bell-plus:hover .la-bell-plus__clapper, .la-bell-plus.la-on .la-bell-plus__clapper { animation: la-bell-plus-clapper 1.2s linear both; }
+.la-bell-plus:hover .la-bell-plus__swing, .la-bell-plus.la-on .la-bell-plus__swing { animation: la-bell-plus-swing 1.15s both; }
+.la-bell-plus:hover .la-bell-plus__shiver, .la-bell-plus.la-on .la-bell-plus__shiver { animation: la-bell-plus-shiver 1.15s linear both; }
+.la-bell-plus:hover .la-bell-plus__clapper, .la-bell-plus.la-on .la-bell-plus__clapper { animation: la-bell-plus-clapper 1.15s linear both; }
 .la-bell-plus .la-bell-plus__plus { transform-box: fill-box; transform-origin: center; }
-.la-bell-plus:hover .la-bell-plus__plus, .la-bell-plus.la-on .la-bell-plus__plus { animation: la-bell-plus-plus 1.2s both; }
+.la-bell-plus:hover .la-bell-plus__plus, .la-bell-plus.la-on .la-bell-plus__plus { animation: la-bell-plus-plus 1.15s both; }
 @keyframes la-bell-plus-plus {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  7.5% { transform: rotate(60deg) scale(0); animation-timing-function: steps(1, end); }
-  8.33% { transform: rotate(-120deg) scale(0); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  25% { transform: rotate(12deg) scale(1.2); animation-timing-function: ease-in-out; }
-  31.67% { transform: rotate(-4deg) scale(.92); animation-timing-function: ease-in-out; }
-  37.5%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  7.83% { transform: scale(1.12); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  13.91%, 20% { transform: translate(-.8px, .8px) scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  29.57% { transform: scale(1.16); animation-timing-function: ease-in-out; }
+  36.52% { transform: scale(.94); animation-timing-function: ease-in-out; }
+  42.61%, 100% { transform: none; }
 }
 @keyframes la-bell-plus-swing {
-  0%, 26.67% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  42.5% { transform: rotate(-9.5deg); animation-timing-function: ease-in-out; }
-  51.67% { transform: rotate(9.5deg); animation-timing-function: ease-in-out; }
-  61.67% { transform: rotate(-7.5deg); animation-timing-function: ease-in-out; }
-  70.83% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  79.17% { transform: rotate(-2.8deg); animation-timing-function: ease-in-out; }
-  86.67% { transform: rotate(1.1deg); animation-timing-function: ease-in-out; }
-  93.33%, 100% { transform: none; }
+  0%, 21.74% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  39.13% { transform: rotate(-9.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  49.57% { transform: rotate(9.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  60% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  70.43% { transform: rotate(4.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  80% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  87.83%, 100% { transform: none; }
 }
 @keyframes la-bell-plus-shiver {
   0% { transform: none; }
-  51.67% { transform: none; }
-  53.5% { transform: rotate(2.4deg); }
-  55.33% { transform: rotate(-1.8deg); }
-  57.17% { transform: rotate(1.2deg); }
-  59% { transform: rotate(-0.72deg); }
-  60.83% { transform: none; }
-  61.67% { transform: none; }
-  63.5% { transform: rotate(2deg); }
-  65.33% { transform: rotate(-1.5deg); }
-  67.17% { transform: rotate(1deg); }
-  69% { transform: rotate(-0.6deg); }
-  70.83% { transform: none; }
-  70.83% { transform: none; }
-  72.67% { transform: rotate(1.3deg); }
-  74.5% { transform: rotate(-0.98deg); }
-  76.33% { transform: rotate(0.65deg); }
-  78.17% { transform: rotate(-0.39deg); }
+  49.57% { transform: none; }
+  51.48% { transform: rotate(2.4deg); }
+  53.39% { transform: rotate(-1.8deg); }
+  55.3% { transform: rotate(1.2deg); }
+  57.22% { transform: rotate(-0.72deg); }
+  59.13% { transform: none; }
+  60% { transform: none; }
+  61.91% { transform: rotate(1.8deg); }
+  63.83% { transform: rotate(-1.35deg); }
+  65.74% { transform: rotate(0.9deg); }
+  67.65% { transform: rotate(-0.54deg); }
+  69.57% { transform: none; }
+  70.43% { transform: none; }
+  72.35% { transform: rotate(1.1deg); }
+  74.26% { transform: rotate(-0.83deg); }
+  76.17% { transform: rotate(0.55deg); }
+  78.09% { transform: rotate(-0.33deg); }
   80% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-bell-plus-clapper {
-  0%, 26.67% { transform: none; }
-  29.58% { transform: rotate(1.35deg); }
-  32.5% { transform: rotate(4.5deg); }
-  35.42% { transform: rotate(7.47deg); }
-  38.33% { transform: rotate(8.28deg); }
-  41.25% { transform: rotate(7.18deg); }
-  44.17% { transform: rotate(1.46deg); }
-  47.08% { transform: rotate(-10.74deg); }
-  50% { transform: rotate(-13.46deg); }
-  52.92% { transform: rotate(-12.5deg); }
-  55.83% { transform: rotate(2.91deg); }
-  58.75% { transform: rotate(12.78deg); }
-  61.67% { transform: rotate(12.78deg); }
-  64.58% { transform: rotate(5.19deg); }
-  67.5% { transform: rotate(-10.13deg); }
-  70.42% { transform: rotate(-12.05deg); }
-  73.33% { transform: rotate(-6.71deg); }
-  76.25% { transform: rotate(6.64deg); }
-  79.17% { transform: rotate(9.58deg); }
-  82.08% { transform: rotate(4.03deg); }
-  85% { transform: rotate(-4.53deg); }
-  87.92% { transform: rotate(-5.05deg); }
-  90.83% { transform: rotate(-0.89deg); }
-  93.75% { transform: rotate(1.75deg); }
-  96.67% { transform: rotate(1.04deg); }
-  99.58% { transform: rotate(0.08deg); }
-  102.5%, 100% { transform: none; }
+  0%, 21.74% { transform: none; }
+  24.35% { transform: none; }
+  26.96% { transform: rotate(-0.26deg); }
+  29.57% { transform: rotate(-2.07deg); }
+  32.17% { transform: rotate(-4.96deg); }
+  34.78% { transform: rotate(-8deg); }
+  37.39% { transform: rotate(-10.43deg); }
+  40% { transform: rotate(-11.95deg); }
+  42.61% { transform: rotate(-12.56deg); }
+  45.22% { transform: rotate(-3.13deg); }
+  47.83% { transform: rotate(7.27deg); }
+  50.43% { transform: rotate(11.51deg); }
+  53.04% { transform: rotate(12.56deg); }
+  55.65% { transform: rotate(4.75deg); }
+  58.26% { transform: rotate(-4.51deg); }
+  60.87% { transform: rotate(-9.01deg); }
+  63.48% { transform: rotate(-10.26deg); }
+  66.09% { transform: rotate(-3.97deg); }
+  68.7% { transform: rotate(2.56deg); }
+  71.3% { transform: rotate(6.07deg); }
+  73.91% { transform: rotate(7.16deg); }
+  76.52% { transform: rotate(2.84deg); }
+  79.13% { transform: rotate(-0.99deg); }
+  81.74% { transform: rotate(-2.95deg); }
+  84.35% { transform: rotate(-2.97deg); }
+  86.96% { transform: rotate(-1.15deg); }
+  89.57% { transform: rotate(-0.2deg); }
+  92.17% { transform: none; }
+  94.78% { transform: none; }
+  97.39%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bell-plus .la-bell-plus__swing, .la-bell-plus .la-bell-plus__shiver, .la-bell-plus .la-bell-plus__clapper, .la-bell-plus .la-bell-plus__plus { animation: none !important; } }
 `

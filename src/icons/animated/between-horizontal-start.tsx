@@ -25,20 +25,20 @@ const css = `
   88%, 100% { transform: none; }
 }
 @keyframes la-between-horizontal-start-pry-top {
-  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: translateY(-1.35px) rotate(2.2deg); animation-timing-function: ease-in-out; }
-  34% { transform: translateY(-0.95px) rotate(1.4deg); animation-timing-function: ease-in-out; }
-  40%, 52% { transform: translateY(-1.3px) rotate(2deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27% { transform: translateY(-1.5px) rotate(2.4deg); animation-timing-function: ease-in-out; }
+  34% { transform: translateY(-1.2px) rotate(1.8deg); animation-timing-function: ease-in-out; }
+  40%, 52% { transform: translateY(-1.45px) rotate(2.3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   60% { transform: translateY(0.5px); animation-timing-function: ease-out; }
   68% { transform: translateY(-0.4px); animation-timing-function: ease-in-out; }
   78% { transform: translateY(0.15px); }
   88%, 100% { transform: none; }
 }
 @keyframes la-between-horizontal-start-pry-bottom {
-  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: translateY(1.35px) rotate(-2.2deg); animation-timing-function: ease-in-out; }
-  34% { transform: translateY(0.95px) rotate(-1.4deg); animation-timing-function: ease-in-out; }
-  40%, 52% { transform: translateY(1.3px) rotate(-2deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27% { transform: translateY(1.5px) rotate(-2.4deg); animation-timing-function: ease-in-out; }
+  34% { transform: translateY(1.2px) rotate(-1.8deg); animation-timing-function: ease-in-out; }
+  40%, 52% { transform: translateY(1.45px) rotate(-2.3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   60% { transform: translateY(-0.5px); animation-timing-function: ease-out; }
   68% { transform: translateY(0.4px); animation-timing-function: ease-in-out; }
   78% { transform: translateY(-0.15px); }

@@ -6,7 +6,7 @@ export interface BellCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Seen: the bell is yanked and rings, the clapper striking the side at every turn; mid-ring the check is wiped off and ticked back on, short stroke first, and the moment it lands the ringing is calmed: the bell glides to rest.
+// Seen: the bell is yanked and rings, the clapper whacking the side at every turn; mid-ring the long stroke of the check pulls back to its short leg and is ticked out again with a flick, and the moment it lands the ringing is calmed: the bell glides to rest.
 const css = `
 .la-bell-check .la-bell-check__swing, .la-bell-check .la-bell-check__shiver { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-check .la-bell-check__clapper { transform-box: view-box; transform-origin: 12px 5px; }
@@ -17,62 +17,67 @@ const css = `
 .la-bell-check:hover .la-bell-check__check, .la-bell-check.la-on .la-bell-check__check { animation: la-bell-check-check 0.95s both; }
 .la-bell-check:hover .la-bell-check__tick, .la-bell-check.la-on .la-bell-check__tick { animation: la-bell-check-tick 0.95s both; }
 @keyframes la-bell-check-check {
-  0%, 33.68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  52.63%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 34.74% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  42.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .7; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  50.53%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-bell-check-tick {
-  0%, 50.53% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.95% { transform: scale(1.25) rotate(-10deg); animation-timing-function: ease-in-out; }
-  69.47% { transform: scale(.95); animation-timing-function: ease-in-out; }
-  77.89%, 100% { transform: none; }
+  0%, 34.74% { transform: none; animation-timing-function: ease-in-out; }
+  42.11% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.63% { transform: scale(1.25) rotate(-10deg); animation-timing-function: ease-in-out; }
+  65.26% { transform: scale(.95); animation-timing-function: ease-in-out; }
+  75.79%, 100% { transform: none; }
 }
 @keyframes la-bell-check-swing {
   0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  20% { transform: rotate(-9.5deg); animation-timing-function: ease-in-out; }
-  31.58% { transform: rotate(9.5deg); animation-timing-function: ease-in-out; }
-  44.21% { transform: rotate(-7.5deg); animation-timing-function: ease-in-out; }
-  63.16%, 100% { transform: none; }
+  21.05% { transform: rotate(-9.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  33.68% { transform: rotate(9.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  46.32% { transform: rotate(-7.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
+  65.26%, 100% { transform: none; }
 }
 @keyframes la-bell-check-shiver {
   0% { transform: none; }
-  31.58% { transform: none; }
-  33.89% { transform: rotate(2.4deg); }
-  36.21% { transform: rotate(-1.8deg); }
-  38.53% { transform: rotate(1.2deg); }
-  40.84% { transform: rotate(-0.72deg); }
-  43.16% { transform: none; }
-  44.21% { transform: none; }
-  46.53% { transform: rotate(2deg); }
-  48.84% { transform: rotate(-1.5deg); }
-  51.16% { transform: rotate(1deg); }
-  53.47% { transform: rotate(-0.6deg); }
-  55.79% { transform: none; }
+  33.68% { transform: none; }
+  36% { transform: rotate(2.4deg); }
+  38.32% { transform: rotate(-1.8deg); }
+  40.63% { transform: rotate(1.2deg); }
+  42.95% { transform: rotate(-0.72deg); }
+  45.26% { transform: none; }
+  46.32% { transform: none; }
+  48.63% { transform: rotate(2deg); }
+  50.95% { transform: rotate(-1.5deg); }
+  53.26% { transform: rotate(1deg); }
+  55.58% { transform: rotate(-0.6deg); }
+  57.89% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-bell-check-clapper {
   0% { transform: none; }
-  3.68% { transform: rotate(1.35deg); }
-  7.37% { transform: rotate(4.5deg); }
-  11.05% { transform: rotate(7.47deg); }
-  14.74% { transform: rotate(8.28deg); }
-  18.42% { transform: rotate(7.18deg); }
-  22.11% { transform: rotate(1.46deg); }
-  25.79% { transform: rotate(-10.74deg); }
-  29.47% { transform: rotate(-13.46deg); }
-  33.16% { transform: rotate(-12.5deg); }
-  36.84% { transform: rotate(2.91deg); }
-  40.53% { transform: rotate(12.78deg); }
-  44.21% { transform: rotate(12.78deg); }
-  47.89% { transform: rotate(7.97deg); }
-  51.58% { transform: rotate(-2.82deg); }
-  55.26% { transform: rotate(-6.53deg); }
-  58.95% { transform: rotate(-7.09deg); }
-  62.63% { transform: rotate(-5.63deg); }
-  66.32% { transform: rotate(-2.64deg); }
-  70% { transform: rotate(-0.41deg); }
-  73.68% { transform: none; }
-  74.74%, 100% { transform: none; }
+  3.16% { transform: none; }
+  6.32% { transform: rotate(-0.26deg); }
+  9.47% { transform: rotate(-2.07deg); }
+  12.63% { transform: rotate(-4.96deg); }
+  15.79% { transform: rotate(-8deg); }
+  18.95% { transform: rotate(-10.43deg); }
+  22.11% { transform: rotate(-11.95deg); }
+  25.26% { transform: rotate(-12.56deg); }
+  28.42% { transform: rotate(-3.13deg); }
+  31.58% { transform: rotate(7.27deg); }
+  34.74% { transform: rotate(11.51deg); }
+  37.89% { transform: rotate(12.56deg); }
+  41.05% { transform: rotate(4.43deg); }
+  44.21% { transform: rotate(-5.09deg); }
+  47.37% { transform: rotate(-9.57deg); }
+  50.53% { transform: rotate(-10.78deg); }
+  53.68% { transform: rotate(-8.38deg); }
+  56.84% { transform: rotate(-5.51deg); }
+  60% { transform: rotate(-3.09deg); }
+  63.16% { transform: rotate(-1.35deg); }
+  66.32% { transform: rotate(-0.35deg); }
+  69.47% { transform: rotate(0deg); }
+  72.63% { transform: none; }
+  75.79% { transform: none; }
+  76.84%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bell-check .la-bell-check__swing, .la-bell-check .la-bell-check__shiver, .la-bell-check .la-bell-check__clapper, .la-bell-check .la-bell-check__check, .la-bell-check .la-bell-check__tick { animation: none !important; } }
 `

@@ -16,8 +16,8 @@ const css = `
 .la-beef:hover .la-beef__lift, .la-beef.la-on .la-beef__lift { animation: la-beef-lift 1.1s both; }
 .la-beef:hover .la-beef__squash, .la-beef.la-on .la-beef__squash { animation: la-beef-jiggle 1.1s both; }
 .la-beef:hover .la-beef__bone, .la-beef.la-on .la-beef__bone { animation: la-beef-bone 1.1s both; }
-.la-beef:hover .la-beef__fx-steam-l, .la-beef.la-on .la-beef__fx-steam-l { animation: la-beef-steam .6s .4s ease-out both; }
-.la-beef:hover .la-beef__fx-steam-r, .la-beef.la-on .la-beef__fx-steam-r { animation: la-beef-steam .6s .48s ease-out both; }
+.la-beef:hover .la-beef__fx-steam-l, .la-beef.la-on .la-beef__fx-steam-l { animation: la-beef-steam .6s .39s both; }
+.la-beef:hover .la-beef__fx-steam-r, .la-beef.la-on .la-beef__fx-steam-r { animation: la-beef-steam .6s .47s both; }
 @keyframes la-beef-lift {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   27% { transform: translate(-.5px, -1.6px) rotate(9deg) scale(.9); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
@@ -41,10 +41,10 @@ const css = `
   70%, 100% { transform: none; }
 }
 @keyframes la-beef-steam {
-  0% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  12% { opacity: 1; }
-  50% { opacity: 1; transform: translateY(-.6px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; transform: translateY(-1.2px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  0% { opacity: 1; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40% { transform: translateY(-.4px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-.8px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.9; }
 }
 @media (prefers-reduced-motion: reduce) { .la-beef .la-beef__lift, .la-beef .la-beef__squash, .la-beef .la-beef__bone, .la-beef .la-beef__fx-steam-l, .la-beef .la-beef__fx-steam-r { animation: none !important; } }
 `
@@ -72,8 +72,8 @@ export function BeefIcon({ size = 24, animate, className, ...props }: BeefIconPr
           <circle className="la-beef__bone" cx="12.5" cy="8.5" r="2.5" />
         </g>
       </g>
-      <path className="la-beef__fx-steam-l" pathLength={1} strokeWidth={1.5} d="M3 7.2c-1-1 1-1.8 0-2.8s1-1.8 0-2.8" />
-      <path className="la-beef__fx-steam-r" pathLength={1} strokeWidth={1.5} d="M21.2 6.2c-1-1 1-1.8 0-2.8s1-1.8 0-2.8" />
+      <path className="la-beef__fx-steam-l" pathLength={1} strokeWidth={1.5} d="M3 7.6c-1-1 1-1.6 0-2.4s1-1.6 0-2.4" />
+      <path className="la-beef__fx-steam-r" pathLength={1} strokeWidth={1.5} d="M21.2 6.4c-1-1 1-1.6 0-2.4s1-1.6 0-2.4" />
     </svg>
   )
 }
