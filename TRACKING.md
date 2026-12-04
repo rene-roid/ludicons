@@ -253,6 +253,13 @@ alphabetical order lucide.dev/icons lists them.
 | 168 | `beach-ball` | `beach-ball.tsx` | slapped: smacked from the top-left, the light ball dents flat along the blow and is shoved a little, its band is sent spinning half a turn in one decelerating sweep, and the soft vinyl jiggles back and forth before it settles round | ✅ done |
 | 169 | `beaker` | `beaker.tsx` | swirled: held by the rim, the beaker swings out one way and back like a pendulum, and the liquid lags behind, sloshing up the opposite wall at each turn before it levels out | ✅ done |
 
+## Batch 11 — up to `between-horizontal-start` (189 / 2177; `balcony` and the `banknote` trio still wait for human input)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 188 | `between-horizontal-end` | `between-horizontal-end.tsx` | a wedge: the chevron winds back and is rammed into the gap, prying the two rows open at its end; it pulls back out and the rows clack shut | ✅ done |
+| 189 | `between-horizontal-start` | `between-horizontal-start.tsx` | a wedge, mirrored: the chevron is rammed in from the left, prying the rows open, pulls out and they clack shut | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
