@@ -260,6 +260,7 @@ alphabetical order lucide.dev/icons lists them.
 | 180 | `bell` | `bell.tsx` | rung: yanked to one side, the bell swings hard from the top of its dome while the clapper trails behind and knocks each side, and the swings die away | ✅ done |
 | 181 | `bell-check` | `bell-check.tsx` | the bell rings; as the ringing dies the check is wiped off and ticked back on, short stroke first, and pops as it lands (seen) | ✅ done |
 | 182 | `bell-dot` | `bell-dot.tsx` | a notification lands: the dot is sucked away and pops back in swollen, and its jolt sets the bell ringing | ✅ done |
+| 183 | `bell-electric` | `bell-electric.tsx` | brrring: the terminal sparks, a pulse of current runs down the wire into the box, which kicks, and the gong buzzes in a frantic rattle on its mount while its sound wave is knocked out again and again, dying away | ✅ done |
 | 184 | `bell-minus` | `bell-minus.tsx` | the bell rings; as the ringing dies the minus is squeezed to nothing and shoots back out past its length (one taken off) | ✅ done |
 | 185 | `bell-off` | `bell-off.tsx` | silenced: the slash pulls back and the cuts heal, the bell is yanked and swings; the slash slices down just as it passes upright and it stops dead, cut again, while only the clapper swings on and dies away | ✅ done |
 | 186 | `bell-plus` | `bell-plus.tsx` | the bell rings; as the ringing dies the plus is twisted out of its notch, spins back in and is screwed home with a spring (added) | ✅ done |
