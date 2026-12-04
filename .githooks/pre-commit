@@ -1,9 +1,15 @@
 #!/bin/sh
-# Refreshes the README's animated cards (bun run readme) whenever a commit touches an animated icon, and
-# adds them to the same commit. Never blocks a commit: if the refresh fails, it says so and moves on.
+# Refreshes the README's animated cards (bun run readme) and the site's share image (bun run brand) whenever a
+# commit touches an animated icon, and adds them to the same commit. Never blocks a commit: if a refresh fails,
+# it says so and moves on.
 git diff --cached --name-only | grep -q '^src/icons/animated/' || exit 0
 if ! out=$(bun scripts/readme-assets.tsx 2>&1); then
   printf 'pre-commit: could not refresh the README cards, committing without them:\n%s\n' "$out" >&2
   exit 0
 fi
 git add README.md assets/readme
+if ! out=$(bun scripts/brand-assets.tsx 2>&1); then
+  printf 'pre-commit: could not refresh the share image, committing without it:\n%s\n' "$out" >&2
+  exit 0
+fi
+git add public

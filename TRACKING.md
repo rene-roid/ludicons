@@ -15,7 +15,7 @@ alphabetical order lucide.dev/icons lists them.
 - [x] Hero header that morphs into a sticky navbar on scroll; per-letter rainbow "Animated" title
 - [x] Private GitHub repo
 - [x] Auto-registration of animated icons (drop `<lucide-name>.tsx` into `src/icons/animated/`)
-- [ ] Deploy first version
+- [x] Deploy first version: https://ludicons.vercel.app (per-icon pages, sitemap and share image from `plugins/seo.mjs`)
 - [ ] "Install" flow (copy/download the single file, or a shadcn-style registry)
 - [ ] Per-icon detail view with replay button
 

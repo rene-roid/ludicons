@@ -3,9 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ludicons: every Lucide icon, hand-animated." />
+    <title>Ludicons · Animated Lucide icons for React</title>
+    <meta name="description" content="Every Lucide icon, hand-animated. Free, copy-paste React components with CSS-only animations and zero dependencies. Copy TSX, JSX or SVG, or add with the shadcn CLI." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="%SITE_URL%/" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <title>Ludicons</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ludicons" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="Ludicons · Animated Lucide icons for React" />
+    <meta property="og:description" content="Every Lucide icon, hand-animated. Free, copy-paste React components with CSS-only animations and zero dependencies. Copy TSX, JSX or SVG, or add with the shadcn CLI." />
+    <meta property="og:image" content="%SITE_URL%/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ludicons: a grid of animated Lucide icons in rainbow cards" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ludicons · Animated Lucide icons for React" />
+    <meta name="twitter:description" content="Every Lucide icon, hand-animated. Free, copy-paste React components with CSS-only animations and zero dependencies. Copy TSX, JSX or SVG, or add with the shadcn CLI." />
+    <meta name="twitter:image" content="%SITE_URL%/og.png" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"%SITE_URL%/#website","name":"Ludicons","alternateName":"Ludicons animated icons","url":"%SITE_URL%/","description":"Every Lucide icon, hand-animated, as copy-paste React components with zero dependencies.","inLanguage":"en"},{"@type":"CollectionPage","@id":"%SITE_URL%/#gallery","url":"%SITE_URL%/","name":"Animated Lucide icons for React","isPartOf":{"@id":"%SITE_URL%/#website"},"about":"Animated SVG icons for React, based on Lucide"}]}</script>
+
     <script>
       // pick the theme before the first paint, so a saved light/dark choice never flashes the other one
       try { var saved = localStorage.getItem('ludicons:theme') } catch (e) {}
@@ -14,7 +42,12 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- what shows until the app loads, and what crawlers that don't run JavaScript read -->
+    <div id="root"><article class="prerender">
+<h1>Ludicons</h1>
+<p>Every Lucide icon, hand-animated. Each one is a single self-contained React component with CSS-only animations and zero dependencies: copy it as TSX, JSX or SVG, or add it with the shadcn CLI.</p>
+<noscript><p>Ludicons needs JavaScript to play the animations. Icons by <a href="https://lucide.dev">Lucide</a>.</p><!-- icon-links --></noscript>
+</article></div><!-- /root -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

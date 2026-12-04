@@ -16,6 +16,8 @@
 <!-- progress:end -->
 
 <p align="center">
+  <a href="https://ludicons.vercel.app"><strong>ludicons.vercel.app</strong></a>
+  &nbsp;•&nbsp;
   <a href="#-progress">Progress</a>
   &nbsp;•&nbsp;
   <a href="#-quick-start">Quick start</a>

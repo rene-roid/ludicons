@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "prepare": "git config core.hooksPath .githooks",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "dev": "bunx --bun vite",
     "build": "tsc --noEmit && bunx --bun vite build",
     "preview": "bunx --bun vite preview",
@@ -16,7 +16,8 @@
     "audit": "bun scripts/audit-motion.tsx",
     "lint-anim": "bun scripts/lint-animations.mjs",
     "critique-sheet": "bun scripts/critique-sheet.tsx",
-    "readme": "bun scripts/readme-assets.tsx"
+    "readme": "bun scripts/readme-assets.tsx",
+    "brand": "bun scripts/brand-assets.tsx"
   },
   "dependencies": {
     "react": "^19.3.1",

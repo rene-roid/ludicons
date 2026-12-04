@@ -82,17 +82,22 @@ const IconCard = memo(function IconCard({
 
   return (
     <div ref={ref} className={`card card--animated${selected ? ' card--selected' : ''}`} data-icon={name} {...handlers}>
-      <button
-        type="button"
+      {/* a real link to the icon's own page, so it can be opened in a new tab and crawled; a plain click opens the panel */}
+      <a
+        href={iconPath(name)}
         className="card__inner"
-        onClick={() => onOpen(name)}
+        onClick={(e) => {
+          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+          e.preventDefault()
+          onOpen(name)
+        }}
         aria-label={`${name}: view code`}
         aria-current={selected || undefined}
       >
         <Animated size={32} animate={animate} />
         <span className="card__name">{name}</span>
         <BaseIcon className="card__open" nodes={nodesOf('arrow-up-right')} size={14} aria-hidden="true" />
-      </button>
+      </a>
       <div className="card__actions">
         <CopyButton className="card__copy" iconOnly label="Copy TSX" getText={() => loadSource(name, 'tsx')} />
         <CopyButton className="card__copy" iconOnly icon="terminal" label="Copy shadcn command" getText={() => shadcnCommand(name)} />
@@ -383,9 +388,15 @@ function Search({ value, onChange }: { value: string; onChange: (v: string) => v
   )
 }
 
+// an open icon lives at /icons/<name>, its own crawlable page; ?icon=<name> is the older form of the same link
+const iconPath = (name: string) => `/icons/${name}`
+const HOME_TITLE = 'Ludicons · Animated Lucide icons for React'
+/** Matches the title the build gives each icon page (plugins/seo.mjs). */
+const iconTitle = (name: string) => `Animated ${name.replace(/-/g, ' ')} icon for React · Ludicons`
+
 const readUrl = () => {
   const p = new URLSearchParams(location.search)
-  const icon = p.get('icon')
+  const icon = location.pathname.match(/^\/icons\/([a-z0-9-]+)\/?$/)?.[1] ?? p.get('icon')
   const show = p.get('show')
   const category = p.get('category')
   return {
@@ -410,14 +421,16 @@ export function App() {
   const [sheetOpen, setSheetOpen] = useState(false)
   const deferredQuery = useDeferredValue(query)
 
-  // keep ?show=, ?category= and ?icon= in the address bar so a view or an open icon can be linked to
+  // keep the open icon (/icons/<name>), ?show= and ?category= in the address bar so a view can be linked to
   useEffect(() => {
     const url = new URL(location.href)
     const set = (k: string, v: string | null) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k))
+    url.pathname = open ? iconPath(open) : '/'
     set('show', show === 'all' ? null : show)
     set('category', category)
-    set('icon', open)
+    set('icon', null)
     history.replaceState(null, '', url)
+    document.title = open ? iconTitle(open) : HOME_TITLE
   }, [show, category, open])
   const close = useCallback(() => setOpen(null), [])
   const closeSheet = useCallback(() => setSheetOpen(false), [])
