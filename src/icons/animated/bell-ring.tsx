@@ -6,77 +6,116 @@ export interface BellRingIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Rung: yanked to one side, the bell swings hard from the top of its dome and the clapper trails behind it, knocking each side, while the swings die away. Each time the mouth swings out to a side, that side's sound wave is knocked out again: pulled in toward the bell and thrown back out past its place.
+// Rung: yanked to one side and let go, the bell swings hard from the top of its dome; at every turn the trailing clapper strikes the side and the bell shivers with the blow, each strike weaker, until it hangs still. With every strike both sound waves are knocked out from the bell and quiver.
 const css = `
-.la-bell-ring .la-bell-ring__swing { transform-box: view-box; transform-origin: 12px 3px; }
+.la-bell-ring .la-bell-ring__swing, .la-bell-ring .la-bell-ring__shiver { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-ring .la-bell-ring__clapper { transform-box: view-box; transform-origin: 12px 5px; }
 .la-bell-ring:hover .la-bell-ring__swing, .la-bell-ring.la-on .la-bell-ring__swing { animation: la-bell-ring-swing 1s both; }
+.la-bell-ring:hover .la-bell-ring__shiver, .la-bell-ring.la-on .la-bell-ring__shiver { animation: la-bell-ring-shiver 1s linear both; }
 .la-bell-ring:hover .la-bell-ring__clapper, .la-bell-ring.la-on .la-bell-ring__clapper { animation: la-bell-ring-clapper 1s linear both; }
-.la-bell-ring .la-bell-ring__wave-l, .la-bell-ring .la-bell-ring__wave-r { transform-box: view-box; transform-origin: 12px 8px; }
-.la-bell-ring:hover .la-bell-ring__wave-l, .la-bell-ring.la-on .la-bell-ring__wave-l { animation: la-bell-ring-wave-l 1s both; }
-.la-bell-ring:hover .la-bell-ring__wave-r, .la-bell-ring.la-on .la-bell-ring__wave-r { animation: la-bell-ring-wave-r 1s both; }
+.la-bell-ring .la-bell-ring__wave-l, .la-bell-ring .la-bell-ring__wave-r { transform-box: view-box; transform-origin: 12px 9px; }
+.la-bell-ring:hover .la-bell-ring__wave-l, .la-bell-ring.la-on .la-bell-ring__wave-l { animation: la-bell-ring-wave-l 1s linear both; }
+.la-bell-ring:hover .la-bell-ring__wave-r, .la-bell-ring.la-on .la-bell-ring__wave-r { animation: la-bell-ring-wave-r 1s linear both; }
 @keyframes la-bell-ring-wave-l {
-  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  32.5% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  37% { transform: scale(0.84); opacity: 0.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46% { transform: scale(1.06); opacity: 1; animation-timing-function: ease-in-out; }
-  55.5% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  60% { transform: scale(0.9); opacity: 0.58; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69% { transform: scale(1.04); opacity: 1; animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; opacity: 1; }
+  0% { transform: none; }
+  29% { transform: none; }
+  32.5% { transform: scale(1.07) rotate(-4deg); }
+  35% { transform: scale(0.97) rotate(3deg); }
+  37.5% { transform: scale(1.02) rotate(-1.5deg); }
+  40.5% { transform: none; }
+  41% { transform: none; }
+  44.5% { transform: scale(1.06) rotate(-3.33deg); }
+  47% { transform: scale(0.97) rotate(2.5deg); }
+  49.5% { transform: scale(1.02) rotate(-1.25deg); }
+  52.5% { transform: none; }
+  52% { transform: none; }
+  55.5% { transform: scale(1.04) rotate(-2.17deg); }
+  58% { transform: scale(0.98) rotate(1.63deg); }
+  60.5% { transform: scale(1.01) rotate(-0.81deg); }
+  63.5% { transform: none; }
+  100% { transform: none; }
 }
 @keyframes la-bell-ring-wave-r {
-  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  44.5% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  49% { transform: scale(0.86); opacity: 0.41; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58% { transform: scale(1.05); opacity: 1; animation-timing-function: ease-in-out; }
-  66% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  70.5% { transform: scale(0.94); opacity: 0.72; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  79.5% { transform: scale(1.02); opacity: 1; animation-timing-function: ease-in-out; }
-  90.5%, 100% { transform: none; opacity: 1; }
+  0% { transform: none; }
+  29% { transform: none; }
+  32.5% { transform: scale(1.07) rotate(4deg); }
+  35% { transform: scale(0.97) rotate(-3deg); }
+  37.5% { transform: scale(1.02) rotate(1.5deg); }
+  40.5% { transform: none; }
+  41% { transform: none; }
+  44.5% { transform: scale(1.06) rotate(3.33deg); }
+  47% { transform: scale(0.97) rotate(-2.5deg); }
+  49.5% { transform: scale(1.02) rotate(1.25deg); }
+  52.5% { transform: none; }
+  52% { transform: none; }
+  55.5% { transform: scale(1.04) rotate(2.17deg); }
+  58% { transform: scale(0.98) rotate(-1.63deg); }
+  60.5% { transform: scale(1.01) rotate(0.81deg); }
+  63.5% { transform: none; }
+  100% { transform: none; }
 }
 @keyframes la-bell-ring-swing {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  20% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  33% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
-  45.5% { transform: rotate(-7.5deg); animation-timing-function: ease-in-out; }
-  57% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  67.5% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  77% { transform: rotate(1.4deg); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  19% { transform: rotate(-9.5deg); animation-timing-function: ease-in-out; }
+  30% { transform: rotate(9.5deg); animation-timing-function: ease-in-out; }
+  42% { transform: rotate(-7.5deg); animation-timing-function: ease-in-out; }
+  53% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
+  63% { transform: rotate(-2.8deg); animation-timing-function: ease-in-out; }
+  72% { transform: rotate(1.1deg); animation-timing-function: ease-in-out; }
+  80%, 100% { transform: none; }
+}
+@keyframes la-bell-ring-shiver {
+  0% { transform: none; }
+  30% { transform: none; }
+  32.2% { transform: rotate(2.4deg); }
+  34.4% { transform: rotate(-1.8deg); }
+  36.6% { transform: rotate(1.2deg); }
+  38.8% { transform: rotate(-0.72deg); }
+  41% { transform: none; }
+  42% { transform: none; }
+  44.2% { transform: rotate(2deg); }
+  46.4% { transform: rotate(-1.5deg); }
+  48.6% { transform: rotate(1deg); }
+  50.8% { transform: rotate(-0.6deg); }
+  53% { transform: none; }
+  53% { transform: none; }
+  55.2% { transform: rotate(1.3deg); }
+  57.4% { transform: rotate(-0.98deg); }
+  59.6% { transform: rotate(0.65deg); }
+  61.8% { transform: rotate(-0.39deg); }
+  64% { transform: none; }
+  100% { transform: none; }
 }
 @keyframes la-bell-ring-clapper {
   0% { transform: none; }
-  3.5% { transform: rotate(1.21deg); }
-  7% { transform: rotate(4.08deg); }
-  10.5% { transform: rotate(6.87deg); }
-  14% { transform: rotate(7.78deg); }
-  17.5% { transform: rotate(7.11deg); }
-  21% { transform: rotate(4.1deg); }
-  24.5% { transform: rotate(-6.19deg); }
-  28% { transform: rotate(-11.87deg); }
-  31.5% { transform: rotate(-12.44deg); }
-  35% { transform: rotate(-9.98deg); }
-  38.5% { transform: rotate(6.18deg); }
-  42% { transform: rotate(12.03deg); }
-  45.5% { transform: rotate(11.84deg); }
-  49% { transform: rotate(4.84deg); }
-  52.5% { transform: rotate(-9.13deg); }
-  56% { transform: rotate(-11.19deg); }
-  59.5% { transform: rotate(-7.31deg); }
-  63% { transform: rotate(4.77deg); }
-  66.5% { transform: rotate(9.16deg); }
-  70% { transform: rotate(5.73deg); }
-  73.5% { transform: rotate(-2.81deg); }
-  77% { transform: rotate(-5.93deg); }
-  80.5% { transform: rotate(-2.81deg); }
-  84% { transform: rotate(1.39deg); }
-  87.5% { transform: rotate(1.82deg); }
-  91% { transform: rotate(0.71deg); }
-  94.5% { transform: none; }
-  96%, 100% { transform: none; }
+  3.5% { transform: rotate(1.35deg); }
+  7% { transform: rotate(4.5deg); }
+  10.5% { transform: rotate(7.47deg); }
+  14% { transform: rotate(8.28deg); }
+  17.5% { transform: rotate(7.18deg); }
+  21% { transform: rotate(1.46deg); }
+  24.5% { transform: rotate(-10.74deg); }
+  28% { transform: rotate(-13.46deg); }
+  31.5% { transform: rotate(-12.5deg); }
+  35% { transform: rotate(2.91deg); }
+  38.5% { transform: rotate(12.78deg); }
+  42% { transform: rotate(12.78deg); }
+  45.5% { transform: rotate(5.19deg); }
+  49% { transform: rotate(-10.13deg); }
+  52.5% { transform: rotate(-12.05deg); }
+  56% { transform: rotate(-6.71deg); }
+  59.5% { transform: rotate(6.64deg); }
+  63% { transform: rotate(9.58deg); }
+  66.5% { transform: rotate(4.03deg); }
+  70% { transform: rotate(-4.53deg); }
+  73.5% { transform: rotate(-5.05deg); }
+  77% { transform: rotate(-0.89deg); }
+  80.5% { transform: rotate(1.75deg); }
+  84% { transform: rotate(1.04deg); }
+  87.5% { transform: rotate(0.08deg); }
+  91%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bell-ring .la-bell-ring__swing, .la-bell-ring .la-bell-ring__clapper, .la-bell-ring .la-bell-ring__wave-l, .la-bell-ring .la-bell-ring__wave-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bell-ring .la-bell-ring__swing, .la-bell-ring .la-bell-ring__shiver, .la-bell-ring .la-bell-ring__clapper, .la-bell-ring .la-bell-ring__wave-l, .la-bell-ring .la-bell-ring__wave-r { animation: none !important; } }
 `
 
 export function BellRingIcon({ size = 24, animate, className, ...props }: BellRingIconProps) {
@@ -96,8 +135,10 @@ export function BellRingIcon({ size = 24, animate, className, ...props }: BellRi
     >
       <style>{css}</style>
       <g className="la-bell-ring__swing">
-        <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
-        <path className="la-bell-ring__clapper" d="M10.268 21a2 2 0 0 0 3.464 0" />
+        <g className="la-bell-ring__shiver">
+          <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+          <path className="la-bell-ring__clapper" d="M10.268 21a2 2 0 0 0 3.464 0" />
+        </g>
       </g>
       <path className="la-bell-ring__wave-r" d="M22 8c0-2.3-.8-4.3-2-6" />
       <path className="la-bell-ring__wave-l" d="M4 2C2.8 3.7 2 5.7 2 8" />

@@ -6,22 +6,21 @@ export interface BeefIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// On the grill: the steak is peeled up by one end and slapped down flat; it lands floppy and jiggles like raw meat,
+// On the grill: the steak is lifted, tipped up by one end, and slapped down flat; it lands floppy and jiggles like raw meat,
 // the bone wobbling a beat behind, while wisps of steam curl up off the hot grill beside it.
 const css = `
 .la-beef .la-beef__lift { transform-box: view-box; transform-origin: 20px 20px; }
 .la-beef .la-beef__squash { transform-box: view-box; transform-origin: 11px 22px; }
 .la-beef .la-beef__bone { transform-box: fill-box; transform-origin: center; }
-.la-beef .la-beef__fx-steam-l, .la-beef .la-beef__fx-steam-r, .la-beef .la-beef__fx-steam-c { opacity: 0; }
+.la-beef .la-beef__fx-steam-l, .la-beef .la-beef__fx-steam-r { opacity: 0; }
 .la-beef:hover .la-beef__lift, .la-beef.la-on .la-beef__lift { animation: la-beef-lift 1.1s both; }
 .la-beef:hover .la-beef__squash, .la-beef.la-on .la-beef__squash { animation: la-beef-jiggle 1.1s both; }
 .la-beef:hover .la-beef__bone, .la-beef.la-on .la-beef__bone { animation: la-beef-bone 1.1s both; }
-.la-beef:hover .la-beef__fx-steam-l, .la-beef.la-on .la-beef__fx-steam-l { animation: la-beef-steam .6s .42s ease-out both; }
-.la-beef:hover .la-beef__fx-steam-r, .la-beef.la-on .la-beef__fx-steam-r { animation: la-beef-steam .6s .5s ease-out both; }
-.la-beef:hover .la-beef__fx-steam-c, .la-beef.la-on .la-beef__fx-steam-c { animation: la-beef-steam .55s .52s ease-out both; }
+.la-beef:hover .la-beef__fx-steam-l, .la-beef.la-on .la-beef__fx-steam-l { animation: la-beef-steam .6s .4s ease-out both; }
+.la-beef:hover .la-beef__fx-steam-r, .la-beef.la-on .la-beef__fx-steam-r { animation: la-beef-steam .6s .48s ease-out both; }
 @keyframes la-beef-lift {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  27% { transform: rotate(11deg) scale(.94); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
+  27% { transform: translate(-.5px, -1.6px) rotate(9deg) scale(.9); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
   35% { transform: none; animation-timing-function: ease-out; }
   41% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
   48%, 100% { transform: none; }
@@ -43,11 +42,11 @@ const css = `
 }
 @keyframes la-beef-steam {
   0% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  15% { opacity: 1; }
-  50% { opacity: 1; transform: translateY(-.8px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; transform: translateY(-1.8px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  12% { opacity: 1; }
+  50% { opacity: 1; transform: translateY(-.6px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { opacity: 0; transform: translateY(-1.2px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@media (prefers-reduced-motion: reduce) { .la-beef .la-beef__lift, .la-beef .la-beef__squash, .la-beef .la-beef__bone, .la-beef .la-beef__fx-steam-l, .la-beef .la-beef__fx-steam-r, .la-beef .la-beef__fx-steam-c { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-beef .la-beef__lift, .la-beef .la-beef__squash, .la-beef .la-beef__bone, .la-beef .la-beef__fx-steam-l, .la-beef .la-beef__fx-steam-r { animation: none !important; } }
 `
 
 export function BeefIcon({ size = 24, animate, className, ...props }: BeefIconProps) {
@@ -73,9 +72,8 @@ export function BeefIcon({ size = 24, animate, className, ...props }: BeefIconPr
           <circle className="la-beef__bone" cx="12.5" cy="8.5" r="2.5" />
         </g>
       </g>
-      <path className="la-beef__fx-steam-l" pathLength={1} strokeWidth={1.5} d="M2.6 8.2c-.9-.9.9-1.7 0-2.6s.9-1.7 0-2.6" />
-      <path className="la-beef__fx-steam-r" pathLength={1} strokeWidth={1.5} d="M21.8 7c-.9-.9.9-1.7 0-2.6s.9-1.7 0-2.6" />
-      <path className="la-beef__fx-steam-c" pathLength={1} strokeWidth={1.5} d="M19.6 4.4c-.7-.7.7-1.3 0-2" />
+      <path className="la-beef__fx-steam-l" pathLength={1} strokeWidth={1.5} d="M3 7.2c-1-1 1-1.8 0-2.8s1-1.8 0-2.8" />
+      <path className="la-beef__fx-steam-r" pathLength={1} strokeWidth={1.5} d="M21.2 6.2c-1-1 1-1.8 0-2.8s1-1.8 0-2.8" />
     </svg>
   )
 }

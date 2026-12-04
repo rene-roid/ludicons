@@ -21,8 +21,8 @@ const css = `
   14% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   19% { transform: translateX(1px) rotate(12deg); animation-timing-function: ease-in-out; }
   26%, 38% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: translateY(-1.3px) scale(.8); animation-timing-function: ease-out; }
-  52% { transform: translateY(-1.7px) scale(.76); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45% { transform: translateY(-2.2px) scale(.76); animation-timing-function: ease-out; }
+  52% { transform: translateY(-3.1px) scale(.7); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   63% { transform: none; animation-timing-function: ease-out; }
   71% { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
   79% { transform: rotate(4.5deg); animation-timing-function: ease-in-out; }
@@ -37,10 +37,10 @@ const css = `
 @keyframes la-bean-squash {
   0%, 28% { transform: none; animation-timing-function: ease-in-out; }
   36% { transform: scale(1.1, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43% { transform: scale(.9, 1.12); animation-timing-function: ease-in-out; }
+  43% { transform: scale(.92, 1.08); animation-timing-function: ease-in-out; }
   52%, 62% { transform: none; animation-timing-function: ease-out; }
   65% { transform: scale(1.12, .8); animation-timing-function: ease-in-out; }
-  73% { transform: scale(.95, 1.06); animation-timing-function: ease-in-out; }
+  73% { transform: scale(.96, 1.04); animation-timing-function: ease-in-out; }
   81% { transform: scale(1.02, .98); animation-timing-function: ease-in-out; }
   88%, 100% { transform: none; }
 }

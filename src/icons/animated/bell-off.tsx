@@ -7,10 +7,12 @@ export interface BellOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Silenced: the slash pulls back and the cuts in the bell heal, the bell is yanked and swings like bell; then
-// the slash slices back down just as it passes upright and it stops dead, cut again, while only the clapper
-// swings on and dies away.
+// the slash slices back down just as it passes upright and it stops dead, cut again: the blow squashes the
+// whole sign, which shivers to a halt, while only the clapper swings on and dies away.
 const css = `
 .la-bell-off .la-bell-off__swing { transform-box: view-box; transform-origin: 12px 3px; }
+.la-bell-off .la-bell-off__thud { transform-box: view-box; transform-origin: 12px 23px; }
+.la-bell-off:hover .la-bell-off__thud, .la-bell-off.la-on .la-bell-off__thud { animation: la-bell-off-thud 1s both; }
 .la-bell-off .la-bell-off__clapper { transform-box: view-box; transform-origin: 12px 5px; }
 .la-bell-off .la-bell-off__fx-patch-dome, .la-bell-off .la-bell-off__fx-patch-rim { opacity: 0; }
 .la-bell-off:hover .la-bell-off__swing, .la-bell-off.la-on .la-bell-off__swing { animation: la-bell-off-swing 1s both; }
@@ -66,7 +68,15 @@ const css = `
   84% { transform: rotate(1.5deg); animation-timing-function: ease-in-out; }
   92%, 100% { transform: none; animation-timing-function: ease-in-out; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bell-off .la-bell-off__swing, .la-bell-off .la-bell-off__clapper, .la-bell-off .la-bell-off__slash, .la-bell-off .la-bell-off__fx-patch-dome, .la-bell-off .la-bell-off__fx-patch-rim { animation: none !important; } }
+@keyframes la-bell-off-thud {
+  0%, 54.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.2% { transform: scale(1.04, .86); animation-timing-function: ease-in-out; }
+  67.2% { transform: scale(.98, 1.04); animation-timing-function: ease-in-out; }
+  72.2% { transform: scale(1.015, .975); animation-timing-function: ease-in-out; }
+  76.7% { transform: scale(.995, 1.01); animation-timing-function: ease-in-out; }
+  81.2%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-bell-off .la-bell-off__thud, .la-bell-off .la-bell-off__swing, .la-bell-off .la-bell-off__clapper, .la-bell-off .la-bell-off__slash, .la-bell-off .la-bell-off__fx-patch-dome, .la-bell-off .la-bell-off__fx-patch-rim { animation: none !important; } }
 `
 
 export function BellOffIcon({ size = 24, animate, className, ...props }: BellOffIconProps) {
@@ -85,14 +95,16 @@ export function BellOffIcon({ size = 24, animate, className, ...props }: BellOff
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bell-off__swing">
-        <path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742" />
-        <path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05" />
-        <path className="la-bell-off__fx-patch-dome" d="M6.258 6.258A6 6 0 0 1 8.668 3.01" />
-        <path className="la-bell-off__fx-patch-rim" d="M19.707 14.05c.28.415.72.954 1.033 1.277A1 1 0 0 1 20 17h-3" />
-        <path className="la-bell-off__clapper" d="M10.268 21a2 2 0 0 0 3.464 0" />
+      <g className="la-bell-off__thud">
+        <g className="la-bell-off__swing">
+          <path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742" />
+          <path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05" />
+          <path className="la-bell-off__fx-patch-dome" d="M6.258 6.258A6 6 0 0 1 8.668 3.01" />
+          <path className="la-bell-off__fx-patch-rim" d="M19.707 14.05c.28.415.72.954 1.033 1.277A1 1 0 0 1 20 17h-3" />
+          <path className="la-bell-off__clapper" d="M10.268 21a2 2 0 0 0 3.464 0" />
+        </g>
+        <path className="la-bell-off__slash" pathLength={1} d="m2 2 20 20" />
       </g>
-      <path className="la-bell-off__slash" pathLength={1} d="m2 2 20 20" />
     </svg>
   )
 }

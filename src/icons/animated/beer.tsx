@@ -12,32 +12,32 @@ const css = `
 .la-beer .la-beer__mug { transform-box: view-box; transform-origin: 11px 13px; }
 .la-beer .la-beer__foam { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-beer .la-beer__fx-spark { opacity: 0; }
-.la-beer:hover .la-beer__mug, .la-beer.la-on .la-beer__mug { animation: la-beer-clink 1.1s both; }
-.la-beer:hover .la-beer__foam, .la-beer.la-on .la-beer__foam { animation: la-beer-slop 1.1s both; }
-.la-beer:hover .la-beer__fx-spark, .la-beer.la-on .la-beer__fx-spark { animation: la-beer-spark 1.1s ease-out both; }
+.la-beer:hover .la-beer__mug, .la-beer.la-on .la-beer__mug { animation: la-beer-clink 1s both; }
+.la-beer:hover .la-beer__foam, .la-beer.la-on .la-beer__foam { animation: la-beer-slop 1s both; }
+.la-beer:hover .la-beer__fx-spark, .la-beer.la-on .la-beer__fx-spark { animation: la-beer-spark 1s ease-out both; }
 @keyframes la-beer-clink {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  22% { transform: translateX(.6px) rotate(9deg) scale(.95); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  33% { transform: translateX(-1px) rotate(-14deg) scale(.9); animation-timing-function: ease-out; }
-  42% { transform: translateX(-.4px) rotate(-5deg) scale(.93); animation-timing-function: ease-in-out; }
-  54% { transform: rotate(4deg) scale(.97); animation-timing-function: ease-in-out; }
-  66% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  78% { transform: rotate(.8deg); animation-timing-function: ease-in-out; }
+  24% { transform: translateX(.6px) rotate(10deg) scale(.95); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36% { transform: translateX(-1px) rotate(-14deg) scale(.9); animation-timing-function: ease-out; }
+  45% { transform: translateX(-.4px) rotate(-4deg) scale(.93); animation-timing-function: ease-in-out; }
+  57% { transform: rotate(4deg) scale(.97); animation-timing-function: ease-in-out; }
+  68% { transform: rotate(-1.8deg); animation-timing-function: ease-in-out; }
+  79% { transform: rotate(.6deg); animation-timing-function: ease-in-out; }
   88%, 100% { transform: none; }
 }
 @keyframes la-beer-slop {
-  0%, 31% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43% { transform: translate(-.3px, -2.2px) rotate(-8deg) scale(1.04); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54% { transform: translate(.3px, .3px) scale(1.07, .8); animation-timing-function: ease-out; }
-  64% { transform: translateY(-.5px) scale(.96, 1.06); animation-timing-function: ease-in-out; }
-  74% { transform: scale(1.02, .97); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47% { transform: translate(-.9px, -2.1px) rotate(-8deg) scale(1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58% { transform: translate(.3px, .3px) scale(1.1, .75); animation-timing-function: ease-out; }
+  68% { transform: translateY(-.7px) scale(.95, 1.07); animation-timing-function: ease-in-out; }
+  78% { transform: scale(1.02, .97); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
 }
 @keyframes la-beer-spark {
-  0%, 32% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  34% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .6; }
-  42% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  54%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  0%, 35% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  37% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .5; }
+  46% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  60%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-beer .la-beer__mug, .la-beer .la-beer__foam, .la-beer .la-beer__fx-spark { animation: none !important; } }
 `
@@ -65,9 +65,9 @@ export function BeerIcon({ size = 24, animate, className, ...props }: BeerIconPr
         <path className="la-beer__foam" d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5" />
         <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
       </g>
-      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.5} d="M2.4 11.8H.2" />
-      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.5} d="M2.6 9.4 1 8.2" />
-      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.5} d="M2.6 14.2 1 15.4" />
+      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.75} d="M2.8 11.8H1" />
+      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.75} d="M2.9 9.3 1.2 7.9" />
+      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.75} d="M2.9 14.3 1.2 15.7" />
     </svg>
   )
 }

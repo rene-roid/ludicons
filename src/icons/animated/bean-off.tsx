@@ -7,57 +7,59 @@ export interface BeanOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // No beans: the slash pulls back and the cuts in the bean heal (__fx patches); the jumping bean jerks one way,
-// then the other and crouches to leap, but the slash slices back down as it rises and pins it, cut again,
-// and the whole sign gives one dead thud.
+// then the other and crouches to leap, but the slash slices back down as it rises and pins it, cut again:
+// the blow squashes the whole sign, which shivers to a halt.
 const css = `
 .la-bean-off .la-bean-off__thud { transform-box: view-box; transform-origin: 12px 23px; }
 .la-bean-off .la-bean-off__hop { transform-box: view-box; transform-origin: 12px 12px; }
 .la-bean-off .la-bean-off__squash { transform-box: view-box; transform-origin: 12px 22px; }
 .la-bean-off .la-bean-off__fx-patch-rim, .la-bean-off .la-bean-off__fx-patch-pit, .la-bean-off .la-bean-off__fx-patch-top { opacity: 0; }
-.la-bean-off:hover .la-bean-off__thud, .la-bean-off.la-on .la-bean-off__thud { animation: la-bean-off-thud 1.1s both; }
-.la-bean-off:hover .la-bean-off__hop, .la-bean-off.la-on .la-bean-off__hop { animation: la-bean-off-hop 1.1s both; }
-.la-bean-off:hover .la-bean-off__squash, .la-bean-off.la-on .la-bean-off__squash { animation: la-bean-off-squash 1.1s both; }
-.la-bean-off:hover .la-bean-off__slash, .la-bean-off.la-on .la-bean-off__slash { animation: la-bean-off-slash 1.1s both; }
-.la-bean-off:hover .la-bean-off__fx-patch-rim, .la-bean-off.la-on .la-bean-off__fx-patch-rim { animation: la-bean-off-patch-rim 1.1s steps(1, end) both; }
-.la-bean-off:hover .la-bean-off__fx-patch-pit, .la-bean-off.la-on .la-bean-off__fx-patch-pit { animation: la-bean-off-patch-pit 1.1s steps(1, end) both; }
-.la-bean-off:hover .la-bean-off__fx-patch-top, .la-bean-off.la-on .la-bean-off__fx-patch-top { animation: la-bean-off-patch-top 1.1s steps(1, end) both; }
+.la-bean-off:hover .la-bean-off__thud, .la-bean-off.la-on .la-bean-off__thud { animation: la-bean-off-thud .9s both; }
+.la-bean-off:hover .la-bean-off__hop, .la-bean-off.la-on .la-bean-off__hop { animation: la-bean-off-hop .9s both; }
+.la-bean-off:hover .la-bean-off__squash, .la-bean-off.la-on .la-bean-off__squash { animation: la-bean-off-squash .9s both; }
+.la-bean-off:hover .la-bean-off__slash, .la-bean-off.la-on .la-bean-off__slash { animation: la-bean-off-slash .9s both; }
+.la-bean-off:hover .la-bean-off__fx-patch-rim, .la-bean-off.la-on .la-bean-off__fx-patch-rim { animation: la-bean-off-patch-rim .9s steps(1, end) both; }
+.la-bean-off:hover .la-bean-off__fx-patch-pit, .la-bean-off.la-on .la-bean-off__fx-patch-pit { animation: la-bean-off-patch-pit .9s steps(1, end) both; }
+.la-bean-off:hover .la-bean-off__fx-patch-top, .la-bean-off.la-on .la-bean-off__fx-patch-top { animation: la-bean-off-patch-top .9s steps(1, end) both; }
 @keyframes la-bean-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  11%, 47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  53%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  11.11%, 42.78% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48.89%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-bean-off-patch-rim {
   0% { opacity: 0; }
   5% { opacity: 1; }
-  53%, 100% { opacity: 0; }
+  48.89%, 100% { opacity: 0; }
 }
 @keyframes la-bean-off-patch-pit {
   0% { opacity: 0; }
-  8% { opacity: 1; }
-  53%, 100% { opacity: 0; }
+  7.78% { opacity: 1; }
+  48.89%, 100% { opacity: 0; }
 }
 @keyframes la-bean-off-patch-top {
   0% { opacity: 0; }
-  9% { opacity: 1; }
-  53%, 100% { opacity: 0; }
+  9.44% { opacity: 1; }
+  48.89%, 100% { opacity: 0; }
 }
 @keyframes la-bean-off-hop {
-  0%, 12% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17% { transform: translateX(-1px) rotate(-11deg); animation-timing-function: ease-in-out; }
-  23% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: translateX(1px) rotate(12deg); animation-timing-function: ease-in-out; }
-  35%, 100% { transform: none; }
+  0%, 12.22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.33% { transform: translateX(-1px) rotate(-11deg); animation-timing-function: ease-in-out; }
+  24.44% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30% { transform: translateX(1px) rotate(12deg); animation-timing-function: ease-in-out; }
+  36.67%, 100% { transform: none; }
 }
 @keyframes la-bean-off-squash {
-  0%, 37% { transform: none; animation-timing-function: ease-in-out; }
-  45%, 48% { transform: scale(1.1, .82); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  53%, 100% { transform: none; }
+  0%, 36.67% { transform: none; animation-timing-function: ease-in-out; }
+  43.89% { transform: scale(1.1, .82); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48.89%, 100% { transform: none; }
 }
 @keyframes la-bean-off-thud {
-  0%, 53% { transform: none; animation-timing-function: ease-out; }
-  58% { transform: scale(1.02, .94); animation-timing-function: ease-in-out; }
-  67% { transform: scale(.99, 1.02); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  0%, 48.89% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.44% { transform: scale(1.04, .86); animation-timing-function: ease-in-out; }
+  63.33% { transform: scale(.98, 1.04); animation-timing-function: ease-in-out; }
+  68.89% { transform: scale(1.015, .975); animation-timing-function: ease-in-out; }
+  73.89% { transform: scale(.995, 1.01); animation-timing-function: ease-in-out; }
+  78.89%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bean-off .la-bean-off__thud, .la-bean-off .la-bean-off__hop, .la-bean-off .la-bean-off__squash, .la-bean-off .la-bean-off__slash, .la-bean-off .la-bean-off__fx-patch-rim, .la-bean-off .la-bean-off__fx-patch-pit, .la-bean-off .la-bean-off__fx-patch-top { animation: none !important; } }
 `

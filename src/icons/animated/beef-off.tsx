@@ -7,54 +7,56 @@ export interface BeefOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // No meat: the slash pulls back and the cuts in the steak heal (__fx patches on the same curves); the steak is
-// peeled up to be slapped onto the grill, but the slash slices back down as it comes down and pins it, cut
-// again: no sizzle, no steam, just one dead thud.
+// lifted and tipped up to be slapped onto the grill, but the slash slices back down as it comes down and pins it,
+// cut again: the blow squashes the whole sign, which shivers to a halt. No sizzle, no steam.
 const css = `
 .la-beef-off .la-beef-off__thud { transform-box: view-box; transform-origin: 12px 23px; }
 .la-beef-off .la-beef-off__lift { transform-box: view-box; transform-origin: 20px 20px; }
 .la-beef-off .la-beef-off__fx-patch-side, .la-beef-off .la-beef-off__fx-patch-face, .la-beef-off .la-beef-off__fx-patch-bone, .la-beef-off .la-beef-off__fx-patch-top { opacity: 0; }
-.la-beef-off:hover .la-beef-off__thud, .la-beef-off.la-on .la-beef-off__thud { animation: la-beef-off-thud 1.1s both; }
-.la-beef-off:hover .la-beef-off__lift, .la-beef-off.la-on .la-beef-off__lift { animation: la-beef-off-lift 1.1s both; }
-.la-beef-off:hover .la-beef-off__slash, .la-beef-off.la-on .la-beef-off__slash { animation: la-beef-off-slash 1.1s both; }
-.la-beef-off:hover .la-beef-off__fx-patch-side, .la-beef-off.la-on .la-beef-off__fx-patch-side { animation: la-beef-off-patch-side 1.1s steps(1, end) both; }
-.la-beef-off:hover .la-beef-off__fx-patch-face, .la-beef-off.la-on .la-beef-off__fx-patch-face { animation: la-beef-off-patch-face 1.1s steps(1, end) both; }
-.la-beef-off:hover .la-beef-off__fx-patch-bone, .la-beef-off.la-on .la-beef-off__fx-patch-bone { animation: la-beef-off-patch-bone 1.1s steps(1, end) both; }
-.la-beef-off:hover .la-beef-off__fx-patch-top, .la-beef-off.la-on .la-beef-off__fx-patch-top { animation: la-beef-off-patch-top 1.1s steps(1, end) both; }
+.la-beef-off:hover .la-beef-off__thud, .la-beef-off.la-on .la-beef-off__thud { animation: la-beef-off-thud .9s both; }
+.la-beef-off:hover .la-beef-off__lift, .la-beef-off.la-on .la-beef-off__lift { animation: la-beef-off-lift .9s both; }
+.la-beef-off:hover .la-beef-off__slash, .la-beef-off.la-on .la-beef-off__slash { animation: la-beef-off-slash .9s both; }
+.la-beef-off:hover .la-beef-off__fx-patch-side, .la-beef-off.la-on .la-beef-off__fx-patch-side { animation: la-beef-off-patch-side .9s steps(1, end) both; }
+.la-beef-off:hover .la-beef-off__fx-patch-face, .la-beef-off.la-on .la-beef-off__fx-patch-face { animation: la-beef-off-patch-face .9s steps(1, end) both; }
+.la-beef-off:hover .la-beef-off__fx-patch-bone, .la-beef-off.la-on .la-beef-off__fx-patch-bone { animation: la-beef-off-patch-bone .9s steps(1, end) both; }
+.la-beef-off:hover .la-beef-off__fx-patch-top, .la-beef-off.la-on .la-beef-off__fx-patch-top { animation: la-beef-off-patch-top .9s steps(1, end) both; }
 @keyframes la-beef-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  11%, 43% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  11.11%, 41.67% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  47.78%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-beef-off-patch-side {
   0% { opacity: 0; }
-  4.8% { opacity: 1; }
-  49%, 100% { opacity: 0; }
+  5% { opacity: 1; }
+  47.78%, 100% { opacity: 0; }
 }
 @keyframes la-beef-off-patch-face {
   0% { opacity: 0; }
-  6.2% { opacity: 1; }
-  49%, 100% { opacity: 0; }
+  6.11% { opacity: 1; }
+  47.78%, 100% { opacity: 0; }
 }
 @keyframes la-beef-off-patch-bone {
   0% { opacity: 0; }
-  8.1% { opacity: 1; }
-  49%, 100% { opacity: 0; }
+  8.33% { opacity: 1; }
+  47.78%, 100% { opacity: 0; }
 }
 @keyframes la-beef-off-patch-top {
   0% { opacity: 0; }
-  9.3% { opacity: 1; }
-  49%, 100% { opacity: 0; }
+  10% { opacity: 1; }
+  47.78%, 100% { opacity: 0; }
 }
 @keyframes la-beef-off-lift {
-  0%, 13% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  38% { transform: rotate(11deg) scale(.94); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  49%, 100% { transform: none; }
+  0%, 12.22% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  36.67% { transform: translate(-.5px, -1.6px) rotate(9deg) scale(.9); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
+  47.78%, 100% { transform: none; }
 }
 @keyframes la-beef-off-thud {
-  0%, 49% { transform: none; animation-timing-function: ease-out; }
-  54% { transform: scale(1.02, .94); animation-timing-function: ease-in-out; }
-  63% { transform: scale(.99, 1.02); animation-timing-function: ease-in-out; }
-  72%, 100% { transform: none; }
+  0%, 47.78% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  53.33% { transform: scale(1.04, .86); animation-timing-function: ease-in-out; }
+  62.22% { transform: scale(.98, 1.04); animation-timing-function: ease-in-out; }
+  67.78% { transform: scale(1.015, .975); animation-timing-function: ease-in-out; }
+  72.78% { transform: scale(.995, 1.01); animation-timing-function: ease-in-out; }
+  77.78%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-beef-off .la-beef-off__thud, .la-beef-off .la-beef-off__lift, .la-beef-off .la-beef-off__slash, .la-beef-off .la-beef-off__fx-patch-side, .la-beef-off .la-beef-off__fx-patch-face, .la-beef-off .la-beef-off__fx-patch-bone, .la-beef-off .la-beef-off__fx-patch-top { animation: none !important; } }
 `
