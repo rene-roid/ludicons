@@ -14,16 +14,13 @@ const css = `
 .la-alarm-clock-check:hover .la-alarm-clock-check__bell-l, .la-alarm-clock-check.la-on .la-alarm-clock-check__bell-l { animation: la-alarm-clock-check-bell .9s ease-in-out both; }
 .la-alarm-clock-check:hover .la-alarm-clock-check__bell-r, .la-alarm-clock-check.la-on .la-alarm-clock-check__bell-r { animation: la-alarm-clock-check-bell .9s .035s ease-in-out both; }
 @keyframes la-alarm-clock-check-rattle {
-  0%, 82%, 100% { transform: none; }
+  0%, 64%, 100% { transform: none; }
   6%  { transform: translateY(-1px) rotate(-8deg); }
   14% { transform: translateY(-1px) rotate(8deg); }
   22% { transform: translateY(-1px) rotate(-7deg); }
   30% { transform: translateY(-1px) rotate(7deg); }
-  38% { transform: translateY(-.5px) rotate(-5deg); }
-  46% { transform: translateY(-.5px) rotate(5deg); }
-  54% { transform: rotate(-3deg); }
-  62% { transform: rotate(3deg); }
-  72% { transform: rotate(-1deg); }
+  38% { transform: translateY(-.5px) rotate(-6deg); }
+  46% { transform: translateY(-.5px) rotate(6deg); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
 }
 @keyframes la-alarm-clock-check-bell {
   0%, 70%, 100% { transform: none; }

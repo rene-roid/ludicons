@@ -19,13 +19,10 @@ const css = `
   10% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
   15% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
   20% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
-  25% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  30%, 52% { transform: none; animation-timing-function: ease-in-out; }
+  28%, 52% { transform: none; animation-timing-function: ease-in-out; }
   58% { transform: translateY(-.8px) rotate(3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   66% { transform: translateY(3.2px) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70% { transform: translateY(2.4px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  74%, 82% { transform: translateY(3px) rotate(-6deg); animation-timing-function: ease-in-out; }
-  93% { transform: translateY(-.3px) rotate(.6deg); animation-timing-function: ease-in-out; }
+  74%, 82% { transform: translateY(3px) rotate(-6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   100% { transform: none; }
 }
 @keyframes la-battery-flicker {

@@ -8,7 +8,7 @@ export interface BeachBallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // Slapped: a hand smacks the light ball from the top-left, so it dents flat along the blow and is shoved a
 // little, its band is sent spinning half a turn in one
-// decelerating sweep, and the soft vinyl jiggles back and forth before it settles round.
+// decelerating sweep, and the dent eases back out round.
 const css = `
 .la-beach-ball__ball { transform-box: view-box; transform-origin: 12px 12px; }
 .la-beach-ball__band { transform-box: view-box; transform-origin: 12px 12px; }
@@ -18,12 +18,7 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   12% { transform: translate(-.6px, -.6px) rotate(45deg) scale(1.03, 0.98) rotate(-45deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   20% { transform: translate(.9px, .9px) rotate(45deg) scale(0.74, 1.05) rotate(-45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32% { transform: translate(-.2px, -.2px) rotate(45deg) scale(1.09, 0.93) rotate(-45deg); animation-timing-function: ease-in-out; }
-  44% { transform: rotate(45deg) scale(0.94, 1.05) rotate(-45deg); animation-timing-function: ease-in-out; }
-  56% { transform: rotate(45deg) scale(1.04, 0.97) rotate(-45deg); animation-timing-function: ease-in-out; }
-  68% { transform: rotate(45deg) scale(0.98, 1.015) rotate(-45deg); animation-timing-function: ease-in-out; }
-  80% { transform: rotate(45deg) scale(1.01, 0.995) rotate(-45deg); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  52%, 100% { transform: none; }
 }
 @keyframes la-beach-ball-whirl {
   0%, 16% { transform: none; animation-timing-function: cubic-bezier(.25, .6, .35, 1); }

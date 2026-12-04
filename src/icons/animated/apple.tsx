@@ -8,7 +8,7 @@ export interface AppleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Two bites are taken out of the right side (chomp, chomp). Each bite is a circle in a mask that cuts
 // the outline, plus a "__fx" edge circle clipped to the inside of the apple that draws the concave
-// bitten edge. Both snap open together, the apple recoils and the stem shivers. After a short beat the
+// bitten edge. Both snap open together, the apple recoils and the stem flicks back. After a short beat the
 // apple heals: both bites slide back out of the edge together, refilling it, and it ends on the untouched Lucide apple (every bite
 // circle is scale(0) at rest).
 const css = `
@@ -17,31 +17,28 @@ const css = `
 .la-apple:hover :is(.la-apple__bite-1, .la-apple__fx-edge-1), .la-apple.la-on :is(.la-apple__bite-1, .la-apple__fx-edge-1) { animation: la-apple-chomp-1 1.2s .12s both; }
 .la-apple:hover :is(.la-apple__bite-2, .la-apple__fx-edge-2), .la-apple.la-on :is(.la-apple__bite-2, .la-apple__fx-edge-2) { animation: la-apple-chomp-2 .9s .42s both; }
 .la-apple:hover .la-apple__body, .la-apple.la-on .la-apple__body { animation: la-apple-recoil .7s ease-out both; }
-.la-apple:hover .la-apple__stem, .la-apple.la-on .la-apple__stem { animation: la-apple-shiver .7s ease-in-out both; }
+.la-apple:hover .la-apple__stem, .la-apple.la-on .la-apple__stem { animation: la-apple-flick .7s ease-out both; }
 @keyframes la-apple-chomp-1 {
-  0%   { transform: scale(0); animation-timing-function: cubic-bezier(.2, 1.4, .5, 1); }
+  0%   { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18%  { transform: scale(1); }
   65%  { transform: scale(1); animation-timing-function: cubic-bezier(.55, 0, .25, 1); }
   98%  { transform: translateX(5px) scale(1); }
   100% { transform: translateX(5px) scale(0); }
 }
 @keyframes la-apple-chomp-2 {
-  0%   { transform: scale(0); animation-timing-function: cubic-bezier(.2, 1.4, .5, 1); }
+  0%   { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   24%  { transform: scale(1); }
   53%  { transform: scale(1); animation-timing-function: cubic-bezier(.55, 0, .25, 1); }
   98%  { transform: translateX(5px) scale(1); }
   100% { transform: translateX(5px) scale(0); }
 }
 @keyframes la-apple-recoil {
-  0%, 12%, 42%, 100% { transform: none; }
+  0%, 12%, 40%, 80%, 100% { transform: none; }
   22%, 52% { transform: translateX(-.8px) rotate(-3deg); }
-  32%, 62% { transform: translateX(.3px) rotate(1deg); }
 }
-@keyframes la-apple-shiver {
+@keyframes la-apple-flick {
   0%, 100% { transform: none; }
   25% { transform: rotate(-14deg); }
-  50% { transform: rotate(10deg); }
-  75% { transform: rotate(-5deg); }
 }
 @media (prefers-reduced-motion: reduce) { .la-apple .la-apple__bite-1, .la-apple .la-apple__bite-2, .la-apple .la-apple__fx-edge-1, .la-apple .la-apple__fx-edge-2, .la-apple .la-apple__body, .la-apple .la-apple__stem { animation: none !important; } }
 `

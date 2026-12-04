@@ -8,7 +8,7 @@ export interface AvocadoIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Corked: the avocado is squeezed from the sides and the pit squishes, then squirts up and jams in the
 // neck like a cork (squashing as it wedges). The avocado is shaken hard to free it, the pit pops loose,
-// drops back into its hollow with a plop that squashes it, and the fruit jiggles to rest.
+// drops back into its hollow with a plop that squashes it and the fruit.
 const css = `
 .la-avocado .la-avocado__fruit { transform-box: view-box; transform-origin: 10px 14px; }
 .la-avocado .la-avocado__body { transform-box: view-box; transform-origin: 10px 14px; }
@@ -19,12 +19,9 @@ const css = `
 @keyframes la-avocado-squeeze {
   0% { transform: none; animation-timing-function: ease-in-out; }
   16% { transform: scale(.88, 1.04); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { transform: scale(1.05, .96); animation-timing-function: ease-in-out; }
-  33% { transform: scale(.98, 1.02); animation-timing-function: ease-in-out; }
-  40%, 68% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72% { transform: scale(1.05, .94); animation-timing-function: ease-in-out; }
-  81% { transform: scale(.97, 1.03); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  32%, 68% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72% { transform: scale(1.05, .94); animation-timing-function: ease-out; }
+  88%, 100% { transform: none; }
 }
 @keyframes la-avocado-shake {
   0%, 36% { transform: none; animation-timing-function: ease-in-out; }
@@ -37,14 +34,10 @@ const css = `
 @keyframes la-avocado-cork {
   0% { transform: none; animation-timing-function: ease-in-out; }
   16% { transform: scale(.78, 1.2); animation-timing-function: cubic-bezier(.3, .8, .4, 1); }
-  26% { transform: translate(5.4px, -5.4px) scale(.86); animation-timing-function: ease-out; }
-  31% { transform: translate(4.6px, -4.6px) scale(.93); animation-timing-function: ease-in-out; }
-  36%, 51% { transform: translate(5px, -5px) scale(.9); animation-timing-function: ease-in-out; }
+  28%, 51% { transform: translate(5px, -5px) scale(.9); animation-timing-function: ease-in-out; }
   56% { transform: translate(5.3px, -5.3px) scale(.9); animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
   68% { transform: translate(-.2px, .5px) scale(1.18, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77% { transform: translateY(-.8px) scale(.94, 1.07); animation-timing-function: ease-in-out; }
-  86% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-avocado .la-avocado__fruit, .la-avocado .la-avocado__body, .la-avocado .la-avocado__pit { animation: none !important; } }
 `

@@ -7,7 +7,7 @@ export interface BookDashedIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 // Made real: the dashes of the placeholder stretch forward along the outline until they join into a solid book,
-// which drops into place with the same rock as book's slap; then the dashes shrink back to a placeholder.
+// which drops into place with a single rock; then the dashes shrink back to a placeholder.
 // The solid outline is a stand-in on Lucide's book path whose dash pattern matches the dashed pieces exactly.
 const css = `
 .la-book-dashed__fx-outline { opacity: 0; }
@@ -28,9 +28,7 @@ const css = `
 @keyframes la-book-dashed-join {
   0% { stroke-dasharray: 5.5 4 1.5 4 5.43 4 1.5 4 4.57 4 1.5 4 3 4 3.07 4 1.5 4 10.85 4 1.5 4 2.5 6; transform: none; animation-timing-function: cubic-bezier(.55, 0, .4, 1); }
   31.3% { stroke-dasharray: 9.5 0 5.5 0 9.43 0 5.5 0 8.57 0 5.5 0 7 0 7.07 0 5.5 0 14.85 0 5.5 0 8.5 0; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  37.39% { stroke-dasharray: 9.5 0 5.5 0 9.43 0 5.5 0 8.57 0 5.5 0 7 0 7.07 0 5.5 0 14.85 0 5.5 0 8.5 0; transform: rotate(2.5deg); animation-timing-function: ease-in-out; }
-  46.09% { stroke-dasharray: 9.5 0 5.5 0 9.43 0 5.5 0 8.57 0 5.5 0 7 0 7.07 0 5.5 0 14.85 0 5.5 0 8.5 0; transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  54.78% { stroke-dasharray: 9.5 0 5.5 0 9.43 0 5.5 0 8.57 0 5.5 0 7 0 7.07 0 5.5 0 14.85 0 5.5 0 8.5 0; transform: rotate(.5deg); animation-timing-function: ease-in-out; }
+  37.39% { stroke-dasharray: 9.5 0 5.5 0 9.43 0 5.5 0 8.57 0 5.5 0 7 0 7.07 0 5.5 0 14.85 0 5.5 0 8.5 0; transform: rotate(2.5deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   62.61% { stroke-dasharray: 9.5 0 5.5 0 9.43 0 5.5 0 8.57 0 5.5 0 7 0 7.07 0 5.5 0 14.85 0 5.5 0 8.5 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
   93.91%, 100% { stroke-dasharray: 5.5 4 1.5 4 5.43 4 1.5 4 4.57 4 1.5 4 3 4 3.07 4 1.5 4 10.85 4 1.5 4 2.5 6; transform: none; }
 }

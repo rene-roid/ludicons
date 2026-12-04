@@ -21,8 +21,7 @@ const css = `
   0% { transform: none; }
   32.17% { transform: none; animation-timing-function: ease-in; }
   38.26% { transform: translateY(0.7px); animation-timing-function: ease-out; }
-  46.09% { transform: translateY(-0.24px); animation-timing-function: ease-in-out; }
-  54.78%, 100% { transform: none; }
+  52%, 100% { transform: none; }
 }
 @keyframes la-book-open-text-show {
   0%, 0.7% { opacity: 0; }
@@ -33,8 +32,7 @@ const css = `
   0%, 0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   7.65% { transform: skewY(-9deg) scaleX(.8); animation-timing-function: cubic-bezier(.55, 0, .8, .5); }
   21.04% { transform: skewY(-5deg) scaleX(.04); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  38.26% { transform: skewY(2.5deg) scaleX(-1.02); animation-timing-function: ease-in-out; }
-  45.22% { transform: skewY(-1deg) scaleX(-.99); animation-timing-function: ease-in-out; }
+  38.26% { transform: skewY(2.5deg) scaleX(-1.02); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   52.17%, 100% { transform: scaleX(-1); }
 }
 @keyframes la-book-open-text-write-1 {

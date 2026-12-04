@@ -8,8 +8,8 @@ export interface ALargeSmallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 
 const css = `
 .la-a-large-small .la-big, .la-a-large-small .la-small { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-a-large-small:hover .la-big, .la-a-large-small.la-on .la-big { animation: la-a-large-small-pop .55s cubic-bezier(.34,1.56,.64,1) both; }
-.la-a-large-small:hover .la-small, .la-a-large-small.la-on .la-small { animation: la-a-large-small-pop .55s .12s cubic-bezier(.34,1.56,.64,1) both; }
+.la-a-large-small:hover .la-big, .la-a-large-small.la-on .la-big { animation: la-a-large-small-pop .55s cubic-bezier(.2,.9,.3,1) both; }
+.la-a-large-small:hover .la-small, .la-a-large-small.la-on .la-small { animation: la-a-large-small-pop .55s .12s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes la-a-large-small-pop {
   0%   { transform: scale(.4); opacity: 0; }
   40%  { opacity: 1; }

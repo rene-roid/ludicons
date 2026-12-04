@@ -7,8 +7,8 @@ export interface AxeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Lumberjack: the axe is heaved back slowly over the shoulder, pivoting in the hand, then hacks down
-// and bites into an unseen log a hair past its rest pose. Wood chips fly off the blade and the handle
-// judders from the shock before it settles.
+// and bites into an unseen log a hair past its rest pose. Wood chips fly off the blade, then the axe is
+// worked loose back to its rest pose.
 const css = `
 .la-axe { overflow: visible; }
 .la-axe .la-axe__axe { transform-box: view-box; transform-origin: 4.5px 19.5px; }
@@ -21,12 +21,8 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   27% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
   33% { transform: rotate(-19.5deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  42% { transform: rotate(2deg); animation-timing-function: ease-out; }
-  48% { transform: rotate(-1.4deg); animation-timing-function: ease-in-out; }
-  55% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  62% { transform: rotate(-.5deg); animation-timing-function: ease-in-out; }
-  70% { transform: rotate(.25deg); animation-timing-function: ease-in-out; }
-  78%, 100% { transform: none; }
+  42%, 54% { transform: rotate(2deg); animation-timing-function: ease-in-out; }
+  72%, 100% { transform: none; }
 }
 @keyframes la-axe-chip-1 {
   0%, 41% { opacity: 0; transform: none; }

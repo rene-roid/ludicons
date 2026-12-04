@@ -8,7 +8,7 @@ export interface AudioWaveformIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 
 // A word travels down the line: a ripple runs through the wave from left to right. Each hump in turn
 // ducks almost flat, then springs back out past its height (the small outer humps leap, the tall middle
-// ones have no headroom and just kick), bounces once and settles, so the pulse visibly travels.
+// ones have no headroom and just kick) and eases back, so the pulse visibly travels.
 // The single Lucide path is swapped for __fx stand-ins (its arcs and the straight runs between them)
 // for the length of the play. Each hump's height lives in a registered custom property, and every arc
 // and every run computes its transform from the same properties, so the joints can never come apart.
@@ -34,37 +34,29 @@ const css = `
   0% { --la-audio-waveform-m1: 1; animation-timing-function: ease-in-out; }
   10% { --la-audio-waveform-m1: 1; animation-timing-function: ease-in-out; }
   16% { --la-audio-waveform-m1: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { --la-audio-waveform-m1: 1.6; animation-timing-function: ease-in-out; }
-  32% { --la-audio-waveform-m1: 0.78; animation-timing-function: ease-in-out; }
-  40% { --la-audio-waveform-m1: 1.2; animation-timing-function: ease-in-out; }
-  48%, 100% { --la-audio-waveform-m1: 1; }
+  24% { --la-audio-waveform-m1: 1.6; animation-timing-function: ease-out; }
+  38%, 100% { --la-audio-waveform-m1: 1; }
 }
 @keyframes la-audio-waveform-h2 {
   0% { --la-audio-waveform-m2: 1; animation-timing-function: ease-in-out; }
   17% { --la-audio-waveform-m2: 1; animation-timing-function: ease-in-out; }
   23% { --la-audio-waveform-m2: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31% { --la-audio-waveform-m2: 1.05; animation-timing-function: ease-in-out; }
-  39% { --la-audio-waveform-m2: 0.78; animation-timing-function: ease-in-out; }
-  47% { --la-audio-waveform-m2: 1.025; animation-timing-function: ease-in-out; }
-  55%, 100% { --la-audio-waveform-m2: 1; }
+  31% { --la-audio-waveform-m2: 1.05; animation-timing-function: ease-out; }
+  45%, 100% { --la-audio-waveform-m2: 1; }
 }
 @keyframes la-audio-waveform-h3 {
   0% { --la-audio-waveform-m3: 1; animation-timing-function: ease-in-out; }
   24% { --la-audio-waveform-m3: 1; animation-timing-function: ease-in-out; }
   30% { --la-audio-waveform-m3: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38% { --la-audio-waveform-m3: 1.05; animation-timing-function: ease-in-out; }
-  46% { --la-audio-waveform-m3: 0.78; animation-timing-function: ease-in-out; }
-  54% { --la-audio-waveform-m3: 1.025; animation-timing-function: ease-in-out; }
-  62%, 100% { --la-audio-waveform-m3: 1; }
+  38% { --la-audio-waveform-m3: 1.05; animation-timing-function: ease-out; }
+  52%, 100% { --la-audio-waveform-m3: 1; }
 }
 @keyframes la-audio-waveform-h4 {
   0% { --la-audio-waveform-m4: 1; animation-timing-function: ease-in-out; }
   31% { --la-audio-waveform-m4: 1; animation-timing-function: ease-in-out; }
   37% { --la-audio-waveform-m4: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { --la-audio-waveform-m4: 1.6; animation-timing-function: ease-in-out; }
-  53% { --la-audio-waveform-m4: 0.78; animation-timing-function: ease-in-out; }
-  61% { --la-audio-waveform-m4: 1.2; animation-timing-function: ease-in-out; }
-  69%, 100% { --la-audio-waveform-m4: 1; }
+  45% { --la-audio-waveform-m4: 1.6; animation-timing-function: ease-out; }
+  59%, 100% { --la-audio-waveform-m4: 1; }
 }
 @keyframes la-audio-waveform-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }

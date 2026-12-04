@@ -7,7 +7,7 @@ export interface BabyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Bounced on a knee: the baby crouches, is bounced up twice, squashing on each landing, squeezes its
-// eyes shut with glee and grins wide, then rocks side to side giggling until it calms down.
+// eyes shut with glee and grins wide, then rocks side to side once, giggling.
 const css = `
 .la-baby .la-baby__head { transform-box: view-box; transform-origin: 12px 21px; }
 .la-baby .la-baby__eye, .la-baby .la-baby__mouth { transform-box: fill-box; transform-origin: center; }
@@ -22,16 +22,13 @@ const css = `
   38% { transform: translateY(-1.1px) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   47% { transform: scale(1.04, .94); animation-timing-function: ease-in-out; }
   57% { transform: rotate(-6deg); animation-timing-function: ease-in-out; }
-  67% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  77% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  87% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  95%, 100% { transform: none; }
+  69% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
+  84%, 100% { transform: none; }
 }
 @keyframes la-baby-squint {
   0%, 12% { transform: none; animation-timing-function: ease-out; }
   20%, 70% { transform: scale(1.3, .3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80% { transform: scale(1.15); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  86%, 100% { transform: none; }
 }
 @keyframes la-baby-grin {
   0%, 12% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

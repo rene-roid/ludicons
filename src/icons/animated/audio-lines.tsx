@@ -8,7 +8,7 @@ export interface AudioLinesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 
 // The beat drops: the music hushes and every bar sinks into a stub, holds its breath, then the bass
 // kicks and the bars blast back up past their height in a shockwave that runs out from the tallest bar,
-// and bounce twice to rest. The bars shrink with a centred dash so their round caps stay round.
+// and ease back down to rest. The bars shrink with a centred dash so their round caps stay round.
 const css = `
 .la-audio-lines .la-audio-lines__bar { transform-box: fill-box; transform-origin: center; }
 .la-audio-lines:hover .la-audio-lines__bar, .la-audio-lines.la-on .la-audio-lines__bar { animation: la-audio-lines-drop .95s both; }
@@ -18,11 +18,8 @@ const css = `
 @keyframes la-audio-lines-drop {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, 0); }
   18%, 30% { stroke-dasharray: .15 2; stroke-dashoffset: -.425; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(1.16); animation-timing-function: ease-in-out; }
-  54% { stroke-dasharray: .62 2; stroke-dashoffset: -.19; transform: none; animation-timing-function: ease-in-out; }
-  65% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(1.06); animation-timing-function: ease-in-out; }
-  76% { stroke-dasharray: .86 2; stroke-dashoffset: -.07; transform: none; animation-timing-function: ease-in-out; }
-  87%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
+  42% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(1.16); animation-timing-function: ease-out; }
+  64%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-audio-lines .la-audio-lines__bar { animation: none !important; } }
 `

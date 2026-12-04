@@ -22,8 +22,7 @@ const css = `
   53% { transform: translateX(-.9px) rotate(-2.5deg); animation-timing-function: ease-in-out; }
   57% { transform: translateX(.5px) rotate(1.2deg); animation-timing-function: ease-in-out; }
   61%, 84% { transform: none; animation-timing-function: ease-in-out; }
-  90% { transform: translateY(.9px); animation-timing-function: ease-in-out; }
-  95% { transform: translateY(-.2px); animation-timing-function: ease-in-out; }
+  90% { transform: translateY(.9px); animation-timing-function: ease-out; }
   100% { transform: none; }
 }
 @keyframes la-battery-low-warn {

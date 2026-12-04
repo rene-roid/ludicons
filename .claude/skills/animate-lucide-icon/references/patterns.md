@@ -4,11 +4,15 @@ Every snippet uses `P` for the `la-<name>` prefix. Copy the keyframes into the i
 stay self-contained). These are the exact motions used by the shipped icons, which you can open as
 reference implementations in `src/icons/animated/`.
 
+**No bouncy endings by default** (see the skill's *Design rules*): after the action, return to rest with
+a smooth ease-out. Spring easings, overshoot-and-settle and shrinking wobble tails are only for things
+whose job is to oscillate (bells ringing, pendulums swinging, a head shaking "no", a plucked string).
+
 ## What to do with which kind of object
 
 | Object / icon family | Story | Motion |
 |---|---|---|
-| Arrows, chevrons, carets | moves the way it points | wind up, dart the way it points, overshoot and settle; never park it off to the side at frame 0 |
+| Arrows, chevrons, carets | moves the way it points | wind up, dart the way it points, ease back to rest; never park it off to the side at frame 0 |
 | Letters / text (`a-large-small`, `ad`) | gets typed / set | pop up from the baseline (`origin 50% 100%`), staggered; frames draw first |
 | Lines, graphs, signals (`activity`) | gets traced | `draw` along the path |
 | Alarm clocks, bells, phones ringing | rings | `rattle` the body + `bell` on the clappers; hands `spin` |
@@ -20,40 +24,40 @@ reference implementations in `src/icons/animated/`.
 | Air, wind, smoke, steam, water | leaves its source | `flow` along the physical direction, staggered per stream |
 | Alarms / warning lights | alerts | `flash` with `steps(1,end)`, after the trigger arrives |
 | Cast / upload / send | travels to the target, the target reacts | the sender crouches and fires toward the target (squash, stretch), the target catches it with a pulse, the sender drops back and squashes (`airplay`) |
-| Align center | buoys | boxes bob on the line in damped oscillation (`align-center-*`) |
+| Align center | buoys | boxes are pushed off the line once and ease back (`align-center-*`) |
 | Align start / end (a wall or floor line) | impact | the short box drops into the edge, the edge gives and the other box hops (`align-end-*`, `align-start-*`) |
-| Distribute center (ticks through boxes) | pistons | boxes slide along their sticks in opposite phase, damped |
+| Distribute center (ticks through boxes) | pistons | boxes slide along their sticks in opposite phase, one push, ease back |
 | Distribute end | elevators | one box rides its rail and back, then the other |
 | Distribute start | wave | same undulation, the second box follows the first |
 | Justify center | seesaw | one side up, the other down, with a tilt, over the pivot line |
 | Justify start / end | Newton's cradle | the hitter knocks the other box into the wall, which shudders |
 | Space around | ping-pong | the box bounces between the rails, each rail jolts when hit |
 | Space between | spring apart | boxes start squeezed together and fly out onto their rails |
-| Vessels / containers under pressure (amphora) | squeeze + pop | the sides pinch in ≤.7px, the lid pops straight up with a wobble (overflow visible), `__fx` air puffs escape and fade, the lid drops back on |
+| Vessels / containers under pressure (amphora) | squeeze + pop | the sides pinch in ≤.7px, the lid pops straight up and tumbles (overflow visible), `__fx` air puffs escape and fade, the lid drops back on |
 | Angles / hinges / things that open (angle) | opens | an `__fx` stand-in leg swings up around the corner from lying flat; the arc reveals from its far end with the **same** easing |
 | Distribute center, side ticks (vertical) | springs | each box hangs between spring ticks anchored to the walls; the ticks `scaleX` from their wall end, one compresses while the other stretches |
 | Tools being used (anvil) | in use | an `__fx` hammer appears raised, swings from the hand and strikes twice; sparks flow off each blow; the anvil dips ≤.6px and rings, the base thuds |
 | Food (apple) | bite | mask circles plus a clipped concave `__fx` edge snap open; the bite holds while hovered |
-| Hanging things (anchor) | sway | rotate around the hanging point (view-box origin), damped |
+| Hanging things (anchor) | sway | rotate around the hanging point (view-box origin), a few shrinking swings ending on an ease-out |
 | Camera iris (aperture) | iris | the blade group rotates 60° (6-fold symmetric, so it ends identical) while scaling down and back up |
 | Antennas / receivers | signal | the elements sway on their base in a staggered wave |
 | Vehicles | drive | the body bumps (wheels stay planted), lights flash with `steps(1,end)` |
 | Glyphs / letters (&) | handwriting | draw the main stroke with an ease-in-out, then the flick; doubles clone out from behind |
 | Windows | open / focus | zoom open + ruled bars; traffic lights pop in sequence; symbols act on the window (minus minimises, plus grows, x shakes) |
-| Boxes with lids (archive) | under pressure | like amphora: the box squeezes, the lid pops off with a wobble (overflow visible), `__fx` puffs curl out of the seam; "down" drops the arrow in through a mask under the lid; "up" punches the lid off from inside; "x" rattles, then the X is *stamped* (scale 2.6 → 1, rotate, fade in) and squashes the box |
+| Boxes with lids (archive) | under pressure | like amphora: the box squeezes, the lid pops off and tumbles (overflow visible), `__fx` puffs curl out of the seam; "down" drops the arrow in through a mask under the lid; "up" punches the lid off from inside; "x" rattles, then the X is *stamped* (scale 2.6 → 1, rotate, fade in) and squashes the box |
 | Big arrows | travel through | wind up, zoom off into the distance the way they point (shrink to .12 while moving 7px), swap sides while invisible, rush back in growing, squash as they brake. Never cross the frame edge |
-| Arrows with a dash / bar | launch | squash toward the dash, spring away, the dash kicks back and twangs (stretches along its length) |
-| Plain arrows | thwack | drawn back 2px, flies 3.8px the way it points and sticks (3.4px), quivers ±9° → ±1° about its tip (inner `__quiver` group, origin at the tip), springs back. Nothing else may use the stuck-arrow quiver |
+| Arrows with a dash / bar | launch | squash toward the dash, shoot away, the dash kicks back and twangs (stretches along its length) |
+| Plain arrows | thwack | drawn back 2px, flies 3.8px the way it points and sticks (3.4px), quivers 9° → −5° about its tip (inner `__quiver` group, origin at the tip), eases back. Two swings, no more. Nothing else may use the stuck-arrow quiver |
 | Sort arrows (0-1, a-z…) | juggle | from rest the pair is shuffled out of order, then juggled back side by side (scaled .8, offset in x, spinning ±25°) into order; the arrow pumps |
 | Arrows from a line | reload + release | the arrow is sucked behind the line (mask) only until its tip peeks out (never an empty frame), the line twangs as it lets go, the arrow shoots back out fast, squashes and rocks to rest with ease-in-out |
-| Furniture (armchair) | flopped into | the seat squashes hard (origin at the leg tops), legs splay from their tops, `__fx` dust at the feet, spring back, rock side to side on the legs |
-| Screens / devices (whole object) | powers on | the screen flickers on with `steps(1,end)`, the content blooms out from the centre, the frame gives a small kick (≤1.1) and settles |
-| Symbols stamped on (x, check on a box) | stamp | the symbol falls from `scale(2.6) rotate(-25deg)` with an ease-in, the base squashes on impact, the symbol overshoots and settles |
-| Sort by size (narrow-wide bars) | tape measures | each bar is tugged (`scaleX` 1.1 from its left end), snaps back into it (dash offset 0 → 1.1, fast ease-in, staggered), the arrow jolts per snap, then the bars are pulled out again (offset → 0) and overshoot `scaleX(1.12)` with a damped wobble |
+| Furniture (armchair) | flopped into | the seat squashes hard (origin at the leg tops), legs splay from their tops, `__fx` dust at the feet, ease back up. No rocking afterwards |
+| Screens / devices (whole object) | powers on | the screen flickers on with `steps(1,end)`, the content blooms out from the centre, the frame gives a small kick (≤1.1) and eases back |
+| Symbols stamped on (x, check on a box) | stamp | the symbol falls from `scale(2.6) rotate(-25deg)` with an ease-in, the base squashes on impact, the symbol eases to its size |
+| Sort by size (narrow-wide bars) | tape measures | each bar is tugged (`scaleX` 1.1 from its left end), snaps back into it (dash offset 0 → 1.1, fast ease-in, staggered), the arrow jolts per snap, then the bars are pulled out again (offset → 0) and ease into their lengths |
 | Arrow to a dot | spring plunger | shaft `scaleY` from its top (view-box origin) with the head translated by `length × (s − 1)` on the **same** easing so they stay joined: coil .75, strike 1.17; the dot squashes `scale(1.7, .5)` from its bottom and `__fx` ellipse ripples expand and fade |
 | Arrow to a line / wall | trampoline | hide the line with `steps(1,end)` opacity and swap in two `__fx` halves that rotate about the line's outer ends (±13°) so it sags into a V under the landing arrow, flings it back, second smaller landing |
-| Two opposite arrows (down-up, left-right) | revolving door | the icon is 180°-symmetric: wind back, spin to 192° while scaling to .78 and back, then a `steps(1,end)` segment jumps 192° → 12° (identical image) and the wobble settles to `none`; then each arrow crouches .8px and shoots 2.2px the way it points, the second 40ms later |
-| Badges (`badge-*`) | seal stamped into wax | `__seal` group (view-box 12 12) holds the badge **and** the symbol: lift `scale(1.07) rotate(-5deg)` by 200ms, slam to `scale(.84)` at 280ms (fast ease-in), jiggle `scale(1.09,.91)` → (.95,1.05) → (1.03,.97) → (.99,1.01) → rest by 625ms; four `__fx-tick` impact lines draw outward from the corners and fade (280–520ms). The symbol beat follows and must mean something: check wiped while lifted and re-ticked; ! rattles like an alarm about its dot; currency signs spin like a coin on the spot (wind back 25° and shrink to .9, whirl to -375°, settle at -360° then `steps(1,end)` to `none`). Other symbol beats so far: i hops its dot-head off the stem; minus is a plucked string (two `__fx` halves rotating about the line's ends, so they always meet); percent's slash half-retracts and re-slices, knocking the dots apart; plus is built bar by bar from a dot (centred dash) and twisted home; ? tilts its head; X is re-slashed and shakes "no". No hop: the user rejected the jump. Plain badge .85s, with a symbol 1.1s. Never spin the badge itself: the outline is rotationally symmetric, so a spin is invisible |
+| Two opposite arrows (down-up, left-right) | revolving door | the icon is 180°-symmetric: wind back, spin to 192° while scaling to .78 and back, then a `steps(1,end)` segment jumps 180° → 0 (identical image), decelerating into it with no overshoot; then each arrow crouches .8px and shoots 2.2px the way it points, the second 40ms later |
+| Badges (`badge-*`) | seal stamped into wax | `__seal` group (view-box 12 12) holds the badge **and** the symbol: lift `scale(1.07) rotate(-5deg)` by 200ms, slam to `scale(.84)` at 280ms (fast ease-in), one ease-out back to rest by 625ms (the old jiggle was removed); four `__fx-tick` impact lines draw outward from the corners and fade (280–520ms). The symbol beat follows and must mean something: check wiped while lifted and re-ticked; ! rattles like an alarm about its dot; currency signs spin like a coin on the spot (wind back 25° and shrink to .9, whirl and decelerate into -360° then `steps(1,end)` to `none`, no overshoot). Other symbol beats so far: i hops its dot-head off the stem; minus is a plucked string (two `__fx` halves rotating about the line's ends, so they always meet); percent's slash half-retracts and re-slices, knocking the dots apart; plus is built bar by bar from a dot (centred dash) and twisted home; ? tilts its head; X is re-slashed and shakes "no". No hop: the user rejected the jump. Plain badge .85s, with a symbol 1.1s. Never spin the badge itself: the outline is rotationally symmetric, so a spin is invisible |
 | Audio bars (`audio-lines*`) | beat drop | each bar shrinks to a stub with a **centred** dash (`dasharray f 2`, `offset -(1-f)/2`) so the round caps stay round, overshoot with `scaleY(1.15)`, staggered outward from the tallest bar. Symbol variants: the symbol leaves and the bars it cut or cramped heal into whole `__fx` stand-ins (swapped with `steps(1,end)` opacity as the slash or X clears them), the beat plays, then the symbol returns and each bar is cut back to its Lucide pieces at the moment it is reached and shudders dead (`scaleY .78 → 1.05 → 1`). Never let cut pieces dance while their gaps no longer line up with the slash |
 | Single-path shapes that must deform (`audio-waveform`) | stand-ins on shared variables | swap the path for `__fx` arcs and straight runs; drive each hump with a registered `@property` number animated on the root, and compute every piece's `translateY`/`scaleY` from those variables in `calc()`, so joints stay exact at every frame. Write the `syntax` as `"\\3C number\\3E"`: a literal `<number>` inside an svg `<style>` is parsed as a tag in server-rendered HTML and kills the whole stylesheet |
 | Round-bottomed things (`bangladeshi-taka`) | roly-poly | rock about the centre of the round bottom with `translateX(r × θ)` in the **same** keyframe (r = bowl radius + stroke), so it rolls instead of pivoting; loose parts (crossbar) flail a beat behind |
@@ -68,24 +72,24 @@ reference implementations in `src/icons/animated/`.
 | `-off` with a slam (`bean-off`, `beef-off`, `beer-off`) | attempt, slammed | slash retracts, `__fx` patches heal the cuts, the object's attempt is big (a real hop, a high lift, a full swing back), the slash redraws in ~70ms exactly as the object slams back to rest, then the whole sign is *held* squashed ~160ms with a shiver before it lets go. A one-frame thud read as a blip |
 | Beds (`bed*`) | making the bed | front views: fluff the pillow block *in place* from its bottom edge (squeeze `scale(1.12,.78)`, puff `scale(.94,1.15)`, repeat smaller) in a nested group that rocks ±3°; only the pillow squashes, the frame thuds ≤.6px on the last squash. Lifting the pillow off read as the headboard jumping off. Side view: the mattress, base and pillow line rotate rigidly about the headboard joint, are hauled up by the foot and dropped; one leg bounce, the post rattles. Rejected: a breathing swell and a flop (jelly pulse), z props (specks) |
 | Bounced balls (`basketball`) | dribble | shrink to .86 about the floor point (12 23) to buy vertical room, slap down into `scale(1.02,.66)`, rebound stretched, a softer second dribble; only the seams rotate |
-| Inflatables (`beach-ball`) | slap and jiggle | squash along a diagonal with `rotate(45deg) scale(a,b) rotate(-45deg)`, jiggle, and spin only the band half a turn in one decelerating sweep (`steps` back to `none`, it is 180°-symmetric) |
-| Liquids in glass (`beaker`) | swirl | swing the glass from the rim (origin at the rim centre) ±15° damped; the liquid line counter-rotates about its own centre with a lag so it stays roughly level and sloshes up the far wall |
+| Inflatables (`beach-ball`) | slap | squash along a diagonal with `rotate(45deg) scale(a,b) rotate(-45deg)`, ease back (no jiggle), and spin only the band half a turn in one decelerating sweep (`steps` back to `none`, it is 180°-symmetric) |
+| Liquids in glass (`beaker`) | swirl | swing the glass from the rim (origin at the rim centre) a few shrinking swings ending on an ease-out; the liquid line counter-rotates about its own centre with a lag so it stays roughly level and sloshes up the far wall |
 | Typography lines (`baseline`) | snap to line | the letter is pulled up off the line and dangles tilting, the line strains up, the letter is yanked down feet first and rides the line down as it gives |
 | Tubs and taps (`bath`) | run the water | the spout mouth coughs (rotate ±30°), a dotted `__fx` stream flows (`dasharray .1 .34`, offset running negative), the tub settles, `__fx` bubbles rise above the rim, swell and pop with `steps` |
 | Batteries (`battery*`) | charge cells | bars drain toward their bottom and refill from it with `pathLength` dashes (sign of the offset depends on which end the `d` starts), overshooting `scaleY(1.3)` from the bottom; the cell jumps (vertical only, the terminal sits on the right edge) and the terminal flicks taller. Symbols: the dead one is shaken and its last bar holds then drains; the bolt strikes back in whole and crackles; the ! leaps out through the top gap; the plus recharges stroke by stroke |
 | Push-button devices (`bell-electric`) | press and ring | the button shrinks uniformly toward the point where its wire meets it (so they never part) and is held; one travelling dash gap runs down the wire; the gong is shrunk to .93 about its mount and rattles ±12° in four hard strikes ~80ms apart (a circle's rotation only shows as a sideways shift, so it must be big); the sound arc is kicked out and dash-redrawn on each strike |
-| Money (`banknote`, `-check`, `-x`) | minted | the medallion is lifted *up* off the note (translateY −2.5, ≤1.2×), struck back down to .84× with a fast ease-in, the note jolts 1px with a damped rebound, the dots (stand-ins, the Lucide path is one) pop on one after the other; check = pulled back and flicked out, x = snatched off early and stamped back, then the note shakes "no". A 1.6× swell read as a zoom pulse |
-| Glass, windows (`balcony`) | sun glint | two bold solid `__fx` streaks (≥1.4 wide, butt caps) in a clipPath of the panes inset from the strokes; creep in, ease back, whip across with a fast ease-in; the handrail alone rings (±1.5px damped jolt) as the glint leaves |
+| Money (`banknote`, `-check`, `-x`) | minted | the medallion is lifted *up* off the note (translateY −2.5, ≤1.2×), struck back down to .84× with a fast ease-in, the note jolts 1px and eases back, the dots (stand-ins, the Lucide path is one) pop on one after the other; check = pulled back and flicked out, x = snatched off early and stamped back, then the note shakes "no". A 1.6× swell read as a zoom pulse |
+| Glass, windows (`balcony`) | sun glint | two bold solid `__fx` streaks (≥1.4 wide, butt caps) in a clipPath of the panes inset from the strokes; creep in, ease back, whip across with a fast ease-in. Nothing else moves: the railing's damped "ting" was rejected as a gratuitous bounce |
 | Muscles (`biceps-flexed`) | swell | grow the muscle curve about its attached end (scale ~1.5 and turn it into free space), with `stroke-width` set to 2/s so its weight holds; stretching a shallow arc away from its chord turns it into a pointed tent. The big outer dome reads as the shoulder: never bulge that |
 | Glyph sets of twin parts (`binary`) | dial shuffle | an outer group orbits the centre with a steps jump at 180° + overshoot (the twins are translations of each other); each part counter-rotates about its own centre with exactly negated keyframes so it stays upright; an inner group shrinks parts mid-orbit so neighbours never touch |
 | Radial n-fold symbols (`biohazard`) | burst and suck back | per-part `--x/--y` radial unit vectors and one shared `translate(calc(var(--x)*k), …)` keyframe push the blades out ~2.4px while the sign scales to .85 on the same stops so the tips stay inside; sucked back in past rest with a thump. No rotation: a spinning trefoil reads as a shuriken |
 | Thrown objects (`bone`) | fetch | wind back, fly along the diagonal shrinking to ~.45 while spinning a multiple of the shape's symmetry, come back growing, swap to `none` with `steps(1,end)` on landing, then bounce, rock and impact ticks off both ends |
-| Explosives (`bomb`) | blow up and replace | fuse starburst + rising tremble and swell; at the peak the body vanishes with `steps(1,end)` and a jagged pow star plus thick blast lines fill the frame (overflow visible, never an empty frame); a fresh copy then slams in like ban's stamp (huge and tilted, fast ease-in, ticks, damped rock) |
+| Explosives (`bomb`) | blow up and replace | fuse starburst + rising tremble and swell; at the peak the body vanishes with `steps(1,end)` and a jagged pow star plus thick blast lines fill the frame (overflow visible, never an empty frame); a fresh copy then slams in like ban's stamp (huge and tilted, fast ease-in, ticks, eases back) |
 | Mined / struck objects (`bitcoin`) | pickaxe | an `__fx` pickaxe (crescent head, both points toward the hand, stroke-2 handle) swung about the hand from outside the frame, strikes an outer shoulder twice (anvil timing); the target is knocked ≤1px and tilted away, dash sparks fly outward, then the reward (a hop and a solid 4-point glint) lands at rest |
 | Wireless symbols (`bluetooth*`) | broadcast | the full-height rune can't hop or squash (jelly), so it recoils rigidly (rock ±5° about its centre) like a transmitter; one solid `__fx` arc per side is reused for each pulse (never two on one side), rolls ~2px out and is erased with a dash instead of fading. connected: the dashes slide out whole and slam back in to pair; searching: the real dot and arc are knocked out by each pulse; off: the slash knocks the rune over rigidly and the waves vanish |
 | Motor appliances (`blender`) | motor hum | jar rattles evenly (±3.5° about the top of the base, ~120ms swings, ease-in-out) with a ramp up and a long wind-down; the liquid tilts ±18° lagging; a one-path lid+handle is split into `__fx` stand-ins (swapped with `steps(1,end)` opacity) so only the lid hops twice. ±5° irregular jitter read as chaotic, ±2° as nothing |
 | Cords and pulls (`blinds`) | pull cord | the knob translates while the cord `scaleY`s from its top with the same easing per segment so they stay joined; the pulled parts bunch toward their stop without touching; on release they fall back staggered from the farthest one, each with its own landing bounce |
-| Things on a post (`birdhouse`) | springy inverted pendulum | an outer group rotates about the post base (.3θ), an inner group about the post top (.7θ); the roof follows a simulated damped spring (relative angle sampled every 2%, linear, capped), pivoting where its joints slide along its own edges |
+| Things on a post (`birdhouse`) | springy inverted pendulum | an outer group rotates about the post base (.3θ), an inner group about the post top (.7θ); about two sways ending on an ease-out; the roof lags the box with an eased delay |
 
 Extend this table when you invent a good new pattern. A row is a *starting point* for a family, not a
 license to reuse its physics on unrelated icons: new families need their own mechanism.
@@ -95,36 +99,29 @@ license to reuse its physics on unrelated icons: new families need their own mec
 ```css
 /* ---- expressive building blocks: adapt amplitudes and origins, don't paste blindly ---- */
 
-/* pop: a lid or cap bursts off with a wobble and drops back on (amphora, archive).
+/* pop: a lid or cap bursts off, tumbles and drops back on (amphora, archive). No hop after it lands.
    fill-box centre origin, the svg needs overflow: visible. */
 @keyframes P-pop {
   0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   36% { transform: translateY(-4.5px) rotate(-12deg); }
   48% { transform: translateY(-5px) rotate(8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64% { transform: none; animation-timing-function: ease-out; }
-  73% { transform: translateY(-1.2px) rotate(-3deg); animation-timing-function: ease-in; }
-  82%, 100% { transform: none; }
+  64%, 100% { transform: none; }
 }
 
-/* flop: a body squashes on impact and springs back (armchair). Origin at the contact point. */
+/* flop: a body squashes on impact and eases back up, no jiggle (armchair). Origin at the contact point. */
 @keyframes P-flop {
   0%   { transform: none; animation-timing-function: ease-out; }
   10%  { transform: scale(.97, 1.04); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  22%  { transform: scale(1.1, .8); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  38%  { transform: scale(.95, 1.08); }
-  52%  { transform: scale(1.03, .96); }
-  64%  { transform: scale(.99, 1.01); }
-  74%, 100% { transform: none; }
+  22%  { transform: scale(1.1, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 100% { transform: none; }
 }
 
 /* stamp: a symbol slams down onto the object (archive-x). fill-box centre. */
 @keyframes P-stamp {
   0%, 36% { transform: scale(2.6) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
   40% { opacity: 1; }
-  48% { transform: scale(.85); animation-timing-function: ease-out; }
-  58% { transform: scale(1.12) rotate(4deg); }
-  70% { transform: scale(.96) rotate(-1deg); }
-  82%, 100% { transform: none; opacity: 1; }
+  48% { transform: scale(.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66%, 100% { transform: none; opacity: 1; }
 }
 
 /* puff / dust: a short __fx stroke that draws out from its source and fades away. Hidden at rest
@@ -136,15 +133,13 @@ license to reuse its physics on unrelated icons: new families need their own mec
   100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
 
-/* launch: crouch toward a base, spring away, wobble back (arrow-big-*-dash). The base kicks back the
+/* launch: crouch toward a base, shoot away, ease back (arrow-big-*-dash). The base kicks back the
    other way and stretches along its length (twang). */
 @keyframes P-launch {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   28%  { transform: translateY(1.3px) scaleY(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44%  { transform: translateY(-2.6px) scaleY(1.1); }
-  62%  { transform: translateY(.8px) scaleY(.96); }
-  78%  { transform: translateY(-.3px); }
-  100% { transform: none; }
+  44%  { transform: translateY(-2.6px) scaleY(1.1); animation-timing-function: ease-in-out; }
+  72%, 100% { transform: none; }
 }
 
 /* ---- basics ---- */
@@ -166,18 +161,16 @@ license to reuse its physics on unrelated icons: new families need their own mec
   to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 2.1; }
 }
 
-/* rattle: a ringing object. Use view-box origin at the body centre (clock: 12px 13px), .9s ease-in-out. */
+/* rattle: a ringing object. Use view-box origin at the body centre (clock: 12px 13px), .9s ease-in-out.
+   Ringing is real oscillation, so it may decay, but it ends on an ease-out, not a ±1° micro-wobble. */
 @keyframes P-rattle {
-  0%, 82%, 100% { transform: none; }
+  0%, 64%, 100% { transform: none; }
   6%  { transform: translateY(-1px) rotate(-8deg); }
   14% { transform: translateY(-1px) rotate(8deg); }
   22% { transform: translateY(-1px) rotate(-7deg); }
   30% { transform: translateY(-1px) rotate(7deg); }
   38% { transform: translateY(-.5px) rotate(-5deg); }
   46% { transform: translateY(-.5px) rotate(5deg); }
-  54% { transform: rotate(-3deg); }
-  62% { transform: rotate(3deg); }
-  72% { transform: rotate(-1deg); }
 }
 
 /* bell: a clapper being hammered. fill-box centre, second bell delayed ~35ms. */
@@ -190,17 +183,17 @@ license to reuse its physics on unrelated icons: new families need their own mec
 /* spin: hands do a full turn while ringing (view-box origin at the clock centre). */
 @keyframes P-spin { from { transform: rotate(-360deg); } to { transform: none; } }
 
-/* spin-in: plus symbols. Spring easing. */
+/* spin-in: plus symbols. Ease-out (`cubic-bezier(.2, .9, .3, 1)`), no spring. */
 @keyframes P-spin-in { from { transform: rotate(-90deg) scale(0); } to { transform: none; } }
 
-/* grow-x: minus symbols (fill-box centre). Spring easing. */
+/* grow-x: minus symbols (fill-box centre). Ease-out, no spring. */
 @keyframes P-grow { from { transform: scaleX(0); } to { transform: none; } }
 
-/* snap: aligning parts. One part from -4px, the other from +4px, spring .65s, 80ms stagger. */
+/* snap: aligning parts. One part from -4px, the other from +4px, ease-out .65s, 80ms stagger. */
 @keyframes P-from-up { from { transform: translateY(-4px); } to { transform: none; } }
 
-/* receive: the target catches something with a pulse (airplay's screen). */
-@keyframes P-receive { 0%, 26%, 72%, 100% { transform: none; } 36% { transform: scale(1.06); } 48% { transform: scale(.98); } 60% { transform: scale(1.015); } }
+/* receive: the target catches something with one pulse (airplay's screen). */
+@keyframes P-receive { 0%, 26%, 60%, 100% { transform: none; } 36% { transform: scale(1.06); } }
 
 /* rewind + redraw: a stroke that must be "written" starts drawn (seamless loop), is erased back to its
    start, then drawn again. Hidden = offset 1.1 so no cap dot is left at the start. */
@@ -216,8 +209,7 @@ license to reuse its physics on unrelated icons: new families need their own mec
   0%   { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   20%  { transform: translateY(-3px); animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
   50%  { transform: translateY(.4px) scale(1.06, .9); animation-timing-function: ease-out; }
-  72%  { transform: translateY(-1.2px); animation-timing-function: ease-in; }
-  100% { transform: none; }
+  72%, 100% { transform: none; }
 }
 
 /* flash: alarm light, steps(1,end). Starts at full opacity so the delayed pre-state isn't dimmed. */

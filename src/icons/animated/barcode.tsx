@@ -26,9 +26,7 @@ const css = `
   0%, 54% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   60% { transform: scaleY(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   70% { transform: translateY(-1.6px) scale(1.02, 1.08); animation-timing-function: ease-in-out; }
-  80% { transform: scaleY(.96); animation-timing-function: ease-in-out; }
-  90% { transform: scaleY(1.01); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-barcode .la-barcode__fx-laser, .la-barcode .la-barcode__bars { animation: none !important; } }
 `

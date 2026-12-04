@@ -7,7 +7,7 @@ export interface BinocularsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 // Lookout: the binoculars scan one way, tilting as they pan, sweep back the other way and snap back to the middle
-// (a double-take: spotted something!). They jolt, the eyepieces telescope out one after the other, and the focus
+// with a jolt (a double-take: spotted something!); the eyepieces telescope out one after the other, and the focus
 // is twisted in and out, the two eyepieces see-sawing a beat apart, until it is sharp; a beat on the target and
 // they slide home.
 const css = `
@@ -23,11 +23,8 @@ const css = `
   22% { transform: translateX(-.4px) rotate(-8deg); animation-timing-function: ease-in-out; }
   35% { transform: translateX(.4px) rotate(8.5deg); animation-timing-function: ease-in-out; }
   38% { transform: translateX(.4px) rotate(8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43% { transform: translateY(.8px) rotate(-3deg); animation-timing-function: ease-out; }
-  47% { transform: translateY(.3px) rotate(1.2deg); animation-timing-function: ease-in-out; }
-  51% { transform: none; animation-timing-function: ease-in; }
-  54% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59%, 100% { transform: none; }
+  45% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  53%, 100% { transform: none; }
 }
 @keyframes la-binoculars-focus {
   0%, 51% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -37,9 +34,8 @@ const css = `
   68% { transform: translateY(-1.3px); animation-timing-function: ease-in-out; }
   74% { transform: translateY(-.6px); animation-timing-function: ease-in-out; }
   80% { transform: translateY(-1.8px); animation-timing-function: ease-in-out; }
-  84%, 88% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  94% { transform: translateY(.3px); animation-timing-function: ease-out; }
-  97.5%, 100% { transform: none; }
+  84%, 88% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-binoculars .la-binoculars__body, .la-binoculars .la-binoculars__eye-r, .la-binoculars .la-binoculars__eye-l { animation: none !important; } }
 `

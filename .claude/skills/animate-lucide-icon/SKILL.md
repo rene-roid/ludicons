@@ -90,9 +90,9 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
   (horizontal/vertical), they share the physics. When they differ in meaning (center/start/end,
   distribute/justify/space), they each get different physics.
 - **Timing:** total .7–1.2s, built as three beats: **setup** (anticipation, ~15–25%), **action** (the
-  fast part, ~15–25%), **reaction** (overshoot, wobble, thud, settle: the rest). Contrast is what makes
-  it lively: a slow wind-up and a fast strike, never one even speed. Use a spring
-  (`cubic-bezier(.34,1.56,.64,1)`) for settling, `ease-in-out` for oscillation, `ease-out` for draws, a
+  fast part, ~15–25%), **reaction** (a thud, a puff, the effect landing, then a clean return: the rest). Contrast is what
+  makes it lively: a slow wind-up and a fast strike, never one even speed. Return to rest with a
+  plain ease-out (`cubic-bezier(.2,.9,.3,1)` or `ease-out`), `ease-in-out` for oscillation, `ease-out` for draws, a
   fast `ease-in` (`cubic-bezier(.6,0,1,.6)`) for falls and strikes, a snappy out-curve
   (`cubic-bezier(.2,.9,.3,1)`) for pops and launches. Stagger related parts by 35–200ms so they
   overlap instead of moving in lockstep.
@@ -107,9 +107,9 @@ passes every check. The user has rejected both "samey slides" and "too subtle" b
     (arrow-down-from-line), the sorted pair is shuffled before it is sorted (arrow-down-0-1). These
     "exits" make the animation more expressive, not less.
   - **The last frame is the static icon.** Anything that changed eases back before 100%: rotations end
-    at `none`, scales at 1, opacity at 1, dashes at offset 0 with a 1.05 dash. Prefer a damped settle
-    (overshoot, smaller overshoot, rest) so the motion decelerates into the static icon instead of
-    stopping on a non-zero velocity.
+    at `none`, scales at 1, opacity at 1, dashes at offset 0 with a 1.05 dash. Ease *into* the rest pose
+    (an ease-out that decelerates to zero) so it doesn't stop on a non-zero velocity. That is enough:
+    **don't bolt a bouncy ending onto every animation** (see *No bouncy endings by default* below).
   - A play is never cut short when the mouse leaves, so don't design around that.
 - **No bleeding lines: nothing is ever sliced by the frame edge.** The svg clips at the viewBox, so
   a stroke that crosses it is cut off on the site. Before writing any translate, scale or rotate,
@@ -156,13 +156,19 @@ Use the classic animation principles, scaled to 24px:
 - **Squash and stretch:** squash on impact, stretch during fast motion. Up to ~15–20% along the motion
   (`scale(1.1, .8)` for a hard landing), with the other axis going the opposite way so the volume
   stays the same. Set the origin at the contact point (the floor, the leg tops, the hinge).
-- **Overshoot and settle:** go past the rest position and come back in a damped oscillation (2–3
-  swings that shrink), instead of stopping dead.
+- **No bouncy endings by default.** The user called a gratuitous springy tail "wtf" (balcony's
+  railing that shivered after the glint). Once the action has happened, the object goes back to rest
+  with a smooth ease-out, full stop: no spring easing (`cubic-bezier(.34,1.56,…)`), no overshoot past
+  rest, no shrinking wobble (+1.5, −1, +.75, −.5…), no jiggle after a squash, no rebound after a thud.
+  An oscillation is allowed only when the oscillation *is* the object's behaviour: a bell or alarm
+  ringing, a head shaking "no", a pendulum or hanging thing swinging, a plucked string, a rattle. Even
+  then it ends on an ease-out, not a trailing micro-wobble. If you're unsure, leave the bounce out.
 - **Follow-through and overlap:** loose parts (lids, legs, handles, stems, dashes) keep moving after
   the body stops, and are delayed 40–120ms behind it. Legs splay, lids hop, stems shiver.
 - **Secondary action and reaction:** the rest of the object reacts to the main action: the box thuds
   when the lid lands, the floor line gives under an impact, the dash kicks back when the arrow launches,
-  the line twangs (stretches along its length) as it lets go.
+  the line twangs (stretches along its length) as it lets go. A reaction is a beat of the story, not
+  a wobble added afterwards: don't make a part react if nothing in the story touches it.
 - **Exaggeration:** amplitudes that read at 24px are bigger than they feel: rotations 8–30°,
   translations 2–6px, pops of 4–5px with `overflow: visible`, a stamp from `scale(2.6)` down to 1.
 - **Props (`__fx-`):** puffs of air out of a seam, dust at the feet, sparks off a strike, a stamp, a

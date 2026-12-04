@@ -9,7 +9,7 @@ export interface BaseballIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // Playing catch: the ball is wound back and lobbed off to the pitcher, shrinking into the distance in a lazy
 // arc; the pitcher winds up and fires it straight back, spinning hard on its seams, and it smacks into your mitt
 // with a burst of impact lines,
-// recoils and settles.
+// squashing into the leather.
 const css = `
 .la-baseball__ball { transform-box: view-box; transform-origin: 12px 12px; }
 .la-baseball:hover .la-baseball__ball, .la-baseball.la-on .la-baseball__ball { animation: la-baseball-catch 1.15s both; }
@@ -26,11 +26,9 @@ const css = `
   44% { transform: translate(5.4px, -5.4px) scale(.42) rotate(60deg); animation-timing-function: cubic-bezier(.55, 0, .9, .5); }
   56% { transform: translate(2.6px, -1.6px) scale(.74) rotate(-200deg); animation-timing-function: cubic-bezier(.4, 0, .9, .6); }
   62% { transform: scale(1.08) rotate(-330deg); animation-timing-function: ease-out; }
-  68% { transform: scale(.88) rotate(-352deg); animation-timing-function: ease-in-out; }
-  77% { transform: scale(1.04) rotate(-363deg); animation-timing-function: ease-in-out; }
-  87% { transform: scale(.99) rotate(-359deg); animation-timing-function: ease-in-out; }
-  95% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  96%, 100% { transform: none; }
+  68% { transform: scale(.88) rotate(-352deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  86% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  87%, 100% { transform: none; }
 }
 @keyframes la-baseball-smack {
   0%, 61% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: ease-out; }

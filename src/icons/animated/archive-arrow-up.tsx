@@ -32,9 +32,7 @@ const css = `
   40% { transform: none; animation-timing-function: ease-out; }
   48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   57% { transform: translateY(-2.4px) rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  67% { transform: none; animation-timing-function: ease-out; }
-  74% { transform: translateY(-.6px) rotate(2deg); animation-timing-function: ease-in; }
-  80%, 100% { transform: none; }
+  67%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-up-box {
   0%, 36%, 66%, 100% { transform: none; }
@@ -42,7 +40,7 @@ const css = `
   18% { transform: scale(.98, 1.03); }
   41% { transform: scale(1.03, .96); }
   71% { transform: scale(1.02, .97); }
-  80% { transform: none; }
+  84% { transform: none; }
 }
 @keyframes la-archive-arrow-up-wisp-l {
   0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }

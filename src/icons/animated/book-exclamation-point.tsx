@@ -7,10 +7,10 @@ export interface BookExclamationPointIconProps extends Omit<SVGProps<SVGSVGEleme
 }
 
 // Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud, bouncing once before it settles. While it is up it shrinks a little
+// moment, and drops flat with a thud. While it is up it shrinks a little
 // (stroke-width kept at 2), so the raised corner stays in the frame.
 // Alarm: right after the thud the ! crouches and leaps up stretched, then slams back down with a squash that
-// bounces the dot.
+// knocks the dot up a hop.
 const css = `
 .la-book-exclamation-point__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-exclamation-point__stem { transform-box: view-box; transform-origin: 12px 9px; }
@@ -22,27 +22,19 @@ const css = `
   0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
   37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  52% { transform: translateX(7.36px) rotate(2.4deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  58% { transform: none; stroke-width: 2px; animation-timing-function: ease-out; }
-  63% { transform: translateX(7.36px) rotate(0.6deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: ease-in; }
-  68%, 100% { transform: none; stroke-width: 2px; }
+  45%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-exclamation-point-leap {
   0%, 47% { transform: none; animation-timing-function: ease-in-out; }
   53% { transform: scaleY(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   61%, 66% { transform: translateY(-1.1px) scaleY(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  74% { transform: translateY(.6px) scaleY(.72); animation-timing-function: ease-out; }
-  82% { transform: translateY(-.5px) scaleY(1.08); animation-timing-function: ease-in-out; }
-  89% { transform: scaleY(.96); animation-timing-function: ease-in-out; }
-  95%, 100% { transform: none; }
+  74% { transform: translateY(.6px) scaleY(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88%, 100% { transform: none; }
 }
 @keyframes la-book-exclamation-point-hop {
   0%, 74% { transform: none; animation-timing-function: ease-out; }
   80% { transform: translateY(-1px); animation-timing-function: ease-in; }
-  86% { transform: none; animation-timing-function: ease-out; }
-  90% { transform: translateY(-.4px); animation-timing-function: ease-in; }
-  94%, 100% { transform: none; }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-exclamation-point .la-book-exclamation-point__body, .la-book-exclamation-point .la-book-exclamation-point__stem, .la-book-exclamation-point .la-book-exclamation-point__dot { animation: none !important; } }
 `

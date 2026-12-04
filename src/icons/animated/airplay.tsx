@@ -19,17 +19,12 @@ const css = `
   14%  { transform: translateY(.8px) scale(1.12, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   30%  { transform: translateY(-4px) scale(.88, 1.12); animation-timing-function: ease-out; }
   42%  { transform: translateY(-4.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  58%  { transform: translateY(.3px) scale(1.1, .86); animation-timing-function: ease-out; }
-  72%  { transform: translateY(-1px) scale(.97, 1.03); animation-timing-function: ease-in; }
-  84%  { transform: scale(1.02, .98); }
-  100% { transform: none; }
+  58%  { transform: translateY(.3px) scale(1.1, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  82%, 100% { transform: none; }
 }
 @keyframes la-airplay-receive {
-  0%, 26%, 100% { transform: none; }
-  36% { transform: scale(1.06); }
-  48% { transform: scale(.98); }
-  60% { transform: scale(1.015); }
-  72% { transform: none; }
+  0%, 26%, 62%, 100% { transform: none; }
+  36% { transform: scale(1.06); animation-timing-function: ease-out; }
 }
 @media (prefers-reduced-motion: reduce) { .la-airplay .la-airplay__screen, .la-airplay .la-airplay__tri { animation: none !important; } }
 `

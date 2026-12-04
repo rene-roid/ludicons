@@ -27,8 +27,7 @@ const css = `
 @keyframes la-blender-press {
   0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   6%, 10% { transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16% { transform: scale(1.2); animation-timing-function: ease-in-out; }
-  24%, 100% { transform: none; }
+  22%, 100% { transform: none; }
 }
 @keyframes la-blender-rattle {
   0%, 14% { transform: none; animation-timing-function: ease-in-out; }
@@ -41,10 +40,8 @@ const css = `
   49% { transform: rotate(-3.5deg); animation-timing-function: ease-in-out; }
   54% { transform: rotate(3.5deg); animation-timing-function: ease-in-out; }
   60% { transform: rotate(-2.8deg); animation-timing-function: ease-in-out; }
-  67% { transform: rotate(1.93deg); animation-timing-function: ease-in-out; }
-  75% { transform: rotate(-1.05deg); animation-timing-function: ease-in-out; }
-  84% { transform: rotate(0.44deg); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+  67% { transform: rotate(1.9deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-blender-churn {
   0%, 18% { transform: none; animation-timing-function: ease-in-out; }
@@ -52,10 +49,8 @@ const css = `
   38% { transform: translateY(-.6px) rotate(-18deg); animation-timing-function: ease-in-out; }
   49% { transform: translateY(-.6px) rotate(18deg); animation-timing-function: ease-in-out; }
   60% { transform: translateY(-.4px) rotate(-15deg); animation-timing-function: ease-in-out; }
-  71% { transform: translateY(-.2px) rotate(9deg); animation-timing-function: ease-in-out; }
-  82% { transform: rotate(-3.75deg); animation-timing-function: ease-in-out; }
-  92% { transform: rotate(1.2deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  71% { transform: translateY(-.2px) rotate(9deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  88%, 100% { transform: none; }
 }
 @keyframes la-blender-hop {
   0%, 33% { transform: none; animation-timing-function: ease-out; }

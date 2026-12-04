@@ -9,19 +9,17 @@ export interface AlignHorizontalJustifyCenterIconProps extends Omit<SVGProps<SVG
 const css = `
 .la-align-horizontal-justify-center__a { transform-box: fill-box; transform-origin: center; }
 .la-align-horizontal-justify-center__b { transform-box: fill-box; transform-origin: center; }
-.la-align-horizontal-justify-center:hover .la-align-horizontal-justify-center__a, .la-align-horizontal-justify-center.la-on .la-align-horizontal-justify-center__a { animation: la-align-horizontal-justify-center-tilt-a 1.1s ease-in-out both; }
-.la-align-horizontal-justify-center:hover .la-align-horizontal-justify-center__b, .la-align-horizontal-justify-center.la-on .la-align-horizontal-justify-center__b { animation: la-align-horizontal-justify-center-tilt-b 1.1s ease-in-out both; }
+.la-align-horizontal-justify-center:hover .la-align-horizontal-justify-center__a, .la-align-horizontal-justify-center.la-on .la-align-horizontal-justify-center__a { animation: la-align-horizontal-justify-center-tilt-a .95s ease-in-out both; }
+.la-align-horizontal-justify-center:hover .la-align-horizontal-justify-center__b, .la-align-horizontal-justify-center.la-on .la-align-horizontal-justify-center__b { animation: la-align-horizontal-justify-center-tilt-b .95s ease-in-out both; }
 @keyframes la-align-horizontal-justify-center-tilt-a {
-  0%, 100% { transform: none; }
-  30% { transform: translateY(-2.5px) rotate(6deg); }
-  62% { transform: translateY(1.38px) rotate(-3.3deg); }
-  84% { transform: translateY(-0.45px) rotate(1.08deg); }
+  0% { transform: none; }
+  30% { transform: translateY(-2.5px) rotate(6deg); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  74%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-justify-center-tilt-b {
-  0%, 100% { transform: none; }
-  30% { transform: translateY(3.5px) rotate(6deg); }
-  62% { transform: translateY(-1.93px) rotate(-3.3deg); }
-  84% { transform: translateY(0.63px) rotate(1.08deg); }
+  0% { transform: none; }
+  30% { transform: translateY(3.5px) rotate(6deg); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  74%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-horizontal-justify-center .la-align-horizontal-justify-center__a, .la-align-horizontal-justify-center .la-align-horizontal-justify-center__b { animation: none !important; } }
 `

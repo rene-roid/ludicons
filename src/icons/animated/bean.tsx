@@ -7,7 +7,7 @@ export interface BeanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Jumping bean: something inside kicks it, so it jerks one way, then the other, crouches and leaps, tumbling a
-// full turn as it hops clear of the ground, lands with a squash and rocks to rest.
+// full turn as it hops clear of the ground, and lands with a squash.
 const css = `
 .la-bean { overflow: visible; }
 .la-bean .la-bean__hop { transform-box: view-box; transform-origin: 12px 12px; }
@@ -23,11 +23,7 @@ const css = `
   19.23% { transform: translateX(1px) rotate(12deg); animation-timing-function: ease-in-out; }
   26.15%, 37.69% { transform: none; animation-timing-function: cubic-bezier(.15, .7, .35, 1); }
   50% { transform: translateY(-3.4px) scale(.92); animation-timing-function: cubic-bezier(.6, 0, .85, .45); }
-  61.54% { transform: none; animation-timing-function: ease-out; }
-  69.23% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  76.92% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  84.62% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  91.54%, 100% { transform: none; }
+  61.54%, 100% { transform: none; }
 }
 @keyframes la-bean-spin {
   0%, 38.46% { transform: none; animation-timing-function: cubic-bezier(.3, .1, .6, 1); }
@@ -39,10 +35,8 @@ const css = `
   36.15% { transform: scale(1.12, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   41.54% { transform: scale(.93, 1.08); animation-timing-function: ease-in-out; }
   50.77%, 60.77% { transform: none; animation-timing-function: ease-out; }
-  64.62% { transform: scale(1.14, .78); animation-timing-function: ease-in-out; }
-  71.54% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
-  77.69% { transform: scale(1.02, .98); animation-timing-function: ease-in-out; }
-  83.08%, 100% { transform: none; }
+  64.62% { transform: scale(1.14, .78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  82%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bean .la-bean__hop, .la-bean .la-bean__spin, .la-bean .la-bean__squash { animation: none !important; } }
 `

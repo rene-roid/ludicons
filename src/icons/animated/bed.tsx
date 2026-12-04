@@ -7,8 +7,7 @@ export interface BedIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Making the bed (side view): the mattress is pressed down at the foot end, then hauled up by it, hinging rigidly
-// at the headboard, hangs a beat, and is let go: it drops fast and lands with a thud that rattles the headboard post,
-// and the foot leg bounces once before it settles.
+// at the headboard, hangs a beat, and is let go: it drops fast and lands with a thud that jolts the headboard post.
 const css = `
 .la-bed .la-bed__mattress { transform-box: view-box; transform-origin: 2px 8px; }
 .la-bed .la-bed__post { transform-box: view-box; transform-origin: 2px 20px; }
@@ -21,19 +20,12 @@ const css = `
   40% { transform: rotate(-7.6deg); animation-timing-function: ease-in-out; }
   47% { transform: rotate(-7.2deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   56% { transform: rotate(1.2deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: rotate(-1.8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  71% { transform: rotate(.5deg); animation-timing-function: ease-out; }
-  78% { transform: rotate(-.2deg); animation-timing-function: ease-in-out; }
-  85%, 100% { transform: none; }
+  72%, 100% { transform: none; }
 }
 @keyframes la-bed-jolt {
   0%, 56% { transform: none; animation-timing-function: ease-out; }
-  59% { transform: rotate(-2.6deg); animation-timing-function: ease-in-out; }
-  64% { transform: rotate(1.6deg); animation-timing-function: ease-in-out; }
-  69% { transform: rotate(-.6deg); animation-timing-function: ease-in-out; }
-  72% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  77% { transform: rotate(.5deg); animation-timing-function: ease-in-out; }
-  83%, 100% { transform: none; }
+  59% { transform: rotate(-2.6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  74%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bed .la-bed__mattress, .la-bed .la-bed__post { animation: none !important; } }
 `

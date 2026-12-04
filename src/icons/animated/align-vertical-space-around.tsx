@@ -11,11 +11,10 @@ const css = `
 .la-align-vertical-space-around:hover .la-align-vertical-space-around__rail-a, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__rail-a { animation: la-align-vertical-space-around-hit-a 1s ease-out both; }
 .la-align-vertical-space-around:hover .la-align-vertical-space-around__rail-b, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__rail-b { animation: la-align-vertical-space-around-hit-b 1s ease-out both; }
 @keyframes la-align-vertical-space-around-bounce {
-  0%, 100% { transform: none; }
+  0% { transform: none; }
   16% { transform: translateY(-3.5px); }
-  42% { transform: translateY(3.5px); }
-  64% { transform: translateY(-1.4px); }
-  82% { transform: translateY(0.53px); }
+  42% { transform: translateY(3.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  70%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-space-around-hit-a {
   0%, 13%, 27%, 100% { transform: none; }

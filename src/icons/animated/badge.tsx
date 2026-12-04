@@ -7,7 +7,7 @@ export interface BadgeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it jiggles like soft wax before it sets.
+// impact lines burst from the corners, and it eases back up to its size.
 const css = `
 .la-badge .la-badge__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge .la-badge__fx-tick { opacity: 0; }
@@ -17,10 +17,6 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   23.53% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   32.94% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.59% { transform: scale(1.09, .91); animation-timing-function: ease-in-out; }
-  48.82% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
-  57.06% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
-  65.29% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
   73.53%, 100% { transform: none; }
 }
 @keyframes la-badge-tick {

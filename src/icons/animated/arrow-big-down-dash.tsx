@@ -6,7 +6,7 @@ export interface ArrowBigDownDashIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Launches off its dash: the arrow squashes down against it, springs away the way it points while the dash kicks back and twangs, and both settle.
+// Launches off its dash: the arrow squashes down against it, springs away the way it points while the dash kicks back and twangs, then both ease back to rest.
 const css = `
 .la-arrow-big-down-dash__arrow { transform-box: fill-box; transform-origin: center; }
 .la-arrow-big-down-dash__dash { transform-box: fill-box; transform-origin: center; }
@@ -15,18 +15,14 @@ const css = `
 @keyframes la-arrow-big-down-dash-launch {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   28%  { transform: translateY(-1.3px) scaleY(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44%  { transform: translateY(1.7px) scaleY(1.05); animation-timing-function: ease-in-out; }
-  62%  { transform: translateY(-0.8px) scaleY(.96); animation-timing-function: ease-in-out; }
-  78%  { transform: translateY(0.3px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  44%  { transform: translateY(1.7px) scaleY(1.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-arrow-big-down-dash-recoil {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   28%  { transform: translateY(-0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38%  { transform: translateY(-2px) scaleX(1.3); animation-timing-function: ease-in-out; }
-  58%  { transform: translateY(0.6px) scaleX(.9); animation-timing-function: ease-in-out; }
-  74%  { transform: translateY(-0.2px); }
-  86%, 100% { transform: none; }
+  38%  { transform: translateY(-2px) scaleX(1.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-down-dash .la-arrow-big-down-dash__arrow, .la-arrow-big-down-dash .la-arrow-big-down-dash__dash { animation: none !important; } }
 `

@@ -6,7 +6,7 @@ export interface ArrowDownToLineIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Trampoline: the arrow hops, drops onto the line, which sags into a V under it and flings it back; a second, smaller landing, and the line wobbles flat.
+// Trampoline: the arrow hops, drops onto the line, which sags into a V under it and flings it back to rest as the line snaps flat.
 const css = `
 .la-arrow-down-to-line__arrow { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-arrow-down-to-line__fx-a { opacity: 0; transform-box: view-box; transform-origin: 5px 21px; }
@@ -20,41 +20,27 @@ const css = `
   14%  { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
   28%  { transform: translateY(2px); animation-timing-function: ease-out; }
   38%  { transform: translateY(3.6px) scale(1.1, 0.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%  { transform: translateY(-1px) scale(0.96, 1.04); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  68%  { transform: translateY(2px); animation-timing-function: ease-out; }
-  74%  { transform: translateY(2.6px) scale(1.04, 0.95); animation-timing-function: ease-out; }
-  86%  { transform: translateY(-0.4px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  62%, 100% { transform: none; }
 }
 @keyframes la-arrow-down-to-line-swap {
   0% { opacity: 1; }
-  27%, 95% { opacity: 0; }
-  96%, 100% { opacity: 1; }
+  27%, 70% { opacity: 0; }
+  71%, 100% { opacity: 1; }
 }
 @keyframes la-arrow-down-to-line-show {
   0% { opacity: 0; }
-  27%, 95% { opacity: 1; }
-  96%, 100% { opacity: 0; }
+  27%, 70% { opacity: 1; }
+  71%, 100% { opacity: 0; }
 }
 @keyframes la-arrow-down-to-line-sag-a {
   0%, 28% { transform: none; animation-timing-function: ease-out; }
   38%  { transform: rotate(13deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%  { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  62%, 68% { transform: none; animation-timing-function: ease-out; }
-  74%  { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  82%  { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  89%  { transform: rotate(0.4deg); }
-  94%, 100% { transform: none; }
+  60%, 100% { transform: none; }
 }
 @keyframes la-arrow-down-to-line-sag-b {
   0%, 28% { transform: none; animation-timing-function: ease-out; }
   38%  { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%  { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  62%, 68% { transform: none; animation-timing-function: ease-out; }
-  74%  { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
-  82%  { transform: rotate(1.5deg); animation-timing-function: ease-in-out; }
-  89%  { transform: rotate(-0.4deg); }
-  94%, 100% { transform: none; }
+  60%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-down-to-line .la-arrow-down-to-line__arrow, .la-arrow-down-to-line .la-arrow-down-to-line__line, .la-arrow-down-to-line .la-arrow-down-to-line__fx-a, .la-arrow-down-to-line .la-arrow-down-to-line__fx-b { animation: none !important; } }
 `

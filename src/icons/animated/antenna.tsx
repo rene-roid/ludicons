@@ -13,10 +13,9 @@ const css = `
 .la-antenna:hover .la-antenna__r3, .la-antenna.la-on .la-antenna__r3 { animation: la-antenna-catch .8s .14s ease-in-out both; }
 .la-antenna:hover .la-antenna__r4, .la-antenna.la-on .la-antenna__r4 { animation: la-antenna-catch .8s .21s ease-in-out both; }
 @keyframes la-antenna-catch {
-  0%, 100% { transform: none; }
-  30% { transform: rotate(-8deg); }
-  60% { transform: rotate(4deg); }
-  80% { transform: rotate(-1.5deg); }
+  0% { transform: none; }
+  30% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  70%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-antenna .la-antenna__r1, .la-antenna .la-antenna__r2, .la-antenna .la-antenna__r3, .la-antenna .la-antenna__r4 { animation: none !important; } }
 `

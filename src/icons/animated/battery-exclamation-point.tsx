@@ -7,7 +7,7 @@ export interface BatteryExclamationPointIconProps extends Omit<SVGProps<SVGSVGEl
 }
 
 // Battery warning: the battery rattles like an alarm going off, then the exclamation mark leaps up through
-// the gap in its top, stretching, slams back down with a squash and bounces once more, jolting the battery.
+// the gap in its top, stretching, and slams back down with a squash, jolting the battery.
 const css = `
 .la-battery-exclamation-point__cell { transform-box: view-box; transform-origin: 12px 18px; }
 .la-battery-exclamation-point__mark { transform-box: view-box; transform-origin: 10px 17px; }
@@ -19,22 +19,16 @@ const css = `
   10% { transform: rotate(8deg); }
   15% { transform: rotate(-7deg); }
   20% { transform: rotate(5deg); }
-  25% { transform: rotate(-2deg); }
-  30%, 45% { transform: none; }
-  49% { transform: translateY(.8px) scale(1.01, .95); }
-  56% { transform: translateY(-.3px); }
-  62% { transform: translateY(.4px) scale(1, .98); }
-  70%, 100% { transform: none; }
+  28%, 45% { transform: none; }
+  49% { transform: translateY(.8px) scale(1.01, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62%, 100% { transform: none; }
 }
 @keyframes la-battery-exclamation-point-alert {
   0%, 28% { transform: none; animation-timing-function: ease-in-out; }
   33% { transform: translateY(.6px) scale(1.12, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   42% { transform: translateY(-4px) scale(.88, 1.14); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   49% { transform: scale(1.22, .76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { transform: translateY(-1.9px) scale(.94, 1.06); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62% { transform: scale(1.1, .88); animation-timing-function: ease-out; }
-  70% { transform: translateY(-.4px) scale(.98, 1.02); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  66%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-battery-exclamation-point .la-battery-exclamation-point__cell, .la-battery-exclamation-point .la-battery-exclamation-point__mark { animation: none !important; } }
 `

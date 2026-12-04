@@ -7,8 +7,8 @@ export interface BicepsFlexedIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 }
 
 // Flex!: the arm tenses, leaning back as the bicep flattens, then curls in and the bicep (the inner curve
-// between the forearm and the shoulder) pops up big from its two ends with an overshoot, pumps a second
-// time, and is held there shivering with effort before the arm relaxes. The bicep swells from the elbow crook:
+// between the forearm and the shoulder) pops up big from its two ends, pumps a second
+// time, and is held there shivering with effort before the arm relaxes back to rest. The bicep swells from the elbow crook:
 // it grows about its end there (its other end is free inside the arm) and turns a little into the arm, while
 // its stroke thins by the same factor so the line keeps its weight.
 const css = `
@@ -22,8 +22,7 @@ const css = `
   13% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   26% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
   72% { transform: rotate(2.5deg); animation-timing-function: ease-in-out; }
-  86% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  92%, 100% { transform: none; }
 }
 @keyframes la-biceps-flexed-bulge {
   0% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
@@ -32,8 +31,7 @@ const css = `
   34% { transform: rotate(5deg) scale(1.25); stroke-width: 1.600px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   42% { transform: rotate(8deg) scale(1.44); stroke-width: 1.389px; animation-timing-function: ease-in-out; }
   72% { transform: rotate(7deg) scale(1.38); stroke-width: 1.449px; animation-timing-function: ease-in-out; }
-  84% { transform: rotate(-1deg) scale(0.93); stroke-width: 2.151px; animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; stroke-width: 2px; }
+  90%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-biceps-flexed-shiver {
   0%, 46% { transform: none; }
@@ -42,10 +40,8 @@ const css = `
   55% { transform: translate(-.35px, -.1px); }
   58% { transform: translate(.3px, .15px); }
   61% { transform: translate(-.3px, -.1px); }
-  64% { transform: translate(.25px, .1px); }
-  67% { transform: translate(-.2px, -.1px); }
-  70% { transform: translate(.15px, 0); }
-  73%, 100% { transform: none; }
+  64% { transform: translate(.25px, .1px); animation-timing-function: ease-out; }
+  68%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-biceps-flexed .la-biceps-flexed__arm, .la-biceps-flexed .la-biceps-flexed__shiver, .la-biceps-flexed .la-biceps-flexed__bulge { animation: none !important; } }
 `

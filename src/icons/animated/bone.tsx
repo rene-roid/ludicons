@@ -9,8 +9,8 @@ export interface BoneIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // Fetch!: the bone is cocked back like an arm winding up (tilted back and dipped toward the bottom-left),
 // then hurled away along the diagonal toward the top-right, spinning end over end and shrinking into the
 // distance; it comes back the same way, spinning and growing, and lands in its place with a clatter: impact
-// ticks clack off both ends, it bounces once, slaps down and rocks to rest. The bone is 180°-symmetric about
-// its centre, so two full turns land it exactly in place and a steps() hands back to `none`.
+// ticks clack off both ends. The bone is 180°-symmetric about its centre, so two full turns land it exactly in
+// place and a steps() hands back to `none`.
 const css = `
 .la-bone .la-bone__bone, .la-bone .la-bone__fx-ticks { transform-box: view-box; transform-origin: 12px 12px; }
 .la-bone .la-bone__fx-ticks { opacity: 0; }
@@ -21,12 +21,7 @@ const css = `
   14% { transform: translate(-1px, 1px) rotate(-25deg) scale(.85); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
   36% { transform: translate(5px, -5px) rotate(330deg) scale(.45); animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
   58% { transform: translate(0, 0) rotate(720deg) scale(1); animation-timing-function: steps(1, end); }
-  58.1% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: translate(.4px, -.8px) rotate(-5deg) scale(.95); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70% { transform: none; animation-timing-function: ease-out; }
-  76% { transform: rotate(2deg) scale(.98); animation-timing-function: ease-in-out; }
-  82% { transform: rotate(-1deg) scale(.995); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  58.1%, 100% { transform: none; }
 }
 @keyframes la-bone-clack {
   0% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }

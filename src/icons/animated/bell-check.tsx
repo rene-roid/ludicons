@@ -24,9 +24,8 @@ const css = `
 @keyframes la-bell-check-tick {
   0%, 34.74% { transform: none; animation-timing-function: ease-in-out; }
   42.11% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.63% { transform: scale(1.25) rotate(-10deg); animation-timing-function: ease-in-out; }
-  65.26% { transform: scale(.95); animation-timing-function: ease-in-out; }
-  75.79%, 100% { transform: none; }
+  52.63% { transform: scale(1.25) rotate(-10deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72.63%, 100% { transform: none; }
 }
 @keyframes la-bell-check-swing {
   0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
@@ -39,16 +38,12 @@ const css = `
   0% { transform: none; }
   33.68% { transform: none; }
   36% { transform: rotate(2.4deg); }
-  38.32% { transform: rotate(-1.8deg); }
-  40.63% { transform: rotate(1.2deg); }
-  42.95% { transform: rotate(-0.72deg); }
-  45.26% { transform: none; }
+  38.32% { transform: rotate(-1.8deg); animation-timing-function: ease-out; }
+  41.68% { transform: none; }
   46.32% { transform: none; }
   48.63% { transform: rotate(2deg); }
-  50.95% { transform: rotate(-1.5deg); }
-  53.26% { transform: rotate(1deg); }
-  55.58% { transform: rotate(-0.6deg); }
-  57.89% { transform: none; }
+  50.95% { transform: rotate(-1.5deg); animation-timing-function: ease-out; }
+  54.32% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-bell-check-clapper {

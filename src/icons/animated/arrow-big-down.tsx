@@ -6,7 +6,7 @@ export interface ArrowBigDownIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Travels the way it points without leaving the frame: it winds up, zooms off into the distance in its direction, then rushes back in from the opposite side, growing toward you, and squashes as it brakes.
+// Travels the way it points without leaving the frame: it winds up, zooms off into the distance in its direction, then rushes back in from the opposite side, growing toward you, and squashes as it brakes, then eases back to rest.
 const css = `
 .la-arrow-big-down__arrow { transform-box: fill-box; transform-origin: center; }
 .la-arrow-big-down:hover .la-arrow-big-down__arrow, .la-arrow-big-down.la-on .la-arrow-big-down__arrow { animation: la-arrow-big-down-through .95s both; }
@@ -17,10 +17,8 @@ const css = `
   33%    { transform: translateY(7px) scale(.12); opacity: 0; }
   34%    { transform: translateY(-7px) scale(.12); opacity: 0; }
   35%    { transform: translateY(-7px) scale(.12); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  64%    { transform: translateY(1.6px) scaleY(.88) scaleX(1.06); animation-timing-function: ease-in-out; }
-  80%    { transform: translateY(-0.6px) scaleY(1.03); animation-timing-function: ease-in-out; }
-  91%    { transform: translateY(0.15px); }
-  100%   { transform: none; }
+  64%    { transform: translateY(1.6px) scaleY(.88) scaleX(1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-down .la-arrow-big-down__arrow { animation: none !important; } }
 `

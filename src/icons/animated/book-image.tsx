@@ -7,10 +7,10 @@ export interface BookImageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 // Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud, bouncing once before it settles. While it is up it shrinks a little
+// moment, and drops flat with a thud. While it is up it shrinks a little
 // (stroke-width kept at 2), so the raised corner stays in the frame.
-// A pop-up picture: the thud presses the picture flat, and then the hill springs up past its height and the sun
-// pops out, both wobbling to rest.
+// A pop-up picture: the thud presses the picture flat, and then the hill springs back up and the sun
+// pops out again.
 const css = `
 .la-book-image__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-image__hill { transform-box: view-box; transform-origin: 12px 17px; }
@@ -22,27 +22,17 @@ const css = `
   0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
   37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  52% { transform: translateX(7.36px) rotate(2.4deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  58% { transform: none; stroke-width: 2px; animation-timing-function: ease-out; }
-  63% { transform: translateX(7.36px) rotate(0.6deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: ease-in; }
-  68%, 100% { transform: none; stroke-width: 2px; }
+  45%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-image-pop {
   0%, 42% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   48% { transform: scaleY(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { transform: scaleY(1.35); animation-timing-function: ease-in-out; }
-  69% { transform: scaleY(.88); animation-timing-function: ease-in-out; }
-  78% { transform: scaleY(1.06); animation-timing-function: ease-in-out; }
-  87%, 100% { transform: none; }
+  64%, 100% { transform: none; }
 }
 @keyframes la-book-image-sun {
   0%, 42% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   48%, 54% { transform: translateY(1.2px) scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65% { transform: translateY(-.8px) scale(1.3); animation-timing-function: ease-in-out; }
-  74% { transform: scale(.9); animation-timing-function: ease-in-out; }
-  83% { transform: scale(1.05); animation-timing-function: ease-in-out; }
-  91%, 100% { transform: none; }
+  70%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-image .la-book-image__body, .la-book-image .la-book-image__hill, .la-book-image .la-book-image__sun { animation: none !important; } }
 `

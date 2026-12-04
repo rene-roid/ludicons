@@ -7,8 +7,8 @@ export interface BlocksIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Playing with blocks: the loose block is picked up (it lifts and tilts back), tossed so it tumbles a quarter turn in
-// the air (a little past the top edge, so overflow is visible), and drops back into its spot with a thud and a small
-// rebound; the L-shaped stack under it jolts from the impact. A square, so the quarter turn ends identical.
+// the air (a little past the top edge, so overflow is visible), and drops back into its spot with a thud; the L-shaped
+// stack under it jolts from the impact. A square, so the quarter turn ends identical.
 const css = `
 .la-blocks { overflow: visible; }
 .la-blocks .la-blocks__block { transform-box: fill-box; transform-origin: center; }
@@ -19,20 +19,13 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   16% { transform: translate(-.6px, -1.4px) rotate(-14deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   36% { transform: translate(-1.3px, -3.2px) rotate(48deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52% { transform: translate(0, 0) rotate(90deg); animation-timing-function: ease-out; }
-  60% { transform: translate(0, -1.1px) rotate(94deg); animation-timing-function: ease-in; }
-  68% { transform: translate(0, 0) rotate(90deg); animation-timing-function: ease-out; }
-  74% { transform: translate(0, -.3px) rotate(89deg); animation-timing-function: ease-in; }
-  80% { transform: translate(0, 0) rotate(90deg); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+  52% { transform: translate(0, 0) rotate(90deg); animation-timing-function: steps(1, end); }
+  52.1%, 100% { transform: none; }
 }
 @keyframes la-blocks-jolt {
   0%, 51% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55% { transform: translateY(.6px) rotate(1deg); animation-timing-function: ease-in-out; }
-  62% { transform: translateY(-.3px) rotate(-.6deg); animation-timing-function: ease-in-out; }
-  68% { transform: translateY(.25px) rotate(.3deg); animation-timing-function: ease-in-out; }
-  74% { transform: translateY(-.05px); }
-  80%, 100% { transform: none; }
+  55% { transform: translateY(.6px) rotate(1deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  68%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-blocks .la-blocks__block, .la-blocks .la-blocks__stack { animation: none !important; } }
 `

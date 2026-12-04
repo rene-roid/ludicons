@@ -6,7 +6,7 @@ export interface ArrowDownToDotIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Spring plunger: the arrow coils up, then shoots down and pokes the dot, which squashes flat and rings out ripples like a drop hitting water; the arrow recoils and settles.
+// Spring plunger: the arrow coils up, then shoots down and pokes the dot, which squashes flat and rings out ripples like a drop hitting water; the arrow eases back up.
 const css = `
 .la-arrow-down-to-dot__shaft { transform-box: view-box; transform-origin: 12px 2px; }
 .la-arrow-down-to-dot__dot { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -19,29 +19,19 @@ const css = `
 @keyframes la-arrow-down-to-dot-coil {
   0% { transform: none; animation-timing-function: ease-in-out; }
   18% { transform: scaleY(0.75); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  30% { transform: scaleY(1.17); animation-timing-function: ease-out; }
-  42% { transform: scaleY(0.92); animation-timing-function: ease-in-out; }
-  54% { transform: scaleY(1.06); animation-timing-function: ease-in-out; }
-  66% { transform: scaleY(0.98); animation-timing-function: ease-in-out; }
-  78% { transform: scaleY(1.01); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  30% { transform: scaleY(1.17); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62%, 100% { transform: none; }
 }
 @keyframes la-arrow-down-to-dot-head {
   0% { transform: none; animation-timing-function: ease-in-out; }
   18% { transform: translateY(-3.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  30% { transform: translateY(2.38px); animation-timing-function: ease-out; }
-  42% { transform: translateY(-1.12px); animation-timing-function: ease-in-out; }
-  54% { transform: translateY(0.84px); animation-timing-function: ease-in-out; }
-  66% { transform: translateY(-0.28px); animation-timing-function: ease-in-out; }
-  78% { transform: translateY(0.14px); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  30% { transform: translateY(2.38px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62%, 100% { transform: none; }
 }
 @keyframes la-arrow-down-to-dot-squash {
   0%, 28% { transform: none; animation-timing-function: ease-out; }
-  31%  { transform: scale(1.7, .5); animation-timing-function: ease-out; }
-  42%  { transform: scale(.8, 1.25); animation-timing-function: ease-in-out; }
-  54%  { transform: scale(1.1, .92); animation-timing-function: ease-in-out; }
-  66%, 100% { transform: none; }
+  31%  { transform: scale(1.7, .5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58%, 100% { transform: none; }
 }
 @keyframes la-arrow-down-to-dot-ripple {
   0%, 30% { opacity: 0; transform: scale(.3); }

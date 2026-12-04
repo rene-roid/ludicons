@@ -21,11 +21,10 @@ const css = `
   0% { transform: none; }
   31.82% { transform: none; animation-timing-function: ease-in; }
   38.18% { transform: translateY(0.45px); animation-timing-function: ease-out; }
-  46.36% { transform: translateY(-0.16px); animation-timing-function: ease-in-out; }
+  48.18% { transform: none; }
   51.82% { transform: none; animation-timing-function: ease-in; }
   58.18% { transform: translateY(0.7px); animation-timing-function: ease-out; }
-  66.36% { transform: translateY(-0.24px); animation-timing-function: ease-in-out; }
-  75.45%, 100% { transform: none; }
+  70%, 100% { transform: none; }
 }
 @keyframes la-book-open-show-a {
   0%, 0.73% { opacity: 0; }
@@ -36,8 +35,7 @@ const css = `
   0%, 0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   7.64% { transform: skewY(-9deg) scaleX(.8); animation-timing-function: cubic-bezier(.55, 0, .8, .5); }
   21% { transform: skewY(-5deg) scaleX(.04); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  38.18% { transform: skewY(2.5deg) scaleX(-1.02); animation-timing-function: ease-in-out; }
-  45.45% { transform: skewY(-1deg) scaleX(-.99); animation-timing-function: ease-in-out; }
+  38.18% { transform: skewY(2.5deg) scaleX(-1.02); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   52.73%, 100% { transform: scaleX(-1); }
 }
 @keyframes la-book-open-show-b {
@@ -49,8 +47,7 @@ const css = `
   0%, 23.64% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   30.55% { transform: skewY(-9deg) scaleX(.8); animation-timing-function: cubic-bezier(.55, 0, .8, .5); }
   42.64% { transform: skewY(-5deg) scaleX(.04); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  58.18% { transform: skewY(2.5deg) scaleX(-1.02); animation-timing-function: ease-in-out; }
-  65.45% { transform: skewY(-1deg) scaleX(-.99); animation-timing-function: ease-in-out; }
+  58.18% { transform: skewY(2.5deg) scaleX(-1.02); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   72.73%, 100% { transform: scaleX(-1); }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-open .la-book-open__body, .la-book-open .la-book-open__fx-page-a, .la-book-open .la-book-open__fx-page-a-leaf, .la-book-open .la-book-open__fx-page-b, .la-book-open .la-book-open__fx-page-b-leaf { animation: none !important; } }

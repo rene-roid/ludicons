@@ -7,7 +7,7 @@ export interface AArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 const css = `
-.la-a-arrow-down:hover .la-arrow, .la-a-arrow-down.la-on .la-arrow { animation: la-a-arrow-down-drop .6s cubic-bezier(.34,1.4,.64,1) both; }
+.la-a-arrow-down:hover .la-arrow, .la-a-arrow-down.la-on .la-arrow { animation: la-a-arrow-down-drop .6s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes la-a-arrow-down-drop {
   0%   { transform: translateY(-9px); opacity: 0; }
   40%  { opacity: 1; }

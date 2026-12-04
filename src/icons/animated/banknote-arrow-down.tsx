@@ -7,7 +7,7 @@ export interface BanknoteArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>
 }
 
 // Money coming in: the arrow coils up, a whole bill drops in from above the frame and lands on the stack as the arrow
-// stabs down; the stack thuds under it and the arrow squashes at the bottom before it settles.
+// stabs down; the stack thuds under it and the arrow squashes at the bottom, then eases back.
 const css = `
 .la-banknote-arrow-down { overflow: visible; }
 .la-banknote-arrow-down__fx-bill-1 { opacity: 0; }
@@ -22,10 +22,8 @@ const css = `
 }
 @keyframes la-banknote-arrow-down-thud {
   0%, 40% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: translateY(.6px) scale(1.03, .88); animation-timing-function: ease-in-out; }
-  56% { transform: translateY(-.4px) scale(.99, 1.03); animation-timing-function: ease-in-out; }
-  66% { transform: scale(1.01, .99); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  45% { transform: translateY(.6px) scale(1.03, .88); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64%, 100% { transform: none; }
 }
 .la-banknote-arrow-down__arrow { transform-box: view-box; transform-origin: 19px 22px; }
 .la-banknote-arrow-down:hover .la-banknote-arrow-down__arrow, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__arrow { animation: la-banknote-arrow-down-stab 1.05s both; }
@@ -34,9 +32,7 @@ const css = `
   24%, 31% { transform: translateY(-.8px) scale(1.12, .78); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   36% { transform: translateY(.3px) scale(.9, 1.1); animation-timing-function: linear; }
   40% { transform: translateY(.9px) scale(1.24, .72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52% { transform: translateY(-.9px) scale(.94, 1.08); animation-timing-function: ease-in-out; }
-  63% { transform: translateY(.3px) scale(1.05, .95); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  62%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-banknote-arrow-down .la-banknote-arrow-down__bill, .la-banknote-arrow-down .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down .la-banknote-arrow-down__arrow { animation: none !important; } }
 `

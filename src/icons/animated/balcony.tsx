@@ -7,13 +7,11 @@ export interface BalconyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Sun glint: a bright double shine creeps onto the arched glass from the left, eases back a hair, then whips across
-// the doors and out the other side; the railing answers with a sharp "ting": the handrail jolts up 1.5px and rings
-// down in a damped shiver. The shine is clipped to the panes, so it never crosses the frame, the mullion or the rail.
+// the doors and out the other side. The shine is clipped to the panes, so it never crosses the frame, the mullion or
+// the rail.
 const css = `
 .la-balcony .la-balcony__fx-glint { opacity: 0; }
-.la-balcony .la-balcony__rail { transform-box: view-box; transform-origin: 12px 15px; }
 .la-balcony:hover .la-balcony__fx-glint, .la-balcony.la-on .la-balcony__fx-glint { animation: la-balcony-glint 1s both; }
-.la-balcony:hover .la-balcony__rail, .la-balcony.la-on .la-balcony__rail { animation: la-balcony-ting 1s both; }
 @keyframes la-balcony-glint {
   0% { opacity: 1; transform: translateX(-2.6px); animation-timing-function: cubic-bezier(.4, .2, .6, .9); }
   36% { opacity: 1; transform: translateX(4.2px); animation-timing-function: ease-in-out; }
@@ -21,17 +19,7 @@ const css = `
   53% { opacity: 1; transform: translateX(17.5px); animation-timing-function: steps(1, end); }
   54%, 100% { opacity: 0; transform: translateX(17.5px); }
 }
-@keyframes la-balcony-ting {
-  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53% { transform: translateY(-1.5px); animation-timing-function: ease-in-out; }
-  57% { transform: translateY(1px); animation-timing-function: ease-in-out; }
-  61% { transform: translateY(-.75px); animation-timing-function: ease-in-out; }
-  65% { transform: translateY(.5px); animation-timing-function: ease-in-out; }
-  69% { transform: translateY(-.3px); animation-timing-function: ease-in-out; }
-  73% { transform: translateY(.15px); animation-timing-function: ease-in-out; }
-  78%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-balcony .la-balcony__fx-glint, .la-balcony .la-balcony__rail { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-balcony .la-balcony__fx-glint { animation: none !important; } }
 `
 
 export function BalconyIcon({ size = 24, animate, className, ...props }: BalconyIconProps) {
@@ -64,7 +52,7 @@ export function BalconyIcon({ size = 24, animate, className, ...props }: Balcony
       <path d="M6 8v7" />
       <path d="M8 15v7" />
       <path d="M16 15v7" />
-      <path className="la-balcony__rail" d="M3 15h18" />
+      <path d="M3 15h18" />
       <g clipPath={`url(#${uid}-glass)`}>
         <path className="la-balcony__fx-glint" strokeWidth={2.4} strokeLinecap="butt" d="M0 16 9 1" />
         <path className="la-balcony__fx-glint" strokeWidth={1.4} strokeLinecap="butt" d="M3.2 16 12.2 1" />

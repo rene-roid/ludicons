@@ -6,7 +6,7 @@ export interface BirdIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Songbird: it crouches on its legs, springs up leaning forward with a flap (the legs trail behind it), lands with a bob on
+// Songbird: it crouches on its legs, springs up leaning forward with a flap (the legs trail behind it), lands with a dip on
 // bending legs, then lifts its head and chirps twice: the beak snaps open and the wing flicks each time.
 // The legs bend by shortening from their tops (a dash), so they always reach from the feet to the body.
 // The beak opens as two __fx halves, each the exact segment of the original, hinged at the head.
@@ -28,9 +28,7 @@ const css = `
 @keyframes la-bird-hop {
   0%, 15% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
   27% { transform: translateY(-2px) rotate(3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  37% { transform: rotate(-1.5deg); animation-timing-function: ease-out; }
-  45% { transform: none; }
-  58% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  37%, 58% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   64%, 84% { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
   94%, 100% { transform: none; }
 }
@@ -39,44 +37,34 @@ const css = `
   12% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   17%, 37% { transform: none; animation-timing-function: ease-out; }
   43% { transform: translateY(1.3px); animation-timing-function: ease-in-out; }
-  51% { transform: none; animation-timing-function: ease-in-out; }
-  57% { transform: translateY(.5px); animation-timing-function: ease-in-out; }
-  63%, 100% { transform: none; }
+  54%, 100% { transform: none; }
 }
 @keyframes la-bird-leg-l {
   0% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
   12% { transform: none; stroke-dasharray: .65 2; stroke-dashoffset: -.4; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   17% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
   25% { transform: rotate(30deg); stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  33% { transform: rotate(-6deg); stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
   37% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
   43% { transform: none; stroke-dasharray: .6167 2; stroke-dashoffset: -.4333; animation-timing-function: ease-in-out; }
-  51% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  57% { transform: none; stroke-dasharray: .8833 2; stroke-dashoffset: -.1667; animation-timing-function: ease-in-out; }
-  63%, 100% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  54%, 100% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-bird-leg-r {
   0% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
   12% { transform: none; stroke-dasharray: .6808 2; stroke-dashoffset: -.3692; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   17% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
   25% { transform: rotate(26deg); stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  33% { transform: rotate(-6deg); stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
   37% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
   43% { transform: none; stroke-dasharray: .65 2; stroke-dashoffset: -.4; animation-timing-function: ease-in-out; }
-  51% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  57% { transform: none; stroke-dasharray: .8962 2; stroke-dashoffset: -.1538; animation-timing-function: ease-in-out; }
-  63%, 100% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  54%, 100% { transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-bird-flick {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   21% { transform: rotate(14deg); animation-timing-function: ease-in-out; }
-  31% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  38%, 64% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34%, 64% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   67% { transform: rotate(12deg); animation-timing-function: ease-in; }
   71%, 74% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77% { transform: rotate(12deg); animation-timing-function: ease-in; }
-  81% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: none; }
+  77% { transform: rotate(12deg); animation-timing-function: ease-out; }
+  84%, 100% { transform: none; }
 }
 @keyframes la-bird-hide {
   0%, 63% { opacity: 1; }

@@ -12,19 +12,19 @@ const css = `
 .la-align-start-horizontal:hover .la-align-start-horizontal__other, .la-align-start-horizontal.la-on .la-align-start-horizontal__other { animation: la-align-start-horizontal-hop .75s ease-out both; }
 @keyframes la-align-start-horizontal-drop {
   0% { transform: translateY(7px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  42% { transform: none; animation-timing-function: ease-out; }
-  58% { transform: translateY(1.1px); animation-timing-function: ease-in; }
-  72%, 100% { transform: none; }
+  42%, 100% { transform: none; }
 }
 @keyframes la-align-start-horizontal-give {
-  0%, 40%, 78%, 100% { transform: none; }
-  50% { transform: translateY(-1px); }
-  64% { transform: translateY(0.3px); }
+  0% { transform: none; }
+  40% { transform: none; }
+  50% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  74%, 100% { transform: none; }
 }
 @keyframes la-align-start-horizontal-hop {
-  0%, 42%, 68%, 88%, 100% { transform: none; }
-  54% { transform: translateY(1px); }
-  78% { transform: translateY(0.3px); }
+  0% { transform: none; }
+  42% { transform: none; }
+  54% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  74%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-start-horizontal .la-align-start-horizontal__mover, .la-align-start-horizontal .la-align-start-horizontal__edge, .la-align-start-horizontal .la-align-start-horizontal__other { animation: none !important; } }
 `

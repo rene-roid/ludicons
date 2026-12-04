@@ -6,7 +6,7 @@ export interface ArrowsUpFromLineIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Double barrel: both arrows are sucked down behind the line until only their tips peek out, then fire one after the other; the line twangs with each shot and the arrows squash as they brake and rock to rest.
+// Double barrel: both arrows are sucked down behind the line until only their tips peek out, then fire one after the other; the line twangs with each shot and the arrows squash as they brake.
 const css = `
 .la-arrows-up-from-line__arrow { transform-box: fill-box; transform-origin: 50% 0%; }
 .la-arrows-up-from-line__line, .la-arrows-up-from-line__line-2 { transform-box: fill-box; transform-origin: center; }
@@ -18,19 +18,13 @@ const css = `
   0%   { transform: none; animation-timing-function: ease-in-out; }
   8%   { transform: translateY(-1px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
   20%, 25% { transform: translateY(11px); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
-  44%  { transform: translateY(-1.2px) scaleY(.9); animation-timing-function: ease-in-out; }
-  58%  { transform: translateY(2.4px); animation-timing-function: ease-in-out; }
-  72%  { transform: translateY(-0.5px); animation-timing-function: ease-in-out; }
-  85%  { transform: translateY(0.2px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  42%  { transform: scaleY(.9); animation-timing-function: ease-out; }
+  58%, 100% { transform: none; }
 }
 @keyframes la-arrows-up-from-line-release {
   0%, 25%, 100% { transform: none; }
-  31% { transform: translateY(-1.4px) scaleX(.92); }
-  41% { transform: translateY(1px) scaleX(1.04); }
-  51% { transform: translateY(-0.5px); }
-  61% { transform: translateY(0.2px); }
-  70% { transform: none; }
+  31% { transform: translateY(-1.4px) scaleX(.92); animation-timing-function: ease-out; }
+  46% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrows-up-from-line .la-arrows-up-from-line__arrow, .la-arrows-up-from-line .la-arrows-up-from-line__arrow-2, .la-arrows-up-from-line .la-arrows-up-from-line__line, .la-arrows-up-from-line .la-arrows-up-from-line__line-2 { animation: none !important; } }
 `

@@ -6,7 +6,7 @@ export interface ArchiveArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Filed in: the lid pops up and the arrow is lifted out, then it dives back into the box from under the lid and bounces, the box squashes under the weight, the lid slams back on and the air it traps puffs out of the seam.
+// Filed in: the lid pops up and the arrow is lifted out, then it dives back into the box from under the lid, the box squashes under the weight, the lid slams back on and the air it traps puffs out of the seam.
 const css = `
 .la-archive-arrow-down { overflow: visible; }
 .la-archive-arrow-down__lid { transform-box: fill-box; transform-origin: center; }
@@ -21,26 +21,17 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   14% { transform: translateY(-4px) rotate(-10deg); animation-timing-function: ease-in-out; }
   50% { transform: translateY(-4.4px) rotate(6deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64% { transform: none; animation-timing-function: ease-out; }
-  72% { transform: translateY(-1px) rotate(-2.5deg); animation-timing-function: ease-in; }
-  80%, 100% { transform: none; }
+  64%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-down-box {
-  0%, 34%, 58%, 100% { transform: none; }
+  0%, 34%, 56%, 82%, 100% { transform: none; }
   42% { transform: scale(1.05, .93); }
-  50% { transform: scale(.98, 1.02); }
   66% { transform: scale(1.04, .95); }
-  76% { transform: scale(.99, 1.01); }
-  86% { transform: none; }
 }
 @keyframes la-archive-arrow-down-drop {
   0%   { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
   14%, 20% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.4, 0, 1, .6); }
-  42%  { transform: translateY(.6px); animation-timing-function: ease-out; }
-  54%  { transform: translateY(-2.4px); animation-timing-function: ease-in; }
-  64%  { transform: none; animation-timing-function: ease-out; }
-  70%  { transform: translateY(-.5px); animation-timing-function: ease-in; }
-  76%, 100% { transform: none; }
+  42%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-down-slam-l {
   0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }

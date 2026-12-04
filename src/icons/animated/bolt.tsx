@@ -6,32 +6,23 @@ export interface BoltIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Torqued: the nut is ratcheted on in two hard cranks, each a small wind back and a 30deg snap with a jolt, then held;
-// a last squeeze strains it a few degrees further and it judders as it bites. The hexagon is 6-fold symmetric, so the
-// second crank's overshoot (64deg) jumps to 4deg with steps(1,end) mid-snap and the nut ends on `none`.
+// Torqued: the nut is ratcheted on in two hard cranks, each a small wind back and a hard 30deg snap, then held;
+// a last squeeze strains it a few degrees further, it judders once as it bites and eases back. The hexagon is 6-fold
+// symmetric, so the second crank lands on 60deg and jumps to `none` with steps(1,end).
 const css = `
 .la-bolt__nut { transform-box: view-box; transform-origin: 12px 12px; }
 .la-bolt:hover .la-bolt__nut, .la-bolt.la-on .la-bolt__nut { animation: la-bolt-crank 1.1s both; }
 @keyframes la-bolt-crank {
   0%   { transform: none; animation-timing-function: ease-in-out; }
-  10%  { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  16%  { transform: rotate(35deg); animation-timing-function: ease-out; }
-  20%  { transform: rotate(28deg); animation-timing-function: ease-in-out; }
-  23%  { transform: rotate(31deg); animation-timing-function: ease-in-out; }
-  26%, 33% { transform: rotate(30deg); animation-timing-function: ease-in-out; }
-  41%  { transform: rotate(22deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  47%  { transform: rotate(65deg); animation-timing-function: steps(1, end); }
-  47.1% { transform: rotate(5deg); animation-timing-function: ease-out; }
-  51%  { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  54%, 61% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  10%  { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
+  18%, 33% { transform: rotate(30deg); animation-timing-function: ease-in-out; }
+  41%  { transform: rotate(22deg); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
+  49%  { transform: rotate(60deg); animation-timing-function: steps(1, end); }
+  49.1%, 61% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   67%  { transform: rotate(9deg); animation-timing-function: linear; }
-  70%  { transform: rotate(5deg); animation-timing-function: linear; }
-  73%  { transform: rotate(8deg); animation-timing-function: linear; }
-  76%  { transform: rotate(4deg); animation-timing-function: linear; }
-  79%  { transform: rotate(6deg); animation-timing-function: linear; }
-  82%  { transform: rotate(3deg); animation-timing-function: ease-out; }
-  90%  { transform: rotate(-.8deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  71%  { transform: rotate(6deg); animation-timing-function: linear; }
+  75%  { transform: rotate(8.5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bolt .la-bolt__nut { animation: none !important; } }
 `

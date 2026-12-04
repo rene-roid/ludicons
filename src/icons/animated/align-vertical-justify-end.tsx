@@ -16,16 +16,16 @@ const css = `
   40%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-justify-end-fly {
-  0%, 22% { transform: none; animation-timing-function: ease-out; }
-  42% { transform: translateY(3px); animation-timing-function: ease-in-out; }
-  62% { transform: none; }
-  74% { transform: translateY(0.6px); }
-  86%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-out; }
+  22% { transform: none; animation-timing-function: ease-out; }
+  42% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  64%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-justify-end-shudder {
-  0%, 40%, 70%, 100% { transform: none; }
-  46% { transform: translateY(0.8px); }
-  58% { transform: translateY(-0.2px); }
+  0% { transform: none; }
+  40% { transform: none; }
+  46% { transform: translateY(0.8px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  66%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-vertical-justify-end .la-align-vertical-justify-end__hitter, .la-align-vertical-justify-end .la-align-vertical-justify-end__kicked, .la-align-vertical-justify-end .la-align-vertical-justify-end__wall { animation: none !important; } }
 `

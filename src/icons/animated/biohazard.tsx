@@ -8,7 +8,7 @@ export interface BiohazardIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // Hazard: the core swells and the three blades burst outward along their own axes (each with its connector tick, the
 // ring pieces drifting out a beat behind), while the whole sign shrinks to make room; then everything is sucked back in
-// past rest and the sign locks with a thump. No rotation: the sign is 3-fold symmetric, so a turn would read as a fan.
+// and the sign locks into place. No rotation: the sign is 3-fold symmetric, so a turn would read as a fan.
 const css = `
 .la-biohazard__sign { transform-box: view-box; transform-origin: 12px 11.9px; }
 .la-biohazard__core { transform-box: fill-box; transform-origin: center; }
@@ -26,35 +26,29 @@ const css = `
   0%   { transform: none; animation-timing-function: ease-in-out; }
   14%  { transform: scale(.97); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   30%  { transform: scale(.85); animation-timing-function: ease-in-out; }
-  52%  { transform: scale(.87); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62%  { transform: scale(1.04); animation-timing-function: ease-out; }
-  70%  { transform: scale(.98); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  52%  { transform: scale(.87); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-biohazard-swell {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   14%  { transform: scale(1.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   30%  { transform: scale(1.5); animation-timing-function: ease-in-out; }
-  52%  { transform: scale(1.35); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62%  { transform: scale(.8); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
-  78%, 100% { transform: none; }
+  52%  { transform: scale(1.35); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  68%, 100% { transform: none; }
 }
 /* same stops and easings as the sign's shrink, so the tips stay inside the frame at every frame */
 @keyframes la-biohazard-blow {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   30%  { transform: translate(calc(var(--x) * 2.4), calc(var(--y) * 2.4)); animation-timing-function: ease-in-out; }
-  52%  { transform: translate(calc(var(--x) * 2.1), calc(var(--y) * 2.1)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62%  { transform: translate(calc(var(--x) * -.5), calc(var(--y) * -.5)); animation-timing-function: ease-out; }
-  72%  { transform: translate(calc(var(--x) * .15), calc(var(--y) * .15)); animation-timing-function: ease-in-out; }
-  82%, 100% { transform: none; }
+  52%  { transform: translate(calc(var(--x) * 2.1), calc(var(--y) * 2.1)); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  68%, 100% { transform: none; }
 }
 /* the ring pieces trail the blades, a beat later and not as far */
 @keyframes la-biohazard-drift {
   0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   34%  { transform: translate(calc(var(--x) * 1.4), calc(var(--y) * 1.4)); animation-timing-function: ease-in-out; }
-  54%  { transform: translate(calc(var(--x) * 1.2), calc(var(--y) * 1.2)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64%  { transform: translate(calc(var(--x) * -.4), calc(var(--y) * -.4)); animation-timing-function: ease-out; }
-  76%, 100% { transform: none; }
+  54%  { transform: translate(calc(var(--x) * 1.2), calc(var(--y) * 1.2)); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  70%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-biohazard .la-biohazard__sign, .la-biohazard .la-biohazard__core, .la-biohazard .la-biohazard__blade, .la-biohazard .la-biohazard__ring { animation: none !important; } }
 `

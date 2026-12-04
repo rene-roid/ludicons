@@ -7,7 +7,7 @@ export interface AwardIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Presented: the ribbon tails roll up under the medal from their tips while it crouches, the medal
-// puffs up proudly, then the tails drop and unroll like a banner, overshoot, bounce and flutter in the
+// puffs up proudly, then the tails drop and unroll like a banner and flap once in the
 // breeze as a glint of light sweeps across the medal's face. The roll is a symmetric dash (one dash at
 // each end of the ribbon path, which runs down one tail and up the other); the glint is clipped to the
 // medal's face.
@@ -23,26 +23,19 @@ const css = `
   0% { transform: none; animation-timing-function: ease-out; }
   12% { transform: scale(1.07, .9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   24% { transform: scale(.95, 1.06); animation-timing-function: ease-in-out; }
-  34% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  41% { transform: translateY(.5px) scale(1.03, .97); animation-timing-function: ease-in-out; }
-  50%, 100% { transform: none; }
+  34%, 100% { transform: none; }
 }
 @keyframes la-award-drop {
   0% { transform: none; stroke-dasharray: 1.05 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
   1% { transform: none; stroke-dasharray: .5 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
   12%, 28% { transform: none; stroke-dasharray: .1 .8; animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
   40% { transform: translateY(.9px); stroke-dasharray: .5 0; animation-timing-function: ease-out; }
-  48% { transform: translateY(-.7px); stroke-dasharray: 1.05 0; animation-timing-function: ease-in-out; }
-  56% { transform: translateY(.25px); stroke-dasharray: 1.05 0; animation-timing-function: ease-in-out; }
-  63%, 100% { transform: none; stroke-dasharray: 1.05 0; }
+  54%, 100% { transform: none; stroke-dasharray: 1.05 0; }
 }
 @keyframes la-award-flutter {
   0%, 40% { transform: none; animation-timing-function: ease-out; }
   48% { transform: skewX(9deg); animation-timing-function: ease-in-out; }
-  58% { transform: skewX(-7deg); animation-timing-function: ease-in-out; }
-  68% { transform: skewX(5deg); animation-timing-function: ease-in-out; }
-  78% { transform: skewX(-2.5deg); animation-timing-function: ease-in-out; }
-  87%, 100% { transform: none; }
+  66%, 100% { transform: none; }
 }
 @keyframes la-award-glint {
   0%, 60% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }

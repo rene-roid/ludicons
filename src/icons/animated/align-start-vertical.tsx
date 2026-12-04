@@ -12,19 +12,19 @@ const css = `
 .la-align-start-vertical:hover .la-align-start-vertical__other, .la-align-start-vertical.la-on .la-align-start-vertical__other { animation: la-align-start-vertical-hop .75s ease-out both; }
 @keyframes la-align-start-vertical-drop {
   0% { transform: translateX(7px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  42% { transform: none; animation-timing-function: ease-out; }
-  58% { transform: translateX(1.1px); animation-timing-function: ease-in; }
-  72%, 100% { transform: none; }
+  42%, 100% { transform: none; }
 }
 @keyframes la-align-start-vertical-give {
-  0%, 40%, 78%, 100% { transform: none; }
-  50% { transform: translateX(-1px); }
-  64% { transform: translateX(0.3px); }
+  0% { transform: none; }
+  40% { transform: none; }
+  50% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  74%, 100% { transform: none; }
 }
 @keyframes la-align-start-vertical-hop {
-  0%, 42%, 68%, 88%, 100% { transform: none; }
-  54% { transform: translateX(1px); }
-  78% { transform: translateX(0.3px); }
+  0% { transform: none; }
+  42% { transform: none; }
+  54% { transform: translateX(1px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  74%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-start-vertical .la-align-start-vertical__mover, .la-align-start-vertical .la-align-start-vertical__edge, .la-align-start-vertical .la-align-start-vertical__other { animation: none !important; } }
 `

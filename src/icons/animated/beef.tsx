@@ -6,8 +6,8 @@ export interface BeefIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// On the grill: the steak is lifted, tipped up by one end, and slapped down flat; it lands floppy and jiggles like raw meat,
-// the bone wobbling a beat behind, while wisps of steam curl up off the hot grill beside it.
+// On the grill: the steak is lifted, tipped up by one end, and slapped down flat; it lands floppy and squashes flat,
+// the bone a beat behind, while wisps of steam curl up off the hot grill beside it.
 const css = `
 .la-beef .la-beef__lift { transform-box: view-box; transform-origin: 20px 20px; }
 .la-beef .la-beef__squash { transform-box: view-box; transform-origin: 11px 22px; }
@@ -21,24 +21,17 @@ const css = `
 @keyframes la-beef-lift {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   27% { transform: translate(-.5px, -1.6px) rotate(9deg) scale(.9); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  35% { transform: none; animation-timing-function: ease-out; }
-  41% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  48%, 100% { transform: none; }
+  35%, 100% { transform: none; }
 }
 @keyframes la-beef-jiggle {
   0%, 34% { transform: none; animation-timing-function: ease-out; }
-  37% { transform: scale(1.08, .84); animation-timing-function: ease-in-out; }
-  46% { transform: scale(.95, 1.07); animation-timing-function: ease-in-out; }
-  55% { transform: scale(1.04, .95); animation-timing-function: ease-in-out; }
-  64% { transform: scale(.98, 1.02); animation-timing-function: ease-in-out; }
-  73%, 100% { transform: none; }
+  37% { transform: scale(1.08, .84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58%, 100% { transform: none; }
 }
 @keyframes la-beef-bone {
   0%, 36% { transform: none; animation-timing-function: ease-out; }
-  42% { transform: translateY(.9px) scale(1.15, .8); animation-timing-function: ease-in-out; }
-  51% { transform: translateY(-.7px) scale(.9, 1.1); animation-timing-function: ease-in-out; }
-  60% { transform: translateY(.3px) scale(1.05, .96); animation-timing-function: ease-in-out; }
-  70%, 100% { transform: none; }
+  42% { transform: translateY(.9px) scale(1.15, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62%, 100% { transform: none; }
 }
 @keyframes la-beef-steam {
   0% { opacity: 1; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

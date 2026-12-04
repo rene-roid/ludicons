@@ -8,7 +8,7 @@ export interface BellOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Silenced: the slash pulls back and the cuts in the bell heal, the bell is yanked and swings like bell; then
 // the slash slices back down just as it passes upright and it stops dead, cut again: the blow squashes the
-// whole sign, which shivers to a halt, while only the clapper swings on and dies away.
+// whole sign, which eases back, while only the clapper swings on a few times and comes to rest.
 const css = `
 .la-bell-off .la-bell-off__swing { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-off .la-bell-off__thud { transform-box: view-box; transform-origin: 12px 23px; }
@@ -65,16 +65,12 @@ const css = `
   60% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
   68% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
   76% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  84% { transform: rotate(1.5deg); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
 }
 @keyframes la-bell-off-thud {
   0%, 54.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59.2% { transform: scale(1.04, .86); animation-timing-function: ease-in-out; }
-  67.2% { transform: scale(.98, 1.04); animation-timing-function: ease-in-out; }
-  72.2% { transform: scale(1.015, .975); animation-timing-function: ease-in-out; }
-  76.7% { transform: scale(.995, 1.01); animation-timing-function: ease-in-out; }
-  81.2%, 100% { transform: none; }
+  59.2% { transform: scale(1.04, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bell-off .la-bell-off__thud, .la-bell-off .la-bell-off__swing, .la-bell-off .la-bell-off__clapper, .la-bell-off .la-bell-off__slash, .la-bell-off .la-bell-off__fx-patch-dome, .la-bell-off .la-bell-off__fx-patch-rim { animation: none !important; } }
 `

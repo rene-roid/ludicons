@@ -23,10 +23,8 @@ const css = `
   42%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.7; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   55%, 63% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.34; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  73% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(1.22) rotate(-6deg); animation-timing-function: ease-in-out; }
-  80% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(.94) rotate(3deg); animation-timing-function: ease-in-out; }
-  87% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(1.03) rotate(-1deg); animation-timing-function: ease-in-out; }
-  93%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  73% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scale(1.22) rotate(-6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  90%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-battery-charging-perk {
   0%, 3% { transform: none; animation-timing-function: ease-in-out; }
@@ -37,9 +35,8 @@ const css = `
   54% { transform: translateY(-.5px); animation-timing-function: ease-out; }
   63% { transform: translateY(.3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   70% { transform: translateY(-2.4px) rotate(-2deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77% { transform: translateY(.5px); animation-timing-function: ease-out; }
-  84% { transform: translateY(-.6px); animation-timing-function: ease-in-out; }
-  91%, 100% { transform: none; }
+  77% { transform: translateY(.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88%, 100% { transform: none; }
 }
 @keyframes la-battery-charging-spark {
   0%, 37% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

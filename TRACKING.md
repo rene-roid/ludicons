@@ -23,8 +23,8 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 1 | `a-arrow-down` | `a-arrow-down.tsx` | arrow drops in with a small overshoot | ✅ done |
-| 2 | `a-arrow-up` | `a-arrow-up.tsx` | arrow rises in with a small overshoot | ✅ done |
+| 1 | `a-arrow-down` | `a-arrow-down.tsx` | arrow drops in and eases to rest | ✅ done |
+| 2 | `a-arrow-up` | `a-arrow-up.tsx` | arrow rises in and eases to rest | ✅ done |
 | 3 | `a-large-small` | `a-large-small.tsx` | both letters pop up from their baseline, staggered | ✅ done |
 | 4 | `activity` | `activity.tsx` | pulse line draws itself left to right | ✅ done |
 | 5 | `ad` | `ad.tsx` | frame draws, then the letters rise in | ✅ done |
@@ -44,7 +44,7 @@ alphabetical order lucide.dev/icons lists them.
 | 11 | `alarm-clock-off` | `alarm-clock-off.tsx` | starts ringing, slash strikes through and the ringing stops dead | ✅ done |
 | 12 | `alarm-clock-plus` | `alarm-clock-plus.tsx` | rings, then the plus spins in | ✅ done |
 | 13 | `alarm-smoke` | `alarm-smoke.tsx` | smoke rises from below into the detector, then its light flashes | ✅ done |
-| 14 | `align-center-horizontal` | `align-center-horizontal.tsx` | buoys: boxes bob on the line and settle | ✅ done |
+| 14 | `align-center-horizontal` | `align-center-horizontal.tsx` | buoys: boxes are pushed off the line and ease back | ✅ done |
 | 15 | `align-center-vertical` | `align-center-vertical.tsx` | buoys, sideways | ✅ done |
 
 ## Batch 3 — next 5 icons (20 / 2177)
@@ -53,7 +53,7 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 16 | `align-end-horizontal` | `align-end-horizontal.tsx` | short box drops onto the floor, the floor gives, the tall box hops | ✅ done |
 | 17 | `align-end-vertical` | `align-end-vertical.tsx` | short box slams into the wall, the wall gives, the long box hops | ✅ done |
-| 18 | `align-horizontal-distribute-center` | `align-horizontal-distribute-center.tsx` | springs: each box hangs between its two sticks, which stretch and compress as it oscillates (opposite phase, damped) | ✅ done |
+| 18 | `align-horizontal-distribute-center` | `align-horizontal-distribute-center.tsx` | springs: each box hangs between its two sticks, which stretch and compress as it is pushed once and eases back (opposite phase) | ✅ done |
 | 19 | `align-horizontal-distribute-end` | `align-horizontal-distribute-end.tsx` | elevators: one box rides its rail up and back, then the other rides down | ✅ done |
 | 20 | `align-horizontal-distribute-start` | `align-horizontal-distribute-start.tsx` | wave: boxes undulate along their rails, the second following the first | ✅ done |
 
@@ -79,7 +79,7 @@ alphabetical order lucide.dev/icons lists them.
 | 36 | `ambulance` | `ambulance.tsx` | drives over two bumps while the cross flashes like a siren | ✅ done |
 | 37 | `ampersand` | `ampersand.tsx` | written by hand in one stroke, then the crossbar flick | ✅ done |
 | 38 | `ampersands` | `ampersands.tsx` | the first & is written, then a copy slides out from behind it | ✅ done |
-| 39 | `amphora` | `amphora.tsx` | squeezed from both sides; the lid pops straight up with a wobble, two puffs of air escape from the mouth, the lid drops back on | ✅ done |
+| 39 | `amphora` | `amphora.tsx` | squeezed from both sides; the lid pops straight up and tumbles, two puffs of air escape from the mouth, the lid drops back on | ✅ done |
 | 40 | `anchor` | `anchor.tsx` | hangs from its ring and sways like it is on a chain | ✅ done |
 | 41 | `angle` | `angle.tsx` | it opens: the vertical leg swings up from lying flat, hinged at the corner, and the arc grows with it like a protractor | ✅ done |
 | 42 | `antenna` | `antenna.tsx` | a signal wave sweeps across the dipoles, each swaying on its base | ✅ done |
@@ -99,11 +99,11 @@ alphabetical order lucide.dev/icons lists them.
 
 | Icon | New animation |
 |------|---------------|
-| `align-center-horizontal` | buoys: boxes bob on the line and settle |
+| `align-center-horizontal` | buoys: boxes are pushed off the line and ease back |
 | `align-center-vertical` | buoys, sideways |
 | `align-end-horizontal` | short box drops onto the floor, the floor gives, the tall box hops |
 | `align-end-vertical` | short box slams into the wall, the wall gives, the long box hops |
-| `align-horizontal-distribute-center` | springs: each box hangs between its two sticks, which stretch and compress as it oscillates (opposite phase, damped) |
+| `align-horizontal-distribute-center` | springs: each box hangs between its two sticks, which stretch and compress as it is pushed once and eases back (opposite phase) |
 | `align-horizontal-distribute-end` | elevators: one box rides its rail up and back, then the other rides down |
 | `align-horizontal-distribute-start` | wave: boxes undulate along their rails, the second following the first |
 
@@ -111,11 +111,11 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 54 | `archive` | `archive.tsx` | overstuffed: squeezed from both sides, the lid pops off with a wobble as air puffs out of the seam, drops back on with a thud | ✅ done |
-| 55 | `archive-arrow-down` | `archive-arrow-down.tsx` | lid pops up and the arrow is lifted out, then it dives back in and bounces, the box squashes, the lid slams back on and puffs out air | ✅ done |
+| 54 | `archive` | `archive.tsx` | overstuffed: squeezed from both sides, the lid pops off and tumbles as air puffs out of the seam, drops back on with a thud | ✅ done |
+| 55 | `archive-arrow-down` | `archive-arrow-down.tsx` | lid pops up and the arrow is lifted out, then it dives back in, the box squashes, the lid slams back on and puffs out air | ✅ done |
 | 56 | `archive-arrow-up` | `archive-arrow-up.tsx` | the arrow punches up from inside and knocks the lid flying with a puff, then punches again weaker | ✅ done |
 | 57 | `archive-x` | `archive-x.tsx` | rejected: the X peels off, the box rattles as the lid fights to open, then the X is stamped back on hard, squashing the box | ✅ done |
-| 58 | `armchair` | `armchair.tsx` | someone flops in: squashes hard, legs splay, dust puffs at the feet, springs back and rocks side to side | ✅ done |
+| 58 | `armchair` | `armchair.tsx` | someone flops in: squashes hard, legs splay, dust puffs at the feet, eases back up | ✅ done |
 | 59 | `armenian-dram` | `armenian-dram.tsx` | the pen rewinds the sign and writes it again, bars struck through, then it pops like a coin landing on the counter | ✅ done |
 | 60 | `arrow-big-down` | `arrow-big-down.tsx` | winds up, zooms off into the distance downward, rushes back in from the top growing, squashes as it brakes | ✅ done |
 | 61 | `arrow-big-down-dash` | `arrow-big-down-dash.tsx` | squashes against its dash, launches down while the dash kicks back and twangs | ✅ done |
@@ -136,12 +136,12 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 74 | `arrow-down-narrow-wide` | `arrow-down-narrow-wide.tsx` | tape measures: each bar is tugged and snaps back into its left end, the arrow jolts with each snap, then the bars are pulled out again top to bottom and wobble into length | ✅ done |
+| 74 | `arrow-down-narrow-wide` | `arrow-down-narrow-wide.tsx` | tape measures: each bar is tugged and snaps back into its left end, the arrow jolts with each snap, then the bars are pulled out again top to bottom and ease into length | ✅ done |
 | 75 | `arrow-down-right` | `arrow-down-right.tsx` | thwack: drawn back like a bow, flies the bottom-right and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 76 | `arrow-down-to-dot` | `arrow-down-to-dot.tsx` | spring plunger: the arrow coils up, shoots down and pokes the dot, which squashes flat and rings out ripples; the arrow recoils | ✅ done |
 | 77 | `arrow-down-to-line` | `arrow-down-to-line.tsx` | trampoline: the arrow hops, drops onto the line, which sags into a V and flings it back; a smaller second landing | ✅ done |
 | 78 | `arrow-down-up` | `arrow-down-up.tsx` | revolving door: the pair winds back, spins half a turn sinking into depth so the arrows trade places, rocks to rest, then each arrow crouches and shoots out its way, staggered | ✅ done |
-| 79 | `arrow-down-wide-narrow` | `arrow-down-wide-narrow.tsx` | tape measures: the bars snap back into their left end, then are pulled out again top to bottom and wobble into length | ✅ done |
+| 79 | `arrow-down-wide-narrow` | `arrow-down-wide-narrow.tsx` | tape measures: the bars snap back into their left end, then are pulled out again top to bottom and ease into length | ✅ done |
 | 80 | `arrow-down-z-a` | `arrow-down-z-a.tsx` | sorting: Z and A get shuffled out of order, then juggled back past each other into Z-A, the arrow pumps down | ✅ done |
 | 81 | `arrow-left` | `arrow-left.tsx` | thwack: drawn back like a bow, flies left and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 82 | `arrow-left-from-line` | `arrow-left-from-line.tsx` | reloaded and released: sucked behind the line until only its tip peeks out, the line twangs, the arrow shoots back out, squashes and rocks to rest | ✅ done |
@@ -164,10 +164,10 @@ alphabetical order lucide.dev/icons lists them.
 | 94 | `arrow-up-from-dot` | `arrow-up-from-dot.tsx` | geyser: the jet sinks into its vent while the vent rumbles and swells, then erupts, spraying drops to the sides, and bobs like a fountain | ✅ done |
 | 95 | `arrow-up-from-line` | `arrow-up-from-line.tsx` | reloaded and released: sucked down behind the line until only its tip peeks out, the line twangs, the arrow shoots back out, squashes and rocks to rest | ✅ done |
 | 96 | `arrow-up-left` | `arrow-up-left.tsx` | thwack: drawn back like a bow, flies to the top-left and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
-| 97 | `arrow-up-narrow-wide` | `arrow-up-narrow-wide.tsx` | tape measures: each bar is tugged and snaps back into its left end, the arrow jolts with each snap, then the bars are pulled out again and wobble into length | ✅ done |
+| 97 | `arrow-up-narrow-wide` | `arrow-up-narrow-wide.tsx` | tape measures: each bar is tugged and snaps back into its left end, the arrow jolts with each snap, then the bars are pulled out again and ease into length | ✅ done |
 | 98 | `arrow-up-right` | `arrow-up-right.tsx` | thwack: drawn back like a bow, flies to the top-right and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 99 | `arrow-up-to-line` | `arrow-up-to-line.tsx` | trampoline: the arrow ducks, leaps up into the line, which bows into a V and flings it back; a smaller second landing | ✅ done |
-| 100 | `arrow-up-wide-narrow` | `arrow-up-wide-narrow.tsx` | tape measures: the bars snap back into their left end, then are pulled out again and wobble into length | ✅ done |
+| 100 | `arrow-up-wide-narrow` | `arrow-up-wide-narrow.tsx` | tape measures: the bars snap back into their left end, then are pulled out again and ease into length | ✅ done |
 | 101 | `arrow-up-z-a` | `arrow-up-z-a.tsx` | sorting: Z and A get shuffled out of order, then juggled back past each other into Z-A, the arrow pumps up | ✅ done |
 | 102 | `arrows-from-axis-dashed-horizontal` | `arrows-from-axis-dashed-horizontal.tsx` | lit fuse: the dashes burn down from both ends toward the centre while the arrows tremble, it blows, the arrows are blasted into the edges, squash and rebound, the fuse grows back | ✅ done |
 | 103 | `arrows-from-axis-dashed-vertical` | `arrows-from-axis-dashed-vertical.tsx` | lit fuse: the dashes burn down from both ends toward the centre while the arrows tremble, it blows, the arrows are blasted into the edges, squash and rebound, the fuse grows back | ✅ done |
@@ -179,7 +179,7 @@ alphabetical order lucide.dev/icons lists them.
 | 109 | `arrows-to-axis-vertical` | `arrows-to-axis-vertical.tsx` | clap: the arrows wind back and slam into the axis from both sides, flattening it as impact lines burst out, then clap again softer | ✅ done |
 | 110 | `arrows-up-from-line` | `arrows-up-from-line.tsx` | double barrel: both arrows are sucked down behind the line, then fire one after the other; the line twangs with each shot | ✅ done |
 | 111 | `asterisk` | `asterisk.tsx` | firework: twists back and curls up tight like a burning fuse, bursts open flinging sparks between its spokes, spins to rest | ✅ done |
-| 112 | `asterism` | `asterism.tsx` | turning sky: the three stars wheel clockwise round the triangle, each spinning half a turn into the next one's place, overshoot and settle | ✅ done |
+| 112 | `asterism` | `asterism.tsx` | turning sky: the three stars wheel clockwise round the triangle, each spinning half a turn into the next one's place, easing to a stop | ✅ done |
 | 113 | `astroid` | `astroid.tsx` | boomerang throwing star: cocked back, flung out on one smooth looping flight that shrinks into the distance at the far end, sails home from the other side and drifts past before settling | ✅ done |
 
 ## Batch 8 — up to `badge-exclamation-point` (133 / 2177)
@@ -200,18 +200,18 @@ alphabetical order lucide.dev/icons lists them.
 | 125 | `baby` | `baby.tsx` | bounced on a knee: crouches, bounces up twice squashing on each landing, squeezes its eyes shut and grins wide, then rocks side to side giggling | ✅ done |
 | 126 | `backpack` | `backpack.tsx` | grabbed by the loop: the heavy pack stretches as it is hoisted, dangles and swings with the front pocket sloshing a beat behind, set down with a thump and two curls of dust | ✅ done |
 | 127 | `bacon` | `bacon.tsx` | in the pan: the strip sizzles and spits grease, crouches and is flipped in a full somersault over its long side, lands with a squash and a last spit | ✅ done |
-| 128 | `badge` | `badge.tsx` | a seal stamped into wax: lifted toward you with a twist, slammed down flat, impact lines burst from the corners and it jiggles like soft wax before it sets | ✅ done |
-| 129 | `badge-cent` | `badge-cent.tsx` | seal stamp; then the cent sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
+| 128 | `badge` | `badge.tsx` | a seal stamped into wax: lifted toward you with a twist, slammed down flat, impact lines burst from the corners and it eases back to its size | ✅ done |
+| 129 | `badge-cent` | `badge-cent.tsx` | seal stamp; then the cent sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a stop | ✅ done |
 | 130 | `badge-check` | `badge-check.tsx` | seal stamp; the check is wiped off as the badge is lifted and, once the seal has landed, it is ticked back on from its short stroke and pops | ✅ done |
-| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | seal stamp; then the dollar sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
-| 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and settles | ✅ done |
+| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | seal stamp; then the dollar sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a stop | ✅ done |
+| 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a stop | ✅ done |
 | 133 | `badge-exclamation-point` | `badge-exclamation-point.tsx` | seal stamp; the slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first and dying away | ✅ done |
 
 ## Batch 9 — up to `bangladeshi-taka` (152 / 2177; `balcony` dropped for now, needs human input)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 134 | `badge-indian-rupee` | `badge-indian-rupee.tsx` | seal stamp; then the rupee sign spins like a coin on the spot: winds back, whirls a full turn, overshoots and settles | ✅ done |
+| 134 | `badge-indian-rupee` | `badge-indian-rupee.tsx` | seal stamp; then the rupee sign spins like a coin on the spot: winds back, whirls a full turn and slows to a stop | ✅ done |
 | 135 | `badge-info` | `badge-info.tsx` | seal stamp; the "i" crouches while the badge is lifted and holds through the slam, then pops its dot up high with a stretch, catches it on the stem with a squash, and gives a smaller second hop | ✅ done |
 | 136 | `badge-japanese-yen` | `badge-japanese-yen.tsx` | seal stamp; then the yen sign spins like a coin on the spot | ✅ done |
 | 137 | `badge-minus` | `badge-minus.tsx` | seal stamp; less: the minus is pulled taut while lifted, the slam squeezes it to a short stub (centred dash), it holds a beat, then snaps back out past its length and settles | ✅ done |
@@ -275,8 +275,8 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 183 | `balcony` | `balcony.tsx` | sun glint: two bold shine streaks creep onto the arched glass, ease back, then whip across the panes (clipped to the glass); as they leave, the handrail rings with a sharp jolt and a damped shiver | ✅ done |
-| 184 | `banknote` | `banknote.tsx` | freshly minted: the medallion is lifted up off the note as the press rises, then struck back down hard; the note jolts and rebounds, and the two ink dots pop on one after the other | ✅ done |
+| 183 | `balcony` | `balcony.tsx` | sun glint: two bold shine streaks creep onto the arched glass, ease back, then whip across the panes (clipped to the glass) | ✅ done |
+| 184 | `banknote` | `banknote.tsx` | freshly minted: the medallion is lifted up off the note as the press rises, then struck back down hard; the note jolts, and the two ink dots pop on one after the other | ✅ done |
 | 185 | `banknote-check` | `banknote-check.tsx` | minted like banknote, then passed as genuine: the check pulls its long stroke back to the short leg and flicks it out with a pop | ✅ done |
 | 186 | `banknote-x` | `banknote-x.tsx` | the X is snatched off as the press lifts, the note is minted, then the X is stamped back on as a counterfeit and the note shudders "no" | ✅ done |
 | 187 | `bed` | `bed.tsx` | making the bed, side view: the mattress is hauled up by its foot, hinged at the headboard, hangs a beat and drops with a thud; the foot leg bounces and the headboard post rattles | ✅ done |
@@ -293,9 +293,9 @@ alphabetical order lucide.dev/icons lists them.
 | 198 | `binoculars` | `binoculars.tsx` | lookout: they scan one way and the other, tilting, snap back to the middle (spotted!), jolt, and the eyepieces telescope out and see-saw as the focus is twisted in | ✅ done |
 | 199 | `biohazard` | `biohazard.tsx` | hazard burst: the core swells and the three blades are blown outward along their axes with their ticks, the ring pieces a beat behind; everything is sucked back in past rest and locks with a thump | ✅ done |
 | 200 | `bird` | `bird.tsx` | songbird: it crouches, hops up leaning forward with a flap (legs trailing), lands with a bob on bending legs, then lifts its head and chirps twice, the beak snapping open and the wing flicking each time | ✅ done |
-| 201 | `birdhouse` | `birdhouse.tsx` | knocked on a springy pole: it leans the other way, is knocked hard over, springs back past upright and wobbles to rest, the roof lagging a beat behind the walls | ✅ done |
+| 201 | `birdhouse` | `birdhouse.tsx` | knocked on a springy pole: it leans the other way, is knocked hard over, swings back past upright once and eases to rest, the roof lagging a beat behind the walls | ✅ done |
 | 202 | `bitcoin` | `bitcoin.tsx` | mined: a pickaxe swings in and strikes the coin's shoulder twice, sparks flying and the coin knocked back each time; then the fresh coin hops and lands with a glint | ✅ done |
-| 203 | `blend` | `blend.tsx` | blended: the circles lean apart, are rammed together into one circle at the centre, hold, then spring apart past their places and settle with a damped wobble | ✅ done |
+| 203 | `blend` | `blend.tsx` | blended: the circles lean apart, are rammed together into one circle at the centre, hold, then ease apart into their places | ✅ done |
 | 204 | `blender` | `blender.tsx` | blending: the button is pressed, the motor spins up and the jar hums with an even rattle on its base while the liquid churns in slow tilts and the lid gives two soft hops; then a long smooth wind-down | ✅ done |
 | 205 | `blinds` | `blinds.tsx` | pulling the cord: the knob is yanked down, the slats ride up and bunch under the top rail, hold, then the cord is let go and the slats drop back one by one, each landing with a bounce, while the knob swings | ✅ done |
 | 206 | `blocks` | `blocks.tsx` | building blocks: the loose block is picked up, tumbles a quarter turn in the air and drops back into its spot with a thud; the stack jolts | ✅ done |
@@ -312,7 +312,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 214 | `bone-fracture` | `bone-fracture.tsx` | snap!: the two halves slide together until the break closes and the crack lines are drawn back in; the mended bone is bent into a sharp bow, strains and snaps, the halves flying apart past their places and recoiling while the crack lines shoot out | ✅ done |
-| 215 | `book` | `book.tsx` | thumped down: the book is tipped up onto its bottom-right corner, hangs there a moment, and drops flat with a thud, bouncing once before it settles | ✅ done |
+| 215 | `book` | `book.tsx` | thumped down: the book is tipped up onto its bottom-right corner, hangs there a moment, and drops flat with a thud | ✅ done |
 | 216 | `book-a` | `book-a.tsx` | thumped down like book; the A is rubbed out while it is lifted and, after the thud, written again in one stroke up and down with the crossbar struck across | ✅ done |
 | 217 | `book-audio` | `book-audio.tsx` | audiobook: thumped down like book, then it plays: the three level bars bounce against each other (middle down while the sides jump up, then back), dying away | ✅ done |
 | 218 | `book-bookmark` | `book-bookmark.tsx` | marked: thumped down like book; the ribbon hanging from the top flops on the landing, stretching down and springing back up | ✅ done |
@@ -324,13 +324,13 @@ alphabetical order lucide.dev/icons lists them.
 | 224 | `book-headphones` | `book-headphones.tsx` | listening: thumped down like book, then the music starts and the headphones nod to the beat, tipping one way and the other with a dip on each beat while the cups thump | ✅ done |
 | 225 | `book-heart` | `book-heart.tsx` | a favourite: thumped down like book, then the heart on the cover beats twice, lub-dub, and settles | ✅ done |
 | 226 | `book-image` | `book-image.tsx` | pop-up picture: thumped down like book; the thud presses the picture flat, then the hill springs up past its height and the sun pops back | ✅ done |
-| 227 | `book-key` | `book-key.tsx` | unlocked: thumped down like book, then the key is jiggled, turned hard with a click and springs back | ✅ done |
+| 227 | `book-key` | `book-key.tsx` | unlocked: thumped down like book, then the key is jiggled, turned hard with a click and turns back | ✅ done |
 | 228 | `book-lock` | `book-lock.tsx` | locked: thumped down like book; the padlock hangs on as it is lifted, and the thud sets it swinging and clanking with the shackle jerking taut | ✅ done |
 | 229 | `book-minus` | `book-minus.tsx` | a book taken away: thumped down like book; the minus is pulled in to nothing while it is lifted and struck back across from its middle after the thud | ✅ done |
 | 230 | `book-open` | `book-open.tsx` | leafing through: a page lifts off the right with its edge curling up, swings over the spine and flops onto the left page, a second page right on its heels; the book bumps as each lands | ✅ done |
 | 231 | `book-open-check` | `book-open-check.tsx` | finished: the last page lifts and turns over onto the left, passing under the check, the book bumps, then the check is half rubbed out and ticked again with a pop | ✅ done |
 | 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
-| 233 | `book-plus` | `book-plus.tsx` | a book added: thumped down like book; the plus spins away while it is lifted and spins back in after the thud with an overshoot | ✅ done |
+| 233 | `book-plus` | `book-plus.tsx` | a book added: thumped down like book; the plus spins away while it is lifted and spins back in after the thud | ✅ done |
 
 ## Conventions for an animated icon file
 

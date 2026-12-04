@@ -22,19 +22,16 @@ const css = `
 .la-bath:hover .la-bath__fx-bubble-2, .la-bath.la-on .la-bath__fx-bubble-2 { animation: la-bath-foam .6s 0.5s both; }
 @keyframes la-bath-fill {
   0%, 18% { transform: none; }
-  25% { transform: scale(1.015, .95); }
-  33% { transform: scale(.995, 1.02); }
-  41% { transform: scale(1.01, .97); }
-  50% { transform: none; }
+  25% { transform: scale(1.015, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-bath-cough {
   0% { transform: none; }
   4% { transform: rotate(-30deg); }
   9% { transform: rotate(20deg); }
-  14% { transform: rotate(-14deg); }
-  19% { transform: rotate(6deg); }
-  24%, 100% { transform: none; }
+  14% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23%, 100% { transform: none; }
 }
 @keyframes la-bath-pour {
   0%, 9% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }

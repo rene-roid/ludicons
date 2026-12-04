@@ -22,11 +22,9 @@ const css = `
   31% { transform: translateY(-1px) scale(1.1); animation-timing-function: ease-in-out; }
   37% { transform: translateY(-1.5px) scale(1.12); animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
   54% { transform: scale(.96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61% { transform: scale(1.015); animation-timing-function: ease-in-out; }
-  67% { transform: none; animation-timing-function: ease-in-out; }
+  66% { transform: none; animation-timing-function: ease-in-out; }
   74% { transform: scale(.96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82% { transform: scale(1.01); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  88%, 100% { transform: none; }
 }
 @keyframes la-bandage-lay {
   0% { transform: none; animation-timing-function: ease-in-out; }
@@ -35,9 +33,7 @@ const css = `
   31% { transform: rotate(-16deg); animation-timing-function: ease-in-out; }
   37% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
   46% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54% { transform: rotate(1.5deg); animation-timing-function: ease-in-out; }
-  61% { transform: rotate(-.5deg); animation-timing-function: ease-in-out; }
-  67%, 100% { transform: none; }
+  54%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bandage .la-bandage__lift, .la-bandage .la-bandage__strip { animation: none !important; } }
 `

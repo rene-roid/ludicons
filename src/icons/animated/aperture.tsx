@@ -21,17 +21,12 @@ const css = `
 .la-aperture:hover .la-aperture__body, .la-aperture.la-on .la-aperture__body { animation: la-aperture-recoil 1s both; }
 .la-aperture:hover .la-aperture__iris, .la-aperture.la-on .la-aperture__iris { animation: la-aperture-spin 1s both; }
 .la-aperture:hover .la-aperture__fx-ray, .la-aperture.la-on .la-aperture__fx-ray { animation: la-aperture-flash 1s both; }
-/* the iris opens a touch wider (setup), snaps shut (click), holds, then springs back open */
+/* the iris opens a touch wider (setup), snaps shut (click), holds, then opens back up */
 @keyframes la-aperture-shutter {
   0% { transform: none; animation-timing-function: ease-in-out; }
   18% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27% { transform: rotate(-17.5deg); animation-timing-function: ease-out; }
-  32% { transform: rotate(-14deg); animation-timing-function: ease-in; }
-  37%, 46% { transform: rotate(-17.5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
-  76% { transform: rotate(-2.5deg); animation-timing-function: ease-in-out; }
-  88% { transform: rotate(.8deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  27%, 46% { transform: rotate(-17.5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76%, 100% { transform: none; }
 }
 /* the whole iris pattern swirls as the blades close, and unwinds as they open */
 @keyframes la-aperture-spin {
@@ -39,19 +34,14 @@ const css = `
   18% { transform: rotate(12deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   27% { transform: rotate(-48deg); animation-timing-function: ease-out; }
   46% { transform: rotate(-56deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  78% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  90% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  76%, 100% { transform: none; }
 }
 /* the camera draws a breath, then kicks back from the click */
 @keyframes la-aperture-recoil {
   0% { transform: none; animation-timing-function: ease-in-out; }
   18% { transform: scale(1.04); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27% { transform: scale(.86); animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
-  40% { transform: scale(1.03); animation-timing-function: ease-in-out; }
-  52% { transform: scale(.99); animation-timing-function: ease-in-out; }
-  62%, 100% { transform: none; }
+  27% { transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54%, 100% { transform: none; }
 }
 /* the flash bursts out of the rim on the click */
 @keyframes la-aperture-flash {

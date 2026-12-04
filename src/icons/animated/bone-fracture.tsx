@@ -7,8 +7,8 @@ export interface BoneFractureIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 }
 
 // Snap!: the two halves slide together along the bone until the break closes and the crack lines are drawn back
-// into it; the mended bone is bent into a bow, strains, and snaps: the halves jerk apart past their places and
-// recoil the other way while the crack lines shoot out from the break. The halves are 180° copies of each other
+// into it; the mended bone is bent into a bow, strains, and snaps: the halves jerk apart and ease back into
+// place while the crack lines shoot out from the break. The halves are 180° copies of each other
 // about 12,12, so moving each 1.35px toward the centre along the axis makes the jagged ends meet.
 const css = `
 .la-bone-fracture__upper, .la-bone-fracture__lower { transform-box: view-box; transform-origin: 12px 12px; }
@@ -24,11 +24,8 @@ const css = `
   44.44% { transform: translate(-1.35px, 1.35px) rotate(-22deg); animation-timing-function: ease-in-out; }
   47.22% { transform: translate(-1.35px, 1.35px) rotate(-24deg); animation-timing-function: ease-in-out; }
   50% { transform: translate(-1.35px, 1.35px) rotate(-22.5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.78% { transform: translate(1px, -1px) rotate(7deg); animation-timing-function: ease-in-out; }
-  67.78% { transform: translate(-0.3px, 0.3px) rotate(-3deg); animation-timing-function: ease-in-out; }
-  77.78% { transform: translate(0.1px, -0.1px) rotate(1.2deg); animation-timing-function: ease-in-out; }
-  86.67% { transform: rotate(-0.4deg); animation-timing-function: ease-in-out; }
-  94.44%, 100% { transform: none; }
+  57.78% { transform: translate(1px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.56%, 100% { transform: none; }
 }
 @keyframes la-bone-fracture-lower {
   0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
@@ -36,39 +33,32 @@ const css = `
   44.44% { transform: translate(1.35px, -1.35px) rotate(22deg); animation-timing-function: ease-in-out; }
   47.22% { transform: translate(1.35px, -1.35px) rotate(24deg); animation-timing-function: ease-in-out; }
   50% { transform: translate(1.35px, -1.35px) rotate(22.5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.78% { transform: translate(-1px, 1px) rotate(-7deg); animation-timing-function: ease-in-out; }
-  67.78% { transform: translate(0.3px, -0.3px) rotate(3deg); animation-timing-function: ease-in-out; }
-  77.78% { transform: translate(-0.1px, 0.1px) rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  86.67% { transform: rotate(0.4deg); animation-timing-function: ease-in-out; }
-  94.44%, 100% { transform: none; }
+  57.78% { transform: translate(-1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.56%, 100% { transform: none; }
 }
 @keyframes la-bone-fracture-tick-br1 {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
   17.78%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(0.5px, 1px); animation-timing-function: ease-in-out; }
-  73.33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(-0.12px, -0.25px); animation-timing-function: ease-in-out; }
-  84.44%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(0.5px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-bone-fracture-tick-br2 {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
   17.78%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(1px, 0.5px); animation-timing-function: ease-in-out; }
-  73.33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(-0.25px, -0.12px); animation-timing-function: ease-in-out; }
-  84.44%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(1px, 0.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-bone-fracture-tick-tl1 {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
   17.78%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(-1px, -0.5px); animation-timing-function: ease-in-out; }
-  73.33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(0.25px, 0.12px); animation-timing-function: ease-in-out; }
-  84.44%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(-1px, -0.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-bone-fracture-tick-tl2 {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
   17.78%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(-0.5px, -1px); animation-timing-function: ease-in-out; }
-  73.33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(0.12px, 0.25px); animation-timing-function: ease-in-out; }
-  84.44%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  61.11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translate(-0.5px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bone-fracture .la-bone-fracture__upper, .la-bone-fracture .la-bone-fracture__lower, .la-bone-fracture .la-bone-fracture__tick-br1, .la-bone-fracture .la-bone-fracture__tick-br2, .la-bone-fracture .la-bone-fracture__tick-tl1, .la-bone-fracture .la-bone-fracture__tick-tl2 { animation: none !important; } }
 `

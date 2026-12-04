@@ -30,9 +30,7 @@ const css = `
 }
 @keyframes la-armenian-dram-ching {
   0%, 72% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  81% { transform: translateY(-.5px) scale(1.1) rotate(-7deg); animation-timing-function: ease-in-out; }
-  89% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
-  95% { transform: rotate(-1deg); }
+  82% { transform: translateY(-.5px) scale(1.1) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-armenian-dram .la-armenian-dram__sign, .la-armenian-dram .la-armenian-dram__arch, .la-armenian-dram .la-armenian-dram__bar1, .la-armenian-dram .la-armenian-dram__bar2 { animation: none !important; } }

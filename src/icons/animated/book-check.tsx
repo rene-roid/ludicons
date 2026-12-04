@@ -7,7 +7,7 @@ export interface BookCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 // Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud, bouncing once before it settles. While it is up it shrinks a little
+// moment, and drops flat with a thud. While it is up it shrinks a little
 // (stroke-width kept at 2), so the raised corner stays in the frame.
 // Read to the end: the check is rubbed out while the book is lifted, and ticked again after the thud, with a pop.
 const css = `
@@ -20,11 +20,7 @@ const css = `
   0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
   37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  52% { transform: translateX(7.36px) rotate(2.4deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  58% { transform: none; stroke-width: 2px; animation-timing-function: ease-out; }
-  63% { transform: translateX(7.36px) rotate(0.6deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: ease-in; }
-  68%, 100% { transform: none; stroke-width: 2px; }
+  45%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-check-tick {
   0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
@@ -33,9 +29,8 @@ const css = `
 }
 @keyframes la-book-check-pop {
   0%, 69% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77% { transform: scale(1.25) rotate(-6deg); animation-timing-function: ease-in-out; }
-  85% { transform: scale(.94) rotate(2deg); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+  77% { transform: scale(1.25) rotate(-6deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-check .la-book-check__body, .la-book-check .la-book-check__check, .la-book-check .la-book-check__tick { animation: none !important; } }
 `

@@ -8,7 +8,7 @@ export interface BluetoothIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // Broadcasting: the rune winds back and rocks hard like a transmitter kicking out a signal, and a radio wave
 // (__fx arc) leaves each side, rolling outward and wiping away as it goes; it rocks back and kicks a second
-// pulse out, then settles upright.
+// pulse out, then eases back upright.
 const css = `
 .la-bluetooth .la-bluetooth__rock { transform-box: view-box; transform-origin: 12px 12px; }
 .la-bluetooth .la-bluetooth__fx-wave-l, .la-bluetooth .la-bluetooth__fx-wave-r { opacity: 0; }
@@ -20,10 +20,8 @@ const css = `
   12% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   19% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
   29% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  47% { transform: rotate(-2.5deg); animation-timing-function: ease-in-out; }
-  57% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  65%, 100% { transform: none; }
+  36% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54%, 100% { transform: none; }
 }
 @keyframes la-bluetooth-wave-l {
   0%, 16.9% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }

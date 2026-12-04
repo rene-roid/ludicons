@@ -111,7 +111,10 @@ Go through every category for every icon. Note the frame time for everything you
 
 ### D. Expressiveness (major if timid, minor if just flat)
 - Anticipation before the main action? A clear peak frame that tells the story on its own?
-- Squash and stretch, overshoot and a damped settle, follow-through on loose parts, a secondary reaction?
+- Squash and stretch, follow-through on loose parts, a secondary reaction that belongs to the story?
+- **Gratuitous bounce (major):** a spring easing, an overshoot past rest, or a shrinking wobble tail
+  after the action is done, on something whose job isn't to oscillate (the user rejected balcony's
+  shivering rail). Fix: one smooth ease-out back to rest. Ringing, swinging and shaking "no" are fine.
 - Timing contrast (slow wind-up, fast strike) rather than one even speed? Total within ~.7–1.2s?
 - Amplitude big enough to read at 24px (rotations 8–30°, translations 2–6px), but the icon stays
   recognisable throughout.

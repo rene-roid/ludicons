@@ -14,16 +14,13 @@ const css = `
 .la-alarm-clock-plus:hover .la-alarm-clock-plus__bell-l, .la-alarm-clock-plus.la-on .la-alarm-clock-plus__bell-l { animation: la-alarm-clock-plus-bell .9s ease-in-out both; }
 .la-alarm-clock-plus:hover .la-alarm-clock-plus__bell-r, .la-alarm-clock-plus.la-on .la-alarm-clock-plus__bell-r { animation: la-alarm-clock-plus-bell .9s .035s ease-in-out both; }
 @keyframes la-alarm-clock-plus-rattle {
-  0%, 82%, 100% { transform: none; }
+  0%, 64%, 100% { transform: none; }
   6%  { transform: translateY(-1px) rotate(-8deg); }
   14% { transform: translateY(-1px) rotate(8deg); }
   22% { transform: translateY(-1px) rotate(-7deg); }
   30% { transform: translateY(-1px) rotate(7deg); }
-  38% { transform: translateY(-.5px) rotate(-5deg); }
-  46% { transform: translateY(-.5px) rotate(5deg); }
-  54% { transform: rotate(-3deg); }
-  62% { transform: rotate(3deg); }
-  72% { transform: rotate(-1deg); }
+  38% { transform: translateY(-.5px) rotate(-6deg); }
+  46% { transform: translateY(-.5px) rotate(6deg); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
 }
 @keyframes la-alarm-clock-plus-bell {
   0%, 70%, 100% { transform: none; }
@@ -31,7 +28,7 @@ const css = `
   14%, 28%, 42%, 56% { transform: translateY(-.5px) rotate(16deg); }
 }
 .la-alarm-clock-plus .la-alarm-clock-plus__plus { transform-box: view-box; transform-origin: 12px 13px; }
-.la-alarm-clock-plus:hover .la-alarm-clock-plus__plus, .la-alarm-clock-plus.la-on .la-alarm-clock-plus__plus { animation: la-alarm-clock-plus-spin-in .5s .45s cubic-bezier(.34,1.56,.64,1) both; }
+.la-alarm-clock-plus:hover .la-alarm-clock-plus__plus, .la-alarm-clock-plus.la-on .la-alarm-clock-plus__plus { animation: la-alarm-clock-plus-spin-in .5s .45s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes la-alarm-clock-plus-spin-in { from { transform: rotate(-90deg) scale(0); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .la-alarm-clock-plus .la-alarm-clock-plus__body, .la-alarm-clock-plus .la-alarm-clock-plus__bell-l, .la-alarm-clock-plus .la-alarm-clock-plus__bell-r, .la-alarm-clock-plus .la-alarm-clock-plus__plus { animation: none !important; } }
 `

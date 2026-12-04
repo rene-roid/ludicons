@@ -22,37 +22,29 @@ const css = `
   0% { transform: none; }
   36.5% { transform: none; }
   39.5% { transform: translateY(-0.7px); }
-  43% { transform: translateY(0.35px); }
-  46.5% { transform: translateY(-0.15px); }
-  50% { transform: none; }
-  51.5% { transform: none; }
+  46%, 51.5% { transform: none; }
   54.5% { transform: translateY(-1.4px); }
-  58% { transform: translateY(0.7px); }
-  61.5% { transform: translateY(-0.3px); }
-  65% { transform: none; }
+  63% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-battery-plus-spark {
   0% { transform: none; }
   23.5% { transform: none; }
-  26.5% { transform: scaleY(1.5); }
-  31% { transform: scaleY(0.85); }
-  35% { transform: none; }
+  26.5% { transform: scaleY(1.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-battery-plus-up {
   0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
   16%, 28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; transform: none; animation-timing-function: cubic-bezier(.3, .8, .4, 1); }
-  37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(1.3); animation-timing-function: ease-in-out; }
-  45% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(.88); animation-timing-function: ease-in-out; }
-  52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleY(1.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-battery-plus-cross {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
   12%, 40% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; transform: none; animation-timing-function: cubic-bezier(.3, .8, .4, 1); }
-  52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleX(1.28); animation-timing-function: ease-in-out; }
-  60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleX(.9); animation-timing-function: ease-in-out; }
-  68%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
+  52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: scaleX(1.28); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-battery-plus .la-battery-plus__cell, .la-battery-plus .la-battery-plus__nub, .la-battery-plus .la-battery-plus__up, .la-battery-plus .la-battery-plus__cross { animation: none !important; } }
 `

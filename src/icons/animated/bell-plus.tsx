@@ -6,7 +6,7 @@ export interface BellPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// A reminder is added: the plus is pressed in like a button and springs back out, and the press sets the bell ringing: it swings hard from the top of its dome, the trailing clapper whacks the side at every turn and the bell shivers with each blow until it hangs still.
+// A reminder is added: the plus is pressed in like a button and pops back out, and the press sets the bell ringing: it swings hard from the top of its dome, the trailing clapper whacks the side at every turn and the bell kicks with each blow until it glides to rest.
 const css = `
 .la-bell-plus .la-bell-plus__swing, .la-bell-plus .la-bell-plus__shiver { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-plus .la-bell-plus__clapper { transform-box: view-box; transform-origin: 12px 5px; }
@@ -19,9 +19,7 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   7.83% { transform: scale(1.12); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   13.91%, 20% { transform: translate(-.8px, .8px) scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.57% { transform: scale(1.16); animation-timing-function: ease-in-out; }
-  36.52% { transform: scale(.94); animation-timing-function: ease-in-out; }
-  42.61%, 100% { transform: none; }
+  34.78%, 100% { transform: none; }
 }
 @keyframes la-bell-plus-swing {
   0%, 21.74% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
@@ -29,30 +27,16 @@ const css = `
   49.57% { transform: rotate(9.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   60% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   70.43% { transform: rotate(4.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
-  80% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
-  87.83%, 100% { transform: none; }
+  84.35%, 100% { transform: none; }
 }
 @keyframes la-bell-plus-shiver {
   0% { transform: none; }
   49.57% { transform: none; }
-  51.48% { transform: rotate(2.4deg); }
-  53.39% { transform: rotate(-1.8deg); }
-  55.3% { transform: rotate(1.2deg); }
-  57.22% { transform: rotate(-0.72deg); }
-  59.13% { transform: none; }
+  51.48% { transform: rotate(2.4deg); animation-timing-function: ease-out; }
+  55.3% { transform: none; }
   60% { transform: none; }
-  61.91% { transform: rotate(1.8deg); }
-  63.83% { transform: rotate(-1.35deg); }
-  65.74% { transform: rotate(0.9deg); }
-  67.65% { transform: rotate(-0.54deg); }
-  69.57% { transform: none; }
-  70.43% { transform: none; }
-  72.35% { transform: rotate(1.1deg); }
-  74.26% { transform: rotate(-0.83deg); }
-  76.17% { transform: rotate(0.55deg); }
-  78.09% { transform: rotate(-0.33deg); }
-  80% { transform: none; }
-  100% { transform: none; }
+  61.91% { transform: rotate(1.8deg); animation-timing-function: ease-out; }
+  65.74%, 100% { transform: none; }
 }
 @keyframes la-bell-plus-clapper {
   0%, 21.74% { transform: none; }
@@ -75,16 +59,8 @@ const css = `
   66.09% { transform: rotate(-3.97deg); }
   68.7% { transform: rotate(2.56deg); }
   71.3% { transform: rotate(6.07deg); }
-  73.91% { transform: rotate(7.16deg); }
-  76.52% { transform: rotate(2.84deg); }
-  79.13% { transform: rotate(-0.99deg); }
-  81.74% { transform: rotate(-2.95deg); }
-  84.35% { transform: rotate(-2.97deg); }
-  86.96% { transform: rotate(-1.15deg); }
-  89.57% { transform: rotate(-0.2deg); }
-  92.17% { transform: none; }
-  94.78% { transform: none; }
-  97.39%, 100% { transform: none; }
+  73.91% { transform: rotate(7.16deg); animation-timing-function: ease-in-out; }
+  86.96%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bell-plus .la-bell-plus__swing, .la-bell-plus .la-bell-plus__shiver, .la-bell-plus .la-bell-plus__clapper, .la-bell-plus .la-bell-plus__plus { animation: none !important; } }
 `

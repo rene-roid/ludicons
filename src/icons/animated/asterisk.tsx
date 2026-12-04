@@ -6,7 +6,7 @@ export interface AsteriskIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Firework: the asterisk twists back and curls up tight like a fuse burning down, then bursts open with a flourish, flinging sparks out between its spokes, and spins to rest.
+// Firework: the asterisk twists back and curls up tight like a fuse burning down, then bursts open with a flourish, flinging sparks out between its spokes, then turns back to rest.
 const css = `
 .la-asterisk__star { transform-box: view-box; transform-origin: 12px 12px; }
 .la-asterisk__fx-spark { opacity: 0; }
@@ -15,11 +15,8 @@ const css = `
 @keyframes la-asterisk-burst {
   0% { transform: none; animation-timing-function: ease-in-out; }
   24% { transform: rotate(-35deg) scale(.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { transform: rotate(20deg) scale(1.12); animation-timing-function: ease-in-out; }
-  46% { transform: rotate(-9deg) scale(.95); animation-timing-function: ease-in-out; }
-  58% { transform: rotate(4deg) scale(1.03); animation-timing-function: ease-in-out; }
-  70% { transform: rotate(-1.5deg) scale(.99); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  34% { transform: rotate(20deg) scale(1.12); animation-timing-function: ease-out; }
+  62%, 100% { transform: none; }
 }
 @keyframes la-asterisk-spark {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }

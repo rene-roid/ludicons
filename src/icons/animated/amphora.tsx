@@ -16,22 +16,22 @@ const css = `
 .la-amphora:hover .la-amphora__fx-puff-l, .la-amphora.la-on .la-amphora__fx-puff-l { animation: la-amphora-puff .95s ease-out both; }
 .la-amphora:hover .la-amphora__fx-puff-r, .la-amphora.la-on .la-amphora__fx-puff-r { animation: la-amphora-puff .95s .04s ease-out both; }
 @keyframes la-amphora-squeeze-l {
-  0%, 62%, 100% { transform: none; }
-  22%, 30% { transform: translateX(.7px); }
-  45% { transform: translateX(-.3px); }
+  0% { transform: none; }
+  22% { transform: translateX(.7px); }
+  30% { transform: translateX(.7px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  56%, 100% { transform: none; }
 }
 @keyframes la-amphora-squeeze-r {
-  0%, 62%, 100% { transform: none; }
-  22%, 30% { transform: translateX(-.7px); }
-  45% { transform: translateX(.3px); }
+  0% { transform: none; }
+  22% { transform: translateX(-.7px); }
+  30% { transform: translateX(-.7px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  56%, 100% { transform: none; }
 }
 @keyframes la-amphora-pop {
   0%, 24% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   38% { transform: translateY(-3.5px) rotate(-12deg); }
   50% { transform: translateY(-3.8px) rotate(7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66% { transform: none; animation-timing-function: ease-out; }
-  75% { transform: translateY(-.8px) rotate(-3deg); animation-timing-function: ease-in; }
-  84%, 100% { transform: none; }
+  66%, 100% { transform: none; }
 }
 @keyframes la-amphora-puff {
   0%, 26% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; }

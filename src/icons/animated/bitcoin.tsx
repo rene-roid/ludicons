@@ -33,24 +33,20 @@ const css = `
   58%  { opacity: 1; transform: rotate(52deg); }
   66%, 100% { opacity: 0; transform: rotate(68deg); }
 }
-/* each blow knocks the coin down-left and tilts it away from the hit, then it rocks back */
+/* each blow knocks the coin down-left and tilts it away from the hit, then it eases back */
 @keyframes la-bitcoin-knock {
   0%, 26% { transform: none; animation-timing-function: ease-out; }
-  29%  { transform: translate(-.7px, .5px) rotate(-6deg); animation-timing-function: ease-in-out; }
-  35%  { transform: translate(.15px, -.1px) rotate(1.5deg); animation-timing-function: ease-in-out; }
+  29%  { transform: translate(-.7px, .5px) rotate(-6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   40%, 43% { transform: none; animation-timing-function: ease-out; }
-  46%  { transform: translate(-.8px, .6px) rotate(-7deg); animation-timing-function: ease-in-out; }
-  52%  { transform: translate(.2px, -.1px) rotate(2deg); animation-timing-function: ease-in-out; }
-  58%, 100% { transform: none; }
+  46%  { transform: translate(-.8px, .6px) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57%, 100% { transform: none; }
 }
 /* freshly mined, the coin hops out of the rock and lands back at rest */
 @keyframes la-bitcoin-hop {
   0%, 58% { transform: none; animation-timing-function: ease-in-out; }
   63%  { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   73%  { transform: translateY(-2.6px) scale(.9); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83%  { transform: none; animation-timing-function: ease-out; }
-  89%  { transform: translateY(-.6px); animation-timing-function: ease-in; }
-  95%, 100% { transform: none; }
+  83%, 100% { transform: none; }
 }
 /* sparks shoot out from the hit point, once per blow */
 @keyframes la-bitcoin-spark {

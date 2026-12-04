@@ -6,7 +6,7 @@ export interface ArrowUpFromDotIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Geyser: the jet sinks back into its vent while the vent rumbles and swells, then it erupts, spraying drops to the sides, and its height bobs like a fountain before it settles.
+// Geyser: the jet sinks back into its vent while the vent rumbles and swells, then it erupts, spraying drops to the sides, shooting up to its full height and holding there.
 const css = `
 .la-arrow-up-from-dot__vent { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-arrow-up-from-dot__fx-drop { opacity: 0; }
@@ -26,9 +26,6 @@ const css = `
   34% { stroke-dasharray: 0.38 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
   40% { stroke-dasharray: 0.42 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   50% { stroke-dasharray: 1 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  60% { stroke-dasharray: 0.86 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  70% { stroke-dasharray: 1 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  79% { stroke-dasharray: 0.94 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
   88% { stroke-dasharray: 1 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
   90% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
@@ -42,9 +39,6 @@ const css = `
   34% { transform: translateY(8.68px); animation-timing-function: ease-in-out; }
   40% { transform: translateY(8.12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   50% { transform: none; animation-timing-function: ease-in-out; }
-  60% { transform: translateY(1.96px); animation-timing-function: ease-in-out; }
-  70% { transform: none; animation-timing-function: ease-in-out; }
-  79% { transform: translateY(0.84px); animation-timing-function: ease-in-out; }
   88% { transform: none; animation-timing-function: linear; }
   90% { transform: none; }
   100% { transform: none; }
@@ -56,9 +50,7 @@ const css = `
   33% { transform: scale(1.5); }
   37% { transform: scale(.85); }
   41% { transform: scale(1.8, .55); animation-timing-function: ease-out; }
-  50% { transform: scale(.85, 1.2); animation-timing-function: ease-in-out; }
-  60% { transform: scale(1.08, .94); }
-  70%, 100% { transform: none; }
+  58%, 100% { transform: none; }
 }
 @keyframes la-arrow-up-from-dot-drop-l {
   0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.2, .8, .5, 1); }

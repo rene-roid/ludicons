@@ -8,7 +8,7 @@ export interface AmpersandsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 
 const css = `
 .la-ampersands:hover .la-ampersands__first, .la-ampersands.la-on .la-ampersands__first { animation: la-ampersands-write .55s ease-out both; }
-.la-ampersands:hover .la-ampersands__second, .la-ampersands.la-on .la-ampersands__second { animation: la-ampersands-clone .5s .45s cubic-bezier(.34,1.56,.64,1) both; }
+.la-ampersands:hover .la-ampersands__second, .la-ampersands.la-on .la-ampersands__second { animation: la-ampersands-clone .5s .45s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes la-ampersands-write {
   from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
   to { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }

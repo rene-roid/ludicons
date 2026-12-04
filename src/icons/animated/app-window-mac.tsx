@@ -10,9 +10,9 @@ const css = `
 .la-app-window-mac__frame { transform-box: view-box; transform-origin: 12px 12px; }
 .la-app-window-mac__d1, .la-app-window-mac__d2, .la-app-window-mac__d3 { transform-box: fill-box; transform-origin: center; }
 .la-app-window-mac:hover .la-app-window-mac__frame, .la-app-window-mac.la-on .la-app-window-mac__frame { animation: la-app-window-mac-focus .5s ease-out both; }
-.la-app-window-mac:hover .la-app-window-mac__d1, .la-app-window-mac.la-on .la-app-window-mac__d1 { animation: la-app-window-mac-light .35s .1s cubic-bezier(.34,1.56,.64,1) both; }
-.la-app-window-mac:hover .la-app-window-mac__d2, .la-app-window-mac.la-on .la-app-window-mac__d2 { animation: la-app-window-mac-light .35s .2s cubic-bezier(.34,1.56,.64,1) both; }
-.la-app-window-mac:hover .la-app-window-mac__d3, .la-app-window-mac.la-on .la-app-window-mac__d3 { animation: la-app-window-mac-light .35s .3s cubic-bezier(.34,1.56,.64,1) both; }
+.la-app-window-mac:hover .la-app-window-mac__d1, .la-app-window-mac.la-on .la-app-window-mac__d1 { animation: la-app-window-mac-light .35s .1s cubic-bezier(.2,.9,.3,1) both; }
+.la-app-window-mac:hover .la-app-window-mac__d2, .la-app-window-mac.la-on .la-app-window-mac__d2 { animation: la-app-window-mac-light .35s .2s cubic-bezier(.2,.9,.3,1) both; }
+.la-app-window-mac:hover .la-app-window-mac__d3, .la-app-window-mac.la-on .la-app-window-mac__d3 { animation: la-app-window-mac-light .35s .3s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes la-app-window-mac-focus {
   0%, 100% { transform: none; }
   35% { transform: scale(1.05); }

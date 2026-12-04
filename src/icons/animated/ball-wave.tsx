@@ -8,7 +8,7 @@ export interface BallWaveIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 
 // Beach ball: it is pushed down under the water (a mask shaped like the wave hides what is submerged) and
 // held there, straining, then let go: it shoots up out of the
-// wave spinning, flinging a splash to both sides, drops back in with a squash and bobs on the swell.
+// wave spinning, flinging a splash to both sides, drops back in with a squash and floats.
 const css = `
 .la-ball-wave .la-ball-wave__ball, .la-ball-wave .la-ball-wave__seam { transform-box: view-box; transform-origin: 12px 9px; }
 .la-ball-wave .la-ball-wave__fx-drop { opacity: 0; }
@@ -25,31 +25,23 @@ const css = `
   19.5% { transform: translateY(4.2px) scale(1.05, .95); animation-timing-function: ease-in-out; }
   23% { transform: translateY(3.9px) scale(1.04, .96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   38% { transform: translateY(-1.3px) scale(.96, 1.04); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  52% { transform: translateY(1.2px) scale(1.06, .94); animation-timing-function: ease-out; }
-  62% { transform: translateY(-.5px); animation-timing-function: ease-in-out; }
-  72% { transform: translateY(.35px); animation-timing-function: ease-in-out; }
-  82% { transform: translateY(-.1px); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  52% { transform: translateY(1.2px) scale(1.06, .94); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72%, 100% { transform: none; }
 }
 
 @keyframes la-ball-wave-spin {
   0% { transform: none; animation-timing-function: ease-in-out; }
   20%, 23% { transform: rotate(25deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  60% { transform: rotate(-340deg); animation-timing-function: ease-in-out; }
-  72% { transform: rotate(-368deg); animation-timing-function: ease-in-out; }
-  82% { transform: rotate(-357deg); animation-timing-function: ease-in-out; }
-  90% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  91%, 100% { transform: none; }
+  68% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  69%, 100% { transform: none; }
 }
 @keyframes la-ball-wave-swell {
   0% { transform: none; animation-timing-function: ease-in-out; }
   17%, 23% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30% { transform: translateY(.6px); animation-timing-function: ease-in-out; }
-  40% { transform: translateY(-.3px); animation-timing-function: ease-in-out; }
-  52% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { transform: translateY(.7px); animation-timing-function: ease-in-out; }
-  65% { transform: translateY(-.3px); animation-timing-function: ease-in-out; }
-  74%, 100% { transform: none; }
+  30% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44%, 52% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57% { transform: translateY(.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70%, 100% { transform: none; }
 }
 @keyframes la-ball-wave-splash-l {
   0%, 23% { opacity: 0; transform: none; animation-timing-function: ease-out; }

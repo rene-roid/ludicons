@@ -21,10 +21,8 @@ const css = `
   9.17% { transform: scale(1.2, .78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   14.17% { transform: translateY(-2.4px) scale(.88, 1.14); animation-timing-function: ease-out; }
   20% { transform: translateY(-3.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27.5% { transform: scale(1.24, .74); animation-timing-function: ease-in-out; }
-  34.17% { transform: scale(.92, 1.08); animation-timing-function: ease-in-out; }
-  40.83% { transform: scale(1.04, .97); animation-timing-function: ease-in-out; }
-  46.67%, 100% { transform: none; }
+  27.5% { transform: scale(1.24, .74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44.17%, 100% { transform: none; }
 }
 @keyframes la-bell-dot-swing {
   0%, 27.5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
@@ -32,29 +30,18 @@ const css = `
   54.17% { transform: rotate(9.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   64.17% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   74.17% { transform: rotate(4.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
-  83.33% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
-  90.83%, 100% { transform: none; }
+  86.67%, 100% { transform: none; }
 }
 @keyframes la-bell-dot-shiver {
   0% { transform: none; }
   54.17% { transform: none; }
   56% { transform: rotate(2.4deg); }
-  57.83% { transform: rotate(-1.8deg); }
-  59.67% { transform: rotate(1.2deg); }
-  61.5% { transform: rotate(-0.72deg); }
-  63.33% { transform: none; }
+  57.83% { transform: rotate(-1.8deg); animation-timing-function: ease-out; }
+  60.67% { transform: none; }
   64.17% { transform: none; }
   66% { transform: rotate(1.8deg); }
-  67.83% { transform: rotate(-1.35deg); }
-  69.67% { transform: rotate(0.9deg); }
-  71.5% { transform: rotate(-0.54deg); }
-  73.33% { transform: none; }
-  74.17% { transform: none; }
-  76% { transform: rotate(1.1deg); }
-  77.83% { transform: rotate(-0.83deg); }
-  79.67% { transform: rotate(0.55deg); }
-  81.5% { transform: rotate(-0.33deg); }
-  83.33% { transform: none; }
+  67.83% { transform: rotate(-1.35deg); animation-timing-function: ease-out; }
+  70.67% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-bell-dot-clapper {
@@ -78,16 +65,8 @@ const css = `
   70% { transform: rotate(-3.97deg); }
   72.5% { transform: rotate(2.56deg); }
   75% { transform: rotate(6.07deg); }
-  77.5% { transform: rotate(7.16deg); }
-  80% { transform: rotate(2.84deg); }
-  82.5% { transform: rotate(-0.99deg); }
-  85% { transform: rotate(-2.95deg); }
-  87.5% { transform: rotate(-2.97deg); }
-  90% { transform: rotate(-1.15deg); }
-  92.5% { transform: rotate(-0.2deg); }
-  95% { transform: none; }
-  97.5% { transform: none; }
-  100%, 100% { transform: none; }
+  77.5% { transform: rotate(7.16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bell-dot .la-bell-dot__swing, .la-bell-dot .la-bell-dot__shiver, .la-bell-dot .la-bell-dot__clapper, .la-bell-dot .la-bell-dot__dot { animation: none !important; } }
 `

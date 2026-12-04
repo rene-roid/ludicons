@@ -6,7 +6,7 @@ export interface ArrowsFromAxisHorizontalIconProps extends Omit<SVGProps<SVGSVGE
   animate?: boolean
 }
 
-// Like poles of two magnets: the arrows are forced in toward the axis, trembling against the push, until the axis zaps and flings them apart; they slam into the edges, squash and rebound to rest.
+// Like poles of two magnets: the arrows are forced in toward the axis, trembling against the push, until the axis zaps and flings them apart; they slam into the edges and squash against them.
 const css = `
 .la-arrows-from-axis-horizontal__arrow-a { transform-box: fill-box; transform-origin: 50% 0%; }
 .la-arrows-from-axis-horizontal__arrow-b { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -23,10 +23,7 @@ const css = `
   29% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
   32% { transform: translateY(0.2px) scale(0.88, 1.22); animation-timing-function: linear; }
   36% { transform: translateY(-0.8px) scale(1.16, 0.72); animation-timing-function: ease-out; }
-  47% { transform: translateY(1px) scale(0.97, 1.05); animation-timing-function: ease-in-out; }
-  57% { transform: translateY(-0.4px) scale(1.02, 0.95); animation-timing-function: ease-in-out; }
-  67% { transform: translateY(0.3px); animation-timing-function: ease-in-out; }
-  77%, 100% { transform: none; }
+  56%, 100% { transform: none; }
 }
 @keyframes la-arrows-from-axis-horizontal-push-b {
   0% { transform: none; animation-timing-function: ease-out; }
@@ -37,19 +34,14 @@ const css = `
   29% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
   32% { transform: translateY(-0.2px) scale(0.88, 1.22); animation-timing-function: linear; }
   36% { transform: translateY(0.8px) scale(1.16, 0.72); animation-timing-function: ease-out; }
-  47% { transform: translateY(-1px) scale(0.97, 1.05); animation-timing-function: ease-in-out; }
-  57% { transform: translateY(0.4px) scale(1.02, 0.95); animation-timing-function: ease-in-out; }
-  67% { transform: translateY(-0.3px); animation-timing-function: ease-in-out; }
-  77%, 100% { transform: none; }
+  56%, 100% { transform: none; }
 }
 @keyframes la-arrows-from-axis-horizontal-zap {
   0%, 18% { transform: none; animation-timing-function: ease-in-out; }
   24% { transform: scale(0.97, 1.25); animation-timing-function: ease-in-out; }
   26.5% { transform: scale(0.98, 1.1); animation-timing-function: ease-in-out; }
   29% { transform: scale(1.05, 1.7); animation-timing-function: ease-out; }
-  36% { transform: scale(0.99, 0.8); animation-timing-function: ease-in-out; }
-  44% { transform: scale(1.01, 1.15); animation-timing-function: ease-in-out; }
-  54%, 100% { transform: none; }
+  46%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrows-from-axis-horizontal .la-arrows-from-axis-horizontal__arrow-a, .la-arrows-from-axis-horizontal .la-arrows-from-axis-horizontal__arrow-b, .la-arrows-from-axis-horizontal .la-arrows-from-axis-horizontal__axis { animation: none !important; } }
 `

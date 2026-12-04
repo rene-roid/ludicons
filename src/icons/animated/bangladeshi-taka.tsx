@@ -26,11 +26,8 @@ const css = `
 }
 @keyframes la-bangladeshi-taka-ching {
   0%, 53% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  63% { transform: translateY(-.4px) scale(1.07) rotate(-7deg); animation-timing-function: ease-in-out; }
-  73% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
-  83% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
-  92% { transform: rotate(.3deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  63% { transform: translateY(-.4px) scale(1.07) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  85%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bangladeshi-taka .la-bangladeshi-taka__sign, .la-bangladeshi-taka .la-bangladeshi-taka__stroke, .la-bangladeshi-taka .la-bangladeshi-taka__bar { animation: none !important; } }
 `

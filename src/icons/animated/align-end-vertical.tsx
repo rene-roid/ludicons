@@ -12,19 +12,15 @@ const css = `
 .la-align-end-vertical:hover .la-align-end-vertical__other, .la-align-end-vertical.la-on .la-align-end-vertical__other { animation: la-align-end-vertical-hop .75s ease-out both; }
 @keyframes la-align-end-vertical-drop {
   0% { transform: translateX(-7px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  42% { transform: none; animation-timing-function: ease-out; }
-  58% { transform: translateX(-1.1px); animation-timing-function: ease-in; }
-  72%, 100% { transform: none; }
+  42%, 100% { transform: none; }
 }
 @keyframes la-align-end-vertical-give {
-  0%, 40%, 78%, 100% { transform: none; }
+  0%, 40%, 74%, 100% { transform: none; }
   50% { transform: translateX(1px); }
-  64% { transform: translateX(-0.3px); }
 }
 @keyframes la-align-end-vertical-hop {
-  0%, 42%, 68%, 88%, 100% { transform: none; }
+  0%, 42%, 74%, 100% { transform: none; }
   54% { transform: translateX(-1px); }
-  78% { transform: translateX(-0.3px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-end-vertical .la-align-end-vertical__mover, .la-align-end-vertical .la-align-end-vertical__edge, .la-align-end-vertical .la-align-end-vertical__other { animation: none !important; } }
 `

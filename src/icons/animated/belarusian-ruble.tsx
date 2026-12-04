@@ -27,11 +27,8 @@ const css = `
 }
 @keyframes la-belarusian-ruble-ching {
   0%, 55% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  66% { transform: translateY(-.4px) scale(1.07) rotate(-7deg); animation-timing-function: ease-in-out; }
-  78% { transform: translateY(.3px) scale(.97) rotate(3deg); animation-timing-function: ease-in-out; }
-  88% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
-  96% { transform: rotate(.3deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  66% { transform: translateY(-.4px) scale(1.07) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-belarusian-ruble .la-belarusian-ruble__sign, .la-belarusian-ruble .la-belarusian-ruble__letter, .la-belarusian-ruble .la-belarusian-ruble__bar { animation: none !important; } }
 `

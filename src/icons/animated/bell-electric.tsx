@@ -22,10 +22,7 @@ const css = `
   4% { transform: scale(1.06); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   9% { transform: scale(.68); animation-timing-function: ease-out; }
   12%, 47% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54% { transform: scale(1.15); animation-timing-function: ease-in-out; }
-  61% { transform: scale(.95); animation-timing-function: ease-in-out; }
-  68% { transform: scale(1.02); animation-timing-function: ease-in-out; }
-  74%, 100% { transform: none; }
+  60%, 100% { transform: none; }
 }
 @keyframes la-bell-electric-current {
   0%, 10% { stroke-dasharray: 1.05 .9; stroke-dashoffset: 1.95; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
@@ -38,8 +35,7 @@ const css = `
   39% { transform: rotate(12deg) scale(.93); animation-timing-function: ease-in-out; }
   46% { transform: rotate(-12deg) scale(.93); animation-timing-function: ease-in-out; }
   53% { transform: rotate(5deg) scale(.97); animation-timing-function: ease-in-out; }
-  59% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  64%, 100% { transform: none; }
+  61%, 100% { transform: none; }
 }
 @keyframes la-bell-electric-wave {
   0%, 22% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

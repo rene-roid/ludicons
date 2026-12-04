@@ -8,7 +8,7 @@ export interface BatteryFullIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 
 // Full to the brim: the three bars crouch, then a wave of charge surges through them from left to right,
 // each one stretching up against the walls, and a second, bigger wave right after; there is no room left, so
-// the terminal sparks and the whole battery hops for joy, lands and settles.
+// the terminal sparks and the whole battery hops for joy and lands.
 const css = `
 .la-battery-full__cell { transform-box: view-box; transform-origin: 12px 18px; }
 .la-battery-full__nub { transform-box: fill-box; transform-origin: 0% 50%; }
@@ -23,25 +23,20 @@ const css = `
   8% { transform: scaleY(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   17% { transform: scaleY(1.45); animation-timing-function: ease-in-out; }
   25% { transform: scaleY(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { transform: scaleY(1.55); animation-timing-function: ease-in-out; }
-  43% { transform: scaleY(.9); animation-timing-function: ease-in-out; }
-  50% { transform: scaleY(1.08); animation-timing-function: ease-in-out; }
-  57%, 100% { transform: none; }
+  34% { transform: scaleY(1.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 100% { transform: none; }
 }
 @keyframes la-battery-full-pop {
   0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47% { transform: translateX(.8px) scaleY(1.7); animation-timing-function: ease-in-out; }
-  55% { transform: translateX(-.3px) scaleY(.9); animation-timing-function: ease-in-out; }
-  62%, 100% { transform: none; }
+  47% { transform: translateX(.8px) scaleY(1.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60%, 100% { transform: none; }
 }
 @keyframes la-battery-full-hop {
   0%, 45% { transform: none; animation-timing-function: ease-in-out; }
   50% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   60% { transform: translateY(-3px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   69% { transform: translateY(.5px) rotate(1deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76% { transform: translateY(-.9px) rotate(-1deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83% { transform: translateY(.2px); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  84%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-battery-full .la-battery-full__cell, .la-battery-full .la-battery-full__nub, .la-battery-full .la-battery-full__bar-0, .la-battery-full .la-battery-full__bar-1, .la-battery-full .la-battery-full__bar-2 { animation: none !important; } }
 `

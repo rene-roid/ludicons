@@ -8,7 +8,7 @@ export interface BasketballIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 
 // Dribbled: the ball is scooped up into the hand, then slapped down so it squashes flat against the floor,
 // springs back up stretched into the hand and is slapped down again, softer, the seams rolling with each bounce,
-// before it settles round.
+// before it eases back round.
 const css = `
 .la-basketball__ball { transform-box: view-box; transform-origin: 12px 23px; }
 .la-basketball__seams { transform-box: fill-box; transform-origin: center; }
@@ -25,18 +25,16 @@ const css = `
   55% { transform: translateY(-.5px) scale(.82, .92); animation-timing-function: linear; }
   58% { transform: scale(1, .74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   68% { transform: translateY(-1.6px) scale(.9, .96); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  77% { transform: scale(1.03, .92); animation-timing-function: ease-out; }
-  87% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  77% { transform: scale(1.03, .92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { transform: none; }
 }
 @keyframes la-basketball-roll {
   0% { transform: none; }
   22% { transform: rotate(28deg); }
   32% { transform: rotate(-22deg); }
   48% { transform: rotate(24deg); }
-  58% { transform: rotate(-16deg); }
-  77% { transform: rotate(6deg); }
-  100% { transform: none; }
+  58% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-basketball .la-basketball__ball, .la-basketball .la-basketball__seams { animation: none !important; } }
 `

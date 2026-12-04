@@ -8,7 +8,7 @@ export interface AppWindowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 const css = `
 .la-app-window__frame { transform-box: view-box; transform-origin: 12px 12px; }
-.la-app-window:hover .la-app-window__frame, .la-app-window.la-on .la-app-window__frame { animation: la-app-window-open .45s cubic-bezier(.34,1.56,.64,1) both; }
+.la-app-window:hover .la-app-window__frame, .la-app-window.la-on .la-app-window__frame { animation: la-app-window-open .45s cubic-bezier(.2,.9,.3,1) both; }
 .la-app-window:hover .la-app-window__bar, .la-app-window.la-on .la-app-window__bar { animation: la-app-window-draw .3s .25s ease-out both; }
 .la-app-window:hover .la-app-window__b1, .la-app-window.la-on .la-app-window__b1 { animation: la-app-window-draw .2s .45s ease-out both; }
 .la-app-window:hover .la-app-window__b2, .la-app-window.la-on .la-app-window__b2 { animation: la-app-window-draw .2s .53s ease-out both; }

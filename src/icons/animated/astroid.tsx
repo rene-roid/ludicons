@@ -6,7 +6,7 @@ export interface AstroidIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Boomerang throwing star: it is cocked back, then flung out on one smooth looping flight, shrinking into the distance at the far end of the loop and spinning as it goes, and comes sailing home from the other side, drifting a little past its spot before it settles.
+// Boomerang throwing star: it is cocked back, then flung out on one smooth looping flight, shrinking into the distance at the far end of the loop and spinning as it goes, and comes sailing home from the other side, gliding into its spot.
 const css = `
 .la-astroid__orbit { transform-box: view-box; transform-origin: 12px 8.4px; }
 .la-astroid__spin, .la-astroid__size { transform-box: view-box; transform-origin: 12px 12px; }
@@ -16,9 +16,7 @@ const css = `
 @keyframes la-astroid-orbit {
   0% { transform: none; animation-timing-function: ease-in-out; }
   12% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  72% { transform: rotate(372deg); animation-timing-function: ease-in-out; }
-  84% { transform: rotate(357deg); animation-timing-function: ease-in-out; }
-  94% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
+  72%, 94% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
   95%, 100% { transform: none; }
 }
 @keyframes la-astroid-spin {
@@ -30,9 +28,7 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   12% { transform: scale(.94); animation-timing-function: ease-in-out; }
   42% { transform: scale(.4); animation-timing-function: ease-in-out; }
-  68% { transform: scale(1.04); animation-timing-function: ease-in-out; }
-  82% { transform: scale(.985); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+  72%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-astroid .la-astroid__orbit, .la-astroid .la-astroid__spin, .la-astroid .la-astroid__size { animation: none !important; } }
 `

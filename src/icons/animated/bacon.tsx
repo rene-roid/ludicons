@@ -35,10 +35,9 @@ const css = `
   41% { transform: rotate(-45deg) scaleY(.8) rotate(45deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   50% { transform: rotate(-45deg) scaleY(-1) rotate(45deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   59% { transform: rotate(-45deg) scaleY(1) rotate(45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65% { transform: rotate(-45deg) scaleY(.82) rotate(45deg); animation-timing-function: ease-in-out; }
-  74% { transform: rotate(-45deg) scaleY(1.05) rotate(45deg); animation-timing-function: ease-in-out; }
-  83% { transform: rotate(-45deg) scaleY(.98) rotate(45deg); animation-timing-function: ease-in-out; }
-  91%, 100% { transform: none; }
+  65% { transform: rotate(-45deg) scaleY(.82) rotate(45deg); animation-timing-function: ease-out; }
+  82% { transform: rotate(-45deg) scaleY(1) rotate(45deg); }
+  83%, 100% { transform: none; }
 }
 @keyframes la-bacon-spit-1 {
   0%, 3% { opacity: 0; transform: none; }

@@ -8,7 +8,7 @@ export interface AtSignIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Rope trick: the swirl is a lasso. It is reeled in until only the stem and its hook are left while the
 // sign winds back, then it is cast out in one whip round the "a", cinches it tight (the "a" squeezes)
-// and the sign is yanked back and forth before it settles.
+// and the sign is yanked back upright.
 const css = `
 .la-at-sign .la-at-sign__sign { transform-box: view-box; transform-origin: 12px 12px; }
 .la-at-sign .la-at-sign__a { transform-box: fill-box; transform-origin: center; }
@@ -24,18 +24,13 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   24% { transform: rotate(16deg) scale(.92); }
   32% { transform: rotate(18deg) scale(.92); animation-timing-function: cubic-bezier(.25, .8, .35, 1); }
-  54% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  63% { transform: rotate(8deg) scale(.95); animation-timing-function: ease-in-out; }
-  73% { transform: rotate(-6deg); animation-timing-function: ease-in-out; }
-  83% { transform: rotate(2.5deg); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+  54% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  76%, 100% { transform: none; }
 }
 @keyframes la-at-sign-cinch {
   0%, 54% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   61% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72% { transform: scale(1.14); animation-timing-function: ease-in-out; }
-  82% { transform: scale(.95); animation-timing-function: ease-in-out; }
-  91%, 100% { transform: none; }
+  80%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-at-sign .la-at-sign__sign, .la-at-sign .la-at-sign__rope, .la-at-sign .la-at-sign__a { animation: none !important; } }
 `

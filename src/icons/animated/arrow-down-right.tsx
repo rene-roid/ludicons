@@ -6,7 +6,7 @@ export interface ArrowDownRightIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Thwack! It is drawn back like a bow, flies the way it points and sticks in an unseen target, quivering on the spot, then is tugged loose and springs back into place.
+// Thwack! It is drawn back like a bow, flies the way it points and sticks in an unseen target, quivering on the spot, then is tugged loose and slides back into place.
 const css = `
 .la-arrow-down-right__quiver { transform-box: view-box; transform-origin: 17px 17px; }
 .la-arrow-down-right:hover .la-arrow-down-right__arrow, .la-arrow-down-right.la-on .la-arrow-down-right__arrow { animation: la-arrow-down-right-thwack 1s both; }
@@ -15,18 +15,14 @@ const css = `
   0%   { transform: none; animation-timing-function: ease-in-out; }
   17%  { transform: translate(-1.41px, -1.41px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
   27%  { transform: translate(2.69px, 2.69px); animation-timing-function: ease-out; }
-  31%, 70% { transform: translate(2.4px, 2.4px); animation-timing-function: cubic-bezier(.34, 1.3, .64, 1); }
+  31%, 70% { transform: translate(2.4px, 2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   100% { transform: none; }
 }
 @keyframes la-arrow-down-right-quiver {
   0%, 27% { transform: none; animation-timing-function: ease-out; }
   31%  { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  36%  { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
-  41%  { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  46%  { transform: rotate(-3.5deg); animation-timing-function: ease-in-out; }
-  52%  { transform: rotate(2deg); animation-timing-function: ease-in-out; }
-  58%  { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
-  64%, 100% { transform: none; }
+  37%  { transform: rotate(-5deg); animation-timing-function: ease-out; }
+  48%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-down-right .la-arrow-down-right__arrow, .la-arrow-down-right .la-arrow-down-right__quiver { animation: none !important; } }
 `

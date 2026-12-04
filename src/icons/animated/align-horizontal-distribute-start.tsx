@@ -7,21 +7,17 @@ export interface AlignHorizontalDistributeStartIconProps extends Omit<SVGProps<S
 }
 
 const css = `
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__a { animation: la-align-horizontal-distribute-start-wave-a .95s ease-in-out both; }
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__b { animation: la-align-horizontal-distribute-start-wave-b .95s .14s ease-in-out both; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__a { animation: la-align-horizontal-distribute-start-wave-a .85s ease-in-out both; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__b { animation: la-align-horizontal-distribute-start-wave-b .85s .14s ease-in-out both; }
 @keyframes la-align-horizontal-distribute-start-wave-a {
-  0%, 100% { transform: none; }
-  18% { transform: translateY(-2.5px); }
-  42% { transform: translateY(1.75px); }
-  62% { transform: translateY(-0.75px); }
-  80% { transform: translateY(0.25px); }
+  0% { transform: none; }
+  18% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  62%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-distribute-start-wave-b {
-  0%, 100% { transform: none; }
-  18% { transform: translateY(-4px); }
-  42% { transform: translateY(2.8px); }
-  62% { transform: translateY(-1.2px); }
-  80% { transform: translateY(0.4px); }
+  0% { transform: none; }
+  18% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  62%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__a, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__b { animation: none !important; } }
 `

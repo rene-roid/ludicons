@@ -7,9 +7,9 @@ export interface BadgeSwissFrancIconProps extends Omit<SVGProps<SVGSVGElement>, 
 }
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it jiggles like soft wax before it sets.
-// Then the franc sign spins like a coin on the spot: it winds back, whirls a full turn, overshoots and
-// settles.
+// impact lines burst from the corners, and it eases back up to its size.
+// Then the franc sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a
+// stop.
 const css = `
 .la-badge-swiss-franc .la-badge-swiss-franc__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-swiss-franc .la-badge-swiss-franc__fx-tick { opacity: 0; }
@@ -21,10 +21,6 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.36% { transform: scale(1.09, .91); animation-timing-function: ease-in-out; }
-  37.73% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
-  44.09% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
-  50.45% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
   56.82%, 100% { transform: none; }
 }
 @keyframes la-badge-swiss-franc-tick {
@@ -35,11 +31,9 @@ const css = `
 }
 @keyframes la-badge-swiss-franc-toss {
   0%, 50.91% { transform: none; animation-timing-function: ease-in-out; }
-  57.27% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  78.18% { transform: rotate(-375deg) scale(1.04); animation-timing-function: ease-in-out; }
-  86.36% { transform: rotate(-356deg); animation-timing-function: ease-in-out; }
-  92.73% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  93.64% { transform: none; }
+  57.27% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
+  85.45% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  86.36% { transform: none; }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-swiss-franc .la-badge-swiss-franc__seal, .la-badge-swiss-franc .la-badge-swiss-franc__fx-tick, .la-badge-swiss-franc .la-badge-swiss-franc__coin { animation: none !important; } }

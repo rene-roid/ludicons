@@ -57,10 +57,7 @@ const css = `
   62% { transform: scale(1.05, .86); animation-timing-function: ease-in-out; }
   66% { transform: scale(1.06, .84); animation-timing-function: ease-in-out; }
   70% { transform: scale(1.05, .855); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  79% { transform: scale(.98, 1.04); animation-timing-function: ease-in-out; }
-  86% { transform: scale(1.012, .98); animation-timing-function: ease-in-out; }
-  92% { transform: scale(.996, 1.008); animation-timing-function: ease-in-out; }
-  97%, 100% { transform: none; }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-beef-off .la-beef-off__thud, .la-beef-off .la-beef-off__lift, .la-beef-off .la-beef-off__slash, .la-beef-off .la-beef-off__fx-patch-side, .la-beef-off .la-beef-off__fx-patch-face, .la-beef-off .la-beef-off__fx-patch-bone, .la-beef-off .la-beef-off__fx-patch-top { animation: none !important; } }
 `

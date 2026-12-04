@@ -10,14 +10,15 @@ const css = `
 .la-align-horizontal-distribute-end:hover .la-align-horizontal-distribute-end__a, .la-align-horizontal-distribute-end.la-on .la-align-horizontal-distribute-end__a { animation: la-align-horizontal-distribute-end-ride-a 1.1s ease-in-out both; }
 .la-align-horizontal-distribute-end:hover .la-align-horizontal-distribute-end__b, .la-align-horizontal-distribute-end.la-on .la-align-horizontal-distribute-end__b { animation: la-align-horizontal-distribute-end-ride-b 1.1s ease-in-out both; }
 @keyframes la-align-horizontal-distribute-end-ride-a {
-  0%, 55%, 100% { transform: none; }
-  25% { transform: translateY(-2.5px); }
-  45% { transform: translateY(0.63px); }
+  0% { transform: none; }
+  25% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  52%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-distribute-end-ride-b {
-  0%, 35%, 90%, 100% { transform: none; }
-  60% { transform: translateY(4px); }
-  80% { transform: translateY(-1px); }
+  0% { transform: none; }
+  35% { transform: none; }
+  60% { transform: translateY(4px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-end .la-align-horizontal-distribute-end__a, .la-align-horizontal-distribute-end .la-align-horizontal-distribute-end__b { animation: none !important; } }
 `

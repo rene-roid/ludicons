@@ -16,10 +16,9 @@ const css = `
 }
 @keyframes la-app-window-x-shake {
   0%, 100% { transform: none; }
-  18% { transform: translateX(-1px); }
-  38% { transform: translateX(1px); }
-  58% { transform: translateX(-.6px); }
-  78% { transform: translateX(.3px); }
+  22% { transform: translateX(-1px); }
+  48% { transform: translateX(1px); }
+  74% { transform: translateX(-.6px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-app-window-x .la-app-window-x__win, .la-app-window-x .la-app-window-x__x1, .la-app-window-x .la-app-window-x__x2 { animation: none !important; } }
 `

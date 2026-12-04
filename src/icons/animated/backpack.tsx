@@ -25,22 +25,19 @@ const css = `
   26% { transform: rotate(-7deg) scaleY(1.02); animation-timing-function: ease-in-out; }
   41% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
   55% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  66% { transform: rotate(2deg); animation-timing-function: ease-in-out; }
-  75%, 100% { transform: none; }
+  70%, 100% { transform: none; }
 }
 @keyframes la-backpack-slosh {
   0%, 16% { transform: none; animation-timing-function: ease-in-out; }
   30% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
   45% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
   59% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
-  70% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  79%, 100% { transform: none; }
+  74%, 100% { transform: none; }
 }
 @keyframes la-backpack-thump {
   0%, 74% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79% { transform: scale(1.05, .93); animation-timing-function: ease-in-out; }
-  87% { transform: scale(.98, 1.02); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
+  79% { transform: scale(1.05, .93); animation-timing-function: ease-out; }
+  93%, 100% { transform: none; }
 }
 @keyframes la-backpack-dust-l {
   0%, 77% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }

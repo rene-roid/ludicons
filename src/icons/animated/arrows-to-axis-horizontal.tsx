@@ -6,7 +6,7 @@ export interface ArrowsToAxisHorizontalIconProps extends Omit<SVGProps<SVGSVGEle
   animate?: boolean
 }
 
-// Clap: the arrows wind back and slam into the axis from both sides, flattening it as impact lines burst out, then clap again softer and rebound to rest.
+// Clap: the arrows wind back and slam into the axis from both sides, flattening it as impact lines burst out, then ease back apart.
 const css = `
 .la-arrows-to-axis-horizontal__arrow-a { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-arrows-to-axis-horizontal__arrow-b { transform-box: fill-box; transform-origin: 50% 0%; }
@@ -20,31 +20,18 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   18% { transform: translateY(-0.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   28% { transform: translateY(2px) scale(1.1, 0.85); animation-timing-function: ease-out; }
-  38% { transform: translateY(-0.3px) scale(0.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48% { transform: translateY(1.6px) scale(1.06, 0.9); animation-timing-function: ease-out; }
-  58% { transform: translateY(-0.2px); animation-timing-function: ease-in-out; }
-  68% { transform: translateY(0.3px); animation-timing-function: ease-in-out; }
-  78%, 100% { transform: none; }
+  56%, 100% { transform: none; }
 }
 @keyframes la-arrows-to-axis-horizontal-clap-b {
   0% { transform: none; animation-timing-function: ease-in-out; }
   18% { transform: translateY(0.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   28% { transform: translateY(-2px) scale(1.1, 0.85); animation-timing-function: ease-out; }
-  38% { transform: translateY(0.3px) scale(0.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48% { transform: translateY(-1.6px) scale(1.06, 0.9); animation-timing-function: ease-out; }
-  58% { transform: translateY(0.2px); animation-timing-function: ease-in-out; }
-  68% { transform: translateY(-0.3px); animation-timing-function: ease-in-out; }
-  78%, 100% { transform: none; }
+  56%, 100% { transform: none; }
 }
 @keyframes la-arrows-to-axis-horizontal-flatten {
   0%, 27% { transform: none; animation-timing-function: ease-out; }
   29% { transform: scale(1.03, 0.4); animation-timing-function: ease-out; }
-  36% { transform: scale(0.99, 1.3); animation-timing-function: ease-in-out; }
-  44% { transform: scale(1, 0.95); animation-timing-function: ease-out; }
-  49% { transform: scale(1.02, 0.55); animation-timing-function: ease-out; }
-  56% { transform: scale(1, 1.15); animation-timing-function: ease-in-out; }
-  66% { transform: scale(1, 0.95); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  50%, 100% { transform: none; }
 }
 @keyframes la-arrows-to-axis-horizontal-pow {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }

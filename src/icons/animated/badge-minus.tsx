@@ -7,10 +7,10 @@ export interface BadgeMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it jiggles like soft wax before it sets.
+// impact lines burst from the corners, and it eases back up to its size.
 // The minus means less: it is pulled taut while the badge is lifted, and the slam squeezes it down to a
-// short stub, as if a piece had been taken off. It holds there a beat, then springs back out to its length,
-// overshoots and settles. The stub is a centred dash, so its round caps stay round.
+// short stub, as if a piece had been taken off. It holds there a beat, then twangs back out to its length
+// like a plucked string. The stub is a centred dash, so its round caps stay round.
 const css = `
 .la-badge-minus .la-badge-minus__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-minus .la-badge-minus__fx-tick { opacity: 0; }
@@ -20,10 +20,6 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.36% { transform: scale(1.09, .91); animation-timing-function: ease-in-out; }
-  37.73% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
-  44.09% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
-  50.45% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
   56.82%, 100% { transform: none; }
 }
 @keyframes la-badge-minus-tick {
@@ -41,8 +37,7 @@ const css = `
   37.27% { stroke-dasharray: .38 2; stroke-dashoffset: -.31; transform: none; animation-timing-function: ease-in-out; }
   50% { stroke-dasharray: .32 2; stroke-dashoffset: -.34; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   61.82% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.25); animation-timing-function: ease-in-out; }
-  70% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(.9); animation-timing-function: ease-in-out; }
-  78.18% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.06); animation-timing-function: ease-in-out; }
+  70% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(.9); animation-timing-function: ease-out; }
   86.36%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-minus .la-badge-minus__seal, .la-badge-minus .la-badge-minus__fx-tick, .la-badge-minus .la-badge-minus__minus { animation: none !important; } }

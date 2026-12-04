@@ -19,9 +19,7 @@ const css = `
   25% { transform: rotate(15deg); }
   42% { transform: rotate(-12deg); }
   58% { transform: rotate(7deg); }
-  72% { transform: rotate(-3deg); }
-  85% { transform: rotate(1deg); }
-  100% { transform: none; }
+  80%, 100% { transform: none; }
 }
 @keyframes la-beaker-slosh {
   0% { transform: none; }
@@ -32,10 +30,7 @@ const css = `
   50% { transform: rotate(20deg) scaleX(1.05); }
   58% { transform: rotate(2deg); }
   66% { transform: rotate(-11deg) scaleX(1.02); }
-  75% { transform: rotate(-1deg); }
-  83% { transform: rotate(5deg); }
-  92% { transform: rotate(-1deg); }
-  100% { transform: none; }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-beaker .la-beaker__glass, .la-beaker .la-beaker__liquid { animation: none !important; } }
 `

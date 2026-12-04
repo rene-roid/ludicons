@@ -6,7 +6,7 @@ export interface ArchiveIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Overstuffed: the box is squeezed from both sides, the lid pops straight off with a wobble while air puffs out of the seam, then the lid drops back on and the box thuds.
+// Overstuffed: the box is squeezed from both sides, the lid pops straight off, tumbling, while air puffs out of the seam, then the lid drops back on and the box thuds.
 const css = `
 .la-archive { overflow: visible; }
 .la-archive__lid { transform-box: fill-box; transform-origin: center; }
@@ -22,19 +22,15 @@ const css = `
   0%, 100% { transform: none; }
   8% { transform: scale(1.03, .97); }
   20%, 28% { transform: scale(.85, 1.06); }
-  42% { transform: scale(1.06, .96); }
-  54% { transform: none; }
+  50% { transform: none; }
   66% { transform: scale(1.04, .95); }
-  76% { transform: scale(.99, 1.01); }
-  86% { transform: none; }
+  82% { transform: none; }
 }
 @keyframes la-archive-pop {
   0%, 22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   36% { transform: translateY(-4.5px) rotate(-12deg); }
   48% { transform: translateY(-5px) rotate(8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64% { transform: none; animation-timing-function: ease-out; }
-  73% { transform: translateY(-1.2px) rotate(-3deg); animation-timing-function: ease-in; }
-  82%, 100% { transform: none; }
+  64%, 100% { transform: none; }
 }
 @keyframes la-archive-wisp-l {
   0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }

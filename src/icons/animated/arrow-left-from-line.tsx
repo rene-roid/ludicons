@@ -6,7 +6,7 @@ export interface ArrowLeftFromLineIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Reloaded and released: the arrow is sucked back behind the line until only its tip peeks out, the line twangs as it lets go, the arrow shoots back out, squashes as it brakes and rocks to rest.
+// Reloaded and released: the arrow is sucked back behind the line until only its tip peeks out, the line twangs as it lets go, the arrow shoots back out, squashes as it brakes.
 const css = `
 .la-arrow-left-from-line__arrow, .la-arrow-left-from-line__line { transform-box: fill-box; transform-origin: 0% 50%; }
 .la-arrow-left-from-line__line { transform-origin: center; }
@@ -16,20 +16,14 @@ const css = `
   0%   { transform: none; animation-timing-function: ease-in-out; }
   8%   { transform: translateX(-1px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
   20%, 25% { transform: translateX(14.5px); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
-  44%  { transform: translateX(-1.2px) scaleX(.9); animation-timing-function: ease-in-out; }
-  58%  { transform: translateX(2.4px); animation-timing-function: ease-in-out; }
-  72%  { transform: translateX(-0.5px); animation-timing-function: ease-in-out; }
-  85%  { transform: translateX(0.2px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  42%  { transform: scaleX(.9); animation-timing-function: ease-out; }
+  58%, 100% { transform: none; }
 }
 @keyframes la-arrow-left-from-line-release {
   0%, 12%, 25%, 100% { transform: none; }
   20% { transform: translateX(0.8px); }
-  31% { transform: translateX(-1.4px) scaleY(.92); }
-  41% { transform: translateX(1px) scaleY(1.04); }
-  51% { transform: translateX(-0.5px); }
-  61% { transform: translateX(0.2px); }
-  70% { transform: none; }
+  31% { transform: translateX(-1.4px) scaleY(.92); animation-timing-function: ease-out; }
+  46% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-left-from-line .la-arrow-left-from-line__arrow, .la-arrow-left-from-line .la-arrow-left-from-line__line { animation: none !important; } }
 `

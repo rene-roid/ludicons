@@ -26,9 +26,8 @@ const css = `
   16% { transform: scale(1.22, .72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   26% { transform: translateY(-.4px) scale(.9, 1.1); animation-timing-function: ease-in-out; }
   38% { transform: translateY(-.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52% { transform: scale(1.12, .86); animation-timing-function: ease-in-out; }
-  64% { transform: translateY(-.4px) scale(.98, 1.02); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  52% { transform: scale(1.12, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-banknote-arrow-up .la-banknote-arrow-up__fx-bill-1, .la-banknote-arrow-up .la-banknote-arrow-up__arrow { animation: none !important; } }
 `

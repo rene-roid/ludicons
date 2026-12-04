@@ -8,7 +8,7 @@ export interface BananaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Banana launcher: the peel squeezes down and fires the whole banana out of itself, up and out through the
 // top of the frame, spinning (breaking out is the story, so overflow is visible). The empty peel stays put and
-// recoils, then a fresh banana grows up out of it, swaying, swells a touch past full size and settles.
+// recoils, then a fresh banana grows up out of it, swaying upright.
 // While it plays, the fruit outline is split along the peel's edge into two clipped __fx stand-ins (the peel's
 // cup, which stays, and the fruit above it, which regrows); together they are exactly the original path.
 const css = `
@@ -25,9 +25,7 @@ const css = `
 @keyframes la-banana-crouch {
   0% { transform: none; animation-timing-function: ease-in-out; }
   13% { transform: scale(1.05, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19% { transform: scale(.96, 1.06); animation-timing-function: ease-in-out; }
-  26% { transform: scale(1.02, .97); animation-timing-function: ease-in-out; }
-  33%, 100% { transform: none; }
+  28%, 100% { transform: none; }
 }
 @keyframes la-banana-hide {
   0%, 12% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -49,10 +47,7 @@ const css = `
 @keyframes la-banana-grow {
   0%, 12% { opacity: 0; transform: translateY(11px) scale(.6) rotate(-14deg); animation-timing-function: steps(1, end); }
   13%, 36% { opacity: 1; transform: translateY(11px) scale(.6) rotate(-14deg); animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
-  58% { opacity: 1; transform: scale(.99, 1.05) rotate(5deg); animation-timing-function: ease-in-out; }
-  68% { opacity: 1; transform: scale(1.01, .97) rotate(-2.5deg); animation-timing-function: ease-in-out; }
-  77% { opacity: 1; transform: scale(1, 1.01) rotate(1deg); animation-timing-function: ease-in-out; }
-  85%, 88% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  72%, 88% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   89%, 100% { opacity: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-banana .la-banana__crouch, .la-banana .la-banana__whole, .la-banana .la-banana__fx-peel, .la-banana .la-banana__fx-shot, .la-banana .la-banana__fx-fruit { animation: none !important; } }

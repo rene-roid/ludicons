@@ -8,7 +8,7 @@ export interface BalloonIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Pop!: the balloon is over-inflated, straining and trembling as it swells past its size, then bursts:
 // it vanishes in a ring of burst lines while the string jumps, and a new one is blown back up from the knot
-// in two breaths, swelling a touch past full and settling.
+// in two breaths, back to full.
 const css = `
 .la-balloon .la-balloon__body { transform-box: view-box; transform-origin: 12px 16px; }
 .la-balloon .la-balloon__string { transform-box: view-box; transform-origin: 17px 22px; }
@@ -27,17 +27,12 @@ const css = `
   38% { opacity: 1; transform: scale(.08); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   50% { opacity: 1; transform: scale(.62); animation-timing-function: ease-in-out; }
   55% { opacity: 1; transform: scale(.58); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67% { opacity: 1; transform: scale(1.06, 1.03); animation-timing-function: ease-in-out; }
-  75% { opacity: 1; transform: scale(.97); animation-timing-function: ease-in-out; }
-  83% { opacity: 1; transform: scale(1.02, .99); animation-timing-function: ease-in-out; }
-  91%, 100% { opacity: 1; transform: none; }
+  76%, 100% { opacity: 1; transform: none; }
 }
 @keyframes la-balloon-jump {
   0%, 25% { transform: none; animation-timing-function: ease-out; }
-  29% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
-  33% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
-  37% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  40%, 100% { transform: none; }
+  29% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 100% { transform: none; }
 }
 @keyframes la-balloon-burst {
   0%, 25% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }

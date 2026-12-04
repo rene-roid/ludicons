@@ -8,8 +8,8 @@ export interface AtomIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Charged up: the nucleus crouches and flares, and an electron lights up on each orbit and races round
 // it (the two in opposite directions) while the whole atom winds back and swings a quarter turn like a
-// gyroscope, breathing in a little mid-swing so the orbit tips stay inside the frame. It overshoots,
-// rocks back and settles on an image identical to the start.
+// gyroscope, breathing in a little mid-swing so the orbit tips stay inside the frame. It eases into
+// place on an image identical to the start.
 const css = `
 .la-atom .la-atom__shell { transform-box: view-box; transform-origin: 12px 12px; }
 .la-atom .la-atom__nucleus { transform-box: fill-box; transform-origin: center; }
@@ -23,21 +23,14 @@ const css = `
   18% { transform: rotate(-15deg) scale(.97); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   31% { transform: rotate(14deg) scale(.88); animation-timing-function: linear; }
   47% { transform: rotate(78deg) scale(.88); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  58% { transform: rotate(100deg) scale(1.02); animation-timing-function: ease-in-out; }
-  70% { transform: rotate(85deg) scale(1); animation-timing-function: ease-in-out; }
-  80% { transform: rotate(93deg) scale(1); animation-timing-function: ease-in-out; }
-  89% { transform: rotate(90deg) scale(1); animation-timing-function: steps(1, end); }
+  66%, 89% { transform: rotate(90deg) scale(1); animation-timing-function: steps(1, end); }
   90%, 100% { transform: none; }
 }
 @keyframes la-atom-charge {
   0% { transform: none; animation-timing-function: ease-in; }
   16% { transform: scale(.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { transform: scale(1.55); animation-timing-function: ease-in-out; }
-  36% { transform: scale(.95); animation-timing-function: ease-in-out; }
-  48% { transform: scale(1.3); animation-timing-function: ease-in-out; }
-  60% { transform: scale(.92); animation-timing-function: ease-in-out; }
-  72% { transform: scale(1.1); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  24% { transform: scale(1.55); animation-timing-function: ease-out; }
+  50%, 100% { transform: none; }
 }
 @keyframes la-atom-electron-a {
   0%, 14% { opacity: 0; stroke-dasharray: 0 1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }

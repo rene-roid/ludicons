@@ -7,23 +7,15 @@ export interface AlignCenterHorizontalIconProps extends Omit<SVGProps<SVGSVGElem
 }
 
 const css = `
-.la-align-center-horizontal:hover .la-align-center-horizontal__a, .la-align-center-horizontal.la-on .la-align-center-horizontal__a { animation: la-align-center-horizontal-bob-a 1s .08s ease-in-out both; }
-.la-align-center-horizontal:hover .la-align-center-horizontal__b, .la-align-center-horizontal.la-on .la-align-center-horizontal__b { animation: la-align-center-horizontal-bob-b 1s ease-in-out both; }
+.la-align-center-horizontal:hover .la-align-center-horizontal__a, .la-align-center-horizontal.la-on .la-align-center-horizontal__a { animation: la-align-center-horizontal-bob-a .85s .08s ease-in-out both; }
+.la-align-center-horizontal:hover .la-align-center-horizontal__b, .la-align-center-horizontal.la-on .la-align-center-horizontal__b { animation: la-align-center-horizontal-bob-b .85s ease-in-out both; }
 @keyframes la-align-center-horizontal-bob-a {
-  0%, 100% { transform: none; }
-  14% { transform: translateY(1px); }
-  32% { transform: translateY(-0.75px); }
-  50% { transform: translateY(0.45px); }
-  67% { transform: translateY(-0.22px); }
-  83% { transform: translateY(0.08px); }
+  0%, 72%, 100% { transform: none; }
+  24% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
 }
 @keyframes la-align-center-horizontal-bob-b {
-  0%, 100% { transform: none; }
-  14% { transform: translateY(-3px); }
-  32% { transform: translateY(2.25px); }
-  50% { transform: translateY(-1.35px); }
-  67% { transform: translateY(0.66px); }
-  83% { transform: translateY(-0.24px); }
+  0%, 72%, 100% { transform: none; }
+  24% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-center-horizontal .la-align-center-horizontal__a, .la-align-center-horizontal .la-align-center-horizontal__b { animation: none !important; } }
 `

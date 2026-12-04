@@ -7,9 +7,9 @@ export interface BadgePercentIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 }
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it jiggles like soft wax before it sets.
+// impact lines burst from the corners, and it eases back up to its size.
 // The percent is put together: its two dots are sucked away as the badge is lifted, and once the seal has
-// landed they pop back in one after the other, each swelling past its size and settling. The slash never moves.
+// landed they pop back in one after the other, each swelling big and shrinking back to size. The slash never moves.
 const css = `
 .la-badge-percent .la-badge-percent__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-percent .la-badge-percent__fx-tick { opacity: 0; }
@@ -19,10 +19,6 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.36% { transform: scale(1.09, .91); animation-timing-function: ease-in-out; }
-  37.73% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
-  44.09% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
-  50.45% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
   56.82%, 100% { transform: none; }
 }
 @keyframes la-badge-percent-tick {
@@ -37,18 +33,14 @@ const css = `
 @keyframes la-badge-percent-pop-a {
   0% { transform: none; animation-timing-function: ease-in; }
   16.36%, 31.82% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.18% { transform: scale(1.9); animation-timing-function: ease-in-out; }
-  44.55% { transform: scale(.8); animation-timing-function: ease-in-out; }
-  50.91% { transform: scale(1.1); animation-timing-function: ease-in-out; }
-  57.27%, 100% { transform: none; }
+  38.18% { transform: scale(1.9); animation-timing-function: ease-out; }
+  52.73%, 100% { transform: none; }
 }
 @keyframes la-badge-percent-pop-b {
   0% { transform: none; animation-timing-function: ease-in; }
   16.36%, 43.64% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: scale(1.9); animation-timing-function: ease-in-out; }
-  56.36% { transform: scale(.8); animation-timing-function: ease-in-out; }
-  62.73% { transform: scale(1.1); animation-timing-function: ease-in-out; }
-  69.09%, 100% { transform: none; }
+  50% { transform: scale(1.9); animation-timing-function: ease-out; }
+  64.55%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-percent .la-badge-percent__seal, .la-badge-percent .la-badge-percent__fx-tick, .la-badge-percent .la-badge-percent__dot-a, .la-badge-percent .la-badge-percent__dot-b { animation: none !important; } }
 `

@@ -7,8 +7,8 @@ export interface BellMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 // Hushed: the bell is ringing hard, swung from the top of its dome with the clapper whacking each side; the
-// minus draws back and is jabbed into the bell like a button, and the ringing stops dead: the bell shudders
-// to a halt with one last knock of the clapper and hangs still while the minus springs back out.
+// minus draws back and is jabbed into the bell like a button, and the ringing stops dead: the bell gives one
+// knock with a last swing of the clapper and hangs still while the minus slides back out.
 const css = `
 .la-bell-minus .la-bell-minus__swing, .la-bell-minus .la-bell-minus__shiver { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-minus .la-bell-minus__clapper { transform-box: view-box; transform-origin: 12px 5px; }
@@ -22,9 +22,7 @@ const css = `
   37% { transform: translateX(1.1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   43.5% { transform: translateX(-2.8px) scaleX(.9); animation-timing-function: ease-out; }
   47%, 56% { transform: translateX(-2.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65% { transform: translateX(.7px); animation-timing-function: ease-in-out; }
-  72% { transform: translateX(-.3px); animation-timing-function: ease-in-out; }
-  78%, 100% { transform: none; }
+  70%, 100% { transform: none; }
 }
 @keyframes la-bell-minus-swing {
   0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
@@ -36,22 +34,13 @@ const css = `
 @keyframes la-bell-minus-shiver {
   0% { transform: none; }
   27.83% { transform: none; }
-  29.74% { transform: rotate(2.4deg); }
-  31.65% { transform: rotate(-1.8deg); }
-  33.57% { transform: rotate(1.2deg); }
-  35.48% { transform: rotate(-0.72deg); }
-  37.39% { transform: none; }
+  29.74% { transform: rotate(2.4deg); animation-timing-function: ease-out; }
+  33.57% { transform: none; }
   38.26% { transform: none; }
-  40.17% { transform: rotate(2deg); }
-  42% { transform: rotate(-0.6deg); }
+  40.17% { transform: rotate(2deg); animation-timing-function: ease-out; }
   43.5% { transform: none; }
-  45% { transform: rotate(3deg); }
-  46.5% { transform: rotate(-2.4deg); }
-  48% { transform: rotate(1.8deg); }
-  49.5% { transform: rotate(-1.2deg); }
-  51% { transform: rotate(0.7deg); }
-  52.5% { transform: rotate(-0.35deg); }
-  54%, 100% { transform: none; }
+  45% { transform: rotate(3deg); animation-timing-function: ease-out; }
+  50%, 100% { transform: none; }
 }
 @keyframes la-bell-minus-clapper {
   0% { transform: none; }
@@ -73,9 +62,7 @@ const css = `
   41.74% { transform: rotate(-11.27deg); }
   43.5% { transform: rotate(-6deg); animation-timing-function: ease-out; }
   47% { transform: rotate(12deg); animation-timing-function: ease-in-out; }
-  51% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  55% { transform: rotate(1.5deg); animation-timing-function: ease-in-out; }
-  59%, 100% { transform: none; }
+  58%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bell-minus .la-bell-minus__swing, .la-bell-minus .la-bell-minus__shiver, .la-bell-minus .la-bell-minus__clapper, .la-bell-minus .la-bell-minus__minus { animation: none !important; } }
 `

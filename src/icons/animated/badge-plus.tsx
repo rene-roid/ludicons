@@ -7,9 +7,9 @@ export interface BadgePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it jiggles like soft wax before it sets.
+// impact lines burst from the corners, and it eases back up to its size.
 // The plus is built up: while the badge is lifted both bars are sucked into a dot, and once the seal has
-// landed the upright shoots out, then the crossbar, each overshooting with a boing, and the finished cross
+// landed the upright shoots out, then the crossbar, each stretching long before it shrinks to length, and the finished cross
 // is screwed home with a twist.
 const css = `
 .la-badge-plus .la-badge-plus__seal { transform-box: view-box; transform-origin: 12px 12px; }
@@ -20,10 +20,6 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.36% { transform: scale(1.09, .91); animation-timing-function: ease-in-out; }
-  37.73% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
-  44.09% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
-  50.45% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
   56.82%, 100% { transform: none; }
 }
 @keyframes la-badge-plus-tick {
@@ -39,25 +35,19 @@ const css = `
 @keyframes la-badge-plus-grow-v {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
   18.18%, 26.36% { stroke-dasharray: .01 2; stroke-dashoffset: -.495; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33.64% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(1.28); animation-timing-function: ease-in-out; }
-  39.09% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(.88); animation-timing-function: ease-in-out; }
-  44.55% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(1.06); animation-timing-function: ease-in-out; }
-  50%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
+  33.64% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(1.28); animation-timing-function: ease-out; }
+  46.36%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-badge-plus-grow-h {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
   18.18%, 36.36% { stroke-dasharray: .01 2; stroke-dashoffset: -.495; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.64% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.28); animation-timing-function: ease-in-out; }
-  49.09% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(.88); animation-timing-function: ease-in-out; }
-  54.55% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.06); animation-timing-function: ease-in-out; }
-  60%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
+  43.64% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.28); animation-timing-function: ease-out; }
+  56.36%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-badge-plus-twist {
   0%, 58.18% { transform: none; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  65.45% { transform: rotate(-14deg) scale(1.12); animation-timing-function: ease-in-out; }
-  72.73% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
-  80% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  87.27%, 100% { transform: none; }
+  65.45% { transform: rotate(-14deg) scale(1.12); animation-timing-function: ease-out; }
+  80%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-plus .la-badge-plus__seal, .la-badge-plus .la-badge-plus__fx-tick, .la-badge-plus .la-badge-plus__plus, .la-badge-plus .la-badge-plus__v, .la-badge-plus .la-badge-plus__h { animation: none !important; } }
 `

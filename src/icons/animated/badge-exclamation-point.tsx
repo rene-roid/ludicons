@@ -7,9 +7,9 @@ export interface BadgeExclamationPointIconProps extends Omit<SVGProps<SVGSVGElem
 }
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it jiggles like soft wax before it sets.
-// The slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first
-// and dying away.
+// impact lines burst from the corners, and it eases back up to its size.
+// The slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first,
+// then stops.
 const css = `
 .la-badge-exclamation-point .la-badge-exclamation-point__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-exclamation-point .la-badge-exclamation-point__fx-tick { opacity: 0; }
@@ -21,10 +21,6 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.36% { transform: scale(1.09, .91); animation-timing-function: ease-in-out; }
-  37.73% { transform: scale(.95, 1.05); animation-timing-function: ease-in-out; }
-  44.09% { transform: scale(1.03, .97); animation-timing-function: ease-in-out; }
-  50.45% { transform: scale(.99, 1.01); animation-timing-function: ease-in-out; }
   56.82%, 100% { transform: none; }
 }
 @keyframes la-badge-exclamation-point-tick {
@@ -40,10 +36,8 @@ const css = `
   45.45% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
   51.82% { transform: rotate(11deg); animation-timing-function: ease-in-out; }
   58.18% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  64.55% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
-  71.82% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  79.09% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  85.45%, 100% { transform: none; }
+  64.55% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76.36%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-badge-exclamation-point .la-badge-exclamation-point__seal, .la-badge-exclamation-point .la-badge-exclamation-point__fx-tick, .la-badge-exclamation-point .la-badge-exclamation-point__alarm { animation: none !important; } }
 `

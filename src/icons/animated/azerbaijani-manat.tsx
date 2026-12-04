@@ -22,17 +22,14 @@ const css = `
   30% { transform: rotate(14deg); animation-timing-function: ease-in-out; }
   48% { transform: rotate(-14deg); animation-timing-function: ease-in-out; }
   64% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
-  78% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  90% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  82%, 100% { transform: none; }
 }
 @keyframes la-azerbaijani-manat-hang {
   0% { transform: none; animation-timing-function: ease-in-out; }
   20% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
   38% { transform: rotate(2deg); animation-timing-function: ease-in-out; }
   56% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  72% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  76%, 100% { transform: none; }
 }
 @keyframes la-azerbaijani-manat-ding-r {
   0%, 27% { opacity: 0; transform: translateX(-.6px) scale(.7); }

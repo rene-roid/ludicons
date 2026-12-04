@@ -9,7 +9,7 @@ export interface BombIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // Boom: the fuse spits a flickering starburst of sparks while the bomb trembles, faster and faster, and
 // swells; then it blows: in one frame it is gone and a jagged pow star bursts out of its centre with thick
 // blast lines shooting off it. A fresh bomb then drops back in from above, huge and tilted, slams down at
-// its real size with impact ticks off its four sides, and rocks to rest. The blast leaving the frame is the
+// its real size with impact ticks off its four sides, and settles. The blast leaving the frame is the
 // story, so overflow is visible.
 const css = `
 .la-bomb { overflow: visible; }
@@ -56,10 +56,7 @@ const css = `
   42% { transform: translateY(-3px) scale(1.85) rotate(-28deg); animation-timing-function: ease-out; }
   47% { transform: translateY(-2px) scale(1.7) rotate(-20deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   55% { transform: translateY(0) scale(.9) rotate(3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63% { transform: translateY(0) scale(1.05) rotate(-3deg); animation-timing-function: ease-in-out; }
-  71% { transform: translateY(0) scale(.98) rotate(1.5deg); animation-timing-function: ease-in-out; }
-  79% { transform: translateY(0) scale(1.01) rotate(-.5deg); animation-timing-function: ease-in-out; }
-  87%, 100% { transform: none; }
+  70%, 100% { transform: none; }
 }
 @keyframes la-bomb-spark {
   0% { opacity: 0; transform: none; }

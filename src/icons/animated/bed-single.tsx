@@ -8,7 +8,7 @@ export interface BedSingleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // Making the bed: the pillow is fluffed where it lies: squeezed flat from its bottom edge, puffed up tall, squeezed and
 // puffed again a little less while it is rocked side to side, then given a last firm squash that thuds the frame,
-// and it springs back plump.
+// and it puffs back up plump.
 const css = `
 .la-bed-single .la-bed-single__frame { transform-box: view-box; transform-origin: 12px 20px; }
 .la-bed-single .la-bed-single__shake, .la-bed-single .la-bed-single__plump { transform-box: view-box; transform-origin: 12px 10px; }
@@ -30,16 +30,12 @@ const css = `
   35% { transform: scale(1.08, .85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   45% { transform: scale(.97, 1.08); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   54% { transform: scale(1.12, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: scale(.96, 1.06); animation-timing-function: ease-in-out; }
-  73% { transform: scale(1.02, .97); animation-timing-function: ease-in-out; }
-  82% { transform: scale(.995, 1.01); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  76%, 100% { transform: none; }
 }
 @keyframes la-bed-single-thud {
   0%, 51% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  55% { transform: translateY(.55px); animation-timing-function: ease-in-out; }
-  62% { transform: translateY(-.2px); animation-timing-function: ease-in-out; }
-  69%, 100% { transform: none; }
+  55% { transform: translateY(.55px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bed-single .la-bed-single__frame, .la-bed-single .la-bed-single__shake, .la-bed-single .la-bed-single__plump { animation: none !important; } }
 `

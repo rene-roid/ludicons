@@ -6,7 +6,7 @@ export interface ArrowsToAxisDashedHorizontalIconProps extends Omit<SVGProps<SVG
   animate?: boolean
 }
 
-// Heat sealer: the arrows clamp down on the dashed axis and hold, the dashes stretch until the gaps close into one solid seam, then the arrows lift off and the dashes spring back apart.
+// Heat sealer: the arrows clamp down on the dashed axis and hold, the dashes stretch until the gaps close into one solid seam, then the arrows lift off and the dashes shrink back apart.
 const css = `
 .la-arrows-to-axis-dashed-horizontal__arrow-a { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-arrows-to-axis-dashed-horizontal__arrow-b { transform-box: fill-box; transform-origin: 50% 0%; }
@@ -24,9 +24,7 @@ const css = `
   32% { transform: translateY(1.7px) scale(1.04, 0.92); animation-timing-function: ease-in-out; }
   42% { transform: translateY(1.9px) scale(1.07, 0.88); animation-timing-function: ease-in-out; }
   54% { transform: translateY(1.7px) scale(1.04, 0.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: translateY(-0.6px) scale(0.98, 1.03); animation-timing-function: ease-in-out; }
-  74% { transform: translateY(0.3px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  72%, 100% { transform: none; }
 }
 @keyframes la-arrows-to-axis-dashed-horizontal-press-b {
   0% { transform: none; animation-timing-function: ease-in-out; }
@@ -35,25 +33,17 @@ const css = `
   32% { transform: translateY(-1.7px) scale(1.04, 0.92); animation-timing-function: ease-in-out; }
   42% { transform: translateY(-1.9px) scale(1.07, 0.88); animation-timing-function: ease-in-out; }
   54% { transform: translateY(-1.7px) scale(1.04, 0.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: translateY(0.6px) scale(0.98, 1.03); animation-timing-function: ease-in-out; }
-  74% { transform: translateY(-0.3px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  72%, 100% { transform: none; }
 }
 @keyframes la-arrows-to-axis-dashed-horizontal-seal-inner {
   0%, 26% { transform: none; animation-timing-function: ease-out; }
-  38%, 54% { transform: scaleX(2.2); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61% { transform: scaleX(0.85); animation-timing-function: ease-in-out; }
-  70% { transform: scaleX(1.08); animation-timing-function: ease-in-out; }
-  79% { transform: scaleX(0.97); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  38%, 54% { transform: scaleX(2.2); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  70%, 100% { transform: none; }
 }
 @keyframes la-arrows-to-axis-dashed-horizontal-seal-outer {
   0%, 26% { transform: none; animation-timing-function: ease-out; }
-  38%, 54% { transform: scaleX(1.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61% { transform: scaleX(0.85); animation-timing-function: ease-in-out; }
-  70% { transform: scaleX(1.08); animation-timing-function: ease-in-out; }
-  79% { transform: scaleX(0.97); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  38%, 54% { transform: scaleX(1.8); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  70%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrows-to-axis-dashed-horizontal .la-arrows-to-axis-dashed-horizontal__arrow-a, .la-arrows-to-axis-dashed-horizontal .la-arrows-to-axis-dashed-horizontal__arrow-b, .la-arrows-to-axis-dashed-horizontal .la-arrows-to-axis-dashed-horizontal__dash-i1, .la-arrows-to-axis-dashed-horizontal .la-arrows-to-axis-dashed-horizontal__dash-i2, .la-arrows-to-axis-dashed-horizontal .la-arrows-to-axis-dashed-horizontal__dash-o1, .la-arrows-to-axis-dashed-horizontal .la-arrows-to-axis-dashed-horizontal__dash-o2 { animation: none !important; } }
 `

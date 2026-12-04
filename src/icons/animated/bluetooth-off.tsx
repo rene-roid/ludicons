@@ -8,7 +8,7 @@ export interface BluetoothOffIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 
 // Bluetooth off: the slash pulls back and the cuts in the rune heal (__fx patches); the rune rocks like a
 // transmitter and the first radio waves (__fx arcs) start to roll out, but the slash slices back down: the waves
-// vanish at once and the rune is knocked over, held leaning under the blow with a shiver, then wobbles back
+// vanish at once and the rune is knocked over, held leaning under the blow, then eases back
 // upright and only then is cut again (so its cut ends never leave the slash's line).
 const css = `
 .la-bluetooth-off .la-bluetooth-off__knock { transform-box: view-box; transform-origin: 12px 22px; }
@@ -58,14 +58,8 @@ const css = `
 }
 @keyframes la-bluetooth-off-knock {
   0%, 47% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  55% { transform: rotate(7.8deg); animation-timing-function: ease-in-out; }
-  58% { transform: rotate(8.8deg); animation-timing-function: ease-in-out; }
-  61% { transform: rotate(7.9deg); animation-timing-function: ease-in-out; }
-  64% { transform: rotate(8.5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  77% { transform: rotate(1.2deg); animation-timing-function: ease-in-out; }
-  82%, 100% { transform: none; }
+  52%, 62% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bluetooth-off .la-bluetooth-off__knock, .la-bluetooth-off .la-bluetooth-off__rock, .la-bluetooth-off .la-bluetooth-off__slash, .la-bluetooth-off .la-bluetooth-off__fx-patch-cross, .la-bluetooth-off .la-bluetooth-off__fx-patch-gap, .la-bluetooth-off .la-bluetooth-off__fx-wave-l, .la-bluetooth-off .la-bluetooth-off__fx-wave-r { animation: none !important; } }
 `

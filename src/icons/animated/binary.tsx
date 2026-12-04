@@ -7,8 +7,8 @@ export interface BinaryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Bits shuffled like a dial: the four digits wind back, then orbit the centre half a turn together, each staying upright
-// and ducking small as it travels, overshoot and click into place. A half turn maps every digit onto its twin (the two 0s
-// and the two 1s are translations of each other), so a steps(1,end) jump at the overshoot hands back to the rest image.
+// and ducking small as it travels, and glide into place. A half turn maps every digit onto its twin (the two 0s
+// and the two 1s are translations of each other), so a steps(1,end) jump at the end of the turn hands back to the rest image.
 const css = `
 .la-binary__dial { transform-box: view-box; transform-origin: 12px 12px; }
 .la-binary__digit { transform-box: view-box; }
@@ -23,32 +23,21 @@ const css = `
 @keyframes la-binary-orbit {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   17%  { transform: rotate(24deg); animation-timing-function: cubic-bezier(.55, 0, .2, 1); }
-  47%  { transform: rotate(-198deg); animation-timing-function: steps(1, end); }
-  47.1% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56%  { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  64%  { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  72%  { transform: rotate(.6deg); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  55%  { transform: rotate(-180deg); animation-timing-function: steps(1, end); }
+  55.1%, 100% { transform: none; }
 }
 /* the exact negation of the orbit, same stops and easings, so every digit stays upright */
 @keyframes la-binary-upright {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   17%  { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.55, 0, .2, 1); }
-  47%  { transform: rotate(198deg); animation-timing-function: steps(1, end); }
-  47.1% { transform: rotate(18deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56%  { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
-  64%  { transform: rotate(2deg); animation-timing-function: ease-in-out; }
-  72%  { transform: rotate(-.6deg); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  55%  { transform: rotate(180deg); animation-timing-function: steps(1, end); }
+  55.1%, 100% { transform: none; }
 }
-/* each digit ducks small while it travels (so neighbours never touch), then pops as it clicks home */
+/* each digit ducks small while it travels (so neighbours never touch), and is back to size as it lands */
 @keyframes la-binary-duck {
   0%, 15% { transform: none; animation-timing-function: ease-in-out; }
   30%  { transform: scale(.78); animation-timing-function: ease-in-out; }
-  50%  { transform: scale(.92); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56%  { transform: scale(1.12); animation-timing-function: ease-out; }
-  66%  { transform: scale(.96); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  55%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-binary .la-binary__dial, .la-binary .la-binary__digit, .la-binary .la-binary__bit { animation: none !important; } }
 `

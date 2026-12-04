@@ -7,7 +7,7 @@ export interface BluetoothSearchingIconProps extends Omit<SVGProps<SVGSVGElement
 }
 
 // Searching: the rune leans toward its signal, looking, and rocks like a transmitter; each kick rolls a pulse
-// out to the right, knocking the dot out and then the arc wider, which spring back. Twice, with no answer, and
+// out to the right, knocking the dot out and then the arc wider, which ease back. Twice, with no answer, and
 // the rune straightens up.
 const css = `
 .la-bluetooth-searching .la-bluetooth-searching__lean { transform-box: view-box; transform-origin: 12px 23px; }
@@ -22,35 +22,28 @@ const css = `
   12% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   19% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
   29% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  47% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  57% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  65%, 100% { transform: none; }
+  36% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54%, 100% { transform: none; }
 }
 @keyframes la-bluetooth-searching-lean {
   0% { transform: none; animation-timing-function: ease-in-out; }
   14% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
   66% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  78% { transform: rotate(-1.5deg); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  84%, 100% { transform: none; }
 }
 @keyframes la-bluetooth-searching-dot {
   0%, 17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22% { transform: translateX(1.4px); animation-timing-function: ease-in-out; }
-  28% { transform: translateX(-.3px); animation-timing-function: ease-in-out; }
-  32%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39% { transform: translateX(1.3px); animation-timing-function: ease-in-out; }
-  45% { transform: translateX(-.2px); animation-timing-function: ease-in-out; }
-  50%, 100% { transform: none; }
+  22% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  31%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39% { transform: translateX(1.3px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  48%, 100% { transform: none; }
 }
 @keyframes la-bluetooth-searching-arc {
   0%, 20% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { transform: scale(1.18); animation-timing-function: ease-in-out; }
-  31% { transform: scale(.95); animation-timing-function: ease-in-out; }
+  25% { transform: scale(1.18); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   34%, 37% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { transform: scale(1.16); animation-timing-function: ease-in-out; }
-  49% { transform: scale(.96); animation-timing-function: ease-in-out; }
-  55%, 100% { transform: none; }
+  42% { transform: scale(1.16); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  52%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bluetooth-searching .la-bluetooth-searching__rock, .la-bluetooth-searching .la-bluetooth-searching__lean, .la-bluetooth-searching .la-bluetooth-searching__dot, .la-bluetooth-searching .la-bluetooth-searching__arc { animation: none !important; } }
 `

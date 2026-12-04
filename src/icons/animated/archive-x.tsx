@@ -6,7 +6,7 @@ export interface ArchiveXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Rejected: the X peels off and the box strains and rattles as the lid fights to open, then the X is stamped back on hard; the impact squashes the box and the lid hops before it all settles.
+// Rejected: the X peels off and the box strains and rattles as the lid fights to open, then the X is stamped back on hard; the impact squashes the box and jolts the lid up once.
 const css = `
 .la-archive-x { overflow: visible; }
 .la-archive-x__lid { transform-box: fill-box; transform-origin: center; }
@@ -18,12 +18,11 @@ const css = `
 .la-archive-x:hover .la-archive-x__box, .la-archive-x.la-on .la-archive-x__box { animation: la-archive-x-impact 1.05s ease-in-out both; }
 .la-archive-x:hover .la-archive-x__x, .la-archive-x.la-on .la-archive-x__x { animation: la-archive-x-stamp 1.05s both; }
 @keyframes la-archive-x-shake {
-  0%, 44%, 100% { transform: none; }
+  0%, 38%, 100% { transform: none; }
   6%  { transform: translateX(-.8px) rotate(-2deg); }
   13% { transform: translateX(.8px) rotate(2deg); }
   20% { transform: translateX(-.8px) rotate(-2deg); }
-  27% { transform: translateX(.7px) rotate(1.6deg); }
-  34% { transform: translateX(-.5px) rotate(-1deg); }
+  27% { transform: translateX(.8px) rotate(2deg); }
 }
 @keyframes la-archive-x-strain {
   0% { transform: none; }
@@ -34,21 +33,16 @@ const css = `
   68%, 100% { transform: none; }
 }
 @keyframes la-archive-x-impact {
-  0%, 46%, 100% { transform: none; }
+  0%, 46%, 74%, 100% { transform: none; }
   52% { transform: scale(1.06, .9); }
-  64% { transform: scale(.98, 1.03); }
-  76% { transform: scale(1.01, .99); }
-  86% { transform: none; }
 }
 @keyframes la-archive-x-stamp {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
   12% { transform: scale(1.6) rotate(-12deg); opacity: 0; }
   12.1%, 36% { transform: scale(2.6) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
   40% { opacity: 1; }
-  48% { transform: scale(.85); animation-timing-function: ease-out; }
-  58% { transform: scale(1.12) rotate(4deg); animation-timing-function: ease-in-out; }
-  70% { transform: scale(.96) rotate(-1deg); }
-  82%, 100% { transform: none; opacity: 1; }
+  48% { transform: scale(.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-archive-x .la-archive-x__lid, .la-archive-x .la-archive-x__box, .la-archive-x .la-archive-x__shake, .la-archive-x .la-archive-x__x { animation: none !important; } }
 `

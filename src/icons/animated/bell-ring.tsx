@@ -9,7 +9,7 @@ export interface BellRingIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // Rung, with speed lines: as the bell is yanked both motion arcs are wiped back into the bell; it swings hard
 // from the top of its dome like bell, and at every turn the arc on the side it swings toward snaps back out
 // while the other is wiped, so the lines chase the swing; the trailing clapper whacks the side and the bell
-// shivers with each blow, and as the strikes die down both arcs are left drawn.
+// kicks with each blow, and as it glides to rest both arcs are left drawn.
 const css = `
 .la-bell-ring .la-bell-ring__swing, .la-bell-ring .la-bell-ring__shiver { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-ring .la-bell-ring__clapper { transform-box: view-box; transform-origin: 12px 5px; }
@@ -43,37 +43,19 @@ const css = `
   38.26% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   48.7% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   59.13% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
-  68.7% { transform: rotate(2.2deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
-  77.39% { transform: rotate(-0.8deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
-  83.48%, 100% { transform: none; }
+  73.04%, 100% { transform: none; }
 }
 @keyframes la-bell-ring-shiver {
   0% { transform: none; }
   27.83% { transform: none; }
-  29.74% { transform: rotate(2.4deg); }
-  31.65% { transform: rotate(-1.8deg); }
-  33.57% { transform: rotate(1.2deg); }
-  35.48% { transform: rotate(-0.72deg); }
-  37.39% { transform: none; }
+  29.74% { transform: rotate(2.4deg); animation-timing-function: ease-out; }
+  33.57% { transform: none; }
   38.26% { transform: none; }
-  40.17% { transform: rotate(2deg); }
-  42.09% { transform: rotate(-1.5deg); }
-  44% { transform: rotate(1deg); }
-  45.91% { transform: rotate(-0.6deg); }
-  47.83% { transform: none; }
+  40.17% { transform: rotate(2deg); animation-timing-function: ease-out; }
+  44% { transform: none; }
   48.7% { transform: none; }
-  50.61% { transform: rotate(1.6deg); }
-  52.52% { transform: rotate(-1.2deg); }
-  54.43% { transform: rotate(0.8deg); }
-  56.35% { transform: rotate(-0.48deg); }
-  58.26% { transform: none; }
-  59.13% { transform: none; }
-  61.04% { transform: rotate(1deg); }
-  62.96% { transform: rotate(-0.75deg); }
-  64.87% { transform: rotate(0.5deg); }
-  66.78% { transform: rotate(-0.3deg); }
-  68.7% { transform: none; }
-  100% { transform: none; }
+  50.61% { transform: rotate(1.6deg); animation-timing-function: ease-out; }
+  54.43%, 100% { transform: none; }
 }
 @keyframes la-bell-ring-clapper {
   0% { transform: none; }
@@ -103,16 +85,8 @@ const css = `
   62.61% { transform: rotate(-6.45deg); }
   65.22% { transform: rotate(-2.22deg); }
   67.83% { transform: rotate(1.44deg); }
-  70.43% { transform: rotate(3.29deg); }
-  73.04% { transform: rotate(3.16deg); }
-  75.65% { transform: rotate(0.62deg); }
-  78.26% { transform: rotate(-0.85deg); }
-  80.87% { transform: rotate(-1.35deg); }
-  83.48% { transform: rotate(-0.51deg); }
-  86.09% { transform: rotate(-0.05deg); }
-  88.7% { transform: none; }
-  91.3% { transform: none; }
-  93.04%, 100% { transform: none; }
+  70.43% { transform: rotate(3.29deg); animation-timing-function: ease-in-out; }
+  83.48%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bell-ring .la-bell-ring__swing, .la-bell-ring .la-bell-ring__shiver, .la-bell-ring .la-bell-ring__clapper, .la-bell-ring .la-bell-ring__line-r, .la-bell-ring .la-bell-ring__line-l { animation: none !important; } }
 `

@@ -7,10 +7,10 @@ export interface BookLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud, bouncing once before it settles. While it is up it shrinks a little
+// moment, and drops flat with a thud. While it is up it shrinks a little
 // (stroke-width kept at 2), so the raised corner stays in the frame.
 // Locked: the padlock hangs on as the book is lifted, and the thud sets it swinging and clanking, the shackle
-// jerking taut, dying away.
+// jerking taut, until it hangs still.
 const css = `
 .la-book-lock__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-lock__padlock { transform-box: view-box; transform-origin: 16px 4px; }
@@ -22,11 +22,7 @@ const css = `
   0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
   37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  52% { transform: translateX(7.36px) rotate(2.4deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  58% { transform: none; stroke-width: 2px; animation-timing-function: ease-out; }
-  63% { transform: translateX(7.36px) rotate(0.6deg) translateX(-7.36px) scale(1); stroke-width: 2px; animation-timing-function: ease-in; }
-  68%, 100% { transform: none; stroke-width: 2px; }
+  45%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-lock-swing {
   0%, 4% { transform: none; animation-timing-function: ease-in-out; }
@@ -34,15 +30,13 @@ const css = `
   53% { transform: rotate(20deg); animation-timing-function: ease-in-out; }
   62% { transform: rotate(-14deg); animation-timing-function: ease-in-out; }
   71% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  79% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  87% { transform: rotate(1.5deg); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
+  79% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  90%, 100% { transform: none; }
 }
 @keyframes la-book-lock-taut {
   0%, 45% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50% { transform: translateY(-1px); animation-timing-function: ease-out; }
-  57% { transform: translateY(.3px); animation-timing-function: ease-in-out; }
-  65%, 100% { transform: none; }
+  50% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  60%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-lock .la-book-lock__body, .la-book-lock .la-book-lock__padlock, .la-book-lock .la-book-lock__shackle { animation: none !important; } }
 `

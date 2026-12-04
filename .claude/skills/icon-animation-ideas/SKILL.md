@@ -45,7 +45,7 @@ the level first, then generate ideas at that level.
 
 | Level | When | What a good idea looks like |
 |---|---|---|
-| **Crisp** | Abstract glyphs, geometry, math and UI symbols, letters, punctuation, layout diagrams: anything with no real-world action (circle, hash, percent, minus, divide, columns, text-align) | One clean, physical move with polish: pressed like a button, snapped into place, spun, drawn, ticked, assembled, with anticipation and a damped settle. Simple on purpose, never timid. |
+| **Crisp** | Abstract glyphs, geometry, math and UI symbols, letters, punctuation, layout diagrams: anything with no real-world action (circle, hash, percent, minus, divide, columns, text-align) | One clean, physical move with polish: pressed like a button, snapped into place, spun, drawn, ticked, assembled, with anticipation and a clean ease-out back to rest (no bouncy settle). Simple on purpose, never timid. |
 | **Action** | Objects with an obvious job: tools, devices, vehicles, containers, furniture, doors, food (most icons) | Show the job being done: the axe chops, the anvil is hammered, the clock rings, the chair is sat in, the lid pops off. One action, one reaction. |
 | **Gag** | Objects with real personality or a famous cartoon moment: animals, people, faces, food with a classic joke, things that inflate, break or spill | A tiny gag with one punchline that's still the object's own behaviour: the baby is bounced and giggles, the bacon is flipped in the pan. Use this level for maybe 1 icon in 5, not as the default. |
 
@@ -65,7 +65,8 @@ Then add the details that make it lively, and only these:
 
 - **Anticipation:** it winds back, crouches or lifts before the main action.
 - **One peak frame** that tells the whole story on its own.
-- **One reaction:** a thud, an overshoot, a wobble, dust, a ring, a puff, a spark.
+- **One reaction:** a thud, dust, a ring, a puff, a spark. Not a bouncy settle: the object returns to
+  rest smoothly unless oscillating is its job (bells, pendulums, shaking "no").
 - **At most one prop (`__fx-`)** that is part of the action (a hammer, a puff of air, a drop, impact
   lines). It must be something the viewer recognises immediately.
 
@@ -141,8 +142,8 @@ you are overdoing it.
 
 These are made up for calibration and aren't real decisions.
 
-- **`circle` · Crisp.** Pick: "pressed like a button: it squashes slightly from the bottom, springs up
-  past round, wobbles twice and settles." Rejected: "a ball bouncing across the frame" (leaves the
+- **`circle` · Crisp.** Pick: "pressed like a button: it squashes slightly from the bottom, springs
+  back up and eases to rest." Rejected: "a ball bouncing across the frame" (leaves the
   frame and becomes a different object), "rotates" (a circle is symmetric, so nothing visibly happens).
 - **`bell` · Action.** Pick: "it rings: it swings from its top, the clapper lags behind and knocks
   each side, sound curls puff out, and the swing dies down." Rejected: "a bell falls from the

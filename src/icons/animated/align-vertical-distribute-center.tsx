@@ -9,65 +9,47 @@ export interface AlignVerticalDistributeCenterIconProps extends Omit<SVGProps<SV
 const css = `
 .la-align-vertical-distribute-center__sa-l, .la-align-vertical-distribute-center__sb-l { transform-box: fill-box; transform-origin: 0% 50%; }
 .la-align-vertical-distribute-center__sa-r, .la-align-vertical-distribute-center__sb-r { transform-box: fill-box; transform-origin: 100% 50%; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__a, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__a { animation: la-align-vertical-distribute-center-move-a .95s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__b, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__b { animation: la-align-vertical-distribute-center-move-b .95s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sa-l, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sa-l { animation: la-align-vertical-distribute-center-sa-l .95s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sa-r, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sa-r { animation: la-align-vertical-distribute-center-sa-r .95s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sb-l, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sb-l { animation: la-align-vertical-distribute-center-sb-l .95s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sb-r, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sb-r { animation: la-align-vertical-distribute-center-sb-r .95s ease-in-out both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__a, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__a { animation: la-align-vertical-distribute-center-move-a .85s ease-in-out both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__b, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__b { animation: la-align-vertical-distribute-center-move-b .85s ease-in-out both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sa-l, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sa-l { animation: la-align-vertical-distribute-center-sa-l .85s ease-in-out both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sa-r, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sa-r { animation: la-align-vertical-distribute-center-sa-r .85s ease-in-out both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sb-l, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sb-l { animation: la-align-vertical-distribute-center-sb-l .85s ease-in-out both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sb-r, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sb-r { animation: la-align-vertical-distribute-center-sb-r .85s ease-in-out both; }
 @keyframes la-align-vertical-distribute-center-move-a {
   0% { transform: none; }
   12% { transform: translateX(-1.5px); }
-  30% { transform: translateX(1.5px); }
-  48% { transform: translateX(-0.82px); }
-  65% { transform: translateX(0.38px); }
-  82% { transform: translateX(-0.12px); }
-  100% { transform: none; }
+  30% { transform: translateX(1.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-distribute-center-move-b {
   0% { transform: none; }
   12% { transform: translateX(2px); }
-  30% { transform: translateX(-2px); }
-  48% { transform: translateX(1.1px); }
-  65% { transform: translateX(-0.5px); }
-  82% { transform: translateX(0.16px); }
-  100% { transform: none; }
+  30% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-distribute-center-sa-l {
   0% { transform: scaleX(1); }
   12% { transform: scaleX(0.5); }
-  30% { transform: scaleX(1.5); }
-  48% { transform: scaleX(0.73); }
-  65% { transform: scaleX(1.13); }
-  82% { transform: scaleX(0.96); }
-  100% { transform: scaleX(1); }
+  30% { transform: scaleX(1.5); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: scaleX(1); }
 }
 @keyframes la-align-vertical-distribute-center-sa-r {
   0% { transform: scaleX(1); }
   12% { transform: scaleX(1.5); }
-  30% { transform: scaleX(0.5); }
-  48% { transform: scaleX(1.28); }
-  65% { transform: scaleX(0.88); }
-  82% { transform: scaleX(1.04); }
-  100% { transform: scaleX(1); }
+  30% { transform: scaleX(0.5); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: scaleX(1); }
 }
 @keyframes la-align-vertical-distribute-center-sb-l {
   0% { transform: scaleX(1); }
   12% { transform: scaleX(1.4); }
-  30% { transform: scaleX(0.6); }
-  48% { transform: scaleX(1.22); }
-  65% { transform: scaleX(0.9); }
-  82% { transform: scaleX(1.03); }
-  100% { transform: scaleX(1); }
+  30% { transform: scaleX(0.6); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: scaleX(1); }
 }
 @keyframes la-align-vertical-distribute-center-sb-r {
   0% { transform: scaleX(1); }
   12% { transform: scaleX(0.6); }
-  30% { transform: scaleX(1.4); }
-  48% { transform: scaleX(0.78); }
-  65% { transform: scaleX(1.1); }
-  82% { transform: scaleX(0.97); }
-  100% { transform: scaleX(1); }
+  30% { transform: scaleX(1.4); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-vertical-distribute-center .la-align-vertical-distribute-center__a, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__b, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sa-l, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sa-r, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sb-l, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sb-r { animation: none !important; } }
 `

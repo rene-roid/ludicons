@@ -9,65 +9,47 @@ export interface AlignHorizontalDistributeCenterIconProps extends Omit<SVGProps<
 const css = `
 .la-align-horizontal-distribute-center__sa-t, .la-align-horizontal-distribute-center__sb-t { transform-box: fill-box; transform-origin: 50% 0%; }
 .la-align-horizontal-distribute-center__sa-b, .la-align-horizontal-distribute-center__sb-b { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__a, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__a { animation: la-align-horizontal-distribute-center-a .95s ease-in-out both; }
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__b, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__b { animation: la-align-horizontal-distribute-center-b .95s ease-in-out both; }
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sa-t, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sa-t { animation: la-align-horizontal-distribute-center-sa-t .95s ease-in-out both; }
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sa-b, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sa-b { animation: la-align-horizontal-distribute-center-sa-b .95s ease-in-out both; }
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sb-t, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sb-t { animation: la-align-horizontal-distribute-center-sb-t .95s ease-in-out both; }
-.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sb-b, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sb-b { animation: la-align-horizontal-distribute-center-sb-b .95s ease-in-out both; }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__a, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__a { animation: la-align-horizontal-distribute-center-a .85s ease-in-out both; }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__b, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__b { animation: la-align-horizontal-distribute-center-b .85s ease-in-out both; }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sa-t, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sa-t { animation: la-align-horizontal-distribute-center-sa-t .85s ease-in-out both; }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sa-b, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sa-b { animation: la-align-horizontal-distribute-center-sa-b .85s ease-in-out both; }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sb-t, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sb-t { animation: la-align-horizontal-distribute-center-sb-t .85s ease-in-out both; }
+.la-align-horizontal-distribute-center:hover .la-align-horizontal-distribute-center__sb-b, .la-align-horizontal-distribute-center.la-on .la-align-horizontal-distribute-center__sb-b { animation: la-align-horizontal-distribute-center-sb-b .85s ease-in-out both; }
 @keyframes la-align-horizontal-distribute-center-a {
   0% { transform: none; }
   12% { transform: translateY(-1.5px); }
-  30% { transform: translateY(1.5px); }
-  48% { transform: translateY(-0.82px); }
-  65% { transform: translateY(0.38px); }
-  82% { transform: translateY(-0.12px); }
-  100% { transform: none; }
+  30% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-distribute-center-b {
   0% { transform: none; }
   12% { transform: translateY(2px); }
-  30% { transform: translateY(-2px); }
-  48% { transform: translateY(1.1px); }
-  65% { transform: translateY(-0.5px); }
-  82% { transform: translateY(0.16px); }
-  100% { transform: none; }
+  30% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-distribute-center-sa-t {
   0% { transform: none; }
   12% { transform: scaleY(0.5); }
-  30% { transform: scaleY(1.5); }
-  48% { transform: scaleY(0.727); }
-  65% { transform: scaleY(1.127); }
-  82% { transform: scaleY(0.96); }
-  100% { transform: none; }
+  30% { transform: scaleY(1.5); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-distribute-center-sa-b {
   0% { transform: none; }
   12% { transform: scaleY(1.5); }
-  30% { transform: scaleY(0.5); }
-  48% { transform: scaleY(1.273); }
-  65% { transform: scaleY(0.873); }
-  82% { transform: scaleY(1.04); }
-  100% { transform: none; }
+  30% { transform: scaleY(0.5); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-distribute-center-sb-t {
   0% { transform: none; }
   12% { transform: scaleY(1.4); }
-  30% { transform: scaleY(0.6); }
-  48% { transform: scaleY(1.22); }
-  65% { transform: scaleY(0.9); }
-  82% { transform: scaleY(1.032); }
-  100% { transform: none; }
+  30% { transform: scaleY(0.6); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-distribute-center-sb-b {
   0% { transform: none; }
   12% { transform: scaleY(0.6); }
-  30% { transform: scaleY(1.4); }
-  48% { transform: scaleY(0.78); }
-  65% { transform: scaleY(1.1); }
-  82% { transform: scaleY(0.968); }
-  100% { transform: none; }
+  30% { transform: scaleY(1.4); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  68%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__a, .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__b, .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__sa-t, .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__sa-b, .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__sb-t, .la-align-horizontal-distribute-center .la-align-horizontal-distribute-center__sb-b { animation: none !important; } }
 `

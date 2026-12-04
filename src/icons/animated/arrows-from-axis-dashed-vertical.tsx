@@ -6,7 +6,7 @@ export interface ArrowsFromAxisDashedVerticalIconProps extends Omit<SVGProps<SVG
   animate?: boolean
 }
 
-// A lit fuse: the dashes burn down from both ends toward the centre while the arrows tremble, then it blows: the arrows are blasted out into the edges, squash and rebound, and the fuse grows back from the middle.
+// A lit fuse: the dashes burn down from both ends toward the centre while the arrows tremble, then it blows: the arrows are blasted out into the edges and squash against them, and the fuse grows back from the middle.
 const css = `
 .la-arrows-from-axis-dashed-vertical__arrow-a { transform-box: fill-box; transform-origin: 0% 50%; }
 .la-arrows-from-axis-dashed-vertical__arrow-b { transform-box: fill-box; transform-origin: 100% 50%; }
@@ -32,10 +32,7 @@ const css = `
   36% { transform: translateX(0.7px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
   39% { transform: translateX(0.1px) scale(1.22, 0.88); animation-timing-function: linear; }
   43% { transform: translateX(-0.8px) scale(0.72, 1.16); animation-timing-function: ease-out; }
-  55% { transform: translateX(1px) scale(1.05, 0.97); animation-timing-function: ease-in-out; }
-  64% { transform: translateX(-0.4px) scale(0.95, 1.02); animation-timing-function: ease-in-out; }
-  73% { transform: translateX(0.3px); animation-timing-function: ease-in-out; }
-  82%, 100% { transform: none; }
+  62%, 100% { transform: none; }
 }
 @keyframes la-arrows-from-axis-dashed-vertical-blast-b {
   0% { transform: none; animation-timing-function: ease-in-out; }
@@ -49,24 +46,17 @@ const css = `
   36% { transform: translateX(-0.7px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
   39% { transform: translateX(-0.1px) scale(1.22, 0.88); animation-timing-function: linear; }
   43% { transform: translateX(0.8px) scale(0.72, 1.16); animation-timing-function: ease-out; }
-  55% { transform: translateX(-1px) scale(1.05, 0.97); animation-timing-function: ease-in-out; }
-  64% { transform: translateX(0.4px) scale(0.95, 1.02); animation-timing-function: ease-in-out; }
-  73% { transform: translateX(-0.3px); animation-timing-function: ease-in-out; }
-  82%, 100% { transform: none; }
+  62%, 100% { transform: none; }
 }
 @keyframes la-arrows-from-axis-dashed-vertical-burn-outer {
   0%, 4% { transform: none; animation-timing-function: linear; }
   16%, 46% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58% { transform: scaleY(1.25); animation-timing-function: ease-in-out; }
-  68% { transform: scaleY(0.93); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  64%, 100% { transform: none; }
 }
 @keyframes la-arrows-from-axis-dashed-vertical-burn-inner {
   0%, 18% { transform: none; animation-timing-function: linear; }
   32%, 40% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: scaleY(1.25); animation-timing-function: ease-in-out; }
-  60% { transform: scaleY(0.93); animation-timing-function: ease-in-out; }
-  68%, 100% { transform: none; }
+  56%, 100% { transform: none; }
 }
 @keyframes la-arrows-from-axis-dashed-vertical-spark-a {
   0%, 4% { transform: scale(0.85); opacity: 0; }

@@ -6,7 +6,7 @@ export interface ArrowLeftRightIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Revolving door: the pair winds back, then spins half a turn, sinking into depth as it goes, so the two arrows trade places; it overshoots and rocks to rest, then each arrow crouches and shoots out the way it points, one just after the other.
+// Revolving door: the pair winds back, then spins half a turn, sinking into depth as it goes, so the two arrows trade places; it eases to a stop, then each arrow crouches and shoots out the way it points, one just after the other.
 const css = `
 .la-arrow-left-right__door { transform-box: view-box; transform-origin: 12px 12px; }
 .la-arrow-left-right__body { transform-box: view-box; transform-origin: 12px 12px; }
@@ -17,35 +17,26 @@ const css = `
 @keyframes la-arrow-left-right-spin {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   14%  { transform: rotate(14deg); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  44%  { transform: rotate(-192deg); animation-timing-function: steps(1, end); }
-  44.1% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
-  56%  { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  66%  { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  44%  { transform: rotate(-180deg); animation-timing-function: steps(1, end); }
+  44.1%, 100% { transform: none; }
 }
 @keyframes la-arrow-left-right-depth {
   0%   { transform: none; animation-timing-function: ease-in-out; }
   14%  { transform: scale(.95); animation-timing-function: ease-in; }
   29%  { transform: scale(.78); animation-timing-function: ease-out; }
-  44%  { transform: scale(1.06); animation-timing-function: ease-in-out; }
-  56%  { transform: scale(.98); animation-timing-function: ease-in-out; }
-  66%, 100% { transform: none; }
+  46%, 100% { transform: none; }
 }
 @keyframes la-arrow-left-right-pump-a {
   0%, 52% { transform: none; animation-timing-function: ease-in-out; }
   60%  { transform: translate(0.8px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%  { transform: translate(-2.2px, 0px); animation-timing-function: ease-in-out; }
-  80%  { transform: translate(0.5px, 0px); animation-timing-function: ease-in-out; }
-  89%  { transform: translate(-0.15px, 0px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  70%  { transform: translate(-2.2px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { transform: none; }
 }
 @keyframes la-arrow-left-right-pump-b {
   0%, 56% { transform: none; animation-timing-function: ease-in-out; }
   64%  { transform: translate(-0.8px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%  { transform: translate(2.2px, 0px); animation-timing-function: ease-in-out; }
-  84%  { transform: translate(-0.5px, 0px); animation-timing-function: ease-in-out; }
-  93%  { transform: translate(0.15px, 0px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+  74%  { transform: translate(2.2px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  96%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-left-right .la-arrow-left-right__door, .la-arrow-left-right .la-arrow-left-right__body, .la-arrow-left-right .la-arrow-left-right__a, .la-arrow-left-right .la-arrow-left-right__b { animation: none !important; } }
 `

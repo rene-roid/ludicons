@@ -21,9 +21,7 @@ const css = `
 .la-banknote-check:hover .la-banknote-check__tick, .la-banknote-check.la-on .la-banknote-check__tick { animation: la-banknote-check-tick 1.15s both; }
 @keyframes la-banknote-check-jolt {
   0%, 38.26% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.87% { transform: translateY(1px); animation-timing-function: ease-out; }
-  46.96% { transform: translateY(-.4px); animation-timing-function: ease-in-out; }
-  53.04% { transform: translateY(.15px); animation-timing-function: ease-in-out; }
+  40.87% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   59.13%, 100% { transform: none; }
 }
 @keyframes la-banknote-check-medal {
@@ -32,24 +30,18 @@ const css = `
   26.09% { transform: translateY(-2.5px) scale(1.2); animation-timing-function: ease-in-out; }
   33.04% { transform: translateY(-2.8px) scale(1.22); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
   38.26% { transform: translateY(.4px) scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45.22% { transform: translateY(-.2px) scale(1.08); animation-timing-function: ease-in-out; }
-  52.17% { transform: scale(.97); animation-timing-function: ease-in-out; }
   59.13%, 100% { transform: none; }
 }
 @keyframes la-banknote-check-ink-l {
   0%, 7.83% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
   20%, 43.48% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: scale(2.3); animation-timing-function: ease-in-out; }
-  55.65% { transform: scale(.8); animation-timing-function: ease-in-out; }
-  60.87% { transform: scale(1.1); animation-timing-function: ease-in-out; }
+  49.57% { transform: scale(2.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   66.09%, 100% { transform: none; }
 }
 @keyframes la-banknote-check-ink-r {
   0%, 10.43% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
   22.61%, 52.17% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.26% { transform: scale(2.3); animation-timing-function: ease-in-out; }
-  64.35% { transform: scale(.8); animation-timing-function: ease-in-out; }
-  69.57% { transform: scale(1.1); animation-timing-function: ease-in-out; }
+  58.26% { transform: scale(2.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   74.78%, 100% { transform: none; }
 }
 @keyframes la-banknote-check-check {
@@ -60,9 +52,8 @@ const css = `
 @keyframes la-banknote-check-tick {
   0%, 60.87% { transform: none; animation-timing-function: ease-in-out; }
   69.57% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  79.13% { transform: scale(1.3) rotate(-10deg); animation-timing-function: ease-in-out; }
-  88.7% { transform: scale(.95); animation-timing-function: ease-in-out; }
-  96.52%, 100% { transform: none; }
+  79.13% { transform: scale(1.3) rotate(-10deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  95.65%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-banknote-check .la-banknote-check__note, .la-banknote-check .la-banknote-check__medal, .la-banknote-check .la-banknote-check__dot-l, .la-banknote-check .la-banknote-check__dot-r, .la-banknote-check .la-banknote-check__check, .la-banknote-check .la-banknote-check__tick { animation: none !important; } }
 `

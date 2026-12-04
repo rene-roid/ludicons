@@ -10,11 +10,11 @@ const css = `
 .la-anchor__anchor { transform-box: view-box; transform-origin: 12px 4px; }
 .la-anchor:hover .la-anchor__anchor, .la-anchor.la-on .la-anchor__anchor { animation: la-anchor-sway 1.1s ease-in-out both; }
 @keyframes la-anchor-sway {
-  0%, 100% { transform: none; }
+  0% { transform: none; }
   20% { transform: rotate(12deg); }
   45% { transform: rotate(-9deg); }
-  66% { transform: rotate(5deg); }
-  84% { transform: rotate(-2deg); }
+  66% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-anchor .la-anchor__anchor { animation: none !important; } }
 `

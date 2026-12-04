@@ -7,21 +7,17 @@ export interface AlignVerticalDistributeStartIconProps extends Omit<SVGProps<SVG
 }
 
 const css = `
-.la-align-vertical-distribute-start:hover .la-align-vertical-distribute-start__a, .la-align-vertical-distribute-start.la-on .la-align-vertical-distribute-start__a { animation: la-align-vertical-distribute-start-wave-a .95s ease-in-out both; }
-.la-align-vertical-distribute-start:hover .la-align-vertical-distribute-start__b, .la-align-vertical-distribute-start.la-on .la-align-vertical-distribute-start__b { animation: la-align-vertical-distribute-start-wave-b .95s .14s ease-in-out both; }
+.la-align-vertical-distribute-start:hover .la-align-vertical-distribute-start__a, .la-align-vertical-distribute-start.la-on .la-align-vertical-distribute-start__a { animation: la-align-vertical-distribute-start-wave-a .85s ease-in-out both; }
+.la-align-vertical-distribute-start:hover .la-align-vertical-distribute-start__b, .la-align-vertical-distribute-start.la-on .la-align-vertical-distribute-start__b { animation: la-align-vertical-distribute-start-wave-b .85s .14s ease-in-out both; }
 @keyframes la-align-vertical-distribute-start-wave-a {
-  0%, 100% { transform: none; }
-  18% { transform: translateX(-2.5px); }
-  42% { transform: translateX(1.75px); }
-  62% { transform: translateX(-0.75px); }
-  80% { transform: translateX(0.25px); }
+  0% { transform: none; }
+  18% { transform: translateX(-2.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  62%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-distribute-start-wave-b {
-  0%, 100% { transform: none; }
-  18% { transform: translateX(-4px); }
-  42% { transform: translateX(2.8px); }
-  62% { transform: translateX(-1.2px); }
-  80% { transform: translateX(0.4px); }
+  0% { transform: none; }
+  18% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  62%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-vertical-distribute-start .la-align-vertical-distribute-start__a, .la-align-vertical-distribute-start .la-align-vertical-distribute-start__b { animation: none !important; } }
 `

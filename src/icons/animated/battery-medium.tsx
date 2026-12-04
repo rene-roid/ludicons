@@ -29,8 +29,7 @@ const css = `
   66% { transform: translateX(.6px) rotate(1deg); animation-timing-function: ease-in-out; }
   69% { transform: translateX(-.5px) rotate(-1deg); animation-timing-function: ease-in-out; }
   72% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80% { transform: translateY(1.2px); animation-timing-function: ease-in-out; }
-  89% { transform: translateY(-.2px); animation-timing-function: ease-in-out; }
+  80% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   95%, 100% { transform: none; }
 }
 @keyframes la-battery-medium-heave {
@@ -40,8 +39,7 @@ const css = `
   40% { transform: none; animation-timing-function: ease-in-out; }
   46% { transform: scaleY(.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   60%, 70% { transform: scaleY(1.2); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  78% { transform: scaleY(.84); animation-timing-function: ease-in-out; }
-  87% { transform: scaleY(1.04); animation-timing-function: ease-in-out; }
+  78% { transform: scaleY(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   94%, 100% { transform: none; }
 }
 @keyframes la-battery-medium-try {

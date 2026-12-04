@@ -25,10 +25,9 @@ const css = `
   86%, 100% { opacity: 0; transform: rotate(48deg); }
 }
 @keyframes la-anvil-ring {
-  0%, 27%, 48%, 55%, 78%, 100% { transform: none; }
-  30%, 58% { transform: translateY(.6px); }
-  36%, 64% { transform: translateX(-.3px); }
-  42%, 70% { transform: translateX(.2px); }
+  0%, 27%, 55%, 100% { transform: none; }
+  30%, 58% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44%, 72% { transform: none; }
 }
 @keyframes la-anvil-thud {
   0%, 27%, 38%, 55%, 66%, 100% { transform: none; }

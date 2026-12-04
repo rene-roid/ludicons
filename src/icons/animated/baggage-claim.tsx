@@ -8,7 +8,7 @@ export interface BaggageClaimIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 
 // Loading the trolley: the suitcase is hoisted up onto one corner, hangs there a beat, and is dropped
 // flat with a thud. It squashes, the frame sinks onto the squashed wheels, and the impact rolls the whole
-// trolley forward a little before it rocks back.
+// trolley forward a little before it eases back.
 const css = `
 .la-baggage-claim .la-baggage-claim__case { transform-box: view-box; transform-origin: 8px 14px; }
 .la-baggage-claim .la-baggage-claim__frame { transform-box: view-box; transform-origin: 12px 18px; }
@@ -21,31 +21,22 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   22%, 27% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   33% { transform: scale(1.05, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { transform: scale(.98, 1.05); animation-timing-function: ease-in-out; }
-  49% { transform: rotate(-1.5deg); animation-timing-function: ease-in; }
-  56% { transform: scale(1.01, .98); animation-timing-function: ease-in-out; }
-  64%, 100% { transform: none; }
+  52%, 100% { transform: none; }
 }
 @keyframes la-baggage-claim-roll {
   0%, 33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { transform: translateX(.9px); animation-timing-function: ease-in-out; }
-  50% { transform: translateX(-.35px); animation-timing-function: ease-in-out; }
-  58% { transform: translateX(.12px); animation-timing-function: ease-in-out; }
-  66%, 100% { transform: none; }
+  41% { transform: translateX(.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60%, 100% { transform: none; }
 }
 @keyframes la-baggage-claim-sink {
   0%, 33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38% { transform: translateY(.7px); animation-timing-function: ease-in-out; }
-  46% { transform: translateY(-.3px); animation-timing-function: ease-in-out; }
-  54% { transform: translateY(.1px); animation-timing-function: ease-in-out; }
-  61%, 100% { transform: none; }
+  38% { transform: translateY(.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 100% { transform: none; }
 }
 @keyframes la-baggage-claim-squash {
   0%, 33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38% { transform: scale(1.14, .82); animation-timing-function: ease-in-out; }
-  46% { transform: scale(.95, 1.04); animation-timing-function: ease-in-out; }
-  54% { transform: scale(1.02, .98); animation-timing-function: ease-in-out; }
-  61%, 100% { transform: none; }
+  38% { transform: scale(1.14, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-baggage-claim .la-baggage-claim__roll, .la-baggage-claim .la-baggage-claim__case, .la-baggage-claim .la-baggage-claim__frame, .la-baggage-claim .la-baggage-claim__wheel { animation: none !important; } }
 `

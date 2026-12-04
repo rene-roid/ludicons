@@ -7,7 +7,7 @@ export interface BeerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Cheers: the mug is drawn back and swung forward into a clink (a spark flashes off its rim); the foam head
-// carries on with the jolt, leaps off the glass and slops back down with a squash while the mug rocks to rest.
+// carries on with the jolt, leaps off the glass and slops back down with a squash as the mug swings back upright.
 const css = `
 .la-beer .la-beer__mug { transform-box: view-box; transform-origin: 11px 13px; }
 .la-beer .la-beer__foam { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -18,21 +18,15 @@ const css = `
 @keyframes la-beer-clink {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   24% { transform: translateX(.6px) rotate(16deg) scale(.92); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  36% { transform: translateX(-1px) rotate(-14deg) scale(.9); animation-timing-function: ease-out; }
-  45% { transform: translateX(-.4px) rotate(-4deg) scale(.93); animation-timing-function: ease-in-out; }
-  57% { transform: rotate(4deg) scale(.97); animation-timing-function: ease-in-out; }
-  68% { transform: rotate(-1.8deg); animation-timing-function: ease-in-out; }
-  79% { transform: rotate(.6deg); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  36% { transform: translateX(-1px) rotate(-14deg) scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72%, 100% { transform: none; }
 }
 @keyframes la-beer-slop {
   0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   44% { transform: translate(-.8px, -1.4px) rotate(-10deg); animation-timing-function: ease-in-out; }
   52% { transform: translate(-.9px, -1.5px) rotate(-11deg) scale(1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60% { transform: translate(.3px, .3px) scale(1.12, .74); animation-timing-function: ease-out; }
-  68% { transform: translateY(-.7px) scale(.95, 1.07); animation-timing-function: ease-in-out; }
-  78% { transform: scale(1.02, .97); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  60% { transform: translate(.3px, .3px) scale(1.12, .74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-beer-spark {
   0%, 35% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
