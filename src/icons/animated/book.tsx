@@ -15,54 +15,54 @@ const css = `
 .la-book__book { transform-box: view-box; transform-origin: 4px 12px; }
 .la-book__cover, .la-book__shade { transform-box: view-box; transform-origin: 4px 12px; }
 .la-book__fx-lid, .la-book__fx-foot, .la-book__fx-text { opacity: 0; }
-.la-book:hover .la-book__body, .la-book.la-on .la-book__body { animation: la-book-jolt 1.2s both; }
-.la-book:hover .la-book__book, .la-book.la-on .la-book__book { animation: la-book-zoom 1.2s both; }
-.la-book:hover .la-book__cover, .la-book.la-on .la-book__cover { animation: la-book-swing 1.2s both; }
-.la-book:hover .la-book__shade, .la-book.la-on .la-book__shade { animation: la-book-swing 1.2s both; }
-.la-book:hover .la-book__fx-lid, .la-book.la-on .la-book__fx-lid { animation: la-book-lid 1.2s linear both; }
-.la-book:hover .la-book__fx-foot, .la-book.la-on .la-book__fx-foot { animation: la-book-foot 1.2s linear both; }
-.la-book:hover .la-book__fx-text, .la-book.la-on .la-book__fx-text { animation: la-book-text 1.2s linear both; }
+.la-book:hover .la-book__body, .la-book.la-on .la-book__body { animation: la-book-jolt 1.1s both; }
+.la-book:hover .la-book__book, .la-book.la-on .la-book__book { animation: la-book-zoom 1.1s both; }
+.la-book:hover .la-book__cover, .la-book.la-on .la-book__cover { animation: la-book-swing 1.1s both; }
+.la-book:hover .la-book__shade, .la-book.la-on .la-book__shade { animation: la-book-swing 1.1s both; }
+.la-book:hover .la-book__fx-lid, .la-book.la-on .la-book__fx-lid { animation: la-book-lid 1.1s linear both; }
+.la-book:hover .la-book__fx-foot, .la-book.la-on .la-book__fx-foot { animation: la-book-foot 1.1s linear both; }
+.la-book:hover .la-book__fx-text, .la-book.la-on .la-book__fx-text { animation: la-book-text 1.1s linear both; }
 @keyframes la-book-zoom {
   0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  18.33% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; }
-  56.67% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  73.33%, 100% { transform: none; stroke-width: 2px; }
+  18.18% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; }
+  50.91% { transform: translateX(8px) scale(0.65); stroke-width: 3.08px; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  69.09%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-swing {
   0%, 0% { transform: none; animation-timing-function: ease-in-out; }
-  9.17% { transform: skewY(-5deg) scaleX(0.88); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  22.5% { transform: skewY(-6deg) scaleX(0.04); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  35% { transform: skewY(2.5deg) scaleX(-1.03); animation-timing-function: ease-in-out; }
-  40% { transform: skewY(-1deg) scaleX(-0.99); animation-timing-function: ease-in-out; }
-  45% { transform: scaleX(-1); animation-timing-function: ease-in-out; }
-  50.83% { transform: skewY(6deg) scaleX(-0.86); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  60% { transform: scaleX(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  71.67% { transform: skewY(-2.5deg) scaleX(1.04); animation-timing-function: ease-out; }
-  76.67% { transform: skewY(1deg) scaleX(0.98); animation-timing-function: ease-in-out; }
-  83.33%, 100% { transform: none; }
+  9.09% { transform: skewY(-5deg) scaleX(0.88); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  21.82% { transform: skewY(-6deg) scaleX(0.04); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
+  33.64% { transform: skewY(2.5deg) scaleX(-1.03); animation-timing-function: ease-in-out; }
+  38.18% { transform: skewY(-1deg) scaleX(-0.99); animation-timing-function: ease-in-out; }
+  41.82% { transform: scaleX(-1); animation-timing-function: ease-in-out; }
+  47.27% { transform: skewY(6deg) scaleX(-0.86); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  56.36% { transform: scaleX(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  67.27% { transform: skewY(-2.5deg) scaleX(1.04); animation-timing-function: ease-out; }
+  71.82% { transform: skewY(1deg) scaleX(0.98); animation-timing-function: ease-in-out; }
+  78.18%, 100% { transform: none; }
 }
 @keyframes la-book-lid {
-  0%, 1.67% { opacity: 0; }
-  1.77%, 82.5% { opacity: 1; }
-  82.6%, 100% { opacity: 0; }
+  0%, 1.82% { opacity: 0; }
+  1.92%, 77.27% { opacity: 1; }
+  77.37%, 100% { opacity: 0; }
 }
 @keyframes la-book-foot {
-  0%, 13.33% { opacity: 0; }
-  13.43%, 68.33% { opacity: 1; }
-  68.43%, 100% { opacity: 0; }
+  0%, 13.64% { opacity: 0; }
+  13.74%, 63.64% { opacity: 1; }
+  63.74%, 100% { opacity: 0; }
 }
 @keyframes la-book-text {
-  0%, 10.83% { opacity: 0; }
-  10.93%, 71.67% { opacity: 1; }
-  71.77%, 100% { opacity: 0; }
+  0%, 10.91% { opacity: 0; }
+  11.01%, 67.27% { opacity: 1; }
+  67.37%, 100% { opacity: 0; }
 }
 @keyframes la-book-jolt {
   0%, 0% { transform: none; }
-  71.25% { transform: none; animation-timing-function: ease-out; }
-  75% { transform: rotate(2.2deg); animation-timing-function: ease-in-out; }
-  82.5% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
-  90.83% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
-  99.17%, 100% { transform: none; }
+  66.82% { transform: none; animation-timing-function: ease-out; }
+  70.91% { transform: rotate(2.2deg); animation-timing-function: ease-in-out; }
+  78.18% { transform: rotate(-1.2deg); animation-timing-function: ease-in-out; }
+  86.36% { transform: rotate(0.5deg); animation-timing-function: ease-in-out; }
+  94.55%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book .la-book__body, .la-book .la-book__book, .la-book .la-book__cover, .la-book .la-book__shade, .la-book .la-book__fx-lid, .la-book .la-book__fx-foot, .la-book .la-book__fx-text { animation: none !important; } }
 `
