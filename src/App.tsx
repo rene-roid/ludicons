@@ -1,18 +1,35 @@
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BaseIcon, type IconNode } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
-import { icons, nodesOf, version } from './data'
+import { categories, icons, nodesOf, version, type Icon } from './data'
 import { useAnimationLoop, useHover, useMediaQuery } from './hooks'
-import { CopyButton, IconDialog, IconDrawer } from './IconPanel'
+import { CopyButton, IconDialog, IconDrawer, shadcnCommand } from './IconPanel'
 import { loadSource } from './source'
 import { VirtualGrid } from './VirtualGrid'
 
-type Filter = 'all' | 'animated' | 'todo'
+type Show = 'all' | 'animated' | 'todo'
 
 const MOBILE_QUERY = '(max-width: 900px), (hover: none)'
 // wide enough to keep the grid beside a docked drawer; narrower screens get a bottom sheet
 const DOCKED_QUERY = '(min-width: 721px)'
-const animatedCount = icons.filter((i) => animatedIcons[i.name]).length
+// below this the sidebar folds away into a sheet behind the menu button
+const SIDEBAR_QUERY = '(min-width: 1024px)'
+const IS_MAC = /Mac|iP(hone|ad|od)/.test(navigator.platform)
+
+const isAnimated = (i: Icon) => Boolean(animatedIcons[i.name])
+const animatedCount = icons.filter(isAnimated).length
+
+// every view lists what's animated first, then the rest, each A to Z
+const ordered = [...icons].sort((a, b) => Number(isAnimated(b)) - Number(isAnimated(a)) || a.name.localeCompare(b.name))
+
+const SHOWS: { key: Show; label: string; icon: string }[] = [
+  { key: 'all', label: 'All icons', icon: 'layout-grid' },
+  { key: 'animated', label: 'Animated', icon: 'sparkles' },
+  { key: 'todo', label: 'To do', icon: 'circle-dashed' },
+]
+const matchesShow = (i: Icon, show: Show) => show === 'all' || (show === 'animated') === isAnimated(i)
+
+const categoryBySlug = new Map(categories.map((c) => [c.slug, c]))
 
 /** The dot of the i hops once on load, then once per hover. A hover mid-hop doesn't restart it. */
 function Wordmark() {
@@ -74,15 +91,159 @@ const IconCard = memo(function IconCard({
       >
         <Animated size={32} animate={animate} />
         <span className="card__name">{name}</span>
+        <BaseIcon className="card__open" nodes={nodesOf('arrow-up-right')} size={14} aria-hidden="true" />
       </button>
-      <CopyButton className="card__copy" iconOnly label="Copy TSX" getText={() => loadSource(name, 'tsx')} />
+      <div className="card__actions">
+        <CopyButton className="card__copy" iconOnly label="Copy TSX" getText={() => loadSource(name, 'tsx')} />
+        <CopyButton className="card__copy" iconOnly icon="terminal" label="Copy shadcn command" getText={() => shadcnCommand(name)} />
+      </div>
     </div>
   )
 })
 
-const iconFromUrl = () => {
-  const name = new URLSearchParams(location.search).get('icon')
-  return name && animatedIcons[name] ? name : null
+/** A sidebar row. Its icon plays when the row is hovered, if that icon is animated. */
+function SideItem({
+  icon,
+  label,
+  count,
+  current,
+  onSelect,
+}: {
+  icon: string
+  label: string
+  count: number
+  current: boolean
+  onSelect: () => void
+}) {
+  const { hover, handlers } = useHover()
+  const Animated = animatedIcons[icon]
+  return (
+    <button
+      type="button"
+      className="side-item"
+      aria-current={current || undefined}
+      data-empty={count === 0 || undefined}
+      onClick={onSelect}
+      {...handlers}
+    >
+      {Animated ? <Animated size={16} animate={hover} aria-hidden="true" /> : <BaseIcon nodes={nodesOf(icon)} size={16} aria-hidden="true" />}
+      <span className="side-item__label">{label}</span>
+      <span className="side-item__count">{count}</span>
+    </button>
+  )
+}
+
+function Sidebar({
+  show,
+  category,
+  onShow,
+  onCategory,
+  onClose,
+}: {
+  show: Show
+  category: string | null
+  onShow: (s: Show) => void
+  onCategory: (c: string | null) => void
+  onClose?: () => void
+}) {
+  // the category counts follow the Show filter, so "Animated" tells you where the animated ones are
+  const counts = useMemo(() => {
+    const m = new Map<string, number>()
+    let all = 0
+    for (const i of icons) {
+      if (!matchesShow(i, show)) continue
+      all++
+      for (const c of i.categories) m.set(c, (m.get(c) ?? 0) + 1)
+    }
+    const of = (slug: string) => m.get(slug) ?? 0
+    // biggest first, like a table of contents that leads with what you're most likely after
+    const sorted = [...categories].sort((a, b) => of(b.slug) - of(a.slug) || a.title.localeCompare(b.title))
+    return { all, of, sorted }
+  }, [show])
+  const pct = (animatedCount / icons.length) * 100
+
+  return (
+    <>
+      <div className="sidebar__brand">
+        <h1 className="title-wrap">
+          <Wordmark />
+        </h1>
+        {onClose && (
+          <button type="button" className="btn btn--icon btn--ghost" onClick={onClose} aria-label="Close menu">
+            <BaseIcon nodes={nodesOf('x')} size={18} aria-hidden="true" />
+          </button>
+        )}
+        <div className="sidebar__progress">
+          <span className="nav__count">
+            <strong>{animatedCount}</strong> of {icons.length} animated
+          </span>
+          <div className="meter" aria-hidden="true">
+            <div className="meter__fill" style={{ width: `${Math.max(pct, 1)}%` }} />
+          </div>
+        </div>
+      </div>
+
+      <nav className="sidebar__scroll" aria-label="Filters">
+        <h2 className="sidebar__label">Show</h2>
+        {SHOWS.map((s) => (
+          <SideItem
+            key={s.key}
+            icon={s.icon}
+            label={s.label}
+            count={s.key === 'all' ? icons.length : s.key === 'animated' ? animatedCount : icons.length - animatedCount}
+            current={show === s.key}
+            onSelect={() => onShow(s.key)}
+          />
+        ))}
+
+        <h2 className="sidebar__label">Categories</h2>
+        <SideItem icon="layers" label="All categories" count={counts.all} current={category === null} onSelect={() => onCategory(null)} />
+        {counts.sorted.map((c) => (
+          <SideItem
+            key={c.slug}
+            icon={c.icon}
+            label={c.title}
+            count={counts.of(c.slug)}
+            current={category === c.slug}
+            onSelect={() => onCategory(c.slug)}
+          />
+        ))}
+      </nav>
+
+      <footer className="sidebar__foot">
+        Icons by <a href="https://lucide.dev">Lucide</a> (ISC, v{version})
+      </footer>
+    </>
+  )
+}
+
+/** Phones and narrow windows: the sidebar slides in over the page from the left. */
+function SidebarSheet({ onClose, ...props }: Parameters<typeof Sidebar>[0] & { onClose: () => void }) {
+  const sheet = useRef<HTMLElement>(null)
+  useEffect(() => {
+    sheet.current?.querySelector<HTMLElement>('.side-item[aria-current]')?.focus({ preventScroll: false })
+    // captured and marked handled, so the docked code drawer underneath doesn't close on the same Escape
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      onClose()
+    }
+    document.addEventListener('keydown', onKey, true)
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey, true)
+      document.body.style.overflow = overflow
+    }
+  }, [onClose])
+  return (
+    <div className="sheet">
+      <div className="sheet__backdrop" onClick={onClose} />
+      <aside ref={sheet} className="sidebar sidebar--sheet" aria-label="Filters" role="dialog" aria-modal="true">
+        <Sidebar {...props} onClose={onClose} />
+      </aside>
+    </div>
+  )
 }
 
 function PlayToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
@@ -99,25 +260,178 @@ function PlayToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => 
   )
 }
 
+type Theme = 'light' | 'dark'
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+
+/** Light or dark. Follows the system until you pick one, then remembers your pick. */
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
+  useEffect(() => {
+    const mq = window.matchMedia(DARK_QUERY)
+    const onChange = () => {
+      if (!localGet('ludicons:theme')) setTheme(mq.matches ? 'dark' : 'light')
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  const next: Theme = theme === 'dark' ? 'light' : 'dark'
+  return (
+    <button
+      type="button"
+      className="btn btn--icon theme-toggle"
+      onClick={() => {
+        setTheme(next)
+        localSet('ludicons:theme', next)
+      }}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
+    >
+      <BaseIcon className="theme-toggle__sun" nodes={nodesOf('sun')} size={18} aria-hidden="true" />
+      <BaseIcon className="theme-toggle__moon" nodes={nodesOf('moon')} size={18} aria-hidden="true" />
+    </button>
+  )
+}
+
+function localGet(key: string) {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+function localSet(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    /* private mode */
+  }
+}
+
+/**
+ * The search box. Ctrl/⌘+F, Ctrl/⌘+K and / jump to it instead of the browser's find bar, selecting
+ * what's already typed so the next keystrokes replace it. Escape clears it, then leaves it.
+ */
+function Search({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const input = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable]')
+      const combo = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'f' || e.key === 'k')
+      const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+      if (!combo && !slash) return
+      // a modal (the phone code sheet) makes the page inert; leave the browser's find alone there
+      if (document.querySelector('dialog[open]')) return
+      e.preventDefault()
+      input.current?.focus()
+      input.current?.select()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div className="search" data-filled={value ? '' : undefined} onMouseDown={(e) => {
+      // a click on the padding or the icon still lands in the box
+      if (e.target === e.currentTarget || (e.target as Element).closest('.search__icon')) {
+        e.preventDefault()
+        input.current?.focus()
+      }
+    }}>
+      <BaseIcon className="search__icon" nodes={nodesOf('search')} size={17} aria-hidden="true" />
+      <input
+        ref={input}
+        type="search"
+        placeholder={`Search ${icons.length} icons…`}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape') return
+          e.preventDefault()
+          if (value) onChange('')
+          else input.current?.blur()
+        }}
+        aria-label="Search icons"
+        aria-keyshortcuts={IS_MAC ? 'Meta+F Meta+K /' : 'Control+F Control+K /'}
+      />
+      {value ? (
+        <button
+          type="button"
+          className="search__clear"
+          onClick={() => {
+            onChange('')
+            input.current?.focus()
+          }}
+          aria-label="Clear search"
+          title="Clear (Esc)"
+        >
+          <BaseIcon nodes={nodesOf('x')} size={14} strokeWidth={2.5} aria-hidden="true" />
+        </button>
+      ) : (
+        <span className="search__keys" aria-hidden="true">
+          <kbd>{IS_MAC ? '⌘' : 'Ctrl'}</kbd>
+          <kbd>F</kbd>
+        </span>
+      )}
+    </div>
+  )
+}
+
+const readUrl = () => {
+  const p = new URLSearchParams(location.search)
+  const icon = p.get('icon')
+  const show = p.get('show')
+  const category = p.get('category')
+  return {
+    icon: icon && animatedIcons[icon] ? icon : null,
+    show: (SHOWS.some((s) => s.key === show) ? show : 'all') as Show,
+    category: category && categoryBySlug.has(category) ? category : null,
+  }
+}
+
 export function App() {
+  const initial = useMemo(readUrl, [])
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState<Filter>('all')
+  const [show, setShow] = useState<Show>(initial.show)
+  const [category, setCategory] = useState<string | null>(initial.category)
   // touch screens have no hover, so there the icons can autoplay instead
   const mobile = useMediaQuery(MOBILE_QUERY)
   const [autoplayOn, setAutoplayOn] = useState(true)
   const autoplay = mobile && autoplayOn
-  const [open, setOpen] = useState<string | null>(iconFromUrl)
+  const [open, setOpen] = useState<string | null>(initial.icon)
   const docked = useMediaQuery(DOCKED_QUERY)
+  const wide = useMediaQuery(SIDEBAR_QUERY)
+  const [sheetOpen, setSheetOpen] = useState(false)
   const deferredQuery = useDeferredValue(query)
 
-  // keep ?icon=<name> in the address bar so an open icon can be linked to
+  // keep ?show=, ?category= and ?icon= in the address bar so a view or an open icon can be linked to
   useEffect(() => {
     const url = new URL(location.href)
-    if (open) url.searchParams.set('icon', open)
-    else url.searchParams.delete('icon')
+    const set = (k: string, v: string | null) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k))
+    set('show', show === 'all' ? null : show)
+    set('category', category)
+    set('icon', open)
     history.replaceState(null, '', url)
-  }, [open])
+  }, [show, category, open])
   const close = useCallback(() => setOpen(null), [])
+  const closeSheet = useCallback(() => setSheetOpen(false), [])
+  useEffect(() => {
+    if (wide) setSheetOpen(false)
+  }, [wide])
+
+  const pick = (next: () => void) => {
+    next()
+    setSheetOpen(false)
+    window.scrollTo({ top: 0 })
+  }
+  const pickShow = (s: Show) => pick(() => setShow(s))
+  const pickCategory = (c: string | null) => pick(() => setCategory(c))
 
   // when the drawer closes, hand focus back to the card it was showing
   const lastOpen = useRef(open)
@@ -130,13 +444,13 @@ export function App() {
 
   const visible = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase()
-    return icons.filter((i) => {
-      const isAnimated = Boolean(animatedIcons[i.name])
-      if (filter === 'animated' && !isAnimated) return false
-      if (filter === 'todo' && isAnimated) return false
-      return !q || i.name.includes(q) || i.tags.some((t) => t.toLowerCase().includes(q))
-    })
-  }, [deferredQuery, filter])
+    return ordered.filter(
+      (i) =>
+        matchesShow(i, show) &&
+        (!category || i.categories.includes(category)) &&
+        (!q || i.name.includes(q) || i.tags.some((t) => t.toLowerCase().includes(q))),
+    )
+  }, [deferredQuery, show, category])
 
   const pct = (animatedCount / icons.length) * 100
 
@@ -145,75 +459,131 @@ export function App() {
   if (open) lastPicked.current = open
 
   const drawerOpen = Boolean(open && docked)
-  const cardsAutoplay = autoplay && !(open && !docked)
+  const cardsAutoplay = autoplay && !(open && !docked) && !sheetOpen
+
+  const title = category ? categoryBySlug.get(category)!.title : SHOWS.find((s) => s.key === show)!.label
+  const visibleAnimated = visible.filter(isAnimated).length
+  const q = deferredQuery.trim()
+  const summary = q
+    ? `${visible.length} matching “${q}”`
+    : show === 'animated'
+      ? `${visible.length} animated`
+      : show === 'todo'
+        ? `${visible.length} still to animate`
+        : `${visible.length} icons · ${visibleAnimated} animated`
+  const filterChip = category && show !== 'all' ? SHOWS.find((s) => s.key === show)!.label : null
+
+  const sidebarProps = { show, category, onShow: pickShow, onCategory: pickCategory }
 
   return (
     <>
-      <div className={`app${drawerOpen ? ' app--drawer' : ''}`}>
-        <header className="nav" id="top">
-          <div className="nav__brand">
-            <div className="brand__text">
-              <h1 className="title-wrap">
-                <Wordmark />
-              </h1>
-              <span className="nav__count">
-                <strong>{animatedCount}</strong> of {icons.length} animated
-              </span>
-            </div>
-            {mobile && <PlayToggle on={autoplayOn} onChange={setAutoplayOn} />}
-          </div>
+      <div className={`shell${drawerOpen ? ' shell--drawer' : ''}${wide ? ' shell--wide' : ''}`} id="top">
+        {wide && (
+          <aside className="sidebar">
+            <Sidebar {...sidebarProps} />
+          </aside>
+        )}
 
-          <div className="controls">
-            <input
-              type="search"
-              placeholder="Search icons…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-label="Search icons"
-            />
-            <div className="tabs" role="tablist">
-              {(
-                [
-                  ['all', 'All', icons.length],
-                  ['animated', 'Animated', animatedCount],
-                  ['todo', 'To do', icons.length - animatedCount],
-                ] as const
-              ).map(([key, label, count]) => (
-                <button key={key} role="tab" aria-selected={filter === key} onClick={() => setFilter(key)}>
-                  {label}
-                  <span className="tabs__count"> ({count})</span>
+        <div className="main">
+          <header className="topbar">
+            {!wide && (
+              <div className="topbar__brand">
+                <button
+                  type="button"
+                  className="btn btn--icon"
+                  onClick={() => setSheetOpen(true)}
+                  aria-label="Show filters and categories"
+                  aria-expanded={sheetOpen}
+                >
+                  <BaseIcon nodes={nodesOf('panel-left')} size={18} aria-hidden="true" />
                 </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="nav__progress" aria-hidden="true" style={{ width: `${Math.max(pct, 0.6)}%` }} />
-        </header>
-
-        <main className="grid">
-          <VirtualGrid
-            className="grid__cells"
-            items={visible}
-            getKey={(i) => i.name}
-            anchor={lastPicked.current}
-            render={(i) => (
-              <IconCard
-                name={i.name}
-                nodes={i.nodes}
-                autoplay={cardsAutoplay}
-                selected={drawerOpen && open === i.name}
-                onOpen={setOpen}
-              />
+                <h1 className="title-wrap">
+                  <Wordmark />
+                </h1>
+                <span className="nav__count">
+                  <strong>{animatedCount}</strong>/{icons.length}
+                </span>
+                {mobile && <PlayToggle on={autoplayOn} onChange={setAutoplayOn} />}
+                <ThemeToggle />
+              </div>
             )}
-          />
-          {visible.length === 0 && <p className="empty">No icons match “{deferredQuery}”.</p>}
-        </main>
+            <div className="topbar__row">
+              <Search value={query} onChange={setQuery} />
+              {wide && mobile && <PlayToggle on={autoplayOn} onChange={setAutoplayOn} />}
+              <a className="btn btn--ghost topbar__link" href="https://lucide.dev/icons/" target="_blank" rel="noreferrer">
+                lucide.dev ↗
+              </a>
+              {wide && <ThemeToggle />}
+            </div>
+            <div className="nav__progress" aria-hidden="true" style={{ width: `${Math.max(pct, 0.6)}%` }} />
+          </header>
 
-        <footer className="footer">
-          Icons by <a href="https://lucide.dev">Lucide</a> (ISC, v{version}).
-        </footer>
+          <main className="grid">
+            <div className="grid__head">
+              <h2 className="grid__title">{title}</h2>
+              {filterChip && (
+                <button type="button" className="chip" onClick={() => setShow('all')} title="Show every icon in this category">
+                  {filterChip}
+                  <BaseIcon nodes={nodesOf('x')} size={12} aria-hidden="true" />
+                </button>
+              )}
+              <span className="grid__summary">{summary}</span>
+            </div>
+
+            <VirtualGrid
+              className="grid__cells"
+              items={visible}
+              getKey={(i) => i.name}
+              anchor={lastPicked.current}
+              render={(i) => (
+                <IconCard
+                  name={i.name}
+                  nodes={i.nodes}
+                  autoplay={cardsAutoplay}
+                  selected={drawerOpen && open === i.name}
+                  onOpen={setOpen}
+                />
+              )}
+            />
+            {visible.length === 0 && (
+              <div className="empty">
+                <BaseIcon nodes={nodesOf('search-x')} size={32} aria-hidden="true" />
+                <p className="empty__title">No icons found</p>
+                <p className="empty__text">
+                  {q
+                    ? `Nothing ${category ? `in ${title} ` : ''}matches “${q}”. Try a different or simpler keyword.`
+                    : `Nothing ${show === 'animated' ? 'animated' : 'left to animate'} in ${title} yet.`}
+                </p>
+                <div className="empty__actions">
+                  {category && (
+                    <button type="button" className="btn" onClick={() => setCategory(null)}>
+                      Search all categories
+                    </button>
+                  )}
+                  {show !== 'all' && (
+                    <button type="button" className="btn" onClick={() => setShow('all')}>
+                      Include all icons
+                    </button>
+                  )}
+                  {q && (
+                    <button type="button" className="btn btn--ghost" onClick={() => setQuery('')}>
+                      Clear search
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+          </main>
+
+          {!wide && (
+            <footer className="footer">
+              Icons by <a href="https://lucide.dev">Lucide</a> (ISC, v{version}).
+            </footer>
+          )}
+        </div>
       </div>
 
+      {sheetOpen && !wide && <SidebarSheet {...sidebarProps} onClose={closeSheet} />}
       {open && (docked ? <IconDrawer name={open} onClose={close} /> : <IconDialog key={open} name={open} onClose={close} />)}
     </>
   )

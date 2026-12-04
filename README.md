@@ -62,9 +62,9 @@ with a one-line description of each animation, is logged in [TRACKING.md](TRACKI
 ## ⚡ Quick start
 
 1. Get the icon you want, any of these ways:
-   - **From the gallery**: click an animated icon to open its code. Copy or download it as **TSX**, **JSX**
-     (types stripped) or a plain **SVG** that animates on hover without React. The small copy button on each
-     card copies the TSX in one click.
+   - **From the gallery**: click an animated icon to open its code. Pick a color and stretch or shorten its
+     duration, then copy or download it as **TSX**, **JSX** (types stripped) or a plain **SVG** that animates
+     on hover without React. Hovering a card shows one-click buttons for the TSX and the shadcn command.
    - **With the shadcn CLI**: every icon is a registry item at `/r/<name>.json` on the gallery site, so
      `npx shadcn@latest add "<gallery-url>/r/alarm-clock.json"` adds it to `components/ui`.
    - **From the repo**: take the file from [`src/icons/animated/`](src/icons/animated) and drop it into your project.
@@ -126,8 +126,9 @@ clashing.
 
 ## 🖼️ The gallery
 
-The repo includes a website to browse every icon: a searchable grid of all 2,177 Lucide icons, with
-**All / Animated / To do** tabs. Animated cards get a rainbow border and play on hover.
+The repo includes a website to browse every icon: a grid of all 2,177 Lucide icons with a sidebar to
+show **All / Animated / To do** and to narrow down by Lucide's categories, biggest first. Ctrl/⌘+F jumps
+to the search box. Animated cards get a rainbow border and play on hover.
 
 ```bash
 bun install

@@ -7,18 +7,28 @@ const finiteAnimations = (el: Element | null) =>
     (a) => a.effect?.getComputedTiming().iterations !== Infinity,
   )
 
+/** Plays every finite animation under `el` at `rate` (2 = twice as fast). */
+export function setPlaybackRate(el: Element | null, rate: number) {
+  for (const a of finiteAnimations(el)) if (a.playbackRate !== rate) a.playbackRate = rate
+}
+
 /**
  * Loops an icon's entry animation while `active`: play, wait for it to end, rest REST_MS, play again.
  * Turning it off never cuts a play short; the current one finishes first. Infinite animations
- * (like the rainbow border) are ignored.
+ * (like the rainbow border) are ignored. `rate` speeds every play up or slows it down.
  */
-export function useAnimationLoop<T extends HTMLElement>(active: boolean) {
+export function useAnimationLoop<T extends HTMLElement>(active: boolean, rate = 1) {
   const ref = useRef<T>(null)
   const [on, setOn] = useState(false)
   const activeRef = useRef(active)
+  const rateRef = useRef(rate)
   const mounted = useRef(false)
   const looping = useRef(false)
   activeRef.current = active
+  rateRef.current = rate
+
+  // a new rate applies to the play in progress too
+  useEffect(() => setPlaybackRate(ref.current, rate), [rate])
 
   useEffect(() => {
     mounted.current = true
@@ -34,6 +44,7 @@ export function useAnimationLoop<T extends HTMLElement>(active: boolean) {
         setOn(true)
         // two frames: React commits the class, then the browser creates the CSS animations
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+        setPlaybackRate(ref.current, rateRef.current)
         await Promise.all(finiteAnimations(ref.current).map((a) => a.finished.catch(() => undefined)))
         setOn(false)
         if (!keepGoing()) break

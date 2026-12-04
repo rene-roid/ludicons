@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { BaseIcon } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
 import { nodesOf } from './data'
-import { useAnimationLoop } from './hooks'
+import { setPlaybackRate, useAnimationLoop } from './hooks'
 import { highlight } from './highlight'
-import { componentName, loadSource, svgMarkup } from './source'
+import { componentName, loadSource, scaleDurations, svgMarkup } from './source'
 
 type Tab = 'tsx' | 'jsx' | 'svg' | 'shadcn'
 type Runner = 'npx' | 'pnpm' | 'bun' | 'yarn'
@@ -22,8 +22,16 @@ const RUNNERS: Record<Runner, string> = {
   yarn: 'yarn dlx shadcn@latest add',
 }
 
+/** The swatches: the site's rainbow. `null` keeps currentColor, so the icon follows the text around it. */
+const PALETTE = ['#ff3b3b', '#ff9f1c', '#3ddc84', '#2ec4f1', '#6c5ce7', '#e056fd']
+const DURATION = { min: 0.5, max: 2, step: 0.05 }
+
+/** The `npx shadcn add …` line for an icon, with the package runner picked last in the code panel. */
+export const shadcnCommand = (name: string) =>
+  `${RUNNERS[oneOf(localGet('ludicons:runner'), Object.keys(RUNNERS) as Runner[], 'npx')]} "${location.origin}/r/${name}.json"`
+
 const TAB_NOTE: Record<Tab, string> = {
-  tsx: 'One self-contained file. Drop it into your project, no dependencies besides React.',
+  tsx: '',
   jsx: 'The same component with the TypeScript types stripped.',
   svg: 'Paste it inline in any HTML page. It still animates on hover, no React needed.',
   shadcn: 'Adds the icon to components/ui with the shadcn CLI.',
@@ -34,11 +42,13 @@ export function CopyButton({
   label = 'Copy',
   className = '',
   iconOnly = false,
+  icon = 'copy',
 }: {
   getText: () => string | Promise<string>
   label?: string
   className?: string
   iconOnly?: boolean
+  icon?: string
 }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -76,7 +86,7 @@ export function CopyButton({
       aria-label={iconOnly ? text : undefined}
       title={iconOnly ? label : undefined}
     >
-      <BaseIcon nodes={nodesOf(state === 'copied' ? 'check' : 'copy')} size={15} aria-hidden="true" />
+      <BaseIcon nodes={nodesOf(state === 'copied' ? 'check' : icon)} size={15} aria-hidden="true" />
       {!iconOnly && <span>{text}</span>}
       {iconOnly && (
         <span className="sr-only" aria-live="polite">
@@ -124,22 +134,134 @@ function Segmented<T extends string>({
   )
 }
 
-const usageFor = (name: string, tab: Tab) => {
+const usageFor = (name: string, tab: Tab, color: string | null) => {
   const Comp = componentName(name)
   const from = tab === 'shadcn' ? `@/components/ui/${name}` : `./${name}`
   if (tab === 'svg')
     return `<!-- hover the svg to play it; add class="la-on" to play it from script -->
 <button class="snooze">
-  <svg class="la-${name}" …>…</svg>
+  <svg class="la-${name}"${color ? ` color="${color}"` : ''} …>…</svg>
   Snooze
 </button>`
+  const colorProp = color ? ` color="${color}"` : ''
   return `import { ${Comp} } from '${from}'
 
 // plays on hover
-<${Comp} size={24} />
+<${Comp} size={24}${colorProp} />
 
 // or play it while a parent is hovered
-<${Comp} animate={hovered} size={24} strokeWidth={1.5} />`
+<${Comp} animate={hovered} size={24} strokeWidth={1.5}${colorProp} />`
+}
+
+/** Color and duration for the preview and the code, kept across icons and visits. */
+function useCustomize() {
+  const [color, setColorState] = useState<string | null>(() => {
+    const c = localGet('ludicons:color')
+    return c && /^#[0-9a-f]{6}$/i.test(c) ? c : null
+  })
+  const [duration, setDurationState] = useState(() => {
+    const d = Number(localGet('ludicons:duration'))
+    return d >= DURATION.min && d <= DURATION.max ? d : 1
+  })
+  const setColor = (c: string | null) => {
+    setColorState(c)
+    localSet('ludicons:color', c ?? '')
+  }
+  const setDuration = (d: number) => {
+    setDurationState(d)
+    localSet('ludicons:duration', String(d))
+  }
+  return { color, setColor, duration, setDuration }
+}
+
+function Customize({
+  color,
+  setColor,
+  duration,
+  setDuration,
+}: ReturnType<typeof useCustomize>) {
+  const custom = color !== null && !PALETTE.includes(color)
+  const changed = color !== null || duration !== 1
+  return (
+    <div className="custom">
+      <div className="custom__row">
+        <span className="custom__label" id="custom-color">
+          Color
+        </span>
+        <div className="swatches" role="radiogroup" aria-labelledby="custom-color">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={color === null}
+            className="swatch swatch--auto"
+            onClick={() => setColor(null)}
+            title="Text color (currentColor)"
+            aria-label="Text color"
+          />
+          {PALETTE.map((c) => (
+            <button
+              key={c}
+              type="button"
+              role="radio"
+              aria-checked={color === c}
+              className="swatch"
+              style={{ '--swatch': c } as CSSProperties}
+              onClick={() => setColor(c)}
+              title={c}
+              aria-label={c}
+            />
+          ))}
+          <label
+            className="swatch swatch--custom"
+            title="Pick any color"
+            data-checked={custom || undefined}
+            style={custom ? ({ '--swatch': color } as CSSProperties) : undefined}
+          >
+            <input
+              type="color"
+              value={color ?? '#6d4aff'}
+              onChange={(e) => setColor(e.target.value)}
+              aria-label="Custom color"
+            />
+            {!custom && <BaseIcon nodes={nodesOf('plus')} size={12} strokeWidth={2.5} aria-hidden="true" />}
+          </label>
+        </div>
+      </div>
+
+      <div className="custom__row">
+        <label className="custom__label" htmlFor="custom-duration">
+          Duration
+        </label>
+        <input
+          id="custom-duration"
+          className="custom__range"
+          type="range"
+          min={DURATION.min}
+          max={DURATION.max}
+          step={DURATION.step}
+          value={duration}
+          onChange={(e) => setDuration(Number(e.target.value))}
+          style={{ '--fill': `${((duration - DURATION.min) / (DURATION.max - DURATION.min)) * 100}%` } as CSSProperties}
+        />
+        <output className="custom__value" htmlFor="custom-duration">
+          {duration.toFixed(2)}×
+        </output>
+      </div>
+
+      <button
+        type="button"
+        className="btn btn--ghost custom__reset"
+        onClick={() => {
+          setColor(null)
+          setDuration(1)
+        }}
+        disabled={!changed}
+      >
+        <BaseIcon nodes={nodesOf('rotate-ccw')} size={14} aria-hidden="true" />
+        Reset
+      </button>
+    </div>
+  )
 }
 
 /** The icon's header, live preview and code. Shared by the mobile dialog and the desktop drawer. */
@@ -149,7 +271,9 @@ function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
   const [runner, setRunner] = useState<Runner>(() => oneOf(localGet('ludicons:runner'), Object.keys(RUNNERS) as Runner[], 'npx'))
   const [source, setSource] = useState<{ tsx?: string; jsx?: string; svg?: string }>({})
   const Animated = animatedIcons[name]
-  const { ref: preview, animate } = useAnimationLoop<HTMLDivElement>(true)
+  const customize = useCustomize()
+  const { color, duration } = customize
+  const { ref: preview, animate } = useAnimationLoop<HTMLDivElement>(true, 1 / duration)
 
   useEffect(() => {
     let live = true
@@ -171,7 +295,9 @@ function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
   }
 
   const command = `${RUNNERS[runner]} "${location.origin}/r/${name}.json"`
-  const code = tab === 'shadcn' ? command : (source[tab] ?? null)
+  const svg = source.svg && (color ? source.svg.replace(/^<svg/, `<svg color="${color}"`) : source.svg)
+  const raw = tab === 'shadcn' ? command : tab === 'svg' ? svg : source[tab]
+  const code = raw === undefined ? null : tab === 'shadcn' ? raw : scaleDurations(raw, duration)
   const file =
     tab === 'tsx' ? `${name}.tsx` : tab === 'jsx' ? `${name}.jsx` : tab === 'svg' ? `${name}.svg` : null
 
@@ -199,11 +325,20 @@ function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
       </header>
 
       <div className="panel__body">
-        <div className="panel__preview" ref={preview}>
-          {Animated && <Animated size={96} strokeWidth={1.75} animate={animate} />}
-          <div className="panel__sizes" aria-hidden="true">
-            {[16, 24, 32].map((s) => Animated && <Animated key={s} size={s} animate={animate} />)}
+        <div className="panel__stage">
+          <div
+            className="panel__preview"
+            ref={preview}
+            style={color ? { color } : undefined}
+            // hovering starts the animation outside the loop, so it needs the rate too
+            onPointerEnter={() => requestAnimationFrame(() => setPlaybackRate(preview.current, 1 / duration))}
+          >
+            {Animated && <Animated size={96} strokeWidth={1.75} animate={animate} />}
+            <div className="panel__sizes" aria-hidden="true">
+              {[16, 24, 32].map((s) => Animated && <Animated key={s} size={s} animate={animate} />)}
+            </div>
           </div>
+          <Customize {...customize} />
         </div>
 
         <div className="panel__code">
@@ -225,7 +360,19 @@ function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
             </div>
           </div>
 
-          <p className="panel__note">{TAB_NOTE[tab]}</p>
+          {(TAB_NOTE[tab] || duration !== 1) && (
+            <p className="panel__note">
+              {[
+                TAB_NOTE[tab],
+                duration !== 1 &&
+                  (tab === 'shadcn'
+                    ? 'It installs the original timing; copy the TSX for the one you picked.'
+                    : `Timing stretched ${duration.toFixed(2)}×.`),
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            </p>
+          )}
 
           {tab === 'shadcn' && (
             <Segmented
@@ -239,7 +386,7 @@ function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
           <Code code={code} lang={tab} />
 
           <h3 className="panel__sub">Usage</h3>
-          <Code code={usageFor(name, tab)} lang={tab === 'svg' ? 'html' : 'tsx'} />
+          <Code code={usageFor(name, tab, color)} lang={tab === 'svg' ? 'html' : 'tsx'} />
         </div>
       </div>
 

@@ -32,3 +32,13 @@ export function svgMarkup(svg: SVGSVGElement) {
   }
   return print(svg, '')
 }
+
+const formatSeconds = (n: number) => String(Math.round(n * 1000) / 1000).replace(/^0\./, '.')
+
+/** Stretches every animation duration and delay in an icon's CSS by `factor` (2 = twice as long). */
+export const scaleDurations = (code: string, factor: number) =>
+  factor === 1
+    ? code
+    : code.replace(/(animation(?:-duration|-delay)?\s*:)([^;}\n]*)/g, (_, prop: string, value: string) =>
+        prop + value.replace(/(?<![\w.-])(\d*\.?\d+)(ms|s)\b/g, (_, n: string, unit: string) => formatSeconds(Number(n) * factor) + unit),
+      )
