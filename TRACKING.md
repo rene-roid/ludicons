@@ -332,7 +332,7 @@ alphabetical order lucide.dev/icons lists them.
 | 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
 | 233 | `book-plus` | `book-plus.tsx` | a book added: thumped down like book; the plus spins away while it is lifted and spins back in after the thud | ✅ done |
 
-## Batch 14 — up to `bot-plus` (252 / 2177; `book-user` dropped for now, needs human input)
+## Batch 14 — up to `bot-plus` (250 / 2177; `book-user`, `bookmark-minus` and `bookmark-x` dropped for now, need human input)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -344,10 +344,8 @@ alphabetical order lucide.dev/icons lists them.
 | 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it hangs in the air, then slashed back on with two fast overlapping strokes right after the thud, the blow knocking the book back on its base | ✅ done |
 | 241 | `bookmark` | `bookmark.tsx` | dropped down: the ribbon is drawn up into a short tab under its top edge, drops to full length and snaps taut, and the jolt swings its forked tail out once before it eases straight back | ✅ done |
 | 242 | `bookmark-check` | `bookmark-check.tsx` | saved: dropped like bookmark, the check riding along on the ribbon; once it has dropped the check is ticked again: its long stroke pulls back to the short leg and flicks out | ✅ done |
-| 243 | `bookmark-minus` | `bookmark-minus.tsx` | fewer: dropped like bookmark, the minus riding along on the ribbon; once it has dropped the minus is struck through again, pulled back to a stub at its left end and drawn across | ✅ done |
 | 244 | `bookmark-off` | `bookmark-off.tsx` | no more bookmarks: the slash pulls back and the cut ribbon heals; it is drawn up and dropped, but as its tail starts to swing out the slash slices back down, snapping it straight and dead, and the whole sign is knocked down, held a beat, and eases back | ✅ done |
 | 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark, the plus riding along on the ribbon; once it has dropped the plus pops, swelling big and easing back | ✅ done |
-| 246 | `bookmark-x` | `bookmark-x.tsx` | unsaved: dropped like bookmark, the X riding along on the ribbon; once it has dropped it is crossed out again, its second stroke pulled back to a stub and slashed down across | ✅ done |
 | 247 | `boom-box` | `boom-box.tsx` | bass drop: the middle button is pushed down flush, then on two bass beats both speaker cones punch out and kick the whole box up off the floor; it comes down with a thud and eases to rest | ✅ done |
 | 248 | `bot` | `bot.tsx` | curious robot: it leans the other way, then cocks its head to one side with a servo jerk, the bent antenna whipping after it; it blinks twice, slowly, and straightens up, the antenna lagging again | ✅ done |
 | 249 | `bot-check` | `bot-check.tsx` | verified: cocks its head like bot; the check is wiped off as it leans away (the head closes up whole meanwhile) and ticked again once it has straightened | ✅ done |
