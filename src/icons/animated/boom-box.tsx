@@ -12,9 +12,9 @@ export interface BoomBoxIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 const css = `
 .la-boom-box__box { transform-box: view-box; transform-origin: 12px 21px; }
 .la-boom-box__cone { transform-box: fill-box; transform-origin: center; }
-.la-boom-box:hover .la-boom-box__play, .la-boom-box.la-on .la-boom-box__play { animation: la-boom-box-press 1.1s both; }
-.la-boom-box:hover .la-boom-box__box, .la-boom-box.la-on .la-boom-box__box { animation: la-boom-box-hop 1.1s both; }
-.la-boom-box:hover .la-boom-box__cone, .la-boom-box.la-on .la-boom-box__cone { animation: la-boom-box-punch 1.1s both; }
+.la-boom-box:hover .la-boom-box__play, .la-boom-box.la-on .la-boom-box__play { animation: la-boom-box-press .95s both; }
+.la-boom-box:hover .la-boom-box__box, .la-boom-box.la-on .la-boom-box__box { animation: la-boom-box-hop .95s both; }
+.la-boom-box:hover .la-boom-box__cone, .la-boom-box.la-on .la-boom-box__cone { animation: la-boom-box-punch .95s both; }
 @keyframes la-boom-box-press {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   6%, 12% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.85; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -22,17 +22,17 @@ const css = `
 }
 @keyframes la-boom-box-punch {
   0%, 13% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18% { transform: scale(1.26); stroke-width: 1.59px; animation-timing-function: ease-in-out; }
-  31%, 40% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: scale(1.26); stroke-width: 1.59px; animation-timing-function: ease-in-out; }
-  58%, 100% { transform: none; stroke-width: 2px; }
+  19% { transform: scale(1.26); stroke-width: 1.59px; animation-timing-function: ease-in-out; }
+  33%, 46% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52% { transform: scale(1.26); stroke-width: 1.59px; animation-timing-function: ease-in-out; }
+  66%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-boom-box-hop {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  30%, 41% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  57%, 100% { transform: none; }
+  24% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32%, 47% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  65%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-boom-box .la-boom-box__play, .la-boom-box .la-boom-box__box, .la-boom-box .la-boom-box__cone { animation: none !important; } }
 `
