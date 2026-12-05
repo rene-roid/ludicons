@@ -343,6 +343,12 @@ alphabetical order lucide.dev/icons lists them.
 | 238 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the chevrons climb like an escalator twice: the top one rises out through the gap in the cover and shrinks away, the lower one steps up and a fresh one grows out of the shaft | ✅ done |
 | 239 | `book-user` | `book-user.tsx` | thumped down like book; the little person on the cover cowers while it is hoisted and pops its head back up after the thud | ✅ done |
 | 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it is lifted, then slashed back on stroke by stroke, the book knocked over on its base by each slash | ✅ done |
+| 241 | `bookmark` | `bookmark.tsx` | dropped down: the ribbon is drawn up into a short tab under its top edge, hangs a beat, drops to full length and snaps taut, and the jolt swings its forked tail out once | ✅ done |
+| 242 | `bookmark-check` | `bookmark-check.tsx` | saved: dropped like bookmark; the check is wiped off as the ribbon is drawn up and ticked again with a pop once it has dropped | ✅ done |
+| 243 | `bookmark-minus` | `bookmark-minus.tsx` | removed: dropped like bookmark; the minus is pulled in to nothing as the ribbon is drawn up and struck back across from its middle once it has dropped | ✅ done |
+| 244 | `bookmark-off` | `bookmark-off.tsx` | no more bookmarks: the slash pulls back and the cut ribbon heals; it is drawn up and dropped, but the slash slices back down the instant it snaps taut: no swing, the whole sign is held squashed under the blow, shivering, then lets go | ✅ done |
+| 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark; the plus spins away as the ribbon is drawn up and spins back in once it has dropped | ✅ done |
+| 246 | `bookmark-x` | `bookmark-x.tsx` | unsaved: dropped like bookmark; the X is wiped off as the ribbon is drawn up and crossed out again once it has dropped, one slash and then the other | ✅ done |
 
 ## Conventions for an animated icon file
 
