@@ -350,6 +350,12 @@ alphabetical order lucide.dev/icons lists them.
 | 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark; the plus spins away as the ribbon is drawn up and spins back in once it has dropped | ✅ done |
 | 246 | `bookmark-x` | `bookmark-x.tsx` | unsaved: dropped like bookmark; the X is wiped off as the ribbon is drawn up and crossed out again once it has dropped, one slash and then the other | ✅ done |
 | 247 | `boom-box` | `boom-box.tsx` | bass drop: the middle button is pressed, then on two bass beats both speaker cones punch out and kick the whole box up off the floor; it lands with a squash and eases to rest | ✅ done |
+| 248 | `bot` | `bot.tsx` | curious robot: it leans the other way, then cocks its head to one side with a servo jerk, the bent antenna whipping after it; it blinks twice and straightens up, the antenna lagging again | ✅ done |
+| 249 | `bot-check` | `bot-check.tsx` | verified: cocks its head like bot; the check is wiped off as it leans away (the head closes up whole meanwhile) and ticked again with a pop once it has straightened | ✅ done |
+| 250 | `bot-message-square` | `bot-message-square.tsx` | chatbot: cocks its head like bot, then talks: the speech bubble bobs up off its tail three times, like syllables | ✅ done |
+| 251 | `bot-minus` | `bot-minus.tsx` | removed: cocks its head like bot; the minus is pulled in to nothing as it leans away (the head closes up whole meanwhile) and struck back across once it has straightened | ✅ done |
+| 252 | `bot-off` | `bot-off.tsx` | shut down: the slash pulls back and the cuts heal (antenna, corner, right eye); the robot leans away to cock its head, but the slash slices back down as it swings through upright and it stops dead: its eye squeezes shut and the whole sign is held squashed, shivering, before it lets go | ✅ done |
+| 253 | `bot-plus` | `bot-plus.tsx` | added: cocks its head like bot; the plus spins away as it leans away (the head closes up whole meanwhile) and spins back in once it has straightened | ✅ done |
 
 ## Conventions for an animated icon file
 
