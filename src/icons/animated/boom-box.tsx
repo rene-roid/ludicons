@@ -6,7 +6,7 @@ export interface BoomBoxIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Bass drop: the middle button is pressed and the music hits. On each of two bass beats both speaker cones
+// Bass drop: the middle button is pushed down flush onto the box and the music hits. On each of two bass beats both speaker cones
 // punch out (stroke-width kept at 2) and kick the whole box up off the floor; it comes down with a thud just
 // past the floor and eases back to rest.
 const css = `
@@ -16,9 +16,9 @@ const css = `
 .la-boom-box:hover .la-boom-box__box, .la-boom-box.la-on .la-boom-box__box { animation: la-boom-box-hop 1.1s both; }
 .la-boom-box:hover .la-boom-box__cone, .la-boom-box.la-on .la-boom-box__cone { animation: la-boom-box-punch 1.1s both; }
 @keyframes la-boom-box-press {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  7%, 16% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24%, 100% { transform: none; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  7%, 16% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.85; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-boom-box-punch {
   0%, 20% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -58,7 +58,7 @@ export function BoomBoxIcon({ size = 24, animate, className, ...props }: BoomBox
       <g className="la-boom-box__box">
         <path d="M4 9V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
         <path d="M8 8v1" />
-        <path className="la-boom-box__play" d="M12 8v1" />
+        <path className="la-boom-box__play" pathLength={1} d="M12 8v1" />
         <path d="M16 8v1" />
         <rect width="20" height="12" x="2" y="9" rx="2" />
         <circle className="la-boom-box__cone" cx="8" cy="15" r="2" />

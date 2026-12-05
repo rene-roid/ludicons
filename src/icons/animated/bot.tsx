@@ -29,7 +29,7 @@ const css = `
   38% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
   47% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
   56% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  69% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
+  69% { transform: rotate(-11deg); animation-timing-function: ease-in-out; }
   80% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   92%, 100% { transform: none; }
 }

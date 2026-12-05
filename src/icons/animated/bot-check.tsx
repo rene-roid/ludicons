@@ -35,7 +35,7 @@ const css = `
   33.04% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
   40.87% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
   48.7% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  60% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
+  60% { transform: rotate(-11deg); animation-timing-function: ease-in-out; }
   69.57% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   80%, 100% { transform: none; }
 }

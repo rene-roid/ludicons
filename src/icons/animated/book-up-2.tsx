@@ -10,13 +10,12 @@ export interface BookUp2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // moment, and drops flat with a thud. While it is up it shrinks a little (stroke-width kept at 2), so the
 // raised corner stays in the frame.
 // Sent up and out: after the thud the arrow crouches and punches upward; the lower chevron rams up into the top
-// slot and knocks the top chevron clean out through the gap in the cover: it flies off upward out of the frame
-// (overflow visible) and fades away, gone. A fresh chevron (__fx) grows out of the shaft into the lower slot,
+// slot and knocks the top chevron clean out through the gap in the cover: it shoots off upward into the
+// distance, shrinking to its tip and gone. A fresh chevron (__fx) grows out of the shaft into the lower slot,
 // and once everything is still the parts step back to the identical rest image.
 const css = `
-.la-book-up-2 { overflow: visible; }
 .la-book-up-2__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-up-2__hi { transform-box: view-box; transform-origin: 12px 3.5px; }
+.la-book-up-2__hi { transform-box: view-box; transform-origin: 12px 1px; }
 .la-book-up-2__fx-new { transform-box: view-box; transform-origin: 12px 7px; opacity: 0; }
 .la-book-up-2:hover .la-book-up-2__body, .la-book-up-2.la-on .la-book-up-2__body { animation: la-book-up-2-tip 1.1s both; }
 .la-book-up-2:hover .la-book-up-2__shaft, .la-book-up-2.la-on .la-book-up-2__shaft { animation: la-book-up-2-punch 1.1s both; }
@@ -42,10 +41,9 @@ const css = `
   92%, 100% { transform: none; }
 }
 @keyframes la-book-up-2-away {
-  0%, 53% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  62% { transform: translateY(-5px) scale(.85); opacity: 1; animation-timing-function: linear; }
-  70% { transform: translateY(-7px) scale(.7); opacity: 0; animation-timing-function: steps(1, end); }
-  92%, 100% { transform: none; opacity: 1; }
+  0%, 53% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  66%, 91.9% { transform: scale(0); animation-timing-function: steps(1, end); }
+  92%, 100% { transform: none; }
 }
 @keyframes la-book-up-2-grow {
   0%, 55% { transform: scale(0); opacity: 0; animation-timing-function: steps(1, end); }

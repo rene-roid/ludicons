@@ -9,7 +9,7 @@ export interface BotPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // Curious robot (shared by the bots): it leans the other way, then cocks its head to one side with a servo jerk
 // about the middle of its face, the bent antenna whipping after it on its own pivot; it blinks twice (the eye
 // slits squeeze into flat dashes) and straightens up, the antenna lagging again.
-// Added: once the robot has straightened up, the plus pops, swelling big (line weight held at 2) and easing back.
+// Added: as the robot straightens up, the plus pops, swelling big (line weight held at 2) and easing back.
 const css = `
 .la-bot-plus__head { transform-box: view-box; transform-origin: 12px 14px; }
 .la-bot-plus__antenna { transform-box: view-box; transform-origin: 12px 8px; }
@@ -32,7 +32,7 @@ const css = `
   38% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
   47% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
   56% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  69% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
+  69% { transform: rotate(-11deg); animation-timing-function: ease-in-out; }
   80% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   92%, 100% { transform: none; }
 }
@@ -44,9 +44,9 @@ const css = `
   56%, 100% { transform: none; }
 }
 @keyframes la-bot-plus-pop {
-  0%, 64% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72% { transform: scale(1.25); stroke-width: 1.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90%, 100% { transform: none; stroke-width: 2px; }
+  0%, 54% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64%, 67% { transform: scale(1.35); stroke-width: 1.48px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85%, 100% { transform: none; stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bot-plus .la-bot-plus__head, .la-bot-plus .la-bot-plus__antenna, .la-bot-plus .la-bot-plus__eye, .la-bot-plus .la-bot-plus__plus { animation: none !important; } }
 `

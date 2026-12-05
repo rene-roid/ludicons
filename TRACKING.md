@@ -340,7 +340,7 @@ alphabetical order lucide.dev/icons lists them.
 | 235 | `book-text` | `book-text.tsx` | titled: thumped down like book; the two title lines are rubbed out while it hangs in the air and written in again right after the thud, top line first | ✅ done |
 | 236 | `book-type` | `book-type.tsx` | letterpress: thumped down like book, then the T is lifted off the cover like metal type (keeping its line weight) and slammed back in, hard | ✅ done |
 | 237 | `book-up` | `book-up.tsx` | uploaded: thumped down like book, then the arrow crouches and shoots straight up, out of the book behind the cover's top edge, and a fresh arrow rises up out of the pages into its place | ✅ done |
-| 238 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the arrow crouches and punches up; the lower chevron rams into the top slot and knocks the top chevron out through the gap in the cover, off and away out of the frame, while a fresh chevron grows out of the shaft | ✅ done |
+| 238 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the arrow crouches and punches up; the lower chevron rams into the top slot and knocks the top chevron out through the gap in the cover, shooting off into the distance (shrinking to its tip), while a fresh chevron grows out of the shaft | ✅ done |
 | 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it hangs in the air, then slashed back on with two fast overlapping strokes right after the thud, the blow knocking the book back on its base | ✅ done |
 | 241 | `bookmark` | `bookmark.tsx` | dropped down: the ribbon is drawn up into a short tab under its top edge, drops to full length and snaps taut, and the jolt swings its forked tail out once before it eases straight back | ✅ done |
 | 242 | `bookmark-check` | `bookmark-check.tsx` | saved: dropped like bookmark, the check riding along on the ribbon; once it has dropped the check is ticked again: its long stroke pulls back to the short leg and flicks out | ✅ done |
@@ -348,13 +348,13 @@ alphabetical order lucide.dev/icons lists them.
 | 244 | `bookmark-off` | `bookmark-off.tsx` | no more bookmarks: the slash pulls back and the cut ribbon heals; it is drawn up and dropped, but as its tail starts to swing out the slash slices back down, snapping it straight and dead, and the whole sign is knocked down, held a beat, and eases back | ✅ done |
 | 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark, the plus riding along on the ribbon; once it has dropped the plus pops, swelling big and easing back | ✅ done |
 | 246 | `bookmark-x` | `bookmark-x.tsx` | unsaved: dropped like bookmark, the X riding along on the ribbon; once it has dropped it is crossed out again, its second stroke pulled back to a stub and slashed down across | ✅ done |
-| 247 | `boom-box` | `boom-box.tsx` | bass drop: the middle button is pressed in, then on two bass beats both speaker cones punch out and kick the whole box up off the floor; it comes down with a thud and eases to rest | ✅ done |
+| 247 | `boom-box` | `boom-box.tsx` | bass drop: the middle button is pushed down flush, then on two bass beats both speaker cones punch out and kick the whole box up off the floor; it comes down with a thud and eases to rest | ✅ done |
 | 248 | `bot` | `bot.tsx` | curious robot: it leans the other way, then cocks its head to one side with a servo jerk, the bent antenna whipping after it; it blinks twice, slowly, and straightens up, the antenna lagging again | ✅ done |
 | 249 | `bot-check` | `bot-check.tsx` | verified: cocks its head like bot; the check is wiped off as it leans away (the head closes up whole meanwhile) and ticked again once it has straightened | ✅ done |
 | 250 | `bot-message-square` | `bot-message-square.tsx` | chatbot: the robot whose head is a speech bubble cocks its head like bot, its antenna whipping, and blinks | ✅ done |
-| 251 | `bot-minus` | `bot-minus.tsx` | removed: cocks its head like bot; once it has straightened, the minus is struck again, pulled back to a stub at its left end and drawn across | ✅ done |
+| 251 | `bot-minus` | `bot-minus.tsx` | removed: cocks its head like bot; as it straightens up, the minus is struck again, pulled back to a stub at its left end and drawn across | ✅ done |
 | 252 | `bot-off` | `bot-off.tsx` | shut down: the slash pulls back and the cuts heal (antenna, corner, right eye); the robot leans away to cock its head, but the slash slices back down as it swings through upright and it stops dead: its eye squeezes shut and the whole sign is held squashed, shivering, before it lets go | ✅ done |
-| 253 | `bot-plus` | `bot-plus.tsx` | added: cocks its head like bot; once it has straightened, the plus pops, swelling big and easing back | ✅ done |
+| 253 | `bot-plus` | `bot-plus.tsx` | added: cocks its head like bot; as it straightens up, the plus pops, swelling big and easing back | ✅ done |
 
 ## Conventions for an animated icon file
 

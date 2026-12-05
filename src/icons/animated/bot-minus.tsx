@@ -9,7 +9,7 @@ export interface BotMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // Curious robot (shared by the bots): it leans the other way, then cocks its head to one side with a servo jerk
 // about the middle of its face, the bent antenna whipping after it on its own pivot; it blinks twice (the eye
 // slits squeeze into flat dashes) and straightens up, the antenna lagging again.
-// Removed: once the robot has straightened up, the minus is struck again: pulled back to a stub at its left end
+// Removed: as the robot straightens up, the minus is struck again: pulled back to a stub at its left end
 // and drawn across to the right.
 const css = `
 .la-bot-minus__head { transform-box: view-box; transform-origin: 12px 14px; }
@@ -32,7 +32,7 @@ const css = `
   38% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
   47% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
   56% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  69% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
+  69% { transform: rotate(-11deg); animation-timing-function: ease-in-out; }
   80% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   92%, 100% { transform: none; }
 }
@@ -44,9 +44,9 @@ const css = `
   56%, 100% { transform: none; }
 }
 @keyframes la-bot-minus-strike {
-  0%, 64% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
-  72%, 75% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.72; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  85%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  60%, 66% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bot-minus .la-bot-minus__head, .la-bot-minus .la-bot-minus__antenna, .la-bot-minus .la-bot-minus__eye, .la-bot-minus .la-bot-minus__minus { animation: none !important; } }
 `
