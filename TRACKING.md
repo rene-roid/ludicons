@@ -332,6 +332,18 @@ alphabetical order lucide.dev/icons lists them.
 | 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
 | 233 | `book-plus` | `book-plus.tsx` | a book added: thumped down like book; the plus spins away while it is lifted and spins back in after the thud | ✅ done |
 
+## Batch 14 — up to `bot-plus` (253 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 234 | `book-search` | `book-search.tsx` | looked up: thumped down like book, then the magnifying glass is picked up off its corner, held closer (it grows) and swept over the cover, and set back down | ✅ done |
+| 235 | `book-text` | `book-text.tsx` | titled: thumped down like book; the two title lines are rubbed out while it is lifted and written in again after the thud, top line first | ✅ done |
+| 236 | `book-type` | `book-type.tsx` | letterpress: thumped down like book, then the T is lifted off the cover like metal type and pressed back in hard, the book giving under the press | ✅ done |
+| 237 | `book-up` | `book-up.tsx` | uploading: thumped down like book, then the arrow crouches and shoots upward, twice | ✅ done |
+| 238 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the chevrons climb like an escalator twice: the top one rises out through the gap in the cover and shrinks away, the lower one steps up and a fresh one grows out of the shaft | ✅ done |
+| 239 | `book-user` | `book-user.tsx` | thumped down like book; the little person on the cover cowers while it is hoisted and pops its head back up after the thud | ✅ done |
+| 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it is lifted, then slashed back on stroke by stroke, the book knocked over on its base by each slash | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
