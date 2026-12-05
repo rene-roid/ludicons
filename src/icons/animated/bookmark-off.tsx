@@ -8,14 +8,16 @@ export interface BookmarkOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 
 // No more bookmarks: the slash pulls back and the cut ribbon heals (__fx patches over the gaps); the ribbon is drawn
 // up into a short tab and dropped like the other bookmarks, but the slash slices back down the instant it snaps
-// taut and it is cut again: the swing that should follow is killed and the whole sign is knocked down and held
-// there a beat before it eases back. While it moves the ribbon is drawn by __fx stand-ins (a fixed top, sides
+// taut: its tail has just started to swing out when the slash cuts it again, snapping it straight and stopping it
+// dead, and the whole sign is knocked down and held there a beat before it eases back. While it moves the ribbon is drawn by __fx stand-ins (a fixed top, sides
 // that stretch from y=5 with the side patch riding on them, the fork riding on their ends with the same
 // keyframes); the Lucide paths are handed back on the last frame.
 const css = `
+.la-bookmark-off__sway { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bookmark-off__stretch { transform-box: view-box; transform-origin: 12px 5px; }
 .la-bookmark-off__fx-top, .la-bookmark-off__fx-sides, .la-bookmark-off__fx-fork, .la-bookmark-off__fx-patch-top, .la-bookmark-off__fx-patch-side { opacity: 0; }
 .la-bookmark-off:hover .la-bookmark-off__thud, .la-bookmark-off.la-on .la-bookmark-off__thud { animation: la-bookmark-off-knock 1s both; }
+.la-bookmark-off:hover .la-bookmark-off__sway, .la-bookmark-off.la-on .la-bookmark-off__sway { animation: la-bookmark-off-sway 1s both; }
 .la-bookmark-off:hover .la-bookmark-off__ribbon, .la-bookmark-off.la-on .la-bookmark-off__ribbon { animation: la-bookmark-off-hide 1s steps(1, end) both; }
 .la-bookmark-off:hover .la-bookmark-off__fx-top, .la-bookmark-off.la-on .la-bookmark-off__fx-top { animation: la-bookmark-off-show 1s steps(1, end) both; }
 .la-bookmark-off:hover .la-bookmark-off__fx-sides, .la-bookmark-off.la-on .la-bookmark-off__fx-sides { animation: la-bookmark-off-show 1s steps(1, end) both; }
@@ -26,8 +28,8 @@ const css = `
 .la-bookmark-off:hover .la-bookmark-off__slash, .la-bookmark-off.la-on .la-bookmark-off__slash { animation: la-bookmark-off-slash 1s both; }
 @keyframes la-bookmark-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  13%, 45% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  13%, 55% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-bookmark-off-hide {
   0% { opacity: 1; }
@@ -42,12 +44,12 @@ const css = `
 @keyframes la-bookmark-off-patch-top {
   0% { opacity: 0; }
   11.5% { opacity: 1; }
-  46.5%, 100% { opacity: 0; }
+  56.5%, 100% { opacity: 0; }
 }
 @keyframes la-bookmark-off-patch-side {
   0% { opacity: 0; }
   4% { opacity: 1; }
-  49.5%, 100% { opacity: 0; }
+  59.5%, 100% { opacity: 0; }
 }
 @keyframes la-bookmark-off-stretch {
   0%, 13% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
@@ -64,11 +66,16 @@ const css = `
   100% { transform: none; opacity: 0; }
 }
 @keyframes la-bookmark-off-knock {
-  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53%, 64% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  84%, 100% { transform: none; }
+  0%, 60% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63%, 72% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bookmark-off .la-bookmark-off__thud, .la-bookmark-off .la-bookmark-off__ribbon, .la-bookmark-off .la-bookmark-off__fx-top, .la-bookmark-off .la-bookmark-off__fx-sides, .la-bookmark-off .la-bookmark-off__stretch, .la-bookmark-off .la-bookmark-off__fx-fork, .la-bookmark-off .la-bookmark-off__fx-patch-top, .la-bookmark-off .la-bookmark-off__fx-patch-side, .la-bookmark-off .la-bookmark-off__slash { animation: none !important; } }
+@keyframes la-bookmark-off-sway {
+  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { transform: rotate(-3deg) skewX(7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-bookmark-off .la-bookmark-off__thud, .la-bookmark-off .la-bookmark-off__sway, .la-bookmark-off .la-bookmark-off__ribbon, .la-bookmark-off .la-bookmark-off__fx-top, .la-bookmark-off .la-bookmark-off__fx-sides, .la-bookmark-off .la-bookmark-off__stretch, .la-bookmark-off .la-bookmark-off__fx-fork, .la-bookmark-off .la-bookmark-off__fx-patch-top, .la-bookmark-off .la-bookmark-off__fx-patch-side, .la-bookmark-off .la-bookmark-off__slash { animation: none !important; } }
 `
 
 export function BookmarkOffIcon({ size = 24, animate, className, ...props }: BookmarkOffIconProps) {
@@ -88,6 +95,7 @@ export function BookmarkOffIcon({ size = 24, animate, className, ...props }: Boo
     >
       <style>{css}</style>
       <g className="la-bookmark-off__thud">
+        <g className="la-bookmark-off__sway">
         <g className="la-bookmark-off__ribbon">
           <path d="M19 19v1a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5" />
           <path d="M8.656 3H17a2 2 0 0 1 2 2v8.344" />
@@ -100,6 +108,7 @@ export function BookmarkOffIcon({ size = 24, animate, className, ...props }: Boo
             <path className="la-bookmark-off__fx-patch-side" d="M19 13.344V20" />
           </g>
           <path className="la-bookmark-off__fx-fork" d="M19 19v1a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20" />
+        </g>
         </g>
         <path className="la-bookmark-off__slash" pathLength={1} d="m2 2 20 20" />
       </g>

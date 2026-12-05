@@ -11,17 +11,27 @@ export interface BookmarkCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // straight back to rest. While it moves, the ribbon is drawn by __fx stand-ins (top, two sides that scaleY from y=5, the fork
 // riding on their ends with the same keyframes), so the line weight never changes; the Lucide path is hidden
 // meanwhile and handed back on the last frame.
-// Saved: the check is wiped off as the ribbon is drawn up, and ticked again once it has dropped.
+// The check rides up and down with the ribbon (scaled to keep inside the short tab); once the ribbon has dropped
+// it is ticked again: its long stroke pulls back to the short leg and flicks out.
 const css = `
 .la-bookmark-check__sway { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bookmark-check__fx-sides { transform-box: view-box; transform-origin: 12px 5px; }
 .la-bookmark-check__fx-top, .la-bookmark-check__fx-sides, .la-bookmark-check__fx-fork { opacity: 0; }
+.la-bookmark-check__ride { transform-box: view-box; transform-origin: 12px 10px; }
+.la-bookmark-check:hover .la-bookmark-check__ride, .la-bookmark-check.la-on .la-bookmark-check__ride { animation: la-bookmark-check-ride 1s both; }
 .la-bookmark-check:hover .la-bookmark-check__sway, .la-bookmark-check.la-on .la-bookmark-check__sway { animation: la-bookmark-check-sway 1s both; }
 .la-bookmark-check:hover .la-bookmark-check__ribbon, .la-bookmark-check.la-on .la-bookmark-check__ribbon { animation: la-bookmark-check-hide 1s steps(1, end) both; }
 .la-bookmark-check:hover .la-bookmark-check__fx-top, .la-bookmark-check.la-on .la-bookmark-check__fx-top { animation: la-bookmark-check-show 1s steps(1, end) both; }
 .la-bookmark-check:hover .la-bookmark-check__fx-sides, .la-bookmark-check.la-on .la-bookmark-check__fx-sides { animation: la-bookmark-check-sides 1s both; }
 .la-bookmark-check:hover .la-bookmark-check__fx-fork, .la-bookmark-check.la-on .la-bookmark-check__fx-fork { animation: la-bookmark-check-fork 1s both; }
 .la-bookmark-check:hover .la-bookmark-check__check, .la-bookmark-check.la-on .la-bookmark-check__check { animation: la-bookmark-check-tick 1s both; }
+@keyframes la-bookmark-check-ride {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  18% { transform: translateY(-2.83px) scale(0.707); animation-timing-function: ease-in-out; }
+  25% { transform: translateY(-2.9px) scale(0.7); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37% { transform: translateY(0.26px) scale(1.027); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47%, 100% { transform: none; }
+}
 @keyframes la-bookmark-check-hide {
   0% { opacity: 1; }
   0.5%, 99.5% { opacity: 0; }
@@ -56,11 +66,11 @@ const css = `
   80%, 100% { transform: none; }
 }
 @keyframes la-bookmark-check-tick {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5%, 40% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  55%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 46% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  55%, 59% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .72; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bookmark-check .la-bookmark-check__sway, .la-bookmark-check .la-bookmark-check__ribbon, .la-bookmark-check .la-bookmark-check__fx-top, .la-bookmark-check .la-bookmark-check__fx-sides, .la-bookmark-check .la-bookmark-check__fx-fork, .la-bookmark-check .la-bookmark-check__check { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bookmark-check .la-bookmark-check__ride, .la-bookmark-check .la-bookmark-check__sway, .la-bookmark-check .la-bookmark-check__ribbon, .la-bookmark-check .la-bookmark-check__fx-top, .la-bookmark-check .la-bookmark-check__fx-sides, .la-bookmark-check .la-bookmark-check__fx-fork, .la-bookmark-check .la-bookmark-check__check { animation: none !important; } }
 `
 
 export function BookmarkCheckIcon({ size = 24, animate, className, ...props }: BookmarkCheckIconProps) {
@@ -86,7 +96,9 @@ export function BookmarkCheckIcon({ size = 24, animate, className, ...props }: B
           <path className="la-bookmark-check__fx-sides" d="M5 5v15M19 5v15" />
           <path className="la-bookmark-check__fx-fork" d="M19 20a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20" />
         </g>
-        <path className="la-bookmark-check__check" pathLength={1} d="m9 10 2 2 4-4" />
+        <g className="la-bookmark-check__ride">
+          <path className="la-bookmark-check__check" pathLength={1} d="m9 10 2 2 4-4" />
+        </g>
       </g>
     </svg>
   )
