@@ -10,7 +10,8 @@ export interface BookTypeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // moment, and drops flat with a thud. While it is up it shrinks a little (stroke-width kept at 2), so the
 // raised corner stays in the frame.
 // Letterpress: after the thud the T is lifted off the cover like a piece of metal type, held over it, and
-// pressed back in hard; the book gives under the press.
+// pressed back in hard, squashing flat as it bites into the cover; the book gives under the press. The
+// letter keeps its 2px line weight while lifted.
 const css = `
 .la-book-type__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-type__type { transform-box: fill-box; transform-origin: center; }
@@ -24,16 +25,16 @@ const css = `
   40.91%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-type-letter {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { transform: scale(1.3) rotate(-5deg); animation-timing-function: ease-in-out; }
-  65% { transform: translateY(-.2px) scale(1.33) rotate(-6deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  71% { transform: scale(.8); animation-timing-function: ease-in-out; }
-  76% { transform: scale(.82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92%, 100% { transform: none; }
+  0%, 43% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57% { transform: translate(-.3px, -.4px) scale(1.22) rotate(-5deg); stroke-width: 1.64px; animation-timing-function: ease-in-out; }
+  65% { transform: translate(-.3px, -.5px) scale(1.24) rotate(-6deg); stroke-width: 1.61px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  71% { transform: scale(1.14, .76); stroke-width: 2px; animation-timing-function: ease-in-out; }
+  77% { transform: scale(1.12, .8); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  92%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-type-dent {
   0%, 70% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72% { transform: translateY(.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-type .la-book-type__press, .la-book-type .la-book-type__body, .la-book-type .la-book-type__type { animation: none !important; } }

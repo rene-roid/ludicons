@@ -336,26 +336,26 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 234 | `book-search` | `book-search.tsx` | looked up: thumped down like book, then the magnifying glass is picked up off its corner, held closer (it grows) and swept over the cover, and set back down | ✅ done |
-| 235 | `book-text` | `book-text.tsx` | titled: thumped down like book; the two title lines are rubbed out while it is lifted and written in again after the thud, top line first | ✅ done |
-| 236 | `book-type` | `book-type.tsx` | letterpress: thumped down like book, then the T is lifted off the cover like metal type and pressed back in hard, the book giving under the press | ✅ done |
-| 237 | `book-up` | `book-up.tsx` | uploading: thumped down like book, then the arrow crouches and shoots upward, twice | ✅ done |
-| 238 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the chevrons climb like an escalator twice: the top one rises out through the gap in the cover and shrinks away, the lower one steps up and a fresh one grows out of the shaft | ✅ done |
-| 239 | `book-user` | `book-user.tsx` | thumped down like book; the little person on the cover cowers while it is hoisted and pops its head back up after the thud | ✅ done |
-| 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it is lifted, then slashed back on stroke by stroke, the book knocked over on its base by each slash | ✅ done |
-| 241 | `bookmark` | `bookmark.tsx` | dropped down: the ribbon is drawn up into a short tab under its top edge, hangs a beat, drops to full length and snaps taut, and the jolt swings its forked tail out once | ✅ done |
-| 242 | `bookmark-check` | `bookmark-check.tsx` | saved: dropped like bookmark; the check is wiped off as the ribbon is drawn up and ticked again with a pop once it has dropped | ✅ done |
-| 243 | `bookmark-minus` | `bookmark-minus.tsx` | removed: dropped like bookmark; the minus is pulled in to nothing as the ribbon is drawn up and struck back across from its middle once it has dropped | ✅ done |
-| 244 | `bookmark-off` | `bookmark-off.tsx` | no more bookmarks: the slash pulls back and the cut ribbon heals; it is drawn up and dropped, but the slash slices back down the instant it snaps taut: no swing, the whole sign is held squashed under the blow, shivering, then lets go | ✅ done |
-| 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark; the plus spins away as the ribbon is drawn up and spins back in once it has dropped | ✅ done |
-| 246 | `bookmark-x` | `bookmark-x.tsx` | unsaved: dropped like bookmark; the X is wiped off as the ribbon is drawn up and crossed out again once it has dropped, one slash and then the other | ✅ done |
+| 234 | `book-search` | `book-search.tsx` | looked up: thumped down like book, then the magnifying glass slips out of its corner, slides up onto the empty cover and scans it from side to side, tilting, and slides back; while it is away the book's corner closes up whole | ✅ done |
+| 235 | `book-text` | `book-text.tsx` | titled: thumped down like book; the two title lines are rubbed out while it hangs in the air and written in again right after the thud, top line first | ✅ done |
+| 236 | `book-type` | `book-type.tsx` | letterpress: thumped down like book, then the T is lifted off the cover like metal type and pressed back in hard, squashing flat as it bites in, the book giving under the press | ✅ done |
+| 237 | `book-up` | `book-up.tsx` | uploaded: thumped down like book, then the arrow crouches and shoots up and away, shrinking into the distance, and a fresh arrow rises up out of the cover into its place | ✅ done |
+| 238 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the chevrons climb like an escalator twice: the top one rises out through the gap in the cover and shrinks away, the lower one steps up, and a fresh one grows out of the shaft so two are always in sight | ✅ done |
+| 239 | `book-user` | `book-user.tsx` | thumped down like book; the little person on the cover is thrown up by the thud (the book stops, they keep going), head trailing, and lands back with a squash | ✅ done |
+| 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it hangs in the air, then slashed back on with two fast overlapping strokes right after the thud, the blow knocking the book back on its base | ✅ done |
+| 241 | `bookmark` | `bookmark.tsx` | dropped down: the ribbon is drawn up into a short tab under its top edge, drops to full length and snaps taut, and the jolt swings its forked tail out once before it eases straight back | ✅ done |
+| 242 | `bookmark-check` | `bookmark-check.tsx` | saved: dropped like bookmark; the check is wiped off as the ribbon is drawn up and ticked again once it has dropped | ✅ done |
+| 243 | `bookmark-minus` | `bookmark-minus.tsx` | removed: dropped like bookmark; the minus is wiped off as the ribbon is drawn up and struck back across from left to right, like a pen stroke, once it has dropped | ✅ done |
+| 244 | `bookmark-off` | `bookmark-off.tsx` | no more bookmarks: the slash pulls back and the cut ribbon heals; it is drawn up and dropped, but the slash slices back down the instant it snaps taut: the swing is killed and the whole sign is knocked down, held a beat, and eases back | ✅ done |
+| 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark; the plus is wiped off as the ribbon is drawn up and built again once it has dropped: the upright bar drawn down, then the crossbar struck across | ✅ done |
+| 246 | `bookmark-x` | `bookmark-x.tsx` | unsaved: dropped like bookmark; the X is wiped off as the ribbon is drawn up and crossed out again with two fast, overlapping slashes once it has dropped | ✅ done |
 | 247 | `boom-box` | `boom-box.tsx` | bass drop: the middle button is pressed, then on two bass beats both speaker cones punch out and kick the whole box up off the floor; it lands with a squash and eases to rest | ✅ done |
-| 248 | `bot` | `bot.tsx` | curious robot: it leans the other way, then cocks its head to one side with a servo jerk, the bent antenna whipping after it; it blinks twice and straightens up, the antenna lagging again | ✅ done |
-| 249 | `bot-check` | `bot-check.tsx` | verified: cocks its head like bot; the check is wiped off as it leans away (the head closes up whole meanwhile) and ticked again with a pop once it has straightened | ✅ done |
-| 250 | `bot-message-square` | `bot-message-square.tsx` | chatbot: cocks its head like bot, then talks: the speech bubble bobs up off its tail three times, like syllables | ✅ done |
-| 251 | `bot-minus` | `bot-minus.tsx` | removed: cocks its head like bot; the minus is pulled in to nothing as it leans away (the head closes up whole meanwhile) and struck back across once it has straightened | ✅ done |
+| 248 | `bot` | `bot.tsx` | curious robot: it leans the other way, then cocks its head to one side with a servo jerk, the bent antenna whipping after it; it blinks twice, slowly, and straightens up, the antenna lagging again | ✅ done |
+| 249 | `bot-check` | `bot-check.tsx` | verified: cocks its head like bot; the check is wiped off as it leans away (the head closes up whole meanwhile) and ticked again once it has straightened | ✅ done |
+| 250 | `bot-message-square` | `bot-message-square.tsx` | chatbot: a new message arrives: the speech bubble shrinks into its tail and pops back out of it like a chat bubble appearing, then the robot inside cocks its head and blinks | ✅ done |
+| 251 | `bot-minus` | `bot-minus.tsx` | removed: cocks its head like bot; the minus is wiped off as it leans away (the head closes up whole meanwhile) and struck back across from left to right, like a pen stroke, once it has straightened | ✅ done |
 | 252 | `bot-off` | `bot-off.tsx` | shut down: the slash pulls back and the cuts heal (antenna, corner, right eye); the robot leans away to cock its head, but the slash slices back down as it swings through upright and it stops dead: its eye squeezes shut and the whole sign is held squashed, shivering, before it lets go | ✅ done |
-| 253 | `bot-plus` | `bot-plus.tsx` | added: cocks its head like bot; the plus spins away as it leans away (the head closes up whole meanwhile) and spins back in once it has straightened | ✅ done |
+| 253 | `bot-plus` | `bot-plus.tsx` | added: cocks its head like bot; the plus is wiped off as it leans away (the head closes up whole meanwhile) and built again once it has straightened: the upright bar drawn down, then the crossbar struck across | ✅ done |
 
 ## Conventions for an animated icon file
 

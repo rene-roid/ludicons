@@ -25,20 +25,20 @@ const css = `
 }
 @keyframes la-bot-whip {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  28% { transform: rotate(20deg); animation-timing-function: ease-in-out; }
-  38% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
-  47% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
+  28% { transform: rotate(28deg); animation-timing-function: ease-in-out; }
+  38% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
+  47% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
   56% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  69% { transform: rotate(-14deg); animation-timing-function: ease-in-out; }
-  80% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  69% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
+  80% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   92%, 100% { transform: none; }
 }
 @keyframes la-bot-blink {
-  0%, 32% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  36% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51%, 100% { transform: none; }
+  0%, 31% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34%, 40% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  46%, 52% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bot .la-bot__head, .la-bot .la-bot__antenna, .la-bot .la-bot__eye { animation: none !important; } }
 `

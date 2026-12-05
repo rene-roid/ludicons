@@ -9,27 +9,37 @@ export interface BookSearchIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 // Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
 // moment, and drops flat with a thud. While it is up it shrinks a little (stroke-width kept at 2), so the
 // raised corner stays in the frame.
-// Looked up: after the thud the magnifying glass is picked up off its corner, held closer (it grows) and swept
-// over the cover, then set back down in its corner.
+// Looked up: after the thud the magnifying glass slips out of its corner (squeezing diagonally between the page
+// line and the cover's edge), slides up onto the empty cover and scans it from side to side, tilting as it goes,
+// then slides back down into its corner. While it is away the book is whole (__fx patches close the corner).
 const css = `
 .la-book-search__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-search__lens { transform-box: view-box; transform-origin: 17px 18px; }
-.la-book-search:hover .la-book-search__body, .la-book-search.la-on .la-book-search__body { animation: la-book-search-tip 1.1s both; }
-.la-book-search:hover .la-book-search__lens, .la-book-search.la-on .la-book-search__lens { animation: la-book-search-peer 1.1s both; }
+.la-book-search__fx-heal { opacity: 0; }
+.la-book-search:hover .la-book-search__body, .la-book-search.la-on .la-book-search__body { animation: la-book-search-tip 1.25s both; }
+.la-book-search:hover .la-book-search__lens, .la-book-search.la-on .la-book-search__lens { animation: la-book-search-scan 1.25s both; }
+.la-book-search:hover .la-book-search__fx-heal, .la-book-search.la-on .la-book-search__fx-heal { animation: la-book-search-heal 1.25s steps(1, end) both; }
 @keyframes la-book-search-tip {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  27.27% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
-  33.64% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.91%, 100% { transform: none; stroke-width: 2px; }
+  24% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
+  29.6% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-book-search-peer {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  55% { transform: translate(-.9px, -1.2px) scale(1.3) rotate(-10deg); animation-timing-function: ease-in-out; }
-  66% { transform: translate(-.3px, -1.6px) scale(1.3) rotate(6deg); animation-timing-function: ease-in-out; }
-  77% { transform: translate(-1.1px, -.9px) scale(1.3) rotate(-8deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-book-search-scan {
+  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  45% { transform: translate(-2.5px, -4px); animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
+  51% { transform: translate(-5px, -8px) rotate(-6deg); animation-timing-function: ease-in-out; }
+  61% { transform: translate(-8px, -8px) rotate(8deg); animation-timing-function: ease-in-out; }
+  71% { transform: translate(-4px, -8.5px) rotate(-5deg); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  79% { transform: translate(-2.5px, -4px); animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
+  90%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-search .la-book-search__body, .la-book-search .la-book-search__lens { animation: none !important; } }
+@keyframes la-book-search-heal {
+  0% { opacity: 0; }
+  48.5% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-search .la-book-search__body, .la-book-search .la-book-search__lens, .la-book-search .la-book-search__fx-heal { animation: none !important; } }
 `
 
 export function BookSearchIcon({ size = 24, animate, className, ...props }: BookSearchIconProps) {
@@ -51,6 +61,8 @@ export function BookSearchIcon({ size = 24, animate, className, ...props }: Book
       <g className="la-book-search__body">
         <path d="M11 22H5.5a1 1 0 0 1 0-5h4.501" />
         <path d="M3 19.5v-15A2.5 2.5 0 0 1 5.5 2H18a1 1 0 0 1 1 1v8" />
+        <path className="la-book-search__fx-heal" d="M19 11v10a1 1 0 0 1-1 1h-7" />
+        <path className="la-book-search__fx-heal" d="M10.001 17H19" />
         <g className="la-book-search__lens">
           <path d="m21 22-1.879-1.878" />
           <circle cx="17" cy="18" r="3" />

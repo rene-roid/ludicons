@@ -9,24 +9,27 @@ export interface BookUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
 // moment, and drops flat with a thud. While it is up it shrinks a little (stroke-width kept at 2), so the
 // raised corner stays in the frame.
-// Uploading: after the thud the arrow crouches into the book and shoots upward, twice.
+// Uploaded: after the thud the arrow crouches into the book and shoots up and away, shrinking into the distance;
+// a fresh arrow then rises up out of the cover into its place.
 const css = `
 .la-book-up__body { transform-box: view-box; transform-origin: 12px 22px; }
+.la-book-up__arrow { transform-box: view-box; transform-origin: 12px 7px; }
 .la-book-up:hover .la-book-up__body, .la-book-up.la-on .la-book-up__body { animation: la-book-up-tip 1s both; }
-.la-book-up:hover .la-book-up__arrow, .la-book-up.la-on .la-book-up__arrow { animation: la-book-up-pump 1s both; }
+.la-book-up:hover .la-book-up__arrow, .la-book-up.la-on .la-book-up__arrow { animation: la-book-up-launch 1s both; }
 @keyframes la-book-up-tip {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
   37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   45%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-book-up-pump {
-  0%, 46% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  54% { transform: translateY(1.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61% { transform: translateY(-2.3px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75% { transform: translateY(-2.3px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-book-up-launch {
+  0%, 46% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  54% { transform: translateY(1.8px); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  61% { transform: translateY(-2.4px) scale(.2); opacity: 1; animation-timing-function: linear; }
+  62.5% { transform: translateY(-2.6px) scale(.1); opacity: 0; animation-timing-function: steps(1, end); }
+  65% { transform: translateY(5.5px) scale(.3); opacity: 0; animation-timing-function: linear; }
+  67% { transform: translateY(5px) scale(.35); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  86%, 100% { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-up .la-book-up__body, .la-book-up .la-book-up__arrow { animation: none !important; } }
 `

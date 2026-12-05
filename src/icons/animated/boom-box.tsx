@@ -17,23 +17,23 @@ const css = `
 .la-boom-box:hover .la-boom-box__cone, .la-boom-box.la-on .la-boom-box__cone { animation: la-boom-box-punch 1.1s both; }
 @keyframes la-boom-box-press {
   0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8%, 14% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  8%, 14% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   22%, 100% { transform: none; }
 }
 @keyframes la-boom-box-punch {
   0%, 20% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { transform: scale(1.32); stroke-width: 1.52px; animation-timing-function: ease-in-out; }
+  24% { transform: scale(1.38); stroke-width: 1.45px; animation-timing-function: ease-in-out; }
   37%, 46% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: scale(1.32); stroke-width: 1.52px; animation-timing-function: ease-in-out; }
+  50% { transform: scale(1.38); stroke-width: 1.45px; animation-timing-function: ease-in-out; }
   64%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-boom-box-hop {
   0%, 21% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30% { transform: translateY(-1.3px) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  37% { transform: scale(1.04, .93); animation-timing-function: ease-in-out; }
+  30% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37% { transform: scale(1.03, .95); animation-timing-function: ease-in-out; }
   46% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { transform: translateY(-1.3px) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63% { transform: scale(1.04, .93); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  56% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  63% { transform: scale(1.03, .95); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   82%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-boom-box .la-boom-box__play, .la-boom-box .la-boom-box__box, .la-boom-box .la-boom-box__cone { animation: none !important; } }

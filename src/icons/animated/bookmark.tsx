@@ -7,8 +7,8 @@ export interface BookmarkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // Dropped down (shared by the bookmarks): the ribbon is drawn up into a short tab under its top edge, hangs a
-// beat, then drops to its full length and snaps taut; the jolt swings its forked tail out once before it eases
-// to rest. While it moves, the ribbon is drawn by __fx stand-ins (top, two sides that scaleY from y=5, the fork
+// beat, then drops to its full length and snaps taut; the jolt swings its forked tail out once and it eases
+// straight back to rest. While it moves, the ribbon is drawn by __fx stand-ins (top, two sides that scaleY from y=5, the fork
 // riding on their ends with the same keyframes), so the line weight never changes; the Lucide path is hidden
 // meanwhile and handed back on the last frame.
 const css = `
@@ -33,26 +33,25 @@ const css = `
 @keyframes la-bookmark-sides {
   0% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
   0.5% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  22% { transform: scaleY(0.42); opacity: 1; animation-timing-function: ease-in-out; }
-  30% { transform: scaleY(0.4); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44% { transform: scaleY(1.05); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56%, 99.5% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
+  18% { transform: scaleY(0.56); opacity: 1; animation-timing-function: ease-in-out; }
+  25% { transform: scaleY(0.55); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37% { transform: scaleY(1.04); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47%, 99.5% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
   100% { transform: none; opacity: 0; }
 }
 @keyframes la-bookmark-fork {
   0% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
   0.5% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  22% { transform: translateY(-8.7px); opacity: 1; animation-timing-function: ease-in-out; }
-  30% { transform: translateY(-9px); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44% { transform: translateY(0.75px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56%, 99.5% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
+  18% { transform: translateY(-6.6px); opacity: 1; animation-timing-function: ease-in-out; }
+  25% { transform: translateY(-6.75px); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37% { transform: translateY(0.6px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47%, 99.5% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
   100% { transform: none; opacity: 0; }
 }
 @keyframes la-bookmark-sway {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54% { transform: rotate(-4deg) skewX(9deg); animation-timing-function: ease-in-out; }
-  68% { transform: rotate(2deg) skewX(-4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47% { transform: rotate(-4deg) skewX(9deg); animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bookmark .la-bookmark__sway, .la-bookmark .la-bookmark__ribbon, .la-bookmark .la-bookmark__fx-top, .la-bookmark .la-bookmark__fx-sides, .la-bookmark .la-bookmark__fx-fork { animation: none !important; } }
 `
