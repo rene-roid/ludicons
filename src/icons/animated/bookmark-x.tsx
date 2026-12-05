@@ -12,20 +12,19 @@ export interface BookmarkXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 // riding on their ends with the same keyframes), so the line weight never changes; the Lucide path is hidden
 // meanwhile and handed back on the last frame.
 // Unsaved: the X rides up and down with the ribbon (scaled to keep inside the short tab); once the ribbon has
-// dropped the X shakes "no", twisting hard one way and the other, each turn smaller, and eases still.
+// dropped it is crossed out again: its second stroke is pulled back up to a stub and slashed down across.
 const css = `
 .la-bookmark-x__sway { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bookmark-x__fx-sides { transform-box: view-box; transform-origin: 12px 5px; }
 .la-bookmark-x__fx-top, .la-bookmark-x__fx-sides, .la-bookmark-x__fx-fork { opacity: 0; }
 .la-bookmark-x__ride { transform-box: view-box; transform-origin: 12px 10px; }
-.la-bookmark-x__x { transform-box: fill-box; transform-origin: center; }
 .la-bookmark-x:hover .la-bookmark-x__ride, .la-bookmark-x.la-on .la-bookmark-x__ride { animation: la-bookmark-x-ride 1s both; }
 .la-bookmark-x:hover .la-bookmark-x__sway, .la-bookmark-x.la-on .la-bookmark-x__sway { animation: la-bookmark-x-sway 1s both; }
 .la-bookmark-x:hover .la-bookmark-x__ribbon, .la-bookmark-x.la-on .la-bookmark-x__ribbon { animation: la-bookmark-x-hide 1s steps(1, end) both; }
 .la-bookmark-x:hover .la-bookmark-x__fx-top, .la-bookmark-x.la-on .la-bookmark-x__fx-top { animation: la-bookmark-x-show 1s steps(1, end) both; }
 .la-bookmark-x:hover .la-bookmark-x__fx-sides, .la-bookmark-x.la-on .la-bookmark-x__fx-sides { animation: la-bookmark-x-sides 1s both; }
 .la-bookmark-x:hover .la-bookmark-x__fx-fork, .la-bookmark-x.la-on .la-bookmark-x__fx-fork { animation: la-bookmark-x-fork 1s both; }
-.la-bookmark-x:hover .la-bookmark-x__x, .la-bookmark-x.la-on .la-bookmark-x__x { animation: la-bookmark-x-no 1s both; }
+.la-bookmark-x:hover .la-bookmark-x__slash, .la-bookmark-x.la-on .la-bookmark-x__slash { animation: la-bookmark-x-reslash 1s both; }
 @keyframes la-bookmark-x-ride {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
   18% { transform: translateY(-2.83px) scale(0.707); animation-timing-function: ease-in-out; }
@@ -66,15 +65,12 @@ const css = `
   47% { transform: rotate(-4deg) skewX(9deg); animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
   80%, 100% { transform: none; }
 }
-@keyframes la-bookmark-x-no {
-  0%, 46% { transform: none; animation-timing-function: ease-in-out; }
-  52% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
-  59% { transform: rotate(15deg); animation-timing-function: ease-in-out; }
-  66% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  73% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  84%, 100% { transform: none; }
+@keyframes la-bookmark-x-reslash {
+  0%, 46% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  54%, 57% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .78; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  62%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bookmark-x .la-bookmark-x__ride, .la-bookmark-x .la-bookmark-x__sway, .la-bookmark-x .la-bookmark-x__ribbon, .la-bookmark-x .la-bookmark-x__fx-top, .la-bookmark-x .la-bookmark-x__fx-sides, .la-bookmark-x .la-bookmark-x__fx-fork, .la-bookmark-x .la-bookmark-x__x { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bookmark-x .la-bookmark-x__ride, .la-bookmark-x .la-bookmark-x__sway, .la-bookmark-x .la-bookmark-x__ribbon, .la-bookmark-x .la-bookmark-x__fx-top, .la-bookmark-x .la-bookmark-x__fx-sides, .la-bookmark-x .la-bookmark-x__fx-fork, .la-bookmark-x .la-bookmark-x__slash { animation: none !important; } }
 `
 
 export function BookmarkXIcon({ size = 24, animate, className, ...props }: BookmarkXIconProps) {
@@ -101,10 +97,8 @@ export function BookmarkXIcon({ size = 24, animate, className, ...props }: Bookm
           <path className="la-bookmark-x__fx-fork" d="M19 20a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20" />
         </g>
         <g className="la-bookmark-x__ride">
-          <g className="la-bookmark-x__x">
-            <path d="m14.5 7.5-5 5" />
-            <path d="m9.5 7.5 5 5" />
-          </g>
+          <path className="la-bookmark-x__slash" pathLength={1} d="m14.5 7.5-5 5" />
+          <path d="m9.5 7.5 5 5" />
         </g>
       </g>
     </svg>

@@ -17,7 +17,7 @@ const css = `
 .la-boom-box:hover .la-boom-box__cone, .la-boom-box.la-on .la-boom-box__cone { animation: la-boom-box-punch 1.1s both; }
 @keyframes la-boom-box-press {
   0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  7%, 16% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  7%, 16% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   24%, 100% { transform: none; }
 }
 @keyframes la-boom-box-punch {

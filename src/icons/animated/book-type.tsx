@@ -10,11 +10,10 @@ export interface BookTypeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // moment, and drops flat with a thud. While it is up it shrinks a little (stroke-width kept at 2), so the
 // raised corner stays in the frame.
 // Letterpress: after the thud the T is lifted off the cover like a piece of metal type, held over it, and
-// slammed back in hard; the book gives under the press. The letter keeps its 2px line weight while lifted.
+// slammed back in hard. The letter keeps its 2px line weight while lifted.
 const css = `
 .la-book-type__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-type__type { transform-box: fill-box; transform-origin: center; }
-.la-book-type:hover .la-book-type__press, .la-book-type.la-on .la-book-type__press { animation: la-book-type-dent 1.1s both; }
 .la-book-type:hover .la-book-type__body, .la-book-type.la-on .la-book-type__body { animation: la-book-type-tip 1.1s both; }
 .la-book-type:hover .la-book-type__type, .la-book-type.la-on .la-book-type__type { animation: la-book-type-letter 1.1s both; }
 @keyframes la-book-type-tip {
@@ -29,12 +28,7 @@ const css = `
   65% { transform: translate(-.3px, -.4px) scale(1.16) rotate(-6deg); stroke-width: 1.72px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   71%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-book-type-dent {
-  0%, 70% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-book-type .la-book-type__press, .la-book-type .la-book-type__body, .la-book-type .la-book-type__type { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-type .la-book-type__body, .la-book-type .la-book-type__type { animation: none !important; } }
 `
 
 export function BookTypeIcon({ size = 24, animate, className, ...props }: BookTypeIconProps) {
@@ -53,15 +47,13 @@ export function BookTypeIcon({ size = 24, animate, className, ...props }: BookTy
       {...props}
     >
       <style>{css}</style>
-      <g className="la-book-type__press">
-        <g className="la-book-type__body">
+      <g className="la-book-type__body">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
           <g className="la-book-type__type">
             <path d="M10 13h4" />
             <path d="M12 6v7" />
             <path d="M16 8V6H8v2" />
           </g>
-        </g>
       </g>
     </svg>
   )
