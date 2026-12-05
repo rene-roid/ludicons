@@ -332,7 +332,7 @@ alphabetical order lucide.dev/icons lists them.
 | 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
 | 233 | `book-plus` | `book-plus.tsx` | a book added: thumped down like book; the plus spins away while it is lifted and spins back in after the thud | ✅ done |
 
-## Batch 14 — up to `bot-plus` (253 / 2177)
+## Batch 14 — up to `bot-plus` (252 / 2177; `book-user` dropped for now, needs human input)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -341,7 +341,6 @@ alphabetical order lucide.dev/icons lists them.
 | 236 | `book-type` | `book-type.tsx` | letterpress: thumped down like book, then the T is lifted off the cover like metal type (keeping its line weight) and slammed back in, the book giving under the press | ✅ done |
 | 237 | `book-up` | `book-up.tsx` | uploaded: thumped down like book, then the arrow crouches and shoots straight up, out of the book behind the cover's top edge, and a fresh arrow rises up out of the pages into its place | ✅ done |
 | 238 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the arrow crouches and punches up, knocking the top chevron clean out of the gap in the cover like a popped lid (it flies out of the frame, turns over) and it drops back into its slot | ✅ done |
-| 239 | `book-user` | `book-user.tsx` | pop-up book: the little person on the cover ducks down into the pages while the book is hoisted, and pops back up out of them after the thud, stretched by the rise | ✅ done |
 | 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it hangs in the air, then slashed back on with two fast overlapping strokes right after the thud, the blow knocking the book back on its base | ✅ done |
 | 241 | `bookmark` | `bookmark.tsx` | dropped down: the ribbon is drawn up into a short tab under its top edge, drops to full length and snaps taut, and the jolt swings its forked tail out once before it eases straight back | ✅ done |
 | 242 | `bookmark-check` | `bookmark-check.tsx` | saved: dropped like bookmark, the check riding along on the ribbon; once it has dropped the check is ticked again: its long stroke pulls back to the short leg and flicks out | ✅ done |
