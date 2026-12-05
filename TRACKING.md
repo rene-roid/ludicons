@@ -349,6 +349,7 @@ alphabetical order lucide.dev/icons lists them.
 | 244 | `bookmark-off` | `bookmark-off.tsx` | no more bookmarks: the slash pulls back and the cut ribbon heals; it is drawn up and dropped, but the slash slices back down the instant it snaps taut: no swing, the whole sign is held squashed under the blow, shivering, then lets go | ✅ done |
 | 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark; the plus spins away as the ribbon is drawn up and spins back in once it has dropped | ✅ done |
 | 246 | `bookmark-x` | `bookmark-x.tsx` | unsaved: dropped like bookmark; the X is wiped off as the ribbon is drawn up and crossed out again once it has dropped, one slash and then the other | ✅ done |
+| 247 | `boom-box` | `boom-box.tsx` | bass drop: the middle button is pressed, then on two bass beats both speaker cones punch out and kick the whole box up off the floor; it lands with a squash and eases to rest | ✅ done |
 
 ## Conventions for an animated icon file
 
