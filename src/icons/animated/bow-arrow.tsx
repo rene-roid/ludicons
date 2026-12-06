@@ -7,16 +7,18 @@ export interface BowArrowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // Archery: the arrow is drawn back along its own line, pulling the string into a V while both limbs flex toward
-// the archer; it holds at full draw, trembling, then lets fly: the arrow shoots off into the distance at the
-// top-right (shrinking into its tip), the string snaps past straight and twangs out, and a fresh arrow is nocked
-// and slid into place. While the arrow is away, an __fx grip closes the gap Lucide leaves in the bow for the
-// shaft (the arc both limbs lie on), so the empty bow reads as a whole bow, not a broken one.
+// the archer; it holds at full draw, trembling, then lets fly: the arrow streaks out of the top-right corner at
+// full size (the icon lets it leave the frame: the shot is the story), the string snaps past straight and
+// twangs out, and a fresh arrow is nocked and slid in from the lower left. While the arrow is away, an __fx grip
+// closes the gap Lucide leaves in the bow for the shaft (the arc both limbs lie on), so the empty bow reads as a
+// whole bow, not a broken one.
 // The limbs and the string are __fx stand-ins (Lucide draws each limb and its half of the string as one path):
 // each limb rotates about its grip end, and each half of the string rotates about its tip with a scaleX along
 // its own direction, keyframed so its loose end stays on the arrow's nock. The string halves run to the nock
 // point, cut back with a dash to Lucide's gap at rest: they reach the nock as the draw starts (so the string is
 // whole while the arrow is away) and pull back to the gap as the fresh arrow slides in.
 const css = `
+.la-bow-arrow { overflow: visible; }
 .la-bow-arrow__limb-u { transform-box: view-box; transform-origin: 12.92px 5.43px; }
 .la-bow-arrow__limb-l { transform-box: view-box; transform-origin: 18.575px 11.082px; }
 .la-bow-arrow__string-u { transform-box: view-box; transform-origin: 3.29px 6.29px; }
@@ -42,9 +44,9 @@ const css = `
   99.5%, 100% { opacity: 0; }
 }
 @keyframes la-bow-arrow-grip {
-  0%, 48.46% { opacity: 0; }
-  49.23%, 59.23% { opacity: 1; }
-  59.62%, 100% { opacity: 0; }
+  0%, 46.15% { opacity: 0; }
+  46.54%, 55% { opacity: 1; }
+  55.38%, 100% { opacity: 0; }
 }
 @keyframes la-bow-arrow-flex-u {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
@@ -118,11 +120,10 @@ const css = `
   36.15% { transform: translate(-2.05px, 2.05px) scale(1); opacity: 1; animation-timing-function: ease-in-out; }
   39.62% { transform: translate(-1.85px, 1.85px) scale(1); opacity: 1; animation-timing-function: ease-in-out; }
   43.08% { transform: translate(-2px, 2px) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  45.38% { transform: translate(0px, 0px) scale(.72); opacity: 1; animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
-  53.85% { transform: translate(0px, 0px) scale(.05); opacity: 1; animation-timing-function: steps(1, end); }
-  54.23%, 59.62% { transform: translate(-2px, 2px) scale(1); opacity: 0; animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
-  60% { opacity: 1; }
-  78.46%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+  48% { transform: translate(9px, -9px) scale(1); opacity: 1; animation-timing-function: steps(1, end); }
+  48.46%, 55% { transform: translate(-3px, 3px) scale(1); opacity: 0; animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  55.38% { opacity: 1; }
+  74%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bow-arrow .la-bow-arrow__bow, .la-bow-arrow .la-bow-arrow__fx-part, .la-bow-arrow .la-bow-arrow__limb-u, .la-bow-arrow .la-bow-arrow__limb-l, .la-bow-arrow .la-bow-arrow__string-u, .la-bow-arrow .la-bow-arrow__string-l, .la-bow-arrow .la-bow-arrow__arrow, .la-bow-arrow .la-bow-arrow__fx-grip { animation: none !important; } }
 `
