@@ -6,13 +6,16 @@ export interface BoxIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Heavy parcel: the box is hoisted well off the floor, tilting as it rises (shrinking a little, line weight kept, so it
-// clears the top edge), hangs a beat, then is dropped flat: it
-// lands hard, squashing down from its bottom corner, and dust puffs out on both sides before it eases back.
+// Heavy parcel: the box is hoisted off the floor, tilting as it rises (shrinking a little, line weight kept, so
+// it clears the top edge), and hangs a beat; a short shadow on the floor under it, narrowing as it rises, shows
+// the height. Then it is dropped flat: it lands hard, squashing down from its bottom corner, and dust puffs out
+// on both sides (each puff erased outward along its path) before it eases back.
 const css = `
 .la-box__lift { transform-box: view-box; transform-origin: 12px 23px; }
 .la-box__land { transform-box: view-box; transform-origin: 12px 23px; }
-.la-box__fx-dust-l, .la-box__fx-dust-r { opacity: 0; }
+.la-box__fx-dust-l, .la-box__fx-dust-r, .la-box__fx-shadow { opacity: 0; }
+.la-box__fx-shadow { transform-box: fill-box; transform-origin: center; }
+.la-box:hover .la-box__fx-shadow, .la-box.la-on .la-box__fx-shadow { animation: la-box-shadow 1s both; }
 .la-box:hover .la-box__lift, .la-box.la-on .la-box__lift { animation: la-box-lift 1s both; }
 .la-box:hover .la-box__land, .la-box.la-on .la-box__land { animation: la-box-land 1s both; }
 .la-box:hover .la-box__fx-dust-l, .la-box.la-on .la-box__fx-dust-l { animation: la-box-dust .45s .43s ease-out both; }
@@ -31,10 +34,18 @@ const css = `
 @keyframes la-box-dust {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   10% { opacity: 1; }
-  45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  97% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-box .la-box__lift, .la-box .la-box__land, .la-box .la-box__fx-dust-l, .la-box .la-box__fx-dust-r { animation: none !important; } }
+@keyframes la-box-shadow {
+  0%, 4% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  8% { opacity: 1; }
+  26%, 33% { opacity: 1; transform: scaleX(.6); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  41.5% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  42%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-box .la-box__lift, .la-box .la-box__land, .la-box .la-box__fx-dust-l, .la-box .la-box__fx-dust-r, .la-box .la-box__fx-shadow { animation: none !important; } }
 `
 
 export function BoxIcon({ size = 24, animate, className, ...props }: BoxIconProps) {
@@ -61,6 +72,7 @@ export function BoxIcon({ size = 24, animate, className, ...props }: BoxIconProp
         </g>
       </g>
       {/* dust kicked out from under the bottom corners by the landing */}
+      <path className="la-box__fx-shadow" strokeWidth={1.5} d="M8 23h8" />
       <path className="la-box__fx-dust-l" pathLength={1} strokeWidth={1.5} d="M7.8 22.4c-1.6.2-3.3-.2-4.6-1.2" />
       <path className="la-box__fx-dust-r" pathLength={1} strokeWidth={1.5} d="M16.2 22.4c1.6.2 3.3-.2 4.6-1.2" />
     </svg>
