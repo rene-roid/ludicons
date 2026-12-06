@@ -9,9 +9,12 @@ export interface BookUp2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
 // moment, and drops flat with a thud. While it is up it shrinks a little
 // (stroke-width kept at 2), so the raised corner stays in the frame.
-// Sent up and out: after the thud the arrow crouches down into the book and shoots up twice, its top chevron punching out through the gap in the cover (it already sits at the frame edge, so the crouch carries the travel).
+// Sent up and out: after the thud the arrow is launched twice: it crouches deep into the book, squashing toward
+// its tail, and shoots back up stretched, its top chevron punching out through the gap in the cover (it already
+// sits at the frame edge, so the crouch carries most of the travel).
 const css = `
 .la-book-up-2__body { transform-box: view-box; transform-origin: 12px 22px; }
+.la-book-up-2__arrow { transform-box: view-box; transform-origin: 12px 13px; }
 .la-book-up-2:hover .la-book-up-2__body, .la-book-up-2.la-on .la-book-up-2__body { animation: la-book-up-2-tip 1s both; }
 .la-book-up-2:hover .la-book-up-2__arrow, .la-book-up-2.la-on .la-book-up-2__arrow { animation: la-book-up-2-pump 1s both; }
 @keyframes la-book-up-2-tip {
@@ -21,11 +24,11 @@ const css = `
   45%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-up-2-pump {
-  0%, 47% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  57% { transform: translateY(1.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63% { transform: translateY(-.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71% { transform: translateY(1.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77% { transform: translateY(-.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 46% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  55% { transform: translateY(2px) scaleY(0.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60.5% { transform: translateY(-0.8px) scaleY(1.05); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  68% { transform: translateY(2px) scaleY(0.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  73.5% { transform: translateY(-0.8px) scaleY(1.05); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   92%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-up-2 .la-book-up-2__body, .la-book-up-2 .la-book-up-2__arrow { animation: none !important; } }
