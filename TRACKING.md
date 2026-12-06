@@ -368,6 +368,8 @@ alphabetical order lucide.dev/icons lists them.
 | 265 | `boxes` | `boxes.tsx` | stacking: the top box is lifted and set back down crooked: it lands on one corner (that box jolts), falls flat, rocks over onto the other corner (the other box jolts) and settles on the stack | ✅ done |
 | 266 | `boxes-linked` | `boxes-linked.tsx` | linked: the top box pulls its link back into itself and shoots it out again at the bottom box, which is knocked aside as it arrives; the bottom box answers the same way along its own link | ✅ done |
 | 267 | `boxing-glove` | `boxing-glove.tsx` | one-two: the glove pulls back, snaps out in a quick jab, pulls back further and throws the big punch right at you; it lands bigger than at rest with impact lines bursting out of the corners, then eases back to guard | ✅ done |
+| 268 | `braces` | `braces.tsx` | snapped shut: the braces lean out, then snap shut on the middle so hard their tips clack together, hold a beat and ease back out | ✅ done |
+| 269 | `braces-sigma` | `braces-sigma.tsx` | written in: the braces spread while the sigma is rewound along its stroke and written again from its top bar, then they snap shut around it like braces and ease back | ✅ done |
 
 ## Conventions for an animated icon file
 
