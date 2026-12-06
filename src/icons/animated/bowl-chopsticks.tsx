@@ -6,10 +6,10 @@ export interface BowlChopsticksIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Digging in: the chopsticks clack shut twice, wide open to snapped shut (each stick turns about its top end,
-// held by the hand, so the tips meet), open wide and dive deep into the bowl, sliding in behind its front rim
-// (masked below the rim line); they pinch a bite, and the poke jolts the bowl so the heap of rice hops straight
-// up; then they lift back out, still pinched, and ease open to rest.
+// Picking up a bite: the chopsticks clack shut twice, wide open to snapped shut (each stick turns about its top
+// end, held by the hand, so the tips meet), then open and reach over to the heap of rice, pinch it and lift it
+// clear of the bowl; they hold it up a beat, set it back down (the bowl jolts) and let go, easing back to rest.
+// The sticks are masked below the rim line, so their tips stay behind the bowl's front edge.
 const css = `
 .la-bowl-chopsticks__stick-a { transform-box: view-box; transform-origin: 18px 3px; }
 .la-bowl-chopsticks__stick-b { transform-box: view-box; transform-origin: 22px 5px; }
@@ -18,14 +18,13 @@ const css = `
 .la-bowl-chopsticks:hover .la-bowl-chopsticks__stick-a, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__stick-a { animation: la-bowl-chopsticks-pinch-a 1.1s both; }
 .la-bowl-chopsticks:hover .la-bowl-chopsticks__stick-b, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__stick-b { animation: la-bowl-chopsticks-pinch-b 1.1s both; }
 .la-bowl-chopsticks:hover .la-bowl-chopsticks__bowl, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__bowl { animation: la-bowl-chopsticks-jolt 1.1s both; }
-.la-bowl-chopsticks:hover .la-bowl-chopsticks__food, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__food { animation: la-bowl-chopsticks-hop 1.1s both; }
+.la-bowl-chopsticks:hover .la-bowl-chopsticks__food, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__food { animation: la-bowl-chopsticks-lift 1.1s both; }
 @keyframes la-bowl-chopsticks-grip {
   0%, 22% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  30% { transform: translate(0.4px, -0.8px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  38% { transform: translate(-1.5px, 5px); animation-timing-function: ease-in-out; }
-  44%, 50% { transform: translate(-1.5px, 5px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  66% { transform: translate(0.3px, -0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  38%, 44% { transform: translate(-4.4px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 64% { transform: translate(-4.4px, -1.8px); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  72% { transform: translate(-4.4px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
 @keyframes la-bowl-chopsticks-pinch-a {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
@@ -33,9 +32,10 @@ const css = `
   11% { transform: rotate(-11deg); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
   17% { transform: rotate(10deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   22% { transform: rotate(-11deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  30%, 38% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  44%, 66% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  34%, 38% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  44%, 72% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  78% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
 @keyframes la-bowl-chopsticks-pinch-b {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
@@ -43,19 +43,20 @@ const css = `
   11% { transform: rotate(13deg); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
   17% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   22% { transform: rotate(13deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  30%, 38% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  44%, 66% { transform: rotate(10deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  34%, 38% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  44%, 72% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  78% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
 @keyframes la-bowl-chopsticks-jolt {
-  0%, 37.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  58%, 100% { transform: none; }
+  0%, 71.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  74.5% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  90%, 100% { transform: none; }
 }
-@keyframes la-bowl-chopsticks-hop {
-  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  46% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  54%, 100% { transform: none; }
+@keyframes la-bowl-chopsticks-lift {
+  0%, 44% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 64% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  72%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bowl-chopsticks .la-bowl-chopsticks__grip, .la-bowl-chopsticks .la-bowl-chopsticks__stick-a, .la-bowl-chopsticks .la-bowl-chopsticks__stick-b, .la-bowl-chopsticks .la-bowl-chopsticks__bowl, .la-bowl-chopsticks .la-bowl-chopsticks__food { animation: none !important; } }
 `
