@@ -31,13 +31,13 @@ const css = `
 .la-bow-arrow:hover .la-bow-arrow__arrow, .la-bow-arrow.la-on .la-bow-arrow__arrow { animation: la-bow-arrow-shoot 1.3s both; }
 @keyframes la-bow-arrow-hide {
   0% { opacity: 1; }
-  0.5%, 99.5% { opacity: 0; }
-  100% { opacity: 1; }
+  0.5%, 99% { opacity: 0; }
+  99.5%, 100% { opacity: 1; }
 }
 @keyframes la-bow-arrow-show {
   0% { opacity: 0; }
-  0.5%, 99.5% { opacity: 1; }
-  100% { opacity: 0; }
+  0.5%, 99% { opacity: 1; }
+  99.5%, 100% { opacity: 0; }
 }
 @keyframes la-bow-arrow-flex-u {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
