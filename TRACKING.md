@@ -360,6 +360,7 @@ alphabetical order lucide.dev/icons lists them.
 | 257 | `bot-message-square` | `bot-message-square.tsx` | typing a reply: cocks its head like bot and straightens; its eye slits shrink into dots, a third dot pops up between them and the three bounce in a wave, twice, like a chat typing indicator, then the eyes open again | ✅ done |
 | 258 | `bot-x` | `bot-x.tsx` | denied: the X is snatched off as it cocks its head like bot (the corner heals whole); once it straightens the X is stamped back into its corner and the blow makes it shake its head "no", the antenna whipping the other way | ✅ done |
 | 259 | `bottle-wine` | `bottle-wine.tsx` | pouring a glass: it tilts back, is tipped right over onto its side and a stream of wine runs down from the mouth; it glugs twice (jerks further over and back), then is stood upright as the last of the stream falls away | ✅ done |
+| 260 | `bow-arrow` | `bow-arrow.tsx` | archery: the arrow is drawn back along its line, pulling the string into a V while the limbs flex; it trembles at full draw, then lets fly: the arrow shoots off into the distance at the top-right, the string snaps past straight and twangs, and a fresh arrow is nocked and slid into place | ✅ done |
 
 ## Conventions for an animated icon file
 
