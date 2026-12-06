@@ -366,6 +366,7 @@ alphabetical order lucide.dev/icons lists them.
 | 263 | `box` | `box.tsx` | heavy parcel: hoisted, tilting as it comes off the floor, hangs a beat and is dropped flat: it lands hard, squashing down from its bottom corner, and dust puffs out on both sides | ✅ done |
 | 264 | `box-dashed` | `box-dashed.tsx` | made real: while it is hoisted like box the dashes stretch along the outline into a solid box, which thuds down with dust, then splits back into dashes | ✅ done |
 | 265 | `boxes` | `boxes.tsx` | stacking: the top box is lifted and set back down crooked: it lands on one corner (that box jolts), falls flat, rocks over onto the other corner (the other box jolts) and settles on the stack | ✅ done |
+| 266 | `boxes-linked` | `boxes-linked.tsx` | linked: the top box pulls its link back into itself and shoots it out again at the bottom box, which is knocked aside as it arrives; the bottom box answers the same way along its own link | ✅ done |
 
 ## Conventions for an animated icon file
 
