@@ -11,25 +11,25 @@ export interface BracesSigmaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 // Written in: while they are spread, the sigma is rewound back along its stroke, then written again in one go
 // from its top bar, and the braces snap shut around the finished sum.
 const css = `
-.la-braces-sigma:hover .la-braces-sigma__left, .la-braces-sigma.la-on .la-braces-sigma__left { animation: la-braces-sigma-left 1.15s both; }
-.la-braces-sigma:hover .la-braces-sigma__right, .la-braces-sigma.la-on .la-braces-sigma__right { animation: la-braces-sigma-right 1.15s both; }
-.la-braces-sigma:hover .la-braces-sigma__sigma, .la-braces-sigma.la-on .la-braces-sigma__sigma { animation: la-braces-sigma-write 1.15s both; }
+.la-braces-sigma:hover .la-braces-sigma__left, .la-braces-sigma.la-on .la-braces-sigma__left { animation: la-braces-sigma-left 1s both; }
+.la-braces-sigma:hover .la-braces-sigma__right, .la-braces-sigma.la-on .la-braces-sigma__right { animation: la-braces-sigma-right 1s both; }
+.la-braces-sigma:hover .la-braces-sigma__sigma, .la-braces-sigma.la-on .la-braces-sigma__sigma { animation: la-braces-sigma-write 1s both; }
 @keyframes la-braces-sigma-left {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  19.13%, 53.91% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60%, 66.96% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86.96%, 100% { transform: none; }
+  14%, 38% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45%, 53% { transform: translateX(1.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-braces-sigma-right {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  19.13%, 53.91% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60%, 66.96% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86.96%, 100% { transform: none; }
+  14%, 38% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45%, 53% { transform: translateX(-1.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-braces-sigma-write {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  12%, 30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  14%, 15.5% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  42%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-braces-sigma .la-braces-sigma__left, .la-braces-sigma .la-braces-sigma__right, .la-braces-sigma .la-braces-sigma__sigma { animation: none !important; } }
 `
