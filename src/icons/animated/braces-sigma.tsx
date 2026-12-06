@@ -17,19 +17,19 @@ const css = `
 @keyframes la-braces-sigma-left {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   19.13%, 53.91% { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60%, 66.96% { transform: translateX(1.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  60%, 66.96% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   86.96%, 100% { transform: none; }
 }
 @keyframes la-braces-sigma-right {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   19.13%, 53.91% { transform: translateX(1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60%, 66.96% { transform: translateX(-1.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  60%, 66.96% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   86.96%, 100% { transform: none; }
 }
 @keyframes la-braces-sigma-write {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  12.17%, 23.48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  53.91%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  7%, 30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-braces-sigma .la-braces-sigma__left, .la-braces-sigma .la-braces-sigma__right, .la-braces-sigma .la-braces-sigma__sigma { animation: none !important; } }
 `
