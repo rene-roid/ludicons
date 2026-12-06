@@ -26,14 +26,14 @@ const css = `
   32.5%, 100% { transform: translate(7.6px, 7.4px) scale(0); }
 }
 @keyframes la-boxes-linked-send-b {
-  0%, 44% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  52% { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  60.49% { transform: translate(0px, -4.6px); animation-timing-function: linear; }
-  63.32% { transform: translate(-0.586px, -6.014px); animation-timing-function: linear; }
-  66.14% { transform: translate(-2px, -6.6px); animation-timing-function: linear; }
-  69.83% { transform: translate(-4px, -6.6px); animation-timing-function: linear; }
-  75% { transform: translate(-5.8px, -6.6px); animation-timing-function: linear; }
-  76.5%, 100% { transform: translate(-7.4px, -6.6px) scale(0); }
+  0%, 38% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  46% { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  54.49% { transform: translate(0px, -4.6px); animation-timing-function: linear; }
+  57.32% { transform: translate(-0.586px, -6.014px); animation-timing-function: linear; }
+  60.14% { transform: translate(-2px, -6.6px); animation-timing-function: linear; }
+  63.83% { transform: translate(-4px, -6.6px); animation-timing-function: linear; }
+  69% { transform: translate(-5.8px, -6.6px); animation-timing-function: linear; }
+  70.5%, 100% { transform: translate(-7.4px, -6.6px) scale(0); }
 }
 @keyframes la-boxes-linked-knock-b {
   0%, 31.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -41,9 +41,9 @@ const css = `
   50%, 100% { transform: none; }
 }
 @keyframes la-boxes-linked-knock-a {
-  0%, 76% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  79.5% { transform: translateX(-.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  0%, 70% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  73.5% { transform: translateX(-.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-boxes-linked .la-boxes-linked__fx-packet-a, .la-boxes-linked .la-boxes-linked__fx-packet-b, .la-boxes-linked .la-boxes-linked__box-a, .la-boxes-linked .la-boxes-linked__box-b { animation: none !important; } }
 `
@@ -75,8 +75,8 @@ export function BoxesLinkedIcon({ size = 24, animate, className, ...props }: Box
         <path d="M2.796 3.611A1.6 1.6 0 0 0 2 4.995v3.013a1.6 1.6 0 0 0 .797 1.384l2.4 1.392a1.6 1.6 0 0 0 1.606 0l2.4-1.392A1.6 1.6 0 0 0 10 8.008V4.995a1.6 1.6 0 0 0-.796-1.384l-2.4-1.394a1.6 1.6 0 0 0-1.514-.052z" />
         <path d="m6 6.4 3.79-2.198" />
       </g>
-      <path className="la-boxes-linked__fx-packet-a" strokeWidth={4} d="M6 10.6h.01" />
-      <path className="la-boxes-linked__fx-packet-b" strokeWidth={4} d="M18 12.6h.01" />
+      <path className="la-boxes-linked__fx-packet-a" strokeWidth={4.6} d="M6 10.6h.01" />
+      <path className="la-boxes-linked__fx-packet-b" strokeWidth={4.6} d="M18 12.6h.01" />
     </svg>
   )
 }
