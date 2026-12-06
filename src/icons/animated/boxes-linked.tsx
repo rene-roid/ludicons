@@ -28,12 +28,12 @@ const css = `
 @keyframes la-boxes-linked-send-b {
   0%, 38% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
   46% { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
-  54.49% { transform: translate(0px, -4.6px); animation-timing-function: linear; }
-  57.32% { transform: translate(-0.586px, -6.014px); animation-timing-function: linear; }
-  60.14% { transform: translate(-2px, -6.6px); animation-timing-function: linear; }
-  63.83% { transform: translate(-4px, -6.6px); animation-timing-function: linear; }
-  69% { transform: translate(-5.8px, -6.6px); animation-timing-function: linear; }
-  70.5%, 100% { transform: translate(-7.4px, -6.6px) scale(0); }
+  54.49% { transform: translate(0px, -2.4px); animation-timing-function: linear; }
+  57.32% { transform: translate(-0.586px, -3.814px); animation-timing-function: linear; }
+  60.14% { transform: translate(-2px, -4.4px); animation-timing-function: linear; }
+  63.83% { transform: translate(-4px, -4.4px); animation-timing-function: linear; }
+  69% { transform: translate(-5.8px, -4.4px); animation-timing-function: linear; }
+  70.5%, 100% { transform: translate(-7.4px, -4.4px) scale(0); }
 }
 @keyframes la-boxes-linked-knock-b {
   0%, 31.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -76,7 +76,7 @@ export function BoxesLinkedIcon({ size = 24, animate, className, ...props }: Box
         <path d="m6 6.4 3.79-2.198" />
       </g>
       <path className="la-boxes-linked__fx-packet-a" strokeWidth={4.6} d="M6 10.6h.01" />
-      <path className="la-boxes-linked__fx-packet-b" strokeWidth={4.6} d="M18 12.6h.01" />
+      <path className="la-boxes-linked__fx-packet-b" strokeWidth={4.6} d="M18 10.4h.01" />
     </svg>
   )
 }
