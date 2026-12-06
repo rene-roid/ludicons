@@ -9,7 +9,8 @@ export interface BowArrowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // Archery: the arrow is drawn back along its own line, pulling the string into a V while both limbs flex toward
 // the archer; it holds at full draw, trembling, then lets fly: the arrow shoots off into the distance at the
 // top-right (shrinking into its tip), the string snaps past straight and twangs out, and a fresh arrow is nocked
-// and slid into place.
+// and slid into place. While the arrow is away, an __fx grip closes the gap Lucide leaves in the bow for the
+// shaft (the arc both limbs lie on), so the empty bow reads as a whole bow, not a broken one.
 // The limbs and the string are __fx stand-ins (Lucide draws each limb and its half of the string as one path):
 // each limb rotates about its grip end, and each half of the string rotates about its tip with a scaleX along
 // its own direction, keyframed so its loose end stays on the arrow's nock. The string halves run to the nock
@@ -21,7 +22,8 @@ const css = `
 .la-bow-arrow__string-u { transform-box: view-box; transform-origin: 3.29px 6.29px; }
 .la-bow-arrow__string-l { transform-box: view-box; transform-origin: 17.709px 20.706px; }
 .la-bow-arrow__arrow { transform-box: view-box; transform-origin: 21px 3px; }
-.la-bow-arrow__fx-part { opacity: 0; }
+.la-bow-arrow__fx-part, .la-bow-arrow__fx-grip { opacity: 0; }
+.la-bow-arrow:hover .la-bow-arrow__fx-grip, .la-bow-arrow.la-on .la-bow-arrow__fx-grip { animation: la-bow-arrow-grip 1.3s steps(1, end) both; }
 .la-bow-arrow:hover .la-bow-arrow__bow, .la-bow-arrow.la-on .la-bow-arrow__bow { animation: la-bow-arrow-hide 1.3s steps(1, end) both; }
 .la-bow-arrow:hover .la-bow-arrow__fx-part, .la-bow-arrow.la-on .la-bow-arrow__fx-part { animation: la-bow-arrow-show 1.3s steps(1, end) both; }
 .la-bow-arrow:hover .la-bow-arrow__limb-u, .la-bow-arrow.la-on .la-bow-arrow__limb-u { animation: la-bow-arrow-flex-u 1.3s both; }
@@ -38,6 +40,11 @@ const css = `
   0% { opacity: 0; }
   0.5%, 99% { opacity: 1; }
   99.5%, 100% { opacity: 0; }
+}
+@keyframes la-bow-arrow-grip {
+  0%, 48.46% { opacity: 0; }
+  49.23%, 66.15% { opacity: 1; }
+  66.92%, 100% { opacity: 0; }
 }
 @keyframes la-bow-arrow-flex-u {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
@@ -84,8 +91,8 @@ const css = `
   58.85% { transform: rotate(41.843deg) scaleX(1.014) rotate(-45deg); stroke-dasharray: 1 2.1; animation-timing-function: ease-in-out; }
   63.46% { transform: rotate(46.375deg) scaleX(0.994) rotate(-45deg); stroke-dasharray: 1 2.1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   69.23% { transform: none; stroke-dasharray: 1 2.1; animation-timing-function: linear; }
-  76.15% { transform: none; stroke-dasharray: 1 2.1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  89.23%, 99.5% { transform: none; stroke-dasharray: 0.515 2.1; }
+  68.46% { transform: none; stroke-dasharray: 1 2.1; animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  84.62%, 99.5% { transform: none; stroke-dasharray: 0.515 2.1; }
   100% { transform: none; stroke-dasharray: none; }
 }
 @keyframes la-bow-arrow-string-l {
@@ -101,8 +108,8 @@ const css = `
   58.85% { transform: rotate(-131.853deg) scaleX(1.014) rotate(135.012deg); stroke-dasharray: 1 2.1; animation-timing-function: ease-in-out; }
   63.46% { transform: rotate(-136.388deg) scaleX(0.994) rotate(135.012deg); stroke-dasharray: 1 2.1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   69.23% { transform: none; stroke-dasharray: 1 2.1; animation-timing-function: linear; }
-  76.15% { transform: none; stroke-dasharray: 1 2.1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  89.23%, 99.5% { transform: none; stroke-dasharray: 0.515 2.1; }
+  68.46% { transform: none; stroke-dasharray: 1 2.1; animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  84.62%, 99.5% { transform: none; stroke-dasharray: 0.515 2.1; }
   100% { transform: none; stroke-dasharray: none; }
 }
 @keyframes la-bow-arrow-shoot {
@@ -111,13 +118,13 @@ const css = `
   36.15% { transform: translate(-2.05px, 2.05px) scale(1); opacity: 1; animation-timing-function: ease-in-out; }
   39.62% { transform: translate(-1.85px, 1.85px) scale(1); opacity: 1; animation-timing-function: ease-in-out; }
   43.08% { transform: translate(-2px, 2px) scale(1); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  46.15% { transform: translate(0px, 0px) scale(.7); opacity: 1; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  53.08% { transform: translate(0px, 0px) scale(.05); opacity: 1; animation-timing-function: steps(1, end); }
-  53.85%, 76.15% { transform: translate(-2px, 2px) scale(1); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  83.08% { opacity: 1; }
-  93.08%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+  45.38% { transform: translate(0px, 0px) scale(.72); opacity: 1; animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
+  57.69% { transform: translate(0px, 0px) scale(.05); opacity: 1; animation-timing-function: steps(1, end); }
+  58.46%, 65.38% { transform: translate(-2px, 2px) scale(1); opacity: 0; animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  68.46% { opacity: 1; }
+  84.62%, 100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bow-arrow .la-bow-arrow__bow, .la-bow-arrow .la-bow-arrow__fx-part, .la-bow-arrow .la-bow-arrow__limb-u, .la-bow-arrow .la-bow-arrow__limb-l, .la-bow-arrow .la-bow-arrow__string-u, .la-bow-arrow .la-bow-arrow__string-l, .la-bow-arrow .la-bow-arrow__arrow { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bow-arrow .la-bow-arrow__bow, .la-bow-arrow .la-bow-arrow__fx-part, .la-bow-arrow .la-bow-arrow__limb-u, .la-bow-arrow .la-bow-arrow__limb-l, .la-bow-arrow .la-bow-arrow__string-u, .la-bow-arrow .la-bow-arrow__string-l, .la-bow-arrow .la-bow-arrow__arrow, .la-bow-arrow .la-bow-arrow__fx-grip { animation: none !important; } }
 `
 
 export function BowArrowIcon({ size = 24, animate, className, ...props }: BowArrowIconProps) {
@@ -145,6 +152,7 @@ export function BowArrowIcon({ size = 24, animate, className, ...props }: BowArr
         <path d="M18.575 11.082a13 13 0 0 1 1.048 9.027 1.17 1.17 0 0 1-1.914.597L14 17" />
         <path d="M7 10 3.29 6.29a1.17 1.17 0 0 1 .6-1.91 13 13 0 0 1 9.03 1.05" />
       </g>
+      <path className="la-bow-arrow__fx-grip" d="M12.92 5.43A13 13 0 0 1 18.575 11.082" />
       <g className="la-bow-arrow__limb-u">
         <path className="la-bow-arrow__fx-part" d="M3.29 6.29a1.17 1.17 0 0 1 .6-1.91 13 13 0 0 1 9.03 1.05" />
         <g className="la-bow-arrow__string-u">
