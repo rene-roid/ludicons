@@ -8,22 +8,20 @@ export interface BowlChopsticksIconProps extends Omit<SVGProps<SVGSVGElement>, '
 
 // Picking up a bite: the chopsticks clack shut twice, wide open to snapped shut (each stick turns about its top
 // end, held by the hand, so the tips meet), then open and reach over to the heap of rice, pinch it and lift it
-// clear of the bowl; they hold it up a beat, set it back down (the bowl jolts) and let go, easing back to rest.
+// clear of the bowl; they hold it up a beat, set it back down and let go, easing back to rest.
 // The sticks are masked below the rim line, so their tips stay behind the bowl's front edge.
 const css = `
 .la-bowl-chopsticks__stick-a { transform-box: view-box; transform-origin: 18px 3px; }
 .la-bowl-chopsticks__stick-b { transform-box: view-box; transform-origin: 22px 5px; }
-.la-bowl-chopsticks__bowl { transform-box: view-box; transform-origin: 12px 21px; }
 .la-bowl-chopsticks:hover .la-bowl-chopsticks__grip, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__grip { animation: la-bowl-chopsticks-grip 1.1s both; }
 .la-bowl-chopsticks:hover .la-bowl-chopsticks__stick-a, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__stick-a { animation: la-bowl-chopsticks-pinch-a 1.1s both; }
 .la-bowl-chopsticks:hover .la-bowl-chopsticks__stick-b, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__stick-b { animation: la-bowl-chopsticks-pinch-b 1.1s both; }
-.la-bowl-chopsticks:hover .la-bowl-chopsticks__bowl, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__bowl { animation: la-bowl-chopsticks-jolt 1.1s both; }
 .la-bowl-chopsticks:hover .la-bowl-chopsticks__food, .la-bowl-chopsticks.la-on .la-bowl-chopsticks__food { animation: la-bowl-chopsticks-lift 1.1s both; }
 @keyframes la-bowl-chopsticks-grip {
   0%, 22% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  38%, 44% { transform: translate(-4.4px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56%, 64% { transform: translate(-4.4px, -1.8px); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
-  72% { transform: translate(-4.4px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38%, 44% { transform: translate(-3.2px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 64% { transform: translate(-3.2px, -1.8px); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  72% { transform: translate(-3.2px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   94%, 100% { transform: none; }
 }
 @keyframes la-bowl-chopsticks-pinch-a {
@@ -48,17 +46,12 @@ const css = `
   78% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   94%, 100% { transform: none; }
 }
-@keyframes la-bowl-chopsticks-jolt {
-  0%, 71.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.5% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90%, 100% { transform: none; }
-}
 @keyframes la-bowl-chopsticks-lift {
   0%, 44% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   56%, 64% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
   72%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bowl-chopsticks .la-bowl-chopsticks__grip, .la-bowl-chopsticks .la-bowl-chopsticks__stick-a, .la-bowl-chopsticks .la-bowl-chopsticks__stick-b, .la-bowl-chopsticks .la-bowl-chopsticks__bowl, .la-bowl-chopsticks .la-bowl-chopsticks__food { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bowl-chopsticks .la-bowl-chopsticks__grip, .la-bowl-chopsticks .la-bowl-chopsticks__stick-a, .la-bowl-chopsticks .la-bowl-chopsticks__stick-b, .la-bowl-chopsticks .la-bowl-chopsticks__food { animation: none !important; } }
 `
 
 export function BowlChopsticksIcon({ size = 24, animate, className, ...props }: BowlChopsticksIconProps) {
@@ -90,7 +83,7 @@ export function BowlChopsticksIcon({ size = 24, animate, className, ...props }: 
           <path className="la-bowl-chopsticks__stick-b" d="m22 5-4 7" />
         </g>
       </g>
-      <g className="la-bowl-chopsticks__bowl">
+      <g>
         <path d="M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z" />
         <path className="la-bowl-chopsticks__food" d="M5 11.95a3.5 3.5 0 1 1 5 0" />
         <path d="M7 21h10" />
