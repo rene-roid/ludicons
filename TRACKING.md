@@ -365,6 +365,7 @@ alphabetical order lucide.dev/icons lists them.
 | 262 | `bowling` | `bowling.tsx` | near miss: the ball rocks back, then rolls hard into the pin, its finger holes turning a whole turn (passing behind the pin); the pin is knocked up onto one base corner, teeters, rocks back onto the other and stays up | ✅ done |
 | 263 | `box` | `box.tsx` | heavy parcel: hoisted, tilting as it comes off the floor, hangs a beat and is dropped flat: it lands hard, squashing down from its bottom corner, and dust puffs out on both sides | ✅ done |
 | 264 | `box-dashed` | `box-dashed.tsx` | made real: while it is hoisted like box the dashes stretch along the outline into a solid box, which thuds down with dust, then splits back into dashes | ✅ done |
+| 265 | `boxes` | `boxes.tsx` | stacking: the top box is lifted and set back down crooked: it lands on one corner (that box jolts), falls flat, rocks over onto the other corner (the other box jolts) and settles on the stack | ✅ done |
 
 ## Conventions for an animated icon file
 
