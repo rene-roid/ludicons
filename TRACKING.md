@@ -356,6 +356,9 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 254 | `book-up` | `book-up.tsx` | uploading: thumped down like book, then the arrow crouches down into the book and shoots up, twice (book-down mirrored) | ✅ done |
 | 255 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the arrow crouches deep into the book and thrusts up twice, the top chevron punching out through the gap in the cover | ✅ done |
+| 256 | `bookmark-x` | `bookmark-x.tsx` | unsaved: the X is snatched off as the ribbon is drawn up and dropped like bookmark; once its tail has swung, the X is stamped back on (falls big and tilted) and the blow knocks the bookmark down a little | ✅ done |
+| 257 | `bot-message-square` | `bot-message-square.tsx` | typing a reply: cocks its head like bot and straightens; its eye slits shrink into dots, a third dot pops up between them and the three bounce in a wave, twice, like a chat typing indicator, then the eyes open again | ✅ done |
+| 258 | `bot-x` | `bot-x.tsx` | denied: the X is snatched off as it cocks its head like bot (the corner heals whole); once it straightens the X is stamped back into its corner and the blow makes it shake its head "no", the antenna whipping the other way | ✅ done |
 
 ## Conventions for an animated icon file
 
