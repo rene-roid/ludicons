@@ -28,7 +28,7 @@ const css = `
 }
 @keyframes la-braces-sigma-write {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  7%, 30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
+  12%, 30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
   52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-braces-sigma .la-braces-sigma__left, .la-braces-sigma .la-braces-sigma__right, .la-braces-sigma .la-braces-sigma__sigma { animation: none !important; } }
