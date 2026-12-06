@@ -7,16 +7,11 @@ export interface BoxingGloveIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 }
 
 // One-two: the glove pulls back (shrinking away and turning), snaps out in a quick jab, pulls back further and
-// throws the big punch right at you: it lands bigger than at rest, impact lines burst out of the corners, and it
-// eases back to guard. The line weight is kept at 2 through the scaling.
+// throws the big punch right at you: it lands bigger than at rest, and it eases back to guard.
+// The line weight is kept at 2 through the scaling.
 const css = `
 .la-boxing-glove__glove { transform-box: view-box; transform-origin: 12px 12px; }
-.la-boxing-glove__fx-tick-tl, .la-boxing-glove__fx-tick-tr, .la-boxing-glove__fx-tick-bl, .la-boxing-glove__fx-tick-br { opacity: 0; }
 .la-boxing-glove:hover .la-boxing-glove__glove, .la-boxing-glove.la-on .la-boxing-glove__glove { animation: la-boxing-glove-punch 1.1s both; }
-.la-boxing-glove:hover .la-boxing-glove__fx-tick-tl, .la-boxing-glove.la-on .la-boxing-glove__fx-tick-tl { animation: la-boxing-glove-tick .36s 0.470s ease-out both; }
-.la-boxing-glove:hover .la-boxing-glove__fx-tick-tr, .la-boxing-glove.la-on .la-boxing-glove__fx-tick-tr { animation: la-boxing-glove-tick .36s 0.485s ease-out both; }
-.la-boxing-glove:hover .la-boxing-glove__fx-tick-bl, .la-boxing-glove.la-on .la-boxing-glove__fx-tick-bl { animation: la-boxing-glove-tick .36s 0.500s ease-out both; }
-.la-boxing-glove:hover .la-boxing-glove__fx-tick-br, .la-boxing-glove.la-on .la-boxing-glove__fx-tick-br { animation: la-boxing-glove-tick .36s 0.515s ease-out both; }
 @keyframes la-boxing-glove-punch {
   0% { transform: none; stroke-width: 2.00px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   17.27% { transform: rotate(-12deg) scale(0.8); stroke-width: 2.50px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -26,13 +21,7 @@ const css = `
   50.91% { transform: rotate(3deg) scale(1.08); stroke-width: 1.85px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   80%, 100% { transform: none; stroke-width: 2.00px; }
 }
-@keyframes la-boxing-glove-tick {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  10% { opacity: 1; }
-  45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
-}
-@media (prefers-reduced-motion: reduce) { .la-boxing-glove .la-boxing-glove__glove, .la-boxing-glove .la-boxing-glove__fx-tick-tl, .la-boxing-glove .la-boxing-glove__fx-tick-tr, .la-boxing-glove .la-boxing-glove__fx-tick-bl, .la-boxing-glove .la-boxing-glove__fx-tick-br { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-boxing-glove .la-boxing-glove__glove { animation: none !important; } }
 `
 
 export function BoxingGloveIcon({ size = 24, animate, className, ...props }: BoxingGloveIconProps) {
@@ -57,10 +46,6 @@ export function BoxingGloveIcon({ size = 24, animate, className, ...props }: Box
         <path d="M7 7v4" />
       </g>
       {/* impact lines burst out of the corners when the big punch lands */}
-      <path className="la-boxing-glove__fx-tick-tl" pathLength={1} d="M4.2 4.2 1.6 1.6" />
-      <path className="la-boxing-glove__fx-tick-tr" pathLength={1} d="M19.8 4.2l2.6-2.6" />
-      <path className="la-boxing-glove__fx-tick-bl" pathLength={1} d="M5 19.2l-2.8 2.6" />
-      <path className="la-boxing-glove__fx-tick-br" pathLength={1} d="M21.2 21.2l1.6 1.6" />
     </svg>
   )
 }
