@@ -22,8 +22,8 @@ const css = `
   20.02% { transform: translate(0.586px, 6.814px); animation-timing-function: linear; }
   22.67% { transform: translate(2px, 7.4px); animation-timing-function: linear; }
   26.14% { transform: translate(4px, 7.4px); animation-timing-function: linear; }
-  31% { transform: translate(6.8px, 7.4px); animation-timing-function: linear; }
-  34%, 100% { transform: translate(7.6px, 7.4px) scale(0); }
+  31% { transform: translate(6px, 7.4px); animation-timing-function: linear; }
+  32.5%, 100% { transform: translate(7.6px, 7.4px) scale(0); }
 }
 @keyframes la-boxes-linked-send-b {
   0%, 44% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
@@ -32,11 +32,11 @@ const css = `
   63.32% { transform: translate(-0.586px, -6.014px); animation-timing-function: linear; }
   66.14% { transform: translate(-2px, -6.6px); animation-timing-function: linear; }
   69.83% { transform: translate(-4px, -6.6px); animation-timing-function: linear; }
-  75% { transform: translate(-6.8px, -6.6px); animation-timing-function: linear; }
-  78%, 100% { transform: translate(-7.6px, -6.6px) scale(0); }
+  75% { transform: translate(-5.8px, -6.6px); animation-timing-function: linear; }
+  76.5%, 100% { transform: translate(-7.4px, -6.6px) scale(0); }
 }
 @keyframes la-boxes-linked-knock-b {
-  0%, 32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0%, 31.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   35.5% { transform: translateX(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   50%, 100% { transform: none; }
 }
