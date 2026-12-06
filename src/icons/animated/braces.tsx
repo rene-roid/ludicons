@@ -13,13 +13,13 @@ const css = `
 .la-braces:hover .la-braces__right, .la-braces.la-on .la-braces__right { animation: la-braces-right 0.9s both; }
 @keyframes la-braces-left {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  24.44%, 27.78% { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  24.44%, 27.78% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   36.67%, 46.67% { transform: translateX(2.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   83.33%, 100% { transform: none; }
 }
 @keyframes la-braces-right {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  24.44%, 27.78% { transform: translateX(1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  24.44%, 27.78% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   36.67%, 46.67% { transform: translateX(-2.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   83.33%, 100% { transform: none; }
 }

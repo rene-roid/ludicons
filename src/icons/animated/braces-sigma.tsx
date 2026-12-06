@@ -16,13 +16,13 @@ const css = `
 .la-braces-sigma:hover .la-braces-sigma__sigma, .la-braces-sigma.la-on .la-braces-sigma__sigma { animation: la-braces-sigma-write 1.15s both; }
 @keyframes la-braces-sigma-left {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  19.13%, 53.91% { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  19.13%, 53.91% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   60%, 66.96% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   86.96%, 100% { transform: none; }
 }
 @keyframes la-braces-sigma-right {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  19.13%, 53.91% { transform: translateX(1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  19.13%, 53.91% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   60%, 66.96% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   86.96%, 100% { transform: none; }
 }
