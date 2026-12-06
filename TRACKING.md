@@ -363,6 +363,8 @@ alphabetical order lucide.dev/icons lists them.
 | 260 | `bow-arrow` | `bow-arrow.tsx` | archery: the arrow is drawn back along its line, pulling the string into a V while the limbs flex; it trembles at full draw, then lets fly: the arrow shoots off into the distance at the top-right, the string snaps past straight and twangs, and a fresh arrow is nocked and slid into place | ✅ done |
 | 261 | `bowl-chopsticks` | `bowl-chopsticks.tsx` | digging in: the chopsticks clack shut twice, open wide and dive into the bowl behind its front rim, pinch a bite (the poke jolts the bowl and the heap of rice hops), then lift back out and ease open | ✅ done |
 | 262 | `bowling` | `bowling.tsx` | near miss: the ball rocks back, then rolls hard into the pin, its finger holes turning a whole turn (passing behind the pin); the pin is knocked up onto one base corner, teeters, rocks back onto the other and stays up | ✅ done |
+| 263 | `box` | `box.tsx` | heavy parcel: hoisted, tilting as it comes off the floor, hangs a beat and is dropped flat: it lands hard, squashing down from its bottom corner, and dust puffs out on both sides | ✅ done |
+| 264 | `box-dashed` | `box-dashed.tsx` | made real: while it is hoisted like box the dashes stretch along the outline into a solid box, which thuds down with dust, then splits back into dashes | ✅ done |
 
 ## Conventions for an animated icon file
 
