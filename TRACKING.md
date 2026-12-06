@@ -350,6 +350,13 @@ alphabetical order lucide.dev/icons lists them.
 | 252 | `bot-off` | `bot-off.tsx` | shut down: the slash pulls back and the cuts heal (antenna, corner, right eye); the robot leans away to cock its head, but the slash slices back down as it swings through upright and it stops dead: its eye squeezes shut and the whole sign is held squashed, shivering, before it lets go | ✅ done |
 | 253 | `bot-plus` | `bot-plus.tsx` | added: cocks its head like bot; as it straightens up, the plus pops, swelling big and easing back | ✅ done |
 
+## Batch 15 — up to `brackets` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 254 | `book-up` | `book-up.tsx` | uploading: thumped down like book, then the arrow crouches down into the book and shoots up, twice (book-down mirrored) | ✅ done |
+| 255 | `book-up-2` | `book-up-2.tsx` | sent up and out: thumped down like book, then the arrow crouches deep into the book and thrusts up twice, the top chevron punching out through the gap in the cover | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
