@@ -34,9 +34,9 @@ const css = `
 @keyframes la-box-dust {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   10% { opacity: 1; }
-  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  97% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  78% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+  78.5%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
 }
 @keyframes la-box-shadow {
   0%, 4% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
