@@ -6,20 +6,19 @@ export interface BoxingGloveIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// One-two: the glove pulls back (shrinking away and turning), snaps out in a quick jab, pulls back further and
-// throws the big punch right at you: it lands bigger than at rest, and it eases back to guard.
+// Haymaker: the glove draws back for one big punch (shrinking away and turning), holds it coiled a beat, then
+// throws it right at you: it lands bigger than at rest, and it eases back to guard.
 // The line weight is kept at 2 through the scaling.
 const css = `
 .la-boxing-glove__glove { transform-box: view-box; transform-origin: 12px 12px; }
-.la-boxing-glove:hover .la-boxing-glove__glove, .la-boxing-glove.la-on .la-boxing-glove__glove { animation: la-boxing-glove-punch 1.1s both; }
+.la-boxing-glove:hover .la-boxing-glove__glove, .la-boxing-glove.la-on .la-boxing-glove__glove { animation: la-boxing-glove-punch 1s both; }
 @keyframes la-boxing-glove-punch {
-  0% { transform: none; stroke-width: 2.00px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  17.27% { transform: rotate(-12deg) scale(0.8); stroke-width: 2.50px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  24.55% { transform: rotate(3deg) scale(1.05); stroke-width: 1.90px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  36.36% { transform: rotate(-14deg) scale(0.78); stroke-width: 2.56px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  42.73% { transform: rotate(4deg) scale(1.09); stroke-width: 1.83px; animation-timing-function: ease-out; }
-  50.91% { transform: rotate(3deg) scale(1.08); stroke-width: 1.85px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80%, 100% { transform: none; stroke-width: 2.00px; }
+  0% { transform: none; stroke-width: 2.00px; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  30% { transform: rotate(-14deg) scale(0.78); stroke-width: 2.56px; animation-timing-function: ease-in-out; }
+  36% { transform: rotate(-15deg) scale(0.77); stroke-width: 2.60px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  43% { transform: rotate(4deg) scale(1.06); stroke-width: 1.89px; animation-timing-function: ease-out; }
+  52% { transform: rotate(3deg) scale(1.05); stroke-width: 1.90px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82%, 100% { transform: none; stroke-width: 2.00px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-boxing-glove .la-boxing-glove__glove { animation: none !important; } }
 `
