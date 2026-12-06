@@ -11,12 +11,11 @@ export interface BookmarkXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 // straight back to rest. While it moves, the ribbon is drawn by __fx stand-ins (top, two sides that scaleY from y=5, the fork
 // riding on their ends with the same keyframes), so the line weight never changes; the Lucide path is hidden
 // meanwhile and handed back on the last frame.
-// Unsaved: the X is snatched off (it lifts toward you and fades) as the ribbon is drawn up; once the ribbon has
-// dropped and swung, the X is stamped back on like archive-x's (falls from 2.6x, tilted, with a fast ease-in) and
-// the blow knocks the whole bookmark down a little before it eases back.
+// Unsaved: the X is printed on the ribbon, so it rides up with it (shrinking into the short tab) and drops back
+// down with it; then it is pressed on again like a rubber stamp: it lifts toward you, tilted, and slams down
+// (overshooting small), and the blow knocks the whole bookmark down a little before it eases back.
 const css = `
 .la-bookmark-x__sway { transform-box: view-box; transform-origin: 12px 3px; }
-.la-bookmark-x { overflow: visible; }
 .la-bookmark-x__fx-sides { transform-box: view-box; transform-origin: 12px 5px; }
 .la-bookmark-x__fx-top, .la-bookmark-x__fx-sides, .la-bookmark-x__fx-fork { opacity: 0; }
 .la-bookmark-x:hover .la-bookmark-x__sway, .la-bookmark-x.la-on .la-bookmark-x__sway { animation: la-bookmark-x-sway 1.1s both; }
@@ -62,16 +61,18 @@ const css = `
   80%, 100% { transform: none; }
 }
 @keyframes la-bookmark-x-stamp {
-  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  10% { transform: scale(1.6) rotate(-12deg); opacity: 0; }
-  10.1%, 50% { transform: scale(2.6) rotate(-25deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  54% { opacity: 1; }
-  60% { transform: scale(.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76%, 100% { transform: none; opacity: 1; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  18% { transform: translateY(-2.4px) scale(.76); animation-timing-function: ease-in-out; }
+  25% { transform: translateY(-2.45px) scale(.76); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37% { transform: translateY(.3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  51% { transform: scale(1.3) rotate(-14deg); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  57% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  74%, 100% { transform: none; }
 }
 @keyframes la-bookmark-x-knock {
-  0%, 59.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63% { transform: translateY(1px) scale(1.03, .96); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  0%, 56.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { transform: translateY(1px) scale(1.03, .96); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   80%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bookmark-x .la-bookmark-x__sway, .la-bookmark-x .la-bookmark-x__ribbon, .la-bookmark-x .la-bookmark-x__fx-top, .la-bookmark-x .la-bookmark-x__fx-sides, .la-bookmark-x .la-bookmark-x__fx-fork, .la-bookmark-x .la-bookmark-x__cross, .la-bookmark-x .la-bookmark-x__knock { animation: none !important; } }
