@@ -6,9 +6,10 @@ export interface BringToFrontIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Brought to the top of the pile: the middle tile is plucked up toward you (bigger, tilted, line weight held) while
-// the tiles behind it sink back into their corners; it hangs there a beat, then is slapped down on top, landing a
-// little small, and the blow knocks the back tiles outward before everything eases back.
+// Brought to the top of the pile: the middle tile is pressed back into the pile first (smaller, line weight held),
+// then plucked up toward you, big, while the tiles behind it shrink far back into their corners, leaving a clear
+// gap around it; it hangs there a beat, then is slapped down on top and the blow knocks the back tiles out into
+// their corners before everything eases back.
 const css = `
 .la-bring-to-front__front { transform-box: view-box; transform-origin: 12px 12px; }
 .la-bring-to-front__back-tl { transform-box: view-box; transform-origin: 2px 2px; }
@@ -17,22 +18,22 @@ const css = `
 .la-bring-to-front:hover .la-bring-to-front__back-tl, .la-bring-to-front.la-on .la-bring-to-front__back-tl { animation: la-bring-to-front-knock-tl 1s both; }
 .la-bring-to-front:hover .la-bring-to-front__back-br, .la-bring-to-front.la-on .la-bring-to-front__back-br { animation: la-bring-to-front-knock-br 1s both; }
 @keyframes la-bring-to-front-pluck {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26%, 36% { transform: rotate(-9deg) scale(1.25); stroke-width: 1.6px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44% { transform: scale(.9); stroke-width: 2.22px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 100% { transform: none; stroke-width: 2px; }
+  0% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
+  14% { transform: scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 42% { transform: scale(1.2); stroke-width: 1.67px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  50%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-bring-to-front-knock-tl {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26%, 40% { transform: scale(.8); stroke-width: 2.5px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48% { transform: translate(-.9px, -.9px); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  76%, 100% { transform: none; stroke-width: 2px; }
+  0%, 14% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 42% { transform: scale(.65); stroke-width: 3.08px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  50% { transform: translate(-.9px, -.9px); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  78%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-bring-to-front-knock-br {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26%, 40% { transform: scale(.8); stroke-width: 2.5px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48% { transform: translate(.9px, .9px); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  76%, 100% { transform: none; stroke-width: 2px; }
+  0%, 14% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 42% { transform: scale(.65); stroke-width: 3.08px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  50% { transform: translate(.9px, .9px); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  78%, 100% { transform: none; stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bring-to-front .la-bring-to-front__front, .la-bring-to-front .la-bring-to-front__back-tl, .la-bring-to-front .la-bring-to-front__back-br { animation: none !important; } }
 `
