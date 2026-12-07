@@ -6,27 +6,36 @@ export interface BrainIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Eureka: the brain ponders, tilting slowly over to one side and then the other on its base, then snaps upright as
-// the idea strikes and two bold rays of inspiration flash out of its top corners and fly off.
+// A thought fires: the brain's insides go blank (the fold folds back into its tip on the stem, and the stem drains
+// down into the brain stem at the bottom), then the thought shoots up the stem, faster and faster, and as it passes
+// the fold's tip the fold flicks open to both sides (__fx halves stand in for the one-path fold); the outline stays
+// still throughout.
 const css = `
-.la-brain__tilt { transform-box: view-box; transform-origin: 12px 22px; }
-.la-brain__fx-ray { opacity: 0; }
-.la-brain:hover .la-brain__tilt, .la-brain.la-on .la-brain__tilt { animation: la-brain-ponder 1.1s both; }
-.la-brain:hover .la-brain__fx-ray, .la-brain.la-on .la-brain__fx-ray { animation: la-brain-ray 1.1s both; }
-@keyframes la-brain-ponder {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  42% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.55, 0, .2, 1); }
-  52%, 100% { transform: none; }
+.la-brain__fx-fold { opacity: 0; }
+.la-brain:hover .la-brain__stem, .la-brain.la-on .la-brain__stem { animation: la-brain-rise .8s both; }
+.la-brain:hover .la-brain__fold, .la-brain.la-on .la-brain__fold { animation: la-brain-hide .8s steps(1, end) both; }
+.la-brain:hover .la-brain__fx-fold, .la-brain.la-on .la-brain__fx-fold { animation: la-brain-show .8s steps(1, end) both, la-brain-flick .8s both; }
+@keyframes la-brain-rise {
+  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  16%, 21% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .8); }
+  44%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-brain-ray {
-  0%, 49.5% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  50% { opacity: 1; }
-  57%, 62% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  74% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
-  74.5%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+@keyframes la-brain-flick {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  12%, 41% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  60%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-brain .la-brain__tilt, .la-brain .la-brain__fx-ray { animation: none !important; } }
+@keyframes la-brain-hide {
+  0% { opacity: 1; }
+  1%, 60% { opacity: 0; }
+  60.5%, 100% { opacity: 1; }
+}
+@keyframes la-brain-show {
+  0% { opacity: 0; }
+  1%, 60% { opacity: 1; }
+  60.5%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-brain .la-brain__stem, .la-brain .la-brain__fold, .la-brain .la-brain__fx-fold { animation: none !important; } }
 `
 
 export function BrainIcon({ size = 24, animate, className, ...props }: BrainIconProps) {
@@ -45,19 +54,17 @@ export function BrainIcon({ size = 24, animate, className, ...props }: BrainIcon
       {...props}
     >
       <style>{css}</style>
-      <g className="la-brain__tilt">
-        <path d="M12 18V5" />
-        <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
-        <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" />
-        <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" />
-        <path d="M18 18a4 4 0 0 0 2-7.465" />
-        <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" />
-        <path d="M6 18a4 4 0 0 1-2-7.465" />
-        <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />
-      </g>
-      {/* the rays of inspiration, flying out of the top corners */}
-      <path className="la-brain__fx-ray" pathLength={1} d="M3.9 3.9 1.6 1.6" />
-      <path className="la-brain__fx-ray" pathLength={1} d="m20.1 3.9 2.3-2.3" />
+      <path className="la-brain__stem" pathLength={1} d="M12 18V5" />
+      <path className="la-brain__fold" d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+      <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" />
+      <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" />
+      <path d="M18 18a4 4 0 0 0 2-7.465" />
+      <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" />
+      <path d="M6 18a4 4 0 0 1-2-7.465" />
+      <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />
+      {/* the fold in two halves, each drawn out from its tip on the stem */}
+      <path className="la-brain__fx-fold" pathLength={1} d="M12 9a4.17 4.17 0 0 0 3 4" />
+      <path className="la-brain__fx-fold" pathLength={1} d="M12 9a4.17 4.17 0 0 1-3 4" />
     </svg>
   )
 }

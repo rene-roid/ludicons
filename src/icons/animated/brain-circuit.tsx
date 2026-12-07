@@ -6,9 +6,9 @@ export interface BrainCircuitIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Power cut and surge: the circuit goes dark, its traces sucked back into the brain one after another (the branch
-// first) and each pad winking out as its trace leaves it; a beat later the current shoots back out along every
-// trace at once (the branch sprouting as it passes) and each pad lights up with a pop as the current reaches it.
+// Firing: a pulse of current runs through the circuit one trace after another, top to bottom; each trace is sucked
+// back into the brain (the top one taking its branch with it) and shot straight back out, and its pad winks out as
+// the trace leaves it and lights up again with a pop as the current reaches it. Two traces always stay drawn.
 const css = `
 .la-brain-circuit__p1, .la-brain-circuit__p2, .la-brain-circuit__p3, .la-brain-circuit__p4 { transform-box: fill-box; transform-origin: center; }
 .la-brain-circuit:hover .la-brain-circuit__t1, .la-brain-circuit.la-on .la-brain-circuit__t1 { animation: la-brain-circuit-t1 1.2s both; }
@@ -20,48 +20,48 @@ const css = `
 .la-brain-circuit:hover .la-brain-circuit__p3, .la-brain-circuit.la-on .la-brain-circuit__p3 { animation: la-brain-circuit-p3 1.2s both; }
 .la-brain-circuit:hover .la-brain-circuit__p4, .la-brain-circuit.la-on .la-brain-circuit__p4 { animation: la-brain-circuit-p4 1.2s both; }
 @keyframes la-brain-circuit-t4 {
-  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  13%, 40% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  50%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  10%, 21% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  30%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-brain-circuit-t3 {
-  0%, 10% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  21%, 36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  47%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  16% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  27%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-brain-circuit-t1 {
-  0%, 7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  17%, 36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  45%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 22% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  31% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  40%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-brain-circuit-t2 {
-  0%, 7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  19%, 36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  47%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  59%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-brain-circuit-p4 {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8%, 50% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  75%, 100% { transform: none; }
+  0%, 3% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  7%, 30% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  52%, 100% { transform: none; }
 }
 @keyframes la-brain-circuit-p3 {
-  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  14%, 47% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  72%, 100% { transform: none; }
+  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  10%, 27% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  49%, 100% { transform: none; }
 }
 @keyframes la-brain-circuit-p1 {
-  0%, 7% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11%, 45% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  70%, 100% { transform: none; }
+  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  26%, 40% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  62%, 100% { transform: none; }
 }
 @keyframes la-brain-circuit-p2 {
-  0%, 7% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11%, 47% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  72%, 100% { transform: none; }
+  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40%, 59% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  81%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-brain-circuit .la-brain-circuit__t1, .la-brain-circuit .la-brain-circuit__t2, .la-brain-circuit .la-brain-circuit__t3, .la-brain-circuit .la-brain-circuit__t4, .la-brain-circuit .la-brain-circuit__p1, .la-brain-circuit .la-brain-circuit__p2, .la-brain-circuit .la-brain-circuit__p3, .la-brain-circuit .la-brain-circuit__p4 { animation: none !important; } }
 `
