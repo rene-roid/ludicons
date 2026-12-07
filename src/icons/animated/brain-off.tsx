@@ -11,29 +11,29 @@ export interface BrainOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // swipes back down through it, accelerating, and cuts it again as it passes.
 const css = `
 .la-brain-off__fx-tl, .la-brain-off__fx-mid, .la-brain-off__fx-br { opacity: 0; }
-.la-brain-off:hover .la-brain-off__slash, .la-brain-off.la-on .la-brain-off__slash { animation: la-brain-off-slash 1.2s both; }
-.la-brain-off:hover .la-brain-off__fx-br, .la-brain-off.la-on .la-brain-off__fx-br { animation: la-brain-off-heal-br 1.2s steps(1, end) both; }
-.la-brain-off:hover .la-brain-off__fx-mid, .la-brain-off.la-on .la-brain-off__fx-mid { animation: la-brain-off-heal-mid 1.2s steps(1, end) both; }
-.la-brain-off:hover .la-brain-off__fx-tl, .la-brain-off.la-on .la-brain-off__fx-tl { animation: la-brain-off-heal-tl 1.2s steps(1, end) both; }
+.la-brain-off:hover .la-brain-off__slash, .la-brain-off.la-on .la-brain-off__slash { animation: la-brain-off-slash .8s both; }
+.la-brain-off:hover .la-brain-off__fx-br, .la-brain-off.la-on .la-brain-off__fx-br { animation: la-brain-off-heal-br .8s steps(1, end) both; }
+.la-brain-off:hover .la-brain-off__fx-mid, .la-brain-off.la-on .la-brain-off__fx-mid { animation: la-brain-off-heal-mid .8s steps(1, end) both; }
+.la-brain-off:hover .la-brain-off__fx-tl, .la-brain-off.la-on .la-brain-off__fx-tl { animation: la-brain-off-heal-tl .8s steps(1, end) both; }
 @keyframes la-brain-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  12%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  44%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  18%, 51% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  66%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-brain-off-heal-br {
   0% { opacity: 0; }
-  4.5% { opacity: 1; }
-  43.5%, 100% { opacity: 0; }
+  6.75% { opacity: 1; }
+  65.25%, 100% { opacity: 0; }
 }
 @keyframes la-brain-off-heal-mid {
   0% { opacity: 0; }
-  8.5% { opacity: 1; }
-  42%, 100% { opacity: 0; }
+  12.75% { opacity: 1; }
+  63%, 100% { opacity: 0; }
 }
 @keyframes la-brain-off-heal-tl {
   0% { opacity: 0; }
-  11% { opacity: 1; }
-  40.5%, 100% { opacity: 0; }
+  16.5% { opacity: 1; }
+  60.75%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-brain-off .la-brain-off__slash, .la-brain-off .la-brain-off__fx-br, .la-brain-off .la-brain-off__fx-mid, .la-brain-off .la-brain-off__fx-tl { animation: none !important; } }
 `

@@ -33,7 +33,7 @@ const css = `
   62%, 100% { transform: none; }
 }
 @keyframes la-brush-drop {
-  0%, 29% { opacity: 0; transform: translate(-7.8px, -.1px) scale(.6); animation-timing-function: linear; }
+  0%, 29% { opacity: 0; transform: translate(-7px, -.4px) scale(.85); animation-timing-function: linear; }
   29.5% { opacity: 1; }
   36% { opacity: 1; transform: translate(-5px, -1.2px); animation-timing-function: linear; }
   42% { opacity: 1; transform: translate(-2.2px, -1.1px); animation-timing-function: linear; }
