@@ -7,8 +7,8 @@ export interface BubblesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Pop!: the right bubble swells and quivers, stretching one way and the other, then pops: it is gone in a blink and
-// a ring of burst lines flies out where it was, jostling the other two bubbles away; a fresh bubble is then blown
-// up in its place from a speck.
+// four bold burst lines fly out of its corners, jostling the other two bubbles away; a fresh bubble is
+// then blown up in its place from nothing.
 const css = `
 .la-bubbles__pop { transform-box: fill-box; transform-origin: center; }
 .la-bubbles__big { transform-box: fill-box; transform-origin: center; }
@@ -24,7 +24,7 @@ const css = `
   22% { transform: scale(1.14, 1.04); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
   28% { transform: scale(1.04, 1.14); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
   33.9% { transform: scale(1.12); stroke-width: 1.82px; animation-timing-function: steps(1, end); }
-  34%, 50% { transform: scale(.1); stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  34%, 50% { transform: scale(0); stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
   78%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-bubbles-gone {
@@ -74,13 +74,11 @@ export function BubblesIcon({ size = 24, animate, className, ...props }: Bubbles
       </g>
       <circle className="la-bubbles__pop" cx="18.5" cy="8.5" r="3.5" />
       <circle className="la-bubbles__small" cx="7.5" cy="4.5" r="2.5" />
-      {/* the burst: six short lines flying out from where the bubble was */}
-      <path className="la-bubbles__fx-burst" pathLength={1} strokeWidth={1.5} d="M18.5 5.6V4.1" />
-      <path className="la-bubbles__fx-burst" pathLength={1} strokeWidth={1.5} d="m21.01 7.05 1.3-.75" />
-      <path className="la-bubbles__fx-burst" pathLength={1} strokeWidth={1.5} d="m21.01 9.95 1.3.75" />
-      <path className="la-bubbles__fx-burst" pathLength={1} strokeWidth={1.5} d="M18.5 11.4v1.5" />
-      <path className="la-bubbles__fx-burst" pathLength={1} strokeWidth={1.5} d="m15.99 9.95-1.3.75" />
-      <path className="la-bubbles__fx-burst" pathLength={1} strokeWidth={1.5} d="m15.99 7.05-1.3-.75" />
+      {/* the burst: four bold lines flying out diagonally from where the bubble was */}
+      <path className="la-bubbles__fx-burst" pathLength={1} d="m20.62 6.38 1.42-1.42" />
+      <path className="la-bubbles__fx-burst" pathLength={1} d="m20.62 10.62 1.42 1.42" />
+      <path className="la-bubbles__fx-burst" pathLength={1} d="m16.38 10.62-1.42 1.42" />
+      <path className="la-bubbles__fx-burst" pathLength={1} d="m16.38 6.38-1.42-1.42" />
     </svg>
   )
 }

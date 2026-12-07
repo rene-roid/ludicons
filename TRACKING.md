@@ -384,11 +384,11 @@ alphabetical order lucide.dev/icons lists them.
 | 282 | `briefcase-medical` | `briefcase-medical.tsx` | emergency: carried in like briefcase; the moment it lands the cross swells big like a sign lighting up, holds, and eases back | ✅ done |
 | 283 | `briefcase-plus` | `briefcase-plus.tsx` | added: the plus shrinks away as the case is grabbed, the case is carried like briefcase, and once it has landed the plus pops back into its corner from nothing and settles | ✅ done |
 | 284 | `bring-to-front` | `bring-to-front.tsx` | brought to the top of the pile: the middle tile is pressed back into the pile, then plucked up toward you, big, while the back tiles shrink far into their corners; it is slapped down on top and the blow knocks the back tiles out into their corners | ✅ done |
-| 286 | `broom` | `broom.tsx` | sweeping: lifted and drawn back, then swept hard twice, swinging from the hand at the top of the handle with the bristles dragging a beat behind; each forward stroke kicks a puff of dust out ahead of the head | ✅ done |
-| 287 | `broom-sparkles` | `broom-sparkles.tsx` | swept clean: sweeps twice like broom, then the sparkles twinkle one after another, each swelling and turning into an x and back | ✅ done |
-| 288 | `brush` | `brush.tsx` | flicked paint: the loaded brush is cocked back about its grip and flicked forward, the bristles whipping behind; a fat drop of paint flies off the tip, splats on the floor with two specks of spatter, and dries away | ✅ done |
+| 286 | `broom` | `broom.tsx` | sweeping: lifted and drawn back, then swept hard twice, swinging from the hand at the top of the handle with the bristles dragging a beat behind on every stroke | ✅ done |
+| 287 | `broom-sparkles` | `broom-sparkles.tsx` | swept clean: the sparkles go out one by one as the broom is drawn back, it sweeps twice like broom, then the sparkles pop back on in the same order, each swelling up from nothing and settling | ✅ done |
+| 288 | `brush` | `brush.tsx` | flicked paint: the loaded brush is cocked back about its grip and flicked forward, the bristles whipping behind; a fat drop of paint flies off the tip and splats into a wide puddle on the floor, which sits a beat and is gone in a quick shrink | ✅ done |
 | 289 | `brush-cleaning` | `brush-cleaning.tsx` | scrubbing: pressed down onto the floor, bristles squashing, then scrubbed hard from side to side twice while the bristles stay planted and bend under the handle; let up and eased back | ✅ done |
-| 290 | `bubbles` | `bubbles.tsx` | pop!: the right bubble swells and quivers, then pops into a ring of burst lines that jostles the other two bubbles away, and a fresh bubble is blown up in its place from a speck | ✅ done |
+| 290 | `bubbles` | `bubbles.tsx` | pop!: the right bubble swells and quivers, then pops into four bold burst lines that jostle the other two bubbles away, and a fresh bubble is blown up in its place from nothing | ✅ done |
 
 ## Conventions for an animated icon file
 
