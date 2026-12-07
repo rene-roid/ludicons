@@ -369,7 +369,7 @@ alphabetical order lucide.dev/icons lists them.
 | 269 | `braces-sigma` | `braces-sigma.tsx` | written in: the braces spread while the sigma is quickly rewound along its stroke and written again from its top bar, then they snap shut around it like braces and ease back | ✅ done |
 | 270 | `brackets` | `brackets.tsx` | closed up: the brackets lean apart, then are pushed together until their arms meet and they lock into one closed box (squatting a little with the click), hold it, and ease back open | ✅ done |
 
-## Batch 16 — up to `bubbles` (271 / 2177; `brick-wall`, `brick-wall-fire`, `brick-wall-shield` and `broccoli` dropped at the concept stage, need human input; `briefcase`, `briefcase-business`, `briefcase-conveyor-belt`, `briefcase-medical` and `briefcase-plus` dropped after review, need human input; the six icons still waiting on human input from batches 14 and 15 were not retried)
+## Batch 16 — up to `bubbles` (270 / 2177; `brick-wall`, `brick-wall-fire`, `brick-wall-shield` and `broccoli` dropped at the concept stage, need human input; `briefcase`, `briefcase-business`, `briefcase-conveyor-belt`, `briefcase-medical`, `briefcase-plus` and `bring-to-front` dropped after review, need human input; the six icons still waiting on human input from batches 14 and 15 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -378,7 +378,6 @@ alphabetical order lucide.dev/icons lists them.
 | 273 | `brain-cog` | `brain-cog.tsx` | the gears of thought: the cog is cranked round in four hard ratchet clicks of half a tooth (wound back, then snapped on), and every click kicks the whole brain back the other way on its base; then it settles upright | ✅ done |
 | 274 | `brain-off` | `brain-off.tsx` | thought cut off: the slash pulls back and the brain heals whole; it starts to ponder like brain, tilting over, but the slash swipes back down through it and the blow knocks the whole sign down and away from the slash, held a beat | ✅ done |
 | 278 | `bridge` | `bridge.tsx` | built to meet in the middle: the hangers are pulled up into the cable and the deck is pulled back into the towers; both halves are pushed out again, faster and faster, until they meet with a clunk, and then the hangers drop back down onto the road | ✅ done |
-| 284 | `bring-to-front` | `bring-to-front.tsx` | brought to the top of the pile: the middle tile is pressed back into the pile, then plucked up toward you, big, while the back tiles shrink far into their corners; it is slapped down on top and the blow knocks the back tiles out into their corners | ✅ done |
 | 286 | `broom` | `broom.tsx` | sweeping: lifted and drawn back, then swept hard twice, swinging from the hand at the top of the handle with the bristles dragging a beat behind on every stroke | ✅ done |
 | 287 | `broom-sparkles` | `broom-sparkles.tsx` | swept clean: the sparkles go out one by one as the broom is drawn back, it sweeps twice like broom, then the sparkles pop back on in the same order, each swelling up from nothing and settling | ✅ done |
 | 288 | `brush` | `brush.tsx` | flicked paint: the loaded brush is cocked back about its grip and flicked forward, the bristles whipping behind; a fat drop of paint flies off the tip and splats into a wide puddle on the floor, which sits a beat and is gone in a quick shrink | ✅ done |
