@@ -44,9 +44,9 @@ const css = `
 @keyframes la-brush-splat {
   0%, 51.5% { opacity: 0; transform: scale(.3, 1.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   52% { opacity: 1; }
-  58%, 76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83% { opacity: 1; transform: scale(0, .4); }
-  83.5%, 100% { opacity: 0; transform: scale(0, .4); }
+  58%, 74% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  86% { opacity: 1; transform: scale(0); }
+  86.5%, 100% { opacity: 0; transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-brush .la-brush__flick, .la-brush .la-brush__tip, .la-brush .la-brush__fx-drop, .la-brush .la-brush__fx-splat { animation: none !important; } }
 `
@@ -76,7 +76,7 @@ export function BrushIcon({ size = 24, animate, className, ...props }: BrushIcon
       </g>
       {/* the drop of paint and its splat on the floor */}
       <circle className="la-brush__fx-drop" cx="17.5" cy="20.3" r="1.5" fill="currentColor" stroke="none" />
-      <ellipse className="la-brush__fx-splat" cx="17.5" cy="21" rx="3.2" ry="1.2" fill="currentColor" stroke="none" />
+      <ellipse className="la-brush__fx-splat" cx="17.5" cy="21" rx="3" ry="1.5" fill="currentColor" stroke="none" />
     </svg>
   )
 }

@@ -16,10 +16,10 @@ const css = `
 .la-broom:hover .la-broom__head, .la-broom.la-on .la-broom__head { animation: la-broom-drag 1.15s .05s both; }
 @keyframes la-broom-sweep {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  13.9% { transform: rotate(8deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  30% { transform: rotate(-9deg) scale(.88); stroke-width: 2.27px; animation-timing-function: ease-in-out; }
-  43.9% { transform: rotate(7deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  58% { transform: rotate(-9deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13.9% { transform: rotate(12deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  30% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: ease-in-out; }
+  43.9% { transform: rotate(11deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  58% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   80%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-broom-drag {

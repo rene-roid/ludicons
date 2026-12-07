@@ -6,9 +6,9 @@ export interface BroomSparklesIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Swept clean: the sparkles go out one after another (the low one first) as the broom is drawn back, it sweeps
-// twice like broom (swung hard from the hand, the bristles dragging behind), and once it is done the sparkles pop
-// back on in the same order, each swelling up from nothing a little past full size (line weight held), settling.
+// Swept clean: the sparkles go out one after another, before the broom can reach them, as it is drawn back; it
+// sweeps twice like broom (swung hard from the hand, the bristles dragging behind), and once it is done the
+// sparkles pop back on in the same order, each swelling up from nothing a little past full size (line weight held).
 const css = `
 .la-broom-sparkles__sweep { transform-box: view-box; transform-origin: 22px 2px; }
 .la-broom-sparkles__head { transform-box: view-box; transform-origin: 13.5px 10.5px; }
@@ -16,14 +16,14 @@ const css = `
 .la-broom-sparkles:hover .la-broom-sparkles__sweep, .la-broom-sparkles.la-on .la-broom-sparkles__sweep { animation: la-broom-sparkles-sweep 1.5s both; }
 .la-broom-sparkles:hover .la-broom-sparkles__head, .la-broom-sparkles.la-on .la-broom-sparkles__head { animation: la-broom-sparkles-drag 1.5s .05s both; }
 .la-broom-sparkles:hover .la-broom-sparkles__sparkle, .la-broom-sparkles.la-on .la-broom-sparkles__sparkle { animation: la-broom-sparkles-twinkle 1.5s both; }
-.la-broom-sparkles .la-broom-sparkles__s2 { animation-delay: .12s !important; }
-.la-broom-sparkles .la-broom-sparkles__s1 { animation-delay: .24s !important; }
+.la-broom-sparkles .la-broom-sparkles__s2 { animation-delay: .06s !important; }
+.la-broom-sparkles .la-broom-sparkles__s3 { animation-delay: .12s !important; }
 @keyframes la-broom-sparkles-sweep {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  10.67% { transform: rotate(8deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  23% { transform: rotate(-9deg) scale(.88); stroke-width: 2.27px; animation-timing-function: ease-in-out; }
-  33.67% { transform: rotate(7deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  44.47% { transform: rotate(-9deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10.67% { transform: rotate(12deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  23% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: ease-in-out; }
+  33.67% { transform: rotate(11deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  44.47% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   61.33%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-broom-sparkles-drag {
@@ -59,7 +59,7 @@ export function BroomSparklesIcon({ size = 24, animate, className, ...props }: B
       {...props}
     >
       <style>{css}</style>
-      <g className="la-broom-sparkles__sparkle la-broom-sparkles__s1">
+      <g className="la-broom-sparkles__sparkle">
         <path d="M4 4v4" />
         <path d="M6 6H2" />
       </g>
@@ -67,7 +67,7 @@ export function BroomSparklesIcon({ size = 24, animate, className, ...props }: B
         <path d="M11 2v2" />
         <path d="M12 3h-2" />
       </g>
-      <g className="la-broom-sparkles__sparkle">
+      <g className="la-broom-sparkles__sparkle la-broom-sparkles__s3">
         <path d="M20 15v4" />
         <path d="M22 17h-4" />
       </g>
