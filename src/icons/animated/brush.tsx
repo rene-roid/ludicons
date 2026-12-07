@@ -7,7 +7,7 @@ export interface BrushIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Flicked paint: the loaded brush is cocked back about its grip, then flicked forward hard, the bristles whipping a
-// beat behind; a fat drop of paint flies off the tip in an arc under the handle and splats on the floor, spreading
+// beat behind; a fat drop of paint flies off the bristles' tip, thrown low along the floor, and splats, spreading
 // into a wide flat puddle that sits a beat and then is gone in a quick shrink while the brush eases back.
 const css = `
 .la-brush__flick { transform-box: view-box; transform-origin: 12.5px 11.5px; }
@@ -33,12 +33,12 @@ const css = `
   62%, 100% { transform: none; }
 }
 @keyframes la-brush-drop {
-  0%, 29% { opacity: 0; transform: translate(-6.7px, -1.5px) scale(.6); animation-timing-function: linear; }
+  0%, 29% { opacity: 0; transform: translate(-7.8px, -.1px) scale(.6); animation-timing-function: linear; }
   29.5% { opacity: 1; }
-  36% { opacity: 1; transform: translate(-4.5px, -3.7px); animation-timing-function: linear; }
-  42% { opacity: 1; transform: translate(-2px, -3.5px); animation-timing-function: linear; }
-  48% { opacity: 1; transform: translate(-.5px, -1.3px) scale(.95, 1.1); animation-timing-function: linear; }
-  51.5% { opacity: 1; transform: translate(0, -.2px) scale(.9, 1.15); }
+  36% { opacity: 1; transform: translate(-5px, -1.2px); animation-timing-function: linear; }
+  42% { opacity: 1; transform: translate(-2.2px, -1.1px); animation-timing-function: linear; }
+  47.5% { opacity: 1; transform: translate(-.5px, -.4px) scale(1.05, .95); animation-timing-function: linear; }
+  51.5% { opacity: 1; transform: translate(0, -.1px) scale(1.15, .85); }
   52%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-brush-splat {

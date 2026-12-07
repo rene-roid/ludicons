@@ -374,11 +374,11 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 272 | `brain-circuit` | `brain-circuit.tsx` | firing: a pulse runs through the circuit one trace after another, top to bottom; each trace is sucked back into the brain and shot straight back out, its pad winking out and lighting up again with a pop as the current reaches it | ✅ done |
-| 274 | `brain-off` | `brain-off.tsx` | thought cut off: the slash pulls back and the brain heals whole; a beat later the slash swipes back down through it and the blow knocks the whole sign down and away from the slash, held a beat | ✅ done |
-| 278 | `bridge` | `bridge.tsx` | a heavy load crosses: a dip runs along the road from one tower to the other, the road bending into a shallow V under the load and each hanger stretching down with it as the load passes under, then the road lies flat again | ✅ done |
+| 274 | `brain-off` | `brain-off.tsx` | thought cut off: the slash pulls back and the brain heals whole behind it; the whole brain holds a beat, then the slash swipes back down through it, accelerating, and cuts it again | ✅ done |
+| 278 | `bridge` | `bridge.tsx` | a heavy load crosses: a dip runs along the road from one tower to the other, the road bending into a V up to 3 units deep under the load and each hanger stretching down with it as the load passes under, then the road lies flat again | ✅ done |
 | 286 | `broom` | `broom.tsx` | sweeping: lifted and drawn back, then swept hard twice in two broad strokes, swinging from the hand at the top of the handle with the bristles dragging a beat behind | ✅ done |
 | 287 | `broom-sparkles` | `broom-sparkles.tsx` | swept clean: the sparkles go out one after another before the broom can reach them, it sweeps twice like broom, then the sparkles pop back on in the same order, each swelling up from nothing and settling | ✅ done |
-| 288 | `brush` | `brush.tsx` | flicked paint: the loaded brush is cocked back about its grip and flicked forward, the bristles whipping behind; a fat drop of paint flies off the tip and splats into a puddle on the floor, which sits a beat and then shrinks away | ✅ done |
+| 288 | `brush` | `brush.tsx` | flicked paint: the loaded brush is cocked back about its grip and flicked forward, the bristles whipping behind; a fat drop of paint flies off the bristles' tip, thrown low along the floor, and splats into a puddle that sits a beat and then shrinks away | ✅ done |
 | 289 | `brush-cleaning` | `brush-cleaning.tsx` | scrubbing: pressed down onto the floor, bristles squashing, then scrubbed hard from side to side twice while the bristles stay planted and bend under the handle; let up and eased back | ✅ done |
 | 290 | `bubbles` | `bubbles.tsx` | pop!: the right bubble swells and quivers, then pops into four bold burst lines that jostle the other two bubbles away, and a fresh bubble is blown up in its place from nothing | ✅ done |
 
