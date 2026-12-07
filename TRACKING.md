@@ -369,6 +369,16 @@ alphabetical order lucide.dev/icons lists them.
 | 269 | `braces-sigma` | `braces-sigma.tsx` | written in: the braces spread while the sigma is quickly rewound along its stroke and written again from its top bar, then they snap shut around it like braces and ease back | ✅ done |
 | 270 | `brackets` | `brackets.tsx` | closed up: the brackets lean apart, then are pushed together until their arms meet and they lock into one closed box (squatting a little with the click), hold it, and ease back open | ✅ done |
 
+## Batch 16 — up to `bubbles` (265 / 2177; `brick-wall`, `brick-wall-fire`, `brick-wall-shield` and `broccoli` dropped at the concept stage, need human input; the six icons still waiting on human input from batches 14 and 15 were not retried)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 279 | `briefcase` | `briefcase.tsx` | carried off: grabbed by the handle and lifted (it shrinks toward the grip so the swing fits), it swings forward and back from the hand, then is set down and lands with a thud | ✅ done |
+| 280 | `briefcase-business` | `briefcase-business.tsx` | carried off like briefcase; the landing snaps the latch shut (the dot pops big and eases back) | ✅ done |
+| 281 | `briefcase-conveyor-belt` | `briefcase-conveyor-belt.tsx` | baggage belt: the belt jerks into motion and the case rocks back on its rear edge, the rollers run past under it, then the belt stops dead and the case pitches forward and drops back flat with a thud | ✅ done |
+| 282 | `briefcase-medical` | `briefcase-medical.tsx` | emergency: carried in like briefcase; once it has landed the cross flashes twice like an ambulance light, big on each flash | ✅ done |
+| 283 | `briefcase-plus` | `briefcase-plus.tsx` | added: carried off like briefcase, the plus riding along; once the case has landed the plus pops, swelling big and easing back | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
