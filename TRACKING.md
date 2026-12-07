@@ -373,10 +373,10 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 271 | `brain` | `brain.tsx` | brainpower: the brain clenches, squeezing in toward its middle and trembling with the effort, until sparks of thought crackle out of its top corners (two flickers); then it lets go | ✅ done |
-| 272 | `brain-circuit` | `brain-circuit.tsx` | charged and fired: the brain clenches like brain and the traces are sucked back into it; then it lets go and the current shoots back out along every trace, each pad flashing big as it is reached | ✅ done |
-| 273 | `brain-cog` | `brain-cog.tsx` | the gears of thought: the brain clenches like brain around the cog, which swells and is cranked round in four ratchet clicks of half a tooth, each click jolting the brain; then it lets go | ✅ done |
-| 274 | `brain-off` | `brain-off.tsx` | switched off: the slash pulls back and the brain heals whole; it clenches to think like brain, but the slash slices back down and the whole sign is knocked flat and held, shivering, before it lets go | ✅ done |
+| 271 | `brain` | `brain.tsx` | eureka: the brain ponders, tilting slowly over to one side and then the other on its base, then snaps upright as the idea strikes and two bold rays flash out of its top corners and fly off | ✅ done |
+| 272 | `brain-circuit` | `brain-circuit.tsx` | power cut and surge: the traces are sucked back into the brain one after another (the branch first), each pad winking out as its trace leaves; then the current shoots back out along every trace and each pad lights up with a pop as it is reached | ✅ done |
+| 273 | `brain-cog` | `brain-cog.tsx` | the gears of thought: the cog is cranked round in four hard ratchet clicks of half a tooth (wound back, then snapped on), and every click kicks the whole brain back the other way on its base; then it settles upright | ✅ done |
+| 274 | `brain-off` | `brain-off.tsx` | thought cut off: the slash pulls back and the brain heals whole; it starts to ponder like brain, tilting over, but the slash swipes back down through it and the blow knocks the whole sign down and away from the slash, held a beat | ✅ done |
 | 278 | `bridge` | `bridge.tsx` | built to meet in the middle: the deck between the towers is pulled back into them, leaving the hangers dangling over the gap, then both halves are pushed out again until their tips meet with a clunk that jolts the bridge and pulls the hangers taut | ✅ done |
 | 279 | `briefcase` | `briefcase.tsx` | carried off: grabbed by the handle and lifted (it shrinks toward the grip so the swing fits), it swings forward and back from the hand, then is set down and lands with a thud | ✅ done |
 | 280 | `briefcase-business` | `briefcase-business.tsx` | carried off like briefcase; the landing snaps the latch shut (the dot pops big and eases back) | ✅ done |

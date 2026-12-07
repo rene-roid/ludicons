@@ -6,42 +6,38 @@ export interface BrainCogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// The gears of thought: the brain clenches like brain, squeezing in around the cog, which swells as it is cranked
-// round in four heavy ratchet clicks of half a tooth each (the teeth jump between diagonal and upright, so every
-// click shows, and each click jolts the brain); then the brain lets go and the cog settles back.
+// The gears of thought: the cog is cranked round in four hard ratchet clicks of half a tooth each (wound back a
+// little, then snapped on, the teeth jumping between upright and diagonal), and every click kicks the whole brain
+// back on its base the other way (the recoil of the turn); after the last click the brain settles upright.
 const css = `
-.la-brain-cog__clench { transform-box: view-box; transform-origin: 12px 12px; }
+.la-brain-cog__jolt { transform-box: view-box; transform-origin: 12px 22px; }
 .la-brain-cog__cog { transform-box: view-box; transform-origin: 12px 12px; }
-.la-brain-cog__shiver { transform-box: view-box; transform-origin: 12px 12px; }
-.la-brain-cog:hover .la-brain-cog__clench, .la-brain-cog.la-on .la-brain-cog__clench { animation: la-brain-cog-clench 1.2s both; }
-.la-brain-cog:hover .la-brain-cog__shiver, .la-brain-cog.la-on .la-brain-cog__shiver { animation: la-brain-cog-shiver 1.2s both; }
-.la-brain-cog:hover .la-brain-cog__cog, .la-brain-cog.la-on .la-brain-cog__cog { animation: la-brain-cog-crank 1.2s both; }
-@keyframes la-brain-cog-clench {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  22%, 58% { transform: scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  82%, 100% { transform: none; stroke-width: 2px; }
-}
-@keyframes la-brain-cog-shiver {
-  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  29% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  40% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  51% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53% { transform: rotate(-2deg); animation-timing-function: ease-in-out; }
-  62%, 100% { transform: none; }
-}
+.la-brain-cog:hover .la-brain-cog__jolt, .la-brain-cog.la-on .la-brain-cog__jolt { animation: la-brain-cog-jolt 1.1s both; }
+.la-brain-cog:hover .la-brain-cog__cog, .la-brain-cog.la-on .la-brain-cog__cog { animation: la-brain-cog-crank 1.1s both; }
 @keyframes la-brain-cog-crank {
-  0%, 12% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
-  20%, 25% { transform: rotate(22.5deg) scale(1.18); stroke-width: 1.7px; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
-  31%, 36% { transform: rotate(45deg) scale(1.18); stroke-width: 1.7px; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
-  42%, 47% { transform: rotate(67.5deg) scale(1.18); stroke-width: 1.7px; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
-  53% { transform: rotate(90deg) scale(1.18); stroke-width: 1.7px; animation-timing-function: steps(1, end); }
-  53.5%, 58% { transform: scale(1.18); stroke-width: 1.7px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  82%, 100% { transform: none; stroke-width: 2px; }
+  0%, 5% { transform: none; animation-timing-function: ease-in-out; }
+  9% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+  14%, 21% { transform: rotate(22.5deg); animation-timing-function: ease-in-out; }
+  26% { transform: rotate(14.5deg); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+  31%, 38% { transform: rotate(45deg); animation-timing-function: ease-in-out; }
+  43% { transform: rotate(37deg); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+  48%, 55% { transform: rotate(67.5deg); animation-timing-function: ease-in-out; }
+  60% { transform: rotate(59.5deg); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+  65% { transform: rotate(90deg); animation-timing-function: steps(1, end); }
+  65.5%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-brain-cog .la-brain-cog__clench, .la-brain-cog .la-brain-cog__shiver, .la-brain-cog .la-brain-cog__cog { animation: none !important; } }
+@keyframes la-brain-cog-jolt {
+  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  27% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  44% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  61% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  86%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-brain-cog .la-brain-cog__jolt, .la-brain-cog .la-brain-cog__cog { animation: none !important; } }
 `
 
 export function BrainCogIcon({ size = 24, animate, className, ...props }: BrainCogIconProps) {
@@ -60,8 +56,7 @@ export function BrainCogIcon({ size = 24, animate, className, ...props }: BrainC
       {...props}
     >
       <style>{css}</style>
-      <g className="la-brain-cog__clench">
-        <g className="la-brain-cog__shiver">
+      <g className="la-brain-cog__jolt">
           <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
           <path d="M18 18a4 4 0 0 0 2-7.464" />
           <path d="M4.033 17.483A4 4 0 0 0 11.46 20c.184-.31.896-.31 1.076 0a4 4 0 0 0 7.43-2.517" />
@@ -79,7 +74,6 @@ export function BrainCogIcon({ size = 24, animate, className, ...props }: BrainC
             <path d="m9.228 13.148-.923.383" />
             <circle cx="12" cy="12" r="3" />
           </g>
-        </g>
       </g>
     </svg>
   )
