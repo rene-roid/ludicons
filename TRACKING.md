@@ -369,7 +369,7 @@ alphabetical order lucide.dev/icons lists them.
 | 269 | `braces-sigma` | `braces-sigma.tsx` | written in: the braces spread while the sigma is quickly rewound along its stroke and written again from its top bar, then they snap shut around it like braces and ease back | ✅ done |
 | 270 | `brackets` | `brackets.tsx` | closed up: the brackets lean apart, then are pushed together until their arms meet and they lock into one closed box (squatting a little with the click), hold it, and ease back open | ✅ done |
 
-## Batch 16 — up to `bubbles` (273 / 2177; `brick-wall`, `brick-wall-fire`, `brick-wall-shield` and `broccoli` dropped at the concept stage, need human input; the six icons still waiting on human input from batches 14 and 15 were not retried)
+## Batch 16 — up to `bubbles` (275 / 2177; `brick-wall`, `brick-wall-fire`, `brick-wall-shield` and `broccoli` dropped at the concept stage, need human input; the six icons still waiting on human input from batches 14 and 15 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -386,6 +386,8 @@ alphabetical order lucide.dev/icons lists them.
 | 284 | `bring-to-front` | `bring-to-front.tsx` | brought to the top of the pile: the middle tile is plucked up toward you, bigger and tilted, while the back tiles sink into their corners; it is slapped down on top, landing a little small, and the blow knocks the back tiles outward | ✅ done |
 | 286 | `broom` | `broom.tsx` | sweeping: lifted and drawn back, then swept hard twice, swinging from the hand at the top of the handle with the bristles dragging a beat behind; each forward stroke kicks a puff of dust out ahead of the head | ✅ done |
 | 287 | `broom-sparkles` | `broom-sparkles.tsx` | swept clean: sweeps twice like broom, then the sparkles twinkle one after another, each swelling and turning into an x and back | ✅ done |
+| 289 | `brush-cleaning` | `brush-cleaning.tsx` | scrubbing: pressed down onto the floor, bristles squashing, then scrubbed hard from side to side twice while the bristles stay planted and bend under the handle; let up and eased back | ✅ done |
+| 290 | `bubbles` | `bubbles.tsx` | pop!: the right bubble swells and quivers, then pops into a ring of burst lines that jostles the other two bubbles away, and a fresh bubble is blown up in its place from a speck | ✅ done |
 
 ## Conventions for an animated icon file
 
