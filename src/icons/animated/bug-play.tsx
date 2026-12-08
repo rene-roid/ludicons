@@ -7,7 +7,7 @@ export interface BugPlayIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Run the debugger: the play button is pressed in and comes back out, and the press sets the bug off
-// scurrying like bug: feelers perk up, the legs paddle in a tripod gait for two strides while the body waddles,
+// scurrying like bug: feelers perk up, each side's legs paddle together for two strides while the body waddles,
 // and it stops dead.
 const css = `
 .la-bug-play__body { transform-box: view-box; transform-origin: 12px 13px; }

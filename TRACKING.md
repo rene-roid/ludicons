@@ -381,18 +381,18 @@ alphabetical order lucide.dev/icons lists them.
 | 289 | `brush-cleaning` | `brush-cleaning.tsx` | scrubbing: pressed down onto the floor, bristles squashing, then scrubbed hard from side to side twice while the bristles stay planted and bend under the handle; let up and eased back | ✅ done |
 | 290 | `bubbles` | `bubbles.tsx` | pop!: the right bubble swells and quivers, then pops into four bold burst lines that jostle the other two bubbles away, and a fresh bubble is blown up in its place from nothing | ✅ done |
 
-## Batch 17 — up to `calendar-arrow-right` (272 / 2177; `building-complex`, `building-complex-plus` and `cable` dropped at the concept stage, need human input; the icons still waiting on human input from batches 14–16 were not retried)
+## Batch 17 — up to `calendar-arrow-right` (275 / 2177; 8 of 20 shipped. Need human input: `building-complex`, `building-complex-plus` and `cable` dropped at the concept stage; `bug-stop`, `bug-x`, `bus-front`, `cake-slice`, `calendar`, `calendar-1`, `calendar-arrow-down`, `calendar-arrow-left` and `calendar-arrow-right` dropped after review. The icons still waiting on human input from batches 14–16 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 291 | `bug` | `bug.tsx` | scurrying: its feelers perk up, then the six legs paddle in an insect's tripod gait (front and back legs on one side with the middle leg on the other) for two quick strides while the body waddles; it stops and the feelers settle | ✅ done |
+| 291 | `bug` | `bug.tsx` | scurrying: its feelers perk up, then the six legs paddle (each side's three legs swinging together against the other side's) for two quick strides while the body waddles; it stops and the feelers settle | ✅ done |
 | 292 | `bug-off` | `bug-off.tsx` | debugging off: the slash pulls back and the bug heals whole; it starts to scurry like bug, but the slash slices back down mid-stride and it stops dead, cut again (the back right leg is gone), the blow knocking the whole sign down along the slash for a beat before it lets go | ✅ done |
 | 293 | `bug-play` | `bug-play.tsx` | run the debugger: the play button is pressed in and comes back out, and the press sets the bug off scurrying like bug | ✅ done |
 | 296 | `building` | `building.tsx` | lights out, lights on: every window clicks off at once and the tower stands dark for a moment, then floor by floor from the ground up the lights flicker back on like strip lights, the top floor last | ✅ done |
 | 299 | `bus` | `bus.tsx` | pulling in at the stop: it sits back as it rolls in, then brakes hard: the body pitches nose-down over the front wheel while the wheels stay on the road and dust kicks back off both tyres; it holds the dip, then eases back level | ✅ done |
 | 302 | `cable-car` | `cable-car.tsx` | hauled up the wire: the rope goes slack and the grip slides back down the cable a little, then it is yanked uphill; the cabin lags and swings back on its arm, swings forward as the grip stops, and rocks to a stop | ✅ done |
 | 303 | `cake` | `cake.tsx` | make a wish: the three flames lean over in a breath from the left and go out one after another, a curl of smoke rising off each wick; then, like trick candles, they pop back alight in the same order | ✅ done |
-| 305 | `calculator` | `calculator.tsx` | doing a sum: three keys are tapped one after another, then the tall equals key is punched; the readout clears into its right edge and the answer is typed back in from the right, digit by digit | ✅ done |
+| 305 | `calculator` | `calculator.tsx` | doing a sum: the readout clears into its right edge and stays blank a beat; three keys are pushed down one after another, each typing a digit in from the right; then the tall equals key is punched and the answer runs out across the readout | ✅ done |
 
 ## Conventions for an animated icon file
 

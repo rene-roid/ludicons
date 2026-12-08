@@ -6,9 +6,9 @@ export interface BugIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Scurrying: the feelers perk up, then the six legs paddle in an insect's tripod gait (front and back legs
-// on one side with the middle leg on the other) for two quick strides while the body waddles with each
-// step; it stops dead and the feelers settle.
+// Scurrying: the feelers perk up, then the six legs paddle, each side's three legs swinging together against
+// the other side's, for two quick strides while the body waddles with each step; it stops and the feelers
+// settle.
 const css = `
 .la-bug__body { transform-box: view-box; transform-origin: 12px 13px; }
 .la-bug__l1 { transform-box: view-box; transform-origin: 6.55px 8.97px; }
