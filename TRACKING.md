@@ -381,6 +381,16 @@ alphabetical order lucide.dev/icons lists them.
 | 289 | `brush-cleaning` | `brush-cleaning.tsx` | scrubbing: pressed down onto the floor, bristles squashing, then scrubbed hard from side to side twice while the bristles stay planted and bend under the handle; let up and eased back | ✅ done |
 | 290 | `bubbles` | `bubbles.tsx` | pop!: the right bubble swells and quivers, then pops into four bold burst lines that jostle the other two bubbles away, and a fresh bubble is blown up in its place from nothing | ✅ done |
 
+## Batch 17 — up to `calendar-arrow-right` (272 / 2177; `building-complex`, `building-complex-plus` and `cable` dropped at the concept stage, need human input; the icons still waiting on human input from batches 14–16 were not retried)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 291 | `bug` | `bug.tsx` | scurrying: its feelers perk up, then the six legs paddle in an insect's tripod gait (front and back legs on one side with the middle leg on the other) for two quick strides while the body waddles; it stops and the feelers settle | ✅ done |
+| 292 | `bug-off` | `bug-off.tsx` | debugging off: the slash pulls back and the bug heals whole; it starts to scurry like bug, but the slash slices back down mid-stride and it stops dead, cut again (the back right leg is gone), the whole sign held squashed and shivering before it lets go | ✅ done |
+| 293 | `bug-play` | `bug-play.tsx` | run the debugger: the play button is pressed in and springs back out, and the press sets the bug off scurrying like bug | ✅ done |
+| 294 | `bug-stop` | `bug-stop.tsx` | stop debugging: the bug scurries like bug, then the stop button is pressed in and it freezes mid-stride, feelers stiff, holds it, and relaxes as the button comes back up | ✅ done |
+| 295 | `bug-x` | `bug-x.tsx` | squashed: the X lifts off like a rubber stamp, the bug scurries like bug, then the X is stamped back down beside it and the bug plays dead (legs snap in, feelers droop), holds, and uncurls | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
