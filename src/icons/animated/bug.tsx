@@ -46,18 +46,18 @@ const css = `
 }
 @keyframes la-bug-back {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  24% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40% { transform: rotate(-20deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  56% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  72% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  56% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { transform: rotate(-27deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   90%, 100% { transform: none; }
 }
 @keyframes la-bug-waddle {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  24% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  56% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  72% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  56% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   90%, 100% { transform: none; }
 }
 @keyframes la-bug-feel-l {
