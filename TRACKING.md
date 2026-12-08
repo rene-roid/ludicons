@@ -390,6 +390,9 @@ alphabetical order lucide.dev/icons lists them.
 | 293 | `bug-play` | `bug-play.tsx` | run the debugger: the play button is pressed in and springs back out, and the press sets the bug off scurrying like bug | ✅ done |
 | 294 | `bug-stop` | `bug-stop.tsx` | stop debugging: the bug scurries like bug, then the stop button is pressed in and it freezes mid-stride, feelers stiff, holds it, and relaxes as the button comes back up | ✅ done |
 | 295 | `bug-x` | `bug-x.tsx` | squashed: the X lifts off like a rubber stamp, the bug scurries like bug, then the X is stamped back down beside it and the bug plays dead (legs snap in, feelers droop), holds, and uncurls | ✅ done |
+| 296 | `building` | `building.tsx` | lights out, lights on: every window clicks off at once and the tower stands dark for a moment, then floor by floor from the ground up the lights flicker back on like strip lights, the top floor last | ✅ done |
+| 299 | `bus` | `bus.tsx` | pulling in at the stop: it sits back as it rolls in, then brakes hard: the body pitches nose-down over the front wheel while the wheels stay on the road and dust kicks back off both tyres; it holds the dip, then eases back level | ✅ done |
+| 300 | `bus-front` | `bus-front.tsx` | the same hard stop head-on: the body rides up, then dips down onto its wheels, the mirrors whipping down on their stalks a beat later and dust kicking out sideways off both tyres; it holds, then eases back up | ✅ done |
 
 ## Conventions for an animated icon file
 
