@@ -67,10 +67,10 @@ const css = `
 }
 @keyframes la-bug-off-back {
   0%, 12% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  21% { transform: rotate(32deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  31% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  39% { transform: rotate(10deg); animation-timing-function: cubic-bezier(.45, 0, 1, 1); }
-  46%, 64% { transform: rotate(22deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21% { transform: rotate(-19deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  31% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  39% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.45, 0, 1, 1); }
+  46%, 64% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   88%, 100% { transform: none; }
 }
 @keyframes la-bug-off-waddle {

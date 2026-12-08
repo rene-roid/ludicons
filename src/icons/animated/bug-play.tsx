@@ -44,10 +44,10 @@ const css = `
 }
 @keyframes la-bug-play-back {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  24% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40% { transform: rotate(34deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  56% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  72% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40% { transform: rotate(-20deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  56% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   90%, 100% { transform: none; }
 }
 @keyframes la-bug-play-waddle {
@@ -78,7 +78,7 @@ const css = `
 }
 @keyframes la-bug-play-press {
   0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
-  22%, 34% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22%, 34% { transform: translateY(.5px) scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   80%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bug-play .la-bug-play__body, .la-bug-play .la-bug-play__l1, .la-bug-play .la-bug-play__l2, .la-bug-play .la-bug-play__l3, .la-bug-play .la-bug-play__r1, .la-bug-play .la-bug-play__ant-l, .la-bug-play .la-bug-play__ant-r, .la-bug-play .la-bug-play__play { animation: none !important; } }
