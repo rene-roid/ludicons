@@ -9,7 +9,7 @@ export interface CakeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // Make a wish: the three flames lean over in a breath from the left and go out one after another, a curl of
 // smoke rising off each wick; then, like trick candles, they pop back alight in the same order.
 const css = `
-.la-cake__flame { transform-box: fill-box; transform-origin: center; }
+.la-cake__flame-1, .la-cake__flame-2, .la-cake__flame-3 { transform-box: fill-box; transform-origin: center; }
 .la-cake__fx-smoke-1, .la-cake__fx-smoke-2, .la-cake__fx-smoke-3 { opacity: 0; }
 .la-cake:hover .la-cake__flame-1, .la-cake.la-on .la-cake__flame-1 { animation: la-cake-blow 1s both; }
 .la-cake:hover .la-cake__flame-2, .la-cake.la-on .la-cake__flame-2 { animation: la-cake-blow 1s .07s both; }
@@ -32,7 +32,7 @@ const css = `
   50% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   100% { opacity: 0; transform: translate(.4px, -.8px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cake .la-cake__flame, .la-cake .la-cake__fx-smoke-1, .la-cake .la-cake__fx-smoke-2, .la-cake .la-cake__fx-smoke-3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cake .la-cake__flame-1, .la-cake .la-cake__flame-2, .la-cake .la-cake__flame-3, .la-cake .la-cake__fx-smoke-1, .la-cake .la-cake__fx-smoke-2, .la-cake .la-cake__fx-smoke-3 { animation: none !important; } }
 `
 
 export function CakeIcon({ size = 24, animate, className, ...props }: CakeIconProps) {
@@ -57,9 +57,9 @@ export function CakeIcon({ size = 24, animate, className, ...props }: CakeIconPr
       <path d="M7 8v3" />
       <path d="M12 8v3" />
       <path d="M17 8v3" />
-      <path className="la-cake__flame la-cake__flame-1" d="M7 4h.01" />
-      <path className="la-cake__flame la-cake__flame-2" d="M12 4h.01" />
-      <path className="la-cake__flame la-cake__flame-3" d="M17 4h.01" />
+      <path className="la-cake__flame-1" d="M7 4h.01" />
+      <path className="la-cake__flame-2" d="M12 4h.01" />
+      <path className="la-cake__flame-3" d="M17 4h.01" />
       {/* smoke curling up off the snuffed wicks: only exists once a flame is out */}
       <path className="la-cake__fx-smoke-1" pathLength={1} strokeWidth={1.5} d="M7 6.1c-1.3-1.1 1.3-2 .5-3.8" />
       <path className="la-cake__fx-smoke-2" pathLength={1} strokeWidth={1.5} d="M12 6.1c-1.3-1.1 1.3-2 .5-3.8" />
