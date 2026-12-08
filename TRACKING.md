@@ -396,6 +396,7 @@ alphabetical order lucide.dev/icons lists them.
 | 302 | `cable-car` | `cable-car.tsx` | hauled up the wire: the rope goes slack and the grip slides back down the cable a little, then it is yanked uphill; the cabin lags and swings back on its arm, swings forward as the grip stops, and rocks to a stop | ✅ done |
 | 303 | `cake` | `cake.tsx` | make a wish: the three flames lean over in a breath from the left and go out one after another, a curl of smoke rising off each wick; then, like trick candles, they pop back alight in the same order | ✅ done |
 | 304 | `cake-slice` | `cake-slice.tsx` | the cherry on top: the cherry is plucked up off the slice (the cream top closes up whole under it), hangs a beat, and is dropped back on; the soft sponge squishes under it, the cherry sinking with it, and both ease back up | ✅ done |
+| 305 | `calculator` | `calculator.tsx` | doing a sum: three keys are tapped one after another, then the tall equals key is punched; the readout clears into its right edge and the answer is typed back in from the right, digit by digit | ✅ done |
 
 ## Conventions for an animated icon file
 
