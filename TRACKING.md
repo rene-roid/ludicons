@@ -397,6 +397,11 @@ alphabetical order lucide.dev/icons lists them.
 | 303 | `cake` | `cake.tsx` | make a wish: the three flames lean over in a breath from the left and go out one after another, a curl of smoke rising off each wick; then, like trick candles, they pop back alight in the same order | ✅ done |
 | 304 | `cake-slice` | `cake-slice.tsx` | the cherry on top: the cherry is plucked up off the slice (the cream top closes up whole under it), hangs a beat, and is dropped back on; the soft sponge squishes under it, the cherry sinking with it, and both ease back up | ✅ done |
 | 305 | `calculator` | `calculator.tsx` | doing a sum: three keys are tapped one after another, then the tall equals key is punched; the readout clears into its right edge and the answer is typed back in from the right, digit by digit | ✅ done |
+| 306 | `calendar` | `calendar.tsx` | tear-off calendar: the day's page peels down on the right while it is tugged (the pad gives a little), then rips free at its last corner and drops out of the frame, leaving the fresh page underneath | ✅ done |
+| 307 | `calendar-1` | `calendar-1.tsx` | the first of the month: the date is wiped back up its stroke as the old page is tugged, the page is torn off like calendar, and a 1 is written on the fresh page | ✅ done |
+| 308 | `calendar-arrow-down` | `calendar-arrow-down.tsx` | pulled down: the arrow cocks up and pumps down, and the day's page goes with it: tugged until the pad gives, it tears off along the header and drops straight down out of the frame | ✅ done |
+| 309 | `calendar-arrow-left` | `calendar-arrow-left.tsx` | previous day: the arrow darts left and yesterday's page comes back: it flies up from below the frame, swinging in about its top-left corner (calendar's tear in reverse), and slaps back onto the pad | ✅ done |
+| 310 | `calendar-arrow-right` | `calendar-arrow-right.tsx` | next day: the arrow cocks back and darts forward, and the push tears the day's page off like calendar | ✅ done |
 
 ## Conventions for an animated icon file
 
