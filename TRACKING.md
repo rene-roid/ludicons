@@ -393,6 +393,8 @@ alphabetical order lucide.dev/icons lists them.
 | 296 | `building` | `building.tsx` | lights out, lights on: every window clicks off at once and the tower stands dark for a moment, then floor by floor from the ground up the lights flicker back on like strip lights, the top floor last | ✅ done |
 | 299 | `bus` | `bus.tsx` | pulling in at the stop: it sits back as it rolls in, then brakes hard: the body pitches nose-down over the front wheel while the wheels stay on the road and dust kicks back off both tyres; it holds the dip, then eases back level | ✅ done |
 | 300 | `bus-front` | `bus-front.tsx` | the same hard stop head-on: the body rides up, then dips down onto its wheels, the mirrors whipping down on their stalks a beat later and dust kicking out sideways off both tyres; it holds, then eases back up | ✅ done |
+| 302 | `cable-car` | `cable-car.tsx` | hauled up the wire: the rope goes slack and the grip slides back down the cable a little, then it is yanked uphill; the cabin lags and swings back on its arm, swings forward as the grip stops, and rocks to a stop | ✅ done |
+| 303 | `cake` | `cake.tsx` | make a wish: the three flames lean over in a breath from the left and go out one after another, a curl of smoke rising off each wick; then, like trick candles, they pop back alight in the same order | ✅ done |
 
 ## Conventions for an animated icon file
 
