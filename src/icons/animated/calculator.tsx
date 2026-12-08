@@ -6,30 +6,35 @@ export interface CalculatorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Doing a sum: three keys are tapped one after another, then the tall equals key is punched; the readout clears
-// into its right edge and the answer is typed back in from the right, digit by digit, like a real calculator.
+// Doing a sum: the readout is cleared into its right edge, then three keys are pressed in, one after another,
+// and each puts a digit on the readout, filling it in from the right like a real calculator; the
+// tall equals key is punched down hard and the long answer runs out across the readout.
 const css = `
 .la-calculator__tap-1, .la-calculator__tap-2, .la-calculator__tap-3, .la-calculator__equals { transform-box: fill-box; transform-origin: center; }
-.la-calculator:hover .la-calculator__tap-1, .la-calculator.la-on .la-calculator__tap-1 { animation: la-calculator-tap .2s .04s both; }
-.la-calculator:hover .la-calculator__tap-2, .la-calculator.la-on .la-calculator__tap-2 { animation: la-calculator-tap .2s .18s both; }
-.la-calculator:hover .la-calculator__tap-3, .la-calculator.la-on .la-calculator__tap-3 { animation: la-calculator-tap .2s .32s both; }
-.la-calculator:hover .la-calculator__equals, .la-calculator.la-on .la-calculator__equals { animation: la-calculator-punch 1.1s both; }
-.la-calculator:hover .la-calculator__display, .la-calculator.la-on .la-calculator__display { animation: la-calculator-clear 1.1s both; }
+.la-calculator:hover .la-calculator__tap-1, .la-calculator.la-on .la-calculator__tap-1 { animation: la-calculator-tap .26s .22s both; }
+.la-calculator:hover .la-calculator__tap-2, .la-calculator.la-on .la-calculator__tap-2 { animation: la-calculator-tap .26s .38s both; }
+.la-calculator:hover .la-calculator__tap-3, .la-calculator.la-on .la-calculator__tap-3 { animation: la-calculator-tap .26s .54s both; }
+.la-calculator:hover .la-calculator__equals, .la-calculator.la-on .la-calculator__equals { animation: la-calculator-punch 1.2s both; }
+.la-calculator:hover .la-calculator__display, .la-calculator.la-on .la-calculator__display { animation: la-calculator-display 1.2s both; }
 @keyframes la-calculator-tap {
   0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  35% { transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25%, 45% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   100% { transform: none; }
 }
 @keyframes la-calculator-punch {
-  0%, 40% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .3); }
-  44% { transform: scale(1, 1.08); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49%, 56% { transform: scale(.8, .5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%, 100% { transform: none; }
+  0%, 60% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .3); }
+  65% { transform: translateY(-.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  69%, 76% { transform: translateY(1px) scale(1.4, .5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { transform: none; }
 }
-@keyframes la-calculator-clear {
-  0%, 49% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(4, start); }
-  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-calculator-display {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
+  23.75% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: steps(1, end); }
+  37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.62; animation-timing-function: steps(1, end); }
+  50.4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.44; animation-timing-function: steps(1, end); }
+  72% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.44; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-calculator .la-calculator__tap-1, .la-calculator .la-calculator__tap-2, .la-calculator .la-calculator__tap-3, .la-calculator .la-calculator__equals, .la-calculator .la-calculator__display { animation: none !important; } }
 `
