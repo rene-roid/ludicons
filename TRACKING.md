@@ -400,7 +400,6 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 308 | `calendar-check` | `calendar-check.tsx` | approved: the tick is peeled off the day and stamped straight back on like a rubber date stamp: it comes down a size bigger and tilted, slams onto the page, and the calendar is jolted down under the blow | ✅ done |
 | 309 | `calendar-check-2` | `calendar-check-2.tsx` | confirmed: stamped like calendar-check, the corner tick coming down a size bigger over the page's corner and slamming into place | ✅ done |
-| 316 | `calendar-heart` | `calendar-heart.tsx` | a date to remember: the heart beats twice, lub-dub; the big beat lifts it up out of its corner onto the page, the second smaller one as it sinks back in | ✅ done |
 | 319 | `calendar-off` | `calendar-off.tsx` | out of use: the slash pulls back and the calendar heals whole behind it, holds a beat, then the slash swipes back down, accelerating, and each cut opens the moment the slash reaches it | ✅ done |
 | 322 | `calendar-range` | `calendar-range.tsx` | picking a range: the selection snaps back to its first day, then is dragged out again in one sweep across the end of the first week and wrapped on into the next | ✅ done |
 | 323 | `calendar-search` | `calendar-search.tsx` | looking for a date: the magnifying glass lifts out of its corner onto the page, scans the days from side to side, tilting, and slides home; the page's corner closes while it is away | ✅ done |
