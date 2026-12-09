@@ -394,6 +394,13 @@ alphabetical order lucide.dev/icons lists them.
 | 303 | `cake` | `cake.tsx` | make a wish: the three flames lean over in a breath from the left and go out one after another, a curl of smoke rising off each wick; then, like trick candles, they pop back alight in the same order | ✅ done |
 | 305 | `calculator` | `calculator.tsx` | doing a sum: the readout clears into its right edge and stays blank a beat; three keys are pushed down one after another, each typing a digit in from the right; then the tall equals key is punched and the answer runs out across the readout | ✅ done |
 
+## Batch 18 — calendar variants up to `calendar-x-2` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 314 | `calendar-days` | `calendar-days.tsx` | flicking through the weeks: the rows of days are pulled down a touch, then flung up; two weeks scroll away under the header while new ones roll in from the bottom edge, slowing to a stop on the grid | ✅ done |
+| 322 | `calendar-range` | `calendar-range.tsx` | picking a range: the selection snaps back to its first day, the second week's part first, then is dragged out again across the end of the first week and wrapped on into the next | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
