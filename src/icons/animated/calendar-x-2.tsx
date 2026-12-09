@@ -7,27 +7,26 @@ export interface CalendarX2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 // Cancelled: the corner X is peeled off, lifting toward you, and is stamped straight back on like a
-// rubber date stamp: it comes down big over the page's corner and slams into place, and the calendar
-// recoils under the blow.
+// rubber date stamp: it comes down a size bigger over the page's corner and slams into place,
+// and the calendar is jolted down under the blow.
 const css = `
 .la-calendar-x-2__page { transform-box: view-box; transform-origin: 12px 22px; }
-.la-calendar-x-2__mark { transform-box: view-box; transform-origin: 22px 21px; }
-.la-calendar-x-2:hover .la-calendar-x-2__page, .la-calendar-x-2.la-on .la-calendar-x-2__page { animation: la-calendar-x-2-recoil .9s both; }
-.la-calendar-x-2:hover .la-calendar-x-2__mark, .la-calendar-x-2.la-on .la-calendar-x-2__mark { animation: la-calendar-x-2-stamp .9s both; }
+.la-calendar-x-2__mark { transform-box: view-box; transform-origin: 21px 20.5px; }
+.la-calendar-x-2:hover .la-calendar-x-2__page, .la-calendar-x-2.la-on .la-calendar-x-2__page { animation: la-calendar-x-2-recoil .8s both; }
+.la-calendar-x-2:hover .la-calendar-x-2__mark, .la-calendar-x-2.la-on .la-calendar-x-2__mark { animation: la-calendar-x-2-stamp .8s both; }
 @keyframes la-calendar-x-2-stamp {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
-  11% { transform: scale(1.4); opacity: 0; animation-timing-function: steps(1, end); }
-  12%, 17% { transform: scale(1.8); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  22% { opacity: 1; }
-  30% { transform: scale(.85); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56%, 100% { transform: none; opacity: 1; }
+  8% { transform: scale(1.15); opacity: 0; animation-timing-function: steps(1, end); }
+  14% { transform: scale(1.25); opacity: 1; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  24% { transform: scale(.85); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 100% { transform: none; opacity: 1; }
 }
 @keyframes la-calendar-x-2-recoil {
-  0%, 29% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
-  33% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  64%, 100% { transform: none; }
+  0%, 23% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  26% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  50%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-calendar-x-2 .la-calendar-x-2__page, .la-calendar-x-2 .la-calendar-x-2__mark { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-calendar-x-2 .la-calendar-x-2__page, .la-calendar-x-2 .la-calendar-x-2__mark { transform-box: view-box; transform-origin: 21px 20.5px; } }
 `
 
 export function CalendarX2Icon({ size = 24, animate, className, ...props }: CalendarX2IconProps) {

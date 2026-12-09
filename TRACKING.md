@@ -398,16 +398,16 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 308 | `calendar-check` | `calendar-check.tsx` | approved: the tick is peeled off the day, lifting toward you, and stamped straight back on like a rubber date stamp: it comes down big and tilted, slams onto the page and the calendar recoils under the blow | ✅ done |
-| 309 | `calendar-check-2` | `calendar-check-2.tsx` | confirmed: stamped like calendar-check, the corner tick coming down big over the page's corner and slamming into place | ✅ done |
+| 308 | `calendar-check` | `calendar-check.tsx` | approved: the tick is peeled off the day and stamped straight back on like a rubber date stamp: it comes down a size bigger and tilted, slams onto the page, and the calendar is jolted down under the blow | ✅ done |
+| 309 | `calendar-check-2` | `calendar-check-2.tsx` | confirmed: stamped like calendar-check, the corner tick coming down a size bigger over the page's corner and slamming into place | ✅ done |
 | 314 | `calendar-days` | `calendar-days.tsx` | a new month: the old days drop out through the bottom of the page, and the new days fall in one by one from under the header, filling the bottom week first, then the top one | ✅ done |
 | 316 | `calendar-heart` | `calendar-heart.tsx` | a date to remember: the heart beats twice, lub-dub; the big beat lifts it up out of its corner onto the page, the second smaller one as it sinks back in | ✅ done |
 | 319 | `calendar-off` | `calendar-off.tsx` | out of use: the slash pulls back and the calendar heals whole behind it, holds a beat, then the slash swipes back down, accelerating, and each cut opens the moment the slash reaches it | ✅ done |
 | 322 | `calendar-range` | `calendar-range.tsx` | picking a range: the selection snaps back to its first day, then is dragged out again in one sweep across the end of the first week and wrapped on into the next | ✅ done |
 | 323 | `calendar-search` | `calendar-search.tsx` | looking for a date: the magnifying glass lifts out of its corner onto the page, scans the days from side to side, tilting, and slides home; the page's corner closes while it is away | ✅ done |
 | 324 | `calendar-sync` | `calendar-sync.tsx` | syncing: the two round arrows wind back against their direction, then spin one smooth turn the way they point, drawn in a little while they whirl, and brake into place | ✅ done |
-| 325 | `calendar-x` | `calendar-x.tsx` | cancelled: the X is peeled off the day and stamped straight back on like calendar-check's tick, slamming onto the page so the calendar recoils | ✅ done |
-| 326 | `calendar-x-2` | `calendar-x-2.tsx` | cancelled: stamped like calendar-check-2, the corner X coming down big over the page's corner | ✅ done |
+| 325 | `calendar-x` | `calendar-x.tsx` | cancelled: the X is peeled off the day and stamped straight back on like calendar-check's tick, slamming onto the page so the calendar is jolted down | ✅ done |
+| 326 | `calendar-x-2` | `calendar-x-2.tsx` | cancelled: stamped like calendar-check-2, the corner X coming down a size bigger over the page's corner | ✅ done |
 
 ## Conventions for an animated icon file
 
