@@ -400,8 +400,13 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 308 | `calendar-check` | `calendar-check.tsx` | ticked off: the tick is rubbed back to the start of its short leg, then the pen presses the short leg slowly and flicks the long stroke out so fast the flick carries the tick up about its corner before it settles | ✅ done |
 | 309 | `calendar-check-2` | `calendar-check-2.tsx` | confirmed: the corner tick is rubbed back and ticked again with calendar-check's pen flick | ✅ done |
+| 312 | `calendar-clock` | `calendar-clock.tsx` | time flies: the clock's hand is wound back, then whirls twice round the dial, clockwise, and brakes into its place | ✅ done |
 | 314 | `calendar-days` | `calendar-days.tsx` | flicking through the weeks: the rows of days are pulled down a touch, then flung up; two weeks scroll away under the header while new ones roll in from the bottom edge, slowing to a stop on the grid | ✅ done |
+| 316 | `calendar-heart` | `calendar-heart.tsx` | a date to remember: the heart in the page's corner beats twice, lub-dub, swelling into the open corner each time | ✅ done |
+| 319 | `calendar-off` | `calendar-off.tsx` | out of use: the slash pulls back and the calendar heals whole behind it, holds a beat, then the slash swipes back down, accelerating, cuts it again and knocks the sign down along the cut | ✅ done |
 | 322 | `calendar-range` | `calendar-range.tsx` | picking a range: the selection snaps back to its first day, the second week's part first, then is dragged out again across the end of the first week and wrapped on into the next | ✅ done |
+| 323 | `calendar-search` | `calendar-search.tsx` | looking for a date: the magnifying glass lifts out of its corner onto the page, scans the days from side to side, tilting, and slides home; the page's corner closes while it is away | ✅ done |
+| 324 | `calendar-sync` | `calendar-sync.tsx` | syncing: the two round arrows wind back against their direction, then spin a whole turn the way they point, drawn in a little while they whirl, and brake into place | ✅ done |
 | 325 | `calendar-x` | `calendar-x.tsx` | crossed off: the day's X is rubbed out, back to where each stroke began, the day sits clean a beat, then it is crossed off again with two hard, fast pen strokes (\\ then /), each laid down thick and drying to its line | ✅ done |
 | 326 | `calendar-x-2` | `calendar-x-2.tsx` | cancelled: the corner X is rubbed out and crossed out again with calendar-x's two hard pen strokes | ✅ done |
 
