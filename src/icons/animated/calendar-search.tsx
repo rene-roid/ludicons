@@ -22,8 +22,8 @@ const css = `
 }
 @keyframes la-calendar-search-heal {
   0% { opacity: 0; }
-  13% { opacity: 1; }
-  68%, 100% { opacity: 0; }
+  17% { opacity: 1; }
+  58%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-calendar-search .la-calendar-search__lens, .la-calendar-search .la-calendar-search__fx-heal { animation: none !important; } }
 `

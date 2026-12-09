@@ -6,24 +6,28 @@ export interface CalendarCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Ticked off: the day's tick is rubbed back to the start of its short leg and the day sits clean a beat;
-// then the pen ticks it again, pressing down the short leg slowly and flicking the long stroke out so
-// fast that the flick carries the whole tick up about its corner before it settles.
+// Approved: the tick is peeled off the day, lifting toward you as it goes, and is stamped straight back
+// on like a rubber date stamp: it comes down big and tilted and slams onto the page, which recoils
+// under the blow.
 const css = `
-.la-calendar-check__flick { transform-box: view-box; transform-origin: 11px 17px; }
-.la-calendar-check:hover .la-calendar-check__tick, .la-calendar-check.la-on .la-calendar-check__tick { animation: la-calendar-check-tick 1s both; }
-.la-calendar-check:hover .la-calendar-check__flick, .la-calendar-check.la-on .la-calendar-check__flick { animation: la-calendar-check-flick 1s both; }
-@keyframes la-calendar-check-tick {
-  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  22%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.75, 0, .95, .45); }
-  58%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+.la-calendar-check__page { transform-box: view-box; transform-origin: 12px 22px; }
+.la-calendar-check__mark { transform-box: fill-box; transform-origin: center; }
+.la-calendar-check:hover .la-calendar-check__page, .la-calendar-check.la-on .la-calendar-check__page { animation: la-calendar-check-recoil .9s both; }
+.la-calendar-check:hover .la-calendar-check__mark, .la-calendar-check.la-on .la-calendar-check__mark { animation: la-calendar-check-stamp .9s both; }
+@keyframes la-calendar-check-stamp {
+  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+  11% { transform: scale(1.5) rotate(-12deg); opacity: 0; animation-timing-function: steps(1, end); }
+  12%, 17% { transform: scale(2.2) rotate(-20deg); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  22% { opacity: 1; }
+  30% { transform: scale(.85); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56%, 100% { transform: none; opacity: 1; }
 }
-@keyframes la-calendar-check-flick {
-  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .9, .6); }
-  60% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-calendar-check-recoil {
+  0%, 29% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  33% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  64%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-calendar-check .la-calendar-check__tick, .la-calendar-check .la-calendar-check__flick { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-calendar-check .la-calendar-check__page, .la-calendar-check .la-calendar-check__mark { animation: none !important; } }
 `
 
 export function CalendarCheckIcon({ size = 24, animate, className, ...props }: CalendarCheckIconProps) {
@@ -42,12 +46,12 @@ export function CalendarCheckIcon({ size = 24, animate, className, ...props }: C
       {...props}
     >
       <style>{css}</style>
-      <path d="M8 2v3" />
-      <path d="M16 2v3" />
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M3 9h18" />
-      <g className="la-calendar-check__flick">
-        <path className="la-calendar-check__tick" pathLength={1} d="m9 15 2 2 4-4" />
+      <g className="la-calendar-check__page">
+        <path d="M8 2v3" />
+        <path d="M16 2v3" />
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18" />
+        <path className="la-calendar-check__mark" d="m9 15 2 2 4-4" />
       </g>
     </svg>
   )

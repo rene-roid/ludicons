@@ -9,17 +9,17 @@ export interface CalendarRangeIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // Picking a date range: the selection snaps back to its first day, the next week's part first, then it
 // is dragged out again: across to the end of the first week, wrapping into the next and on to its last day.
 const css = `
-.la-calendar-range:hover .la-calendar-range__wk1, .la-calendar-range.la-on .la-calendar-range__wk1 { animation: la-calendar-range-wk1 1.1s both; }
-.la-calendar-range:hover .la-calendar-range__wk2, .la-calendar-range.la-on .la-calendar-range__wk2 { animation: la-calendar-range-wk2 1.1s both; }
+.la-calendar-range:hover .la-calendar-range__wk1, .la-calendar-range.la-on .la-calendar-range__wk1 { animation: la-calendar-range-wk1 1s both; }
+.la-calendar-range:hover .la-calendar-range__wk2, .la-calendar-range.la-on .la-calendar-range__wk2 { animation: la-calendar-range-wk2 1s both; }
 @keyframes la-calendar-range-wk1 {
-  0%, 9% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  21%, 36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
-  56%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 5% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  14%, 22% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .5, .8, .9); }
+  42%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-calendar-range-wk2 {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  12%, 56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  9%, 42% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.15, .3, .3, 1); }
+  66%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-calendar-range .la-calendar-range__wk1, .la-calendar-range .la-calendar-range__wk2 { animation: none !important; } }
 `

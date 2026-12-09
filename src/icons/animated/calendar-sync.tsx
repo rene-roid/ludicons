@@ -10,14 +10,14 @@ export interface CalendarSyncIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 // they point, drawn in a little while they whirl so their heads stay in the frame, and brake into place.
 const css = `
 .la-calendar-sync__arrows { transform-box: view-box; transform-origin: 16px 16px; }
-.la-calendar-sync:hover .la-calendar-sync__arrows, .la-calendar-sync.la-on .la-calendar-sync__arrows { animation: la-calendar-sync-spin 1.2s both; }
+.la-calendar-sync:hover .la-calendar-sync__arrows, .la-calendar-sync.la-on .la-calendar-sync__arrows { animation: la-calendar-sync-spin 1s both; }
 @keyframes la-calendar-sync-spin {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  16% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  15% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.5, 0, .85, .85); }
   40% { transform: rotate(-150deg) scale(.86); animation-timing-function: linear; }
-  64% { transform: rotate(-330deg) scale(.9); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  82% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  83%, 100% { transform: none; }
+  62% { transform: rotate(-330deg) scale(.9); animation-timing-function: cubic-bezier(.1, .5, .4, 1); }
+  80% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  81%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-calendar-sync .la-calendar-sync__arrows { animation: none !important; } }
 `

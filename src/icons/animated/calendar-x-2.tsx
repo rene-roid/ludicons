@@ -6,27 +6,28 @@ export interface CalendarX2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Cancelled: the corner X is rubbed out, back to where each stroke began, and the date sits clean a
-// beat; then it is crossed out again with two hard, fast pen strokes, each one laid down thick and
-// drying to its line.
+// Cancelled: the corner X is peeled off, lifting toward you, and is stamped straight back on like a
+// rubber date stamp: it comes down big over the page's corner and slams into place, and the calendar
+// recoils under the blow.
 const css = `
-.la-calendar-x-2:hover .la-calendar-x-2__a, .la-calendar-x-2.la-on .la-calendar-x-2__a { animation: la-calendar-x-2-a 1s both; }
-.la-calendar-x-2:hover .la-calendar-x-2__b, .la-calendar-x-2.la-on .la-calendar-x-2__b { animation: la-calendar-x-2-b 1s both; }
-@keyframes la-calendar-x-2-a {
-  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  18% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; stroke-width: 2px; }
-  34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; stroke-width: 2.8px; animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
-  44% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2.8px; animation-timing-function: ease-out; }
-  62%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2px; }
+.la-calendar-x-2__page { transform-box: view-box; transform-origin: 12px 22px; }
+.la-calendar-x-2__mark { transform-box: view-box; transform-origin: 22px 21px; }
+.la-calendar-x-2:hover .la-calendar-x-2__page, .la-calendar-x-2.la-on .la-calendar-x-2__page { animation: la-calendar-x-2-recoil .9s both; }
+.la-calendar-x-2:hover .la-calendar-x-2__mark, .la-calendar-x-2.la-on .la-calendar-x-2__mark { animation: la-calendar-x-2-stamp .9s both; }
+@keyframes la-calendar-x-2-stamp {
+  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+  11% { transform: scale(1.4); opacity: 0; animation-timing-function: steps(1, end); }
+  12%, 17% { transform: scale(1.8); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  22% { opacity: 1; }
+  30% { transform: scale(.85); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56%, 100% { transform: none; opacity: 1; }
 }
-@keyframes la-calendar-x-2-b {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  12% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; stroke-width: 2px; }
-  52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; stroke-width: 2.8px; animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
-  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2.8px; animation-timing-function: ease-out; }
-  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2px; }
+@keyframes la-calendar-x-2-recoil {
+  0%, 29% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  33% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  64%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-calendar-x-2 .la-calendar-x-2__a, .la-calendar-x-2 .la-calendar-x-2__b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-calendar-x-2 .la-calendar-x-2__page, .la-calendar-x-2 .la-calendar-x-2__mark { animation: none !important; } }
 `
 
 export function CalendarX2Icon({ size = 24, animate, className, ...props }: CalendarX2IconProps) {
@@ -45,13 +46,16 @@ export function CalendarX2Icon({ size = 24, animate, className, ...props }: Cale
       {...props}
     >
       <style>{css}</style>
-      <path d="M16 2v3" />
-      <path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" />
-      <path d="M3 9h18" />
-      <path d="M8 2v3" />
-      {/* the \ stroke first, then / from its top: that path runs upward, so it is drawn from its end (negative offsets) */}
-      <path className="la-calendar-x-2__a" pathLength={1} d="m17 16 5 5" />
-      <path className="la-calendar-x-2__b" pathLength={1} d="m17 21 5-5" />
+      <g className="la-calendar-x-2__page">
+        <path d="M16 2v3" />
+        <path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" />
+        <path d="M3 9h18" />
+        <path d="M8 2v3" />
+        <g className="la-calendar-x-2__mark">
+          <path d="m17 16 5 5" />
+          <path d="m17 21 5-5" />
+        </g>
+      </g>
     </svg>
   )
 }

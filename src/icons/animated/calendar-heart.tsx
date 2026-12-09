@@ -6,17 +6,17 @@ export interface CalendarHeartIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// A date to remember: the heart tucked into the page's corner beats twice, lub-dub, swelling into the
-// open corner of the page each time.
+// A date to remember: the heart tucked into the page's corner beats twice, lub-dub; the big beat
+// lifts it up out of its corner onto the page, the second smaller one as it sinks back in.
 const css = `
-.la-calendar-heart__heart { transform-box: view-box; transform-origin: 22px 19.5px; }
+.la-calendar-heart__heart { transform-box: fill-box; transform-origin: center; }
 .la-calendar-heart:hover .la-calendar-heart__heart, .la-calendar-heart.la-on .la-calendar-heart__heart { animation: la-calendar-heart-beat 1s both; }
 @keyframes la-calendar-heart-beat {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: scale(.88, .84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32% { transform: scale(1.25); animation-timing-function: ease-in-out; }
-  46% { transform: scale(.94); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58% { transform: scale(1.16); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  14% { transform: scale(.9, .85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30% { transform: translate(-2.5px, -1.5px) scale(1.12); animation-timing-function: ease-in-out; }
+  44% { transform: translate(-.6px, -.3px) scale(.95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { transform: translate(-1.2px, -.7px) scale(1.06); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   84%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-calendar-heart .la-calendar-heart__heart { animation: none !important; } }

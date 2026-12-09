@@ -6,24 +6,28 @@ export interface CalendarCheck2IconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Confirmed: the corner tick is rubbed back to the start of its short leg and the corner sits empty a beat;
-// then the pen ticks it again, pressing down the short leg slowly and flicking the long stroke out so
-// fast that the flick carries the whole tick up about its corner before it settles.
+// Confirmed: the corner tick is peeled off, lifting toward you, and is stamped straight back on like a
+// rubber date stamp: it comes down big over the page's corner and slams into place, and the calendar
+// recoils under the blow.
 const css = `
-.la-calendar-check-2__flick { transform-box: view-box; transform-origin: 18px 21px; }
-.la-calendar-check-2:hover .la-calendar-check-2__tick, .la-calendar-check-2.la-on .la-calendar-check-2__tick { animation: la-calendar-check-2-tick 1s both; }
-.la-calendar-check-2:hover .la-calendar-check-2__flick, .la-calendar-check-2.la-on .la-calendar-check-2__flick { animation: la-calendar-check-2-flick 1s both; }
-@keyframes la-calendar-check-2-tick {
-  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  22%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.75, 0, .95, .45); }
-  58%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+.la-calendar-check-2__page { transform-box: view-box; transform-origin: 12px 22px; }
+.la-calendar-check-2__mark { transform-box: view-box; transform-origin: 22px 21px; }
+.la-calendar-check-2:hover .la-calendar-check-2__page, .la-calendar-check-2.la-on .la-calendar-check-2__page { animation: la-calendar-check-2-recoil .9s both; }
+.la-calendar-check-2:hover .la-calendar-check-2__mark, .la-calendar-check-2.la-on .la-calendar-check-2__mark { animation: la-calendar-check-2-stamp .9s both; }
+@keyframes la-calendar-check-2-stamp {
+  0% { transform: none; opacity: 1; animation-timing-function: ease-in; }
+  11% { transform: scale(1.4); opacity: 0; animation-timing-function: steps(1, end); }
+  12%, 17% { transform: scale(1.8); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  22% { opacity: 1; }
+  30% { transform: scale(.85); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56%, 100% { transform: none; opacity: 1; }
 }
-@keyframes la-calendar-check-2-flick {
-  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .9, .6); }
-  60% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-calendar-check-2-recoil {
+  0%, 29% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  33% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  64%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-calendar-check-2 .la-calendar-check-2__tick, .la-calendar-check-2 .la-calendar-check-2__flick { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-calendar-check-2 .la-calendar-check-2__page, .la-calendar-check-2 .la-calendar-check-2__mark { animation: none !important; } }
 `
 
 export function CalendarCheck2Icon({ size = 24, animate, className, ...props }: CalendarCheck2IconProps) {
@@ -42,18 +46,18 @@ export function CalendarCheck2Icon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <path d="M19 3H5" />
-      <path d="M21 13V5" />
-      <path d="M21 5a2 2 0 0 0-2-2" />
-      <path d="M3 19a2 2 0 0 0 2 2" />
-      <path d="M3 5v14" />
-      <path d="M5 3a2 2 0 0 0-2 2" />
-      <path d="M16 2v3" />
-      <path d="M3 9h18" />
-      <path d="M5 21h7.5" />
-      <path d="M8 2v3" />
-      <g className="la-calendar-check-2__flick">
-        <path className="la-calendar-check-2__tick" pathLength={1} d="m16 19 2 2 4-4" />
+      <g className="la-calendar-check-2__page">
+        <path d="M19 3H5" />
+        <path d="M21 13V5" />
+        <path d="M21 5a2 2 0 0 0-2-2" />
+        <path d="M3 19a2 2 0 0 0 2 2" />
+        <path d="M3 5v14" />
+        <path d="M5 3a2 2 0 0 0-2 2" />
+        <path d="M16 2v3" />
+        <path d="M3 9h18" />
+        <path d="M5 21h7.5" />
+        <path d="M8 2v3" />
+        <path className="la-calendar-check-2__mark" d="m16 19 2 2 4-4" />
       </g>
     </svg>
   )
