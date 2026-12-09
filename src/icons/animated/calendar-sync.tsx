@@ -14,8 +14,9 @@ const css = `
 @keyframes la-calendar-sync-spin {
   0% { transform: none; animation-timing-function: ease-in-out; }
   15% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.5, 0, .85, .85); }
-  40% { transform: rotate(-150deg) scale(.86); animation-timing-function: linear; }
-  62% { transform: rotate(-330deg) scale(.9); animation-timing-function: cubic-bezier(.1, .5, .4, 1); }
+  30% { transform: rotate(-80deg) scale(.82); animation-timing-function: linear; }
+  56% { transform: rotate(-290deg) scale(.82); animation-timing-function: cubic-bezier(.25, .5, .6, .9); }
+  70% { transform: rotate(-345deg) scale(.93); animation-timing-function: cubic-bezier(.3, .2, .4, 1); }
   80% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
   81%, 100% { transform: none; }
 }

@@ -404,6 +404,13 @@ alphabetical order lucide.dev/icons lists them.
 | 324 | `calendar-sync` | `calendar-sync.tsx` | syncing: the two round arrows wind back against their direction, then spin one smooth turn the way they point, drawn in a little while they whirl, and brake into place | ✅ done |
 | 325 | `calendar-x` | `calendar-x.tsx` | cancelled: the X is peeled off the day and stamped straight back on like calendar-check's tick, slamming onto the page so the calendar is jolted down | ✅ done |
 
+## Batch 18 — calendar variants up to `calendar-x-2` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 308 | `calendar-check` | `calendar-check.tsx` | approved, stamped: the tick is lifted off the day like a rubber date stamp, tilting as it comes up toward you, held a beat, then slammed straight back down into place; the calendar is jolted down under the blow and eases back | ✅ done |
+| 325 | `calendar-x` | `calendar-x.tsx` | cancelled, stamped: the X is lifted off the day and slammed back down like calendar-check's tick, jolting the calendar down | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
