@@ -398,8 +398,12 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
+| 308 | `calendar-check` | `calendar-check.tsx` | ticked off: the tick is rubbed back to the start of its short leg, then the pen presses the short leg slowly and flicks the long stroke out so fast the flick carries the tick up about its corner before it settles | ✅ done |
+| 309 | `calendar-check-2` | `calendar-check-2.tsx` | confirmed: the corner tick is rubbed back and ticked again with calendar-check's pen flick | ✅ done |
 | 314 | `calendar-days` | `calendar-days.tsx` | flicking through the weeks: the rows of days are pulled down a touch, then flung up; two weeks scroll away under the header while new ones roll in from the bottom edge, slowing to a stop on the grid | ✅ done |
 | 322 | `calendar-range` | `calendar-range.tsx` | picking a range: the selection snaps back to its first day, the second week's part first, then is dragged out again across the end of the first week and wrapped on into the next | ✅ done |
+| 325 | `calendar-x` | `calendar-x.tsx` | crossed off: the day's X is rubbed out, back to where each stroke began, the day sits clean a beat, then it is crossed off again with two hard, fast pen strokes (\\ then /), each laid down thick and drying to its line | ✅ done |
+| 326 | `calendar-x-2` | `calendar-x-2.tsx` | cancelled: the corner X is rubbed out and crossed out again with calendar-x's two hard pen strokes | ✅ done |
 
 ## Conventions for an animated icon file
 
