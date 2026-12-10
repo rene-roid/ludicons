@@ -7,10 +7,10 @@ export interface CameraOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 // No photos: the slash snaps back up into its corner and the camera heals whole for a moment (shoulder, lens,
-// corner); the shutter is pressed and the sign squats under the finger like camera, but the slash strikes back
+// corner); the shutter is pressed and the sign dips under the finger like camera, but the slash strikes back
 // down before the shutter can fire: each cut opens the moment the slash reaches it, no flash, and the blow
-// slams the whole sign flat under the slash for an instant before it springs back up. The squat moves the
-// slash too, so the cuts always line up with it.
+// slams the whole sign flat under the slash for an instant before it springs back up. The dip and the slam
+// move the slash too, so the cuts always line up with it.
 const css = `
 .la-camera-off__thud { transform-box: view-box; transform-origin: 12px 21px; }
 .la-camera-off__fx-tl, .la-camera-off__fx-lens, .la-camera-off__fx-br { opacity: 0; }
@@ -29,7 +29,7 @@ const css = `
 @keyframes la-camera-off-heal-tl { 0% { opacity: 0; } 10.6% { opacity: 1; } 32.8%, 100% { opacity: 0; } }
 @keyframes la-camera-off-thud {
   0%, 11% { transform: none; animation-timing-function: ease-in-out; }
-  25%, 35% { transform: translateY(1px) scale(1.02, .92); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  25%, 35% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   39%, 42% { transform: translateY(.9px) scale(1.05, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   58%, 100% { transform: none; }
 }
