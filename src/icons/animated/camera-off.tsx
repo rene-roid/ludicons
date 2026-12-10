@@ -10,11 +10,13 @@ export interface CameraOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 // corner); the shutter is pressed and the sign dips under the finger like camera, but the slash strikes back
 // down before the shutter can fire: each cut opens the moment the slash reaches it, no flash, and the blow
 // slams the whole sign flat under the slash for an instant before it springs back up. The dip and the slam
-// move the slash too, so the cuts always line up with it.
+// move the slash too, so the cuts always line up with it. The slash is hidden while it is shorter than its caps
+// so it never shows as a lone dot.
 const css = `
 .la-camera-off__thud { transform-box: view-box; transform-origin: 12px 21px; }
 .la-camera-off__fx-tl, .la-camera-off__fx-lens, .la-camera-off__fx-br { opacity: 0; }
 .la-camera-off:hover .la-camera-off__thud, .la-camera-off.la-on .la-camera-off__thud { animation: la-camera-off-thud .8s both; }
+.la-camera-off:hover .la-camera-off__gate, .la-camera-off.la-on .la-camera-off__gate { animation: la-camera-off-gate .8s steps(1, end) both; }
 .la-camera-off:hover .la-camera-off__slash, .la-camera-off.la-on .la-camera-off__slash { animation: la-camera-off-slash .8s both; }
 .la-camera-off:hover .la-camera-off__fx-br, .la-camera-off.la-on .la-camera-off__fx-br { animation: la-camera-off-heal-br .8s steps(1, end) both; }
 .la-camera-off:hover .la-camera-off__fx-lens, .la-camera-off.la-on .la-camera-off__fx-lens { animation: la-camera-off-heal-lens .8s steps(1, end) both; }
@@ -27,6 +29,7 @@ const css = `
 @keyframes la-camera-off-heal-br { 0% { opacity: 0; } 5.6% { opacity: 1; } 51.8%, 100% { opacity: 0; } }
 @keyframes la-camera-off-heal-lens { 0% { opacity: 0; } 9.4% { opacity: 1; } 50.2%, 100% { opacity: 0; } }
 @keyframes la-camera-off-heal-tl { 0% { opacity: 0; } 10.6% { opacity: 1; } 48.8%, 100% { opacity: 0; } }
+@keyframes la-camera-off-gate { 0% { opacity: 1; } 11.6% { opacity: 0; } 47%, 100% { opacity: 1; } }
 @keyframes la-camera-off-thud {
   0%, 11% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   22%, 40% { transform: translateY(1.6px); animation-timing-function: ease-in-out; }
@@ -34,7 +37,7 @@ const css = `
   55%, 58% { transform: translateY(.9px) scale(1.05, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   76%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-camera-off .la-camera-off__thud, .la-camera-off .la-camera-off__slash, .la-camera-off .la-camera-off__fx-br, .la-camera-off .la-camera-off__fx-lens, .la-camera-off .la-camera-off__fx-tl { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-camera-off .la-camera-off__thud, .la-camera-off .la-camera-off__gate, .la-camera-off .la-camera-off__slash, .la-camera-off .la-camera-off__fx-br, .la-camera-off .la-camera-off__fx-lens, .la-camera-off .la-camera-off__fx-tl { animation: none !important; } }
 `
 
 export function CameraOffIcon({ size = 24, animate, className, ...props }: CameraOffIconProps) {
@@ -63,7 +66,9 @@ export function CameraOffIcon({ size = 24, animate, className, ...props }: Camer
           <path className="la-camera-off__fx-lens" d="M10.442 10.437a3 3 0 0 1 4.122 4.121" />
           <path className="la-camera-off__fx-br" d="M22 16.344V18a2 2 0 0 1-2 2" />
         </g>
-        <path className="la-camera-off__slash" pathLength={1} d="m2 2 20 20" />
+        <g className="la-camera-off__gate">
+          <path className="la-camera-off__slash" pathLength={1} d="m2 2 20 20" />
+        </g>
       </g>
     </svg>
   )
