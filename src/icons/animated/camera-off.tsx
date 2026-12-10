@@ -21,17 +21,18 @@ const css = `
 .la-camera-off:hover .la-camera-off__fx-tl, .la-camera-off.la-on .la-camera-off__fx-tl { animation: la-camera-off-heal-tl .8s steps(1, end) both; }
 @keyframes la-camera-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  12%, 28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  36%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  12%, 44% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-camera-off-heal-br { 0% { opacity: 0; } 5.6% { opacity: 1; } 35.8%, 100% { opacity: 0; } }
-@keyframes la-camera-off-heal-lens { 0% { opacity: 0; } 9.4% { opacity: 1; } 34.2%, 100% { opacity: 0; } }
-@keyframes la-camera-off-heal-tl { 0% { opacity: 0; } 10.6% { opacity: 1; } 32.8%, 100% { opacity: 0; } }
+@keyframes la-camera-off-heal-br { 0% { opacity: 0; } 5.6% { opacity: 1; } 51.8%, 100% { opacity: 0; } }
+@keyframes la-camera-off-heal-lens { 0% { opacity: 0; } 9.4% { opacity: 1; } 50.2%, 100% { opacity: 0; } }
+@keyframes la-camera-off-heal-tl { 0% { opacity: 0; } 10.6% { opacity: 1; } 48.8%, 100% { opacity: 0; } }
 @keyframes la-camera-off-thud {
-  0%, 11% { transform: none; animation-timing-function: ease-in-out; }
-  25%, 35% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  39%, 42% { transform: translateY(.9px) scale(1.05, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 100% { transform: none; }
+  0%, 11% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  22%, 40% { transform: translateY(1.6px); animation-timing-function: ease-in-out; }
+  48% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  55%, 58% { transform: translateY(.9px) scale(1.05, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-camera-off .la-camera-off__thud, .la-camera-off .la-camera-off__slash, .la-camera-off .la-camera-off__fx-br, .la-camera-off .la-camera-off__fx-lens, .la-camera-off .la-camera-off__fx-tl { animation: none !important; } }
 `
