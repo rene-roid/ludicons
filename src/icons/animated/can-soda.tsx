@@ -7,7 +7,8 @@ export interface CanSodaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Shaken up: the can is shaken hard from side to side, three even shakes; when it stops, the fizz bursts out of
-// the top in three jets (allowed out of the frame) and the can is pushed down by the spray before it settles.
+// the top (allowed out of the frame) and spills over and down both sides, and the spray pushes the can down
+// a little before it settles.
 const css = `
 .la-can-soda { overflow: visible; }
 .la-can-soda__can { transform-box: view-box; transform-origin: 12px 12px; }
@@ -29,9 +30,9 @@ const css = `
 @keyframes la-can-soda-jet {
   0%, 51% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
   52% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  62% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  70% { opacity: 1; }
-  84%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; }
+  64% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  72% { opacity: 1; }
+  88%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; }
 }
 @media (prefers-reduced-motion: reduce) { .la-can-soda .la-can-soda__can, .la-can-soda .la-can-soda__fx-jet { animation: none !important; } }
 `
@@ -60,10 +61,10 @@ export function CanSodaIcon({ size = 24, animate, className, ...props }: CanSoda
         <path d="M5 7h14" />
         <path d="m7 22-1.664-2.496A2 2 0 0 1 5 18.394V5.606a2 2 0 0 1 .336-1.11L7 2" />
       </g>
-      {/* the fizz: three jets bursting up out of the top once the shaking stops */}
-      <path className="la-can-soda__fx-jet la-can-soda__fx-jet-mid" pathLength={1} strokeWidth={1.5} d="M12 -.4V-3.8" />
-      <path className="la-can-soda__fx-jet" pathLength={1} strokeWidth={1.5} d="M10.6 -.4C10-2.4 7.8-3.6 6.4-1.6" />
-      <path className="la-can-soda__fx-jet" pathLength={1} strokeWidth={1.5} d="M13.4 -.4c.6-2 2.8-3.2 4.2-1.2" />
+      {/* the fizz: a jet up out of the top and two that spill over and down the sides once the shaking stops */}
+      <path className="la-can-soda__fx-jet la-can-soda__fx-jet-mid" pathLength={1} strokeWidth={1.5} d="M12 -.4V-3.4" />
+      <path className="la-can-soda__fx-jet" pathLength={1} strokeWidth={1.5} d="M10.4 -.3C9.6-2.6 4.2-2.8 3.2 3.6" />
+      <path className="la-can-soda__fx-jet" pathLength={1} strokeWidth={1.5} d="M13.6 -.3c.8-2.3 6.2-2.5 7.2 3.9" />
     </svg>
   )
 }

@@ -6,25 +6,29 @@ export interface CarBatteryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Sparking: the battery sinks a little as if bracing, then a spark arcs across between its two posts and
-// crackles (its zigzag jumps between two shapes) while the battery is jolted up off the floor; it drops back,
-// and a second, longer crackle jolts it again before the spark dies and it settles.
+// Sparking: a jagged spark crackles across between the two posts and crackles (it jumps between two shapes) while
+// the battery buzzes from side to side with the shock; it dies, then a second, longer crackle buzzes it again
+// before the spark goes out and the battery settles.
 const css = `
-.la-car-battery__box { transform-box: view-box; transform-origin: 12px 19px; }
+.la-car-battery__box { transform-box: view-box; transform-origin: 12px 13px; }
 .la-car-battery__fx-arc-a, .la-car-battery__fx-arc-b { opacity: 0; }
 .la-car-battery:hover .la-car-battery__box, .la-car-battery.la-on .la-car-battery__box { animation: la-car-battery-jolt 1s both; }
 .la-car-battery:hover .la-car-battery__fx-arc-a, .la-car-battery.la-on .la-car-battery__fx-arc-a { animation: la-car-battery-arc-a 1s steps(1, end) both; }
 .la-car-battery:hover .la-car-battery__fx-arc-b, .la-car-battery.la-on .la-car-battery__fx-arc-b { animation: la-car-battery-arc-b 1s steps(1, end) both; }
 @keyframes la-car-battery-jolt {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: translateY(.5px) scale(1.02, .97); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20% { transform: translateY(-.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34% { transform: translateY(.3px); animation-timing-function: ease-out; }
-  44% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: translateY(-.6px); }
-  62% { transform: translateY(-.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72% { transform: translateY(.3px); animation-timing-function: ease-out; }
-  86%, 100% { transform: none; }
+  0%, 16% { transform: none; }
+  18% { transform: translateX(-.7px); }
+  21% { transform: translateX(.7px); }
+  24% { transform: translateX(-.6px); }
+  27% { transform: translateX(.5px); }
+  31%, 47% { transform: none; }
+  49% { transform: translateX(.7px); }
+  52% { transform: translateX(-.7px); }
+  55% { transform: translateX(.7px); }
+  58% { transform: translateX(-.6px); }
+  61% { transform: translateX(.5px); }
+  64% { transform: translateX(-.3px); animation-timing-function: ease-out; }
+  70%, 100% { transform: none; }
 }
 @keyframes la-car-battery-arc-a {
   0%, 16% { opacity: 0; }
@@ -74,10 +78,10 @@ export function CarBatteryIcon({ size = 24, animate, className, ...props }: CarB
         <path d="M6 13h4" />
         <path d="M6 5v2" />
         <rect x="2" y="7" width="20" height="12" rx="2" />
-        {/* the spark between the posts: two zigzags swapped back and forth so it crackles */}
-        <path className="la-car-battery__fx-arc-a" strokeWidth={1.75} d="M6.4 3.3 8.5 1.6l1.7 1.9 2.1-1.9 1.7 1.9 2-1.7 1.6 1.5" />
-        <path className="la-car-battery__fx-arc-b" strokeWidth={1.75} d="M6.4 3.3l1.9.3L10 1.6l2 1.9 1.9-1.9 1.9 1.9 1.8-.2" />
       </g>
+      {/* the spark arcing between the posts: two jagged zigzags swapped back and forth so it crackles */}
+      <path className="la-car-battery__fx-arc-a" strokeWidth={1.5} d="M6.6 3.5 8.3 1.7l1 1.6 2.4-2.4.8 2.1 2.4-1.2.9 1.3 1.6.5" />
+      <path className="la-car-battery__fx-arc-b" strokeWidth={1.5} d="M6.6 3.5l2.2-.7.5-1.8 1.9 1.9 1.6-2 1 1.8 1.9-.9 1.7 2.2" />
     </svg>
   )
 }

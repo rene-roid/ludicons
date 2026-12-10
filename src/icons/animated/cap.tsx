@@ -6,16 +6,17 @@ export interface CapIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Tipping the cap: it rocks back a little as the peak is pinched, then is lifted off the head and tipped
-// forward by its peak in a greeting, held there a beat, and set back down.
+// Tipping the cap: it is pinched by the peak and lifted clear off the head, then tipped sharply forward by its
+// peak in a greeting, held there a beat, and set back down.
 const css = `
 .la-cap__cap { transform-box: view-box; transform-origin: 3px 15px; }
 .la-cap:hover .la-cap__cap, .la-cap.la-on .la-cap__cap { animation: la-cap-tip 1s both; }
 @keyframes la-cap-tip {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  16% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  38%, 56% { transform: translateY(-2.2px) rotate(22deg); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  12% { transform: translateY(.5px) rotate(-3deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30% { transform: translateY(-3px) rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40%, 58% { transform: translateY(-2.6px) rotate(24deg); animation-timing-function: ease-in-out; }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cap .la-cap__cap { animation: none !important; } }
 `
