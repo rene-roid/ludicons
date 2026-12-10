@@ -9,34 +9,34 @@ export interface CameraOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 // No photos: the slash snaps back up into its corner and the camera heals whole for a moment (shoulder, lens,
 // corner); it is raised and tipped back to shoot like camera, but the slash strikes back down before the
 // shutter can fire, slamming it level: each cut opens the moment the slash reaches it, no flash, and the blow
-// squashes the whole sign down along the slash and holds it there before it lets go.
+// slams the whole sign flat under the slash and holds it there before it lets go.
 const css = `
 .la-camera-off__body { transform-box: view-box; transform-origin: 12px 20px; }
 .la-camera-off__thud { transform-box: view-box; transform-origin: 12px 21px; }
 .la-camera-off__fx-tl, .la-camera-off__fx-lens, .la-camera-off__fx-br { opacity: 0; }
-.la-camera-off:hover .la-camera-off__thud, .la-camera-off.la-on .la-camera-off__thud { animation: la-camera-off-thud 1s both; }
-.la-camera-off:hover .la-camera-off__body, .la-camera-off.la-on .la-camera-off__body { animation: la-camera-off-aim 1s both; }
-.la-camera-off:hover .la-camera-off__slash, .la-camera-off.la-on .la-camera-off__slash { animation: la-camera-off-slash 1s both; }
-.la-camera-off:hover .la-camera-off__fx-br, .la-camera-off.la-on .la-camera-off__fx-br { animation: la-camera-off-heal-br 1s steps(1, end) both; }
-.la-camera-off:hover .la-camera-off__fx-lens, .la-camera-off.la-on .la-camera-off__fx-lens { animation: la-camera-off-heal-lens 1s steps(1, end) both; }
-.la-camera-off:hover .la-camera-off__fx-tl, .la-camera-off.la-on .la-camera-off__fx-tl { animation: la-camera-off-heal-tl 1s steps(1, end) both; }
+.la-camera-off:hover .la-camera-off__thud, .la-camera-off.la-on .la-camera-off__thud { animation: la-camera-off-thud .8s both; }
+.la-camera-off:hover .la-camera-off__body, .la-camera-off.la-on .la-camera-off__body { animation: la-camera-off-aim .8s both; }
+.la-camera-off:hover .la-camera-off__slash, .la-camera-off.la-on .la-camera-off__slash { animation: la-camera-off-slash .8s both; }
+.la-camera-off:hover .la-camera-off__fx-br, .la-camera-off.la-on .la-camera-off__fx-br { animation: la-camera-off-heal-br .8s steps(1, end) both; }
+.la-camera-off:hover .la-camera-off__fx-lens, .la-camera-off.la-on .la-camera-off__fx-lens { animation: la-camera-off-heal-lens .8s steps(1, end) both; }
+.la-camera-off:hover .la-camera-off__fx-tl, .la-camera-off.la-on .la-camera-off__fx-tl { animation: la-camera-off-heal-tl .8s steps(1, end) both; }
 @keyframes la-camera-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  10%, 24% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  31%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  12%, 28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-camera-off-heal-br { 0% { opacity: 0; } 5.2% { opacity: 1; } 30.8%, 100% { opacity: 0; } }
-@keyframes la-camera-off-heal-lens { 0% { opacity: 0; } 8.5% { opacity: 1; } 29.4%, 100% { opacity: 0; } }
-@keyframes la-camera-off-heal-tl { 0% { opacity: 0; } 9.3% { opacity: 1; } 28.2%, 100% { opacity: 0; } }
+@keyframes la-camera-off-heal-br { 0% { opacity: 0; } 5.6% { opacity: 1; } 35.8%, 100% { opacity: 0; } }
+@keyframes la-camera-off-heal-lens { 0% { opacity: 0; } 9.4% { opacity: 1; } 34.2%, 100% { opacity: 0; } }
+@keyframes la-camera-off-heal-tl { 0% { opacity: 0; } 10.6% { opacity: 1; } 32.8%, 100% { opacity: 0; } }
 @keyframes la-camera-off-aim {
-  0%, 9% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21%, 24% { transform: translateY(-.6px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28%, 100% { transform: none; }
+  0%, 11% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25%, 28% { transform: translateY(-.6px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32.5%, 100% { transform: none; }
 }
 @keyframes la-camera-off-thud {
-  0%, 30% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34%, 54% { transform: translate(.7px, .7px) scale(1, .92); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80%, 100% { transform: none; }
+  0%, 35% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39%, 52% { transform: translateY(.9px) scale(1.04, .86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-camera-off .la-camera-off__thud, .la-camera-off .la-camera-off__body, .la-camera-off .la-camera-off__slash, .la-camera-off .la-camera-off__fx-br, .la-camera-off .la-camera-off__fx-lens, .la-camera-off .la-camera-off__fx-tl { animation: none !important; } }
 `

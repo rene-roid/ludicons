@@ -6,8 +6,9 @@ export interface CameraIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Say cheese: the camera is raised and tipped back as it is lined up, then the shutter fires: the lens snaps
-// shut to a pinhole and opens again, the camera jolts down with the click and a flash bursts off its shoulder.
+// Say cheese: the shutter button is pressed and the camera sinks under the finger, then the shutter fires: the
+// lens snaps shut to a pinhole and opens again, the camera kicks up with the click and a flash bursts out
+// beside its shoulder.
 const css = `
 .la-camera__body { transform-box: view-box; transform-origin: 12px 20px; }
 .la-camera__lens { transform-box: fill-box; transform-origin: center; }
@@ -17,8 +18,8 @@ const css = `
 .la-camera:hover .la-camera__fx-flash, .la-camera.la-on .la-camera__fx-flash { animation: la-camera-flash .8s ease-out both; }
 @keyframes la-camera-aim {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  22%, 27% { transform: translateY(-.6px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  32% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24%, 28% { transform: translateY(1px) scale(1.01, .97); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34% { transform: translateY(-.6px); animation-timing-function: ease-in-out; }
   60%, 100% { transform: none; }
 }
 @keyframes la-camera-shutter {
@@ -56,11 +57,11 @@ export function CameraIcon({ size = 24, animate, className, ...props }: CameraIc
         <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
         <circle className="la-camera__lens" cx="12" cy="13" r="3" />
       </g>
-      {/* the flash: four bold rays bursting off the right shoulder, only while it fires */}
-      <path className="la-camera__fx-flash" pathLength={1} d="M18.3 3.1 16.6 1.5" />
-      <path className="la-camera__fx-flash" pathLength={1} d="M19.8 2.6l.2-1.5" />
-      <path className="la-camera__fx-flash" pathLength={1} d="M21.1 3.2l1.8-1.3" />
-      <path className="la-camera__fx-flash" pathLength={1} d="M21.4 4.6l1.6.4" />
+      {/* the flash: four rays bursting out beside the right shoulder, clear of the body, only while it fires */}
+      <path className="la-camera__fx-flash" pathLength={1} strokeWidth={1.75} d="M19.65 2.85 18.2 2" />
+      <path className="la-camera__fx-flash" pathLength={1} strokeWidth={1.75} d="M20.5 2.3l-.12-1.4" />
+      <path className="la-camera__fx-flash" pathLength={1} strokeWidth={1.75} d="M21.45 2.7l1.05-.9" />
+      <path className="la-camera__fx-flash" pathLength={1} strokeWidth={1.75} d="M21.7 3.6l1.35.25" />
     </svg>
   )
 }
