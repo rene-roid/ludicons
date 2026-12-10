@@ -415,6 +415,8 @@ alphabetical order lucide.dev/icons lists them.
 | 331 | `can-soda` | `can-soda.tsx` | shaken up: the can is shaken hard from side to side, three even shakes; when it stops, fizz spurts out of the top in a fountain of three jets (allowed out of the frame) and the spray pushes the can down a little | ✅ done |
 | 337 | `cap` | `cap.tsx` | tipping the cap: it rocks back as the peak is pinched, then is lifted off the head and tipped forward by its peak in a greeting, held a beat, and set back down | ✅ done |
 | 338 | `captions` | `captions.tsx` | roll-up captions: the top line rolls up out of the box as the bottom line moves into its place and a new line is typed in underneath, word by word; it rolls once more, so the box ends on the lines it started with | ✅ done |
+| 340 | `car` | `car.tsx` | speed bump: a hump in the road slides in under the car from the front; the front wheel rides up over it, tipping the car back on its rear wheel, then the rear wheel rides over it, tipping it forward, and the bump slides away behind | ✅ done |
+| 341 | `car-battery` | `car-battery.tsx` | sparking: the battery braces, then a spark arcs between its two posts and crackles, its zigzag jumping between two shapes, jolting the battery up off the floor; a second, longer crackle jolts it again before the spark dies | ✅ done |
 
 ## Conventions for an animated icon file
 
