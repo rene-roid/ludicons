@@ -409,7 +409,7 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 328 | `camera` | `camera.tsx` | say cheese: the shutter button is pressed and the camera squats under the finger, then the shutter fires: the lens snaps shut to a pinhole and opens again, the camera kicks up with the click and a flash bursts out beside its shoulder | ✅ done |
+| 328 | `camera` | `camera.tsx` | say cheese: the shutter button is pressed hard and the camera squats under the finger, the shutter fires and the lens snaps shut to a pinhole, holds a beat while the camera rises back, then opens again | ✅ done |
 | 329 | `camera-off` | `camera-off.tsx` | no photos: the slash snaps back and the camera heals whole for a moment; the shutter is pressed and it squats under the finger like camera, but the slash strikes back down before the shutter fires, each cut opening as the slash reaches it, and the blow slams the whole sign flat under the slash for an instant before it springs back | ✅ done |
 | 330 | `can` | `can.tsx` | opened: the peeled-back lid swings down on its hinge, faster and faster, and slaps shut on the rim; the tin jolts under it, holds a beat, and the lid is yanked back open, the tin lifting a little with the pull | ✅ done |
 | 331 | `can-soda` | `can-soda.tsx` | shaken up: the can is shaken hard from side to side, four quick shakes; when it stops, fizz bursts out of the lid (allowed out of the frame), a jet straight up and then drops flung up and out, and the spray pushes the can down a little | ✅ done |
