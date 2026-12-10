@@ -411,6 +411,9 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 328 | `camera` | `camera.tsx` | say cheese: it is raised and tipped back as it is lined up, then the shutter fires: the lens snaps shut to a pinhole and opens again, the camera jolts down with the click and a flash bursts off its shoulder | ✅ done |
 | 329 | `camera-off` | `camera-off.tsx` | no photos: the slash pulls back and the camera heals whole; it is raised to shoot like camera, but as it comes level the slash slices back down before the shutter fires, each cut opening as the slash reaches it, and the blow knocks the sign down along the slash and holds it a beat | ✅ done |
+| 330 | `can` | `can.tsx` | opened: the peeled-back lid swings down on its hinge, faster and faster, and slaps shut on the rim; the tin jolts under it, holds a beat, and the lid is yanked back open, the tin lifting a little with the pull | ✅ done |
+| 331 | `can-soda` | `can-soda.tsx` | shaken up: the can is shaken hard from side to side, three even shakes; when it stops, fizz spurts out of the top in a fountain of three jets (allowed out of the frame) and the spray pushes the can down a little | ✅ done |
+| 337 | `cap` | `cap.tsx` | tipping the cap: it rocks back as the peak is pinched, then is lifted off the head and tipped forward by its peak in a greeting, held a beat, and set back down | ✅ done |
 
 ## Conventions for an animated icon file
 
