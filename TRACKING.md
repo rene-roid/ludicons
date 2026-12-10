@@ -417,6 +417,7 @@ alphabetical order lucide.dev/icons lists them.
 | 338 | `captions` | `captions.tsx` | roll-up captions: the top line rolls up out of the box as the bottom line moves into its place and a new line is typed in underneath, word by word; it rolls once more, so the box ends on the lines it started with | ✅ done |
 | 340 | `car` | `car.tsx` | speed bump: a hump in the road slides in under the car from the front; the front wheel rides up over it, tipping the car back on its rear wheel, then the rear wheel rides over it, tipping it forward, and the bump slides away behind | ✅ done |
 | 341 | `car-battery` | `car-battery.tsx` | sparking: the battery braces, then a spark arcs between its two posts and crackles, its zigzag jumping between two shapes, jolting the battery up off the floor; a second, longer crackle jolts it again before the spark dies | ✅ done |
+| 346 | `carets-from-axis-dashed-horizontal` | `carets-from-axis-dashed-horizontal.tsx` | pushed off the axis: both carets are pressed in onto the dashed axis, squashing, as the dashes bunch toward the middle; then the axis springs back out and fires them away up and down, and they brake hard on their marks, tips flattening | ✅ done |
 
 ## Conventions for an animated icon file
 
