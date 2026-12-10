@@ -14,10 +14,10 @@ const css = `
 .la-can-soda__can { transform-box: view-box; transform-origin: 12px 12px; }
 .la-can-soda__fx-jet, .la-can-soda__fx-drop { opacity: 0; }
 .la-can-soda__fx-drop { transform-box: view-box; }
-.la-can-soda__fx-drop-1 { --dx: -2.6px; --dy: -2.6px; }
-.la-can-soda__fx-drop-2 { --dx: -3.4px; --dy: -1.2px; }
-.la-can-soda__fx-drop-3 { --dx: 3.4px; --dy: -1.2px; }
-.la-can-soda__fx-drop-4 { --dx: 2.6px; --dy: -2.6px; }
+.la-can-soda__fx-drop-1 { --dx: -2.2px; --dy: -1.8px; }
+.la-can-soda__fx-drop-2 { --dx: -3px; --dy: -1.2px; }
+.la-can-soda__fx-drop-3 { --dx: 3px; --dy: -1.2px; }
+.la-can-soda__fx-drop-4 { --dx: 2.2px; --dy: -1.8px; }
 .la-can-soda:hover .la-can-soda__can, .la-can-soda.la-on .la-can-soda__can { animation: la-can-soda-shake 1.1s both; }
 .la-can-soda:hover .la-can-soda__fx-jet, .la-can-soda.la-on .la-can-soda__fx-jet { animation: la-can-soda-jet 1.1s ease-out both; }
 .la-can-soda:hover .la-can-soda__fx-drop, .la-can-soda.la-on .la-can-soda__fx-drop { animation: la-can-soda-drop 1.1s both; }
@@ -42,8 +42,8 @@ const css = `
   80%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-can-soda-drop {
-  0%, 52% { opacity: 0; transform: none; }
-  53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  0%, 57% { opacity: 0; transform: none; }
+  58% { opacity: 1; transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .45)); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
   70% { opacity: 1; }
   80%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
 }
@@ -74,12 +74,12 @@ export function CanSodaIcon({ size = 24, animate, className, ...props }: CanSoda
         <path d="M5 7h14" />
         <path d="m7 22-1.664-2.496A2 2 0 0 1 5 18.394V5.606a2 2 0 0 1 .336-1.11L7 2" />
       </g>
-      {/* the fizz: a jet straight up out of the lid and four drops flung up and out, once the shaking stops */}
-      <path className="la-can-soda__fx-jet" pathLength={1} strokeWidth={1.5} d="M12 -.4V-3.6" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-1" strokeWidth={1.75} d="M11.2 -.9l-1.2-1.35" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-2" strokeWidth={1.75} d="M10.7 -.4l-1.65-.6" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-3" strokeWidth={1.75} d="M13.3 -.4l1.65-.6" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-4" strokeWidth={1.75} d="M12.8 -.9l1.2-1.35" />
+      {/* the fizz: a jet straight up out of the lid and four drops flung up and out of it, once the shaking stops */}
+      <path className="la-can-soda__fx-jet" pathLength={1} strokeWidth={1.5} d="M12 .9V-2.7" />
+      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-1" strokeWidth={1.5} d="M11.2 .7l-1.2-1.35" />
+      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-2" strokeWidth={1.5} d="M10.6 1.1l-1.65-.6" />
+      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-3" strokeWidth={1.5} d="M13.4 1.1l1.65-.6" />
+      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-4" strokeWidth={1.5} d="M12.8 .7l1.2-1.35" />
     </svg>
   )
 }

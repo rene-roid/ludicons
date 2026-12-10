@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface CaretsFromAxisDashedHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,12 +6,13 @@ export interface CaretsFromAxisDashedHorizontalIconProps extends Omit<SVGProps<S
   animate?: boolean
 }
 
-// Fired off the axis: both carets crouch onto the dashed axis, then are shot away from it, up and down, clean
-// out of the frame (the svg lets them leave whole), and the dashes kick apart; fresh carets then slide out from
-// behind the axis, one up and one down, and ease into place.
+// Fired off the axis: both carets crouch onto the dashed axis, then are shot away from it, up and down, fading
+// as they leave the frame (the svg lets them leave whole), and the dashes kick apart; fresh carets then grow
+// out on each side of the axis, clear of the dashes, and ease out into place.
 const css = `
 .la-carets-from-axis-dashed-horizontal { overflow: visible; }
-.la-carets-from-axis-dashed-horizontal__top, .la-carets-from-axis-dashed-horizontal__bot { transform-box: view-box; }
+.la-carets-from-axis-dashed-horizontal__top { transform-box: view-box; transform-origin: 12px 8px; }
+.la-carets-from-axis-dashed-horizontal__bot { transform-box: view-box; transform-origin: 12px 16px; }
 .la-carets-from-axis-dashed-horizontal__top-squash { transform-box: view-box; transform-origin: 12px 8px; }
 .la-carets-from-axis-dashed-horizontal__bot-squash { transform-box: view-box; transform-origin: 12px 16px; }
 .la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__top, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__top { animation: la-carets-from-axis-dashed-horizontal-fire-top .9s both; }
@@ -25,19 +26,23 @@ const css = `
 @keyframes la-carets-from-axis-dashed-horizontal-fire-top {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateY(1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  25% { transform: translateY(-5px); opacity: 1; }
-  29%, 31% { transform: translateY(-10px); opacity: 0; }
-  31.1% { transform: translateY(9.2px); opacity: 1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  64%, 100% { transform: none; opacity: 1; }
+  24% { transform: translateY(-4px); opacity: 1; }
+  27% { transform: translateY(-8px); opacity: 0; }
+  27.1%, 30% { transform: translateY(2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  34% { opacity: 1; }
+  62%, 100% { transform: none; opacity: 1; }
 }
+
 @keyframes la-carets-from-axis-dashed-horizontal-fire-bot {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateY(-1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  25% { transform: translateY(5px); opacity: 1; }
-  29%, 31% { transform: translateY(10px); opacity: 0; }
-  31.1% { transform: translateY(-9.2px); opacity: 1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  64%, 100% { transform: none; opacity: 1; }
+  24% { transform: translateY(4px); opacity: 1; }
+  27% { transform: translateY(8px); opacity: 0; }
+  27.1%, 30% { transform: translateY(-2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  34% { opacity: 1; }
+  62%, 100% { transform: none; opacity: 1; }
 }
+
 @keyframes la-carets-from-axis-dashed-horizontal-crouch {
   0% { transform: none; animation-timing-function: ease-in-out; }
   16%, 20% { transform: scaleY(.9); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
@@ -72,9 +77,6 @@ const css = `
 `
 
 export function CaretsFromAxisDashedHorizontalIcon({ size = 24, animate, className, ...props }: CaretsFromAxisDashedHorizontalIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const topClip = `la-carets-from-axis-dashed-horizontal-top-${uid}`
-  const botClip = `la-carets-from-axis-dashed-horizontal-bot-${uid}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -94,27 +96,14 @@ export function CaretsFromAxisDashedHorizontalIcon({ size = 24, animate, classNa
       <path className="la-carets-from-axis-dashed-horizontal__dash-r1" d="M16 12h-2" />
       <path className="la-carets-from-axis-dashed-horizontal__dash-r2" d="M22 12h-2" />
       <path className="la-carets-from-axis-dashed-horizontal__dash-l2" d="M4 12H2" />
-      <defs>
-        {/* each caret can only be seen on its own side of the axis, so the fresh ones slide out from behind it */}
-        <clipPath id={topClip}>
-          <rect x="-4" y="-16" width="32" height="27" />
-        </clipPath>
-        <clipPath id={botClip}>
-          <rect x="-4" y="13" width="32" height="27" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${botClip})`}>
-        <g className="la-carets-from-axis-dashed-horizontal__bot">
-          <g className="la-carets-from-axis-dashed-horizontal__bot-squash">
-            <path d="M7.298 17.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />
-          </g>
+      <g className="la-carets-from-axis-dashed-horizontal__bot">
+        <g className="la-carets-from-axis-dashed-horizontal__bot-squash">
+          <path d="M7.298 17.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />
         </g>
       </g>
-      <g clipPath={`url(#${topClip})`}>
-        <g className="la-carets-from-axis-dashed-horizontal__top">
-          <g className="la-carets-from-axis-dashed-horizontal__top-squash">
-            <path d="M7.298 6.288A1 1 0 0 0 8 8h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" />
-          </g>
+      <g className="la-carets-from-axis-dashed-horizontal__top">
+        <g className="la-carets-from-axis-dashed-horizontal__top-squash">
+          <path d="M7.298 6.288A1 1 0 0 0 8 8h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" />
         </g>
       </g>
     </svg>
