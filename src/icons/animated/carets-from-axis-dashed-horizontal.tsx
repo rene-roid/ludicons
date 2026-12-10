@@ -25,16 +25,16 @@ const css = `
 @keyframes la-carets-from-axis-dashed-horizontal-fire-top {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateY(1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  27% { transform: translateY(-8px); opacity: 1; }
-  31% { transform: translateY(-11px); opacity: 0; }
+  25% { transform: translateY(-5px); opacity: 1; }
+  29%, 31% { transform: translateY(-10px); opacity: 0; }
   31.1% { transform: translateY(9.2px); opacity: 1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
   64%, 100% { transform: none; opacity: 1; }
 }
 @keyframes la-carets-from-axis-dashed-horizontal-fire-bot {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateY(-1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  27% { transform: translateY(8px); opacity: 1; }
-  31% { transform: translateY(11px); opacity: 0; }
+  25% { transform: translateY(5px); opacity: 1; }
+  29%, 31% { transform: translateY(10px); opacity: 0; }
   31.1% { transform: translateY(-9.2px); opacity: 1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
   64%, 100% { transform: none; opacity: 1; }
 }

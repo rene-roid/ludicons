@@ -9,7 +9,7 @@ export interface CameraOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 // No photos: the slash snaps back up into its corner and the camera heals whole for a moment (shoulder, lens,
 // corner); it is raised and tipped back to shoot like camera, but the slash strikes back down before the
 // shutter can fire, slamming it level: each cut opens the moment the slash reaches it, no flash, and the blow
-// slams the whole sign flat under the slash and holds it there before it lets go.
+// slams the whole sign flat under the slash for an instant before it springs back up.
 const css = `
 .la-camera-off__body { transform-box: view-box; transform-origin: 12px 20px; }
 .la-camera-off__thud { transform-box: view-box; transform-origin: 12px 21px; }
@@ -34,9 +34,9 @@ const css = `
   32.5%, 100% { transform: none; }
 }
 @keyframes la-camera-off-thud {
-  0%, 35% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39%, 52% { transform: translateY(.9px) scale(1.04, .86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  76%, 100% { transform: none; }
+  0%, 35% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  39%, 42% { transform: translateY(.9px) scale(1.04, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-camera-off .la-camera-off__thud, .la-camera-off .la-camera-off__body, .la-camera-off .la-camera-off__slash, .la-camera-off .la-camera-off__fx-br, .la-camera-off .la-camera-off__fx-lens, .la-camera-off .la-camera-off__fx-tl { animation: none !important; } }
 `
