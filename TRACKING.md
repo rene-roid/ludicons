@@ -405,6 +405,13 @@ alphabetical order lucide.dev/icons lists them.
 | 324 | `calendar-sync` | `calendar-sync.tsx` | syncing: the two round arrows wind back against their direction, then spin one smooth turn the way they point, drawn in a little while they whirl, and brake into place | ✅ done |
 | 325 | `calendar-x` | `calendar-x.tsx` | cancelled, stamped: the X is lifted off the day and slammed back down like calendar-check's tick, jolting the calendar down | ✅ done |
 
+## Batch 19 — up to `carets-from-axis-dashed-horizontal` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 328 | `camera` | `camera.tsx` | say cheese: it is raised and tipped back as it is lined up, then the shutter fires: the lens snaps shut to a pinhole and opens again, the camera jolts down with the click and a flash bursts off its shoulder | ✅ done |
+| 329 | `camera-off` | `camera-off.tsx` | no photos: the slash pulls back and the camera heals whole; it is raised to shoot like camera, but as it comes level the slash slices back down before the shutter fires, each cut opening as the slash reaches it, and the blow knocks the sign down along the slash and holds it a beat | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
