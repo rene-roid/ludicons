@@ -19,61 +19,59 @@ const css = `
 .la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__bot, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__bot { animation: la-carets-from-axis-dashed-horizontal-fire-bot .9s both; }
 .la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__top-squash, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__top-squash,
 .la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__bot-squash, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__bot-squash { animation: la-carets-from-axis-dashed-horizontal-crouch .9s both; }
-.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-l2, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-l2 { animation: la-carets-from-axis-dashed-horizontal-kick-l2 .9s both; }
-.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-l1, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-l1 { animation: la-carets-from-axis-dashed-horizontal-kick-l1 .9s both; }
-.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-r1, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-r1 { animation: la-carets-from-axis-dashed-horizontal-kick-r1 .9s both; }
-.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-r2, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-r2 { animation: la-carets-from-axis-dashed-horizontal-kick-r2 .9s both; }
+.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-n1, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-n1 { animation: la-carets-from-axis-dashed-horizontal-kick-n1 .9s both; }
+.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-p1, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-p1 { animation: la-carets-from-axis-dashed-horizontal-kick-p1 .9s both; }
+.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-p2, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-p2 { animation: la-carets-from-axis-dashed-horizontal-kick-p2 .9s both; }
+.la-carets-from-axis-dashed-horizontal:hover .la-carets-from-axis-dashed-horizontal__dash-n2, .la-carets-from-axis-dashed-horizontal.la-on .la-carets-from-axis-dashed-horizontal__dash-n2 { animation: la-carets-from-axis-dashed-horizontal-kick-n2 .9s both; }
 @keyframes la-carets-from-axis-dashed-horizontal-fire-top {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateY(1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  24% { transform: translateY(-4px); opacity: 1; }
-  27% { transform: translateY(-8px); opacity: 0; }
-  27.1%, 30% { transform: translateY(2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  34% { opacity: 1; }
-  62%, 100% { transform: none; opacity: 1; }
+  25% { transform: translateY(-4px); opacity: 1; animation-timing-function: ease-out; }
+  33% { transform: translateY(-7.5px); opacity: 0; }
+  33.1%, 38% { transform: translateY(2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  44% { opacity: 1; }
+  86%, 100% { transform: none; opacity: 1; }
 }
-
 @keyframes la-carets-from-axis-dashed-horizontal-fire-bot {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateY(-1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  24% { transform: translateY(4px); opacity: 1; }
-  27% { transform: translateY(8px); opacity: 0; }
-  27.1%, 30% { transform: translateY(-2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  34% { opacity: 1; }
-  62%, 100% { transform: none; opacity: 1; }
+  25% { transform: translateY(4px); opacity: 1; animation-timing-function: ease-out; }
+  33% { transform: translateY(7.5px); opacity: 0; }
+  33.1%, 38% { transform: translateY(-2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  44% { opacity: 1; }
+  86%, 100% { transform: none; opacity: 1; }
 }
-
 @keyframes la-carets-from-axis-dashed-horizontal-crouch {
   0% { transform: none; animation-timing-function: ease-in-out; }
   16%, 20% { transform: scaleY(.9); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
   25% { transform: scaleY(1.12); }
   31%, 100% { transform: none; }
 }
-@keyframes la-carets-from-axis-dashed-horizontal-kick-l2 {
+@keyframes la-carets-from-axis-dashed-horizontal-kick-n1 {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  16%, 20% { transform: translateX(.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27% { transform: translateX(-.7px); animation-timing-function: ease-in-out; }
-  56%, 100% { transform: none; }
+  16%, 20% { transform: translateX(0.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27% { transform: translateX(-0.35px); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
 }
-@keyframes la-carets-from-axis-dashed-horizontal-kick-l1 {
+@keyframes la-carets-from-axis-dashed-horizontal-kick-p1 {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  16%, 20% { transform: translateX(.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27% { transform: translateX(-.35px); animation-timing-function: ease-in-out; }
-  56%, 100% { transform: none; }
+  16%, 20% { transform: translateX(-0.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27% { transform: translateX(0.35px); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
 }
-@keyframes la-carets-from-axis-dashed-horizontal-kick-r1 {
+@keyframes la-carets-from-axis-dashed-horizontal-kick-p2 {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  16%, 20% { transform: translateX(-.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27% { transform: translateX(.35px); animation-timing-function: ease-in-out; }
-  56%, 100% { transform: none; }
+  16%, 20% { transform: translateX(-0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27% { transform: translateX(0.7px); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
 }
-@keyframes la-carets-from-axis-dashed-horizontal-kick-r2 {
+@keyframes la-carets-from-axis-dashed-horizontal-kick-n2 {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  16%, 20% { transform: translateX(-.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27% { transform: translateX(.7px); animation-timing-function: ease-in-out; }
-  56%, 100% { transform: none; }
+  16%, 20% { transform: translateX(0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27% { transform: translateX(-0.7px); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__top, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__bot, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__top-squash, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__bot-squash, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-l2, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-l1, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-r1, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-r2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__top, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__bot, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__top-squash, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__bot-squash, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-n1, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-p1, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-p2, .la-carets-from-axis-dashed-horizontal .la-carets-from-axis-dashed-horizontal__dash-n2 { animation: none !important; } }
 `
 
 export function CaretsFromAxisDashedHorizontalIcon({ size = 24, animate, className, ...props }: CaretsFromAxisDashedHorizontalIconProps) {
@@ -92,10 +90,10 @@ export function CaretsFromAxisDashedHorizontalIcon({ size = 24, animate, classNa
       {...props}
     >
       <style>{css}</style>
-      <path className="la-carets-from-axis-dashed-horizontal__dash-l1" d="M10 12H8" />
-      <path className="la-carets-from-axis-dashed-horizontal__dash-r1" d="M16 12h-2" />
-      <path className="la-carets-from-axis-dashed-horizontal__dash-r2" d="M22 12h-2" />
-      <path className="la-carets-from-axis-dashed-horizontal__dash-l2" d="M4 12H2" />
+      <path className="la-carets-from-axis-dashed-horizontal__dash-n1" d="M10 12H8" />
+      <path className="la-carets-from-axis-dashed-horizontal__dash-p1" d="M16 12h-2" />
+      <path className="la-carets-from-axis-dashed-horizontal__dash-p2" d="M22 12h-2" />
+      <path className="la-carets-from-axis-dashed-horizontal__dash-n2" d="M4 12H2" />
       <g className="la-carets-from-axis-dashed-horizontal__bot">
         <g className="la-carets-from-axis-dashed-horizontal__bot-squash">
           <path d="M7.298 17.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />

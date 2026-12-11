@@ -22,20 +22,20 @@ const css = `
 @keyframes la-carets-from-axis-vertical-fire-left {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateX(1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  24% { transform: translateX(-4px); opacity: 1; }
-  27% { transform: translateX(-8px); opacity: 0; }
-  27.1%, 30% { transform: translateX(2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  34% { opacity: 1; }
-  62%, 100% { transform: none; opacity: 1; }
+  25% { transform: translateX(-4px); opacity: 1; animation-timing-function: ease-out; }
+  33% { transform: translateX(-7.5px); opacity: 0; }
+  33.1%, 38% { transform: translateX(2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  44% { opacity: 1; }
+  86%, 100% { transform: none; opacity: 1; }
 }
 @keyframes la-carets-from-axis-vertical-fire-right {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   16%, 20% { transform: translateX(-1px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  24% { transform: translateX(4px); opacity: 1; }
-  27% { transform: translateX(8px); opacity: 0; }
-  27.1%, 30% { transform: translateX(-2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  34% { opacity: 1; }
-  62%, 100% { transform: none; opacity: 1; }
+  25% { transform: translateX(4px); opacity: 1; animation-timing-function: ease-out; }
+  33% { transform: translateX(7.5px); opacity: 0; }
+  33.1%, 38% { transform: translateX(-2px) scale(.2); opacity: 0; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  44% { opacity: 1; }
+  86%, 100% { transform: none; opacity: 1; }
 }
 @keyframes la-carets-from-axis-vertical-crouch {
   0% { transform: none; animation-timing-function: ease-in-out; }

@@ -6,46 +6,36 @@ export interface CassetteTapeIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Fast-forward, then rewind: the key is pressed and the cassette clicks down; the tape whizzes off the left reel
-// onto the right one, so the left pack shrinks while the right one swells, and the strip between them runs
-// right and tilts to stay on both reels' bottoms. It stops with a clunk at the end of the tape, then rewinds:
-// the strip runs back left and the packs trade back to their even sizes. The reels keep a 2-unit stroke at
-// every size (stroke-width is 2 / scale on the same stops), and nothing spins: the reels are plain circles.
+// Fast-forward, then rewind: the tape whizzes off the left reel onto the right one, so the left reel empties down
+// to its bare hub while the right pack swells until it nearly fills the window, and the strip between them runs
+// right and tilts to stay on both reels' bottoms; it stops at the end of the tape, then rewinds: the strip runs
+// back left and the packs trade back to their even sizes. The reels keep a 2-unit stroke at every size
+// (stroke-width is 2 / scale on the same stops), and nothing spins: the reels are plain circles.
 const css = `
-.la-cassette-tape__body { transform-box: view-box; transform-origin: 12px 20px; }
 .la-cassette-tape__reel-l { transform-box: view-box; transform-origin: 8px 10px; }
 .la-cassette-tape__reel-r { transform-box: view-box; transform-origin: 16px 10px; }
 .la-cassette-tape__tape { transform-box: view-box; transform-origin: 12px 12px; }
-.la-cassette-tape:hover .la-cassette-tape__body, .la-cassette-tape.la-on .la-cassette-tape__body { animation: la-cassette-tape-clunk 1.1s both; }
 .la-cassette-tape:hover .la-cassette-tape__reel-l, .la-cassette-tape.la-on .la-cassette-tape__reel-l { animation: la-cassette-tape-pack-l 1.1s both; }
 .la-cassette-tape:hover .la-cassette-tape__reel-r, .la-cassette-tape.la-on .la-cassette-tape__reel-r { animation: la-cassette-tape-pack-r 1.1s both; }
 .la-cassette-tape:hover .la-cassette-tape__tape, .la-cassette-tape.la-on .la-cassette-tape__tape { animation: la-cassette-tape-run 1.1s both; }
-@keyframes la-cassette-tape-clunk {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14% { transform: none; }
-  42% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: translateY(.8px) rotate(-2deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 100% { transform: none; }
-}
 @keyframes la-cassette-tape-pack-l {
-  0%, 8% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  42%, 52% { transform: scale(.7); stroke-width: 2.857; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  0% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40%, 50% { transform: scale(.5); stroke-width: 4; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   92%, 100% { transform: none; stroke-width: 2; }
 }
 @keyframes la-cassette-tape-pack-r {
-  0%, 8% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  42%, 52% { transform: scale(1.32); stroke-width: 1.515; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  0% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40%, 50% { transform: scale(1.72); stroke-width: 1.163; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   92%, 100% { transform: none; stroke-width: 2; }
 }
 @keyframes la-cassette-tape-run {
-  0%, 8% { transform: none; stroke-dasharray: 1.05 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  14% { stroke-dasharray: .14 .1; }
-  42%, 52% { transform: translateY(.02px) rotate(8deg); stroke-dasharray: .14 .1; stroke-dashoffset: -1.44; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  86% { stroke-dasharray: .14 .1; }
+  0% { transform: none; stroke-dasharray: 1.05 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  8% { stroke-dasharray: .26 .12; }
+  40%, 50% { transform: translateY(.22px) rotate(17deg); stroke-dasharray: .26 .12; stroke-dashoffset: -1.52; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  84% { stroke-dasharray: .26 .12; }
   92%, 100% { transform: none; stroke-dasharray: 1.05 0; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cassette-tape .la-cassette-tape__body, .la-cassette-tape .la-cassette-tape__reel-l, .la-cassette-tape .la-cassette-tape__reel-r, .la-cassette-tape .la-cassette-tape__tape { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cassette-tape .la-cassette-tape__reel-l, .la-cassette-tape .la-cassette-tape__reel-r, .la-cassette-tape .la-cassette-tape__tape { animation: none !important; } }
 `
 
 export function CassetteTapeIcon({ size = 24, animate, className, ...props }: CassetteTapeIconProps) {
@@ -64,7 +54,7 @@ export function CassetteTapeIcon({ size = 24, animate, className, ...props }: Ca
       {...props}
     >
       <style>{css}</style>
-      <g className="la-cassette-tape__body">
+      <g>
         <rect width="20" height="16" x="2" y="4" rx="2" />
         <circle className="la-cassette-tape__reel-l" cx="8" cy="10" r="2" />
         <path className="la-cassette-tape__tape" pathLength={1} d="M8 12h8" />

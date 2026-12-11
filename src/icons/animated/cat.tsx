@@ -6,31 +6,28 @@ export interface CatIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Watching a fly: the eyes snap to the right first, and the head turns after them a beat late, tilting into the
-// turn while the face slides toward that side; then the eyes whip across to the left and the head swings after
-// them; finally the eyes snap back to you and the head eases straight. The eyes always lead, the head follows.
+// Spotted something: the eyes snap all the way to the right and hold there; a beat later the head turns after
+// them, tilting into the turn while the face slides toward that side, and it stares, frozen; then the eyes snap
+// back to you and the head eases straight. The eyes lead, the head follows.
 const css = `
 .la-cat__head { transform-box: view-box; transform-origin: 12px 9px; }
-.la-cat:hover .la-cat__head, .la-cat.la-on .la-cat__head { animation: la-cat-turn 1.2s both; }
-.la-cat:hover .la-cat__face, .la-cat.la-on .la-cat__face { animation: la-cat-face 1.2s both; }
-.la-cat:hover .la-cat__eyes, .la-cat.la-on .la-cat__eyes { animation: la-cat-look 1.2s both; }
+.la-cat:hover .la-cat__head, .la-cat.la-on .la-cat__head { animation: la-cat-turn 1.1s both; }
+.la-cat:hover .la-cat__face, .la-cat.la-on .la-cat__face { animation: la-cat-face 1.1s both; }
+.la-cat:hover .la-cat__eyes, .la-cat.la-on .la-cat__eyes { animation: la-cat-look 1.1s both; }
 @keyframes la-cat-look {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  7%, 34% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  42%, 66% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  74%, 100% { transform: none; }
+  7%, 60% { transform: translateX(2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  67%, 100% { transform: none; }
 }
 @keyframes la-cat-face {
-  0%, 8% { transform: none; animation-timing-function: ease-in-out; }
-  28%, 38% { transform: translateX(.8px); animation-timing-function: ease-in-out; }
-  58%, 70% { transform: translateX(-.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 64% { transform: translateX(1px); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: none; }
 }
 @keyframes la-cat-turn {
-  0%, 8% { transform: none; animation-timing-function: ease-in-out; }
-  28%, 38% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
-  58%, 70% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 64% { transform: rotate(11deg); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cat .la-cat__head, .la-cat .la-cat__face, .la-cat .la-cat__eyes { animation: none !important; } }
 `
