@@ -418,6 +418,14 @@ alphabetical order lucide.dev/icons lists them.
 | 340 | `car` | `car.tsx` | speed bump: a road appears under the wheels and a hump in it runs in from the front; the front wheel rides up over it, tipping the car back on its rear wheel, then the rear wheel, tipping it forward, and the hump runs out behind as the road fades | ✅ done |
 | 346 | `carets-from-axis-dashed-horizontal` | `carets-from-axis-dashed-horizontal.tsx` | fired off the axis: both carets crouch onto the dashed axis and are shot away from it, up and down, fading as they leave the frame, while the dashes kick apart; fresh carets then grow out on each side of the axis, clear of the dashes, and ease into place | ✅ done |
 
+## Batch 20 — up to `certificate` (292 / 2177; in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 347 | `carets-from-axis-dashed-vertical` | `carets-from-axis-dashed-vertical.tsx` | fired off the axis: like carets-from-axis-dashed-horizontal, turned on its side: both carets crouch onto the dashed axis and are shot away from it, left and right, fading as they leave the frame, while the dashes kick apart; fresh carets grow out on each side of the axis and ease into place | ✅ done |
+| 348 | `carets-from-axis-horizontal` | `carets-from-axis-horizontal.tsx` | fired off the axis: the carets crouch onto the solid axis and are shot away from it, up and down, fading as they leave the frame; the axis is the launch rail and holds still; fresh carets grow out of it and ease into place | ✅ done |
+| 349 | `carets-from-axis-vertical` | `carets-from-axis-vertical.tsx` | fired off the axis: carets-from-axis-horizontal turned on its side, the carets shot off left and right | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
