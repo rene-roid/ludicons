@@ -430,7 +430,7 @@ alphabetical order lucide.dev/icons lists them.
 | 363 | `cat` | `cat.tsx` | spotted something: the eyes snap all the way to the right and hold; a beat later the head turns after them, tilting into the turn, and it stares; then the eyes snap back to you and the head eases straight | ✅ done |
 | 365 | `cctv-off` | `cctv-off.tsx` | surveillance switched off: the slash pulls back and the camera heals whole; it starts to sweep like cctv, its light blinking, but as it swings back the slash strikes again: the camera stops dead, each cut opens as the slash reaches it, and the blow knocks the whole sign down rigidly for an instant | ✅ done |
 | 360 | `cassette-tape` | `cassette-tape.tsx` | fast-forward, then rewind: the tape whizzes off the left reel onto the right one, the left reel emptying down to its thin bare hub while the right pack swells to fill the window, the strip between them running right and tilting to stay on both reels; it stops at the end of the tape, then rewinds back to even reels | ✅ done |
-| 361 | `cast` | `cast.tsx` | casting: the waves pull in toward the device, then roll out one step toward the screen: the outer wave runs on out into the open corner of the screen and dies away there, shrinking into its middle; the inner wave takes its place and a fresh one fades in from the dot and grows | ✅ done |
+| 361 | `cast` | `cast.tsx` | casting: the waves pull in toward the device, then roll out one step toward the screen: the outer wave runs on out into the open corner of the screen and fades away there without touching the frame; the inner wave takes its place and a fresh one fades in from the dot and grows | ✅ done |
 
 ## Conventions for an animated icon file
 
