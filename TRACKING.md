@@ -428,6 +428,7 @@ alphabetical order lucide.dev/icons lists them.
 | 360 | `cassette-tape` | `cassette-tape.tsx` | fast-forward, then rewind: the key clicks down, the tape whizzes off the left reel onto the right one (the left pack shrinks, the right one swells, the strip between them runs right and tilts to stay on both reels), it stops with a clunk at the end of the tape, then rewinds back to even reels | ✅ done |
 | 361 | `cast` | `cast.tsx` | casting: the waves pull in toward the device, then roll out one step: the outer wave runs out until it bridges the gap in the screen's frame and the screen catches it with a kick, the inner wave takes its place and a fresh one blooms out of the dot | ✅ done |
 | 362 | `castle` | `castle.tsx` | drop the portcullis: an iron grille falls out of the top of the gate arch and crashes onto the threshold, jolting the castle down; it hangs shut a beat, then is winched back up in three ratchet clicks into the arch | ✅ done |
+| 363 | `cat` | `cat.tsx` | watching a fly: the eyes snap to the right and the head turns after them a beat late, tilting into the turn; the eyes whip across to the left and the head swings after them; then the eyes snap back to you and the head eases straight | ✅ done |
 
 ## Conventions for an animated icon file
 
