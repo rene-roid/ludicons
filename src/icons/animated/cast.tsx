@@ -6,30 +6,30 @@ export interface CastIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Casting to the screen: the signal waves pull in toward the device in the corner, then roll out one step: the
-// outer wave runs out until it bridges the gap in the screen's frame (scale 1.5 about the dot lands its ends
-// exactly on the frame's open ends), closing the screen for a moment, and is drawn into the frame in one piece,
-// sliding down into the bottom edge; the inner wave rolls out into the outer wave's place (scale 2
-// lands on the same ends) and hands over to it, and a fresh inner wave blooms out of the dot.
+// Casting to the screen: the signal waves pull in toward the device in the corner, then roll out one step toward
+// the screen: the outer wave runs on out into the open corner of the screen and dies away there, shrinking from
+// both ends into its middle; the inner wave rolls out into the outer wave's place (scale 2 about the dot lands it
+// exactly there) and hands over to it, and a fresh inner wave fades in from the dot and grows.
 // Every wave keeps a 2-unit stroke (stroke-width is 2 / scale).
 const css = `
 .la-cast__outer, .la-cast__inner { transform-box: view-box; transform-origin: 2px 20px; }
 .la-cast:hover .la-cast__outer, .la-cast.la-on .la-cast__outer { animation: la-cast-outer .9s both; }
 .la-cast:hover .la-cast__inner, .la-cast.la-on .la-cast__inner { animation: la-cast-inner .9s both; }
 @keyframes la-cast-outer {
-  0% { transform: none; stroke-width: 2; animation-timing-function: ease-in-out; }
-  14% { transform: scale(.8); stroke-width: 2.5; animation-timing-function: cubic-bezier(.5, 0, .75, 1); }
-  36% { transform: scale(1.5); stroke-width: 1.333; }
-  40% { transform: scale(1.5); stroke-width: 1.333; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
-  52% { transform: scale(1.5); stroke-width: 1.333; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; }
-  52.1%, 100% { transform: none; stroke-width: 2; stroke-dasharray: 1.05 0; stroke-dashoffset: 0; }
+  0% { transform: none; stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
+  14% { transform: scale(.8); stroke-width: 2.5; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .75, 1); }
+  24% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  36% { transform: scale(1.45); stroke-width: 1.379; animation-timing-function: ease-out; }
+  44% { opacity: 1; }
+  50% { transform: scale(1.55); stroke-width: 1.29; stroke-dasharray: .04 2; stroke-dashoffset: -.48; opacity: 0; }
+  50.1%, 100% { transform: none; stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes la-cast-inner {
   0% { transform: none; stroke-width: 2; opacity: 1; animation-timing-function: ease-in-out; }
   14% { transform: scale(.8); stroke-width: 2.5; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  44%, 52% { transform: scale(2); stroke-width: 1; opacity: 1; }
-  52.1% { transform: scale(.45); stroke-width: 2; opacity: 0; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  57% { opacity: 1; }
+  44%, 50% { transform: scale(2); stroke-width: 1; opacity: 1; }
+  50.1% { transform: scale(.45); stroke-width: 2; opacity: 0; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  55% { opacity: 1; }
   86%, 100% { transform: none; stroke-width: 2; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cast .la-cast__outer, .la-cast .la-cast__inner { animation: none !important; } }
