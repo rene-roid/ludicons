@@ -425,6 +425,7 @@ alphabetical order lucide.dev/icons lists them.
 | 347 | `carets-from-axis-dashed-vertical` | `carets-from-axis-dashed-vertical.tsx` | fired off the axis: like carets-from-axis-dashed-horizontal, turned on its side: both carets crouch onto the dashed axis and are shot away from it, left and right, fading as they leave the frame, while the dashes kick apart; fresh carets grow out on each side of the axis and ease into place | ✅ done |
 | 348 | `carets-from-axis-horizontal` | `carets-from-axis-horizontal.tsx` | fired off the axis: the carets crouch onto the solid axis and are shot away from it, up and down, fading as they leave the frame; the axis is the launch rail and holds still; fresh carets grow out of it and ease into place | ✅ done |
 | 349 | `carets-from-axis-vertical` | `carets-from-axis-vertical.tsx` | fired off the axis: carets-from-axis-horizontal turned on its side, the carets shot off left and right | ✅ done |
+| 360 | `cassette-tape` | `cassette-tape.tsx` | fast-forward, then rewind: the key clicks down, the tape whizzes off the left reel onto the right one (the left pack shrinks, the right one swells, the strip between them runs right and tilts to stay on both reels), it stops with a clunk at the end of the tape, then rewinds back to even reels | ✅ done |
 
 ## Conventions for an animated icon file
 
