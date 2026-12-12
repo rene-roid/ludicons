@@ -431,6 +431,16 @@ alphabetical order lucide.dev/icons lists them.
 | 364 | `cctv` | `cctv.tsx` | on watch: the camera slowly sweeps up, then all the way down, turning on the joint where it sits on its wall arm; it stops as if it has spotted something, snaps back to stare straight at you, and its red light blinks twice | ✅ done |
 | 365 | `cctv-off` | `cctv-off.tsx` | surveillance switched off: the slash pulls back and the camera heals whole; it starts to sweep like cctv, its light blinking, but as it swings back the slash strikes again: the camera stops dead, each cut opens as the slash reaches it, and the blow knocks the whole sign down rigidly for an instant | ✅ done |
 
+## Batch 21 — up to `chart-no-axes-combined` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 368 | `chart-bar` | `chart-bar.tsx` | live data: chart-column turned on its side: the bars jump out and in to new lengths one after another, top to bottom, hold, and the next reading puts them back | ✅ done |
+| 369 | `chart-bar-big` | `chart-bar-big.tsx` | live data: chart-column-big on its side: the long bar shrinks to half while the short one grows past it, hold, and they change back | ✅ done |
+| 375 | `chart-column` | `chart-column.tsx` | live data: a new reading comes in and the three bars jump to new values one after another (the short one shoots up, the tall one drops, the last one climbs), each with a little counter-move first; they hold a beat, then the next reading puts them back | ✅ done |
+| 376 | `chart-column-big` | `chart-column-big.tsx` | live data: like chart-column with two thick bars: the short one grows as tall as the tall one while the tall one drops to half, hold, and they change back (the rounded bars keep their corners at every height) | ✅ done |
+| 383 | `chart-no-axes-column` | `chart-no-axes-column.tsx` | live data: like chart-column without the axes: the bars jump to new heights one after another, hold, and change back | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
