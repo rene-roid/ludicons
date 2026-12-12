@@ -431,7 +431,7 @@ alphabetical order lucide.dev/icons lists them.
 | 364 | `cctv` | `cctv.tsx` | on watch: the camera slowly sweeps up, then all the way down, turning on the joint where it sits on its wall arm; it stops as if it has spotted something, snaps back to stare straight at you, and its red light blinks twice | ✅ done |
 | 365 | `cctv-off` | `cctv-off.tsx` | surveillance switched off: the slash pulls back and the camera heals whole; it starts to sweep like cctv, its light blinking, but as it swings back the slash strikes again: the camera stops dead, each cut opens as the slash reaches it, and the blow knocks the whole sign down rigidly for an instant | ✅ done |
 
-## Batch 21 — up to `chart-no-axes-combined` (in progress)
+## Batch 21 — up to `chart-no-axes-combined` (313 / 2177; 16 of 20 shipped. Need human input, all dropped at the concept stage: `chart-area` (one closed outline: a fill or wipe is a redraw, a stretch is a scale pulse, and moving its peaks needs a path morph, which is not cross-browser); `chart-bell-curve` (a change of spread needs a non-uniform scale that distorts the stroke, a slide is generic and ringing is a pun on the name); `chart-gantt` (rescheduling is a staggered sideways shift of floating bars, the align-distribute wave, with no dependency lines drawn to cause it); `chart-no-axes-combined` (the trend line floats about 5.6u above the bars and never touches them, so nothing links the two). The icons still waiting on human input from batches 14–20 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
