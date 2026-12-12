@@ -6,14 +6,14 @@ export interface ChartBarIncreasingIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// growth: the trend goes flat (the short bar grows and the long one shrinks until all three are level), holds, then breaks out: the long bar draws back a little and shoots out while the short one shrinks back
+// growth: chart-column-increasing on its side: the two longer bars shrink to the shortest, hold, then shoot back out one after another like steps, the longest last
 // The bars are dashed stand-ins (dash length = value) swapped in for the Lucide bars while it plays, so the caps stay round at every length.
 const css = `
 .la-chart-bar-increasing__fx-bar-1, .la-chart-bar-increasing__fx-bar-2, .la-chart-bar-increasing__fx-bar-3 { opacity: 0; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__real, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__real { animation: la-chart-bar-increasing-off 0.95s both; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-1, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-1 { animation: la-chart-bar-increasing-bar-1 0.95s both, la-chart-bar-increasing-on 0.95s both; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-2, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-2 { animation: la-chart-bar-increasing-bar-2 0.95s both, la-chart-bar-increasing-on 0.95s both; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-3, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-3 { animation: la-chart-bar-increasing-bar-3 0.95s both, la-chart-bar-increasing-on 0.95s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__real, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__real { animation: la-chart-bar-increasing-off 1s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-1, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-1 { animation: la-chart-bar-increasing-bar-1 1s both, la-chart-bar-increasing-on 1s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-2, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-2 { animation: la-chart-bar-increasing-bar-2 1s both, la-chart-bar-increasing-on 1s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-3, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-3 { animation: la-chart-bar-increasing-bar-3 1s both, la-chart-bar-increasing-on 1s both; }
 @keyframes la-chart-bar-increasing-off {
   0%, 99.9% { opacity: 0; }
   100% { opacity: 1; }
@@ -23,22 +23,23 @@ const css = `
   100% { opacity: 0; }
 }
 @keyframes la-chart-bar-increasing-bar-1 {
-  0% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  30% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
-  48% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
   100% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
 }
 @keyframes la-chart-bar-increasing-bar-2 {
-  0% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  22% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
+  36% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  42% { stroke-dasharray: 0.1714 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
   100% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
 }
 @keyframes la-chart-bar-increasing-bar-3 {
   0% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  30% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
-  44% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  50% { stroke-dasharray: 0.5143 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
+  22% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
+  52% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  58% { stroke-dasharray: 0.1714 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
   100% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chart-bar-increasing .la-chart-bar-increasing__real, .la-chart-bar-increasing .la-chart-bar-increasing__fx-bar-1, .la-chart-bar-increasing .la-chart-bar-increasing__fx-bar-2, .la-chart-bar-increasing .la-chart-bar-increasing__fx-bar-3 { animation: none !important; } }
