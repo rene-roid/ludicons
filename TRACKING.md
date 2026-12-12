@@ -437,11 +437,14 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 368 | `chart-bar` | `chart-bar.tsx` | live data: chart-column turned on its side: the bars jump out and in to new lengths one after another, top to bottom, hold, and the next reading puts them back | ✅ done |
 | 369 | `chart-bar-big` | `chart-bar-big.tsx` | live data: chart-column-big on its side: the long bar shrinks to half while the short one grows past it, hold, and they change back | ✅ done |
+| 370 | `chart-bar-decreasing` | `chart-bar-decreasing.tsx` | decline: chart-column-decreasing on its side: the bars level out, hold, then the short bar snaps back toward the axis and the chart jolts toward it, while the long one pulls back out | ✅ done |
 | 371 | `chart-bar-increasing` | `chart-bar-increasing.tsx` | growth: chart-column-increasing on its side: the bars level out, hold, then the long bar draws back a little and shoots out while the short one shrinks back | ✅ done |
 | 375 | `chart-column` | `chart-column.tsx` | live data: a new reading comes in and the three bars jump to new values one after another (the short one shoots up, the tall one drops, the last one climbs), each with a little counter-move first; they hold a beat, then the next reading puts them back | ✅ done |
 | 376 | `chart-column-big` | `chart-column-big.tsx` | live data: like chart-column with two thick bars: the short one grows as tall as the tall one while the tall one drops to half, hold, and they change back (the rounded bars keep their corners at every height) | ✅ done |
+| 377 | `chart-column-decreasing` | `chart-column-decreasing.tsx` | decline: the trend goes flat (the short bar rises and the tall one sinks until all three are level), holds, then breaks down: the short end lifts a hair and crashes down with a fast ease-in, the chart jolting 0.7px under it, while the tall end rises back | ✅ done |
 | 378 | `chart-column-increasing` | `chart-column-increasing.tsx` | growth: the trend goes flat (the short bar rises and the tall one sinks until all three are level), holds, then breaks out upward: the tall end crouches and shoots back up while the short end drops back, so the staircase climbs again | ✅ done |
 | 383 | `chart-no-axes-column` | `chart-no-axes-column.tsx` | live data: like chart-column without the axes: the bars jump to new heights one after another, hold, and change back | ✅ done |
+| 384 | `chart-no-axes-column-decreasing` | `chart-no-axes-column-decreasing.tsx` | decline: like chart-column-decreasing without the axes: the bars level out, hold, then the short end crashes down and the bars jolt, while the tall end rises back | ✅ done |
 | 385 | `chart-no-axes-column-increasing` | `chart-no-axes-column-increasing.tsx` | growth: like chart-column-increasing without the axes: the bars level out, hold, then the tall end crouches and shoots up while the short end drops back | ✅ done |
 
 ## Conventions for an animated icon file
