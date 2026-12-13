@@ -456,14 +456,14 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 388 | `chart-pie` | `chart-pie.tsx` | exploded slice: the highlighted slice sinks into the pie for a moment, then pops out along its middle while the rest of the pie is pushed back the other way; it hangs out a beat and the two close up again | ✅ done |
+| 388 | `chart-pie` | `chart-pie.tsx` | exploded slice: the highlighted slice is pushed into the pie, then pops out along its middle, a little past the frame edge, the rest of the pie giving slightly the other way; it hangs out a beat and slides back in | ✅ done |
 | 390 | `chart-radar` | `chart-radar.tsx` | scored again: the profile is pulled in along the spokes to half its size, holds, then each corner shoots back out along its own spoke to its score, one after another round the web from the top, the outline stretching after it | ✅ done |
-| 392 | `chart-spline` | `chart-spline.tsx` | reading the curve: a solid marker pops up on the start of the curve, with a gap opening round it, and runs along it, climbing the hump, pausing on the peak, dropping through the dip and climbing to the end, where it shrinks away | ✅ done |
+| 392 | `chart-spline` | `chart-spline.tsx` | reading the curve: a solid marker pops up on the start of the curve and runs along it like a hover readout, climbing the hump, pausing on the peak, dropping through the dip and climbing to the end, where it shrinks away | ✅ done |
 | 393 | `check` | `check.tsx` | ticked with a flick: the long stroke is pulled back into the corner while the tick presses down like a pen at the bottom of the mark, then it is flicked out fast and the tick kicks up and to the right with the flick before easing back | ✅ done |
-| 394 | `check-check` | `check-check.tsx` | delivered, then read: both ticks pull their long strokes back and press down like check; the front tick is flicked out first, and a beat later the second one is flicked out behind it | ✅ done |
-| 395 | `check-line` | `check-line.tsx` | signed off on the line: like check, but the tick presses all the way down onto the line, which gives under its corner, then it is flicked out and kicks up off the line as the line springs back | ✅ done |
-| 405 | `chevron-down` | `chevron-down.tsx` | the dropdown opens: the chevron is clicked, dipping a hair the way it points, swings round half a turn to point up while the menu is open, holds, and swings back down as it closes | ✅ done |
-| 406 | `chevron-first` | `chevron-first.tsx` | back to the start: the chevron winds back, rushes at the bar and smacks into it tip first, folding narrower and taller against it while the bar is shoved back; it unfolds and eases back to its place | ✅ done |
+| 394 | `check-check` | `check-check.tsx` | delivered, then read: both ticks pull their long strokes back and press down together like check; the front tick is flicked out first and the second one right after it, each kicking up a little | ✅ done |
+| 395 | `check-line` | `check-line.tsx` | signed off on the line: like check, but the tick presses all the way down to the line, stopping just short of it, then it is flicked out and kicks up off the line | ✅ done |
+| 405 | `chevron-down` | `chevron-down.tsx` | the dropdown opens: the chevron winds back a little the other way, swings round half a turn to point up while the menu is open, holds, and swings back down as it closes | ✅ done |
+| 406 | `chevron-first` | `chevron-first.tsx` | back to the start: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing against it as it shoves the bar left; it springs off, the bar eases back into place, and the chevron eases home | ✅ done |
 
 ## Conventions for an animated icon file
 

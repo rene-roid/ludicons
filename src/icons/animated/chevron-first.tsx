@@ -6,26 +6,26 @@ export interface ChevronFirstIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Back to the start: the chevron winds back, then rushes at the bar and smacks into it tip first, folding flat against
-// it (squashed along the hit, its arms spread taller) while the bar is shoved back; it unfolds and eases back to its
-// place as the bar returns.
+// Back to the start: the chevron winds well back, then rushes at the bar and smacks into it tip first, squashing
+// against it while it shoves the bar back to the left; it springs off the bar, which then eases back
+// into place, and it eases back to its own place.
 // The chevron scales about its own tip, so the tip is where it meets the bar.
 const css = `
 .la-chevron-first .la-chevron-first__v { transform-box: view-box; transform-origin: 11px 12px; }
-.la-chevron-first:hover .la-chevron-first__v, .la-chevron-first.la-on .la-chevron-first__v { animation: la-chevron-first-rush .9s both; }
-.la-chevron-first:hover .la-chevron-first__bar, .la-chevron-first.la-on .la-chevron-first__bar { animation: la-chevron-first-shove .9s both; }
+.la-chevron-first:hover .la-chevron-first__v, .la-chevron-first.la-on .la-chevron-first__v { animation: la-chevron-first-rush 1s both; }
+.la-chevron-first:hover .la-chevron-first__bar, .la-chevron-first.la-on .la-chevron-first__bar { animation: la-chevron-first-shove 1s both; }
 @keyframes la-chevron-first-rush {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  24% { transform: translateX(1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34% { transform: translateX(-2px) scale(1.1, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { transform: translateX(-2.9px) scale(.78, 1.08); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  52% { transform: translateX(-1.4px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  28% { transform: translateX(2.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40% { transform: translateX(-2px) scale(1.1, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46%, 50% { transform: translateX(-3.4px) scale(.82, 1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { transform: translateX(-1.2px); animation-timing-function: ease-in-out; }
+  86%, 100% { transform: none; }
 }
 @keyframes la-chevron-first-shove {
-  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { transform: translateX(-1.2px); animation-timing-function: ease-in-out; }
-  72%, 100% { transform: none; }
+  0%, 40% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46%, 54% { transform: translateX(-1.4px); animation-timing-function: ease-in-out; }
+  80%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevron-first .la-chevron-first__v, .la-chevron-first .la-chevron-first__bar { animation: none !important; } }
 `

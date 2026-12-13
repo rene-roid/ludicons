@@ -15,14 +15,14 @@ const css = `
 .la-check:hover .la-check__mark, .la-check.la-on .la-check__mark { animation: la-check-flick .9s both; }
 @keyframes la-check-tick {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  30%, 38% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52% { transform: translate(.8px, -1.6px) rotate(-5deg); animation-timing-function: ease-in-out; }
+  30%, 34% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { transform: translate(.8px, -1.6px) rotate(-5deg); animation-timing-function: ease-in-out; }
   86%, 100% { transform: none; }
 }
 @keyframes la-check-flick {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  30%, 38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6875; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  30%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6875; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-check .la-check__tick, .la-check .la-check__mark { animation: none !important; } }
 `

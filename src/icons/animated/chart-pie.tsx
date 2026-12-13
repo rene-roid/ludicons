@@ -6,22 +6,23 @@ export interface ChartPieIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Exploded slice: the highlighted slice sinks into the pie for a moment, then pops out along its middle, away from
-// the centre, while the rest of the pie is pushed back the other way; it hangs out a beat, then both close up again.
-// Both parts already touch the frame edge on their outer side (about 1u of room each), so they move apart together.
+// Exploded slice: the highlighted slice is pushed into the pie, then pops out along its middle, away from the centre,
+// the rest of the pie giving a little the other way; it hangs out a beat, then slides back in.
+// The slice already touches the frame on its outer side, so popping out of the pie means popping out of the frame.
 const css = `
+.la-chart-pie { overflow: visible; }
 .la-chart-pie:hover .la-chart-pie__slice, .la-chart-pie.la-on .la-chart-pie__slice { animation: la-chart-pie-slice 1s both; }
 .la-chart-pie:hover .la-chart-pie__rest, .la-chart-pie.la-on .la-chart-pie__rest { animation: la-chart-pie-rest 1s both; }
 @keyframes la-chart-pie-slice {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: translate(-.5px, .5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34%, 60% { transform: translate(1px, -1px); animation-timing-function: ease-in-out; }
+  14% { transform: translate(-.9px, .9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 60% { transform: translate(2.2px, -2.2px); animation-timing-function: ease-in-out; }
   88%, 100% { transform: none; }
 }
 @keyframes la-chart-pie-rest {
-  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38%, 62% { transform: translate(-1px, 1px); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 60% { transform: translate(-.5px, .5px); animation-timing-function: ease-in-out; }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chart-pie .la-chart-pie__slice, .la-chart-pie .la-chart-pie__rest { animation: none !important; } }
 `

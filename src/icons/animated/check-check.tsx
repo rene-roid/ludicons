@@ -6,39 +6,38 @@ export interface CheckCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Delivered, then read: both ticks pull their long strokes back into their corners and press down like check; the
-// front tick is flicked out first (delivered), and a beat later the second one, pulled back only part way so it never
-// shrinks to a dot, is flicked out behind it (read), each
-// kicking up with its flick and easing back.
+// Delivered, then read: both ticks pull their long strokes back into their corners and press down together like check;
+// the front tick is flicked out first (delivered), and right after it the second one (read), each kicking up a little
+// with its flick and easing back. The second, short tick is pulled back only part way so it never shrinks to a dot.
 // Both paths start at the long stroke's tip, so a negative dash offset pulls that stroke back into the corner.
 const css = `
 .la-check-check .la-check-check__tick-a { transform-box: view-box; transform-origin: 7px 17px; }
 .la-check-check .la-check-check__tick-b { transform-box: view-box; transform-origin: 14.5px 17.5px; }
-.la-check-check:hover .la-check-check__tick-a, .la-check-check.la-on .la-check-check__tick-a { animation: la-check-check-tick-a 1.05s both; }
-.la-check-check:hover .la-check-check__mark-a, .la-check-check.la-on .la-check-check__mark-a { animation: la-check-check-flick-a 1.05s both; }
-.la-check-check:hover .la-check-check__tick-b, .la-check-check.la-on .la-check-check__tick-b { animation: la-check-check-tick-b 1.05s both; }
-.la-check-check:hover .la-check-check__mark-b, .la-check-check.la-on .la-check-check__mark-b { animation: la-check-check-flick-b 1.05s both; }
+.la-check-check:hover .la-check-check__tick-a, .la-check-check.la-on .la-check-check__tick-a { animation: la-check-check-tick-a 1s both; }
+.la-check-check:hover .la-check-check__mark-a, .la-check-check.la-on .la-check-check__mark-a { animation: la-check-check-flick-a 1s both; }
+.la-check-check:hover .la-check-check__tick-b, .la-check-check.la-on .la-check-check__tick-b { animation: la-check-check-tick-b 1s both; }
+.la-check-check:hover .la-check-check__mark-b, .la-check-check.la-on .la-check-check__mark-b { animation: la-check-check-flick-b 1s both; }
 @keyframes la-check-check-tick-a {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 33% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: translate(.8px, -1.6px) rotate(-5deg); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  30%, 34% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { transform: translate(.5px, -1px) rotate(-4deg); animation-timing-function: ease-in-out; }
+  82%, 100% { transform: none; }
 }
 @keyframes la-check-check-flick-a {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  26%, 33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6875; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  30%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6875; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-check-check-tick-b {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 47% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59% { transform: translateY(-1.6px) rotate(-5deg); animation-timing-function: ease-in-out; }
+  30%, 42% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { transform: translateY(-1px) rotate(-4deg); animation-timing-function: ease-in-out; }
   88%, 100% { transform: none; }
 }
 @keyframes la-check-check-flick-b {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  26%, 47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  30%, 42% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.5; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-check-check .la-check-check__tick-a, .la-check-check .la-check-check__mark-a, .la-check-check .la-check-check__tick-b, .la-check-check .la-check-check__mark-b { animation: none !important; } }
 `
