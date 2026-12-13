@@ -452,6 +452,14 @@ alphabetical order lucide.dev/icons lists them.
 | 384 | `chart-no-axes-column-decreasing` | `chart-no-axes-column-decreasing.tsx` | decline: like chart-column-decreasing without the axes: the bars rise to the tallest, hold, then fall back one after another, the shortest last and hardest | ✅ done |
 | 385 | `chart-no-axes-column-increasing` | `chart-no-axes-column-increasing.tsx` | growth: like chart-column-increasing without the axes: the bars sink to the shortest, hold, then climb back one after another, the tallest last | ✅ done |
 
+## Batch 22 — up to `chevron-first` (316 / 2177; in progress. Need human input, all dropped at the concept stage: `chart-no-axes-gantt` (like chart-gantt: rescheduling is a sideways shift of floating bars with nothing drawn to cause it); `chart-quadrant` (dots moving between quadrants have no cause, and a shuffle of identical dots is invisible); `chart-scatter` (3u dots changing value read as flicker or drift); `cheese` (a bite is apple's mask, a cut can't heal, smell lines are generic flow); `chef-hat` (full-height, and the crown and walls are one path, so a puff is a whole-icon squash); `cherry` (the cherries touch each other and both frame edges, so they can't swing or clack); `chess-bishop`, `chess-king`, `chess-knight`, `chess-pawn`, `chess-queen` and `chess-rook` (full-height pieces: no room to lift, hop or topple, and a sideways slide is generic). The icons still waiting on human input from batches 14–21 were not retried)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 393 | `check` | `check.tsx` | ticked with a flick: the long stroke is pulled back into the corner while the tick presses down like a pen at the bottom of the mark, then it is flicked out fast and the tick kicks up and to the right with the flick before easing back | ✅ done |
+| 394 | `check-check` | `check-check.tsx` | delivered, then read: both ticks pull their long strokes back and press down like check; the front tick is flicked out first, and a beat later the second one is flicked out behind it | ✅ done |
+| 395 | `check-line` | `check-line.tsx` | signed off on the line: like check, but the tick presses all the way down onto the line, which gives under its corner, then it is flicked out and kicks up off the line as the line springs back | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
