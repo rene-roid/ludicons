@@ -465,7 +465,7 @@ alphabetical order lucide.dev/icons lists them.
 | 405 | `chevron-down` | `chevron-down.tsx` | the dropdown opens: the chevron winds back a little the other way, swings round half a turn to point up while the menu is open, holds, and swings back down as it closes | ✅ done |
 | 406 | `chevron-first` | `chevron-first.tsx` | back to the start: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing against it as it shoves the bar left; it springs off, the bar eases back into place, and the chevron eases home | ✅ done |
 
-## Batch 23 — up to `chevrons-to-axis-horizontal` (332 / 2177; the icons still waiting on human input from batches 14–22 were not retried)
+## Batch 23 — up to `chevrons-to-axis-horizontal` (335 / 2177; the icons still waiting on human input from batches 14–22 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -480,6 +480,9 @@ alphabetical order lucide.dev/icons lists them.
 | 417 | `chevrons-from-axis-vertical` | `chevrons-from-axis-vertical.tsx` | unfold, then fold: chevrons-from-axis-horizontal on its side | ✅ done |
 | 419 | `chevrons-left-right` | `chevrons-left-right.tsx` | expand, then collapse: chevrons-down-up's toggle on its side: each chevron swings half a turn in place so the icon turns into chevrons-right-left, holds, and swings back | ✅ done |
 | 422 | `chevrons-right-left` | `chevrons-right-left.tsx` | collapse, then expand: chevrons-down-up's toggle on its side: each chevron swings half a turn in place so the icon turns into chevrons-left-right, holds, and swings back | ✅ done |
+| 424 | `chevrons-to-axis-dashed-horizontal` | `chevrons-to-axis-dashed-horizontal.tsx` | fold, then unfold: like chevrons-to-axis-horizontal over the dashed axis | ✅ done |
+| 425 | `chevrons-to-axis-dashed-vertical` | `chevrons-to-axis-dashed-vertical.tsx` | fold, then unfold: chevrons-to-axis-dashed-horizontal on its side | ✅ done |
+| 426 | `chevrons-to-axis-horizontal` | `chevrons-to-axis-horizontal.tsx` | fold, then unfold: both chevrons wind back, then each swings half a turn in its own place, mirrored and a beat apart, to point away from the axis (the unfold icon); they hold and swing back | ✅ done |
 
 ## Conventions for an animated icon file
 
