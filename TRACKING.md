@@ -465,7 +465,7 @@ alphabetical order lucide.dev/icons lists them.
 | 405 | `chevron-down` | `chevron-down.tsx` | the dropdown opens: the chevron winds back a little the other way, swings round half a turn to point up while the menu is open, holds, and swings back down as it closes | ✅ done |
 | 406 | `chevron-first` | `chevron-first.tsx` | back to the start: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing for an instant as it knocks the bar left, springs straight off, and the bar eases back into place | ✅ done |
 
-## Batch 23 — up to `chevrons-to-axis-horizontal` (341 / 2177; the icons still waiting on human input from batches 14–22 were not retried)
+## Batch 23 — up to `chevrons-to-axis-horizontal` (339 / 2177; 18 of 20 shipped. Need human input, dropped after two blind rounds: `chevrons-down-up-offset` and `chevrons-right-left-offset` (the two chevrons' lanes overlap by 2u: any move forward brings the arms level into a zigzag, turning them in place makes them cross, and drawing them back reads as moving the wrong way); the icons still waiting on human input from batches 14–22 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -475,7 +475,6 @@ alphabetical order lucide.dev/icons lists them.
 | 410 | `chevron-up` | `chevron-up.tsx` | the section folds shut: chevron-down's toggle the other way up: the chevron winds back a little, swings half a turn to point down, holds, and swings back | ✅ done |
 | 411 | `chevrons-down` | `chevrons-down.tsx` | onward: the pair winds back, the lead chevron runs on down and only fades near the edge, the rear one steps up into its place, and a new one slides in from further back | ✅ done |
 | 412 | `chevrons-down-up` | `chevrons-down-up.tsx` | collapse, then expand: both chevrons wind back, then each swings half a turn in its own place, mirrored and a beat apart, so the icon turns into chevrons-up-down; it holds and they swing back | ✅ done |
-| 413 | `chevrons-down-up-offset` | `chevrons-down-up-offset.tsx` | two-way traffic: the down chevron is drawn 3u back up its lane and fired back down into place, then the up chevron is drawn back down its own lane and fired up | ✅ done |
 | 414 | `chevrons-from-axis-dashed-horizontal` | `chevrons-from-axis-dashed-horizontal.tsx` | unfold, then fold: like chevrons-from-axis-horizontal over the dashed axis: both chevrons swing half a turn in place to point at it, hold, and swing back | ✅ done |
 | 415 | `chevrons-from-axis-dashed-vertical` | `chevrons-from-axis-dashed-vertical.tsx` | unfold, then fold: chevrons-from-axis-dashed-horizontal on its side | ✅ done |
 | 416 | `chevrons-from-axis-horizontal` | `chevrons-from-axis-horizontal.tsx` | unfold, then fold: both chevrons wind back, then each swings half a turn in its own place, mirrored and a beat apart, to point at the axis (the fold icon); they hold and swing back | ✅ done |
@@ -485,7 +484,6 @@ alphabetical order lucide.dev/icons lists them.
 | 420 | `chevrons-left-right-ellipsis` | `chevrons-left-right-ellipsis.tsx` | data through the link: the dots shuffle one place right like packets in a queue, front first: the front dot runs into the right chevron's tip and is swallowed by its stroke, and a new dot is pushed out of the left chevron's tip | ✅ done |
 | 421 | `chevrons-right` | `chevrons-right.tsx` | onward: the pair winds back, the lead chevron runs on right and only fades near the edge, the rear one steps up into its place, and a new one slides in from further back | ✅ done |
 | 422 | `chevrons-right-left` | `chevrons-right-left.tsx` | collapse, then expand: chevrons-down-up's toggle on its side: each chevron swings half a turn in place so the icon turns into chevrons-left-right, holds, and swings back | ✅ done |
-| 423 | `chevrons-right-left-offset` | `chevrons-right-left-offset.tsx` | two-way traffic: chevrons-down-up-offset on its side: the right chevron is drawn back along its lane and fired right into place, then the left one is fired left | ✅ done |
 | 424 | `chevrons-to-axis-dashed-horizontal` | `chevrons-to-axis-dashed-horizontal.tsx` | fold, then unfold: like chevrons-to-axis-horizontal over the dashed axis | ✅ done |
 | 425 | `chevrons-to-axis-dashed-vertical` | `chevrons-to-axis-dashed-vertical.tsx` | fold, then unfold: chevrons-to-axis-dashed-horizontal on its side | ✅ done |
 | 426 | `chevrons-to-axis-horizontal` | `chevrons-to-axis-horizontal.tsx` | fold, then unfold: both chevrons wind back, then each swings half a turn in its own place, mirrored and a beat apart, to point away from the axis (the unfold icon); they hold and swing back | ✅ done |
