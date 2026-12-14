@@ -465,6 +465,14 @@ alphabetical order lucide.dev/icons lists them.
 | 405 | `chevron-down` | `chevron-down.tsx` | the dropdown opens: the chevron winds back a little the other way, swings round half a turn to point up while the menu is open, holds, and swings back down as it closes | ✅ done |
 | 406 | `chevron-first` | `chevron-first.tsx` | back to the start: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing against it as it shoves the bar left; it springs off, the bar eases back into place, and the chevron eases home | ✅ done |
 
+## Batch 23 — up to `chevrons-to-axis-horizontal` (324 / 2177. The icons still waiting on human input from batches 14–22 were not retried)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 408 | `chevron-left` | `chevron-left.tsx` | a tree row opens: chevron-right mirrored: the chevron winds back a little, turns a quarter turn anticlockwise to point down, holds, and turns back | ✅ done |
+| 409 | `chevron-right` | `chevron-right.tsx` | a tree row opens: like a folder's disclosure arrow in a file tree, the chevron winds back a little, turns a quarter turn to point down, holds, and turns back | ✅ done |
+| 410 | `chevron-up` | `chevron-up.tsx` | the section folds shut: chevron-down's toggle the other way up: the chevron winds back a little, swings half a turn to point down, holds, and swings back | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
