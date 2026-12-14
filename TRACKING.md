@@ -465,7 +465,7 @@ alphabetical order lucide.dev/icons lists them.
 | 405 | `chevron-down` | `chevron-down.tsx` | the dropdown opens: the chevron winds back a little the other way, swings round half a turn to point up while the menu is open, holds, and swings back down as it closes | ✅ done |
 | 406 | `chevron-first` | `chevron-first.tsx` | back to the start: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing against it as it shoves the bar left; it springs off, the bar eases back into place, and the chevron eases home | ✅ done |
 
-## Batch 23 — up to `chevrons-to-axis-horizontal` (340 / 2177; the icons still waiting on human input from batches 14–22 were not retried)
+## Batch 23 — up to `chevrons-to-axis-horizontal` (341 / 2177; the icons still waiting on human input from batches 14–22 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -482,6 +482,7 @@ alphabetical order lucide.dev/icons lists them.
 | 417 | `chevrons-from-axis-vertical` | `chevrons-from-axis-vertical.tsx` | unfold, then fold: chevrons-from-axis-horizontal on its side | ✅ done |
 | 418 | `chevrons-left` | `chevrons-left.tsx` | onward: like chevrons-down, to the left: the lead chevron runs off and fades, the rear one steps up and a new one slides in behind | ✅ done |
 | 419 | `chevrons-left-right` | `chevrons-left-right.tsx` | expand, then collapse: chevrons-down-up's toggle on its side: each chevron swings half a turn in place so the icon turns into chevrons-right-left, holds, and swings back | ✅ done |
+| 420 | `chevrons-left-right-ellipsis` | `chevrons-left-right-ellipsis.tsx` | data through the link: the dots shuffle one place right like a queue, front first: the front dot slips into the right chevron's mouth and fades, the others step up, and a new dot slides out of the left chevron | ✅ done |
 | 421 | `chevrons-right` | `chevrons-right.tsx` | onward: like chevrons-down, to the right: the lead chevron runs off and fades, the rear one steps up and a new one slides in behind | ✅ done |
 | 422 | `chevrons-right-left` | `chevrons-right-left.tsx` | collapse, then expand: chevrons-down-up's toggle on its side: each chevron swings half a turn in place so the icon turns into chevrons-left-right, holds, and swings back | ✅ done |
 | 423 | `chevrons-right-left-offset` | `chevrons-right-left-offset.tsx` | two-way traffic: chevrons-down-up-offset on its side: the right chevron draws back and shoots right along its lane, then the left one shoots left along its own | ✅ done |
