@@ -6,9 +6,9 @@ export interface ChevronLastIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// To the end: the chevron winds well back, then rushes at the bar and smacks into it tip first, squashing against it
-// while it shoves the bar on to the right; it springs off the bar, which then eases back into place, and it eases back
-// to its own place (chevron-first, mirrored).
+// To the end: the chevron winds well back, then rushes at the bar and smacks into it tip first, squashing against it for
+// an instant as it knocks the bar on to the right; it springs straight off (a held contact reads as a K), the bar eases
+// back into place, and the chevron eases back to its own place (chevron-first, mirrored).
 // The chevron scales about its own tip, so the tip is where it meets the bar.
 const css = `
 .la-chevron-last .la-chevron-last__v { transform-box: view-box; transform-origin: 13px 12px; }
@@ -16,16 +16,16 @@ const css = `
 .la-chevron-last:hover .la-chevron-last__bar, .la-chevron-last.la-on .la-chevron-last__bar { animation: la-chevron-last-shove 1s both; }
 @keyframes la-chevron-last-rush {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  28% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { transform: translateX(2px) scale(1.1, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 50% { transform: translateX(3.4px) scale(.82, 1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { transform: translateX(1.2px); animation-timing-function: ease-in-out; }
+  26% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36% { transform: translateX(2px) scale(1.08, .96); animation-timing-function: linear; }
+  39% { transform: translateX(3px) scale(.84, 1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54% { transform: translateX(.6px); animation-timing-function: ease-in-out; }
   86%, 100% { transform: none; }
 }
 @keyframes la-chevron-last-shove {
-  0%, 40% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 54% { transform: translateX(1.4px); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46% { transform: translateX(2.4px); animation-timing-function: ease-in-out; }
+  82%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevron-last .la-chevron-last__v, .la-chevron-last .la-chevron-last__bar { animation: none !important; } }
 `

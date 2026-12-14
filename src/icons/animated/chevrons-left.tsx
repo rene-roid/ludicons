@@ -6,28 +6,36 @@ export interface ChevronsLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Onward: the pair winds back a little, then the lead chevron runs on left and fades as it nears the edge; the rear one
-// steps up into its place, and a new one slides in behind it.
+// Onward: the pair winds back a little, then the lead chevron runs on left and only fades once it nears the edge; the
+// rear one steps up into its place, and a new one (a prop) slides in from further back to take the rear place.
 // The chevrons are 7u apart, so after the step the picture is the static icon again; on the last frame each path hands
-// back to its own place, which looks identical.
+// back to its own place and the prop goes, which looks identical.
 const css = `
-.la-chevrons-left:hover .la-chevrons-left__front, .la-chevrons-left.la-on .la-chevrons-left__front { animation: la-chevrons-left-front .85s both; }
-.la-chevrons-left:hover .la-chevrons-left__rear, .la-chevrons-left.la-on .la-chevrons-left__rear { animation: la-chevrons-left-rear .85s both; }
+.la-chevrons-left__fx-next { opacity: 0; }
+.la-chevrons-left:hover .la-chevrons-left__front, .la-chevrons-left.la-on .la-chevrons-left__front { animation: la-chevrons-left-front 1s both; }
+.la-chevrons-left:hover .la-chevrons-left__rear, .la-chevrons-left.la-on .la-chevrons-left__rear { animation: la-chevrons-left-rear 1s both; }
+.la-chevrons-left:hover .la-chevrons-left__fx-next, .la-chevrons-left.la-on .la-chevrons-left__fx-next { animation: la-chevrons-left-next 1s both; }
 @keyframes la-chevrons-left-front {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
   12% { transform: translateX(1.2px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  28% { transform: translateX(-4px); opacity: 0; }
-  28.1%, 30% { transform: translateX(9.5px); opacity: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  72%, 99.9% { transform: translateX(7px); opacity: 1; animation-timing-function: steps(1, end); }
+  24% { transform: translateX(-3px); opacity: 1; animation-timing-function: linear; }
+  34% { transform: translateX(-4.5px); opacity: 0; animation-timing-function: steps(1, end); }
+  34.1%, 99.9% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
   100% { transform: none; opacity: 1; }
 }
 @keyframes la-chevrons-left-rear {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  12%, 18% { transform: translateX(1.2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  50%, 99.9% { transform: translateX(-7px); animation-timing-function: steps(1, end); }
+  12%, 16% { transform: translateX(1.2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  48%, 99.9% { transform: translateX(-7px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chevrons-left .la-chevrons-left__front, .la-chevrons-left .la-chevrons-left__rear { animation: none !important; } }
+@keyframes la-chevrons-left-next {
+  0%, 26% { transform: translateX(4px); opacity: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  36% { opacity: 1; }
+  80%, 99.9% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
+  100% { transform: none; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevrons-left .la-chevrons-left__front, .la-chevrons-left .la-chevrons-left__rear, .la-chevrons-left .la-chevrons-left__fx-next { animation: none !important; } }
 `
 
 export function ChevronsLeftIcon({ size = 24, animate, className, ...props }: ChevronsLeftIconProps) {
@@ -48,6 +56,8 @@ export function ChevronsLeftIcon({ size = 24, animate, className, ...props }: Ch
       <style>{css}</style>
       <path className="la-chevrons-left__rear" d="m18 17-5-5 5-5" />
       <path className="la-chevrons-left__front" d="m11 17-5-5 5-5" />
+      {/* the chevron that joins at the back: only exists while the pair steps forward */}
+      <path className="la-chevrons-left__fx-next" d="m18 17-5-5 5-5" />
     </svg>
   )
 }

@@ -6,16 +6,16 @@ export interface ChevronLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// A tree row opens: chevron-right mirrored. The chevron winds back a little, then turns a quarter turn anticlockwise to
-// point down while the row is expanded, holds, and turns back as it collapses.
-// The chevron's box is centred on (12, 12), so the quarter turn lands exactly on chevron-down.
+// The side panel tucks away: like a sidebar's collapse button, the chevron winds back a little, then swings round half a
+// turn to point right while the panel is folded away, holds, and swings back as it opens again.
+// The chevron's box is centred on (12, 12), so the half turn lands exactly on chevron-right.
 const css = `
 .la-chevron-left .la-chevron-left__v { transform-box: view-box; transform-origin: 12px 12px; }
 .la-chevron-left:hover .la-chevron-left__v, .la-chevron-left.la-on .la-chevron-left__v { animation: la-chevron-left-toggle 1s both; }
 @keyframes la-chevron-left-toggle {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(18deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  38%, 58% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  12% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  38%, 58% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
   86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevron-left .la-chevron-left__v { animation: none !important; } }

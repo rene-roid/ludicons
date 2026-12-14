@@ -6,29 +6,30 @@ export interface ChevronsLeftRightEllipsisIconProps extends Omit<SVGProps<SVGSVG
   animate?: boolean
 }
 
-// Data through the link: the three dots shuffle one place to the right like a queue, front first: the front dot slips into
-// the right chevron's mouth and fades, the middle and back dots step up after it, and a new dot slides out of the left
-// chevron into the back place.
+// Data through the link: the three dots shuffle one place to the right like packets in a queue, front first: the front
+// dot runs into the tip of the right chevron and is swallowed by its stroke, the others step up after it, and a new dot
+// is pushed out of the tip of the left chevron into the back place.
 // The dots are 4u apart, so each one lands exactly on the next one's place; on the last frame they hand back to their own.
+// Inside a chevron's tip (x 2.5 or 21.5) the dot is covered by the chevron's own ink, so it never has to fade.
 const css = `
 .la-chevrons-left-right-ellipsis:hover .la-chevrons-left-right-ellipsis__d16, .la-chevrons-left-right-ellipsis.la-on .la-chevrons-left-right-ellipsis__d16 { animation: la-chevrons-left-right-ellipsis-front 1.1s both; }
 .la-chevrons-left-right-ellipsis:hover .la-chevrons-left-right-ellipsis__d12, .la-chevrons-left-right-ellipsis.la-on .la-chevrons-left-right-ellipsis__d12 { animation: la-chevrons-left-right-ellipsis-middle 1.1s both; }
 .la-chevrons-left-right-ellipsis:hover .la-chevrons-left-right-ellipsis__d8, .la-chevrons-left-right-ellipsis.la-on .la-chevrons-left-right-ellipsis__d8 { animation: la-chevrons-left-right-ellipsis-back 1.1s both; }
 @keyframes la-chevrons-left-right-ellipsis-front {
-  0%, 6% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  30% { transform: translateX(3.5px); opacity: 0; }
-  30.1%, 56% { transform: translateX(-11.5px); opacity: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  80%, 99.9% { transform: translateX(-8px); opacity: 1; animation-timing-function: steps(1, end); }
-  100% { transform: none; opacity: 1; }
+  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  34% { transform: translateX(5.5px); animation-timing-function: steps(1, end); }
+  36% { transform: translateX(-13.5px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  76%, 99.9% { transform: translateX(-8px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
 @keyframes la-chevrons-left-right-ellipsis-middle {
-  0%, 18% { transform: none; animation-timing-function: ease-in-out; }
+  0%, 14% { transform: none; animation-timing-function: ease-in-out; }
   46%, 99.9% { transform: translateX(4px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
 @keyframes la-chevrons-left-right-ellipsis-back {
-  0%, 30% { transform: none; animation-timing-function: ease-in-out; }
-  58%, 99.9% { transform: translateX(4px); animation-timing-function: steps(1, end); }
+  0%, 22% { transform: none; animation-timing-function: ease-in-out; }
+  54%, 99.9% { transform: translateX(4px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevrons-left-right-ellipsis .la-chevrons-left-right-ellipsis__d16, .la-chevrons-left-right-ellipsis .la-chevrons-left-right-ellipsis__d12, .la-chevrons-left-right-ellipsis .la-chevrons-left-right-ellipsis__d8 { animation: none !important; } }
