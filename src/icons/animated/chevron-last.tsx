@@ -1,0 +1,55 @@
+import type { SVGProps } from 'react'
+
+export interface ChevronLastIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  size?: number
+  /** Force the animation to play (e.g. while a parent card is hovered). Hovering the icon itself always works. */
+  animate?: boolean
+}
+
+// To the end: the chevron winds well back, then rushes at the bar and smacks into it tip first, squashing against it
+// while it shoves the bar on to the right; it springs off the bar, which then eases back into place, and it eases back
+// to its own place (chevron-first, mirrored).
+// The chevron scales about its own tip, so the tip is where it meets the bar.
+const css = `
+.la-chevron-last .la-chevron-last__v { transform-box: view-box; transform-origin: 13px 12px; }
+.la-chevron-last:hover .la-chevron-last__v, .la-chevron-last.la-on .la-chevron-last__v { animation: la-chevron-last-rush 1s both; }
+.la-chevron-last:hover .la-chevron-last__bar, .la-chevron-last.la-on .la-chevron-last__bar { animation: la-chevron-last-shove 1s both; }
+@keyframes la-chevron-last-rush {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  28% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40% { transform: translateX(2px) scale(1.1, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46%, 50% { transform: translateX(3.4px) scale(.82, 1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { transform: translateX(1.2px); animation-timing-function: ease-in-out; }
+  86%, 100% { transform: none; }
+}
+@keyframes la-chevron-last-shove {
+  0%, 40% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46%, 54% { transform: translateX(1.4px); animation-timing-function: ease-in-out; }
+  80%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevron-last .la-chevron-last__v, .la-chevron-last .la-chevron-last__bar { animation: none !important; } }
+`
+
+export function ChevronLastIcon({ size = 24, animate, className, ...props }: ChevronLastIconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`la-chevron-last${animate ? ' la-on' : ''}${className ? ` ${className}` : ''}`}
+      {...props}
+    >
+      <style>{css}</style>
+      <path className="la-chevron-last__v" d="m7 18 6-6-6-6" />
+      <path className="la-chevron-last__bar" d="M17 6v12" />
+    </svg>
+  )
+}
+
+export default ChevronLastIcon
