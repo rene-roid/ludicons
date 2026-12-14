@@ -470,7 +470,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 407 | `chevron-last` | `chevron-last.tsx` | to the end: chevron-first mirrored: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing for an instant as it knocks the bar right, springs straight off, and the bar eases back | ✅ done |
-| 408 | `chevron-left` | `chevron-left.tsx` | the side panel tucks away: like a sidebar's collapse button, the chevron winds back a little, swings half a turn to point right, holds, and swings back | ✅ done |
+| 408 | `chevron-left` | `chevron-left.tsx` | back: like a back button being pressed, the chevron is drawn back 2u to the right, then dashes 5u left the way it points, stretching as it goes, stops with a slight squash, holds a beat and eases home | ✅ done |
 | 409 | `chevron-right` | `chevron-right.tsx` | a tree row opens: like a folder's disclosure arrow in a file tree, the chevron winds back a little, turns a quarter turn to point down, holds, and turns back | ✅ done |
 | 410 | `chevron-up` | `chevron-up.tsx` | the section folds shut: chevron-down's toggle the other way up: the chevron winds back a little, swings half a turn to point down, holds, and swings back | ✅ done |
 | 411 | `chevrons-down` | `chevrons-down.tsx` | onward: the pair winds back, the lead chevron runs on down and only fades near the edge, the rear one steps up into its place, and a new one slides in from further back | ✅ done |

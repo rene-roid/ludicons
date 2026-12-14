@@ -10242,16 +10242,17 @@
 }
 @media (prefers-reduced-motion: reduce) { .la-chevron-last .la-chevron-last__v, .la-chevron-last .la-chevron-last__bar { animation: none !important; } }
 @keyframes L-b-chevron-last-0{0%{transform:none;animation-timing-function:ease-in-out}9.8597%{transform:translateX(-3px);animation-timing-function:cubic-bezier(0.6, 0, 1, 0.6)}13.6519%{transform:translateX(2px) scale(1.08, 0.96);animation-timing-function:linear}14.7895%{transform:translateX(3px) scale(0.84, 1.06);animation-timing-function:cubic-bezier(0.2, 0.9, 0.3, 1)}20.4778%{transform:translateX(0.6px);animation-timing-function:ease-in-out}32.6128%{transform:none;animation-timing-function:ease}37.9219%{transform:none;animation-timing-function:ease}100%{transform:none;animation-timing-function:linear}}.L-b-chevron-last[data-a="0"],.L-b-chevron-last [data-a="0"]{animation:L-b-chevron-last-0 2637ms linear var(--d,0ms) infinite}@keyframes L-b-chevron-last-1{0%{transform:none;animation-timing-function:cubic-bezier(0.2, 0.9, 0.3, 1)}13.6519%{transform:none;animation-timing-function:cubic-bezier(0.2, 0.9, 0.3, 1)}17.4441%{transform:translateX(2.4px);animation-timing-function:ease-in-out}31.0959%{transform:none;animation-timing-function:ease}37.9219%{transform:none;animation-timing-function:ease}100%{transform:none;animation-timing-function:linear}}.L-b-chevron-last[data-a="1"],.L-b-chevron-last [data-a="1"]{animation:L-b-chevron-last-1 2637ms linear var(--d,0ms) infinite}
-.la-chevron-left .la-chevron-left__v { transform-box: view-box; transform-origin: 12px 12px; }
-.la-chevron-left:hover .la-chevron-left__v, .la-chevron-left.la-on .la-chevron-left__v { animation: la-chevron-left-toggle 1s both; }
-@keyframes la-chevron-left-toggle {
+.la-chevron-left .la-chevron-left__v { transform-box: view-box; transform-origin: 9px 12px; }
+.la-chevron-left:hover .la-chevron-left__v, .la-chevron-left.la-on .la-chevron-left__v { animation: la-chevron-left-back 1s both; }
+@keyframes la-chevron-left-back {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  38%, 58% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  86%, 100% { transform: none; }
+  24% { transform: translateX(2.2px) scale(.94, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34% { transform: translateX(-4px) scale(1.1, .96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 48% { transform: translateX(-5px) scale(.92, 1.04); animation-timing-function: ease-in-out; }
+  76%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevron-left .la-chevron-left__v { animation: none !important; } }
-@keyframes L-b-chevron-left-0{0%{transform:none;animation-timing-function:ease-in-out}5.6232%{transform:rotate(-18deg);animation-timing-function:cubic-bezier(0.5, 0, 0.2, 1)}17.8069%{transform:rotate(180deg);animation-timing-function:cubic-bezier(0.5, 0, 0.2, 1)}27.179%{transform:rotate(180deg);animation-timing-function:cubic-bezier(0.5, 0, 0.2, 1)}40.2999%{transform:none;animation-timing-function:ease}46.8604%{transform:none;animation-timing-function:ease}100%{transform:none;animation-timing-function:linear}}.L-b-chevron-left[data-a="0"],.L-b-chevron-left [data-a="0"]{animation:L-b-chevron-left-0 2134ms linear var(--d,0ms) infinite}
+@keyframes L-b-chevron-left-0{0%{transform:none;animation-timing-function:ease-in-out}11.2465%{transform:translateX(2.2px) scale(0.94, 1.03);animation-timing-function:cubic-bezier(0.6, 0, 1, 0.6)}15.9325%{transform:translateX(-4px) scale(1.1, 0.96);animation-timing-function:cubic-bezier(0.2, 0.9, 0.3, 1)}18.7441%{transform:translateX(-5px) scale(0.92, 1.04);animation-timing-function:ease-in-out}22.493%{transform:translateX(-5px) scale(0.92, 1.04);animation-timing-function:ease-in-out}35.6139%{transform:none;animation-timing-function:ease}46.8604%{transform:none;animation-timing-function:ease}100%{transform:none;animation-timing-function:linear}}.L-b-chevron-left[data-a="0"],.L-b-chevron-left [data-a="0"]{animation:L-b-chevron-left-0 2134ms linear var(--d,0ms) infinite}
 .la-chevron-right .la-chevron-right__v { transform-box: view-box; transform-origin: 12px 12px; }
 .la-chevron-right:hover .la-chevron-right__v, .la-chevron-right.la-on .la-chevron-right__v { animation: la-chevron-right-toggle 1s both; }
 @keyframes la-chevron-right-toggle {
