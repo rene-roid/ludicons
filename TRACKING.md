@@ -487,6 +487,14 @@ alphabetical order lucide.dev/icons lists them.
 | 425 | `chevrons-to-axis-dashed-vertical` | `chevrons-to-axis-dashed-vertical.tsx` | fold, then unfold: chevrons-to-axis-dashed-horizontal on its side | ✅ done |
 | 426 | `chevrons-to-axis-horizontal` | `chevrons-to-axis-horizontal.tsx` | fold, then unfold: both chevrons wind back, then each swings half a turn in its own place, mirrored and a beat apart, to point away from the axis (the unfold icon); they hold and swing back | ✅ done |
 
+## Batch 24 — up to `circle-check-big` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 427 | `chevrons-to-axis-vertical` | `chevrons-to-axis-vertical.tsx` | fold, then unfold: chevrons-to-axis-horizontal on its side | ✅ done |
+| 428 | `chevrons-up` | `chevrons-up.tsx` | onward: chevrons-down pointing up: the pair winds back, the lead chevron runs on up and only fades near the edge, the rear one steps into its place, and a new one slides in from further back | ✅ done |
+| 429 | `chevrons-up-down` | `chevrons-up-down.tsx` | expand, then collapse: chevrons-down-up's toggle the other way: each chevron swings half a turn in place so the icon turns into chevrons-down-up, holds, and swings back | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
