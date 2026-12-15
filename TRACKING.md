@@ -492,7 +492,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 427 | `chevrons-to-axis-vertical` | `chevrons-to-axis-vertical.tsx` | fold, then unfold: chevrons-to-axis-horizontal on its side | ✅ done |
-| 428 | `chevrons-up` | `chevrons-up.tsx` | onward: chevrons-down pointing up: the pair winds back, the lead chevron runs on up and only fades near the edge, the rear one steps into its place, and a new one slides in from further back | ✅ done |
+| 428 | `chevrons-up` | `chevrons-up.tsx` | onward: chevrons-down pointing up: the pair winds back, then glides one place forward like a conveyor belt: the lead chevron runs on up and fades near the edge, the rear one takes its place, and a new one fades in behind and rides into the rear place | ✅ done |
 | 429 | `chevrons-up-down` | `chevrons-up-down.tsx` | expand, then collapse: chevrons-down-up's toggle the other way: each chevron swings half a turn in place so the icon turns into chevrons-down-up, holds, and swings back | ✅ done |
 | 432 | `cigarette` | `cigarette.tsx` | tapping off the ash: held by the filter, the cigarette is tapped twice, its lit end jerking down; on the second tap the ash at the tip breaks off and falls away, fading, while the smoke curls up; then a new tip of ash builds back up round the end, starting as a short stroke | ✅ done |
 | 433 | `cigarette-off` | `cigarette-off.tsx` | put out: the slash pulls back and the cigarette heals whole; it is tapped like cigarette and lifted for a second tap, but the slash strikes back through it, slamming it flat, and the smoke is snuffed, both wisps flying off the top at once; only then does the smoke curl slowly back | ✅ done |

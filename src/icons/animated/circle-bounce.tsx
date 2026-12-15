@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CircleBounceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,96 +6,103 @@ export interface CircleBounceIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The bounce again: the ball hangs at the top of its flight, then falls back down beside its trail, faster and faster,
-// eating the trail up as it goes, until it is gone; it hits the floor and squashes, stretches as it leaves, and flies back up to where it
-// was, slowing like a thrown ball, with the trail drawn out again behind it.
-// Falling back down and flying back up are the same flight run each way (a fall that speeds up, a rise that slows), so
-// gravity reads both times. The ball rides a copy of the trail's last leg moved up and to the right, so it sits on the
-// floor at the bounce without leaving the frame, the trail is eaten back in step with the fall and drawn out again from its start
-// as the ball rises, and it never comes within 5.3u of the ball, so the two never touch (it is hidden while it is
-// shorter than its caps). The keyframes are sampled every 1% (linear between them) from that flight.
+// The bounce again: the ball hangs at the top of its flight, then falls back down its own trail, faster and faster,
+// the trail shrinking back into it as it goes, until it sits in the bottom of the bounce and squashes on the floor; it
+// stretches as it leaves and flies back up the trail to where it was, slowing like a thrown ball, the trail drawn out of
+// it again.
+// The ball's centre rides the trail's last leg (stopping where its bottom meets the frame's floor) and then the leg's
+// continuation to its rest place; the trail's end is kept at the ball's centre and a hole in the trail's mask, moving and squashing
+// with the ball, hides the trail inside the ball, so the trail always runs into the ball's edge. Falling back down and flying
+// back up are the same flight run each way (a fall that speeds up, a rise that slows), so gravity reads both times. The
+// keyframes are sampled every 1% (linear between them) from that flight.
 const css = `
-.la-circle-bounce .la-circle-bounce__squash { transform-box: view-box; transform-origin: 19px 9px; }
-.la-circle-bounce:hover .la-circle-bounce__ball, .la-circle-bounce.la-on .la-circle-bounce__ball { animation: la-circle-bounce-fly 1.1s linear both; }
-.la-circle-bounce:hover .la-circle-bounce__squash, .la-circle-bounce.la-on .la-circle-bounce__squash { animation: la-circle-bounce-squash 1.1s both; }
-.la-circle-bounce:hover .la-circle-bounce__trail, .la-circle-bounce.la-on .la-circle-bounce__trail { animation: la-circle-bounce-trail 1.1s linear both; }
+.la-circle-bounce .la-circle-bounce__squash, .la-circle-bounce .la-circle-bounce__hole-squash { transform-box: view-box; transform-origin: 19px 9px; }
+.la-circle-bounce:hover .la-circle-bounce__ball, .la-circle-bounce.la-on .la-circle-bounce__ball, .la-circle-bounce:hover .la-circle-bounce__hole, .la-circle-bounce.la-on .la-circle-bounce__hole { animation: la-circle-bounce-fly 1s linear both; }
+.la-circle-bounce:hover .la-circle-bounce__squash, .la-circle-bounce.la-on .la-circle-bounce__squash, .la-circle-bounce:hover .la-circle-bounce__hole-squash, .la-circle-bounce.la-on .la-circle-bounce__hole-squash { animation: la-circle-bounce-squash 1s both; }
+.la-circle-bounce:hover .la-circle-bounce__trail, .la-circle-bounce.la-on .la-circle-bounce__trail { animation: la-circle-bounce-trail 1s linear both; }
 @keyframes la-circle-bounce-fly {
-  0%, 4% { transform: none; }
-  5% { transform: translate(-0.01px, 0px); }
-  6% { transform: translate(-0.05px, 0.01px); }
-  7% { transform: translate(-0.12px, 0.01px); }
-  8% { transform: translate(-0.21px, 0.02px); }
-  9% { transform: translate(-0.32px, 0.04px); }
-  10% { transform: translate(-0.47px, 0.05px); }
-  11% { transform: translate(-0.64px, 0.06px); }
-  12% { transform: translate(-0.83px, 0.07px); }
-  13% { transform: translate(-1.06px, 0.09px); }
-  14% { transform: translate(-1.3px, 0.1px); }
-  15% { transform: translate(-1.58px, 0.13px); }
-  16% { transform: translate(-1.87px, 0.17px); }
-  17% { transform: translate(-2.19px, 0.25px); }
-  18% { transform: translate(-2.52px, 0.37px); }
-  19% { transform: translate(-2.86px, 0.54px); }
-  20% { transform: translate(-3.19px, 0.77px); }
-  21% { transform: translate(-3.53px, 1.04px); }
-  22% { transform: translate(-3.87px, 1.35px); }
-  23% { transform: translate(-4.22px, 1.69px); }
-  24% { transform: translate(-4.57px, 2.05px); }
-  25% { transform: translate(-4.94px, 2.44px); }
-  26% { transform: translate(-5.31px, 2.87px); }
-  27% { transform: translate(-5.68px, 3.32px); }
-  28% { transform: translate(-6.05px, 3.81px); }
-  29% { transform: translate(-6.43px, 4.33px); }
-  30% { transform: translate(-6.8px, 4.88px); }
-  31% { transform: translate(-7.17px, 5.47px); }
-  32% { transform: translate(-7.53px, 6.09px); }
-  33% { transform: translate(-7.88px, 6.75px); }
-  34% { transform: translate(-8.21px, 7.45px); }
-  35% { transform: translate(-8.53px, 8.18px); }
-  36% { transform: translate(-8.83px, 8.94px); }
-  37% { transform: translate(-9.1px, 9.75px); }
-  38% { transform: translate(-9.34px, 10.59px); }
-  39% { transform: translate(-9.52px, 11.48px); }
-  40%, 47% { transform: translate(-9.6px, 12.4px); }
-  48% { transform: translate(-9.53px, 11.55px); }
-  49% { transform: translate(-9.37px, 10.73px); }
-  50% { transform: translate(-9.16px, 9.94px); }
-  51% { transform: translate(-8.92px, 9.19px); }
-  52% { transform: translate(-8.65px, 8.47px); }
-  53% { transform: translate(-8.36px, 7.78px); }
-  54% { transform: translate(-8.06px, 7.12px); }
-  55% { transform: translate(-7.74px, 6.49px); }
-  56% { transform: translate(-7.42px, 5.9px); }
-  57% { transform: translate(-7.08px, 5.33px); }
-  58% { transform: translate(-6.74px, 4.8px); }
-  59% { transform: translate(-6.4px, 4.29px); }
-  60% { transform: translate(-6.05px, 3.81px); }
-  61% { transform: translate(-5.71px, 3.36px); }
-  62% { transform: translate(-5.36px, 2.94px); }
-  63% { transform: translate(-5.02px, 2.54px); }
-  64% { transform: translate(-4.68px, 2.17px); }
-  65% { transform: translate(-4.35px, 1.82px); }
-  66% { transform: translate(-4.03px, 1.5px); }
-  67% { transform: translate(-3.71px, 1.21px); }
-  68% { transform: translate(-3.4px, 0.93px); }
-  69% { transform: translate(-3.09px, 0.7px); }
-  70% { transform: translate(-2.78px, 0.5px); }
-  71% { transform: translate(-2.47px, 0.35px); }
-  72% { transform: translate(-2.17px, 0.24px); }
-  73% { transform: translate(-1.87px, 0.17px); }
-  74% { transform: translate(-1.6px, 0.13px); }
-  75% { transform: translate(-1.34px, 0.11px); }
-  76% { transform: translate(-1.11px, 0.09px); }
-  77% { transform: translate(-0.9px, 0.08px); }
-  78% { transform: translate(-0.71px, 0.07px); }
-  79% { transform: translate(-0.54px, 0.05px); }
-  80% { transform: translate(-0.4px, 0.04px); }
-  81% { transform: translate(-0.28px, 0.03px); }
-  82% { transform: translate(-0.18px, 0.02px); }
-  83% { transform: translate(-0.1px, 0.01px); }
-  84% { transform: translate(-0.04px, 0.01px); }
-  85% { transform: translate(-0.01px, 0px); }
-  86%, 100% { transform: none; }
+  0%, 2% { transform: none; }
+  3% { transform: translate(-0.01px, 0px); }
+  4% { transform: translate(-0.05px, 0.01px); }
+  5% { transform: translate(-0.11px, 0.01px); }
+  6% { transform: translate(-0.2px, 0.03px); }
+  7% { transform: translate(-0.31px, 0.05px); }
+  8% { transform: translate(-0.45px, 0.08px); }
+  9% { transform: translate(-0.6px, 0.12px); }
+  10% { transform: translate(-0.79px, 0.17px); }
+  11% { transform: translate(-0.99px, 0.24px); }
+  12% { transform: translate(-1.22px, 0.32px); }
+  13% { transform: translate(-1.45px, 0.42px); }
+  14% { transform: translate(-1.72px, 0.54px); }
+  15% { transform: translate(-2px, 0.69px); }
+  16% { transform: translate(-2.3px, 0.85px); }
+  17% { transform: translate(-2.61px, 1.04px); }
+  18% { transform: translate(-2.94px, 1.25px); }
+  19% { transform: translate(-3.28px, 1.48px); }
+  20% { transform: translate(-3.64px, 1.75px); }
+  21% { transform: translate(-4.01px, 2.03px); }
+  22% { transform: translate(-4.4px, 2.33px); }
+  23% { transform: translate(-4.8px, 2.66px); }
+  24% { transform: translate(-5.2px, 3.01px); }
+  25% { transform: translate(-5.63px, 3.38px); }
+  26% { transform: translate(-6.08px, 3.78px); }
+  27% { transform: translate(-6.53px, 4.2px); }
+  28% { transform: translate(-6.98px, 4.66px); }
+  29% { transform: translate(-7.42px, 5.14px); }
+  30% { transform: translate(-7.88px, 5.68px); }
+  31% { transform: translate(-8.33px, 6.24px); }
+  32% { transform: translate(-8.76px, 6.84px); }
+  33% { transform: translate(-9.2px, 7.48px); }
+  34% { transform: translate(-9.61px, 8.15px); }
+  35% { transform: translate(-10.01px, 8.85px); }
+  36% { transform: translate(-10.4px, 9.6px); }
+  37% { transform: translate(-10.77px, 10.39px); }
+  38% { transform: translate(-11.11px, 11.21px); }
+  39% { transform: translate(-11.42px, 12.08px); }
+  40%, 47% { transform: translate(-11.69px, 12.99px); }
+  48% { transform: translate(-11.45px, 12.19px); }
+  49% { transform: translate(-11.18px, 11.41px); }
+  50% { transform: translate(-10.89px, 10.67px); }
+  51% { transform: translate(-10.58px, 9.97px); }
+  52% { transform: translate(-10.24px, 9.28px); }
+  53% { transform: translate(-9.9px, 8.64px); }
+  54% { transform: translate(-9.53px, 8.02px); }
+  55% { transform: translate(-9.16px, 7.42px); }
+  56% { transform: translate(-8.78px, 6.86px); }
+  57% { transform: translate(-8.39px, 6.33px); }
+  58% { transform: translate(-8px, 5.82px); }
+  59% { transform: translate(-7.6px, 5.35px); }
+  60% { transform: translate(-7.2px, 4.9px); }
+  61% { transform: translate(-6.81px, 4.48px); }
+  62% { transform: translate(-6.41px, 4.09px); }
+  63% { transform: translate(-6.02px, 3.73px); }
+  64% { transform: translate(-5.62px, 3.37px); }
+  65% { transform: translate(-5.25px, 3.04px); }
+  66% { transform: translate(-4.87px, 2.73px); }
+  67% { transform: translate(-4.52px, 2.43px); }
+  68% { transform: translate(-4.18px, 2.16px); }
+  69% { transform: translate(-3.84px, 1.9px); }
+  70% { transform: translate(-3.53px, 1.66px); }
+  71% { transform: translate(-3.21px, 1.43px); }
+  72% { transform: translate(-2.91px, 1.23px); }
+  73% { transform: translate(-2.62px, 1.04px); }
+  74% { transform: translate(-2.34px, 0.87px); }
+  75% { transform: translate(-2.08px, 0.73px); }
+  76% { transform: translate(-1.82px, 0.59px); }
+  77% { transform: translate(-1.58px, 0.48px); }
+  78% { transform: translate(-1.36px, 0.38px); }
+  79% { transform: translate(-1.15px, 0.3px); }
+  80% { transform: translate(-0.96px, 0.22px); }
+  81% { transform: translate(-0.78px, 0.17px); }
+  82% { transform: translate(-0.62px, 0.12px); }
+  83% { transform: translate(-0.47px, 0.08px); }
+  84% { transform: translate(-0.35px, 0.06px); }
+  85% { transform: translate(-0.24px, 0.04px); }
+  86% { transform: translate(-0.15px, 0.02px); }
+  87% { transform: translate(-0.09px, 0.01px); }
+  88% { transform: translate(-0.04px, 0.01px); }
+  89% { transform: translate(-0.01px, 0px); }
+  90%, 100% { transform: none; }
 }
 @keyframes la-circle-bounce-squash {
   0%, 37% { transform: none; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
@@ -104,86 +111,47 @@ const css = `
   58%, 100% { transform: none; }
 }
 @keyframes la-circle-bounce-trail {
-  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
-  7%, 8% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.01; opacity: 1; }
-  9% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.02; opacity: 1; }
-  10% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.03; opacity: 1; }
-  11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.04; opacity: 1; }
-  12% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.05; opacity: 1; }
-  13% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.07; opacity: 1; }
-  14% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.08; opacity: 1; }
-  15% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.1; opacity: 1; }
-  16% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.12; opacity: 1; }
-  17% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.14; opacity: 1; }
-  18% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.16; opacity: 1; }
-  19% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.18; opacity: 1; }
-  20% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.21; opacity: 1; }
-  21% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.23; opacity: 1; }
-  22% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; opacity: 1; }
-  23% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.29; opacity: 1; }
-  24% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.32; opacity: 1; }
-  25% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.36; opacity: 1; }
-  26% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.39; opacity: 1; }
-  27% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.43; opacity: 1; }
-  28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.47; opacity: 1; }
-  29% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.51; opacity: 1; }
-  30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.55; opacity: 1; }
-  31% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.59; opacity: 1; }
-  32% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.64; opacity: 1; }
-  33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.68; opacity: 1; }
-  34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.73; opacity: 1; }
-  35% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.86; opacity: 1; }
-  36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; opacity: 1; }
-  37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.91; opacity: 1; }
-  38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.94; opacity: 1; }
-  39% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; opacity: 0; }
-  40%, 47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; opacity: 0; }
-  48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.01; opacity: 0; }
-  49% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; opacity: 1; }
-  50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.92; opacity: 1; }
-  51% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; opacity: 1; }
-  52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.88; opacity: 1; }
-  53% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.79; opacity: 1; }
-  54% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.75; opacity: 1; }
-  55% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.72; opacity: 1; }
-  56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.68; opacity: 1; }
-  57% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.64; opacity: 1; }
-  58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.61; opacity: 1; }
-  59% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.57; opacity: 1; }
-  60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.54; opacity: 1; }
-  61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.51; opacity: 1; }
-  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.48; opacity: 1; }
-  63% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.45; opacity: 1; }
-  64% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.42; opacity: 1; }
-  65% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.39; opacity: 1; }
-  66% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.36; opacity: 1; }
-  67% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.34; opacity: 1; }
-  68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.31; opacity: 1; }
-  69% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.29; opacity: 1; }
-  70% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; opacity: 1; }
-  71% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.24; opacity: 1; }
-  72% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.22; opacity: 1; }
-  73% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.2; opacity: 1; }
-  74% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.18; opacity: 1; }
-  75% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.16; opacity: 1; }
-  76% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.14; opacity: 1; }
-  77% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.13; opacity: 1; }
-  78% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.11; opacity: 1; }
-  79% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.1; opacity: 1; }
-  80% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.08; opacity: 1; }
-  81% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.07; opacity: 1; }
-  82% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.06; opacity: 1; }
-  83% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.05; opacity: 1; }
-  84% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.04; opacity: 1; }
-  85% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.03; opacity: 1; }
-  86%, 87% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.02; opacity: 1; }
-  88%, 89% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.01; opacity: 1; }
-  90%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
+  0%, 25% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  26% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.05; }
+  27% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.08; }
+  28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.11; }
+  29% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.14; }
+  30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.17; }
+  31% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.2; }
+  32% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.23; }
+  33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; }
+  34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.3; }
+  35% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.33; }
+  36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.37; }
+  37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.41; }
+  38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.45; }
+  39% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.49; }
+  40%, 47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.53; }
+  48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.49; }
+  49% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.45; }
+  50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.42; }
+  51% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.39; }
+  52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.35; }
+  53% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.32; }
+  54% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.29; }
+  55% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; }
+  56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.23; }
+  57% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.2; }
+  58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.18; }
+  59% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.15; }
+  60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.12; }
+  61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.1; }
+  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.07; }
+  63% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.05; }
+  64%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-bounce .la-circle-bounce__ball, .la-circle-bounce .la-circle-bounce__squash, .la-circle-bounce .la-circle-bounce__trail { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-bounce .la-circle-bounce__ball, .la-circle-bounce .la-circle-bounce__hole, .la-circle-bounce .la-circle-bounce__hole-squash, .la-circle-bounce .la-circle-bounce__squash, .la-circle-bounce .la-circle-bounce__trail { animation: none !important; } }
 `
 
 export function CircleBounceIcon({ size = 24, animate, className, ...props }: CircleBounceIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const trailId = `la-circle-bounce-trail-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -199,7 +167,17 @@ export function CircleBounceIcon({ size = 24, animate, className, ...props }: Ci
       {...props}
     >
       <style>{css}</style>
-      <path className="la-circle-bounce__trail" pathLength={1} d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293" />
+      <defs>
+        <mask id={trailId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
+          <rect x="-2" y="-2" width="28" height="28" fill="white" />
+          <g className="la-circle-bounce__hole">
+            <circle className="la-circle-bounce__hole-squash" cx="19" cy="6" r="3" fill="black" stroke="none" />
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#${trailId})`}>
+        <path className="la-circle-bounce__trail" pathLength={1} d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293" />
+      </g>
       <g className="la-circle-bounce__ball">
         <g className="la-circle-bounce__squash">
           <circle cx="19" cy="6" r="3" />
