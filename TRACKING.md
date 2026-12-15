@@ -502,6 +502,7 @@ alphabetical order lucide.dev/icons lists them.
 | 441 | `circle-arrow-up` | `circle-arrow-up.tsx` | through the window: circle-arrow-down going up | ✅ done |
 | 442 | `circle-arrow-up-left-exit` | `circle-arrow-up-left-exit.tsx` | way out: circle-arrow-down-left-exit toward the top-left corner | ✅ done |
 | 443 | `circle-arrow-up-right-exit` | `circle-arrow-up-right-exit.tsx` | way out: circle-arrow-down-left-exit toward the top-right corner | ✅ done |
+| 444 | `circle-bounce` | `circle-bounce.tsx` | the bounce again: the ball hangs at the top of its flight, falls back down beside its trail faster and faster, eating the trail up, hits the floor and squashes, then flies back up to its place, slowing, with the trail drawn out behind it | ✅ done |
 | 445 | `circle-check` | `circle-check.tsx` | ticked with a flick: check's motion inside its ring: the long stroke is pulled back into the corner while the tick presses down, then it is flicked out fast and the tick kicks up and to the right; the ring holds still | ✅ done |
 | 446 | `circle-check-big` | `circle-check-big.tsx` | ticked with a flick: like circle-check, with the big tick's long stroke flicked back out through the gap in the ring | ✅ done |
 
