@@ -12,27 +12,27 @@ export interface ChevronsUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 // back to its own place and the prop goes, which looks identical.
 const css = `
 .la-chevrons-up__fx-next { opacity: 0; }
-.la-chevrons-up:hover .la-chevrons-up__front, .la-chevrons-up.la-on .la-chevrons-up__front { animation: la-chevrons-up-front 1s both; }
-.la-chevrons-up:hover .la-chevrons-up__rear, .la-chevrons-up.la-on .la-chevrons-up__rear { animation: la-chevrons-up-rear 1s both; }
-.la-chevrons-up:hover .la-chevrons-up__fx-next, .la-chevrons-up.la-on .la-chevrons-up__fx-next { animation: la-chevrons-up-next 1s both; }
+.la-chevrons-up:hover .la-chevrons-up__front, .la-chevrons-up.la-on .la-chevrons-up__front { animation: la-chevrons-up-front 1.1s both; }
+.la-chevrons-up:hover .la-chevrons-up__rear, .la-chevrons-up.la-on .la-chevrons-up__rear { animation: la-chevrons-up-rear 1.1s both; }
+.la-chevrons-up:hover .la-chevrons-up__fx-next, .la-chevrons-up.la-on .la-chevrons-up__fx-next { animation: la-chevrons-up-next 1.1s both; }
 @keyframes la-chevrons-up-front {
   0% { transform: none; opacity: 1; animation-timing-function: ease-in-out; }
-  12% { transform: translateY(1.2px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  24% { transform: translateY(-3px); opacity: 1; animation-timing-function: linear; }
-  34% { transform: translateY(-4.5px); opacity: 0; animation-timing-function: steps(1, end); }
-  34.1%, 99.9% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
+  14% { transform: translateY(1.2px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  30% { transform: translateY(-3px); opacity: 1; animation-timing-function: linear; }
+  42% { transform: translateY(-4.5px); opacity: 0; animation-timing-function: steps(1, end); }
+  42.1%, 99.9% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
   100% { transform: none; opacity: 1; }
 }
 @keyframes la-chevrons-up-rear {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  12%, 16% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  48%, 99.9% { transform: translateY(-7px); animation-timing-function: steps(1, end); }
+  14%, 18% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  64%, 99.9% { transform: translateY(-7px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
 @keyframes la-chevrons-up-next {
-  0%, 26% { transform: translateY(4px); opacity: 0; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  36% { opacity: 1; }
-  80%, 99.9% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
+  0%, 30% { transform: translateY(4px); opacity: 0; animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
+  42% { opacity: 1; }
+  86%, 99.9% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
   100% { transform: none; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevrons-up .la-chevrons-up__front, .la-chevrons-up .la-chevrons-up__rear, .la-chevrons-up .la-chevrons-up__fx-next { animation: none !important; } }

@@ -7,12 +7,13 @@ export interface CircleBounceIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 }
 
 // The bounce again: the ball hangs at the top of its flight, then falls back down beside its trail, faster and faster,
-// eating the trail up as it goes; it hits the floor and squashes, stretches as it leaves, and flies back up to where it
+// eating the trail up as it goes, until it is gone; it hits the floor and squashes, stretches as it leaves, and flies back up to where it
 // was, slowing like a thrown ball, with the trail drawn out again behind it.
 // Falling back down and flying back up are the same flight run each way (a fall that speeds up, a rise that slows), so
 // gravity reads both times. The ball rides a copy of the trail's last leg moved up and to the right, so it sits on the
-// floor at the bounce without leaving the frame, and the trail only shows where the ball is at least 5.3u away, so the two
-// never touch. The keyframes are sampled every 1% (linear between them) from that flight.
+// floor at the bounce without leaving the frame, the trail is eaten back in step with the fall and drawn out again from its start
+// as the ball rises, and it never comes within 5.3u of the ball, so the two never touch (it is hidden while it is
+// shorter than its caps). The keyframes are sampled every 1% (linear between them) from that flight.
 const css = `
 .la-circle-bounce .la-circle-bounce__squash { transform-box: view-box; transform-origin: 19px 9px; }
 .la-circle-bounce:hover .la-circle-bounce__ball, .la-circle-bounce.la-on .la-circle-bounce__ball { animation: la-circle-bounce-fly 1.1s linear both; }
@@ -103,51 +104,81 @@ const css = `
   58%, 100% { transform: none; }
 }
 @keyframes la-circle-bounce-trail {
-  0%, 16% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  17% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.06; }
-  18% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.07; }
-  19% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.09; }
-  20% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.1; }
-  21% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.12; }
-  22% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.14; }
-  23% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.16; }
-  24% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.18; }
-  25% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.21; }
-  26% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.23; }
-  27% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; }
-  28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.28; }
-  29% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.31; }
-  30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.34; }
-  31% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.37; }
-  32% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.4; }
-  33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.44; }
-  34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.47; }
-  35% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.86; }
-  36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; }
-  37%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.91; }
-  51% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; }
-  52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.88; }
-  53% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.49; }
-  54% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.45; }
-  55% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.42; }
-  56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.39; }
-  57% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.36; }
-  58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.34; }
-  59% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.31; }
-  60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.28; }
-  61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; }
-  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.23; }
-  63% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.21; }
-  64% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.19; }
-  65% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.17; }
-  66% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.15; }
-  67% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.13; }
-  68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.11; }
-  69% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.1; }
-  70% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.08; }
-  71% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.07; }
-  72% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.06; }
-  73%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
+  7%, 8% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.01; opacity: 1; }
+  9% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.02; opacity: 1; }
+  10% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.03; opacity: 1; }
+  11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.04; opacity: 1; }
+  12% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.05; opacity: 1; }
+  13% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.07; opacity: 1; }
+  14% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.08; opacity: 1; }
+  15% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.1; opacity: 1; }
+  16% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.12; opacity: 1; }
+  17% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.14; opacity: 1; }
+  18% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.16; opacity: 1; }
+  19% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.18; opacity: 1; }
+  20% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.21; opacity: 1; }
+  21% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.23; opacity: 1; }
+  22% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; opacity: 1; }
+  23% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.29; opacity: 1; }
+  24% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.32; opacity: 1; }
+  25% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.36; opacity: 1; }
+  26% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.39; opacity: 1; }
+  27% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.43; opacity: 1; }
+  28% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.47; opacity: 1; }
+  29% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.51; opacity: 1; }
+  30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.55; opacity: 1; }
+  31% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.59; opacity: 1; }
+  32% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.64; opacity: 1; }
+  33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.68; opacity: 1; }
+  34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.73; opacity: 1; }
+  35% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.86; opacity: 1; }
+  36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; opacity: 1; }
+  37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.91; opacity: 1; }
+  38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.94; opacity: 1; }
+  39% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; opacity: 0; }
+  40%, 47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; opacity: 0; }
+  48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.01; opacity: 0; }
+  49% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; opacity: 1; }
+  50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.92; opacity: 1; }
+  51% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; opacity: 1; }
+  52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.88; opacity: 1; }
+  53% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.79; opacity: 1; }
+  54% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.75; opacity: 1; }
+  55% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.72; opacity: 1; }
+  56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.68; opacity: 1; }
+  57% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.64; opacity: 1; }
+  58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.61; opacity: 1; }
+  59% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.57; opacity: 1; }
+  60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.54; opacity: 1; }
+  61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.51; opacity: 1; }
+  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.48; opacity: 1; }
+  63% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.45; opacity: 1; }
+  64% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.42; opacity: 1; }
+  65% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.39; opacity: 1; }
+  66% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.36; opacity: 1; }
+  67% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.34; opacity: 1; }
+  68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.31; opacity: 1; }
+  69% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.29; opacity: 1; }
+  70% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.26; opacity: 1; }
+  71% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.24; opacity: 1; }
+  72% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.22; opacity: 1; }
+  73% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.2; opacity: 1; }
+  74% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.18; opacity: 1; }
+  75% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.16; opacity: 1; }
+  76% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.14; opacity: 1; }
+  77% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.13; opacity: 1; }
+  78% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.11; opacity: 1; }
+  79% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.1; opacity: 1; }
+  80% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.08; opacity: 1; }
+  81% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.07; opacity: 1; }
+  82% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.06; opacity: 1; }
+  83% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.05; opacity: 1; }
+  84% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.04; opacity: 1; }
+  85% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.03; opacity: 1; }
+  86%, 87% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.02; opacity: 1; }
+  88%, 89% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.01; opacity: 1; }
+  90%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-bounce .la-circle-bounce__ball, .la-circle-bounce .la-circle-bounce__squash, .la-circle-bounce .la-circle-bounce__trail { animation: none !important; } }
 `

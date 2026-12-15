@@ -8,8 +8,8 @@ export interface CircleArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 
 // The ring is a round window and the arrow keeps going the way it points: it draws back a little, then shoots up
 // and slides out under the rim at the top, while the next arrow (a prop) slides in from under the rim at the bottom
-// and eases into the middle. Both arrows are masked to the middle of the ring's stroke, so they vanish into the rim
-// instead of being cut in mid-air. On the last frame the arrow hands back to its own place, which looks identical.
+// and eases into the middle. Both arrows are masked just inside the middle of the ring's stroke and the ring is drawn over them, so they slip behind the rim
+// instead of piling onto it or being cut in mid-air. On the last frame the arrow hands back to its own place, which looks identical.
 const css = `
 .la-circle-arrow-up .la-circle-arrow-up__fx-next { opacity: 0; }
 .la-circle-arrow-up:hover .la-circle-arrow-up__arrow, .la-circle-arrow-up.la-on .la-circle-arrow-up__arrow { animation: la-circle-arrow-up-out 1.05s both; }
@@ -49,10 +49,9 @@ export function CircleArrowUpIcon({ size = 24, animate, className, ...props }: C
       <style>{css}</style>
       <defs>
         <mask id={windowId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <circle cx="12" cy="12" r="10" fill="white" />
+          <circle cx="12" cy="12" r="9.6" fill="white" />
         </mask>
       </defs>
-      <circle cx="12" cy="12" r="10" />
       <g mask={`url(#${windowId})`}>
         <g className="la-circle-arrow-up__arrow">
           <path d="m16 12-4-4-4 4" />
@@ -64,6 +63,8 @@ export function CircleArrowUpIcon({ size = 24, animate, className, ...props }: C
           <path className="la-circle-arrow-up__fx-next" d="M12 16V8" />
         </g>
       </g>
+      {/* the rim is drawn last so it covers the arrows' cut edges as they slip behind it */}
+      <circle cx="12" cy="12" r="10" />
     </svg>
   )
 }

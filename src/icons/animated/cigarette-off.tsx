@@ -9,7 +9,7 @@ export interface CigaretteOffIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 // Put out: the slash pulls back and the cigarette heals whole (patches fill the cuts as the slash clears them); it is
 // tapped like cigarette, smoke curling up, and lifted for a second tap, but the slash strikes back down through it,
 // slamming it flat and stopping the tap, and the smoke is snuffed: both wisps fly off the top at once. The cut opens as
-// the slash reaches it. Only once it has been put out does the smoke slowly curl back up, as in the static icon.
+// the slash reaches it. The slash appears and goes as a short stroke at its top end, never as a lone cap dot. Only once it has been put out does the smoke slowly curl back up, as in the static icon.
 // The cigarette is back level before the slash reaches the cut, so the cut ends always line up with the slash.
 const css = `
 .la-cigarette-off .la-cigarette-off__stick { transform-box: view-box; transform-origin: 4px 15px; }
@@ -21,19 +21,21 @@ const css = `
 .la-cigarette-off:hover .la-cigarette-off__smoke-a, .la-cigarette-off.la-on .la-cigarette-off__smoke-a { animation: la-cigarette-off-smoke-a 1.2s both; }
 .la-cigarette-off:hover .la-cigarette-off__smoke-b, .la-cigarette-off.la-on .la-cigarette-off__smoke-b { animation: la-cigarette-off-smoke-b 1.2s both; }
 @keyframes la-cigarette-off-slash {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  10%, 38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  9% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; animation-timing-function: steps(1, end); }
+  9.1%, 38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
+  38.1% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; animation-timing-function: linear; }
   44%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cigarette-off-patch-bottom {
   0% { opacity: 0; }
-  3.6% { opacity: 1; }
-  41.8%, 100% { opacity: 0; }
+  4% { opacity: 1; }
+  41.4%, 100% { opacity: 0; }
 }
 @keyframes la-cigarette-off-patch-top {
   0% { opacity: 0; }
-  5.5% { opacity: 1; }
-  40.7%, 100% { opacity: 0; }
+  6% { opacity: 1; }
+  40.1%, 100% { opacity: 0; }
 }
 @keyframes la-cigarette-off-tap {
   0%, 10% { transform: none; animation-timing-function: ease-in-out; }
@@ -41,18 +43,22 @@ const css = `
   21% { transform: rotate(7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   31% { transform: rotate(-1deg); animation-timing-function: ease-in-out; }
   38% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.5%, 100% { transform: none; }
+  40%, 100% { transform: none; }
 }
 @keyframes la-cigarette-off-smoke-a {
   0% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  40.5% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.45; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
-  46%, 66% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -1.1; animation-timing-function: ease-out; }
+  40% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.45; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  44.5% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.85; animation-timing-function: steps(1, end); }
+  44.6%, 66% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
+  66.1% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -1.55; animation-timing-function: ease-out; }
   100% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -2.25; }
 }
 @keyframes la-cigarette-off-smoke-b {
   0% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  40.5% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.3; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
-  47.5%, 72% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -1.1; animation-timing-function: ease-out; }
+  40% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.3; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  46% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.85; animation-timing-function: steps(1, end); }
+  46.1%, 72% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
+  72.1% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -1.55; animation-timing-function: ease-out; }
   100% { stroke-dasharray: 1.05 1.2; stroke-dashoffset: -2.25; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cigarette-off .la-cigarette-off__slash, .la-cigarette-off .la-cigarette-off__fx-patch-top, .la-cigarette-off .la-cigarette-off__fx-patch-bottom, .la-cigarette-off .la-cigarette-off__stick, .la-cigarette-off .la-cigarette-off__smoke-a, .la-cigarette-off .la-cigarette-off__smoke-b { animation: none !important; } }
