@@ -494,6 +494,14 @@ alphabetical order lucide.dev/icons lists them.
 | 427 | `chevrons-to-axis-vertical` | `chevrons-to-axis-vertical.tsx` | fold, then unfold: chevrons-to-axis-horizontal on its side | ✅ done |
 | 428 | `chevrons-up` | `chevrons-up.tsx` | onward: chevrons-down pointing up: the pair winds back, the lead chevron runs on up and only fades near the edge, the rear one steps into its place, and a new one slides in from further back | ✅ done |
 | 429 | `chevrons-up-down` | `chevrons-up-down.tsx` | expand, then collapse: chevrons-down-up's toggle the other way: each chevron swings half a turn in place so the icon turns into chevrons-down-up, holds, and swings back | ✅ done |
+| 436 | `circle-arrow-down` | `circle-arrow-down.tsx` | through the window: the ring is a round window and the arrow keeps going the way it points: it draws back a little, shoots down and slides out under the bottom of the rim, while the next arrow slides in from under the top of the rim and eases into the middle | ✅ done |
+| 437 | `circle-arrow-down-left-exit` | `circle-arrow-down-left-exit.tsx` | way out: the arrow is drawn slowly all the way back into the ring until its head is inside, holds a beat, then shoots out through the gap to the corner and stops dead | ✅ done |
+| 438 | `circle-arrow-down-right-exit` | `circle-arrow-down-right-exit.tsx` | way out: circle-arrow-down-left-exit toward the bottom-right corner | ✅ done |
+| 439 | `circle-arrow-left` | `circle-arrow-left.tsx` | through the window: circle-arrow-down going left: out under the left of the rim, the next one in from under the right | ✅ done |
+| 440 | `circle-arrow-right` | `circle-arrow-right.tsx` | through the window: circle-arrow-down going right | ✅ done |
+| 441 | `circle-arrow-up` | `circle-arrow-up.tsx` | through the window: circle-arrow-down going up | ✅ done |
+| 442 | `circle-arrow-up-left-exit` | `circle-arrow-up-left-exit.tsx` | way out: circle-arrow-down-left-exit toward the top-left corner | ✅ done |
+| 443 | `circle-arrow-up-right-exit` | `circle-arrow-up-right-exit.tsx` | way out: circle-arrow-down-left-exit toward the top-right corner | ✅ done |
 
 ## Conventions for an animated icon file
 
