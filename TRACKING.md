@@ -487,7 +487,7 @@ alphabetical order lucide.dev/icons lists them.
 | 425 | `chevrons-to-axis-dashed-vertical` | `chevrons-to-axis-dashed-vertical.tsx` | fold, then unfold: chevrons-to-axis-dashed-horizontal on its side | ✅ done |
 | 426 | `chevrons-to-axis-horizontal` | `chevrons-to-axis-horizontal.tsx` | fold, then unfold: both chevrons wind back, then each swings half a turn in its own place, mirrored and a beat apart, to point away from the axis (the unfold icon); they hold and swing back | ✅ done |
 
-## Batch 24 — up to `circle-check-big` (in progress)
+## Batch 24 — up to `circle-check-big` (353 / 2177; 15 of 20 shipped after four blind rounds. Need human input: `chocolate-bar` (full-height bar drawn as one path: snapping a square off can't heal for the loop, pushing it up out of the wrapper opens a gap and repeats amphora's pop, a bite is apple's), `church` (no bell is drawn, a door swing is a 4u hinge castle already owns, and buildings don't move), `cinema` (pressing the play triangle is the play icon's beat, a screen flicker is generic, and the audience isn't drawn) and `circle` (a spin is invisible, a press squash is jelly with no room to dip, a compass redraw is generic), all dropped at the concept stage; `chevrons-up` dropped after review, because the one-slot march read as a twitch in all four rounds, retimed, as a slower rigid belt and with the new chevron kept clear (its siblings chevrons-down, -left and -right are left as batch 23 shipped them). The icons still waiting on human input from batches 14–23 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
