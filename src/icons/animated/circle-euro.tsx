@@ -10,7 +10,7 @@ export interface CircleEuroIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 // tilting, hangs a beat, and strikes it back into the metal hard and fast; it is squashed flat for an instant by
 // the blow and eases back to its size. The ring is the coin's rim and holds still.
 // The lift is up as well as bigger (with the stroke kept near 2), so it reads as raised, not zoomed; at its top the
-// sign stays clear of the rim. The blow squashes it from the top, so it is pressed down into the coin.
+// sign stays at least 1u clear of the rim. The blow squashes it from the top, so it is pressed down into the coin.
 const css = `
 .la-circle-euro .la-circle-euro__sign { transform-box: view-box; transform-origin: 12px 12px; }
 .la-circle-euro:hover .la-circle-euro__sign, .la-circle-euro.la-on .la-circle-euro__sign { animation: la-circle-euro-strike 1s both; }

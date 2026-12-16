@@ -7,9 +7,10 @@ export interface CircleDashedCheckIconProps extends Omit<SVGProps<SVGSVGElement>
 }
 
 // Done: the dashes of the pending ring stretch forward until they meet and the ring is whole; while it closes the
-// tick's long stroke is pulled back into its corner and the tick presses down, and once the ring is solid it is
+// tick's long stroke is pulled part way back toward its corner (never down to a speck) and the tick presses down,
+// and once the ring is solid it is
 // flicked out fast, kicking up and to the right (circle-check's tick). The ring holds, then breaks back into dashes.
-// The tick's path starts at the long stroke's tip, so a negative dash offset pulls that stroke back into the corner.
+// The tick's path starts at the long stroke's tip, so a negative dash offset pulls that stroke back.
 // The join is drawn by eight stand-in arcs, one per gap, from the end of one dash to the start of the next on the
 // same circle; each starts hidden inside its dash's round cap, so nothing shows until it grows.
 const css = `
@@ -33,7 +34,7 @@ const css = `
 }
 @keyframes la-circle-dashed-check-flick {
   0%, 8% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  30%, 33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6875; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.42; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   45%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-dashed-check .la-circle-dashed-check__fx-gap, .la-circle-dashed-check .la-circle-dashed-check__tick, .la-circle-dashed-check .la-circle-dashed-check__mark { animation: none !important; } }

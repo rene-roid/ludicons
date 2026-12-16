@@ -8,9 +8,10 @@ export interface CircleFadingCheckIconProps extends Omit<SVGProps<SVGSVGElement>
 
 // Loaded, then done (shared by the circle-fadings): the progress ring winds back a little, then whirls a full turn
 // the way its fading tail trails (anticlockwise) and slows to a stop. While it slows the tick's long stroke is
-// pulled back into its corner and the tick presses down; once the ring has stopped it is flicked out fast,
+// pulled part way back toward its corner (never down to a speck) and the tick presses down; once the ring has
+// stopped it is flicked out fast,
 // kicking up and to the right (circle-check's tick), and eases back.
-// The tick's path starts at the long stroke's tip, so a negative dash offset pulls that stroke back into the corner.
+// The tick's path starts at the long stroke's tip, so a negative dash offset pulls that stroke back.
 // Every piece of the ring lies on the circle of radius 10 round (12, 12), so the turn never leaves the frame.
 const css = `
 .la-circle-fading-check .la-circle-fading-check__ring { transform-box: view-box; transform-origin: 12px 12px; }
@@ -32,7 +33,7 @@ const css = `
 }
 @keyframes la-circle-fading-check-flick {
   0%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  56%, 60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6875; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56%, 60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.42; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   70%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-fading-check .la-circle-fading-check__ring, .la-circle-fading-check .la-circle-fading-check__tick, .la-circle-fading-check .la-circle-fading-check__mark { animation: none !important; } }

@@ -6,7 +6,7 @@ export interface CircleChevronDownIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Toggled (shared by the circle-chevrons), like an accordion button: the panel opens: the chevron winds back a little the other way, swings
+// Toggled (shared by circle-chevron-down and -up), like an accordion button: the panel opens: the chevron winds back a little the other way, swings
 // half a turn about the ring's centre to point up (so the button becomes circle-chevron-up), holds while the
 // panel is open, and swings back. The ring is the button and holds still.
 // The chevron's box is centred on (12, 12), so the half turn lands exactly in its own place.

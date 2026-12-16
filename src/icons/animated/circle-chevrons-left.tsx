@@ -9,23 +9,23 @@ export interface CircleChevronsLeftIconProps extends Omit<SVGProps<SVGSVGElement
 // Skip ahead (shared by the circle-chevrons): the back chevron winds back, then rushes left into the front one,
 // stretching as it goes, and stops dead against it; the blow knocks the front chevron on ahead, the
 // back one springs straight off (a held contact reads as one thick chevron), and both ease back into step.
-// At contact their arms are about .7u apart, so the pair never blurs into one thick chevron. The
-// front one stops half a unit short of the ring.
+// At contact their arms are about .9u apart, so the pair never blurs into one thick chevron. The
+// front one stops about 1.4u short of the ring, so it never runs into it.
 const css = `
 .la-circle-chevrons-left .la-circle-chevrons-left__rear { transform-box: view-box; transform-origin: 13px 12px; }
 .la-circle-chevrons-left:hover .la-circle-chevrons-left__rear, .la-circle-chevrons-left.la-on .la-circle-chevrons-left__rear { animation: la-circle-chevrons-left-ram 1s both; }
 .la-circle-chevrons-left:hover .la-circle-chevrons-left__lead, .la-circle-chevrons-left.la-on .la-circle-chevrons-left__lead { animation: la-circle-chevrons-left-knock 1s both; }
 @keyframes la-circle-chevrons-left-ram {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  24% { transform: translateX(1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  33% { transform: translateX(-1.7px) scale(1.08, 0.96); animation-timing-function: linear; }
-  35.5% { transform: translateX(-2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: translateX(-1.2px); animation-timing-function: ease-in-out; }
+  24% { transform: translateX(2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  33% { transform: translateX(-1.5px) scale(1.08, 0.96); animation-timing-function: linear; }
+  35.5% { transform: translateX(-1.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45% { transform: translateX(-1px); animation-timing-function: ease-in-out; }
   84%, 100% { transform: none; }
 }
 @keyframes la-circle-chevrons-left-knock {
   0%, 35.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 54% { transform: translateX(-2.4px); animation-timing-function: ease-in-out; }
+  48%, 54% { transform: translateX(-1.6px); animation-timing-function: ease-in-out; }
   88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-chevrons-left .la-circle-chevrons-left__rear, .la-circle-chevrons-left .la-circle-chevrons-left__lead { animation: none !important; } }

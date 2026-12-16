@@ -6,18 +6,19 @@ export interface CircleChevronLeftIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Toggled (shared by the circle-chevrons), like the round button on a sidebar's edge: the panel collapses: the chevron winds back a little the other way, swings
-// half a turn about the ring's centre to point right (so the button becomes circle-chevron-right), holds while the
-// panel is open, and swings back. The ring is the button and holds still.
-// The chevron's box is centred on (12, 12), so the half turn lands exactly in its own place.
+// Previous (shared by circle-chevron-left and -right): like a back button being pressed, the chevron is drawn back
+// the other way, then dashes hard left the way it points, stretching a little as it goes; it stops dead with a slight
+// squash 2u short of the ring, holds a beat, and eases back home a little quicker than it went (chevron-left's back dash).
+// The chevron scales about its own tip, so the stretch and squash stay on its line of travel.
 const css = `
-.la-circle-chevron-left .la-circle-chevron-left__v { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-chevron-left:hover .la-circle-chevron-left__v, .la-circle-chevron-left.la-on .la-circle-chevron-left__v { animation: la-circle-chevron-left-toggle 1s both; }
-@keyframes la-circle-chevron-left-toggle {
+.la-circle-chevron-left .la-circle-chevron-left__v { transform-box: view-box; transform-origin: 10px 12px; }
+.la-circle-chevron-left:hover .la-circle-chevron-left__v, .la-circle-chevron-left.la-on .la-circle-chevron-left__v { animation: la-circle-chevron-left-dash 1s both; }
+@keyframes la-circle-chevron-left-dash {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  38%, 58% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  86%, 100% { transform: none; }
+  24% { transform: translateX(2px) scale(.94, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34% { transform: translateX(-3.2px) scale(1.1, .96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 48% { transform: translateX(-4px) scale(.92, 1.04); animation-timing-function: ease-in-out; }
+  76%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-chevron-left .la-circle-chevron-left__v { animation: none !important; } }
 `

@@ -512,22 +512,22 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 447 | `circle-chevron-down` | `circle-chevron-down.tsx` | toggled: like an accordion button, the chevron winds back a little, swings half a turn about the centre to point up (the button becomes circle-chevron-up), holds while the panel is open and swings back; the ring holds still | ✅ done |
-| 448 | `circle-chevron-left` | `circle-chevron-left.tsx` | toggled: circle-chevron-down pointing left, like the round collapse button on a sidebar edge: it swings round to point right, holds and swings back | ✅ done |
-| 449 | `circle-chevron-right` | `circle-chevron-right.tsx` | toggled: circle-chevron-down pointing right: it swings round to point left, holds and swings back | ✅ done |
+| 448 | `circle-chevron-left` | `circle-chevron-left.tsx` | previous: like a back button being pressed, the chevron is drawn back to the right, dashes hard 4u left the way it points, stretching, stops dead with a slight squash 2u short of the ring, holds a beat and eases home (chevron-left's back dash) | ✅ done |
+| 449 | `circle-chevron-right` | `circle-chevron-right.tsx` | next: circle-chevron-left going right | ✅ done |
 | 450 | `circle-chevron-up` | `circle-chevron-up.tsx` | toggled: circle-chevron-down the other way up: it swings round to point down, holds and swings back | ✅ done |
-| 451 | `circle-chevrons-down` | `circle-chevrons-down.tsx` | skip ahead: the back chevron winds back, rushes down into the front one, stretching, and stops dead just short of touching it; the blow knocks the front chevron on ahead, the back one springs off and both ease back into step | ✅ done |
+| 451 | `circle-chevrons-down` | `circle-chevrons-down.tsx` | skip ahead: the back chevron winds back 2u, rushes down into the front one, stretching, and stops dead just short of touching it; the blow knocks the front chevron on ahead, well clear of the ring, the back one springs off and both ease back into step | ✅ done |
 | 452 | `circle-chevrons-left` | `circle-chevrons-left.tsx` | skip ahead: circle-chevrons-down going left | ✅ done |
 | 453 | `circle-chevrons-right` | `circle-chevrons-right.tsx` | skip ahead: circle-chevrons-down going right | ✅ done |
 | 454 | `circle-chevrons-up` | `circle-chevrons-up.tsx` | skip ahead: circle-chevrons-down going up | ✅ done |
 | 455 | `circle-dashed` | `circle-dashed.tsx` | made real: like book-dashed, each dash of the placeholder ring stretches forward until it meets the next and the outline closes into a solid circle; it holds a beat, then shrinks back into dashes | ✅ done |
-| 456 | `circle-dashed-check` | `circle-dashed-check.tsx` | done: the pending ring closes into a solid one like circle-dashed while the tick is pulled back into its corner and pressed down; once the ring is whole the tick is flicked out, kicking up, then the ring breaks back into dashes | ✅ done |
+| 456 | `circle-dashed-check` | `circle-dashed-check.tsx` | done: the pending ring closes into a solid one like circle-dashed while the tick is pulled part way back toward its corner and pressed down; once the ring is whole the tick is flicked out, kicking up, then the ring breaks back into dashes | ✅ done |
 | 458 | `circle-dollar-sign` | `circle-dollar-sign.tsx` | struck: the die presses on the dollar sign, lifts it up off the coin, tilting, hangs a beat and strikes it back into the metal hard; it is squashed flat for an instant and eases back; the rim holds still | ✅ done |
 | 460 | `circle-dot-dashed` | `circle-dot-dashed.tsx` | made real: circle-dashed round the dot: the draft ring closes into a solid ring round it, holds and shrinks back into dashes; the dot holds still | ✅ done |
 | 461 | `circle-ellipsis` | `circle-ellipsis.tsx` | typing: the three dots hop up one after another from the left in a wave, twice, like a chat typing indicator, and settle back on their line; the ring holds still | ✅ done |
 | 463 | `circle-euro` | `circle-euro.tsx` | struck: circle-dollar-sign with the euro sign | ✅ done |
 | 464 | `circle-exclamation-point` | `circle-exclamation-point.tsx` | alert: the exclamation mark crouches, leaps up stretched to get your attention, hangs, and slams back down with a squash that knocks its dot down a hop; the ring holds still | ✅ done |
-| 465 | `circle-fading-arrow-up` | `circle-fading-arrow-up.tsx` | loaded, then up: the progress ring winds back and whirls a full turn the way its fading tail trails, slowing to a stop, while the arrow is pulled down; once it stops the arrow shoots up, stretching, holds a beat a unit clear of the ring and eases back | ✅ done |
-| 466 | `circle-fading-check` | `circle-fading-check.tsx` | loaded, then done: the progress ring whirls a full turn like circle-fading-arrow-up while the tick is pulled back into its corner; once it stops the tick is flicked out, kicking up, and eases back | ✅ done |
+| 465 | `circle-fading-arrow-up` | `circle-fading-arrow-up.tsx` | loaded, then up: the progress ring winds back and whirls a full turn the way its fading tail trails, slowing to a stop, while the arrow is pulled down; once it stops the arrow shoots up, stretching, holds a beat 2u clear of the ring and eases back | ✅ done |
+| 466 | `circle-fading-check` | `circle-fading-check.tsx` | loaded, then done: the progress ring whirls a full turn like circle-fading-arrow-up while the tick is pulled part way back toward its corner; once it stops the tick is flicked out, kicking up, and eases back | ✅ done |
 
 ## Conventions for an animated icon file
 

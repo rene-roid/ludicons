@@ -8,7 +8,7 @@ export interface CircleFadingArrowUpIconProps extends Omit<SVGProps<SVGSVGElemen
 
 // Loaded, then up: circle-fading-check's spin: the progress ring winds back, whirls a full turn the way its fading
 // tail trails and slows to a stop. While it slows the arrow is pulled down, loading up; once the ring has stopped
-// it shoots up, stretching, stops a unit clear of the ring, holds a beat and eases back down into place.
+// it shoots up, stretching, stops 2u clear of the ring, holds a beat and eases back down into place.
 // Every piece of the ring lies on the circle of radius 10 round (12, 12), so the turn never leaves the frame.
 const css = `
 .la-circle-fading-arrow-up .la-circle-fading-arrow-up__ring { transform-box: view-box; transform-origin: 12px 12px; }
@@ -24,8 +24,8 @@ const css = `
 @keyframes la-circle-fading-arrow-up-launch {
   0%, 30% { transform: none; animation-timing-function: ease-in-out; }
   58%, 60% { transform: translateY(1.6px) scaleY(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66% { transform: translateY(-3px) scaleY(1.05); animation-timing-function: ease-out; }
-  72% { transform: translateY(-3.1px); animation-timing-function: ease-in-out; }
+  66% { transform: translateY(-1.8px) scaleY(1.05); animation-timing-function: ease-out; }
+  72% { transform: translateY(-1.9px); animation-timing-function: ease-in-out; }
   95%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-fading-arrow-up .la-circle-fading-arrow-up__ring, .la-circle-fading-arrow-up .la-circle-fading-arrow-up__arrow { animation: none !important; } }
