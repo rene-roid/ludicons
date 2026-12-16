@@ -507,6 +507,15 @@ alphabetical order lucide.dev/icons lists them.
 | 445 | `circle-check` | `circle-check.tsx` | ticked with a flick: check's motion inside its ring: the long stroke is pulled back into the corner while the tick presses down, then it is flicked out fast and the tick kicks up and to the right; the ring holds still | ✅ done |
 | 446 | `circle-check-big` | `circle-check-big.tsx` | ticked with a flick: like circle-check, with the big tick's long stroke flicked back out through the gap in the ring | ✅ done |
 
+## Batch 25 — up to `circle-fading-check` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 447 | `circle-chevron-down` | `circle-chevron-down.tsx` | toggled: like an accordion button, the chevron winds back a little, swings half a turn about the centre to point up (the button becomes circle-chevron-up), holds while the panel is open and swings back; the ring holds still | ✅ done |
+| 448 | `circle-chevron-left` | `circle-chevron-left.tsx` | toggled: circle-chevron-down pointing left, like the round collapse button on a sidebar edge: it swings round to point right, holds and swings back | ✅ done |
+| 449 | `circle-chevron-right` | `circle-chevron-right.tsx` | toggled: circle-chevron-down pointing right: it swings round to point left, holds and swings back | ✅ done |
+| 450 | `circle-chevron-up` | `circle-chevron-up.tsx` | toggled: circle-chevron-down the other way up: it swings round to point down, holds and swings back | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
