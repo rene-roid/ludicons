@@ -507,7 +507,7 @@ alphabetical order lucide.dev/icons lists them.
 | 445 | `circle-check` | `circle-check.tsx` | ticked with a flick: check's motion inside its ring: the long stroke is pulled back into the corner while the tick presses down, then it is flicked out fast and the tick kicks up and to the right; the ring holds still | ✅ done |
 | 446 | `circle-check-big` | `circle-check-big.tsx` | ticked with a flick: like circle-check, with the big tick's long stroke flicked back out through the gap in the ring | ✅ done |
 
-## Batch 25 — up to `circle-fading-check` (in progress)
+## Batch 25 — up to `circle-fading-check` (370 / 2177; 17 of 20 shipped after four blind rounds. Need human input, all dropped at the concept stage: `circle-dot` (a record or radio dot: a spin is invisible with the dot centred in a round ring, a select is a 4px dot popping, a record-light swell becomes an inner ring merging with the outline); `circle-divide` (the bar can only stretch or be redrawn and the 2px dots be shoved up and down, which reads as flicker; a bar stretched to the ring reads as θ); `circle-equal` (= has no action: sliding the bars apart is a generic slide, changing their lengths and levelling them reads as "the lines change length", tilting them into a wedge means nothing). The icons still waiting on human input from batches 14–24 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
