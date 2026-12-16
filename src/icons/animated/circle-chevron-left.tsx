@@ -18,7 +18,7 @@ const css = `
   24% { transform: translateX(2px) scale(.94, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   34% { transform: translateX(-3.2px) scale(1.1, .96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   40%, 48% { transform: translateX(-4px) scale(.92, 1.04); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+  70%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-chevron-left .la-circle-chevron-left__v { animation: none !important; } }
 `
