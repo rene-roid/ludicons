@@ -523,6 +523,7 @@ alphabetical order lucide.dev/icons lists them.
 | 456 | `circle-dashed-check` | `circle-dashed-check.tsx` | done: the pending ring closes into a solid one like circle-dashed while the tick is pulled back into its corner and pressed down; once the ring is whole the tick is flicked out, kicking up, then the ring breaks back into dashes | ✅ done |
 | 460 | `circle-dot-dashed` | `circle-dot-dashed.tsx` | made real: circle-dashed round the dot: the draft ring closes into a solid ring round it, holds and shrinks back into dashes; the dot holds still | ✅ done |
 | 461 | `circle-ellipsis` | `circle-ellipsis.tsx` | typing: the three dots hop up one after another from the left in a wave, twice, like a chat typing indicator, and settle back on their line; the ring holds still | ✅ done |
+| 464 | `circle-exclamation-point` | `circle-exclamation-point.tsx` | alert: the exclamation mark crouches, leaps up stretched to get your attention, hangs, and slams back down with a squash that knocks its dot down a hop; the ring holds still | ✅ done |
 
 ## Conventions for an animated icon file
 
