@@ -1,0 +1,57 @@
+import type { SVGProps } from 'react'
+
+export interface CircleChevronsUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  size?: number
+  /** Force the animation to play (e.g. while a parent card is hovered). Hovering the icon itself always works. */
+  animate?: boolean
+}
+
+// Skip ahead (shared by the circle-chevrons): the back chevron winds back, then rushes up into the front one,
+// stretching as it goes, and stops dead against it; the blow knocks the front chevron on ahead, the
+// back one springs straight off (a held contact reads as one thick chevron), and both ease back into step.
+// At contact their arms are about .7u apart, so the pair never blurs into one thick chevron. The
+// front one stops half a unit short of the ring.
+const css = `
+.la-circle-chevrons-up .la-circle-chevrons-up__rear { transform-box: view-box; transform-origin: 12px 13px; }
+.la-circle-chevrons-up:hover .la-circle-chevrons-up__rear, .la-circle-chevrons-up.la-on .la-circle-chevrons-up__rear { animation: la-circle-chevrons-up-ram 1s both; }
+.la-circle-chevrons-up:hover .la-circle-chevrons-up__lead, .la-circle-chevrons-up.la-on .la-circle-chevrons-up__lead { animation: la-circle-chevrons-up-knock 1s both; }
+@keyframes la-circle-chevrons-up-ram {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  24% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  33% { transform: translateY(-1.7px) scale(0.96, 1.08); animation-timing-function: linear; }
+  35.5% { transform: translateY(-2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45% { transform: translateY(-1.2px); animation-timing-function: ease-in-out; }
+  84%, 100% { transform: none; }
+}
+@keyframes la-circle-chevrons-up-knock {
+  0%, 35.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 54% { transform: translateY(-2.4px); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-chevrons-up .la-circle-chevrons-up__rear, .la-circle-chevrons-up .la-circle-chevrons-up__lead { animation: none !important; } }
+`
+
+export function CircleChevronsUpIcon({ size = 24, animate, className, ...props }: CircleChevronsUpIconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`la-circle-chevrons-up${animate ? ' la-on' : ''}${className ? ` ${className}` : ''}`}
+      {...props}
+    >
+      <style>{css}</style>
+      <path className="la-circle-chevrons-up__lead" d="m15 10-3-3-3 3" />
+      <path className="la-circle-chevrons-up__rear" d="m15 16-3-3-3 3" />
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+  )
+}
+
+export default CircleChevronsUpIcon

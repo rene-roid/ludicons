@@ -515,6 +515,10 @@ alphabetical order lucide.dev/icons lists them.
 | 448 | `circle-chevron-left` | `circle-chevron-left.tsx` | toggled: circle-chevron-down pointing left, like the round collapse button on a sidebar edge: it swings round to point right, holds and swings back | ✅ done |
 | 449 | `circle-chevron-right` | `circle-chevron-right.tsx` | toggled: circle-chevron-down pointing right: it swings round to point left, holds and swings back | ✅ done |
 | 450 | `circle-chevron-up` | `circle-chevron-up.tsx` | toggled: circle-chevron-down the other way up: it swings round to point down, holds and swings back | ✅ done |
+| 451 | `circle-chevrons-down` | `circle-chevrons-down.tsx` | skip ahead: the back chevron winds back, rushes down into the front one, stretching, and stops dead just short of touching it; the blow knocks the front chevron on ahead, the back one springs off and both ease back into step | ✅ done |
+| 452 | `circle-chevrons-left` | `circle-chevrons-left.tsx` | skip ahead: circle-chevrons-down going left | ✅ done |
+| 453 | `circle-chevrons-right` | `circle-chevrons-right.tsx` | skip ahead: circle-chevrons-down going right | ✅ done |
+| 454 | `circle-chevrons-up` | `circle-chevrons-up.tsx` | skip ahead: circle-chevrons-down going up | ✅ done |
 
 ## Conventions for an animated icon file
 
