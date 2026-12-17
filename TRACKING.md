@@ -536,6 +536,23 @@ alphabetical order lucide.dev/icons lists them.
 | 467 | `circle-fading-play` | `circle-fading-play.tsx` | loaded, then play: the progress ring whirls a full turn like circle-fading-check while the play triangle is cocked back to the left; once it stops the triangle kicks forward to the right, stretching, holds a beat about 2u clear of the ring and eases back | ✅ done |
 | 468 | `circle-fading-plus` | `circle-fading-plus.tsx` | loaded, then added: the progress ring whirls a full turn while both bars of the plus are drawn in toward the middle to stubs; once it stops they shoot back out to full length, the across bar a beat before the upright one | ✅ done |
 | 469 | `circle-gauge` | `circle-gauge.tsx` | revved: the needle sinks back anticlockwise round the dial to zero at the lower left, rests a beat, then the throttle is floored and it sweeps clockwise all the way round, past its reading into the open top of the dial, shivers against the stop and eases back; its tip slips under the rim wherever the dial is closed | ✅ done |
+| 470 | `circle-letter-a` | `circle-letter-a.tsx` | tapped: like an answer button being picked, the letter is pushed in, and as it comes back up a flood of ink spreads out from it and fills the button solid to the rim, the letter left showing through in reverse; it holds, selected, then the ink washes out from the middle into the rim | ✅ done |
+| 471 | `circle-letter-b` | `circle-letter-b.tsx` | tapped: circle-letter-a's tap with the B | ✅ done |
+| 472 | `circle-letter-c` | `circle-letter-c.tsx` | tapped: circle-letter-a's tap with the C | ✅ done |
+| 473 | `circle-letter-d` | `circle-letter-d.tsx` | tapped: circle-letter-a's tap with the D | ✅ done |
+| 474 | `circle-letter-e` | `circle-letter-e.tsx` | tapped: circle-letter-a's tap with the E | ✅ done |
+| 475 | `circle-letter-f` | `circle-letter-f.tsx` | tapped: circle-letter-a's tap with the F | ✅ done |
+| 476 | `circle-letter-g` | `circle-letter-g.tsx` | tapped: circle-letter-a's tap with the G | ✅ done |
+| 477 | `circle-letter-h` | `circle-letter-h.tsx` | tapped: circle-letter-a's tap with the H | ✅ done |
+| 478 | `circle-letter-i` | `circle-letter-i.tsx` | tapped: circle-letter-a's tap with the I | ✅ done |
+| 479 | `circle-letter-j` | `circle-letter-j.tsx` | tapped: circle-letter-a's tap with the J | ✅ done |
+| 480 | `circle-letter-k` | `circle-letter-k.tsx` | tapped: circle-letter-a's tap with the K | ✅ done |
+| 481 | `circle-letter-l` | `circle-letter-l.tsx` | tapped: circle-letter-a's tap with the L | ✅ done |
+| 482 | `circle-letter-m` | `circle-letter-m.tsx` | tapped: circle-letter-a's tap with the M | ✅ done |
+| 483 | `circle-letter-n` | `circle-letter-n.tsx` | tapped: circle-letter-a's tap with the N | ✅ done |
+| 484 | `circle-letter-o` | `circle-letter-o.tsx` | tapped: circle-letter-a's tap with the O | ✅ done |
+| 485 | `circle-letter-p` | `circle-letter-p.tsx` | tapped: circle-letter-a's tap with the P | ✅ done |
+| 486 | `circle-letter-p-off` | `circle-letter-p-off.tsx` | tapped, but off: the slash pulls back up into its corner and the ring and the P heal whole; the P is tapped and the ink starts to flood out, but the slash strikes back down through it and the flood stops dead, cut by the slash, hangs a beat and drains back into the middle | ✅ done |
 
 ## Conventions for an animated icon file
 
