@@ -12,7 +12,8 @@ export interface CircleLetterPOffIconProps extends Omit<SVGProps<SVGSVGElement>,
 // drains out into the rim.
 // The slash retracts and redraws linearly from its top end, so each __fx patch is switched with steps() at the moment
 // the slash's end passes its cut. The ink disc is masked by the P and by a band round the slash, and the P by the
-// disc, as in circle-letter-p.
+// disc, as in circle-letter-p. The band is the slash's own gap: from 1u above the slash to the line 4u below it,
+// where the ring and the P are cut, so the ink's cut ends line up with the ring's.
 const css = `
 .la-circle-letter-p-off .la-circle-letter-p-off__press { transform-box: fill-box; transform-origin: center; }
 .la-circle-letter-p-off .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off .la-circle-letter-p-off__flood, .la-circle-letter-p-off .la-circle-letter-p-off__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
@@ -52,19 +53,19 @@ const css = `
 }
 @keyframes la-circle-letter-p-off-flood {
   0%, 32.9% { transform: scale(0); animation-timing-function: linear; }
-  33% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  33% { transform: scale(.66); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
   51.2%, 79.3% { transform: none; }
   79.4%, 100% { transform: scale(0); }
 }
 @keyframes la-circle-letter-p-off-ink {
   0%, 32.9% { transform: scale(0); opacity: 1; animation-timing-function: linear; }
-  33% { transform: scale(.72); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  33% { transform: scale(.66); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
   51.2%, 79.3% { transform: none; opacity: 1; }
   79.4%, 100% { transform: scale(0); opacity: 0; }
 }
 @keyframes la-circle-letter-p-off-hole {
   0%, 63.41% { transform: scale(0); animation-timing-function: linear; }
-  63.5% { transform: scale(.85); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  63.5% { transform: scale(.78); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
   79.3% { transform: none; }
   79.4%, 100% { transform: scale(0); }
 }
@@ -99,17 +100,19 @@ export function CircleLetterPOffIcon({ size = 24, animate, className, ...props }
             <path d="M9 14.657V16" />
             <path className="la-circle-letter-p-off__fx-heal-p" d="M9 12h3M9 9v5.657" />
           </g>
-          <path className="la-circle-letter-p-off__slash" pathLength={1} stroke="black" strokeWidth={4} d="M22 22 2 2" />
-          <circle className="la-circle-letter-p-off__hole" cx="12" cy="12" r="9.6" fill="black" stroke="none" />
+          <g transform="translate(-.707 .707)">
+            <path className="la-circle-letter-p-off__slash" pathLength={1} stroke="black" strokeWidth={6} d="M22 22 2 2" />
+          </g>
+          <circle className="la-circle-letter-p-off__hole" cx="12" cy="12" r="10.5" fill="black" stroke="none" />
         </mask>
         {/* the P: everywhere but the ink, unless the hole has opened there */}
         <mask id={letterId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" stroke="none" />
-          <circle className="la-circle-letter-p-off__flood" cx="12" cy="12" r="9.6" fill="black" stroke="none" />
-          <circle className="la-circle-letter-p-off__hole" cx="12" cy="12" r="9.6" fill="white" stroke="none" />
+          <circle className="la-circle-letter-p-off__flood" cx="12" cy="12" r="10.5" fill="black" stroke="none" />
+          <circle className="la-circle-letter-p-off__hole" cx="12" cy="12" r="10.5" fill="white" stroke="none" />
         </mask>
       </defs>
-      <circle className="la-circle-letter-p-off__fx-flood" cx="12" cy="12" r="9.6" fill="currentColor" stroke="none" mask={`url(#${inkId})`} />
+      <circle className="la-circle-letter-p-off__fx-flood" cx="12" cy="12" r="10.5" fill="currentColor" stroke="none" mask={`url(#${inkId})`} />
       <g mask={`url(#${letterId})`}>
         <g className="la-circle-letter-p-off__press">
           <path d="M12 12h1a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V9" />

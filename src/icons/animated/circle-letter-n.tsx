@@ -13,31 +13,31 @@ const css = `
 .la-circle-letter-n .la-circle-letter-n__press { transform-box: fill-box; transform-origin: center; }
 .la-circle-letter-n .la-circle-letter-n__fx-flood, .la-circle-letter-n .la-circle-letter-n__flood, .la-circle-letter-n .la-circle-letter-n__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
 .la-circle-letter-n .la-circle-letter-n__fx-flood { opacity: 0; }
-.la-circle-letter-n:hover .la-circle-letter-n__press, .la-circle-letter-n.la-on .la-circle-letter-n__press { animation: la-circle-letter-n-press 1.1s both; }
-.la-circle-letter-n:hover .la-circle-letter-n__fx-flood, .la-circle-letter-n.la-on .la-circle-letter-n__fx-flood { animation: la-circle-letter-n-ink 1.1s both; }
-.la-circle-letter-n:hover .la-circle-letter-n__flood, .la-circle-letter-n.la-on .la-circle-letter-n__flood { animation: la-circle-letter-n-flood 1.1s both; }
-.la-circle-letter-n:hover .la-circle-letter-n__hole, .la-circle-letter-n.la-on .la-circle-letter-n__hole { animation: la-circle-letter-n-hole 1.1s both; }
+.la-circle-letter-n:hover .la-circle-letter-n__press, .la-circle-letter-n.la-on .la-circle-letter-n__press { animation: la-circle-letter-n-press 1s both; }
+.la-circle-letter-n:hover .la-circle-letter-n__fx-flood, .la-circle-letter-n.la-on .la-circle-letter-n__fx-flood { animation: la-circle-letter-n-ink 1s both; }
+.la-circle-letter-n:hover .la-circle-letter-n__flood, .la-circle-letter-n.la-on .la-circle-letter-n__flood { animation: la-circle-letter-n-flood 1s both; }
+.la-circle-letter-n:hover .la-circle-letter-n__hole, .la-circle-letter-n.la-on .la-circle-letter-n__hole { animation: la-circle-letter-n-hole 1s both; }
 @keyframes la-circle-letter-n-press {
   0% { transform: none; animation-timing-function: ease-in; }
-  9% { transform: translateY(.6px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10% { transform: translateY(.6px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   32%, 100% { transform: none; }
 }
 @keyframes la-circle-letter-n-flood {
-  0%, 8.9% { transform: scale(0); animation-timing-function: linear; }
-  9% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  34%, 96% { transform: none; }
+  0%, 9.9% { transform: scale(0); animation-timing-function: linear; }
+  10% { transform: scale(.66); animation-timing-function: cubic-bezier(.1, .8, .25, 1); }
+  30%, 96% { transform: none; }
   96.1%, 100% { transform: scale(0); }
 }
 @keyframes la-circle-letter-n-ink {
-  0%, 8.9% { transform: scale(0); opacity: 1; animation-timing-function: linear; }
-  9% { transform: scale(.72); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  34%, 96% { transform: none; opacity: 1; }
+  0%, 9.9% { transform: scale(0); opacity: 1; animation-timing-function: linear; }
+  10% { transform: scale(.66); opacity: 1; animation-timing-function: cubic-bezier(.1, .8, .25, 1); }
+  30%, 96% { transform: none; opacity: 1; }
   96.1%, 100% { transform: scale(0); opacity: 0; }
 }
 @keyframes la-circle-letter-n-hole {
-  0%, 62% { transform: scale(0); animation-timing-function: linear; }
-  62.1% { transform: scale(.85); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
-  90%, 96% { transform: none; }
+  0%, 55% { transform: scale(0); animation-timing-function: linear; }
+  55.1% { transform: scale(.78); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  88%, 96% { transform: none; }
   96.1%, 100% { transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-letter-n .la-circle-letter-n__press, .la-circle-letter-n .la-circle-letter-n__fx-flood, .la-circle-letter-n .la-circle-letter-n__flood, .la-circle-letter-n .la-circle-letter-n__hole { animation: none !important; } }
@@ -69,16 +69,16 @@ export function CircleLetterNIcon({ size = 24, animate, className, ...props }: C
           <g className="la-circle-letter-n__press" stroke="black">
             <path d="M9 16V8.576a.496.496 0 0 1 .937-.243l4.126 7.43A.496.496 0 0 0 15 15.52V8" />
           </g>
-          <circle className="la-circle-letter-n__hole" cx="12" cy="12" r="9.6" fill="black" stroke="none" />
+          <circle className="la-circle-letter-n__hole" cx="12" cy="12" r="10.5" fill="black" stroke="none" />
         </mask>
         {/* the letter: everywhere but the ink, unless the hole has opened there */}
         <mask id={letterId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" stroke="none" />
-          <circle className="la-circle-letter-n__flood" cx="12" cy="12" r="9.6" fill="black" stroke="none" />
-          <circle className="la-circle-letter-n__hole" cx="12" cy="12" r="9.6" fill="white" stroke="none" />
+          <circle className="la-circle-letter-n__flood" cx="12" cy="12" r="10.5" fill="black" stroke="none" />
+          <circle className="la-circle-letter-n__hole" cx="12" cy="12" r="10.5" fill="white" stroke="none" />
         </mask>
       </defs>
-      <circle className="la-circle-letter-n__fx-flood" cx="12" cy="12" r="9.6" fill="currentColor" stroke="none" mask={`url(#${inkId})`} />
+      <circle className="la-circle-letter-n__fx-flood" cx="12" cy="12" r="10.5" fill="currentColor" stroke="none" mask={`url(#${inkId})`} />
       <g mask={`url(#${letterId})`}>
         <g className="la-circle-letter-n__press">
           <path d="M9 16V8.576a.496.496 0 0 1 .937-.243l4.126 7.43A.496.496 0 0 0 15 15.52V8" />
