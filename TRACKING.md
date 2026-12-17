@@ -533,10 +533,10 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 467 | `circle-fading-play` | `circle-fading-play.tsx` | loaded, then play: the progress ring whirls a full turn like circle-fading-check while the play triangle is cocked back to the left; once it stops the triangle kicks forward to the right, stretching, holds a beat about 2u clear of the ring and eases back | ✅ done |
-| 468 | `circle-fading-plus` | `circle-fading-plus.tsx` | loaded, then added: the progress ring whirls a full turn while both bars of the plus are drawn in toward the middle to stubs; once it stops they shoot back out to full length, the across bar a beat before the upright one | ✅ done |
-| 469 | `circle-gauge` | `circle-gauge.tsx` | revved: the needle sinks back anticlockwise round the dial to zero at the lower left, rests a beat, then the throttle is floored and it sweeps clockwise all the way round, past its reading into the open top of the dial, shivers against the stop and eases back; its tip slips under the rim wherever the dial is closed | ✅ done |
-| 470 | `circle-letter-a` | `circle-letter-a.tsx` | tapped: like an answer button being picked, the letter is pushed in, and as it comes back up a flood of ink spreads out from it and fills the button solid to the rim, the letter left showing through in reverse; it holds, selected, then the ink washes out from the middle into the rim | ✅ done |
+| 467 | `circle-fading-play` | `circle-fading-play.tsx` | loaded, then play: the progress ring whirls a full turn like circle-fading-check while the play triangle is cocked 2u back to the left; once it stops the triangle kicks over 4u forward to the right, stretching, holds a beat 1.5u clear of the ring and eases back | ✅ done |
+| 468 | `circle-fading-plus` | `circle-fading-plus.tsx` | loaded, then added: the progress ring whirls a full turn while both bars of the plus are drawn in toward the middle to stubs; once it stops they shoot back out to full length together | ✅ done |
+| 469 | `circle-gauge` | `circle-gauge.tsx` | revved: the needle sinks back anticlockwise round the dial to zero at the lower left, rests a beat, then the throttle is floored and it sweeps clockwise all the way round, past its reading into the open top of the dial, shivers against the stop in three shrinking kicks and eases back; its tip slips under the rim wherever the dial is closed | ✅ done |
+| 470 | `circle-letter-a` | `circle-letter-a.tsx` | tapped: like an answer button being picked, the letter is pushed in, and as it bottoms out the button inverts, the letter showing through in reverse, and the ink spreads out to fill it solid to the rim; it holds, selected, then lets go: the letter turns back at once and the ink drains out into the rim | ✅ done |
 | 471 | `circle-letter-b` | `circle-letter-b.tsx` | tapped: circle-letter-a's tap with the B | ✅ done |
 | 472 | `circle-letter-c` | `circle-letter-c.tsx` | tapped: circle-letter-a's tap with the C | ✅ done |
 | 473 | `circle-letter-d` | `circle-letter-d.tsx` | tapped: circle-letter-a's tap with the D | ✅ done |
@@ -552,7 +552,7 @@ alphabetical order lucide.dev/icons lists them.
 | 483 | `circle-letter-n` | `circle-letter-n.tsx` | tapped: circle-letter-a's tap with the N | ✅ done |
 | 484 | `circle-letter-o` | `circle-letter-o.tsx` | tapped: circle-letter-a's tap with the O | ✅ done |
 | 485 | `circle-letter-p` | `circle-letter-p.tsx` | tapped: circle-letter-a's tap with the P | ✅ done |
-| 486 | `circle-letter-p-off` | `circle-letter-p-off.tsx` | tapped, but off: the slash pulls back up into its corner and the ring and the P heal whole; the P is tapped and the ink starts to flood out, but the slash strikes back down through it and the flood stops dead, cut by the slash, hangs a beat and drains back into the middle | ✅ done |
+| 486 | `circle-letter-p-off` | `circle-letter-p-off.tsx` | tapped, but off: the slash pulls back up into its corner and the ring and the P heal whole; the P is tapped and the button inverts and floods with ink, but the slash strikes back down through it as the ink reaches the rim, and the ink is gone the instant the slash cuts the P | ✅ done |
 
 ## Conventions for an animated icon file
 

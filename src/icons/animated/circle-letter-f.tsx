@@ -6,9 +6,9 @@ export interface CircleLetterFIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Tapped: circle-letter-a's tap with the F: the letter is pushed in, and as it comes back up a flood of ink
-// spreads out from it and fills the button solid, the F left showing through in reverse; it holds, selected, then
-// the ink washes out from the middle into the rim.
+// Tapped: circle-letter-a's tap with the F: the letter is pushed in, and as it bottoms out the button
+// inverts, the F showing through in reverse, and the ink spreads to the rim; it holds, selected, then lets go: the
+// F turns back at once and the ink drains out into the rim.
 const css = `
 .la-circle-letter-f .la-circle-letter-f__press { transform-box: fill-box; transform-origin: center; }
 .la-circle-letter-f .la-circle-letter-f__fx-flood, .la-circle-letter-f .la-circle-letter-f__flood, .la-circle-letter-f .la-circle-letter-f__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
@@ -19,22 +19,25 @@ const css = `
 .la-circle-letter-f:hover .la-circle-letter-f__hole, .la-circle-letter-f.la-on .la-circle-letter-f__hole { animation: la-circle-letter-f-hole 1.1s both; }
 @keyframes la-circle-letter-f-press {
   0% { transform: none; animation-timing-function: ease-in; }
-  10% { transform: translateY(.5px) scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  9% { transform: translateY(.6px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   32%, 100% { transform: none; }
 }
 @keyframes la-circle-letter-f-flood {
-  0%, 9% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36%, 96% { transform: none; }
+  0%, 8.9% { transform: scale(0); animation-timing-function: linear; }
+  9% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  34%, 96% { transform: none; }
   96.1%, 100% { transform: scale(0); }
 }
 @keyframes la-circle-letter-f-ink {
-  0%, 9% { transform: scale(0); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36%, 96% { transform: none; opacity: 1; }
+  0%, 8.9% { transform: scale(0); opacity: 1; animation-timing-function: linear; }
+  9% { transform: scale(.72); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  34%, 96% { transform: none; opacity: 1; }
   96.1%, 100% { transform: scale(0); opacity: 0; }
 }
 @keyframes la-circle-letter-f-hole {
-  0%, 62% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  92%, 96% { transform: none; }
+  0%, 62% { transform: scale(0); animation-timing-function: linear; }
+  62.1% { transform: scale(.72); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  90%, 96% { transform: none; }
   96.1%, 100% { transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-letter-f .la-circle-letter-f__press, .la-circle-letter-f .la-circle-letter-f__fx-flood, .la-circle-letter-f .la-circle-letter-f__flood, .la-circle-letter-f .la-circle-letter-f__hole { animation: none !important; } }

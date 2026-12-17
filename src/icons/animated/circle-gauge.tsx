@@ -14,16 +14,17 @@ export interface CircleGaugeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 // stays at least .6u clear of the ring's ends.
 const css = `
 .la-circle-gauge .la-circle-gauge__needle { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-gauge:hover .la-circle-gauge__needle, .la-circle-gauge.la-on .la-circle-gauge__needle { animation: la-circle-gauge-rev 1.4s both; }
+.la-circle-gauge:hover .la-circle-gauge__needle, .la-circle-gauge.la-on .la-circle-gauge__needle { animation: la-circle-gauge-rev 1.25s both; }
 @keyframes la-circle-gauge-rev {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   30% { transform: rotate(-180deg); animation-timing-function: ease-out; }
   36% { transform: rotate(-176deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
   52% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  56% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  60% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  64% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+  57% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
+  62% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
+  67% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
+  71% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-gauge .la-circle-gauge__needle { animation: none !important; } }
 `

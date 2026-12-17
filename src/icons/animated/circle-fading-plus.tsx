@@ -8,8 +8,8 @@ export interface CircleFadingPlusIconProps extends Omit<SVGProps<SVGSVGElement>,
 
 // Loaded, then added: circle-fading-check's spin: the progress ring winds back, whirls a full turn the way its fading
 // tail trails and slows to a stop. While it slows both bars of the plus are drawn in toward the middle, to stubs a
-// little under half their length (never a dot); once the ring has stopped they shoot back out to full length, the
-// across bar a beat before the upright one, and ease into place.
+// little under half their length (never a dot); once the ring has stopped they shoot back out to full length together
+// (one bar ahead of the other would read as a minus) and ease into place.
 // Each bar is a centred dash (dasharray f 2, offset -(1 - f) / 2), so it shrinks toward the middle from both ends and
 // keeps round caps; at rest the dash is 1.05 from offset 0, the whole stroke.
 const css = `
@@ -22,7 +22,7 @@ const css = `
   60.01%, 100% { transform: none; }
 }
 .la-circle-fading-plus:hover .la-circle-fading-plus__across, .la-circle-fading-plus.la-on .la-circle-fading-plus__across { animation: la-circle-fading-plus-build 1.3s both; }
-.la-circle-fading-plus:hover .la-circle-fading-plus__upright, .la-circle-fading-plus.la-on .la-circle-fading-plus__upright { animation: la-circle-fading-plus-build 1.3s .05s both; }
+.la-circle-fading-plus:hover .la-circle-fading-plus__upright, .la-circle-fading-plus.la-on .la-circle-fading-plus__upright { animation: la-circle-fading-plus-build 1.3s both; }
 @keyframes la-circle-fading-plus-build {
   0%, 34% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
   58%, 60% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

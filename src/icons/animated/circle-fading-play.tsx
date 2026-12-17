@@ -8,8 +8,8 @@ export interface CircleFadingPlayIconProps extends Omit<SVGProps<SVGSVGElement>,
 
 // Loaded, then play: circle-fading-check's spin: the progress ring winds back, whirls a full turn the way its fading
 // tail trails and slows to a stop. While it slows the play triangle is cocked back to the left, squashed against its
-// flat side; once the ring has stopped it kicks forward to the right, the way it points, stretching, stops about 2u
-// clear of the ring, holds a beat and eases back into place.
+// flat side, 2u back; once the ring has stopped it kicks forward to the right, the way it points, stretching, travels
+// over 4u, stops 1.5u clear of the ring, holds a beat and eases back into place.
 // Every piece of the ring lies on the circle of radius 10 round (12, 12), so the turn never leaves the frame.
 const css = `
 .la-circle-fading-play .la-circle-fading-play__ring { transform-box: view-box; transform-origin: 12px 12px; }
@@ -24,9 +24,9 @@ const css = `
 .la-circle-fading-play:hover .la-circle-fading-play__play, .la-circle-fading-play.la-on .la-circle-fading-play__play { animation: la-circle-fading-play-kick 1.3s both; }
 @keyframes la-circle-fading-play-kick {
   0%, 30% { transform: none; animation-timing-function: ease-in-out; }
-  58%, 60% { transform: translateX(-1.4px) scaleX(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66% { transform: translateX(1.8px) scaleX(1.06); animation-timing-function: ease-out; }
-  72% { transform: translateX(1.9px); animation-timing-function: ease-in-out; }
+  58%, 60% { transform: translateX(-2px) scaleX(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66% { transform: translateX(2.2px) scaleX(1.04); animation-timing-function: ease-out; }
+  72% { transform: translateX(2.3px); animation-timing-function: ease-in-out; }
   95%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-fading-play .la-circle-fading-play__ring, .la-circle-fading-play .la-circle-fading-play__play { animation: none !important; } }
