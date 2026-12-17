@@ -552,7 +552,6 @@ alphabetical order lucide.dev/icons lists them.
 | 483 | `circle-letter-n` | `circle-letter-n.tsx` | tapped: circle-letter-a's tap with the N | ✅ done |
 | 484 | `circle-letter-o` | `circle-letter-o.tsx` | tapped: circle-letter-a's tap with the O | ✅ done |
 | 485 | `circle-letter-p` | `circle-letter-p.tsx` | tapped: circle-letter-a's tap with the P | ✅ done |
-| 486 | `circle-letter-p-off` | `circle-letter-p-off.tsx` | tapped, but off: the slash pulls back up into its corner and the ring and the P heal whole; the P is tapped and the button inverts and floods with ink, but as the ink reaches the rim the slash strikes back down through it, cutting the P, and the moment it lands the button lets go: the P turns back and the ink drains into the rim | ✅ done |
 
 ## Conventions for an animated icon file
 
