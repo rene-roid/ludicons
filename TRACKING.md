@@ -529,7 +529,7 @@ alphabetical order lucide.dev/icons lists them.
 | 465 | `circle-fading-arrow-up` | `circle-fading-arrow-up.tsx` | loaded, then up: the progress ring winds back and whirls a full turn the way its fading tail trails, slowing to a stop, while the arrow is pulled down; once it stops the arrow shoots up, stretching, holds a beat 2u clear of the ring and eases back | ✅ done |
 | 466 | `circle-fading-check` | `circle-fading-check.tsx` | loaded, then done: the progress ring whirls a full turn like circle-fading-arrow-up while the tick is pulled part way back toward its corner; once it stops the tick is flicked out, kicking up, and eases back | ✅ done |
 
-## Batch 26 — up to `circle-letter-p-off` (in progress)
+## Batch 26 — up to `circle-letter-p-off` (389 / 2177; 19 of 20 shipped after five blind rounds. Need human input: `circle-letter-p-off`, dropped after review, because while the slash crosses the flooded button the white P under it reads as a scrambled B or R, and letting go before the slash reaches the P makes the strike too fast to see. The icons still waiting on human input from batches 14–25 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
