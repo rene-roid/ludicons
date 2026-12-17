@@ -10,10 +10,12 @@ export interface CircleLetterPOffIconProps extends Omit<SVGProps<SVGSVGElement>,
 // like circle-letter-p and the button inverts and floods with ink, but as the ink reaches the rim the slash strikes
 // back down through it, cutting the P, and the moment it lands the button lets go: the P turns back and the ink
 // drains out into the rim.
-// The slash retracts and redraws linearly from its top end, so each __fx patch is switched with steps() at the moment
-// the slash's end passes its cut. The ink disc is masked by the P and by a band round the slash, and the P by the
-// disc, as in circle-letter-p. The band is the slash's own gap: from 1u above the slash to the line 4u below it,
-// where the ring and the P are cut, so the ink's cut ends line up with the ring's.
+// The slash retracts and redraws linearly from its top end, so each ring patch is switched with steps() at the moment
+// the slash's end passes its cut (the top-left one only once the slash has gone, so its last stub is never left
+// floating outside a closed ring). The P stays whole, white, while the slash crosses the ink, and is cut again only
+// when the button lets go, so a cut P is never shown in reverse. The ink disc is masked by the P and by a band round the slash, and the P by the
+// disc, as in circle-letter-p. The band runs from 1.5u above the slash to the line 4u below it, where the ring
+// and the P are cut, so the ink's cut ends line up with the ring's.
 const css = `
 .la-circle-letter-p-off .la-circle-letter-p-off__press { transform-box: fill-box; transform-origin: center; }
 .la-circle-letter-p-off .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off .la-circle-letter-p-off__flood, .la-circle-letter-p-off .la-circle-letter-p-off__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
@@ -39,11 +41,11 @@ const css = `
 @keyframes la-circle-letter-p-off-heal-p {
   0% { opacity: 0; }
   12.07% { opacity: 1; }
-  56.76%, 100% { opacity: 0; }
+  63.41%, 100% { opacity: 0; }
 }
 @keyframes la-circle-letter-p-off-heal-tl {
   0% { opacity: 0; }
-  15.49% { opacity: 1; }
+  18.3% { opacity: 1; }
   52.44%, 100% { opacity: 0; }
 }
 @keyframes la-circle-letter-p-off-press {
@@ -100,8 +102,8 @@ export function CircleLetterPOffIcon({ size = 24, animate, className, ...props }
             <path d="M9 14.657V16" />
             <path className="la-circle-letter-p-off__fx-heal-p" d="M9 12h3M9 9v5.657" />
           </g>
-          <g transform="translate(-.707 .707)">
-            <path className="la-circle-letter-p-off__slash" pathLength={1} stroke="black" strokeWidth={6} d="M22 22 2 2" />
+          <g transform="translate(-.53 .53)">
+            <path className="la-circle-letter-p-off__slash" pathLength={1} stroke="black" strokeWidth={6.5} d="M22 22 2 2" />
           </g>
           <circle className="la-circle-letter-p-off__hole" cx="12" cy="12" r="10.5" fill="black" stroke="none" />
         </mask>
