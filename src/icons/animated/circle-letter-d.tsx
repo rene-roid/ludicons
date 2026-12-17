@@ -36,7 +36,7 @@ const css = `
 }
 @keyframes la-circle-letter-d-hole {
   0%, 62% { transform: scale(0); animation-timing-function: linear; }
-  62.1% { transform: scale(.72); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  62.1% { transform: scale(.85); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
   90%, 96% { transform: none; }
   96.1%, 100% { transform: scale(0); }
 }

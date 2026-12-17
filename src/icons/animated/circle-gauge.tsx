@@ -7,24 +7,22 @@ export interface CircleGaugeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 }
 
 // Revved: the needle sinks back anticlockwise round the dial to zero at the lower left and rests there a beat; then
-// the throttle is floored and it sweeps clockwise all the way round, past its reading into the open top of the dial,
-// shivers against the stop and eases back to its reading.
+// the throttle is floored and it sweeps clockwise all the way round, past its reading and across the open top of the
+// dial, slams into the end of the scale, kicks back off it, hits it again and eases back to its reading.
 // The needle turns about the hub's centre. Its tip reaches r 9.9 (10.9 with the cap), inside the ring's stroke band
-// (r 9 to 11), so wherever the dial is closed the ring is drawn over it and the tip slips under the rim; in the gap it
-// stays at least .6u clear of the ring's ends.
+// (r 9 to 11), so wherever the dial is closed the ring is drawn over it and the tip slips under the rim; at the stop
+// (24° past its reading) the tip runs into the end of the ring, the needle pinned against it.
 const css = `
 .la-circle-gauge .la-circle-gauge__needle { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-gauge:hover .la-circle-gauge__needle, .la-circle-gauge.la-on .la-circle-gauge__needle { animation: la-circle-gauge-rev 1.25s both; }
+.la-circle-gauge:hover .la-circle-gauge__needle, .la-circle-gauge.la-on .la-circle-gauge__needle { animation: la-circle-gauge-rev 1.1s both; }
 @keyframes la-circle-gauge-rev {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   30% { transform: rotate(-180deg); animation-timing-function: ease-out; }
-  36% { transform: rotate(-176deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  52% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  57% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
-  62% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  67% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
-  71% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  35% { transform: rotate(-176deg); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  50% { transform: rotate(24deg); animation-timing-function: ease-out; }
+  56% { transform: rotate(11deg); animation-timing-function: ease-in; }
+  61% { transform: rotate(23deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  84%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-gauge .la-circle-gauge__needle { animation: none !important; } }
 `

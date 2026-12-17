@@ -11,8 +11,9 @@ export interface CircleLetterAIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // the rim. It holds, selected, then lets go: the letter turns back at once and the ink drains out into the rim.
 // The flood is a disc masked by the letter, and the letter is masked by the disc, so the two never overlap; a hole
 // disc opening from the centre clears both masks at once. Every disc is scaled about (12, 12) on the same keyframes.
-// Flood and hole jump straight past the letter (to r 6.9, clear of every glyph's ink) and only then spread to the
-// rim, so a glyph is never left split half in ink and half out: the button inverts the instant it is pressed home.
+// Flood and hole jump straight past the letter (the flood to r 6.9, clear of every glyph's ink, the hole to r 8.2, so
+// the thick rim left behind stays 1.5u off the letter) and only then spread to the rim, so a glyph is never left split
+// half in ink and half out: the button inverts the instant it is pressed home.
 const css = `
 .la-circle-letter-a .la-circle-letter-a__press { transform-box: fill-box; transform-origin: center; }
 .la-circle-letter-a .la-circle-letter-a__fx-flood, .la-circle-letter-a .la-circle-letter-a__flood, .la-circle-letter-a .la-circle-letter-a__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
@@ -40,7 +41,7 @@ const css = `
 }
 @keyframes la-circle-letter-a-hole {
   0%, 62% { transform: scale(0); animation-timing-function: linear; }
-  62.1% { transform: scale(.72); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  62.1% { transform: scale(.85); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
   90%, 96% { transform: none; }
   96.1%, 100% { transform: scale(0); }
 }

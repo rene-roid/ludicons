@@ -7,60 +7,68 @@ export interface CircleLetterPOffIconProps extends Omit<SVGProps<SVGSVGElement>,
 }
 
 // Tapped, but off: the slash pulls back up into its top corner and the ring and the P heal whole; the P is tapped
-// like circle-letter-p and the ink floods out from it, but the slash strikes back down through it as it reaches the
-// rim, and the ink is gone the instant the slash cuts the P.
+// like circle-letter-p and the button inverts and floods with ink, but as the ink reaches the rim the slash strikes
+// back down through it, cutting the P, and the moment it lands the button lets go: the P turns back and the ink
+// drains out into the rim.
 // The slash retracts and redraws linearly from its top end, so each __fx patch is switched with steps() at the moment
 // the slash's end passes its cut. The ink disc is masked by the P and by a band round the slash, and the P by the
 // disc, as in circle-letter-p.
 const css = `
 .la-circle-letter-p-off .la-circle-letter-p-off__press { transform-box: fill-box; transform-origin: center; }
-.la-circle-letter-p-off .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off .la-circle-letter-p-off__flood { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
+.la-circle-letter-p-off .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off .la-circle-letter-p-off__flood, .la-circle-letter-p-off .la-circle-letter-p-off__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
 .la-circle-letter-p-off .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-tl, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-p, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-br { opacity: 0; }
-.la-circle-letter-p-off:hover .la-circle-letter-p-off__slash, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__slash { animation: la-circle-letter-p-off-slash .72s linear both; }
-.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-heal-tl, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-heal-tl { animation: la-circle-letter-p-off-heal-tl .72s steps(1, end) both; }
-.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-heal-p, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-heal-p { animation: la-circle-letter-p-off-heal-p .72s steps(1, end) both; }
-.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-heal-br, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-heal-br { animation: la-circle-letter-p-off-heal-br .72s steps(1, end) both; }
-.la-circle-letter-p-off:hover .la-circle-letter-p-off__press, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__press { animation: la-circle-letter-p-off-press .72s both; }
-.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-flood { animation: la-circle-letter-p-off-ink .72s both; }
-.la-circle-letter-p-off:hover .la-circle-letter-p-off__flood, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__flood { animation: la-circle-letter-p-off-flood .72s both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__slash, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__slash { animation: la-circle-letter-p-off-slash .82s linear both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-heal-tl, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-heal-tl { animation: la-circle-letter-p-off-heal-tl .82s steps(1, end) both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-heal-p, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-heal-p { animation: la-circle-letter-p-off-heal-p .82s steps(1, end) both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-heal-br, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-heal-br { animation: la-circle-letter-p-off-heal-br .82s steps(1, end) both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__press, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__press { animation: la-circle-letter-p-off-press .82s both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__fx-flood { animation: la-circle-letter-p-off-ink .82s both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__flood, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__flood { animation: la-circle-letter-p-off-flood .82s both; }
+.la-circle-letter-p-off:hover .la-circle-letter-p-off__hole, .la-circle-letter-p-off.la-on .la-circle-letter-p-off__hole { animation: la-circle-letter-p-off-hole .82s both; }
 @keyframes la-circle-letter-p-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  20.83%, 58.33% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
-  66.67%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  18.29%, 48.78% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+  63.41%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-letter-p-off-heal-br {
   0% { opacity: 0; }
-  4.17% { opacity: 1; }
-  65.7%, 100% { opacity: 0; }
+  3.66% { opacity: 1; }
+  61.76%, 100% { opacity: 0; }
 }
 @keyframes la-circle-letter-p-off-heal-p {
   0% { opacity: 0; }
-  13.75% { opacity: 1; }
-  62.85%, 100% { opacity: 0; }
+  12.07% { opacity: 1; }
+  56.76%, 100% { opacity: 0; }
 }
 @keyframes la-circle-letter-p-off-heal-tl {
   0% { opacity: 0; }
-  17.6% { opacity: 1; }
-  60.4%, 100% { opacity: 0; }
+  15.49% { opacity: 1; }
+  52.44%, 100% { opacity: 0; }
 }
 @keyframes la-circle-letter-p-off-press {
-  0%, 25% { transform: none; animation-timing-function: ease-in; }
-  37.5% { transform: translateY(.6px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 100% { transform: none; }
+  0%, 21.95% { transform: none; animation-timing-function: ease-in; }
+  32.93% { transform: translateY(.6px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.4%, 100% { transform: none; }
 }
 @keyframes la-circle-letter-p-off-flood {
-  0%, 37.4% { transform: scale(0); animation-timing-function: linear; }
-  37.5% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  62.84% { transform: scale(.98); }
-  62.85%, 100% { transform: scale(0); }
+  0%, 32.9% { transform: scale(0); animation-timing-function: linear; }
+  33% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  51.2%, 79.3% { transform: none; }
+  79.4%, 100% { transform: scale(0); }
 }
 @keyframes la-circle-letter-p-off-ink {
-  0%, 37.4% { transform: scale(0); opacity: 1; animation-timing-function: linear; }
-  37.5% { transform: scale(.72); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  62.84% { transform: scale(.98); opacity: 1; }
-  62.85%, 100% { transform: scale(0); opacity: 0; }
+  0%, 32.9% { transform: scale(0); opacity: 1; animation-timing-function: linear; }
+  33% { transform: scale(.72); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  51.2%, 79.3% { transform: none; opacity: 1; }
+  79.4%, 100% { transform: scale(0); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-letter-p-off .la-circle-letter-p-off__slash, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-tl, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-p, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-br, .la-circle-letter-p-off .la-circle-letter-p-off__press, .la-circle-letter-p-off .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off .la-circle-letter-p-off__flood { animation: none !important; } }
+@keyframes la-circle-letter-p-off-hole {
+  0%, 63.41% { transform: scale(0); animation-timing-function: linear; }
+  63.5% { transform: scale(.85); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  79.3% { transform: none; }
+  79.4%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-letter-p-off .la-circle-letter-p-off__slash, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-tl, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-p, .la-circle-letter-p-off .la-circle-letter-p-off__fx-heal-br, .la-circle-letter-p-off .la-circle-letter-p-off__press, .la-circle-letter-p-off .la-circle-letter-p-off__fx-flood, .la-circle-letter-p-off .la-circle-letter-p-off__flood, .la-circle-letter-p-off .la-circle-letter-p-off__hole { animation: none !important; } }
 `
 
 export function CircleLetterPOffIcon({ size = 24, animate, className, ...props }: CircleLetterPOffIconProps) {
@@ -83,7 +91,7 @@ export function CircleLetterPOffIcon({ size = 24, animate, className, ...props }
     >
       <style>{css}</style>
       <defs>
-        {/* the ink: everywhere but the P and a band round the slash */}
+        {/* the ink: everywhere but the P, a band round the slash and the hole */}
         <mask id={inkId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" stroke="none" />
           <g className="la-circle-letter-p-off__press" stroke="black">
@@ -92,11 +100,13 @@ export function CircleLetterPOffIcon({ size = 24, animate, className, ...props }
             <path className="la-circle-letter-p-off__fx-heal-p" d="M9 12h3M9 9v5.657" />
           </g>
           <path className="la-circle-letter-p-off__slash" pathLength={1} stroke="black" strokeWidth={4} d="M22 22 2 2" />
+          <circle className="la-circle-letter-p-off__hole" cx="12" cy="12" r="9.6" fill="black" stroke="none" />
         </mask>
-        {/* the P: everywhere but the ink */}
+        {/* the P: everywhere but the ink, unless the hole has opened there */}
         <mask id={letterId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" stroke="none" />
           <circle className="la-circle-letter-p-off__flood" cx="12" cy="12" r="9.6" fill="black" stroke="none" />
+          <circle className="la-circle-letter-p-off__hole" cx="12" cy="12" r="9.6" fill="white" stroke="none" />
         </mask>
       </defs>
       <circle className="la-circle-letter-p-off__fx-flood" cx="12" cy="12" r="9.6" fill="currentColor" stroke="none" mask={`url(#${inkId})`} />
