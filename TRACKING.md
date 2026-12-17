@@ -529,6 +529,14 @@ alphabetical order lucide.dev/icons lists them.
 | 465 | `circle-fading-arrow-up` | `circle-fading-arrow-up.tsx` | loaded, then up: the progress ring winds back and whirls a full turn the way its fading tail trails, slowing to a stop, while the arrow is pulled down; once it stops the arrow shoots up, stretching, holds a beat 2u clear of the ring and eases back | ✅ done |
 | 466 | `circle-fading-check` | `circle-fading-check.tsx` | loaded, then done: the progress ring whirls a full turn like circle-fading-arrow-up while the tick is pulled part way back toward its corner; once it stops the tick is flicked out, kicking up, and eases back | ✅ done |
 
+## Batch 26 — up to `circle-letter-p-off` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 467 | `circle-fading-play` | `circle-fading-play.tsx` | loaded, then play: the progress ring whirls a full turn like circle-fading-check while the play triangle is cocked back to the left; once it stops the triangle kicks forward to the right, stretching, holds a beat about 2u clear of the ring and eases back | ✅ done |
+| 468 | `circle-fading-plus` | `circle-fading-plus.tsx` | loaded, then added: the progress ring whirls a full turn while both bars of the plus are drawn in toward the middle to stubs; once it stops they shoot back out to full length, the across bar a beat before the upright one | ✅ done |
+| 469 | `circle-gauge` | `circle-gauge.tsx` | revved: the needle sinks back anticlockwise round the dial to zero at the lower left, rests a beat, then the throttle is floored and it sweeps clockwise all the way round, past its reading into the open top of the dial, shivers against the stop and eases back; its tip slips under the rim wherever the dial is closed | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
