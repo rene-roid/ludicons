@@ -12,49 +12,49 @@ export interface CirclePersonArmsSpreadIconProps extends Omit<SVGProps<SVGSVGEle
 // Lucide draws both arms as one path and the left leg and the torso as another, so while it moves they are swapped
 // for exact stand-ins (the arms split at the neck, the leg split from the torso; their round caps fill the joins the
 // same way), handed back on the last frame. Arms turn about the neck (12, 11), legs about the hip (12, 14). The jump is
-// 1u, which keeps the head 1.5u clear of the ring; the raised arms stay .6u clear of the head.
+// 1u, which keeps the head 1.5u clear of the ring; the raised arms stay 1u clear of the head.
 const css = `
 .la-circle-person-arms-spread .la-circle-person-arms-spread__fx-limb { opacity: 0; }
 .la-circle-person-arms-spread .la-circle-person-arms-spread__fx-arm-l, .la-circle-person-arms-spread .la-circle-person-arms-spread__fx-arm-r { transform-box: view-box; transform-origin: 12px 11px; opacity: 0; }
 .la-circle-person-arms-spread .la-circle-person-arms-spread__fx-leg-l, .la-circle-person-arms-spread .la-circle-person-arms-spread__leg-r { transform-box: view-box; transform-origin: 12px 14px; }
 .la-circle-person-arms-spread .la-circle-person-arms-spread__fx-leg-l { opacity: 0; }
-.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__body, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__body { animation: la-circle-person-arms-spread-jump 1.1s both; }
-.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__joined, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__joined { animation: la-circle-person-arms-spread-hide 1.1s both; }
-.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-limb, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-limb { animation: la-circle-person-arms-spread-show 1.1s both; }
-.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-arm-l, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-arm-l { animation: la-circle-person-arms-spread-show 1.1s both, la-circle-person-arms-spread-arm-l 1.1s both; }
-.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-arm-r, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-arm-r { animation: la-circle-person-arms-spread-show 1.1s both, la-circle-person-arms-spread-arm-r 1.1s both; }
-.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-leg-l, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-leg-l { animation: la-circle-person-arms-spread-show 1.1s both, la-circle-person-arms-spread-leg-l 1.1s both; }
-.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__leg-r, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__leg-r { animation: la-circle-person-arms-spread-leg-r 1.1s both; }
+.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__body, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__body { animation: la-circle-person-arms-spread-jump 1s both; }
+.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__joined, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__joined { animation: la-circle-person-arms-spread-hide 1s both; }
+.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-limb, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-limb { animation: la-circle-person-arms-spread-show 1s both; }
+.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-arm-l, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-arm-l { animation: la-circle-person-arms-spread-show 1s both, la-circle-person-arms-spread-arm-l 1s both; }
+.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-arm-r, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-arm-r { animation: la-circle-person-arms-spread-show 1s both, la-circle-person-arms-spread-arm-r 1s both; }
+.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__fx-leg-l, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__fx-leg-l { animation: la-circle-person-arms-spread-show 1s both, la-circle-person-arms-spread-leg-l 1s both; }
+.la-circle-person-arms-spread:hover .la-circle-person-arms-spread__leg-r, .la-circle-person-arms-spread.la-on .la-circle-person-arms-spread__leg-r { animation: la-circle-person-arms-spread-leg-r 1s both; }
 @keyframes la-circle-person-arms-spread-jump {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  17% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
-  31%, 39% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
-  50% { transform: translateY(.5px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  74%, 100% { transform: none; }
+  18% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
+  33%, 43% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
+  55%, 58% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  84%, 100% { transform: none; }
 }
 @keyframes la-circle-person-arms-spread-arm-l {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  17% { transform: rotate(-22deg); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
-  31%, 39% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  52% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  74%, 100% { transform: none; }
+  18% { transform: rotate(-22deg); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
+  33%, 43% { transform: rotate(25deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  56%, 58% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  84%, 100% { transform: none; }
 }
 @keyframes la-circle-person-arms-spread-arm-r {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  17% { transform: rotate(22deg); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
-  31%, 39% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  52% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  74%, 100% { transform: none; }
+  18% { transform: rotate(22deg); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
+  33%, 43% { transform: rotate(-25deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  56%, 58% { transform: rotate(10deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  84%, 100% { transform: none; }
 }
 @keyframes la-circle-person-arms-spread-leg-l {
-  0%, 17% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
-  31%, 39% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
-  50%, 100% { transform: none; }
+  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
+  33%, 43% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
+  55%, 100% { transform: none; }
 }
 @keyframes la-circle-person-arms-spread-leg-r {
-  0%, 17% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
-  31%, 39% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
-  50%, 100% { transform: none; }
+  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
+  33%, 43% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
+  55%, 100% { transform: none; }
 }
 @keyframes la-circle-person-arms-spread-hide {
   0%, 99.9% { opacity: 0; animation-timing-function: steps(1, end); }

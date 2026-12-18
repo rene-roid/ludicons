@@ -8,10 +8,11 @@ export interface CircleListIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 
 // Flicked: the ring is a round window onto a long list. A finger pulls the rows down a little, then flicks them: the
 // list shoots up and coasts to a stop a page later, the three rows slipping out under the top of the rim while the
-// next page of rows (props) comes up from under the bottom rim and slows into their places. The rows are masked just
-// inside the middle of the ring's stroke and the ring is drawn over them, so they slip behind the rim. The next page
-// starts 6u below the last row (14u down), so at both ends of the scroll every row out of place is fully under the
-// rim; on the last frame the list hands back to its own rows, which look identical.
+// next page of rows (props) comes up from under the bottom rim and slows into their places. The window's edge is soft:
+// the rows are masked by a radial fade that is solid out to r 6.8 (every row at rest ends by r 6.66) and gone at r 8.6,
+// so a row fades out before it reaches the ring instead of fusing with it. The next page starts 6u below the last row
+// (14u down), so at both ends of the scroll every row out of place is fully faded; on the last frame the list hands
+// back to its own rows, which look identical.
 const css = `
 .la-circle-list .la-circle-list__fx-row { opacity: 0; }
 .la-circle-list:hover .la-circle-list__rows, .la-circle-list.la-on .la-circle-list__rows { animation: la-circle-list-flick 1s both; }
@@ -32,6 +33,7 @@ const css = `
 export function CircleListIcon({ size = 24, animate, className, ...props }: CircleListIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const windowId = `la-circle-list-window-${uid}`
+  const fadeId = `la-circle-list-fade-${uid}`
 
   return (
     <svg
@@ -49,8 +51,12 @@ export function CircleListIcon({ size = 24, animate, className, ...props }: Circ
     >
       <style>{css}</style>
       <defs>
+        <radialGradient id={fadeId} gradientUnits="userSpaceOnUse" cx="12" cy="12" r="8.6">
+          <stop offset=".79" stopColor="white" />
+          <stop offset="1" stopColor="black" />
+        </radialGradient>
         <mask id={windowId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <circle cx="12" cy="12" r="9.6" fill="white" />
+          <circle cx="12" cy="12" r="8.6" fill={`url(#${fadeId})`} stroke="none" />
         </mask>
       </defs>
       <g mask={`url(#${windowId})`}>
@@ -70,7 +76,6 @@ export function CircleListIcon({ size = 24, animate, className, ...props }: Circ
           <path className="la-circle-list__fx-row" d="M8 30h.01" />
         </g>
       </g>
-      {/* the rim is drawn last so it covers the rows' cut edges as they slip behind it */}
       <circle cx="12" cy="12" r="10" />
     </svg>
   )

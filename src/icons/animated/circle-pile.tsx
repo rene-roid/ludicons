@@ -6,34 +6,34 @@ export interface CirclePileIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Topped off: the top ball of the pyramid is gripped, pressed into its notch a moment, then plucked straight up out
-// of the frame; it is dropped back, falling faster and faster, and lands in its notch with a squash, wedging the two
-// balls under it apart sideways; they roll back in under it as it settles. The bottom row sits on the floor and holds
-// still. The pile fills the frame, so the ball has no room to rise inside it: leaving through the top is the story,
-// and the icon lets it overflow.
+// Topped off: the top ball of the pyramid is gripped, pressed into its notch a moment, then lifted straight up off
+// the pile, hangs a beat and is dropped back, falling faster and faster; it lands in its notch with a squash, wedging
+// the two balls under it apart sideways, and they roll back in under it as it settles. The bottom row sits on the
+// floor and holds still. The pile fills the frame, so the 3.2u lift takes the ball 1.2u past the top edge, and the
+// icon lets it overflow there.
 const css = `
 .la-circle-pile { overflow: visible; }
 .la-circle-pile .la-circle-pile__top { transform-box: view-box; transform-origin: 12px 7px; }
-.la-circle-pile:hover .la-circle-pile__top, .la-circle-pile.la-on .la-circle-pile__top { animation: la-circle-pile-drop 1.1s both; }
-.la-circle-pile:hover .la-circle-pile__mid-l, .la-circle-pile.la-on .la-circle-pile__mid-l { animation: la-circle-pile-wedge-l 1.1s both; }
-.la-circle-pile:hover .la-circle-pile__mid-r, .la-circle-pile.la-on .la-circle-pile__mid-r { animation: la-circle-pile-wedge-r 1.1s both; }
+.la-circle-pile:hover .la-circle-pile__top, .la-circle-pile.la-on .la-circle-pile__top { animation: la-circle-pile-drop 1s both; }
+.la-circle-pile:hover .la-circle-pile__mid-l, .la-circle-pile.la-on .la-circle-pile__mid-l { animation: la-circle-pile-wedge-l 1s both; }
+.la-circle-pile:hover .la-circle-pile__mid-r, .la-circle-pile.la-on .la-circle-pile__mid-r { animation: la-circle-pile-wedge-r 1s both; }
 @keyframes la-circle-pile-drop {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  9% { transform: translateY(.4px); animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
-  24%, 38% { transform: translateY(-14px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54% { transform: none; animation-timing-function: linear; }
-  56%, 59% { transform: translateY(.3px) scale(1.1, .88); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  74%, 100% { transform: none; }
+  10% { transform: translateY(.4px); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
+  27%, 35% { transform: translateY(-3.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45% { transform: none; animation-timing-function: linear; }
+  47%, 50% { transform: translateY(.3px) scale(1.1, .88); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-circle-pile-wedge-l {
-  0%, 54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61% { transform: translateX(-1.3px); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  0%, 45% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52% { transform: translateX(-1.5px); animation-timing-function: ease-in-out; }
+  82%, 100% { transform: none; }
 }
 @keyframes la-circle-pile-wedge-r {
-  0%, 54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61% { transform: translateX(1.3px); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  0%, 45% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52% { transform: translateX(1.5px); animation-timing-function: ease-in-out; }
+  82%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-pile .la-circle-pile__top, .la-circle-pile .la-circle-pile__mid-l, .la-circle-pile .la-circle-pile__mid-r { animation: none !important; } }
 `
