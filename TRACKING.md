@@ -553,7 +553,7 @@ alphabetical order lucide.dev/icons lists them.
 | 484 | `circle-letter-o` | `circle-letter-o.tsx` | tapped: circle-letter-a's tap with the O | ✅ done |
 | 485 | `circle-letter-p` | `circle-letter-p.tsx` | tapped: circle-letter-a's tap with the P | ✅ done |
 
-## Batch 27 — up to `circle-pound-sterling` (in progress)
+## Batch 27 — up to `circle-pound-sterling` (407 / 2177; 18 of 20 shipped after four blind rounds. Need human input, both dropped at the concept stage: `circle-pause` (‖ has no action of its own: the bars can only slide, stretch, lean or be pressed, which reads as a nudge, a pulse or a wobble, a freeze is invisible, and turning them into the play triangle needs a third edge and changes the icon); `circle-percent` (like circle-divide: the slash can only be redrawn or tilted and the 2px dots shoved, which reads as flicker, and swapping the dots round the centre runs them into the slash's ends). The icons still waiting on human input from batches 14–26 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -567,7 +567,7 @@ alphabetical order lucide.dev/icons lists them.
 | 493 | `circle-letter-x` | `circle-letter-x.tsx` | tapped: circle-letter-a's tap with the X | ✅ done |
 | 494 | `circle-letter-y` | `circle-letter-y.tsx` | tapped: circle-letter-a's tap with the Y | ✅ done |
 | 495 | `circle-letter-z` | `circle-letter-z.tsx` | tapped: circle-letter-a's tap with the Z | ✅ done |
-| 496 | `circle-list` | `circle-list.tsx` | flicked: the ring is a round window onto a long list: the rows are pulled down a little, then flicked: the rows are pulled down a little, then scroll up three rows and coast to a stop, each row fading out whole as it nears the top of the window while the next rows fade in from the bottom | ✅ done |
+| 496 | `circle-list` | `circle-list.tsx` | flicked: the ring is a round window onto a long list: the rows are pulled down a little, then scroll up three rows and coast to a stop, each row fading out whole as it nears the top of the window while the next rows fade in from the bottom | ✅ done |
 | 497 | `circle-minus` | `circle-minus.tsx` | collapsed: circle-plus's fold the other way: a copy of the minus springs up a quarter turn and stands upright, so the button reads "+", holds, and falls back flat onto the minus | ✅ done |
 | 498 | `circle-off` | `circle-off.tsx` | switched off: the slash pulls back into its top-left end and the ring heals whole behind it, each gap closing as the tip leaves it; the whole ring holds a beat, then the slash swipes back down, accelerating, and each cut opens the moment the tip reaches it | ✅ done |
 | 501 | `circle-person-arms-spread` | `circle-person-arms-spread.tsx` | star jump: the figure crouches with its arms dropped, springs up into a star, arms flung up into a V and legs kicked wide, hangs a beat, lands with its knees giving a little and straightens into its pose | ✅ done |
