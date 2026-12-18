@@ -553,6 +553,21 @@ alphabetical order lucide.dev/icons lists them.
 | 484 | `circle-letter-o` | `circle-letter-o.tsx` | tapped: circle-letter-a's tap with the O | ✅ done |
 | 485 | `circle-letter-p` | `circle-letter-p.tsx` | tapped: circle-letter-a's tap with the P | ✅ done |
 
+## Batch 27 — up to `circle-pound-sterling` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 486 | `circle-letter-q` | `circle-letter-q.tsx` | tapped: circle-letter-a's tap with the Q | ✅ done |
+| 487 | `circle-letter-r` | `circle-letter-r.tsx` | tapped: circle-letter-a's tap with the R | ✅ done |
+| 488 | `circle-letter-s` | `circle-letter-s.tsx` | tapped: circle-letter-a's tap with the S | ✅ done |
+| 489 | `circle-letter-t` | `circle-letter-t.tsx` | tapped: circle-letter-a's tap with the T | ✅ done |
+| 490 | `circle-letter-u` | `circle-letter-u.tsx` | tapped: circle-letter-a's tap with the U | ✅ done |
+| 491 | `circle-letter-v` | `circle-letter-v.tsx` | tapped: circle-letter-a's tap with the V | ✅ done |
+| 492 | `circle-letter-w` | `circle-letter-w.tsx` | tapped: circle-letter-a's tap with the W | ✅ done |
+| 493 | `circle-letter-x` | `circle-letter-x.tsx` | tapped: circle-letter-a's tap with the X | ✅ done |
+| 494 | `circle-letter-y` | `circle-letter-y.tsx` | tapped: circle-letter-a's tap with the Y | ✅ done |
+| 495 | `circle-letter-z` | `circle-letter-z.tsx` | tapped: circle-letter-a's tap with the Z | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
