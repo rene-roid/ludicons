@@ -9,18 +9,17 @@ export interface CirclePileIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 // Topped off: the top ball of the pyramid is gripped, pressed into its notch a moment, then lifted straight up off
 // the pile, hangs a beat and is dropped back, falling faster and faster; it lands in its notch with a squash, wedging
 // the two balls under it apart sideways, and they roll back in under it as it settles. The bottom row sits on the
-// floor and holds still. The pile fills the frame, so the 3.2u lift takes the ball 1.2u past the top edge, and the
-// icon lets it overflow there.
+// floor and holds still. The pile fills the frame, so the lift is 1.9u, which keeps the ball just inside the top
+// edge; the drop's weight is carried by the squash and the wedge.
 const css = `
-.la-circle-pile { overflow: visible; }
 .la-circle-pile .la-circle-pile__top { transform-box: view-box; transform-origin: 12px 7px; }
-.la-circle-pile:hover .la-circle-pile__top, .la-circle-pile.la-on .la-circle-pile__top { animation: la-circle-pile-drop 1s both; }
-.la-circle-pile:hover .la-circle-pile__mid-l, .la-circle-pile.la-on .la-circle-pile__mid-l { animation: la-circle-pile-wedge-l 1s both; }
-.la-circle-pile:hover .la-circle-pile__mid-r, .la-circle-pile.la-on .la-circle-pile__mid-r { animation: la-circle-pile-wedge-r 1s both; }
+.la-circle-pile:hover .la-circle-pile__top, .la-circle-pile.la-on .la-circle-pile__top { animation: la-circle-pile-drop 0.9s both; }
+.la-circle-pile:hover .la-circle-pile__mid-l, .la-circle-pile.la-on .la-circle-pile__mid-l { animation: la-circle-pile-wedge-l 0.9s both; }
+.la-circle-pile:hover .la-circle-pile__mid-r, .la-circle-pile.la-on .la-circle-pile__mid-r { animation: la-circle-pile-wedge-r 0.9s both; }
 @keyframes la-circle-pile-drop {
   0% { transform: none; animation-timing-function: ease-in-out; }
   10% { transform: translateY(.4px); animation-timing-function: cubic-bezier(.2, .8, .35, 1); }
-  27%, 35% { transform: translateY(-3.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27%, 35% { transform: translateY(-1.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   45% { transform: none; animation-timing-function: linear; }
   47%, 50% { transform: translateY(.3px) scale(1.1, .88); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   68%, 100% { transform: none; }

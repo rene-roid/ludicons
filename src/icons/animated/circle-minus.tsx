@@ -16,8 +16,8 @@ const css = `
 .la-circle-minus:hover .la-circle-minus__fx-upright, .la-circle-minus.la-on .la-circle-minus__fx-upright { animation: la-circle-minus-raise 1s both; }
 @keyframes la-circle-minus-raise {
   0% { transform: none; opacity: 0; animation-timing-function: ease-in-out; }
-  0.1%, 12% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.15, .65, .3, 1); }
-  32%, 62% { transform: rotate(-90deg); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .45); }
+  0.1% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.15, .65, .3, 1); }
+  24%, 62% { transform: rotate(-90deg); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .45); }
   80%, 99.9% { transform: none; opacity: 1; }
   100% { transform: none; opacity: 0; }
 }
