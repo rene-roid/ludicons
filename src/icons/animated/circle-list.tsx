@@ -7,77 +7,73 @@ export interface CircleListIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 // Flicked: the ring is a round window onto a long list. A finger pulls the rows down a little, then flicks them: the
-// list shoots up and coasts to a stop a page later, the three rows fading out as they near the top of the window while
-// the next page of rows (props) fades in from the bottom and slows into their places. Each row (bullet and bar) fades
-// as one piece by where it is: solid within 5.3u of the centre line, gone by 6.9u, so no row ever reaches the ring or
-// is cut into slivers. The fades are sampled from the scroll's own easing every .5%. The next page starts 6u below the
-// last row (14u down), so at both ends of the scroll every row out of place is invisible; on the last frame the list
-// hands back to its own rows, which look identical.
+// list scrolls up three rows and coasts to a stop, each row fading out as it nears the top of the window while the
+// next rows (props) fade in from the bottom and slow into their places. Each row (bullet and bar) fades as one piece by
+// where it is: solid within 6u of the centre line, gone by 7u, so three solid rows travel together most of the time,
+// and no row ever reaches the ring. The fades are sampled from the scroll's own easing every .5%. On the last frame
+// the list hands back to its own rows, which look identical.
 const css = `
 .la-circle-list .la-circle-list__fx-row-4, .la-circle-list .la-circle-list__fx-row-5, .la-circle-list .la-circle-list__fx-row-6 { opacity: 0; }
-.la-circle-list:hover .la-circle-list__rows, .la-circle-list.la-on .la-circle-list__rows { animation: la-circle-list-flick 1s both; }
-.la-circle-list:hover .la-circle-list__row-1, .la-circle-list.la-on .la-circle-list__row-1 { animation: la-circle-list-row-1 1s linear both; }
-.la-circle-list:hover .la-circle-list__row-2, .la-circle-list.la-on .la-circle-list__row-2 { animation: la-circle-list-row-2 1s linear both; }
-.la-circle-list:hover .la-circle-list__row-3, .la-circle-list.la-on .la-circle-list__row-3 { animation: la-circle-list-row-3 1s linear both; }
-.la-circle-list:hover .la-circle-list__fx-row-4, .la-circle-list.la-on .la-circle-list__fx-row-4 { animation: la-circle-list-row-4 1s linear both; }
-.la-circle-list:hover .la-circle-list__fx-row-5, .la-circle-list.la-on .la-circle-list__fx-row-5 { animation: la-circle-list-row-5 1s linear both; }
-.la-circle-list:hover .la-circle-list__fx-row-6, .la-circle-list.la-on .la-circle-list__fx-row-6 { animation: la-circle-list-row-6 1s linear both; }
+.la-circle-list:hover .la-circle-list__rows, .la-circle-list.la-on .la-circle-list__rows { animation: la-circle-list-flick .9s both; }
+.la-circle-list:hover .la-circle-list__row-1, .la-circle-list.la-on .la-circle-list__row-1 { animation: la-circle-list-row-1 .9s linear both; }
+.la-circle-list:hover .la-circle-list__row-2, .la-circle-list.la-on .la-circle-list__row-2 { animation: la-circle-list-row-2 .9s linear both; }
+.la-circle-list:hover .la-circle-list__row-3, .la-circle-list.la-on .la-circle-list__row-3 { animation: la-circle-list-row-3 .9s linear both; }
+.la-circle-list:hover .la-circle-list__fx-row-4, .la-circle-list.la-on .la-circle-list__fx-row-4 { animation: la-circle-list-row-4 .9s linear both; }
+.la-circle-list:hover .la-circle-list__fx-row-5, .la-circle-list.la-on .la-circle-list__fx-row-5 { animation: la-circle-list-row-5 .9s linear both; }
+.la-circle-list:hover .la-circle-list__fx-row-6, .la-circle-list.la-on .la-circle-list__fx-row-6 { animation: la-circle-list-row-6 .9s linear both; }
 @keyframes la-circle-list-flick {
   0% { transform: none; animation-timing-function: cubic-bezier(.42, 0, .58, 1); }
-  14%, 17% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.25, .7, .3, 1); }
-  84%, 99.9% { transform: translateY(-14px); animation-timing-function: steps(1, end); }
+  13% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.25, .6, .4, 1); }
+  85%, 99.9% { transform: translateY(-12px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
 @keyframes la-circle-list-row-1 {
   0% { opacity: 1; }
   20.5% { opacity: 1; }
-  21% { opacity: 0.95; }
-  23% { opacity: 0.15; }
+  21% { opacity: 0.94; }
+  23% { opacity: 0.09; }
   23.5% { opacity: 0; }
   99.9% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 1; }
 }
 @keyframes la-circle-list-row-2 {
   0% { opacity: 1; }
-  27% { opacity: 1; }
-  27.5% { opacity: 0.93; }
-  30% { opacity: 0.08; }
-  30.5% { opacity: 0; }
+  31% { opacity: 1; }
+  31.5% { opacity: 0.92; }
+  34.5% { opacity: 0.01; }
   99.9% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 1; }
 }
 @keyframes la-circle-list-row-3 {
   0% { opacity: 1; }
-  35.5% { opacity: 1; }
-  36% { opacity: 0.95; }
-  41% { opacity: 0.02; }
-  41.5% { opacity: 0; }
+  49% { opacity: 0.99; }
+  57.5% { opacity: 0.02; }
+  58% { opacity: 0; }
   99.9% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 1; }
 }
 @keyframes la-circle-list-row-4 {
   0% { opacity: 0; }
-  23.5% { opacity: 0; }
-  24% { opacity: 0.12; }
-  26% { opacity: 0.89; }
-  26.5% { opacity: 1; }
+  18.5% { opacity: 0; }
+  19% { opacity: 0.19; }
+  20.5% { opacity: 0.85; }
+  21% { opacity: 1; }
   99.9% { opacity: 1; animation-timing-function: steps(1, end); }
   100% { opacity: 0; }
 }
 @keyframes la-circle-list-row-5 {
   0% { opacity: 0; }
-  30.5% { opacity: 0; }
-  31% { opacity: 0.11; }
-  34% { opacity: 0.95; }
-  34.5% { opacity: 1; }
+  28% { opacity: 0; }
+  28.5% { opacity: 0.05; }
+  31% { opacity: 0.91; }
+  31.5% { opacity: 1; }
   99.9% { opacity: 1; animation-timing-function: steps(1, end); }
   100% { opacity: 0; }
 }
 @keyframes la-circle-list-row-6 {
   0% { opacity: 0; }
-  42% { opacity: 0; }
-  51.5% { opacity: 0.98; }
-  52% { opacity: 1; }
+  43% { opacity: 0.01; }
+  49% { opacity: 1; }
   99.9% { opacity: 1; animation-timing-function: steps(1, end); }
   100% { opacity: 0; }
 }
@@ -114,12 +110,12 @@ export function CircleListIcon({ size = 24, animate, className, ...props }: Circ
           <path d="M8 16h.01" />
         </g>
         {/* the next page of the list, waiting below the window */}
-        <path className="la-circle-list__fx-row-4" d="M12 22h4" />
-        <path className="la-circle-list__fx-row-4" d="M8 22h.01" />
-        <path className="la-circle-list__fx-row-5" d="M12 26h4" />
-        <path className="la-circle-list__fx-row-5" d="M8 26h.01" />
-        <path className="la-circle-list__fx-row-6" d="M12 30h4" />
-        <path className="la-circle-list__fx-row-6" d="M8 30h.01" />
+        <path className="la-circle-list__fx-row-4" d="M12 20h4" />
+        <path className="la-circle-list__fx-row-4" d="M8 20h.01" />
+        <path className="la-circle-list__fx-row-5" d="M12 24h4" />
+        <path className="la-circle-list__fx-row-5" d="M8 24h.01" />
+        <path className="la-circle-list__fx-row-6" d="M12 28h4" />
+        <path className="la-circle-list__fx-row-6" d="M8 28h.01" />
       </g>
       <circle cx="12" cy="12" r="10" />
     </svg>
