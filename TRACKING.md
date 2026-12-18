@@ -567,8 +567,10 @@ alphabetical order lucide.dev/icons lists them.
 | 493 | `circle-letter-x` | `circle-letter-x.tsx` | tapped: circle-letter-a's tap with the X | ✅ done |
 | 494 | `circle-letter-y` | `circle-letter-y.tsx` | tapped: circle-letter-a's tap with the Y | ✅ done |
 | 495 | `circle-letter-z` | `circle-letter-z.tsx` | tapped: circle-letter-a's tap with the Z | ✅ done |
-| 504 | `circle-play` | `circle-play.tsx` | play: circle-fading-play's kick without the ring: the triangle is cocked 2u back to the left, squashed against its flat side, then kicks over 4u forward the way it points, stretching, holds a beat 1.7u clear of the ring and eases back | ✅ done |
-| 506 | `circle-pound-sterling` | `circle-pound-sterling.tsx` | struck: circle-dollar-sign with the pound sign, whose tall hook only has room for a 1.5u lift | ✅ done |
+| 497 | `circle-minus` | `circle-minus.tsx` | collapsed: circle-plus's fold the other way: a copy of the minus winds back, swings a quarter turn up and stands upright, so the button reads "+", holds, and folds back down onto the minus | ✅ done |
+| 503 | `circle-play` | `circle-play.tsx` | play: circle-fading-play's kick without the ring: the triangle is cocked 2u back to the left, squashed against its flat side, then kicks over 4u forward the way it points, stretching, holds a beat 1.7u clear of the ring and eases back | ✅ done |
+| 504 | `circle-plus` | `circle-plus.tsx` | expanded: like an accordion's expand button, the upright winds back a little, swings a quarter turn and lands flat on the crossbar, so the button reads "−", holds while open, and swings back up | ✅ done |
+| 505 | `circle-pound-sterling` | `circle-pound-sterling.tsx` | struck: circle-dollar-sign with the pound sign, whose tall hook only has room for a 1.5u lift | ✅ done |
 
 ## Conventions for an animated icon file
 
