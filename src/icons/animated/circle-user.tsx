@@ -6,26 +6,19 @@ export interface CircleUserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Peekaboo: the person in the round window ducks down below the bottom of the rim, falling faster and faster, until
-// only the head peeks over it; the head looks left, then right, and the person pops back up into place, slowing.
-// The bust is masked to the ring's centre line, so it slips behind the rim; its shoulders end on that line, so at
-// rest the mask hides nothing the ring's stroke doesn't already cover.
+// Peekaboo: the person in the round window ducks down behind the bottom of the rim, falling faster and faster, and
+// is gone for a moment; then the top of their head slowly rises back over the rim and peeks, cut off by it, and the
+// whole person pops back up into place. The bust is masked to the ring's centre line, so it slips behind the rim;
+// its shoulders end on that line, so at rest the mask hides nothing the ring's stroke doesn't already cover.
 const css = `
-.la-circle-user:hover .la-circle-user__bust, .la-circle-user.la-on .la-circle-user__bust { animation: la-circle-user-duck 1.2s both; }
-.la-circle-user:hover .la-circle-user__head, .la-circle-user.la-on .la-circle-user__head { animation: la-circle-user-look 1.2s both; }
+.la-circle-user:hover .la-circle-user__bust, .la-circle-user.la-on .la-circle-user__bust { animation: la-circle-user-duck 1.3s both; }
 @keyframes la-circle-user-duck {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  18% { transform: translateY(7px); animation-timing-function: ease-out; }
-  21%, 50% { transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, .3); }
+  16%, 20% { transform: translateY(16px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  36%, 56% { transform: translateY(8.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  86%, 100% { transform: none; }
 }
-@keyframes la-circle-user-look {
-  0%, 22% { transform: none; animation-timing-function: ease-in-out; }
-  29%, 33% { transform: translateX(-1.5px); animation-timing-function: ease-in-out; }
-  41%, 45% { transform: translateX(1.5px); animation-timing-function: ease-in-out; }
-  51%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-circle-user .la-circle-user__bust, .la-circle-user .la-circle-user__head { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-user .la-circle-user__bust { animation: none !important; } }
 `
 
 export function CircleUserIcon({ size = 24, animate, className, ...props }: CircleUserIconProps) {
@@ -55,9 +48,7 @@ export function CircleUserIcon({ size = 24, animate, className, ...props }: Circ
       <g mask={`url(#${windowId})`}>
         <g className="la-circle-user__bust">
           <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" />
-          <g className="la-circle-user__head">
-            <circle cx="12" cy="10" r="3" />
-          </g>
+          <circle cx="12" cy="10" r="3" />
         </g>
       </g>
       <circle cx="12" cy="12" r="10" />

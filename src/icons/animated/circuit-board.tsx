@@ -6,11 +6,11 @@ export interface CircuitBoardIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Powered up: a bead of current appears where the lower trace meets the board's edge, races up and along the trace
+// Powered up: a bead of current appears on the lower trace just inside the board's edge, races up and along the trace
 // into its pad, and the pad lights up solid with a pop as the bead is swallowed; a beat later a second bead runs in
 // from the top edge along the upper trace into the other pad, which lights up too. Both stay lit a moment and switch
 // off together. The beads ride the traces with offset-path (each trace's path reversed, so they run from the edge in,
-// and carried on to the pad's centre); the pads light by switching their fill on and off in one step.
+// and carried on to the pad's centre; they start 14% in, clear of the border); the pads light by switching their fill on and off in one step.
 const css = `
 .la-circuit-board .la-circuit-board__fx-bead-low, .la-circuit-board .la-circuit-board__fx-bead-up { offset-rotate: 0deg; offset-anchor: 0 0; transform-box: view-box; transform-origin: 0 0; transform: scale(0); }
 .la-circuit-board .la-circuit-board__fx-bead-low { offset-path: path('M7 21V17A2 2 0 0 1 9 15H15'); }
@@ -22,35 +22,35 @@ const css = `
 .la-circuit-board:hover .la-circuit-board__pad-up, .la-circuit-board.la-on .la-circuit-board__pad-up { animation: la-circuit-board-light-up 1.2s both; }
 @keyframes la-circuit-board-pop-low {
   0%, 2% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  9%, 34% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  37%, 100% { transform: scale(0); }
+  9%, 37% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40%, 100% { transform: scale(0); }
 }
 @keyframes la-circuit-board-run-low {
-  0%, 2% { offset-distance: 0%; animation-timing-function: cubic-bezier(.3, .2, .6, 1); }
-  36%, 100% { offset-distance: 100%; }
+  0%, 4% { offset-distance: 14%; animation-timing-function: cubic-bezier(.4, .1, .6, 1); }
+  39%, 100% { offset-distance: 100%; }
 }
 @keyframes la-circuit-board-pop-up {
   0%, 18% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25%, 50% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  53%, 100% { transform: scale(0); }
+  25%, 53% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  56%, 100% { transform: scale(0); }
 }
 @keyframes la-circuit-board-run-up {
-  0%, 18% { offset-distance: 0%; animation-timing-function: cubic-bezier(.3, .2, .6, 1); }
-  52%, 100% { offset-distance: 100%; }
+  0%, 20% { offset-distance: 14%; animation-timing-function: cubic-bezier(.4, .1, .6, 1); }
+  55%, 100% { offset-distance: 100%; }
 }
 @keyframes la-circuit-board-light-low {
-  0%, 35% { fill: none; transform: none; animation-timing-function: steps(1, end); }
-  36% { fill: currentColor; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { fill: currentColor; transform: scale(1.18); animation-timing-function: ease-in-out; }
-  60% { fill: currentColor; transform: none; animation-timing-function: steps(1, end); }
-  82%, 100% { fill: none; transform: none; }
+  0%, 38% { fill: none; transform: none; animation-timing-function: steps(1, end); }
+  39% { fill: currentColor; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { fill: currentColor; transform: scale(1.1); animation-timing-function: ease-in-out; }
+  56% { fill: currentColor; transform: none; animation-timing-function: steps(1, end); }
+  84%, 100% { fill: none; transform: none; }
 }
 @keyframes la-circuit-board-light-up {
-  0%, 51% { fill: none; transform: none; animation-timing-function: steps(1, end); }
-  52% { fill: currentColor; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58% { fill: currentColor; transform: scale(1.18); animation-timing-function: ease-in-out; }
+  0%, 54% { fill: none; transform: none; animation-timing-function: steps(1, end); }
+  55% { fill: currentColor; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { fill: currentColor; transform: scale(1.1); animation-timing-function: ease-in-out; }
   70% { fill: currentColor; transform: none; animation-timing-function: steps(1, end); }
-  82%, 100% { fill: none; transform: none; }
+  84%, 100% { fill: none; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circuit-board .la-circuit-board__fx-bead-low, .la-circuit-board .la-circuit-board__fx-bead-up, .la-circuit-board .la-circuit-board__pad-low, .la-circuit-board .la-circuit-board__pad-up { animation: none !important; } }
 `
@@ -77,8 +77,8 @@ export function CircuitBoardIcon({ size = 24, animate, className, ...props }: Ci
       <path d="M7 21v-4a2 2 0 0 1 2-2h4" />
       <circle className="la-circuit-board__pad-low" cx="15" cy="15" r="2" />
       {/* the beads of current: only exist while they run */}
-      <circle className="la-circuit-board__fx-bead-low" r="2.2" fill="currentColor" stroke="none" />
-      <circle className="la-circuit-board__fx-bead-up" r="2.2" fill="currentColor" stroke="none" />
+      <circle className="la-circuit-board__fx-bead-low" r="2.5" fill="currentColor" stroke="none" />
+      <circle className="la-circuit-board__fx-bead-up" r="2.5" fill="currentColor" stroke="none" />
     </svg>
   )
 }

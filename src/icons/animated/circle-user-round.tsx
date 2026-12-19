@@ -6,26 +6,19 @@ export interface CircleUserRoundIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Peekaboo: circle-user's duck with the round bust: the person ducks down behind the bottom of the rim, falling
-// faster and faster, until only the head and the top of the shoulders peek over it; the head looks left, then right,
-// and the person pops back up into place, slowing. The bust is masked to the ring's centre line, so it slips behind
-// the rim; its shoulders end on that line, so at rest the mask hides nothing the ring's stroke doesn't already cover.
+// Peekaboo: circle-user's duck with the round bust: the person ducks down behind the bottom of the rim and is gone for
+// a moment, the top of the head slowly rises back over the rim and peeks, cut off by it, and the whole person pops
+// back up into place. The bust is masked to the ring's centre line, so it slips behind the rim; its shoulders end on
+// that line, so at rest the mask hides nothing the ring's stroke doesn't already cover.
 const css = `
-.la-circle-user-round:hover .la-circle-user-round__bust, .la-circle-user-round.la-on .la-circle-user-round__bust { animation: la-circle-user-round-duck 1.2s both; }
-.la-circle-user-round:hover .la-circle-user-round__head, .la-circle-user-round.la-on .la-circle-user-round__head { animation: la-circle-user-round-look 1.2s both; }
+.la-circle-user-round:hover .la-circle-user-round__bust, .la-circle-user-round.la-on .la-circle-user-round__bust { animation: la-circle-user-round-duck 1.3s both; }
 @keyframes la-circle-user-round-duck {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  18% { transform: translateY(5px); animation-timing-function: ease-out; }
-  21%, 50% { transform: translateY(5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, .3); }
+  16%, 20% { transform: translateY(15.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  36%, 56% { transform: translateY(8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  86%, 100% { transform: none; }
 }
-@keyframes la-circle-user-round-look {
-  0%, 22% { transform: none; animation-timing-function: ease-in-out; }
-  29%, 33% { transform: translateX(-1.5px); animation-timing-function: ease-in-out; }
-  41%, 45% { transform: translateX(1.5px); animation-timing-function: ease-in-out; }
-  51%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-circle-user-round .la-circle-user-round__bust, .la-circle-user-round .la-circle-user-round__head { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-user-round .la-circle-user-round__bust { animation: none !important; } }
 `
 
 export function CircleUserRoundIcon({ size = 24, animate, className, ...props }: CircleUserRoundIconProps) {
@@ -55,9 +48,7 @@ export function CircleUserRoundIcon({ size = 24, animate, className, ...props }:
       <g mask={`url(#${windowId})`}>
         <g className="la-circle-user-round__bust">
           <path d="M17.925 20.056a6 6 0 0 0-11.851.001" />
-          <g className="la-circle-user-round__head">
-            <circle cx="12" cy="11" r="4" />
-          </g>
+          <circle cx="12" cy="11" r="4" />
         </g>
       </g>
       <circle cx="12" cy="12" r="10" />
