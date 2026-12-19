@@ -580,7 +580,6 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 506 | `circle-power` | `circle-power.tsx` | switched on: the stem is shoved down into the middle of the power ring like a plunger, and the shove spins the ring up: it winds back a little and whirls a full turn, slowing down; as its gap comes back round to the top the stem springs back up out through it | ✅ done |
 | 507 | `circle-question-mark` | `circle-question-mark.tsx` | huh?: the hook perks up off its dot, then slowly leans its head far over to the left, turning about the dot, holds it there wondering, and drops back upright onto the dot | ✅ done |
 | 511 | `circle-speed-lines` | `circle-speed-lines.tsx` | zoom!: the ball backs up onto its speed lines, which shrink back into their far ends to make way, then it lunges forward to its place and the lines shoot out long behind it one after another, reaching after it, and draw back to their length | ✅ done |
 | 512 | `circle-star` | `circle-star.tsx` | starred: the star is tapped, pushed down and tipped back, and as it springs back upright it fills in solid from its middle out to its points, like a rating being given; it holds, starred, then the fill drains back into its middle | ✅ done |
