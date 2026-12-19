@@ -590,6 +590,8 @@ alphabetical order lucide.dev/icons lists them.
 | 517 | `circuit-board` | `circuit-board.tsx` | powered up: a bead of current appears where the lower trace meets the board's edge, races along the trace into its pad, which lights up solid with a pop as it swallows the bead; a beat later a second bead runs in from the top edge into the other pad; both stay lit a moment and switch off together | ✅ done |
 | 518 | `citrus` | `citrus.tsx` | squeezed: the half slice is squeezed from its two ends, giving along its cut face as its rind bulges out, and two drops of juice squirt out of the cut into the empty corner, arcing over and falling away as they shrink; it is let go and eases back into shape | ✅ done |
 | 519 | `clapperboard` | `clapperboard.tsx` | action!: the clapper stick is raised a touch, then slammed shut about its hinge until it lies flat on the board; the clack knocks the slate down, it stays shut a beat and the stick is lifted back open | ✅ done |
+| 523 | `clipboard` | `clipboard.tsx` | clipped: the spring clip is pushed down, opening its jaw, and held; then it is let go and snaps back shut, accelerating, and the clack knocks the whole board up a little before it settles | ✅ done |
+| 524 | `clipboard-check` | `clipboard-check.tsx` | clipped, then ticked: clipboard's clip snap; with the sheet held fast, the check's long stroke is pulled part way back into its corner while the tick presses down, then flicked out as the tick kicks up and to the right | ✅ done |
 
 ## Conventions for an animated icon file
 
