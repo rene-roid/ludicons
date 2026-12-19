@@ -581,6 +581,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 507 | `circle-question-mark` | `circle-question-mark.tsx` | huh?: the hook perks up off its dot, then slowly leans its head far over to the left, turning about the dot, holds it there wondering, and drops back upright onto the dot | ✅ done |
+| 516 | `circle-x` | `circle-x.tsx` | no!: the X leans back the other way, then shakes its head hard side to side, turning into every swing, each swing a little smaller, and eases back; the ring holds still | ✅ done |
 | 519 | `clapperboard` | `clapperboard.tsx` | action!: the clapper stick is raised a touch, then slammed shut about its hinge until it lies flat on the board; the clack knocks the slate down, it stays shut a beat and the stick is lifted back open | ✅ done |
 
 ## Conventions for an animated icon file
