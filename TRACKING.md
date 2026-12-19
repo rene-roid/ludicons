@@ -576,6 +576,12 @@ alphabetical order lucide.dev/icons lists them.
 | 504 | `circle-plus` | `circle-plus.tsx` | expanded: like an accordion's expand button, the upright winds back a little, then falls a quarter turn and stops dead flat on the crossbar, so the button reads "−", holds while open, and swings back up | ✅ done |
 | 505 | `circle-pound-sterling` | `circle-pound-sterling.tsx` | struck: circle-dollar-sign with the pound sign, whose tall hook only has room for a 1.5u lift | ✅ done |
 
+## Batch 28 — up to `clipboard-clock` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 519 | `clapperboard` | `clapperboard.tsx` | action!: the clapper stick is raised a touch, then slammed shut about its hinge until it lies flat on the board; the clack knocks the slate down, it stays shut a beat and the stick is lifted back open | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
