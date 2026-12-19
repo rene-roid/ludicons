@@ -584,6 +584,8 @@ alphabetical order lucide.dev/icons lists them.
 | 507 | `circle-question-mark` | `circle-question-mark.tsx` | huh?: the hook perks up off its dot, then slowly leans its head far over to the left, turning about the dot, holds it there wondering, and drops back upright onto the dot | ✅ done |
 | 511 | `circle-speed-lines` | `circle-speed-lines.tsx` | zoom!: the ball backs up onto its speed lines, which shrink back into their far ends to make way, then it lunges forward to its place and the lines shoot out long behind it one after another, reaching after it, and draw back to their length | ✅ done |
 | 512 | `circle-star` | `circle-star.tsx` | starred: the star is tapped, pushed down and tipped back, and as it springs back upright it fills in solid from its middle out to its points, like a rating being given; it holds, starred, then the fill drains back into its middle | ✅ done |
+| 514 | `circle-user` | `circle-user.tsx` | peekaboo: the person in the round window ducks down behind the bottom of the rim, faster and faster, until only the head peeks over it; the head looks left, then right, and the person pops back up into place | ✅ done |
+| 515 | `circle-user-round` | `circle-user-round.tsx` | peekaboo: circle-user's duck with the round bust | ✅ done |
 | 516 | `circle-x` | `circle-x.tsx` | no!: the X leans back the other way, then shakes its head hard side to side, turning into every swing, each swing a little smaller, and eases back; the ring holds still | ✅ done |
 | 519 | `clapperboard` | `clapperboard.tsx` | action!: the clapper stick is raised a touch, then slammed shut about its hinge until it lies flat on the board; the clack knocks the slate down, it stays shut a beat and the stick is lifted back open | ✅ done |
 
