@@ -585,7 +585,6 @@ alphabetical order lucide.dev/icons lists them.
 | 514 | `circle-user` | `circle-user.tsx` | peekaboo: the person in the round window ducks down behind the bottom of the rim, faster and faster, and is gone for a moment; the head slowly rises back over the rim and peeks, cut off by it, and the whole person pops back up into place | ✅ done |
 | 515 | `circle-user-round` | `circle-user-round.tsx` | peekaboo: circle-user's duck with the round bust | ✅ done |
 | 517 | `circuit-board` | `circuit-board.tsx` | powered up: a bead of current appears on the lower trace just inside the board's edge, races along it into its pad, which lights up solid as it swallows the bead; a beat later a second bead runs in from the top along the upper trace into the other pad; both stay lit a moment and switch off together | ✅ done |
-| 518 | `citrus` | `citrus.tsx` | squeezed: the half slice is squeezed from its two ends, giving along its cut face as its rind bulges out, and two drops of juice squirt out of the cut into the empty corner, arcing over and falling away as they shrink; it is let go and eases back into shape | ✅ done |
 | 519 | `clapperboard` | `clapperboard.tsx` | action!: the clapper stick is raised a touch, then slammed shut about its hinge until it lies flat on the board; the clack knocks the slate down, it stays shut a beat and the stick is lifted back open | ✅ done |
 
 ## Conventions for an animated icon file
