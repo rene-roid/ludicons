@@ -587,6 +587,22 @@ alphabetical order lucide.dev/icons lists them.
 | 517 | `circuit-board` | `circuit-board.tsx` | powered up: a bead of current appears on the lower trace just inside the board's edge, races along it into its pad, which lights up solid as it swallows the bead; a beat later a second bead runs in from the top along the upper trace into the other pad; both stay lit a moment and switch off together | ✅ done |
 | 519 | `clapperboard` | `clapperboard.tsx` | action!: the clapper stick is raised a touch, then slammed shut about its hinge until it lies flat on the board; the clack knocks the slate down, it stays shut a beat and the stick is lifted back open | ✅ done |
 
+## Batch 29 — up to `clock-7` (424 / 2177; in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 535 | `clock` | `clock.tsx` | time-lapse: the hands come apart, the long hand winds back a touch, then whirls round twice while the short hand goes round once, and both brake to a stop back on the time shown | ✅ done |
+| 536 | `clock-1` | `clock-1.tsx` | time-lapse: clock's time-lapse with the short hand on 1 | ✅ done |
+| 537 | `clock-10` | `clock-10.tsx` | time-lapse: clock's time-lapse with the short hand on 10 | ✅ done |
+| 538 | `clock-11` | `clock-11.tsx` | time-lapse: clock's time-lapse with the short hand on 11 | ✅ done |
+| 539 | `clock-12` | `clock-12.tsx` | time-lapse: clock's time-lapse with the short hand on 12; at twelve the short hand lies under the long one and only shows once they part | ✅ done |
+| 540 | `clock-2` | `clock-2.tsx` | time-lapse: clock's time-lapse with the short hand on 2 | ✅ done |
+| 541 | `clock-3` | `clock-3.tsx` | time-lapse: clock's time-lapse with the short hand on 3 | ✅ done |
+| 542 | `clock-4` | `clock-4.tsx` | time-lapse: clock's time-lapse with the short hand on 4 | ✅ done |
+| 543 | `clock-5` | `clock-5.tsx` | time-lapse: clock's time-lapse with the short hand on 5 | ✅ done |
+| 544 | `clock-6` | `clock-6.tsx` | time-lapse: clock's time-lapse with the short hand on 6 | ✅ done |
+| 545 | `clock-7` | `clock-7.tsx` | time-lapse: clock's time-lapse with the short hand on 7 | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
