@@ -591,7 +591,7 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 535 | `clock` | `clock.tsx` | time-lapse: the hands come apart, the long hand winds back a touch, then whirls round twice while the short hand goes round once, and both brake to a stop back on the time shown | ✅ done |
+| 535 | `clock` | `clock.tsx` | time-lapse: the hands come apart and set off at once, the long hand whirling round twice while the short hand goes round once, and both brake to a stop back on the time shown | ✅ done |
 | 536 | `clock-1` | `clock-1.tsx` | time-lapse: clock's time-lapse with the short hand on 1 | ✅ done |
 | 537 | `clock-10` | `clock-10.tsx` | time-lapse: clock's time-lapse with the short hand on 10 | ✅ done |
 | 538 | `clock-11` | `clock-11.tsx` | time-lapse: clock's time-lapse with the short hand on 11 | ✅ done |
