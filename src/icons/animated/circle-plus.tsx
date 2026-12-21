@@ -6,20 +6,16 @@ export interface CirclePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Expanded: like an accordion's expand button, the plus's upright winds back a little, then falls a quarter turn
-// clockwise about the centre, faster and faster, and stops dead flat on the crossbar, so the button reads "−"
-// (circle-minus, its twin); it holds while the section is open, then swings back up. The crossbar and the ring hold
-// still. The fall arrives at full speed so the two bars spend no time nearly overlapping.
+// Press the sign in place, then let it spring back inside the ring.
 const css = `
-.la-circle-plus .la-circle-plus__upright { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-plus:hover .la-circle-plus__upright, .la-circle-plus.la-on .la-circle-plus__upright { animation: la-circle-plus-fold 1s both; }
-@keyframes la-circle-plus-fold {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.5, 0, .9, .45); }
-  30%, 62% { transform: rotate(90deg); animation-timing-function: cubic-bezier(.15, .65, .3, 1); }
-  90%, 100% { transform: none; }
+.la-circle-plus .la-circle-plus__sign { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle-plus:hover .la-circle-plus__sign, .la-circle-plus.la-on .la-circle-plus__sign { animation: la-circle-plus-press .56s ease-in-out both; }
+@keyframes la-circle-plus-press {
+  0%, 100% { transform: none; }
+  30% { transform: scale(.64); }
+  58% { transform: scale(1.34); }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-plus .la-circle-plus__upright { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-plus .la-circle-plus__sign { animation: none !important; } }
 `
 
 export function CirclePlusIcon({ size = 24, animate, className, ...props }: CirclePlusIconProps) {
@@ -39,8 +35,8 @@ export function CirclePlusIcon({ size = 24, animate, className, ...props }: Circ
     >
       <style>{css}</style>
       <circle cx="12" cy="12" r="10" />
-      <path d="M8 12h8" />
-      <path className="la-circle-plus__upright" d="M12 8v8" />
+      <path className="la-circle-plus__sign" d="M8 12h8" />
+      <path className="la-circle-plus__sign" d="M12 8v8" />
     </svg>
   )
 }

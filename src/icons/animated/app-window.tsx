@@ -8,18 +8,17 @@ export interface AppWindowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 const css = `
 .la-app-window__frame { transform-box: view-box; transform-origin: 12px 12px; }
-.la-app-window:hover .la-app-window__frame, .la-app-window.la-on .la-app-window__frame { animation: la-app-window-open .45s cubic-bezier(.2,.9,.3,1) both; }
-.la-app-window:hover .la-app-window__bar, .la-app-window.la-on .la-app-window__bar { animation: la-app-window-draw .3s .25s ease-out both; }
-.la-app-window:hover .la-app-window__b1, .la-app-window.la-on .la-app-window__b1 { animation: la-app-window-draw .2s .45s ease-out both; }
-.la-app-window:hover .la-app-window__b2, .la-app-window.la-on .la-app-window__b2 { animation: la-app-window-draw .2s .53s ease-out both; }
+.la-app-window:hover .la-app-window__frame, .la-app-window.la-on .la-app-window__frame { animation: la-app-window-open .45s ease-in-out both; }
+.la-app-window:hover .la-app-window__bar, .la-app-window.la-on .la-app-window__bar { animation: la-app-window-draw .3s .08s ease-in-out both; }
+.la-app-window:hover .la-app-window__b1, .la-app-window.la-on .la-app-window__b1 { animation: la-app-window-draw .2s .24s ease-in-out both; }
+.la-app-window:hover .la-app-window__b2, .la-app-window.la-on .la-app-window__b2 { animation: la-app-window-draw .2s .32s ease-in-out both; }
 @keyframes la-app-window-open {
-  0% { transform: scale(.6); opacity: .35; }
-  40% { opacity: 1; }
-  100% { transform: none; opacity: 1; }
+  0%, 100% { transform: none; }
+  36% { transform: scale(.94); }
 }
 @keyframes la-app-window-draw {
-  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
-  to { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .65; }
 }
 @media (prefers-reduced-motion: reduce) { .la-app-window .la-app-window__frame, .la-app-window .la-app-window__bar, .la-app-window .la-app-window__b1, .la-app-window .la-app-window__b2 { animation: none !important; } }
 `
@@ -40,10 +39,12 @@ export function AppWindowIcon({ size = 24, animate, className, ...props }: AppWi
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-app-window__frame" x="2" y="4" width="20" height="16" rx="2" />
-      <path className="la-app-window__b1" pathLength={1} d="M14 4v4" />
-      <path className="la-app-window__b2" pathLength={1} d="M18 4v4" />
-      <path className="la-app-window__bar" pathLength={1} d="M2 8h20" />
+      <g className="la-app-window__frame">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path className="la-app-window__b1" pathLength={1} d="M14 4v4" />
+        <path className="la-app-window__b2" pathLength={1} d="M18 4v4" />
+        <path className="la-app-window__bar" pathLength={1} d="M2 8h20" />
+      </g>
     </svg>
   )
 }

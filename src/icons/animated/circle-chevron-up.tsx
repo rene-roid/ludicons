@@ -6,18 +6,14 @@ export interface CircleChevronUpIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Toggled (shared by circle-chevron-down and -up), like an accordion button: the panel folds shut: the chevron winds back a little the other way, swings
-// half a turn about the ring's centre to point down (so the button becomes circle-chevron-down), holds while the
-// panel is open, and swings back. The ring is the button and holds still.
-// The chevron's box is centred on (12, 12), so the half turn lands exactly in its own place.
+// The chevron pulls back, then pushes in the direction it points.
 const css = `
 .la-circle-chevron-up .la-circle-chevron-up__v { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-chevron-up:hover .la-circle-chevron-up__v, .la-circle-chevron-up.la-on .la-circle-chevron-up__v { animation: la-circle-chevron-up-toggle 1s both; }
-@keyframes la-circle-chevron-up-toggle {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  38%, 58% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  86%, 100% { transform: none; }
+.la-circle-chevron-up:hover .la-circle-chevron-up__v, .la-circle-chevron-up.la-on .la-circle-chevron-up__v { animation: la-circle-chevron-up-dash .64s ease-in-out both; }
+@keyframes la-circle-chevron-up-dash {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(2px) scaleY(.88); }
+  54% { transform: translateY(-4px) scaleY(1.08); }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-chevron-up .la-circle-chevron-up__v { animation: none !important; } }
 `

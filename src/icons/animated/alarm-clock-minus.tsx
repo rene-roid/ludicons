@@ -28,8 +28,12 @@ const css = `
   14%, 28%, 42%, 56% { transform: translateY(-.5px) rotate(16deg); }
 }
 .la-alarm-clock-minus .la-alarm-clock-minus__minus { transform-box: fill-box; transform-origin: center; }
-.la-alarm-clock-minus:hover .la-alarm-clock-minus__minus, .la-alarm-clock-minus.la-on .la-alarm-clock-minus__minus { animation: la-alarm-clock-minus-grow .45s .45s cubic-bezier(.2,.9,.3,1) both; }
-@keyframes la-alarm-clock-minus-grow { from { transform: scaleX(0); } to { transform: none; } }
+.la-alarm-clock-minus:hover .la-alarm-clock-minus__minus, .la-alarm-clock-minus.la-on .la-alarm-clock-minus__minus { animation: la-alarm-clock-minus-grow .45s .45s ease-in-out both; }
+@keyframes la-alarm-clock-minus-grow {
+  0%, 100% { transform: none; }
+  35% { transform: scaleX(.45); }
+  72% { transform: scaleX(1.08); }
+}
 @media (prefers-reduced-motion: reduce) { .la-alarm-clock-minus .la-alarm-clock-minus__body, .la-alarm-clock-minus .la-alarm-clock-minus__bell-l, .la-alarm-clock-minus .la-alarm-clock-minus__bell-r, .la-alarm-clock-minus .la-alarm-clock-minus__minus { animation: none !important; } }
 `
 

@@ -8,12 +8,12 @@ export interface AppWindowMacMinusIconProps extends Omit<SVGProps<SVGSVGElement>
 
 const css = `
 .la-app-window-mac-minus__sym { transform-box: fill-box; transform-origin: center; }
-.la-app-window-mac-minus:hover .la-app-window-mac-minus__sym, .la-app-window-mac-minus.la-on .la-app-window-mac-minus__sym { animation: la-app-window-mac-minus-grow .35s cubic-bezier(.2,.9,.3,1) both; }
+.la-app-window-mac-minus:hover .la-app-window-mac-minus__sym, .la-app-window-mac-minus.la-on .la-app-window-mac-minus__sym { animation: la-app-window-mac-minus-grow .35s ease-in-out both; }
 .la-app-window-mac-minus:hover .la-app-window-mac-minus__win, .la-app-window-mac-minus.la-on .la-app-window-mac-minus__win { animation: la-app-window-mac-minus-minimise .6s .25s ease-in-out both; }
 .la-app-window-mac-minus__win { transform-box: view-box; transform-origin: 19px 17px; }
 @keyframes la-app-window-mac-minus-grow {
-  from { transform: scaleX(0); }
-  to { transform: none; }
+  0%, 100% { transform: none; }
+  35% { transform: scaleX(.45); }
 }
 @keyframes la-app-window-mac-minus-minimise {
   0% { transform: none; }

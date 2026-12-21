@@ -7,16 +7,11 @@ export interface AmpersandsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 const css = `
-.la-ampersands:hover .la-ampersands__first, .la-ampersands.la-on .la-ampersands__first { animation: la-ampersands-write .55s ease-out both; }
-.la-ampersands:hover .la-ampersands__second, .la-ampersands.la-on .la-ampersands__second { animation: la-ampersands-clone .5s .45s cubic-bezier(.2,.9,.3,1) both; }
+.la-ampersands:hover .la-ampersands__first, .la-ampersands.la-on .la-ampersands__first { animation: la-ampersands-write .55s ease-in-out both; }
+.la-ampersands:hover .la-ampersands__second, .la-ampersands.la-on .la-ampersands__second { animation: la-ampersands-write .55s .16s ease-in-out both; }
 @keyframes la-ampersands-write {
-  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
-  to { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
-}
-@keyframes la-ampersands-clone {
-  0% { transform: translateX(-12px); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: none; opacity: 1; }
+  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .8; }
 }
 @media (prefers-reduced-motion: reduce) { .la-ampersands .la-ampersands__first, .la-ampersands .la-ampersands__second { animation: none !important; } }
 `
@@ -38,7 +33,7 @@ export function AmpersandsIcon({ size = 24, animate, className, ...props }: Ampe
     >
       <style>{css}</style>
       <path className="la-ampersands__first" pathLength={1} d="M10 17c-5-3-7-7-7-9a2 2 0 0 1 4 0c0 2.5-5 2.5-5 6 0 1.7 1.3 3 3 3 2.8 0 5-2.2 5-5" />
-      <path className="la-ampersands__second" d="M22 17c-5-3-7-7-7-9a2 2 0 0 1 4 0c0 2.5-5 2.5-5 6 0 1.7 1.3 3 3 3 2.8 0 5-2.2 5-5" />
+      <path className="la-ampersands__second" pathLength={1} d="M22 17c-5-3-7-7-7-9a2 2 0 0 1 4 0c0 2.5-5 2.5-5 6 0 1.7 1.3 3 3 3 2.8 0 5-2.2 5-5" />
     </svg>
   )
 }

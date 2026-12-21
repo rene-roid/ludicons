@@ -1,4 +1,4 @@
-// Audits every frame of each animated icon for the two things that look broken on the site:
+// Audits every frame of each animated icon for the three things that look broken on the site:
 //
 //  1. BLEED: ink that leaves the 24x24 frame. The svg clips at its viewBox, so a stroke that crosses the
 //     edge gets sliced off (a cut-off cap, half a puff, a leg chopped at the border). Every frame of the
@@ -10,6 +10,8 @@
 //     frame both sit next to the static icon. START JUMP = frame 0 differs from rest (the icon teleports
 //     into its pre-state when a play begins); END DIFFERS = the finished animation differs from rest (it
 //     snaps when the animation ends). `bun run audit-ends` zooms into the end.
+//
+//  3. REDUCED MOTION: forcing playback should leave every animation disabled when the OS requests it.
 //
 //   bun run audit                      # all animated icons
 //   bun run audit archive,armchair     # just these
@@ -48,6 +50,8 @@ if (!files.length) throw new Error(`No animated icons match ${only}`)
 
 const browser = await chromium.launch({ executablePath: findChrome() })
 const page = await browser.newPage()
+const reducedPage = await browser.newPage({ reducedMotion: 'reduce' })
+const reducedFailures: string[] = []
 type Result = { name: string; overflow: boolean; allowClip: string | null; bleed: number; bleedT: number; start: number; end: number; sheet: string }
 const results: Result[] = []
 
@@ -57,8 +61,10 @@ for (const f of files) {
   const overflow = /overflow:\s*visible/.test(src)
   const allowClip = src.match(/\/\/ la-allow-clip: (.*)/)?.[1] ?? null
   const Icon = (await import(join(dir, f))).default
+  const markup = `<body>${renderToString(<Icon size={S} animate />)}</body>`
+  await Promise.all([page.setContent(markup), reducedPage.setContent(markup)])
+  if (await reducedPage.evaluate(() => document.getAnimations().length > 0)) reducedFailures.push(name)
   // first pass: how long does it run?
-  await page.setContent(`<body>${renderToString(<Icon size={S} animate />)}</body>`)
   const end = await page.evaluate(() =>
     Math.max(0, ...document.getAnimations().map((a) => Number(a.effect!.getComputedTiming().endTime))),
   )
@@ -172,6 +178,10 @@ if (flagged.length) {
   await p2.screenshot({ path: join(outDir, 'audit-motion.png'), fullPage: true })
   await p2.context().browser()!.close()
   console.log(`\nsheet: ${join(outDir, 'audit-motion.png')}  (rest | frame 0 | worst bleed frame, frame in red | last frame)`)
+}
+if (reducedFailures.length) {
+  console.error(`Animations still active with reduced motion: ${reducedFailures.join(', ')}`)
+  process.exitCode = 1
 }
 if (failures) {
   console.error(`\n${failures} icon(s) with BLEED, START JUMP or END DIFFERS`)

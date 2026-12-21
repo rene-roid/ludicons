@@ -6,9 +6,7 @@ export interface BanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Rubber stamp: the sign crouches, then is yanked up off the page toward you, huge and tilted like a stamp
-// in a fist, hovers a beat, and slams back onto the page at its real size; impact ticks burst off its four sides and it
-// recovers from the hit. Looming over the page is the story, so overflow is visible.
+// The sign lifts and stamps down, sending out four short impact marks.
 const css = `
 .la-ban { overflow: visible; }
 .la-ban .la-ban__stamp, .la-ban .la-ban__fx-ticks { transform-box: view-box; transform-origin: 12px 12px; }
@@ -18,9 +16,9 @@ const css = `
 @keyframes la-ban-stamp {
   0% { transform: none; animation-timing-function: ease-in-out; }
   10% { transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { transform: scale(1.75) rotate(-20deg); animation-timing-function: ease-in-out; }
-  30% { transform: scale(1.68) rotate(-17deg); animation-timing-function: ease-in-out; }
-  36% { transform: scale(1.75) rotate(-21deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  24% { transform: scale(1.14) rotate(-10deg); animation-timing-function: ease-in-out; }
+  30% { transform: scale(1.1) rotate(-8deg); animation-timing-function: ease-in-out; }
+  36% { transform: scale(1.14) rotate(-11deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   45% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   64%, 100% { transform: none; }
 }

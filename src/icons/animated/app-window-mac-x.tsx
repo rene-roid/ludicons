@@ -7,12 +7,12 @@ export interface AppWindowMacXIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 }
 
 const css = `
-.la-app-window-mac-x:hover .la-app-window-mac-x__x1, .la-app-window-mac-x.la-on .la-app-window-mac-x__x1 { animation: la-app-window-mac-x-draw .18s ease-out both; }
-.la-app-window-mac-x:hover .la-app-window-mac-x__x2, .la-app-window-mac-x.la-on .la-app-window-mac-x__x2 { animation: la-app-window-mac-x-draw .18s .16s ease-out both; }
+.la-app-window-mac-x:hover .la-app-window-mac-x__x1, .la-app-window-mac-x.la-on .la-app-window-mac-x__x1 { animation: la-app-window-mac-x-draw .3s ease-in-out both; }
+.la-app-window-mac-x:hover .la-app-window-mac-x__x2, .la-app-window-mac-x.la-on .la-app-window-mac-x__x2 { animation: la-app-window-mac-x-draw .3s .08s ease-in-out both; }
 .la-app-window-mac-x:hover .la-app-window-mac-x__win, .la-app-window-mac-x.la-on .la-app-window-mac-x__win { animation: la-app-window-mac-x-shake .5s .32s ease-in-out both; }
 @keyframes la-app-window-mac-x-draw {
-  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
-  to { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .74; }
 }
 @keyframes la-app-window-mac-x-shake {
   0%, 100% { transform: none; }

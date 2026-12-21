@@ -11,7 +11,8 @@ const css = `
 .la-align-end-vertical:hover .la-align-end-vertical__edge, .la-align-end-vertical.la-on .la-align-end-vertical__edge { animation: la-align-end-vertical-give .75s ease-out both; }
 .la-align-end-vertical:hover .la-align-end-vertical__other, .la-align-end-vertical.la-on .la-align-end-vertical__other { animation: la-align-end-vertical-hop .75s ease-out both; }
 @keyframes la-align-end-vertical-drop {
-  0% { transform: translateX(-7px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
   42%, 100% { transform: none; }
 }
 @keyframes la-align-end-vertical-give {

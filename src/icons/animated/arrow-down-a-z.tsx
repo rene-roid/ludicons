@@ -6,31 +6,19 @@ export interface ArrowDownAZIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Sorting: the pair gets shuffled out of order, then juggled back past each other into place, spinning as they pass, while the arrow pumps down.
+// The arrow leads a staggered sweep through the labels in sort order.
 const css = `
-.la-arrow-down-a-z__top, .la-arrow-down-a-z__bottom { transform-box: fill-box; transform-origin: center; }
-.la-arrow-down-a-z:hover .la-arrow-down-a-z__arrow, .la-arrow-down-a-z.la-on .la-arrow-down-a-z__arrow { animation: la-arrow-down-a-z-nudge 1.3s ease-in-out both; }
-.la-arrow-down-a-z:hover .la-arrow-down-a-z__top, .la-arrow-down-a-z.la-on .la-arrow-down-a-z__top { animation: la-arrow-down-a-z-up 1.3s both; }
-.la-arrow-down-a-z:hover .la-arrow-down-a-z__bottom, .la-arrow-down-a-z.la-on .la-arrow-down-a-z__bottom { animation: la-arrow-down-a-z-down 1.3s both; }
+.la-arrow-down-a-z:hover .la-arrow-down-a-z__arrow, .la-arrow-down-a-z.la-on .la-arrow-down-a-z__arrow { animation: la-arrow-down-a-z-nudge .64s ease-in-out both; }
+.la-arrow-down-a-z:hover .la-arrow-down-a-z__top, .la-arrow-down-a-z.la-on .la-arrow-down-a-z__top { animation: la-arrow-down-a-z-step .46s .05s ease-in-out both; }
+.la-arrow-down-a-z:hover .la-arrow-down-a-z__bottom, .la-arrow-down-a-z.la-on .la-arrow-down-a-z__bottom { animation: la-arrow-down-a-z-step .46s .19s ease-in-out both; }
 @keyframes la-arrow-down-a-z-nudge {
-  0%, 40%, 100% { transform: none; }
-  50% { transform: translateY(-1.2px); }
-  66% { transform: translateY(2.4px); }
-  86% { transform: none; }
+  0%, 100% { transform: none; }
+  24% { transform: translateY(-1.5px); }
+  54% { transform: translateY(2.5px); }
 }
-@keyframes la-arrow-down-a-z-up {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  16%  { transform: translate(3px, 5px) scale(.8) rotate(25deg); animation-timing-function: ease-out; }
-  30%, 36% { transform: translateY(10px); animation-timing-function: ease-in-out; }
-  64%  { transform: translate(3px, 5px) scale(.8) rotate(-25deg); animation-timing-function: ease-out; }
-  88%, 100% { transform: none; }
-}
-@keyframes la-arrow-down-a-z-down {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  16%  { transform: translate(-2px, -5px) scale(.8) rotate(-25deg); animation-timing-function: ease-out; }
-  30%, 36% { transform: translateY(-10px); animation-timing-function: ease-in-out; }
-  64%  { transform: translate(-2px, -5px) scale(.8) rotate(25deg); animation-timing-function: ease-out; }
-  88%, 100% { transform: none; }
+@keyframes la-arrow-down-a-z-step {
+  0%, 100% { transform: none; }
+  44% { transform: translateY(2px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-down-a-z .la-arrow-down-a-z__arrow, .la-arrow-down-a-z .la-arrow-down-a-z__top, .la-arrow-down-a-z .la-arrow-down-a-z__bottom { animation: none !important; } }
 `

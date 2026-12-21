@@ -8,15 +8,16 @@ export interface AdIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 const css = `
 .la-ad:hover .la-frame, .la-ad.la-on .la-frame { animation: la-ad-draw .7s ease-out both; }
-.la-ad:hover .la-a, .la-ad.la-on .la-a { animation: la-ad-rise .4s .35s ease-out both; }
-.la-ad:hover .la-d, .la-ad.la-on .la-d { animation: la-ad-rise .4s .5s ease-out both; }
+.la-ad:hover .la-a, .la-ad.la-on .la-a { animation: la-ad-rise .4s .12s ease-in-out both; }
+.la-ad:hover .la-d, .la-ad.la-on .la-d { animation: la-ad-rise .4s .22s ease-in-out both; }
 @keyframes la-ad-draw {
-  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
-  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .36; }
 }
 @keyframes la-ad-rise {
-  from { transform: translateY(3px); opacity: 0; }
-  to   { transform: translateY(0); opacity: 1; }
+  0%, 100% { transform: none; }
+  30% { transform: translateY(1.4px); }
+  62% { transform: translateY(-1px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-ad .la-frame, .la-ad .la-a, .la-ad .la-d { animation: none !important; } }
 `

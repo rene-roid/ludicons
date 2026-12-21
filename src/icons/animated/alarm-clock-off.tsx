@@ -13,7 +13,7 @@ const css = `
 .la-alarm-clock-off:hover .la-alarm-clock-off__body, .la-alarm-clock-off.la-on .la-alarm-clock-off__body { animation: la-alarm-clock-off-rattle .75s ease-in-out both; }
 .la-alarm-clock-off:hover .la-alarm-clock-off__bell-l, .la-alarm-clock-off.la-on .la-alarm-clock-off__bell-l { animation: la-alarm-clock-off-bell .75s ease-in-out both; }
 .la-alarm-clock-off:hover .la-alarm-clock-off__bell-r, .la-alarm-clock-off.la-on .la-alarm-clock-off__bell-r { animation: la-alarm-clock-off-bell .75s .03s ease-in-out both; }
-.la-alarm-clock-off:hover .la-alarm-clock-off__slash, .la-alarm-clock-off.la-on .la-alarm-clock-off__slash { animation: la-alarm-clock-off-draw .22s .3s cubic-bezier(.5,0,.9,.4) both; }
+.la-alarm-clock-off:hover .la-alarm-clock-off__slash, .la-alarm-clock-off.la-on .la-alarm-clock-off__slash { animation: la-alarm-clock-off-draw .52s ease-in-out both; }
 @keyframes la-alarm-clock-off-rattle {
   0%, 100% { transform: none; }
   8%  { transform: translateY(-1px) rotate(-8deg); }
@@ -29,8 +29,8 @@ const css = `
   18%, 36% { transform: translateY(-.5px) rotate(16deg); }
 }
 @keyframes la-alarm-clock-off-draw {
-  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
-  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .95; }
 }
 @media (prefers-reduced-motion: reduce) { .la-alarm-clock-off .la-alarm-clock-off__body, .la-alarm-clock-off .la-alarm-clock-off__bell-l, .la-alarm-clock-off .la-alarm-clock-off__bell-r, .la-alarm-clock-off .la-alarm-clock-off__slash { animation: none !important; } }
 `

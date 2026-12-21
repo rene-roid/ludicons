@@ -25,7 +25,7 @@ const css = `
   42% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   74%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-calendar-check .la-calendar-check__page, .la-calendar-check .la-calendar-check__mark { transform-box: fill-box; transform-origin: center; } }
+@media (prefers-reduced-motion: reduce) { .la-calendar-check .la-calendar-check__page, .la-calendar-check .la-calendar-check__mark { animation: none !important; } }
 `
 
 export function CalendarCheckIcon({ size = 24, animate, className, ...props }: CalendarCheckIconProps) {

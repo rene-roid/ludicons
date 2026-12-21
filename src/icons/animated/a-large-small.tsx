@@ -8,12 +8,12 @@ export interface ALargeSmallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 
 const css = `
 .la-a-large-small .la-big, .la-a-large-small .la-small { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-a-large-small:hover .la-big, .la-a-large-small.la-on .la-big { animation: la-a-large-small-pop .55s cubic-bezier(.2,.9,.3,1) both; }
-.la-a-large-small:hover .la-small, .la-a-large-small.la-on .la-small { animation: la-a-large-small-pop .55s .12s cubic-bezier(.2,.9,.3,1) both; }
+.la-a-large-small:hover .la-big, .la-a-large-small.la-on .la-big { animation: la-a-large-small-pop .55s ease-in-out both; }
+.la-a-large-small:hover .la-small, .la-a-large-small.la-on .la-small { animation: la-a-large-small-pop .55s .12s ease-in-out both; }
 @keyframes la-a-large-small-pop {
-  0%   { transform: scale(.4); opacity: 0; }
-  40%  { opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
+  0%, 100% { transform: none; }
+  30% { transform: scale(.82); }
+  60% { transform: scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) { .la-a-large-small .la-big, .la-a-large-small .la-small { animation: none !important; } }
 `

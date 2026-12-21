@@ -7,11 +7,11 @@ export interface AArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 const css = `
-.la-a-arrow-up:hover .la-arrow, .la-a-arrow-up.la-on .la-arrow { animation: la-a-arrow-up-rise .6s cubic-bezier(.2,.9,.3,1) both; }
+.la-a-arrow-up:hover .la-arrow, .la-a-arrow-up.la-on .la-arrow { animation: la-a-arrow-up-rise .6s ease-in-out both; }
 @keyframes la-a-arrow-up-rise {
-  0%   { transform: translateY(9px); opacity: 0; }
-  40%  { opacity: 1; }
-  100% { transform: translateY(0); opacity: 1; }
+  0%, 100% { transform: none; }
+  25% { transform: translateY(2px); }
+  56% { transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-a-arrow-up .la-arrow { animation: none !important; } }
 `

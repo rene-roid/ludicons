@@ -47,7 +47,7 @@ const css = `
   56.36% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   59.55% { transform: translateY(.96px) scale(1.4, .7); animation-timing-function: ease-out; }
   72.73%, 100% { transform: none; }
-}}
+}
 @media (prefers-reduced-motion: reduce) { .la-badge-info .la-badge-info__seal, .la-badge-info .la-badge-info__fx-tick, .la-badge-info .la-badge-info__stem, .la-badge-info .la-badge-info__dot { animation: none !important; } }
 `
 

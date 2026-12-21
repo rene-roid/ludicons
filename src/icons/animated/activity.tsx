@@ -7,10 +7,10 @@ export interface ActivityIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 const css = `
-.la-activity:hover .la-line, .la-activity.la-on .la-line { animation: la-activity-draw .9s ease-out both; }
-@keyframes la-activity-draw {
-  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
-  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+.la-activity:hover .la-line, .la-activity.la-on .la-line { animation: la-activity-sweep .85s ease-in-out both; }
+@keyframes la-activity-sweep {
+  0% { stroke-dasharray: 1.05 .22; stroke-dashoffset: 0; }
+  100% { stroke-dasharray: 1.05 .22; stroke-dashoffset: 1.27; }
 }
 @media (prefers-reduced-motion: reduce) { .la-activity .la-line { animation: none !important; } }
 `

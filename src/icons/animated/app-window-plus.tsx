@@ -8,12 +8,14 @@ export interface AppWindowPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 
 const css = `
 .la-app-window-plus__sym { transform-box: view-box; transform-origin: 19px 17px; }
-.la-app-window-plus:hover .la-app-window-plus__sym, .la-app-window-plus.la-on .la-app-window-plus__sym { animation: la-app-window-plus-spin-in .45s cubic-bezier(.2,.9,.3,1) both; }
+.la-app-window-plus:hover .la-app-window-plus__sym, .la-app-window-plus.la-on .la-app-window-plus__sym { animation: la-app-window-plus-turn .45s ease-in-out both; }
 .la-app-window-plus:hover .la-app-window-plus__win, .la-app-window-plus.la-on .la-app-window-plus__win { animation: la-app-window-plus-expand .55s .3s ease-in-out both; }
 .la-app-window-plus__win { transform-box: view-box; transform-origin: 2px 4px; }
-@keyframes la-app-window-plus-spin-in {
-  from { transform: rotate(-90deg) scale(0); }
-  to { transform: none; }
+@keyframes la-app-window-plus-turn {
+  0% { transform: none; }
+  28% { transform: rotate(-12deg) scale(.72); }
+  62% { transform: rotate(8deg) scale(1.09); }
+  100% { transform: none; }
 }
 @keyframes la-app-window-plus-expand {
   0%, 100% { transform: none; }

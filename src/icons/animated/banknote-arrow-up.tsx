@@ -6,17 +6,15 @@ export interface BanknoteArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Money going out: the arrow crouches and kicks up, and a bill is shot up off the stack with it and
-// keeps flying up out of the frame, thinning out as it goes.
+// A second bill slides behind the stack as the arrow signals the transfer.
 const css = `
-.la-banknote-arrow-up { overflow: visible; }
 .la-banknote-arrow-up__fx-bill-1 { opacity: 0; }
 .la-banknote-arrow-up:hover .la-banknote-arrow-up__fx-bill-1, .la-banknote-arrow-up.la-on .la-banknote-arrow-up__fx-bill-1 { animation: la-banknote-arrow-up-travel 1.05s both; }
 @keyframes la-banknote-arrow-up-travel {
   0%, 22% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  48% { opacity: 1; transform: translateY(-18px); animation-timing-function: cubic-bezier(.3, .6, .6, 1); }
-  64% { opacity: 0; transform: translateY(-25px); animation-timing-function: steps(1, end); }
+  42% { opacity: 1; transform: translateY(-3px); animation-timing-function: cubic-bezier(.3, .6, .6, 1); }
+  58% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
   65%, 100% { opacity: 0; transform: none; }
 }
 .la-banknote-arrow-up__arrow { transform-box: view-box; transform-origin: 19px 22px; }

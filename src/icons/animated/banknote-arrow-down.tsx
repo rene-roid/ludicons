@@ -6,17 +6,16 @@ export interface BanknoteArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Money coming in: the arrow coils up, a whole bill drops in from above the frame and lands on the stack as the arrow
-// stabs down; the stack thuds under it and the arrow squashes at the bottom, then eases back.
+// A second bill slides behind the stack as the arrow signals the transfer.
 const css = `
-.la-banknote-arrow-down { overflow: visible; }
 .la-banknote-arrow-down__fx-bill-1 { opacity: 0; }
 .la-banknote-arrow-down__bill { transform-box: view-box; transform-origin: 12px 18px; }
 .la-banknote-arrow-down:hover .la-banknote-arrow-down__bill, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__bill { animation: la-banknote-arrow-down-thud 1.05s both; }
 .la-banknote-arrow-down:hover .la-banknote-arrow-down__fx-bill-1, .la-banknote-arrow-down.la-on .la-banknote-arrow-down__fx-bill-1 { animation: la-banknote-arrow-down-travel 1.05s both; }
 @keyframes la-banknote-arrow-down-travel {
-  0%, 12% { opacity: 0; transform: translateY(-20px); animation-timing-function: steps(1, end); }
-  13% { opacity: 1; transform: translateY(-20px); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
+  0%, 12% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  13% { opacity: 0; transform: translateY(-5px); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
+  24% { opacity: 1; transform: translateY(-3.8px); animation-timing-function: ease-in; }
   40% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   41%, 100% { opacity: 0; transform: none; }
 }

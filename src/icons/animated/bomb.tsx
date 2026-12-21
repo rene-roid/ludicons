@@ -8,7 +8,7 @@ export interface BombIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Boom: the fuse spits a flickering starburst of sparks while the bomb trembles, faster and faster, and
 // swells; then it blows: in one frame it is gone and a jagged pow star bursts out of its centre with thick
-// blast lines shooting off it. A fresh bomb then drops back in from above, huge and tilted, slams down at
+// blast lines shooting off it. A fresh bomb then drops back in from above, slightly tilted, slams down at
 // its real size with impact ticks off its four sides, and settles. The blast leaving the frame is the
 // story, so overflow is visible.
 const css = `
@@ -53,8 +53,8 @@ const css = `
 }
 @keyframes la-bomb-slam {
   0% { transform: none; animation-timing-function: steps(1, end); }
-  42% { transform: translateY(-3px) scale(1.85) rotate(-28deg); animation-timing-function: ease-out; }
-  47% { transform: translateY(-2px) scale(1.7) rotate(-20deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  42% { transform: translateY(-1px) scale(1.13) rotate(-12deg); animation-timing-function: ease-out; }
+  47% { transform: translateY(-.6px) scale(1.08) rotate(-8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   55% { transform: translateY(0) scale(.9) rotate(3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   70%, 100% { transform: none; }
 }

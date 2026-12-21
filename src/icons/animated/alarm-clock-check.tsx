@@ -29,8 +29,8 @@ const css = `
 }
 .la-alarm-clock-check:hover .la-alarm-clock-check__check, .la-alarm-clock-check.la-on .la-alarm-clock-check__check { animation: la-alarm-clock-check-draw .4s .45s ease-out both; }
 @keyframes la-alarm-clock-check-draw {
-  from { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
-  to   { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .65; }
 }
 @media (prefers-reduced-motion: reduce) { .la-alarm-clock-check .la-alarm-clock-check__body, .la-alarm-clock-check .la-alarm-clock-check__bell-l, .la-alarm-clock-check .la-alarm-clock-check__bell-r, .la-alarm-clock-check .la-alarm-clock-check__check { animation: none !important; } }
 `

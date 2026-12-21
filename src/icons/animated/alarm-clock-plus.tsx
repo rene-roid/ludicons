@@ -28,8 +28,13 @@ const css = `
   14%, 28%, 42%, 56% { transform: translateY(-.5px) rotate(16deg); }
 }
 .la-alarm-clock-plus .la-alarm-clock-plus__plus { transform-box: view-box; transform-origin: 12px 13px; }
-.la-alarm-clock-plus:hover .la-alarm-clock-plus__plus, .la-alarm-clock-plus.la-on .la-alarm-clock-plus__plus { animation: la-alarm-clock-plus-spin-in .5s .45s cubic-bezier(.2,.9,.3,1) both; }
-@keyframes la-alarm-clock-plus-spin-in { from { transform: rotate(-90deg) scale(0); } to { transform: none; } }
+.la-alarm-clock-plus:hover .la-alarm-clock-plus__plus, .la-alarm-clock-plus.la-on .la-alarm-clock-plus__plus { animation: la-alarm-clock-plus-turn .5s .45s ease-in-out both; }
+@keyframes la-alarm-clock-plus-turn {
+  0% { transform: none; }
+  28% { transform: rotate(-12deg) scale(.72); }
+  62% { transform: rotate(8deg) scale(1.09); }
+  100% { transform: none; }
+}
 @media (prefers-reduced-motion: reduce) { .la-alarm-clock-plus .la-alarm-clock-plus__body, .la-alarm-clock-plus .la-alarm-clock-plus__bell-l, .la-alarm-clock-plus .la-alarm-clock-plus__bell-r, .la-alarm-clock-plus .la-alarm-clock-plus__plus { animation: none !important; } }
 `
 

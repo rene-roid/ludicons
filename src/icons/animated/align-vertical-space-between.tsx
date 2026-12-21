@@ -12,11 +12,13 @@ const css = `
 .la-align-vertical-space-between:hover .la-align-vertical-space-between__rail-a, .la-align-vertical-space-between.la-on .la-align-vertical-space-between__rail-a { animation: la-align-vertical-space-between-hit-a .8s ease-out both; }
 .la-align-vertical-space-between:hover .la-align-vertical-space-between__rail-b, .la-align-vertical-space-between.la-on .la-align-vertical-space-between__rail-b { animation: la-align-vertical-space-between-hit-b .8s ease-out both; }
 @keyframes la-align-vertical-space-between-fly-a {
-  0% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
   38%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-space-between-fly-b {
-  0% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
   38%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-space-between-hit-a {

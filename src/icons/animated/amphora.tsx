@@ -34,9 +34,9 @@ const css = `
   66%, 100% { transform: none; }
 }
 @keyframes la-amphora-puff {
-  0%, 26% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  36% { opacity: 1; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-  60%, 100% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: -1; }
+  0%, 26% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  36% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  60%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-amphora .la-amphora__left, .la-amphora .la-amphora__right, .la-amphora .la-amphora__lid, .la-amphora .la-amphora__fx-puff-l, .la-amphora .la-amphora__fx-puff-r { animation: none !important; } }
 `

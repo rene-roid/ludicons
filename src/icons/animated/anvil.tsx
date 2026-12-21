@@ -16,13 +16,13 @@ const css = `
 .la-anvil:hover .la-anvil__fx-spark-l, .la-anvil.la-on .la-anvil__fx-spark-l { animation: la-anvil-spark 1.1s ease-out both; }
 .la-anvil:hover .la-anvil__fx-spark-r, .la-anvil.la-on .la-anvil__fx-spark-r { animation: la-anvil-spark 1.1s ease-out both; }
 @keyframes la-anvil-swing {
-  0% { opacity: 0; transform: rotate(48deg); }
-  10% { opacity: 1; transform: rotate(48deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  0% { opacity: 0; transform: rotate(24deg); }
+  10% { opacity: 1; transform: rotate(24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
   28% { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  40% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  40% { opacity: 1; transform: rotate(14deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
   56% { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  72% { opacity: 1; transform: rotate(38deg); }
-  86%, 100% { opacity: 0; transform: rotate(48deg); }
+  72% { opacity: 1; transform: rotate(19deg); }
+  86%, 100% { opacity: 0; transform: rotate(24deg); }
 }
 @keyframes la-anvil-ring {
   0%, 27%, 55%, 100% { transform: none; }
@@ -34,9 +34,9 @@ const css = `
   30%, 58% { transform: translateY(.4px); }
 }
 @keyframes la-anvil-spark {
-  0%, 27%, 55% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-  30%, 58% { opacity: 1; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-  42%, 70%, 100% { opacity: 0; stroke-dasharray: 1 1; stroke-dashoffset: -1; }
+  0%, 27%, 55% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  30%, 58% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  42%, 70%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-anvil .la-anvil__top, .la-anvil .la-anvil__base, .la-anvil .la-anvil__fx-hammer, .la-anvil .la-anvil__fx-spark-l, .la-anvil .la-anvil__fx-spark-r { animation: none !important; } }
 `
