@@ -603,16 +603,16 @@ alphabetical order lucide.dev/icons lists them.
 | 544 | `clock-6` | `clock-6.tsx` | time-lapse: clock's time-lapse with the short hand on 6 | ✅ done |
 | 545 | `clock-7` | `clock-7.tsx` | time-lapse: clock's time-lapse with the short hand on 7 | ✅ done |
 
-## Batch 30 — in progress (the 20 icons after `clock-7`)
+## Batch 30 — up to `cloud-hail` (438 / 2177; 14 of 20 shipped after four blind rounds. Need human input, all dropped at the concept stage: `closed-caption` (the CC letters have no action: typing them is a redraw, a press-and-flood repeats circle-letter's, and roll-up is captions'); `cloud` (one soft outline drawn as one path: a drift is a generic slide across a full-width frame, a billow needs stand-ins with a non-uniform scale, which reads as jelly or shrinking, and a bob is a generic bounce); `cloud-backup` (the history arrow is two arcs of different radii and a line round no single centre, so turning it sweeps through the cloud's outline, and redrawing it is a redraw); `cloud-cog` (an 8-tooth cog's turn is invisible at 24px); `cloud-fog` (the mist lines can only slide past each other or be wiped through, and lowering the cloud onto them is a causeless sag); `cloud-hail` (the hailstones are 2px dots and there is no ground for them to bounce off). The icons still waiting on human input from batches 14–29 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 546 | `clock-8` | `clock-8.tsx` | time-lapse: clock's time-lapse with the short hand on 8 | ✅ done |
 | 547 | `clock-9` | `clock-9.tsx` | time-lapse: clock's time-lapse with the short hand on 9 | ✅ done |
-| 548 | `clock-arrow-down` | `clock-arrow-down.tsx` | turned back: the arrow is drawn back and jabbed down, and the jab sends the clock's hands whirling backward, the long hand twice round while the short hand goes round once, braking back onto the time shown | ✅ done |
-| 549 | `clock-arrow-left` | `clock-arrow-left.tsx` | rewind: the arrow is drawn back and jabbed left, and the hands whirl backward, clock's time-lapse in reverse | ✅ done |
-| 550 | `clock-arrow-right` | `clock-arrow-right.tsx` | fast-forward: the arrow is drawn back and jabbed right, and the jab sends the hands whirling ahead, clock's time-lapse | ✅ done |
-| 551 | `clock-arrow-up` | `clock-arrow-up.tsx` | moved on: the arrow is drawn back and jabbed up, and the hands whirl forward, clock's time-lapse | ✅ done |
+| 548 | `clock-arrow-down` | `clock-arrow-down.tsx` | turned back: the arrow gives a small jab down (about a pixel at 24px, the arrow sits inside the hands' reach), which sends the clock's hands whirling backward, the long hand twice round while the short hand goes round once, braking back onto the time shown | ✅ done |
+| 549 | `clock-arrow-left` | `clock-arrow-left.tsx` | rewind: the arrow gives a small jab left and the hands whirl backward, passing behind it, clock's time-lapse in reverse | ✅ done |
+| 550 | `clock-arrow-right` | `clock-arrow-right.tsx` | fast-forward: the arrow gives a small jab right and the hands whirl ahead, passing behind it, clock's time-lapse | ✅ done |
+| 551 | `clock-arrow-up` | `clock-arrow-up.tsx` | moved on: the arrow gives a small jab up and the hands whirl forward, passing behind it, clock's time-lapse | ✅ done |
 | 552 | `clock-check` | `clock-check.tsx` | on time, done: clock's time-lapse runs, and as the hands brake onto the time the tick is pressed down, its long stroke pulled back, then flicked out fast the moment they land | ✅ done |
 | 553 | `clock-exclamation-point` | `clock-exclamation-point.tsx` | overdue: clock's time-lapse races the hours by, and as the hands land the ! crouches down hard, springs up to attention and stamps, knocking its dot a hop | ✅ done |
 | 554 | `clock-fading` | `clock-fading.tsx` | time-lapse: clock's time-lapse inside the faded face, which holds still | ✅ done |
