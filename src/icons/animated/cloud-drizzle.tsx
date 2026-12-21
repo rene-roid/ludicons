@@ -6,19 +6,21 @@ export interface CloudDrizzleIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// It drizzles: column by column, left, middle, right, the drops stream down two places at a steady rain speed. Each
+// It drizzles: the drops stream down two places, the shower picking up and easing off quickly, all three columns together so
+// the middle column stays staggered against the outer ones (staggering the columns in time lined them up into a
+// grid of dots). Each
 // column is drawn as one dashed __fx line from just under the cloud's outline to the foot of the column, its 1u
 // dashes 5u apart lined up exactly on Lucide's drops, so at rest it is identical; the dashes run down the line, a new
 // drop growing out of its top end and the lowest shrinking away into its bottom end. Nothing fades: half-grey drops
 // read as smudges at 24px, and stretched streaks lined the columns up into rain bars.
 const css = `
 .la-cloud-drizzle .la-cloud-drizzle__fx-col-l, .la-cloud-drizzle .la-cloud-drizzle__fx-col-m, .la-cloud-drizzle .la-cloud-drizzle__fx-col-r { opacity: 0; }
-.la-cloud-drizzle:hover .la-cloud-drizzle__drops-l, .la-cloud-drizzle.la-on .la-cloud-drizzle__drops-l { animation: la-cloud-drizzle-hide 0.75s 0s steps(1, end) both; }
-.la-cloud-drizzle:hover .la-cloud-drizzle__fx-col-l, .la-cloud-drizzle.la-on .la-cloud-drizzle__fx-col-l { animation: la-cloud-drizzle-fall-l 0.75s 0s linear both; }
-.la-cloud-drizzle:hover .la-cloud-drizzle__drops-m, .la-cloud-drizzle.la-on .la-cloud-drizzle__drops-m { animation: la-cloud-drizzle-hide 0.75s 0.2s steps(1, end) both; }
-.la-cloud-drizzle:hover .la-cloud-drizzle__fx-col-m, .la-cloud-drizzle.la-on .la-cloud-drizzle__fx-col-m { animation: la-cloud-drizzle-fall-m 0.75s 0.2s linear both; }
-.la-cloud-drizzle:hover .la-cloud-drizzle__drops-r, .la-cloud-drizzle.la-on .la-cloud-drizzle__drops-r { animation: la-cloud-drizzle-hide 0.75s 0.4s steps(1, end) both; }
-.la-cloud-drizzle:hover .la-cloud-drizzle__fx-col-r, .la-cloud-drizzle.la-on .la-cloud-drizzle__fx-col-r { animation: la-cloud-drizzle-fall-r 0.75s 0.4s linear both; }
+.la-cloud-drizzle:hover .la-cloud-drizzle__drops-l, .la-cloud-drizzle.la-on .la-cloud-drizzle__drops-l { animation: la-cloud-drizzle-hide .8s steps(1, end) both; }
+.la-cloud-drizzle:hover .la-cloud-drizzle__fx-col-l, .la-cloud-drizzle.la-on .la-cloud-drizzle__fx-col-l { animation: la-cloud-drizzle-fall-l .8s cubic-bezier(.4, 0, .7, 1) both; }
+.la-cloud-drizzle:hover .la-cloud-drizzle__drops-m, .la-cloud-drizzle.la-on .la-cloud-drizzle__drops-m { animation: la-cloud-drizzle-hide .8s steps(1, end) both; }
+.la-cloud-drizzle:hover .la-cloud-drizzle__fx-col-m, .la-cloud-drizzle.la-on .la-cloud-drizzle__fx-col-m { animation: la-cloud-drizzle-fall-m .8s cubic-bezier(.4, 0, .7, 1) both; }
+.la-cloud-drizzle:hover .la-cloud-drizzle__drops-r, .la-cloud-drizzle.la-on .la-cloud-drizzle__drops-r { animation: la-cloud-drizzle-hide .8s steps(1, end) both; }
+.la-cloud-drizzle:hover .la-cloud-drizzle__fx-col-r, .la-cloud-drizzle.la-on .la-cloud-drizzle__fx-col-r { animation: la-cloud-drizzle-fall-r .8s cubic-bezier(.4, 0, .7, 1) both; }
 @keyframes la-cloud-drizzle-hide {
   0% { opacity: 0; }
   100% { opacity: 1; }

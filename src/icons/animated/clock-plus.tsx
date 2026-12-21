@@ -18,17 +18,17 @@ const css = `
 .la-clock-plus:hover .la-clock-plus__fx-hour, .la-clock-plus.la-on .la-clock-plus__fx-hour { animation: la-clock-plus-hour 1.5s both; }
 @keyframes la-clock-plus-hide {
   0% { opacity: 0; }
-  90%, 100% { opacity: 1; }
+  87%, 100% { opacity: 1; }
 }
 @keyframes la-clock-plus-minute {
-  0%, 22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  90% { opacity: 1; transform: rotate(720deg); }
-  90.1%, 100% { opacity: 0; transform: rotate(720deg); }
+  0%, 19% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  87% { opacity: 1; transform: rotate(720deg); }
+  87.1%, 100% { opacity: 0; transform: rotate(720deg); }
 }
 @keyframes la-clock-plus-hour {
-  0%, 22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  90% { opacity: 1; transform: rotate(360deg); }
-  90.1%, 100% { opacity: 0; transform: rotate(360deg); }
+  0%, 19% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  87% { opacity: 1; transform: rotate(360deg); }
+  87.1%, 100% { opacity: 0; transform: rotate(360deg); }
 }
 .la-clock-plus:hover .la-clock-plus__across, .la-clock-plus.la-on .la-clock-plus__across, .la-clock-plus:hover .la-clock-plus__upright, .la-clock-plus.la-on .la-clock-plus__upright { animation: la-clock-plus-tap 1.5s both; }
 @keyframes la-clock-plus-tap {
