@@ -26,19 +26,19 @@ const css = `
 }
 @keyframes la-circle-speed-lines-reach {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  24%, 29% { transform: scaleX(.3); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  24%, 29% { transform: scaleX(.52); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
   40% { transform: scaleX(1.25); animation-timing-function: ease-in-out; }
   86%, 100% { transform: none; }
 }
 @keyframes la-circle-speed-lines-reach-2 {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  24%, 30% { transform: scaleX(.3); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  24%, 30% { transform: scaleX(.52); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
   44% { transform: scaleX(1.25); animation-timing-function: ease-in-out; }
   90%, 100% { transform: none; }
 }
 @keyframes la-circle-speed-lines-reach-3 {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  24%, 31% { transform: scaleX(.3); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  24%, 31% { transform: scaleX(.52); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
   48% { transform: scaleX(1.25); animation-timing-function: ease-in-out; }
   94%, 100% { transform: none; }
 }

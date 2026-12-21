@@ -8,7 +8,7 @@ export interface AstroidIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Boomerang throwing star: it is cocked back, then flung out on one smooth looping flight, shrinking into the distance at the far end of the loop and spinning as it goes, and comes sailing home from the other side, gliding into its spot.
 const css = `
-.la-astroid__orbit { transform-box: view-box; transform-origin: 12px 8.4px; }
+.la-astroid__orbit { transform-box: view-box; transform-origin: 12px 9.4px; }
 .la-astroid__spin, .la-astroid__size { transform-box: view-box; transform-origin: 12px 12px; }
 .la-astroid:hover .la-astroid__orbit, .la-astroid.la-on .la-astroid__orbit { animation: la-astroid-orbit 1.3s both; }
 .la-astroid:hover .la-astroid__spin, .la-astroid.la-on .la-astroid__spin { animation: la-astroid-spin 1.3s both; }
@@ -27,7 +27,7 @@ const css = `
 @keyframes la-astroid-size {
   0% { transform: none; animation-timing-function: ease-in-out; }
   12% { transform: scale(.94); animation-timing-function: ease-in-out; }
-  42% { transform: scale(.4); animation-timing-function: ease-in-out; }
+  42% { transform: scale(.55); animation-timing-function: ease-in-out; }
   72%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-astroid .la-astroid__orbit, .la-astroid .la-astroid__spin, .la-astroid .la-astroid__size { animation: none !important; } }

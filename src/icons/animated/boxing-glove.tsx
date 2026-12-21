@@ -44,7 +44,6 @@ export function BoxingGloveIcon({ size = 24, animate, className, ...props }: Box
         <path d="M5 7a2 2 0 0 0-2 2v2.5a5.5 5.5 0 0 0 4.1 5.32c.501.132.9.554.9 1.072V20a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2a1 1 0 0 1 .293-.707C20.293 16.293 21 14 21 12V7a5 5 0 0 0-5-5h-4a5 5 0 0 0-5 5z" />
         <path d="M7 7v4" />
       </g>
-      {/* impact lines burst out of the corners when the big punch lands */}
     </svg>
   )
 }

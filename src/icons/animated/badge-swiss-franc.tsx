@@ -8,20 +8,22 @@ export interface BadgeSwissFrancIconProps extends Omit<SVGProps<SVGSVGElement>, 
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it eases back up to its size.
-// Then the franc sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a
-// stop.
+// Then the franc sign is struck in like a die: it is held up large while the badge lands, then
+// punched down into the seal, which flinches.
 const css = `
 .la-badge-swiss-franc .la-badge-swiss-franc__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-swiss-franc .la-badge-swiss-franc__fx-tick { opacity: 0; }
 .la-badge-swiss-franc:hover .la-badge-swiss-franc__seal, .la-badge-swiss-franc.la-on .la-badge-swiss-franc__seal { animation: la-badge-swiss-franc-seal 1.1s both; }
 .la-badge-swiss-franc:hover .la-badge-swiss-franc__fx-tick, .la-badge-swiss-franc.la-on .la-badge-swiss-franc__fx-tick { animation: la-badge-swiss-franc-tick 1.1s ease-out both; }
-.la-badge-swiss-franc .la-badge-swiss-franc__coin { transform-box: fill-box; transform-origin: center; }
-.la-badge-swiss-franc:hover .la-badge-swiss-franc__coin, .la-badge-swiss-franc.la-on .la-badge-swiss-franc__coin { animation: la-badge-swiss-franc-toss 1.1s both; }
+.la-badge-swiss-franc .la-badge-swiss-franc__die { transform-box: fill-box; transform-origin: center; }
+.la-badge-swiss-franc:hover .la-badge-swiss-franc__die, .la-badge-swiss-franc.la-on .la-badge-swiss-franc__die { animation: la-badge-swiss-franc-strike 1.1s both; }
 @keyframes la-badge-swiss-franc-seal {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.82%, 100% { transform: none; }
+  41.82% { transform: none; animation-timing-function: ease-in; }
+  47.27% { transform: scale(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.45%, 100% { transform: none; }
 }
 @keyframes la-badge-swiss-franc-tick {
   0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
@@ -29,14 +31,15 @@ const css = `
   34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@keyframes la-badge-swiss-franc-toss {
-  0%, 50.91% { transform: none; animation-timing-function: ease-in-out; }
-  57.27% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
-  85.45% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  86.36% { transform: none; }
-  100% { transform: none; }
+@keyframes la-badge-swiss-franc-strike {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  20% { transform: scale(1.25); animation-timing-function: ease-in-out; }
+  37.27% { transform: scale(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45.45% { transform: scale(.8); animation-timing-function: ease-out; }
+  50% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  70.91%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-badge-swiss-franc .la-badge-swiss-franc__seal, .la-badge-swiss-franc .la-badge-swiss-franc__fx-tick, .la-badge-swiss-franc .la-badge-swiss-franc__coin { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-swiss-franc .la-badge-swiss-franc__seal, .la-badge-swiss-franc .la-badge-swiss-franc__fx-tick, .la-badge-swiss-franc .la-badge-swiss-franc__die { animation: none !important; } }
 `
 
 export function BadgeSwissFrancIcon({ size = 24, animate, className, ...props }: BadgeSwissFrancIconProps) {
@@ -57,7 +60,7 @@ export function BadgeSwissFrancIcon({ size = 24, animate, className, ...props }:
       <style>{css}</style>
       <g className="la-badge-swiss-franc__seal">
         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-        <g className="la-badge-swiss-franc__coin">
+        <g className="la-badge-swiss-franc__die">
           <path d="M11 17V8h4" />
           <path d="M11 12h3" />
           <path d="M9 16h4" />

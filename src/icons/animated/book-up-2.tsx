@@ -26,9 +26,9 @@ const css = `
 @keyframes la-book-up-2-pump {
   0%, 46% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
   55% { transform: translateY(2.5px) scaleY(0.78); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60.5% { transform: translateY(-0.8px) scaleY(1.05); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  60.5% { transform: translateY(-0.5px) scaleY(1.03); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
   68% { transform: translateY(2.5px) scaleY(0.78); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  73.5% { transform: translateY(-0.8px) scaleY(1.05); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  73.5% { transform: translateY(-0.5px) scaleY(1.03); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   92%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-up-2 .la-book-up-2__body, .la-book-up-2 .la-book-up-2__arrow { animation: none !important; } }

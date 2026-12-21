@@ -8,20 +8,22 @@ export interface BadgeEuroIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it eases back up to its size.
-// Then the euro sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a
-// stop.
+// Then the euro sign is struck in like a die: it is held up large while the badge lands, then
+// punched down into the seal, which flinches.
 const css = `
 .la-badge-euro .la-badge-euro__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-euro .la-badge-euro__fx-tick { opacity: 0; }
 .la-badge-euro:hover .la-badge-euro__seal, .la-badge-euro.la-on .la-badge-euro__seal { animation: la-badge-euro-seal 1.1s both; }
 .la-badge-euro:hover .la-badge-euro__fx-tick, .la-badge-euro.la-on .la-badge-euro__fx-tick { animation: la-badge-euro-tick 1.1s ease-out both; }
-.la-badge-euro .la-badge-euro__coin { transform-box: view-box; transform-origin: 12px 12px; }
-.la-badge-euro:hover .la-badge-euro__coin, .la-badge-euro.la-on .la-badge-euro__coin { animation: la-badge-euro-toss 1.1s both; }
+.la-badge-euro .la-badge-euro__die { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-euro:hover .la-badge-euro__die, .la-badge-euro.la-on .la-badge-euro__die { animation: la-badge-euro-strike 1.1s both; }
 @keyframes la-badge-euro-seal {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.82%, 100% { transform: none; }
+  41.82% { transform: none; animation-timing-function: ease-in; }
+  47.27% { transform: scale(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.45%, 100% { transform: none; }
 }
 @keyframes la-badge-euro-tick {
   0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
@@ -29,14 +31,15 @@ const css = `
   34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@keyframes la-badge-euro-toss {
-  0%, 50.91% { transform: none; animation-timing-function: ease-in-out; }
-  57.27% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
-  85.45% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  86.36% { transform: none; }
-  100% { transform: none; }
+@keyframes la-badge-euro-strike {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  20% { transform: scale(1.25); animation-timing-function: ease-in-out; }
+  37.27% { transform: scale(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45.45% { transform: scale(.8); animation-timing-function: ease-out; }
+  50% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  70.91%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-badge-euro .la-badge-euro__seal, .la-badge-euro .la-badge-euro__fx-tick, .la-badge-euro .la-badge-euro__coin { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-euro .la-badge-euro__seal, .la-badge-euro .la-badge-euro__fx-tick, .la-badge-euro .la-badge-euro__die { animation: none !important; } }
 `
 
 export function BadgeEuroIcon({ size = 24, animate, className, ...props }: BadgeEuroIconProps) {
@@ -57,7 +60,7 @@ export function BadgeEuroIcon({ size = 24, animate, className, ...props }: Badge
       <style>{css}</style>
       <g className="la-badge-euro__seal">
         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-        <g className="la-badge-euro__coin">
+        <g className="la-badge-euro__die">
           <path d="M7 12h5" />
           <path d="M15 9.4a4 4 0 1 0 0 5.2" />
         </g>

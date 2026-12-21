@@ -8,7 +8,7 @@ export interface BadgePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it eases back up to its size.
-// The plus is built up: while the badge is lifted both bars are sucked into a dot, and once the seal has
+// The plus is built up: while the badge is lifted both bars are sucked into a small cross, and once the seal has
 // landed the upright shoots out, then the crossbar, each stretching long before it shrinks to length, and the finished cross
 // is screwed home with a twist.
 const css = `
@@ -34,13 +34,13 @@ const css = `
 .la-badge-plus:hover .la-badge-plus__h, .la-badge-plus.la-on .la-badge-plus__h { animation: la-badge-plus-grow-h 1.1s both; }
 @keyframes la-badge-plus-grow-v {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  18.18%, 26.36% { stroke-dasharray: .01 2; stroke-dashoffset: -.495; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.18%, 26.36% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   33.64% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleY(1.28); animation-timing-function: ease-out; }
   46.36%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-badge-plus-grow-h {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  18.18%, 36.36% { stroke-dasharray: .01 2; stroke-dashoffset: -.495; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.18%, 36.36% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   43.64% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: scaleX(1.28); animation-timing-function: ease-out; }
   56.36%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; transform: none; }
 }

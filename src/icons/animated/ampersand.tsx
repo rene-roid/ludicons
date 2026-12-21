@@ -7,13 +7,21 @@ export interface AmpersandIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 const css = `
-.la-ampersand:hover .la-ampersand__stroke, .la-ampersand.la-on .la-ampersand__stroke { animation: la-ampersand-write .75s cubic-bezier(.45, 0, .25, 1) both; }
-.la-ampersand:hover .la-ampersand__bar, .la-ampersand.la-on .la-ampersand__bar { animation: la-ampersand-write .2s .68s ease-out both; }
+.la-ampersand:hover .la-ampersand__stroke, .la-ampersand.la-on .la-ampersand__stroke { animation: la-ampersand-write 1s cubic-bezier(.45, 0, .25, 1) both; }
+.la-ampersand:hover .la-ampersand__bar, .la-ampersand.la-on .la-ampersand__bar { animation: la-ampersand-bar 1s ease-in-out both; }
 @keyframes la-ampersand-write {
   0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
-  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .8; }
+  30% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .8; }
+  76% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-ampersand .la-ampersand__stroke, .la-ampersand .la-ampersand__bar { animation: none !important; } }
+/* the crossbar lifts off first and is only put back once the glyph is written */
+@keyframes la-ampersand-bar {
+  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  18%, 74% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .la-ampersand .la-ampersand__stroke, .la-ampersand .la-ampersand__bar { animation: none !important; }
+}
 `
 
 export function AmpersandIcon({ size = 24, animate, className, ...props }: AmpersandIconProps) {

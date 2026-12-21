@@ -31,8 +31,9 @@ const css = `
 }
 @keyframes la-book-image-sun {
   0%, 42% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48%, 54% { transform: translateY(1.2px) scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%, 100% { transform: none; }
+  48%, 54% { transform: translateY(1px) scale(.65); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68% { transform: translateY(-.3px) scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-image .la-book-image__body, .la-book-image .la-book-image__hill, .la-book-image .la-book-image__sun { animation: none !important; } }
 `

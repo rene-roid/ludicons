@@ -9,7 +9,7 @@ export interface BatteryExclamationPointIconProps extends Omit<SVGProps<SVGSVGEl
 // Battery warning: the battery rattles like an alarm going off, then the exclamation mark leaps up through
 // the gap in its top, stretching, and slams back down with a squash, jolting the battery.
 const css = `
-.la-battery-exclamation-point__cell { transform-box: view-box; transform-origin: 12px 18px; }
+.la-battery-exclamation-point__cell { transform-box: view-box; transform-origin: 12px 12px; }
 .la-battery-exclamation-point__mark { transform-box: view-box; transform-origin: 10px 17px; }
 .la-battery-exclamation-point:hover .la-battery-exclamation-point__cell, .la-battery-exclamation-point.la-on .la-battery-exclamation-point__cell { animation: la-battery-exclamation-point-shudder 1.1s ease-in-out both; }
 .la-battery-exclamation-point:hover .la-battery-exclamation-point__mark, .la-battery-exclamation-point.la-on .la-battery-exclamation-point__mark { animation: la-battery-exclamation-point-alert 1.1s both; }
@@ -20,7 +20,7 @@ const css = `
   15% { transform: rotate(-7deg); }
   20% { transform: rotate(5deg); }
   28%, 45% { transform: none; }
-  49% { transform: translateY(.8px) scale(1.01, .95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   62%, 100% { transform: none; }
 }
 @keyframes la-battery-exclamation-point-alert {

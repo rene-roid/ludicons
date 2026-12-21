@@ -7,13 +7,21 @@ export interface ALargeSmallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 }
 
 const css = `
-.la-a-large-small .la-big, .la-a-large-small .la-small { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-a-large-small:hover .la-big, .la-a-large-small.la-on .la-big { animation: la-a-large-small-pop .55s ease-in-out both; }
-.la-a-large-small:hover .la-small, .la-a-large-small.la-on .la-small { animation: la-a-large-small-pop .55s .12s ease-in-out both; }
-@keyframes la-a-large-small-pop {
-  0%, 100% { transform: none; }
-  30% { transform: scale(.82); }
-  60% { transform: scale(1.08); }
+.la-a-large-small .la-big { transform-box: view-box; transform-origin: 6.5px 16px; }
+.la-a-large-small .la-small { transform-box: view-box; transform-origin: 20px 16px; }
+.la-a-large-small:hover .la-big, .la-a-large-small.la-on .la-big { animation: la-a-large-small-shrink 1.1s both; }
+.la-a-large-small:hover .la-small, .la-a-large-small.la-on .la-small { animation: la-a-large-small-grow 1.1s both; }
+@keyframes la-a-large-small-shrink {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  14% { transform: scale(1.05); animation-timing-function: cubic-bezier(.6,0,.3,1); }
+  40%, 62% { transform: scale(.76); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes la-a-large-small-grow {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  14% { transform: scale(.94); animation-timing-function: cubic-bezier(.6,0,.3,1); }
+  40%, 62% { transform: scale(1.24); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-a-large-small .la-big, .la-a-large-small .la-small { animation: none !important; } }
 `

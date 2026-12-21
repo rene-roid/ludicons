@@ -7,17 +7,24 @@ export interface AntennaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 const css = `
-.la-antenna__r1, .la-antenna__r2, .la-antenna__r3, .la-antenna__r4 { transform-box: fill-box; transform-origin: 0% 100%; }
-.la-antenna:hover .la-antenna__r1, .la-antenna.la-on .la-antenna__r1 { animation: la-antenna-catch .8s ease-in-out both; }
-.la-antenna:hover .la-antenna__r2, .la-antenna.la-on .la-antenna__r2 { animation: la-antenna-catch .8s .07s ease-in-out both; }
-.la-antenna:hover .la-antenna__r3, .la-antenna.la-on .la-antenna__r3 { animation: la-antenna-catch .8s .14s ease-in-out both; }
-.la-antenna:hover .la-antenna__r4, .la-antenna.la-on .la-antenna__r4 { animation: la-antenna-catch .8s .21s ease-in-out both; }
+.la-antenna__r1, .la-antenna__r2, .la-antenna__r3, .la-antenna__r4 { transform-box: view-box; }
+.la-antenna__r1 { transform-origin: 4.5px 7px; }
+.la-antenna__r2 { transform-origin: 9.5px 7px; }
+.la-antenna__r3 { transform-origin: 14.5px 7px; }
+.la-antenna__r4 { transform-origin: 19.5px 7px; }
+.la-antenna:hover .la-antenna__r4, .la-antenna.la-on .la-antenna__r4 { animation: la-antenna-catch .55s 0.00s ease-in-out both; }
+.la-antenna:hover .la-antenna__r3, .la-antenna.la-on .la-antenna__r3 { animation: la-antenna-catch .55s 0.08s ease-in-out both; }
+.la-antenna:hover .la-antenna__r2, .la-antenna.la-on .la-antenna__r2 { animation: la-antenna-catch .55s 0.16s ease-in-out both; }
+.la-antenna:hover .la-antenna__r1, .la-antenna.la-on .la-antenna__r1 { animation: la-antenna-catch .55s 0.24s ease-in-out both; }
+/* a signal arrives: each element twangs on the boom as it passes */
 @keyframes la-antenna-catch {
-  0% { transform: none; }
-  30% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  70%, 100% { transform: none; }
+  0%, 100% { transform: none; }
+  28% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
 }
-@media (prefers-reduced-motion: reduce) { .la-antenna .la-antenna__r1, .la-antenna .la-antenna__r2, .la-antenna .la-antenna__r3, .la-antenna .la-antenna__r4 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .la-antenna .la-antenna__r1, .la-antenna .la-antenna__r2, .la-antenna .la-antenna__r3, .la-antenna .la-antenna__r4 { animation: none !important; }
+}
 `
 
 export function AntennaIcon({ size = 24, animate, className, ...props }: AntennaIconProps) {

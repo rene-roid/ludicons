@@ -16,9 +16,9 @@ const css = `
 @keyframes la-bed-heave {
   0% { transform: none; animation-timing-function: ease-in-out; }
   9% { transform: rotate(1deg); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
-  30% { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
-  40% { transform: rotate(-7.6deg); animation-timing-function: ease-in-out; }
-  47% { transform: rotate(-7.2deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  30% { transform: translateX(-.5px) rotate(-7deg); animation-timing-function: ease-in-out; }
+  40% { transform: translateX(-.5px) rotate(-7.6deg); animation-timing-function: ease-in-out; }
+  47% { transform: translateX(-.5px) rotate(-7.2deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   56% { transform: rotate(1.2deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   72%, 100% { transform: none; }
 }

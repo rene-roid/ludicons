@@ -6,19 +6,25 @@ export interface ArrowDownZAIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// The arrow leads a staggered sweep through the labels in sort order.
+// The arrow sweeps down, then the labels are counted off one after the other in sort order, the top one first: each draws back and steps the way the arrow points. They never trade places.
 const css = `
 .la-arrow-down-z-a:hover .la-arrow-down-z-a__arrow, .la-arrow-down-z-a.la-on .la-arrow-down-z-a__arrow { animation: la-arrow-down-z-a-nudge .64s ease-in-out both; }
-.la-arrow-down-z-a:hover .la-arrow-down-z-a__top, .la-arrow-down-z-a.la-on .la-arrow-down-z-a__top { animation: la-arrow-down-z-a-step .46s .05s ease-in-out both; }
-.la-arrow-down-z-a:hover .la-arrow-down-z-a__bottom, .la-arrow-down-z-a.la-on .la-arrow-down-z-a__bottom { animation: la-arrow-down-z-a-step .46s .19s ease-in-out both; }
+.la-arrow-down-z-a:hover .la-arrow-down-z-a__top, .la-arrow-down-z-a.la-on .la-arrow-down-z-a__top { animation: la-arrow-down-z-a-first .48s .14s ease-in-out both; }
+.la-arrow-down-z-a:hover .la-arrow-down-z-a__bottom, .la-arrow-down-z-a.la-on .la-arrow-down-z-a__bottom { animation: la-arrow-down-z-a-second .48s .4s ease-in-out both; }
 @keyframes la-arrow-down-z-a-nudge {
   0%, 100% { transform: none; }
   24% { transform: translateY(-1.5px); }
   54% { transform: translateY(2.5px); }
 }
-@keyframes la-arrow-down-z-a-step {
+@keyframes la-arrow-down-z-a-first {
   0%, 100% { transform: none; }
-  44% { transform: translateY(2px); }
+  35% { transform: translateY(-1.8px); }
+  70% { transform: translateY(1px); }
+}
+@keyframes la-arrow-down-z-a-second {
+  0%, 100% { transform: none; }
+  35% { transform: translateY(-.8px); }
+  70% { transform: translateY(2.2px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-down-z-a .la-arrow-down-z-a__arrow, .la-arrow-down-z-a .la-arrow-down-z-a__top, .la-arrow-down-z-a .la-arrow-down-z-a__bottom { animation: none !important; } }
 `

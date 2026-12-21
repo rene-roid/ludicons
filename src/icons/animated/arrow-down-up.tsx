@@ -6,39 +6,45 @@ export interface ArrowDownUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Revolving door: the pair winds back, then spins half a turn, sinking into depth as it goes, so the two arrows trade places; it eases to a stop, then each arrow crouches and shoots out the way it points, one just after the other.
+// Taking turns: each arrow reels its head back along its own shaft, then fires it out the way it points, the second a beat behind the first.
 const css = `
-.la-arrow-down-up__door { transform-box: view-box; transform-origin: 12px 12px; }
-.la-arrow-down-up__body { transform-box: view-box; transform-origin: 12px 12px; }
-.la-arrow-down-up:hover .la-arrow-down-up__door, .la-arrow-down-up.la-on .la-arrow-down-up__door { animation: la-arrow-down-up-spin 1.15s both; }
-.la-arrow-down-up:hover .la-arrow-down-up__body, .la-arrow-down-up.la-on .la-arrow-down-up__body { animation: la-arrow-down-up-depth 1.15s both; }
-.la-arrow-down-up:hover .la-arrow-down-up__a, .la-arrow-down-up.la-on .la-arrow-down-up__a { animation: la-arrow-down-up-pump-a 1.15s both; }
-.la-arrow-down-up:hover .la-arrow-down-up__b, .la-arrow-down-up.la-on .la-arrow-down-up__b { animation: la-arrow-down-up-pump-b 1.15s both; }
-@keyframes la-arrow-down-up-spin {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  14%  { transform: rotate(14deg); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  44%  { transform: rotate(-180deg); animation-timing-function: steps(1, end); }
-  44.1%, 100% { transform: none; }
+.la-arrow-down-up:hover .la-arrow-down-up__a, .la-arrow-down-up.la-on .la-arrow-down-up__a { animation: la-arrow-down-up-fire-a 1.15s both; }
+.la-arrow-down-up:hover .la-arrow-down-up__a-head, .la-arrow-down-up.la-on .la-arrow-down-up__a-head { animation: la-arrow-down-up-reel-a 1.15s both; }
+.la-arrow-down-up:hover .la-arrow-down-up__a-shaft, .la-arrow-down-up.la-on .la-arrow-down-up__a-shaft { animation: la-arrow-down-up-shaft-a 1.15s both; }
+.la-arrow-down-up:hover .la-arrow-down-up__b, .la-arrow-down-up.la-on .la-arrow-down-up__b { animation: la-arrow-down-up-fire-b 1.15s both; }
+.la-arrow-down-up:hover .la-arrow-down-up__b-head, .la-arrow-down-up.la-on .la-arrow-down-up__b-head { animation: la-arrow-down-up-reel-b 1.15s both; }
+.la-arrow-down-up:hover .la-arrow-down-up__b-shaft, .la-arrow-down-up.la-on .la-arrow-down-up__b-shaft { animation: la-arrow-down-up-shaft-b 1.15s both; }
+@keyframes la-arrow-down-up-reel-a {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  28%, 38% { transform: translateY(-10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 100% { transform: none; }
 }
-@keyframes la-arrow-down-up-depth {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  14%  { transform: scale(.95); animation-timing-function: ease-in; }
-  29%  { transform: scale(.78); animation-timing-function: ease-out; }
-  46%, 100% { transform: none; }
+@keyframes la-arrow-down-up-shaft-a {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  28%, 38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.625; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-arrow-down-up-pump-a {
-  0%, 52% { transform: none; animation-timing-function: ease-in-out; }
-  60%  { transform: translate(0px, -0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%  { transform: translate(0px, 2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-arrow-down-up-fire-a {
+  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50% { transform: translateY(1.2px); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
 }
-@keyframes la-arrow-down-up-pump-b {
-  0%, 56% { transform: none; animation-timing-function: ease-in-out; }
-  64%  { transform: translate(0px, 0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%  { transform: translate(0px, -2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  96%, 100% { transform: none; }
+@keyframes la-arrow-down-up-reel-b {
+  0%, 18% { transform: none; animation-timing-function: ease-in-out; }
+  46%, 56% { transform: translateY(10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrow-down-up .la-arrow-down-up__door, .la-arrow-down-up .la-arrow-down-up__body, .la-arrow-down-up .la-arrow-down-up__a, .la-arrow-down-up .la-arrow-down-up__b { animation: none !important; } }
+@keyframes la-arrow-down-up-shaft-b {
+  0%, 18% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  46%, 56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.625; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-arrow-down-up-fire-b {
+  0%, 56% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68% { transform: translateY(-1.2px); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-arrow-down-up .la-arrow-down-up__a, .la-arrow-down-up .la-arrow-down-up__a-head, .la-arrow-down-up .la-arrow-down-up__a-shaft, .la-arrow-down-up .la-arrow-down-up__b, .la-arrow-down-up .la-arrow-down-up__b-head, .la-arrow-down-up .la-arrow-down-up__b-shaft { animation: none !important; } }
 `
 
 export function ArrowDownUpIcon({ size = 24, animate, className, ...props }: ArrowDownUpIconProps) {
@@ -57,17 +63,13 @@ export function ArrowDownUpIcon({ size = 24, animate, className, ...props }: Arr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-arrow-down-up__door">
-        <g className="la-arrow-down-up__body">
-          <g className="la-arrow-down-up__a">
-            <path d="m3 16 4 4 4-4" />
-            <path d="M7 20V4" />
-          </g>
-          <g className="la-arrow-down-up__b">
-            <path d="m21 8-4-4-4 4" />
-            <path d="M17 4v16" />
-          </g>
-        </g>
+      <g className="la-arrow-down-up__a">
+        <path className="la-arrow-down-up__a-head" d="m3 16 4 4 4-4" />
+        <path className="la-arrow-down-up__a-shaft" pathLength={1} d="M7 20V4" />
+      </g>
+      <g className="la-arrow-down-up__b">
+        <path className="la-arrow-down-up__b-head" d="m21 8-4-4-4 4" />
+        <path className="la-arrow-down-up__b-shaft" pathLength={1} d="M17 4v16" />
       </g>
     </svg>
   )

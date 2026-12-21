@@ -23,11 +23,11 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 1 | `a-arrow-down` | `a-arrow-down.tsx` | the arrow draws back and taps down beside the A | ✅ done |
-| 2 | `a-arrow-up` | `a-arrow-up.tsx` | the arrow draws back and taps up beside the A | ✅ done |
-| 3 | `a-large-small` | `a-large-small.tsx` | the letters shrink and rebound from the baseline in sequence | ✅ done |
+| 1 | `a-arrow-down` | `a-arrow-down.tsx` | the downward stroke of the arrow shrinks the A toward its baseline | ✅ done |
+| 2 | `a-arrow-up` | `a-arrow-up.tsx` | the upward stroke of the arrow enlarges the A from its baseline | ✅ done |
+| 3 | `a-large-small` | `a-large-small.tsx` | the larger A shrinks while the smaller A grows, then both return to their original sizes | ✅ done |
 | 4 | `activity` | `activity.tsx` | a short gap sweeps left to right along the pulse | ✅ done |
-| 5 | `ad` | `ad.tsx` | part of the frame retraces while the letters dip and lift in sequence | ✅ done |
+| 5 | `ad` | `ad.tsx` | the letters roll upward one at a time inside the fixed advertising frame | ✅ done |
 
 > `accessibility` is a lucide alias of `person-standing`, so it isn't in the canonical list; the batch follows the
 > canonical alphabetical order instead.
@@ -76,16 +76,16 @@ alphabetical order lucide.dev/icons lists them.
 | 33 | `align-vertical-justify-start` | `align-vertical-justify-start.tsx` | Newton's cradle up into the ceiling | ✅ done |
 | 34 | `align-vertical-space-around` | `align-vertical-space-around.tsx` | ping-pong between the rails | ✅ done |
 | 35 | `align-vertical-space-between` | `align-vertical-space-between.tsx` | the boxes draw together, then slide apart against the guides | ✅ done |
-| 36 | `ambulance` | `ambulance.tsx` | drives over two bumps while the cross flashes like a siren | ✅ done |
+| 36 | `ambulance` | `ambulance.tsx` | the front and rear wheels ride over a bump in sequence, rocking the body as the cross flashes | ✅ done |
 | 37 | `ampersand` | `ampersand.tsx` | the stroke unwinds and writes itself back, followed by the crossbar | ✅ done |
 | 38 | `ampersands` | `ampersands.tsx` | the two strokes unwind and rewrite in sequence | ✅ done |
 | 39 | `amphora` | `amphora.tsx` | squeezed from both sides; the lid pops straight up and tumbles, two puffs of air escape from the mouth, the lid drops back on | ✅ done |
 | 40 | `anchor` | `anchor.tsx` | hangs from its ring and sways like it is on a chain | ✅ done |
 | 41 | `angle` | `angle.tsx` | the upright folds toward the baseline and swings back, sweeping the arc with it | ✅ done |
-| 42 | `antenna` | `antenna.tsx` | a signal wave sweeps across the dipoles, each swaying on its base | ✅ done |
+| 42 | `antenna` | `antenna.tsx` | a signal travels across the aerial, turning each rod briefly about the boom | ✅ done |
 | 43 | `anvil` | `anvil.tsx` | in use: a hammer appears, strikes the face twice with sparks flying, the anvil dips and rings, the base thuds | ✅ done |
 | 44 | `aperture` | `aperture.tsx` | a photo is taken: the iris opens a touch, snaps shut with a swirl as the camera kicks back and the flash glints, then springs back open | ✅ done |
-| 45 | `app-window` | `app-window.tsx` | the window contracts and rebounds while the toolbar strokes retrace | ✅ done |
+| 45 | `app-window` | `app-window.tsx` | the window minimises toward the bottom and reopens as the toolbar dividers draw back in | ✅ done |
 | 46 | `app-window-mac` | `app-window-mac.tsx` | the three window controls pulse in sequence | ✅ done |
 | 47 | `app-window-mac-minus` | `app-window-mac-minus.tsx` | the minus contracts and the window minimises toward it, then springs back | ✅ done |
 | 48 | `app-window-mac-plus` | `app-window-mac-plus.tsx` | the plus twists and springs open, then the window expands | ✅ done |
@@ -117,13 +117,13 @@ alphabetical order lucide.dev/icons lists them.
 | 57 | `archive-x` | `archive-x.tsx` | rejected: the X peels off, the box rattles as the lid fights to open, then the X is stamped back on hard, squashing the box | ✅ done |
 | 58 | `armchair` | `armchair.tsx` | someone flops in: squashes hard, legs splay, dust puffs at the feet, eases back up | ✅ done |
 | 59 | `armenian-dram` | `armenian-dram.tsx` | the pen rewinds the sign and writes it again, bars struck through, then it pops like a coin landing on the counter | ✅ done |
-| 60 | `arrow-big-down` | `arrow-big-down.tsx` | winds up, zooms off into the distance downward, rushes back in from the top growing, squashes as it brakes | ✅ done |
+| 60 | `arrow-big-down` | `arrow-big-down.tsx` | the arrow compresses along its shaft, pushes down and settles back | ✅ done |
 | 61 | `arrow-big-down-dash` | `arrow-big-down-dash.tsx` | squashes against its dash, launches down while the dash kicks back and twangs | ✅ done |
-| 62 | `arrow-big-left` | `arrow-big-left.tsx` | winds up, zooms off into the distance to the left, rushes back in from the right growing, squashes as it brakes | ✅ done |
+| 62 | `arrow-big-left` | `arrow-big-left.tsx` | the arrow compresses along its shaft, pushes left and settles back | ✅ done |
 | 63 | `arrow-big-left-dash` | `arrow-big-left-dash.tsx` | squashes against its dash, launches left while the dash kicks back and twangs | ✅ done |
-| 64 | `arrow-big-right` | `arrow-big-right.tsx` | winds up, zooms off into the distance to the right, rushes back in from the left growing, squashes as it brakes | ✅ done |
+| 64 | `arrow-big-right` | `arrow-big-right.tsx` | the arrow compresses along its shaft, pushes right and settles back | ✅ done |
 | 65 | `arrow-big-right-dash` | `arrow-big-right-dash.tsx` | squashes against its dash, launches right while the dash kicks back and twangs | ✅ done |
-| 66 | `arrow-big-up` | `arrow-big-up.tsx` | winds up, zooms off into the distance upward, rushes back in from the bottom growing, squashes as it brakes | ✅ done |
+| 66 | `arrow-big-up` | `arrow-big-up.tsx` | the arrow compresses along its shaft, pushes up and settles back | ✅ done |
 | 67 | `arrow-big-up-dash` | `arrow-big-up-dash.tsx` | squashes against its dash, launches up while the dash kicks back and twangs | ✅ done |
 | 68 | `arrow-down` | `arrow-down.tsx` | thwack: drawn back like a bow, flies down and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 69 | `arrow-down-0-1` | `arrow-down-0-1.tsx` | the arrow pulses down and the labels follow in sequence without changing places | ✅ done |
@@ -140,22 +140,22 @@ alphabetical order lucide.dev/icons lists them.
 | 75 | `arrow-down-right` | `arrow-down-right.tsx` | thwack: drawn back like a bow, flies the bottom-right and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 76 | `arrow-down-to-dot` | `arrow-down-to-dot.tsx` | spring plunger: the arrow coils up, shoots down and pokes the dot, which squashes flat and rings out ripples; the arrow recoils | ✅ done |
 | 77 | `arrow-down-to-line` | `arrow-down-to-line.tsx` | trampoline: the arrow hops, drops onto the line, which sags into a V and flings it back; a smaller second landing | ✅ done |
-| 78 | `arrow-down-up` | `arrow-down-up.tsx` | revolving door: the pair winds back, spins half a turn sinking into depth so the arrows trade places, rocks to rest, then each arrow crouches and shoots out its way, staggered | ✅ done |
+| 78 | `arrow-down-up` | `arrow-down-up.tsx` | each arrow retracts along its shaft and shoots forward in turn | ✅ done |
 | 79 | `arrow-down-wide-narrow` | `arrow-down-wide-narrow.tsx` | tape measures: the bars snap back into their left end, then are pulled out again top to bottom and ease into length | ✅ done |
 | 80 | `arrow-down-z-a` | `arrow-down-z-a.tsx` | the arrow pulses down and the labels follow in sequence without changing places | ✅ done |
 | 81 | `arrow-left` | `arrow-left.tsx` | thwack: drawn back like a bow, flies left and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 82 | `arrow-left-from-line` | `arrow-left-from-line.tsx` | reloaded and released: sucked behind the line until only its tip peeks out, the line twangs, the arrow shoots back out, squashes and rocks to rest | ✅ done |
-| 83 | `arrow-left-right` | `arrow-left-right.tsx` | revolving door: the pair winds back, spins half a turn sinking into depth so the arrows trade places, rocks to rest, then each arrow crouches and shoots out its way, staggered | ✅ done |
+| 83 | `arrow-left-right` | `arrow-left-right.tsx` | each arrow retracts along its shaft and shoots forward in turn | ✅ done |
 | 84 | `arrow-left-to-line` | `arrow-left-to-line.tsx` | trampoline: the arrow drops onto the wall, which bows into a V and flings it back; a smaller second landing | ✅ done |
 | 85 | `arrow-right` | `arrow-right.tsx` | thwack: drawn back like a bow, flies right and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 86 | `arrow-right-from-line` | `arrow-right-from-line.tsx` | reloaded and released: sucked behind the line until only its tip peeks out, the line twangs, the arrow shoots back out, squashes and rocks to rest | ✅ done |
-| 87 | `arrow-right-left` | `arrow-right-left.tsx` | revolving door: the pair winds back, spins half a turn sinking into depth so the arrows trade places, rocks to rest, then each arrow crouches and shoots out its way, staggered | ✅ done |
+| 87 | `arrow-right-left` | `arrow-right-left.tsx` | each arrow retracts along its shaft and shoots forward in turn | ✅ done |
 | 88 | `arrow-right-to-line` | `arrow-right-to-line.tsx` | trampoline: the arrow drops onto the wall, which bows into a V and flings it back; a smaller second landing | ✅ done |
 | 89 | `arrow-up` | `arrow-up.tsx` | thwack: drawn back like a bow, flies up and sticks in an unseen target, quivers about its tip, tugged loose and springs back | ✅ done |
 | 90 | `arrow-up-0-1` | `arrow-up-0-1.tsx` | the arrow pulses up and the labels follow in sequence without changing places | ✅ done |
 | 91 | `arrow-up-1-0` | `arrow-up-1-0.tsx` | the arrow pulses up and the labels follow in sequence without changing places | ✅ done |
 | 92 | `arrow-up-a-z` | `arrow-up-a-z.tsx` | the arrow pulses up and the labels follow in sequence without changing places | ✅ done |
-| 93 | `arrow-up-down` | `arrow-up-down.tsx` | revolving door: the pair winds back, spins half a turn sinking into depth so the arrows trade places, rocks to rest, then each arrow crouches and shoots out its way, staggered | ✅ done |
+| 93 | `arrow-up-down` | `arrow-up-down.tsx` | each arrow retracts along its shaft and shoots forward in turn | ✅ done |
 
 ## Batch 7 — up to `astroid` (113 / 2177)
 
@@ -199,29 +199,29 @@ alphabetical order lucide.dev/icons lists them.
 | 124 | `azerbaijani-manat` | `azerbaijani-manat.tsx` | hand bell: the arch swings from the top of its handle while the stem-clapper hangs nearly plumb inside, so the walls knock it right then left, each with a sound curl | ✅ done |
 | 125 | `baby` | `baby.tsx` | bounced on a knee: crouches, bounces up twice squashing on each landing, squeezes its eyes shut and grins wide, then rocks side to side giggling | ✅ done |
 | 126 | `backpack` | `backpack.tsx` | grabbed by the loop: the heavy pack stretches as it is hoisted, dangles and swings with the front pocket sloshing a beat behind, set down with a thump and two curls of dust | ✅ done |
-| 127 | `bacon` | `bacon.tsx` | in the pan: the strip sizzles and spits grease, crouches and is flipped in a full somersault over its long side, lands with a squash and a last spit | ✅ done |
+| 127 | `bacon` | `bacon.tsx` | the strip sizzles and buckles in the pan, springs up at an angle and lands with a final spit of grease | ✅ done |
 | 128 | `badge` | `badge.tsx` | a seal stamped into wax: lifted toward you with a twist, slammed down flat, impact lines burst from the corners and it eases back to its size | ✅ done |
-| 129 | `badge-cent` | `badge-cent.tsx` | seal stamp; then the cent sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a stop | ✅ done |
+| 129 | `badge-cent` | `badge-cent.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
 | 130 | `badge-check` | `badge-check.tsx` | seal stamp; the check is wiped off as the badge is lifted and, once the seal has landed, it is ticked back on from its short stroke and pops | ✅ done |
-| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | seal stamp; then the dollar sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a stop | ✅ done |
-| 132 | `badge-euro` | `badge-euro.tsx` | seal stamp; then the euro sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a stop | ✅ done |
+| 131 | `badge-dollar-sign` | `badge-dollar-sign.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
+| 132 | `badge-euro` | `badge-euro.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
 | 133 | `badge-exclamation-point` | `badge-exclamation-point.tsx` | seal stamp; the slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first and dying away | ✅ done |
 
 ## Batch 9 — up to `bangladeshi-taka` (152 / 2177; `balcony` dropped for now, needs human input)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 134 | `badge-indian-rupee` | `badge-indian-rupee.tsx` | seal stamp; then the rupee sign spins like a coin on the spot: winds back, whirls a full turn and slows to a stop | ✅ done |
+| 134 | `badge-indian-rupee` | `badge-indian-rupee.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
 | 135 | `badge-info` | `badge-info.tsx` | seal stamp; the "i" crouches while the badge is lifted and holds through the slam, then pops its dot up high with a stretch, catches it on the stem with a squash, and gives a smaller second hop | ✅ done |
-| 136 | `badge-japanese-yen` | `badge-japanese-yen.tsx` | seal stamp; then the yen sign spins like a coin on the spot | ✅ done |
+| 136 | `badge-japanese-yen` | `badge-japanese-yen.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
 | 137 | `badge-minus` | `badge-minus.tsx` | seal stamp; less: the minus is pulled taut while lifted, the slam squeezes it to a short stub (centred dash), it holds a beat, then snaps back out past its length and settles | ✅ done |
 | 138 | `badge-percent` | `badge-percent.tsx` | seal stamp; the percent is put together: its two dots are sucked away as the badge is lifted and, once the seal has landed, pop back in one after the other, each swelling past its size and settling; the slash never moves | ✅ done |
-| 139 | `badge-plus` | `badge-plus.tsx` | seal stamp; the plus is built: sucked into a dot while lifted, then the upright and the crossbar shoot out one after the other with a boing, and the cross is screwed home with a twist | ✅ done |
-| 140 | `badge-pound-sterling` | `badge-pound-sterling.tsx` | seal stamp; then the pound sign spins like a coin on the spot | ✅ done |
+| 139 | `badge-plus` | `badge-plus.tsx` | the seal lands and the arms of the plus contract, then spring outward | ✅ done |
+| 140 | `badge-pound-sterling` | `badge-pound-sterling.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
 | 141 | `badge-question-mark` | `badge-question-mark.tsx` | seal stamp; "huh?": the hook perks up tall while lifted, is squashed by the slam, then tilts its head slowly far over to one side and holds it there, pondering, before it snaps back upright | ✅ done |
-| 142 | `badge-russian-ruble` | `badge-russian-ruble.tsx` | seal stamp; then the ruble sign spins like a coin on the spot | ✅ done |
-| 143 | `badge-swiss-franc` | `badge-swiss-franc.tsx` | seal stamp; then the franc sign spins like a coin on the spot | ✅ done |
-| 144 | `badge-turkish-lira` | `badge-turkish-lira.tsx` | seal stamp; then the lira sign spins like a coin on the spot | ✅ done |
+| 142 | `badge-russian-ruble` | `badge-russian-ruble.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
+| 143 | `badge-swiss-franc` | `badge-swiss-franc.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
+| 144 | `badge-turkish-lira` | `badge-turkish-lira.tsx` | the badge stamps down, then the raised currency symbol presses into the seal | ✅ done |
 | 145 | `badge-x` | `badge-x.tsx` | seal stamp; "no!": the X stays on, rears back with a twist as the badge is lifted, is slammed flat with it, and once the badge has set it shakes its head hard side to side (±2.4px), dying away | ✅ done |
 | 146 | `baggage-claim` | `baggage-claim.tsx` | loading the trolley: the case is hoisted onto one corner, hangs a beat, and is dropped flat with a thud; it squashes, the frame sinks onto the squashed wheels and the impact rolls the trolley forward before it rocks back | ✅ done |
 | 147 | `ball-wave` | `ball-wave.tsx` | beach ball: pushed under the water (a wave-shaped mask hides what is submerged) and held, let go so it shoots up spinning and splashes to both sides, drops back with a squash and bobs on the swell | ✅ done |
@@ -245,7 +245,7 @@ alphabetical order lucide.dev/icons lists them.
 | 160 | `bath` | `bath.tsx` | running a bath: the tap coughs and splutters, then pours one steady stream into the tub (it runs out from the top when the tap shuts off); the tub settles under the weight of the water, and big bubbles foam up over the rim, swell and pop | ✅ done |
 | 161 | `battery` | `battery.tsx` | dead battery: shaken hard to squeeze out the last of its charge, a bar sputters on for a blink and dies, and the battery faints: it keels over and drops with a thud, lies there a beat, then picks itself up | ✅ done |
 | 162 | `battery-charging` | `battery-charging.tsx` | discharge, then charge: the bolt drains out from the top down as the battery sinks, tired; it is plugged in (the terminal sparks) and the bolt refills from the bottom up in three pumps, the battery perking up with each, and the last one makes it jump | ✅ done |
-| 163 | `battery-exclamation-point` | `battery-exclamation-point.tsx` | battery warning: the battery rattles like an alarm going off, then the exclamation mark leaps up through the gap in its top, stretching, slams back down with a squash and bounces once more, jolting the battery | ✅ done |
+| 163 | `battery-exclamation-point` | `battery-exclamation-point.tsx` | the battery rattles and the exclamation mark leaps through the gap, jolting the battery as it lands | ✅ done |
 | 164 | `battery-full` | `battery-full.tsx` | full to the brim: the bars crouch, then two waves of charge surge through them left to right, each bar stretching up against the walls; with no room left the terminal sparks and the battery hops for joy | ✅ done |
 | 165 | `battery-low` | `battery-low.tsx` | low battery warning: the last bar drains to a stub and blinks off, on, off, on, the battery flinching with each beep; then it crawls slowly back up to its level with no bounce left, and the battery sags with relief | ✅ done |
 | 166 | `battery-medium` | `battery-medium.tsx` | half charged and straining: the bars heave and a third bar pushes up into the empty slot, gets halfway and sinks back; a harder heave gets it almost to the top, it shakes and drops again, and the battery sighs | ✅ done |
@@ -288,7 +288,7 @@ alphabetical order lucide.dev/icons lists them.
 | 193 | `bell-ring` | `bell-ring.tsx` | rung with speed lines: both arcs are wiped back as the bell is yanked, then at each turn of the swing the arc on the side it swings toward draws back out while the other is wiped; both end drawn as the swing dies | ✅ done |
 | 194 | `between-vertical-end` | `between-vertical-end.tsx` | a wedge, upright: the chevron is rammed up into the gap, prying the two columns apart; it pulls out and they clack shut | ✅ done |
 | 195 | `between-vertical-start` | `between-vertical-start.tsx` | a wedge, upright and mirrored: the chevron is rammed down from the top, prying the columns apart, pulls out and they clack shut | ✅ done |
-| 196 | `biceps-flexed` | `biceps-flexed.tsx` | flex!: the arm leans back as the bicep flattens, then curls in and the bicep swells big and round out of the elbow crook with an overshoot, pumps a second time, holds shivering with effort and relaxes | ✅ done |
+| 196 | `biceps-flexed` | `biceps-flexed.tsx` | the arm winds back and curls as the bicep swells and short lines accent the flex | ✅ done |
 | 197 | `binary` | `binary.tsx` | bits shuffled like a dial: the digits wind back, orbit the centre half a turn while staying upright and shrinking in transit, overshoot and fall into their slots with a pop | ✅ done |
 | 198 | `binoculars` | `binoculars.tsx` | lookout: they scan one way and the other, tilting, snap back to the middle (spotted!), jolt, and the eyepieces telescope out and see-saw as the focus is twisted in | ✅ done |
 | 199 | `biohazard` | `biohazard.tsx` | hazard burst: the core swells and the three blades are blown outward along their axes with their ticks, the ring pieces a beat behind; everything is sucked back in past rest and locks with a thump | ✅ done |
@@ -315,7 +315,7 @@ alphabetical order lucide.dev/icons lists them.
 | 215 | `book` | `book.tsx` | thumped down: the book is tipped up onto its bottom-right corner, hangs there a moment, and drops flat with a thud | ✅ done |
 | 216 | `book-a` | `book-a.tsx` | thumped down like book; the A is rubbed out while it is lifted and, after the thud, written again in one stroke up and down with the crossbar struck across | ✅ done |
 | 217 | `book-audio` | `book-audio.tsx` | audiobook: thumped down like book, then it plays: the three level bars bounce against each other (middle down while the sides jump up, then back), dying away | ✅ done |
-| 218 | `book-bookmark` | `book-bookmark.tsx` | marked: thumped down like book; the ribbon hanging from the top flops on the landing, stretching down and springing back up | ✅ done |
+| 218 | `book-bookmark` | `book-bookmark.tsx` | the ribbon stretches down as the book lands, then settles against the cover | ✅ done |
 | 219 | `book-check` | `book-check.tsx` | read to the end: thumped down like book; the check is rubbed out while it is lifted and ticked again after the thud with a pop | ✅ done |
 | 220 | `book-copy` | `book-copy.tsx` | copied: the copy behind is drawn up into the original until the two are one book, the original presses down on it (ka-chunk), and the copy is shoved back out down-left, overshooting while the original recoils | ✅ done |
 | 221 | `book-dashed` | `book-dashed.tsx` | made real: the placeholder's dashes stretch forward along the outline until they join into a solid book, which drops into place with a rock, then shrink back into dashes | ✅ done |
@@ -326,7 +326,7 @@ alphabetical order lucide.dev/icons lists them.
 | 226 | `book-image` | `book-image.tsx` | pop-up picture: thumped down like book; the thud presses the picture flat, then the hill springs up past its height and the sun pops back | ✅ done |
 | 227 | `book-key` | `book-key.tsx` | unlocked: thumped down like book, then the key is jiggled, turned hard with a click and turns back | ✅ done |
 | 228 | `book-lock` | `book-lock.tsx` | locked: thumped down like book; the padlock hangs on as it is lifted, and the thud sets it swinging and clanking with the shackle jerking taut | ✅ done |
-| 229 | `book-minus` | `book-minus.tsx` | a book taken away: thumped down like book; the minus is pulled in to nothing while it is lifted and struck back across from its middle after the thud | ✅ done |
+| 229 | `book-minus` | `book-minus.tsx` | the minus rubs out as the book lifts and redraws in one stroke after it lands | ✅ done |
 | 230 | `book-open` | `book-open.tsx` | leafing through: a page lifts off the right with its edge curling up, swings over the spine and flops onto the left page, a second page right on its heels; the book bumps as each lands | ✅ done |
 | 231 | `book-open-check` | `book-open-check.tsx` | finished: the last page lifts and turns over onto the left, passing under the check, the book bumps, then the check is half rubbed out and ticked again with a pop | ✅ done |
 | 232 | `book-open-text` | `book-open-text.tsx` | reading on: the right page turns over with its two lines and lands them on the left ones; the new page is blank for a beat, then its lines are written in | ✅ done |
@@ -338,13 +338,13 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 234 | `book-search` | `book-search.tsx` | looked up: thumped down like book, then the magnifying glass slips out of its corner, slides up onto the empty cover and scans it from side to side, tilting, and slides back; while it is away the book's corner closes up whole | ✅ done |
 | 235 | `book-text` | `book-text.tsx` | titled: thumped down like book; the two title lines are rubbed out while it hangs in the air and written in again right after the thud, top line first | ✅ done |
-| 236 | `book-type` | `book-type.tsx` | letterpress: thumped down like book, then the T is lifted off the cover like metal type (keeping its line weight) and slammed back in, hard | ✅ done |
+| 236 | `book-type` | `book-type.tsx` | the T lands on the cover and the book dips with the impact | ✅ done |
 | 240 | `book-x` | `book-x.tsx` | crossed out: thumped down like book; the X is rubbed out while it hangs in the air, then slashed back on with two fast overlapping strokes right after the thud, the blow knocking the book back on its base | ✅ done |
 | 241 | `bookmark` | `bookmark.tsx` | dropped down: the ribbon is drawn up into a short tab under its top edge, drops to full length and snaps taut, and the jolt swings its forked tail out once before it eases straight back | ✅ done |
 | 242 | `bookmark-check` | `bookmark-check.tsx` | saved: dropped like bookmark, the check riding along on the ribbon; once it has dropped the check is ticked again: its long stroke pulls back to the short leg and flicks out | ✅ done |
 | 244 | `bookmark-off` | `bookmark-off.tsx` | no more bookmarks: the slash pulls back and the cut ribbon heals; it is drawn up and dropped, but as its tail starts to swing out the slash slices back down, snapping it straight and dead, and the whole sign is knocked down, held a beat, and eases back | ✅ done |
 | 245 | `bookmark-plus` | `bookmark-plus.tsx` | added: dropped like bookmark, the plus riding along on the ribbon; once it has dropped the plus pops, swelling big and easing back | ✅ done |
-| 247 | `boom-box` | `boom-box.tsx` | bass drop: the middle button is pushed down flush, then on two even bass beats both speaker cones punch out and kick the whole box up off the floor, and it drops straight back down with a hard stop | ✅ done |
+| 247 | `boom-box` | `boom-box.tsx` | the button presses in and the speaker cones pulse twice, lifting the box on each beat | ✅ done |
 | 248 | `bot` | `bot.tsx` | curious robot: it leans the other way, then cocks its head to one side with a servo jerk, the bent antenna whipping after it; it blinks twice, slowly, and straightens up, the antenna lagging again | ✅ done |
 | 249 | `bot-check` | `bot-check.tsx` | verified: cocks its head like bot; the check is wiped off as it leans away (the head closes up whole meanwhile) and ticked again once it has straightened | ✅ done |
 | 252 | `bot-off` | `bot-off.tsx` | shut down: the slash pulls back and the cuts heal (antenna, corner, right eye); the robot leans away to cock its head, but the slash slices back down as it swings through upright and it stops dead: its eye squeezes shut and the whole sign is held squashed, shivering, before it lets go | ✅ done |
@@ -410,21 +410,21 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 328 | `camera` | `camera.tsx` | say cheese: the shutter button is pressed hard and the camera dips under the finger, the shutter fires and the lens snaps shut to a pinhole, holds a beat while the camera rises back, then opens again | ✅ done |
-| 329 | `camera-off` | `camera-off.tsx` | no photos: the slash snaps back and the camera heals whole for a moment; the shutter is pressed and it dips under the finger like camera, but the slash strikes back down before the shutter fires, each cut opening as the slash reaches it, and the blow slams the whole sign flat under the slash for an instant before it springs back | ✅ done |
+| 329 | `camera-off` | `camera-off.tsx` | the slash pulls back to reveal the camera, then strikes through as the camera lifts and drops | ✅ done |
 | 330 | `can` | `can.tsx` | opened: the peeled-back lid swings down on its hinge, faster and faster, and slaps shut on the rim; the tin jolts under it, holds a beat, and the lid is yanked back open, the tin lifting a little with the pull | ✅ done |
 | 331 | `can-soda` | `can-soda.tsx` | shaken up: the can is shaken hard from side to side, four quick shakes; when it stops, fizz bursts out of the lid (allowed out of the frame), a jet straight up and then drops flung up and out, and the spray pushes the can down a little | ✅ done |
 | 337 | `cap` | `cap.tsx` | tipping the cap: it is pinched by the peak and lifted clear off the head, then tipped sharply forward by its peak in a greeting, held a beat, and set back down | ✅ done |
 | 338 | `captions` | `captions.tsx` | roll-up captions: the top line rolls up out of the box as the bottom line moves into its place and a new line is typed in underneath, word by word; it rolls once more, so the box ends on the lines it started with | ✅ done |
 | 340 | `car` | `car.tsx` | speed bump: a road appears under the wheels and a hump in it runs in from the front; the front wheel rides up over it, tipping the car back on its rear wheel, then the rear wheel, tipping it forward, and the hump runs out behind as the road fades | ✅ done |
-| 346 | `carets-from-axis-dashed-horizontal` | `carets-from-axis-dashed-horizontal.tsx` | the carets compress toward the axis and spring apart | ✅ done |
+| 346 | `carets-from-axis-dashed-horizontal` | `carets-from-axis-dashed-horizontal.tsx` | the carets draw toward the axis, pause and shoot outward together | ✅ done |
 
 ## Batch 20 — up to `certificate` (297 / 2177; 8 of 20 shipped, and `carets-from-axis-dashed-horizontal` retimed with its siblings. Need human input: `carets-to-axis-dashed-horizontal`, `carets-to-axis-dashed-vertical`, `carets-to-axis-horizontal` and `carets-to-axis-vertical` dropped at the concept stage (clap, clamp and seal are already arrows-to-axis's, and the mirror of carets-from reads as leaving the axis); `carrot` (corner-to-corner glyph with no room to pull or swing, and a bite or snap breaks it apart); `carton` and `carton-off` (a pour leaves the frame, a shake is can-soda's, a crumple of a one-path box is jelly); `case-lower`, `case-sensitive` and `case-upper` (changing case needs a glyph morph; a hop is generic); `certificate` (stamping the seal repeats calendar-check, the ribbon can only swing ±5°); `cast` dropped after six blind reviews, because no way for the wave to reach the screen read cleanly (bridging the gap, sliding into the frame, shrinking to a dash, fading as an arc). The icons still waiting on human input from batches 14–19 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 347 | `carets-from-axis-dashed-vertical` | `carets-from-axis-dashed-vertical.tsx` | the carets compress toward the axis and spring apart | ✅ done |
-| 348 | `carets-from-axis-horizontal` | `carets-from-axis-horizontal.tsx` | the carets compress toward the axis and spring apart | ✅ done |
-| 349 | `carets-from-axis-vertical` | `carets-from-axis-vertical.tsx` | the carets compress toward the axis and spring apart | ✅ done |
+| 347 | `carets-from-axis-dashed-vertical` | `carets-from-axis-dashed-vertical.tsx` | the carets draw toward the axis, pause and shoot outward together | ✅ done |
+| 348 | `carets-from-axis-horizontal` | `carets-from-axis-horizontal.tsx` | the carets draw toward the axis, pause and shoot outward together | ✅ done |
+| 349 | `carets-from-axis-vertical` | `carets-from-axis-vertical.tsx` | the carets draw toward the axis, pause and shoot outward together | ✅ done |
 | 360 | `cassette-tape` | `cassette-tape.tsx` | fast-forward, then rewind: the tape whizzes off the left reel onto the right one, the left reel emptying down to its thin bare hub while the right pack swells to fill the window, the strip between them running right and tilting to stay on both reels; it stops at the end of the tape, then rewinds back to even reels | ✅ done |
 | 362 | `castle` | `castle.tsx` | drop the portcullis: an iron grille falls out of the top of the gate arch and crashes onto the threshold, jolting the castle down; it hangs shut a beat, then is winched back up in three ratchet clicks into the arch | ✅ done |
 | 363 | `cat` | `cat.tsx` | spotted something: the eyes snap all the way to the right and hold; a beat later the head turns after them, tilting into the turn, and it stares; then the eyes snap back to you and the head eases straight | ✅ done |
@@ -459,9 +459,9 @@ alphabetical order lucide.dev/icons lists them.
 | 388 | `chart-pie` | `chart-pie.tsx` | exploded slice: the highlighted slice is pushed into the pie, then pops out along its middle, a little past the frame edge, the rest of the pie giving slightly the other way; it hangs out a beat and slides back in | ✅ done |
 | 390 | `chart-radar` | `chart-radar.tsx` | scored again: the profile is pulled in along the spokes to half its size, holds, then each corner shoots back out along its own spoke to its score, one after another round the web from the top, the outline stretching after it | ✅ done |
 | 392 | `chart-spline` | `chart-spline.tsx` | reading the curve: a solid marker pops up on the start of the curve and runs along it like a hover readout, climbing the hump, pausing on the peak, dropping through the dip and climbing to the end, where it shrinks away | ✅ done |
-| 393 | `check` | `check.tsx` | ticked with a flick: the long stroke is pulled back into the corner while the tick presses down like a pen at the bottom of the mark, then it is flicked out fast and the tick kicks up and to the right with the flick before easing back | ✅ done |
-| 394 | `check-check` | `check-check.tsx` | delivered, then read: both ticks pull their long strokes back and press down together like check; the front tick is flicked out first and the second one right after it, each kicking up a little | ✅ done |
-| 395 | `check-line` | `check-line.tsx` | signed off on the line: like check, but the tick presses all the way down to the line, stopping just short of it, then it is flicked out and kicks up off the line | ✅ done |
+| 393 | `check` | `check.tsx` | the tick presses down and shortens its long stroke before flicking it back out | ✅ done |
+| 394 | `check-check` | `check-check.tsx` | the two ticks shorten their long strokes and flick them back out in sequence | ✅ done |
+| 395 | `check-line` | `check-line.tsx` | the tick dips toward the line, then flicks its long stroke back out | ✅ done |
 | 405 | `chevron-down` | `chevron-down.tsx` | the chevron pulls back and pushes down | ✅ done |
 | 406 | `chevron-first` | `chevron-first.tsx` | back to the start: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing for an instant as it knocks the bar left, springs straight off, and the bar eases back into place | ✅ done |
 
@@ -471,17 +471,17 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 407 | `chevron-last` | `chevron-last.tsx` | to the end: chevron-first mirrored: the chevron winds well back, rushes at the bar and smacks into it tip first, squashing for an instant as it knocks the bar right, springs straight off, and the bar eases back | ✅ done |
 | 408 | `chevron-left` | `chevron-left.tsx` | back: like a back button being pressed, the chevron is drawn back 2u to the right, then dashes 5u left the way it points, stretching as it goes, stops with a slight squash, holds a beat and eases home | ✅ done |
-| 409 | `chevron-right` | `chevron-right.tsx` | a tree row opens: like a folder's disclosure arrow in a file tree, the chevron winds back a little, turns a quarter turn to point down, holds, and turns back | ✅ done |
+| 409 | `chevron-right` | `chevron-right.tsx` | the chevron pulls back and dashes right, mirroring chevron-left | ✅ done |
 | 410 | `chevron-up` | `chevron-up.tsx` | the chevron pulls back and pushes up | ✅ done |
-| 411 | `chevrons-down` | `chevrons-down.tsx` | onward: the pair winds back, the lead chevron runs on down and only fades near the edge, the rear one steps up into its place, and a new one slides in from further back | ✅ done |
+| 411 | `chevrons-down` | `chevrons-down.tsx` | the trailing chevron catches up and sends the leading chevron down, then both settle | ✅ done |
 | 412 | `chevrons-down-up` | `chevrons-down-up.tsx` | both chevrons draw back and press inward together | ✅ done |
 | 414 | `chevrons-from-axis-dashed-horizontal` | `chevrons-from-axis-dashed-horizontal.tsx` | both chevrons draw in and spring apart together | ✅ done |
 | 415 | `chevrons-from-axis-dashed-vertical` | `chevrons-from-axis-dashed-vertical.tsx` | both chevrons draw in and spring apart together | ✅ done |
 | 416 | `chevrons-from-axis-horizontal` | `chevrons-from-axis-horizontal.tsx` | both chevrons draw in and spring apart together | ✅ done |
 | 417 | `chevrons-from-axis-vertical` | `chevrons-from-axis-vertical.tsx` | both chevrons draw in and spring apart together | ✅ done |
-| 418 | `chevrons-left` | `chevrons-left.tsx` | onward: the pair winds back, the lead chevron runs on left and only fades near the edge, the rear one steps up into its place, and a new one slides in from further back | ✅ done |
+| 418 | `chevrons-left` | `chevrons-left.tsx` | the trailing chevron catches up and sends the leading chevron left, then both settle | ✅ done |
 | 419 | `chevrons-left-right` | `chevrons-left-right.tsx` | both chevrons draw in and spring apart together | ✅ done |
-| 421 | `chevrons-right` | `chevrons-right.tsx` | onward: the pair winds back, the lead chevron runs on right and only fades near the edge, the rear one steps up into its place, and a new one slides in from further back | ✅ done |
+| 421 | `chevrons-right` | `chevrons-right.tsx` | the trailing chevron catches up and sends the leading chevron right, then both settle | ✅ done |
 | 422 | `chevrons-right-left` | `chevrons-right-left.tsx` | both chevrons draw back and press inward together | ✅ done |
 | 424 | `chevrons-to-axis-dashed-horizontal` | `chevrons-to-axis-dashed-horizontal.tsx` | both chevrons draw back and press inward together | ✅ done |
 | 425 | `chevrons-to-axis-dashed-vertical` | `chevrons-to-axis-dashed-vertical.tsx` | both chevrons draw back and press inward together | ✅ done |
@@ -534,7 +534,7 @@ alphabetical order lucide.dev/icons lists them.
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 467 | `circle-fading-play` | `circle-fading-play.tsx` | loaded, then play: the progress ring whirls a full turn like circle-fading-check while the play triangle is cocked 2u back to the left; once it stops the triangle kicks over 4u forward to the right, stretching, holds a beat 1.5u clear of the ring and eases back | ✅ done |
-| 468 | `circle-fading-plus` | `circle-fading-plus.tsx` | added, then loading: the plus is the cause: it is tapped, both bars drawn in toward the middle to stubs half their length while the progress ring winds back a little, and as the plus snaps back out its release sets the ring whirling a full turn like circle-fading-check's, slowing to a stop | ✅ done |
+| 468 | `circle-fading-plus` | `circle-fading-plus.tsx` | both bars contract to about two thirds of their length, then spring back and set the ring spinning | ✅ done |
 | 469 | `circle-gauge` | `circle-gauge.tsx` | revved: the needle sinks back anticlockwise round the dial to zero at the lower left, rests a beat, then the throttle is floored and it sweeps clockwise all the way round, past its reading and across the open top of the dial, slams into the end of the scale, kicks back, hits it again and eases back to its reading; its tip slips under the rim wherever the dial is closed | ✅ done |
 | 470 | `circle-letter-a` | `circle-letter-a.tsx` | tapped: like an answer button being picked, the letter is pushed in, and as it bottoms out the button inverts, the letter showing through in reverse, and the ink spreads out to fill it solid to the rim; it holds, selected, then lets go: the letter turns back at once and the ink drains out into the rim | ✅ done |
 | 471 | `circle-letter-b` | `circle-letter-b.tsx` | tapped: circle-letter-a's tap with the B | ✅ done |
@@ -618,7 +618,7 @@ alphabetical order lucide.dev/icons lists them.
 | 554 | `clock-fading` | `clock-fading.tsx` | time-lapse: clock's time-lapse inside the faded face, which holds still | ✅ done |
 | 555 | `clock-plus` | `clock-plus.tsx` | time added: the plus is tapped, both bars drawn in and held a beat, and as it snaps back out the hands are set whirling, clock's time-lapse | ✅ done |
 | 559 | `cloud-check` | `cloud-check.tsx` | saved: check's flick under the cloud: the long stroke is pulled back into the corner while the tick presses down, then flicked out fast, kicking up and to the right; the cloud holds still | ✅ done |
-| 561 | `cloud-download` | `cloud-download.tsx` | downloaded: the arrow is reeled up into the cloud, hangs, and is let go: it falls out under gravity, stretching, and lands on its tip with a squash, while the cloud, lighter, gives a lift | ✅ done |
+| 561 | `cloud-download` | `cloud-download.tsx` | the arrow lifts into the cloud, drops and lands with a short dip as the cloud rises | ✅ done |
 | 562 | `cloud-drizzle` | `cloud-drizzle.tsx` | drizzle: column after column, left, middle, right, the drops stream down two places at a steady rain speed, new drops growing out of the cloud and the lowest shrinking away at the foot of the column, never fading | ✅ done |
 | 563 | `cloud-exclamation-point` | `cloud-exclamation-point.tsx` | alert: the ! crouches toward its dot, leaps up stretched inside the cloud, and slams back down, knocking its dot a hop | ✅ done |
 

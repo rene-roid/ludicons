@@ -7,19 +7,16 @@ export interface CloudDownloadIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 }
 
 // Downloaded: the arrow is reeled up into the cloud, hangs there a beat, then is let go and falls out of it under
-// gravity, stretching as it falls, and lands on its tip with a squash that it holds a moment before easing back; the
-// cloud, lighter, gives a lift as it lets go. The arrow scales about its tip, so the landing never pokes lower.
+// gravity, lands 1.3u past its place, holds that dip and eases back up; the cloud, lighter, gives a lift as it lets
+// go. The arrow stays rigid: stretching or squashing it warped its strokes.
 const css = `
-.la-cloud-download .la-cloud-download__arrow { transform-box: view-box; transform-origin: 12px 21px; }
 .la-cloud-download:hover .la-cloud-download__arrow, .la-cloud-download.la-on .la-cloud-download__arrow { animation: la-cloud-download-drop 1s both; }
 .la-cloud-download:hover .la-cloud-download__cloud, .la-cloud-download.la-on .la-cloud-download__cloud { animation: la-cloud-download-lift 1s both; }
 @keyframes la-cloud-download-drop {
   0% { transform: none; animation-timing-function: ease-in-out; }
   26% { transform: translateY(-4px); animation-timing-function: ease-in-out; }
   36% { transform: translateY(-4.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52% { transform: translateY(-.2px) scaleY(1.12); animation-timing-function: linear; }
-  54% { transform: scale(1.08, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { transform: scale(1.08, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 62% { transform: translateY(1.3px); animation-timing-function: ease-in-out; }
   80%, 100% { transform: none; }
 }
 @keyframes la-cloud-download-lift {

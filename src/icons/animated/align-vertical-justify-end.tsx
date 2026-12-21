@@ -11,14 +11,15 @@ const css = `
 .la-align-vertical-justify-end:hover .la-align-vertical-justify-end__kicked, .la-align-vertical-justify-end.la-on .la-align-vertical-justify-end__kicked { animation: la-align-vertical-justify-end-fly .9s both; }
 .la-align-vertical-justify-end:hover .la-align-vertical-justify-end__wall, .la-align-vertical-justify-end.la-on .la-align-vertical-justify-end__wall { animation: la-align-vertical-justify-end-shudder .9s ease-out both; }
 @keyframes la-align-vertical-justify-end-knock {
-  0% { transform: none; animation-timing-function: ease-in; }
+  0% { transform: none; animation-timing-function: ease-out; }
+  12% { transform: translateY(-1px); animation-timing-function: ease-in; }
   22% { transform: translateY(2px); animation-timing-function: ease-out; }
   40%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-justify-end-fly {
   0% { transform: none; animation-timing-function: ease-out; }
   22% { transform: none; animation-timing-function: ease-out; }
-  42% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  42% { transform: translateY(2.2px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
   64%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-justify-end-shudder {

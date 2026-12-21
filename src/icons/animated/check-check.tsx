@@ -25,7 +25,7 @@ const css = `
 }
 @keyframes la-check-check-flick-a {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  30%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6875; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.46; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   48%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-check-check-tick-b {

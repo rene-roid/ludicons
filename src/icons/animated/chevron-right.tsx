@@ -6,17 +6,18 @@ export interface ChevronRightIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// A tree row opens: like the disclosure arrow of a folder in a file tree, the chevron winds back a little, then turns a
-// quarter turn clockwise to point down while the row is expanded, holds, and turns back as it collapses.
-// The chevron's box is centred on (12, 12), so the quarter turn lands exactly on chevron-down.
+// Forward: chevron-left mirrored. Like a next button being pressed, the chevron is drawn back to the left, then dashes hard
+// to the right the way it points, stretching a little as it goes; it stops dead with a slight squash, holds a beat, and eases home.
+// The chevron scales about its own tip, so the stretch and squash stay on its line of travel.
 const css = `
-.la-chevron-right .la-chevron-right__v { transform-box: view-box; transform-origin: 12px 12px; }
-.la-chevron-right:hover .la-chevron-right__v, .la-chevron-right.la-on .la-chevron-right__v { animation: la-chevron-right-toggle 1s both; }
-@keyframes la-chevron-right-toggle {
+.la-chevron-right .la-chevron-right__v { transform-box: view-box; transform-origin: 15px 12px; }
+.la-chevron-right:hover .la-chevron-right__v, .la-chevron-right.la-on .la-chevron-right__v { animation: la-chevron-right-forward 1s both; }
+@keyframes la-chevron-right-forward {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  38%, 58% { transform: rotate(90deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  86%, 100% { transform: none; }
+  24% { transform: translateX(-2.2px) scale(.94, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34% { transform: translateX(4px) scale(1.1, .96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 48% { transform: translateX(5px) scale(.92, 1.04); animation-timing-function: ease-in-out; }
+  76%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevron-right .la-chevron-right__v { animation: none !important; } }
 `

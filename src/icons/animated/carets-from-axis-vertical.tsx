@@ -6,32 +6,24 @@ export interface CaretsFromAxisVerticalIconProps extends Omit<SVGProps<SVGSVGEle
   animate?: boolean
 }
 
-// The carets compress toward the axis and spring outward together.
+// Fired from the axis: both carets draw in until they nearly touch it, hang a beat, then shoot out away from it
+// past their places and ease home. They move rigidly, so the strokes never distort.
 const css = `
-.la-carets-from-axis-vertical__left-squash { transform-box: view-box; transform-origin: 8px 12px; }
-.la-carets-from-axis-vertical__right-squash { transform-box: view-box; transform-origin: 16px 12px; }
-.la-carets-from-axis-vertical:hover .la-carets-from-axis-vertical__left, .la-carets-from-axis-vertical.la-on .la-carets-from-axis-vertical__left { animation: la-carets-from-axis-vertical-fire-left .7s both; }
-.la-carets-from-axis-vertical:hover .la-carets-from-axis-vertical__right, .la-carets-from-axis-vertical.la-on .la-carets-from-axis-vertical__right { animation: la-carets-from-axis-vertical-fire-right .7s both; }
-.la-carets-from-axis-vertical:hover .la-carets-from-axis-vertical__left-squash, .la-carets-from-axis-vertical.la-on .la-carets-from-axis-vertical__left-squash,
-.la-carets-from-axis-vertical:hover .la-carets-from-axis-vertical__right-squash, .la-carets-from-axis-vertical.la-on .la-carets-from-axis-vertical__right-squash { animation: la-carets-from-axis-vertical-crouch .7s both; }
+.la-carets-from-axis-vertical:hover .la-carets-from-axis-vertical__left, .la-carets-from-axis-vertical.la-on .la-carets-from-axis-vertical__left { animation: la-carets-from-axis-vertical-fire-left .8s both; }
+.la-carets-from-axis-vertical:hover .la-carets-from-axis-vertical__right, .la-carets-from-axis-vertical.la-on .la-carets-from-axis-vertical__right { animation: la-carets-from-axis-vertical-fire-right .8s both; }
 @keyframes la-carets-from-axis-vertical-fire-left {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: translateX(1.35px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  44% { transform: translateX(-0.8px); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28%, 38% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  54%, 60% { transform: translateX(-0.95px); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: none; }
 }
 @keyframes la-carets-from-axis-vertical-fire-right {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: translateX(-1.35px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  44% { transform: translateX(0.8px); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28%, 38% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  54%, 60% { transform: translateX(0.95px); animation-timing-function: ease-in-out; }
+  92%, 100% { transform: none; }
 }
-@keyframes la-carets-from-axis-vertical-crouch {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: scaleX(.76); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  44%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-carets-from-axis-vertical .la-carets-from-axis-vertical__left, .la-carets-from-axis-vertical .la-carets-from-axis-vertical__right, .la-carets-from-axis-vertical .la-carets-from-axis-vertical__left-squash, .la-carets-from-axis-vertical .la-carets-from-axis-vertical__right-squash { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-carets-from-axis-vertical .la-carets-from-axis-vertical__left, .la-carets-from-axis-vertical .la-carets-from-axis-vertical__right { animation: none !important; } }
 `
 
 export function CaretsFromAxisVerticalIcon({ size = 24, animate, className, ...props }: CaretsFromAxisVerticalIconProps) {
@@ -52,14 +44,10 @@ export function CaretsFromAxisVerticalIcon({ size = 24, animate, className, ...p
       <style>{css}</style>
       <path d="M12 2v20" />
       <g className="la-carets-from-axis-vertical__right">
-        <g className="la-carets-from-axis-vertical__right-squash">
-          <path d="M17.712 16.703A1 1 0 0 1 15.999 16V8a1 1 0 0 1 1.713-.703l3.99 3.991a1 1 0 0 1 .001 1.424z" />
-        </g>
+        <path d="M17.712 16.703A1 1 0 0 1 15.999 16V8a1 1 0 0 1 1.713-.703l3.99 3.991a1 1 0 0 1 .001 1.424z" />
       </g>
       <g className="la-carets-from-axis-vertical__left">
-        <g className="la-carets-from-axis-vertical__left-squash">
-          <path d="M6.288 16.703A1 1 0 0 0 8.001 16V8a1 1 0 0 0-1.713-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z" />
-        </g>
+        <path d="M6.288 16.703A1 1 0 0 0 8.001 16V8a1 1 0 0 0-1.713-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z" />
       </g>
     </svg>
   )

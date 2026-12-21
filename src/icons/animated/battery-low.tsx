@@ -10,16 +10,16 @@ export interface BatteryLowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 // the battery flinching with each beep; then it scrapes together enough to crawl back up to its level, slowly,
 // with no bounce left in it, and the battery sags with relief.
 const css = `
-.la-battery-low__cell { transform-box: view-box; transform-origin: 12px 18px; }
+.la-battery-low__cell { transform-box: view-box; transform-origin: 12px 12px; }
 .la-battery-low__bar { transform-box: fill-box; transform-origin: 50% 100%; }
 .la-battery-low:hover .la-battery-low__cell, .la-battery-low.la-on .la-battery-low__cell { animation: la-battery-low-beep 1.3s both; }
 .la-battery-low:hover .la-battery-low__bar, .la-battery-low.la-on .la-battery-low__bar { animation: la-battery-low-warn 1.3s both; }
 @keyframes la-battery-low-beep {
   0%, 35% { transform: none; animation-timing-function: ease-out; }
-  37% { transform: translateX(-.9px) rotate(-2.5deg); animation-timing-function: ease-in-out; }
+  37% { transform: translateX(-.6px) rotate(-2.5deg); animation-timing-function: ease-in-out; }
   41% { transform: translateX(.5px) rotate(1.2deg); animation-timing-function: ease-in-out; }
   45%, 51% { transform: none; animation-timing-function: ease-out; }
-  53% { transform: translateX(-.9px) rotate(-2.5deg); animation-timing-function: ease-in-out; }
+  53% { transform: translateX(-.6px) rotate(-2.5deg); animation-timing-function: ease-in-out; }
   57% { transform: translateX(.5px) rotate(1.2deg); animation-timing-function: ease-in-out; }
   61%, 84% { transform: none; animation-timing-function: ease-in-out; }
   90% { transform: translateY(.9px); animation-timing-function: ease-out; }

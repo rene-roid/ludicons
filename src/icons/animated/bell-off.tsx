@@ -37,8 +37,8 @@ const css = `
 }
 @keyframes la-bell-off-swing {
   0%, 15% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  35% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  48% { transform: rotate(10deg); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  35% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
+  48% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
   54.2%, 100% { transform: none; }
 }
 @keyframes la-bell-off-clapper {

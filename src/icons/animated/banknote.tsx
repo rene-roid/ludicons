@@ -28,8 +28,8 @@ const css = `
 @keyframes la-banknote-medal {
   0% { transform: none; animation-timing-function: ease-in-out; }
   7% { transform: translateY(.3px) scale(.9); animation-timing-function: cubic-bezier(.25, .8, .35, 1); }
-  30% { transform: translateY(-2.5px) scale(1.2); animation-timing-function: ease-in-out; }
-  38% { transform: translateY(-2.8px) scale(1.22); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
+  30% { transform: translateY(-.7px) scale(1.24); animation-timing-function: ease-in-out; }
+  38% { transform: translateY(-.9px) scale(1.26); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
   44% { transform: translateY(.4px) scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   68%, 100% { transform: none; }
 }

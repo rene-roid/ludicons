@@ -8,20 +8,22 @@ export interface BadgeTurkishLiraIconProps extends Omit<SVGProps<SVGSVGElement>,
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it eases back up to its size.
-// Then the lira sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a
-// stop.
+// Then the lira sign is struck in like a die: it is held up large while the badge lands, then
+// punched down into the seal, which flinches.
 const css = `
 .la-badge-turkish-lira .la-badge-turkish-lira__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-turkish-lira .la-badge-turkish-lira__fx-tick { opacity: 0; }
 .la-badge-turkish-lira:hover .la-badge-turkish-lira__seal, .la-badge-turkish-lira.la-on .la-badge-turkish-lira__seal { animation: la-badge-turkish-lira-seal 1.1s both; }
 .la-badge-turkish-lira:hover .la-badge-turkish-lira__fx-tick, .la-badge-turkish-lira.la-on .la-badge-turkish-lira__fx-tick { animation: la-badge-turkish-lira-tick 1.1s ease-out both; }
-.la-badge-turkish-lira .la-badge-turkish-lira__coin { transform-box: fill-box; transform-origin: center; }
-.la-badge-turkish-lira:hover .la-badge-turkish-lira__coin, .la-badge-turkish-lira.la-on .la-badge-turkish-lira__coin { animation: la-badge-turkish-lira-toss 1.1s both; }
+.la-badge-turkish-lira .la-badge-turkish-lira__die { transform-box: fill-box; transform-origin: center; }
+.la-badge-turkish-lira:hover .la-badge-turkish-lira__die, .la-badge-turkish-lira.la-on .la-badge-turkish-lira__die { animation: la-badge-turkish-lira-strike 1.1s both; }
 @keyframes la-badge-turkish-lira-seal {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.82%, 100% { transform: none; }
+  41.82% { transform: none; animation-timing-function: ease-in; }
+  47.27% { transform: scale(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.45%, 100% { transform: none; }
 }
 @keyframes la-badge-turkish-lira-tick {
   0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
@@ -29,14 +31,15 @@ const css = `
   34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@keyframes la-badge-turkish-lira-toss {
-  0%, 50.91% { transform: none; animation-timing-function: ease-in-out; }
-  57.27% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
-  85.45% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  86.36% { transform: none; }
-  100% { transform: none; }
+@keyframes la-badge-turkish-lira-strike {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  20% { transform: scale(1.25); animation-timing-function: ease-in-out; }
+  37.27% { transform: scale(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45.45% { transform: scale(.8); animation-timing-function: ease-out; }
+  50% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  70.91%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-badge-turkish-lira .la-badge-turkish-lira__seal, .la-badge-turkish-lira .la-badge-turkish-lira__fx-tick, .la-badge-turkish-lira .la-badge-turkish-lira__coin { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-turkish-lira .la-badge-turkish-lira__seal, .la-badge-turkish-lira .la-badge-turkish-lira__fx-tick, .la-badge-turkish-lira .la-badge-turkish-lira__die { animation: none !important; } }
 `
 
 export function BadgeTurkishLiraIcon({ size = 24, animate, className, ...props }: BadgeTurkishLiraIconProps) {
@@ -57,7 +60,7 @@ export function BadgeTurkishLiraIcon({ size = 24, animate, className, ...props }
       <style>{css}</style>
       <g className="la-badge-turkish-lira__seal">
         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-        <g className="la-badge-turkish-lira__coin">
+        <g className="la-badge-turkish-lira__die">
           <path d="M11 7v10a5 5 0 0 0 5-5" />
           <path d="m15 8-6 3" />
         </g>

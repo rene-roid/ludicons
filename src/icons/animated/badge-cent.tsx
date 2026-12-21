@@ -8,20 +8,22 @@ export interface BadgeCentIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 
 // A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
 // impact lines burst from the corners, and it eases back up to its size.
-// Then the cent sign spins like a coin on the spot: it winds back, whirls a full turn and slows to a
-// stop.
+// Then the cent sign is struck in like a die: it is held up large while the badge lands, then
+// punched down into the seal, which flinches.
 const css = `
 .la-badge-cent .la-badge-cent__seal { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-cent .la-badge-cent__fx-tick { opacity: 0; }
 .la-badge-cent:hover .la-badge-cent__seal, .la-badge-cent.la-on .la-badge-cent__seal { animation: la-badge-cent-seal 1.1s both; }
 .la-badge-cent:hover .la-badge-cent__fx-tick, .la-badge-cent.la-on .la-badge-cent__fx-tick { animation: la-badge-cent-tick 1.1s ease-out both; }
-.la-badge-cent .la-badge-cent__coin { transform-box: view-box; transform-origin: 12px 12px; }
-.la-badge-cent:hover .la-badge-cent__coin, .la-badge-cent.la-on .la-badge-cent__coin { animation: la-badge-cent-toss 1.1s both; }
+.la-badge-cent .la-badge-cent__die { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-cent:hover .la-badge-cent__die, .la-badge-cent.la-on .la-badge-cent__die { animation: la-badge-cent-strike 1.1s both; }
 @keyframes la-badge-cent-seal {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.82%, 100% { transform: none; }
+  41.82% { transform: none; animation-timing-function: ease-in; }
+  47.27% { transform: scale(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.45%, 100% { transform: none; }
 }
 @keyframes la-badge-cent-tick {
   0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
@@ -29,14 +31,15 @@ const css = `
   34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
   47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
 }
-@keyframes la-badge-cent-toss {
-  0%, 50.91% { transform: none; animation-timing-function: ease-in-out; }
-  57.27% { transform: rotate(25deg) scale(.9); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
-  85.45% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  86.36% { transform: none; }
-  100% { transform: none; }
+@keyframes la-badge-cent-strike {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  20% { transform: scale(1.25); animation-timing-function: ease-in-out; }
+  37.27% { transform: scale(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45.45% { transform: scale(.8); animation-timing-function: ease-out; }
+  50% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  70.91%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-badge-cent .la-badge-cent__seal, .la-badge-cent .la-badge-cent__fx-tick, .la-badge-cent .la-badge-cent__coin { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-cent .la-badge-cent__seal, .la-badge-cent .la-badge-cent__fx-tick, .la-badge-cent .la-badge-cent__die { animation: none !important; } }
 `
 
 export function BadgeCentIcon({ size = 24, animate, className, ...props }: BadgeCentIconProps) {
@@ -57,7 +60,7 @@ export function BadgeCentIcon({ size = 24, animate, className, ...props }: Badge
       <style>{css}</style>
       <g className="la-badge-cent__seal">
         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-        <g className="la-badge-cent__coin">
+        <g className="la-badge-cent__die">
           <path d="M12 7v10" />
           <path d="M15.4 10a4 4 0 1 0 0 4" />
         </g>

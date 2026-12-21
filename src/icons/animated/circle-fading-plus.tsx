@@ -7,7 +7,7 @@ export interface CircleFadingPlusIconProps extends Omit<SVGProps<SVGSVGElement>,
 }
 
 // Added, then loading: the plus is the cause here. It is tapped: both bars are drawn in toward the middle to stubs
-// half their length (never a dot) while the progress ring winds back a little; the plus snaps back out to full size
+// two-thirds their length (never a dot) and held a moment while the progress ring winds back a little; the plus snaps back out to full size
 // and its release sets the ring whirling a full turn the way its fading tail trails (circle-fading-check's spin),
 // slowing to a stop.
 // Each bar is a centred dash (dasharray f 2, offset -(1 - f) / 2), so it shrinks toward the middle from both ends and
@@ -18,7 +18,7 @@ const css = `
 .la-circle-fading-plus:hover .la-circle-fading-plus__ring, .la-circle-fading-plus.la-on .la-circle-fading-plus__ring { animation: la-circle-fading-plus-spin 1.15s both; }
 @keyframes la-circle-fading-plus-spin {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: rotate(22deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  14%, 19% { transform: rotate(22deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
   82% { transform: rotate(-360deg); }
   82.01%, 100% { transform: none; }
 }
@@ -26,8 +26,8 @@ const css = `
 .la-circle-fading-plus:hover .la-circle-fading-plus__upright, .la-circle-fading-plus.la-on .la-circle-fading-plus__upright { animation: la-circle-fading-plus-tap 1.15s both; }
 @keyframes la-circle-fading-plus-tap {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .75, .5); }
-  11%, 13% { stroke-dasharray: .5 2; stroke-dashoffset: -.25; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  11%, 20% { stroke-dasharray: .65 2; stroke-dashoffset: -.175; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-fading-plus .la-circle-fading-plus__ring, .la-circle-fading-plus .la-circle-fading-plus__across, .la-circle-fading-plus .la-circle-fading-plus__upright { animation: none !important; } }
 `

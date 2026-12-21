@@ -10,7 +10,8 @@ export interface BookTypeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // moment, and drops flat with a thud. While it is up it shrinks a little (stroke-width kept at 2), so the
 // raised corner stays in the frame.
 // Letterpress: after the thud the T is lifted off the cover like a piece of metal type, held over it, and
-// slammed back in hard. The letter keeps its 2px line weight while lifted.
+// slammed back in hard,
+// the blow driving the whole book down a notch. The letter keeps its 2px line weight while lifted.
 const css = `
 .la-book-type__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-type__type { transform-box: fill-box; transform-origin: center; }
@@ -20,7 +21,9 @@ const css = `
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   27.27% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
   33.64% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.91%, 100% { transform: none; stroke-width: 2px; }
+  40.91%, 71% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76% { transform: translateY(.7px); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  88%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-book-type-letter {
   0%, 43% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

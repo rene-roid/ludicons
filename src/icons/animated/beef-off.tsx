@@ -47,8 +47,8 @@ const css = `
 }
 @keyframes la-beef-off-lift {
   0%, 11% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  38% { transform: translate(-.8px, -2.4px) rotate(14deg) scale(.88); animation-timing-function: ease-in-out; }
-  46% { transform: translate(-.9px, -2.6px) rotate(15deg) scale(.875); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
+  38% { transform: translate(-.8px, -1.8px) rotate(14deg) scale(.88); animation-timing-function: ease-in-out; }
+  46% { transform: translate(-.9px, -1.95px) rotate(15deg) scale(.875); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
   54%, 100% { transform: none; }
 }
 @keyframes la-beef-off-thud {

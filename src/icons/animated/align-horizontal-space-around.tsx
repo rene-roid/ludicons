@@ -12,8 +12,8 @@ const css = `
 .la-align-horizontal-space-around:hover .la-align-horizontal-space-around__rail-b, .la-align-horizontal-space-around.la-on .la-align-horizontal-space-around__rail-b { animation: la-align-horizontal-space-around-hit-b 1s ease-out both; }
 @keyframes la-align-horizontal-space-around-bounce {
   0% { transform: none; }
-  16% { transform: translateX(-3.5px); }
-  42% { transform: translateX(3.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  16% { transform: translateX(-3px); }
+  42% { transform: translateX(3px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
   70%, 100% { transform: none; }
 }
 @keyframes la-align-horizontal-space-around-hit-a {

@@ -11,7 +11,8 @@ const css = `
 .la-align-vertical-justify-start:hover .la-align-vertical-justify-start__kicked, .la-align-vertical-justify-start.la-on .la-align-vertical-justify-start__kicked { animation: la-align-vertical-justify-start-fly .9s both; }
 .la-align-vertical-justify-start:hover .la-align-vertical-justify-start__wall, .la-align-vertical-justify-start.la-on .la-align-vertical-justify-start__wall { animation: la-align-vertical-justify-start-shudder .9s ease-out both; }
 @keyframes la-align-vertical-justify-start-knock {
-  0% { transform: none; animation-timing-function: ease-in; }
+  0% { transform: none; animation-timing-function: ease-out; }
+  12% { transform: translateY(1px); animation-timing-function: ease-in; }
   22% { transform: translateY(-2px); animation-timing-function: ease-out; }
   40%, 100% { transform: none; }
 }

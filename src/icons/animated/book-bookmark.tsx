@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface BookBookmarkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -10,6 +10,7 @@ export interface BookBookmarkIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 // moment, and drops flat with a thud. While it is up it shrinks a little
 // (stroke-width kept at 2), so the raised corner stays in the frame.
 // Marked: the ribbon hanging from the top flops as the book lands, stretching down and easing back up.
+// A clip at the cover's top edge keeps the stretched round caps from poking out above the book.
 const css = `
 .la-book-bookmark__body { transform-box: view-box; transform-origin: 12px 22px; }
 .la-book-bookmark__ribbon { transform-box: view-box; transform-origin: 13px 2px; }
@@ -31,6 +32,9 @@ const css = `
 `
 
 export function BookBookmarkIcon({ size = 24, animate, className, ...props }: BookBookmarkIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const clipId = `la-book-bookmark-top-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,9 +50,16 @@ export function BookBookmarkIcon({ size = 24, animate, className, ...props }: Bo
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+          <rect x="0" y="1" width="24" height="23" />
+        </clipPath>
+      </defs>
       <g className="la-book-bookmark__body">
         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <path className="la-book-bookmark__ribbon" d="M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2" />
+        <g clipPath={`url(#${clipId})`}>
+          <path className="la-book-bookmark__ribbon" d="M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2" />
+        </g>
       </g>
     </svg>
   )

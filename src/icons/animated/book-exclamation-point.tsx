@@ -27,7 +27,7 @@ const css = `
 @keyframes la-book-exclamation-point-leap {
   0%, 47% { transform: none; animation-timing-function: ease-in-out; }
   53% { transform: scaleY(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61%, 66% { transform: translateY(-1.1px) scaleY(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61%, 66% { transform: translateY(-.8px) scaleY(1.15); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   74% { transform: translateY(.6px) scaleY(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   88%, 100% { transform: none; }
 }

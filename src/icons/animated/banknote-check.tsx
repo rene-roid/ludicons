@@ -27,8 +27,8 @@ const css = `
 @keyframes la-banknote-check-medal {
   0% { transform: none; animation-timing-function: ease-in-out; }
   6.09% { transform: translateY(.3px) scale(.9); animation-timing-function: cubic-bezier(.25, .8, .35, 1); }
-  26.09% { transform: translateY(-2.5px) scale(1.2); animation-timing-function: ease-in-out; }
-  33.04% { transform: translateY(-2.8px) scale(1.22); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
+  26.09% { transform: translateY(-.7px) scale(1.24); animation-timing-function: ease-in-out; }
+  33.04% { transform: translateY(-.9px) scale(1.26); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
   38.26% { transform: translateY(.4px) scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   59.13%, 100% { transform: none; }
 }

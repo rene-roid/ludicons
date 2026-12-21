@@ -6,39 +6,45 @@ export interface ArrowRightLeftIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Revolving door: the pair winds back, then spins half a turn, sinking into depth as it goes, so the two arrows trade places; it eases to a stop, then each arrow crouches and shoots out the way it points, one just after the other.
+// Taking turns: each arrow reels its head back along its own shaft, then fires it out the way it points, the second a beat behind the first.
 const css = `
-.la-arrow-right-left__door { transform-box: view-box; transform-origin: 12px 12px; }
-.la-arrow-right-left__body { transform-box: view-box; transform-origin: 12px 12px; }
-.la-arrow-right-left:hover .la-arrow-right-left__door, .la-arrow-right-left.la-on .la-arrow-right-left__door { animation: la-arrow-right-left-spin 1.15s both; }
-.la-arrow-right-left:hover .la-arrow-right-left__body, .la-arrow-right-left.la-on .la-arrow-right-left__body { animation: la-arrow-right-left-depth 1.15s both; }
-.la-arrow-right-left:hover .la-arrow-right-left__a, .la-arrow-right-left.la-on .la-arrow-right-left__a { animation: la-arrow-right-left-pump-a 1.15s both; }
-.la-arrow-right-left:hover .la-arrow-right-left__b, .la-arrow-right-left.la-on .la-arrow-right-left__b { animation: la-arrow-right-left-pump-b 1.15s both; }
-@keyframes la-arrow-right-left-spin {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  14%  { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  44%  { transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  44.1%, 100% { transform: none; }
+.la-arrow-right-left:hover .la-arrow-right-left__a, .la-arrow-right-left.la-on .la-arrow-right-left__a { animation: la-arrow-right-left-fire-a 1.15s both; }
+.la-arrow-right-left:hover .la-arrow-right-left__a-head, .la-arrow-right-left.la-on .la-arrow-right-left__a-head { animation: la-arrow-right-left-reel-a 1.15s both; }
+.la-arrow-right-left:hover .la-arrow-right-left__a-shaft, .la-arrow-right-left.la-on .la-arrow-right-left__a-shaft { animation: la-arrow-right-left-shaft-a 1.15s both; }
+.la-arrow-right-left:hover .la-arrow-right-left__b, .la-arrow-right-left.la-on .la-arrow-right-left__b { animation: la-arrow-right-left-fire-b 1.15s both; }
+.la-arrow-right-left:hover .la-arrow-right-left__b-head, .la-arrow-right-left.la-on .la-arrow-right-left__b-head { animation: la-arrow-right-left-reel-b 1.15s both; }
+.la-arrow-right-left:hover .la-arrow-right-left__b-shaft, .la-arrow-right-left.la-on .la-arrow-right-left__b-shaft { animation: la-arrow-right-left-shaft-b 1.15s both; }
+@keyframes la-arrow-right-left-reel-a {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  28%, 38% { transform: translateX(-10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 100% { transform: none; }
 }
-@keyframes la-arrow-right-left-depth {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  14%  { transform: scale(.95); animation-timing-function: ease-in; }
-  29%  { transform: scale(.78); animation-timing-function: ease-out; }
-  46%, 100% { transform: none; }
+@keyframes la-arrow-right-left-shaft-a {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  28%, 38% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.625; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-arrow-right-left-pump-a {
-  0%, 52% { transform: none; animation-timing-function: ease-in-out; }
-  60%  { transform: translate(-0.8px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%  { transform: translate(2.2px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-arrow-right-left-fire-a {
+  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50% { transform: translateX(1.2px); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
 }
-@keyframes la-arrow-right-left-pump-b {
-  0%, 56% { transform: none; animation-timing-function: ease-in-out; }
-  64%  { transform: translate(0.8px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%  { transform: translate(-2.2px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  96%, 100% { transform: none; }
+@keyframes la-arrow-right-left-reel-b {
+  0%, 18% { transform: none; animation-timing-function: ease-in-out; }
+  46%, 56% { transform: translateX(10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrow-right-left .la-arrow-right-left__door, .la-arrow-right-left .la-arrow-right-left__body, .la-arrow-right-left .la-arrow-right-left__a, .la-arrow-right-left .la-arrow-right-left__b { animation: none !important; } }
+@keyframes la-arrow-right-left-shaft-b {
+  0%, 18% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  46%, 56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.625; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-arrow-right-left-fire-b {
+  0%, 56% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68% { transform: translateX(-1.2px); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-arrow-right-left .la-arrow-right-left__a, .la-arrow-right-left .la-arrow-right-left__a-head, .la-arrow-right-left .la-arrow-right-left__a-shaft, .la-arrow-right-left .la-arrow-right-left__b, .la-arrow-right-left .la-arrow-right-left__b-head, .la-arrow-right-left .la-arrow-right-left__b-shaft { animation: none !important; } }
 `
 
 export function ArrowRightLeftIcon({ size = 24, animate, className, ...props }: ArrowRightLeftIconProps) {
@@ -57,17 +63,13 @@ export function ArrowRightLeftIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <g className="la-arrow-right-left__door">
-        <g className="la-arrow-right-left__body">
-          <g className="la-arrow-right-left__a">
-            <path d="m16 3 4 4-4 4" />
-            <path d="M20 7H4" />
-          </g>
-          <g className="la-arrow-right-left__b">
-            <path d="m8 21-4-4 4-4" />
-            <path d="M4 17h16" />
-          </g>
-        </g>
+      <g className="la-arrow-right-left__a">
+        <path className="la-arrow-right-left__a-head" d="m16 3 4 4-4 4" />
+        <path className="la-arrow-right-left__a-shaft" pathLength={1} d="M20 7H4" />
+      </g>
+      <g className="la-arrow-right-left__b">
+        <path className="la-arrow-right-left__b-head" d="m8 21-4-4 4-4" />
+        <path className="la-arrow-right-left__b-shaft" pathLength={1} d="M4 17h16" />
       </g>
     </svg>
   )

@@ -6,19 +6,15 @@ export interface ArrowBigUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Travels the way it points without leaving the frame: it winds up, zooms off into the distance in its direction, then rushes back in from the opposite side, growing toward you, and squashes as it brakes, then eases back to rest.
+// Compress along the shaft, push toward the tip and ease back to centre.
 const css = `
 .la-arrow-big-up__arrow { transform-box: fill-box; transform-origin: center; }
-.la-arrow-big-up:hover .la-arrow-big-up__arrow, .la-arrow-big-up.la-on .la-arrow-big-up__arrow { animation: la-arrow-big-up-through .95s both; }
-@keyframes la-arrow-big-up-through {
-  0%     { transform: none; animation-timing-function: ease-in-out; }
-  12%    { transform: translateY(1.5px) scaleY(.88); animation-timing-function: cubic-bezier(.55, 0, .85, .35); }
-  32%    { transform: translateY(-7px) scale(.12); opacity: 1; }
-  33%    { transform: translateY(-7px) scale(.12); opacity: 0; }
-  34%    { transform: translateY(7px) scale(.12); opacity: 0; }
-  35%    { transform: translateY(7px) scale(.12); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  64%    { transform: translateY(-1.6px) scaleY(.88) scaleX(1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  90%, 100% { transform: none; }
+.la-arrow-big-up:hover .la-arrow-big-up__arrow, .la-arrow-big-up.la-on .la-arrow-big-up__arrow { animation: la-arrow-big-up-push .72s both; }
+@keyframes la-arrow-big-up-push {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  28% { transform: translateY(2px) scaleY(.84); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  52% { transform: translateY(-2px) scaleY(1.02); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-up .la-arrow-big-up__arrow { animation: none !important; } }
 `

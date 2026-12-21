@@ -22,7 +22,7 @@ const css = `
 }
 @keyframes la-arrow-up-wide-narrow-pump {
   0%, 14% { transform: none; }
-  17%, 25%, 33% { transform: translateX(.6px); }
+  17%, 25%, 33% { transform: translateX(1px); }
   21%, 29% { transform: none; }
   38% { transform: none; animation-timing-function: ease-in-out; }
   46%  { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
