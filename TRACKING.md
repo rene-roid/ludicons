@@ -603,6 +603,13 @@ alphabetical order lucide.dev/icons lists them.
 | 544 | `clock-6` | `clock-6.tsx` | time-lapse: clock's time-lapse with the short hand on 6 | ✅ done |
 | 545 | `clock-7` | `clock-7.tsx` | time-lapse: clock's time-lapse with the short hand on 7 | ✅ done |
 
+## Batch 30 — in progress (the 20 icons after `clock-7`)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 546 | `clock-8` | `clock-8.tsx` | time-lapse: clock's time-lapse with the short hand on 8 | ✅ done |
+| 547 | `clock-9` | `clock-9.tsx` | time-lapse: clock's time-lapse with the short hand on 9 | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
