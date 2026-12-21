@@ -609,6 +609,14 @@ alphabetical order lucide.dev/icons lists them.
 |---|------|------|-----------|--------|
 | 546 | `clock-8` | `clock-8.tsx` | time-lapse: clock's time-lapse with the short hand on 8 | ✅ done |
 | 547 | `clock-9` | `clock-9.tsx` | time-lapse: clock's time-lapse with the short hand on 9 | ✅ done |
+| 548 | `clock-arrow-down` | `clock-arrow-down.tsx` | turned back: the arrow is drawn back and jabbed down, and the jab sends the clock's hands whirling backward, the long hand twice round while the short hand goes round once, braking back onto the time shown | ✅ done |
+| 549 | `clock-arrow-left` | `clock-arrow-left.tsx` | rewind: the arrow is drawn back and jabbed left, and the hands whirl backward, clock's time-lapse in reverse | ✅ done |
+| 550 | `clock-arrow-right` | `clock-arrow-right.tsx` | fast-forward: the arrow is drawn back and jabbed right, and the jab sends the hands whirling ahead, clock's time-lapse | ✅ done |
+| 551 | `clock-arrow-up` | `clock-arrow-up.tsx` | moved on: the arrow is drawn back and jabbed up, and the hands whirl forward, clock's time-lapse | ✅ done |
+| 552 | `clock-check` | `clock-check.tsx` | on time, done: clock's time-lapse runs, and as the hands brake onto the time the tick is pressed down, its long stroke pulled back, then flicked out fast the moment they land | ✅ done |
+| 553 | `clock-exclamation-point` | `clock-exclamation-point.tsx` | overdue: clock's time-lapse races the hours by, and as the hands land the ! crouches down hard, springs up to attention and stamps, knocking its dot a hop | ✅ done |
+| 554 | `clock-fading` | `clock-fading.tsx` | time-lapse: clock's time-lapse inside the faded face, which holds still | ✅ done |
+| 555 | `clock-plus` | `clock-plus.tsx` | time added: the plus is tapped, both bars drawn in to stubs, and as it snaps back out the hands are set whirling, clock's time-lapse | ✅ done |
 
 ## Conventions for an animated icon file
 
