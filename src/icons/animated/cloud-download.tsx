@@ -15,16 +15,16 @@ const css = `
 .la-cloud-download:hover .la-cloud-download__cloud, .la-cloud-download.la-on .la-cloud-download__cloud { animation: la-cloud-download-lift 1s both; }
 @keyframes la-cloud-download-drop {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  30% { transform: translateY(-3px); animation-timing-function: ease-in-out; }
-  38% { transform: translateY(-3.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  26% { transform: translateY(-4px); animation-timing-function: ease-in-out; }
+  36% { transform: translateY(-4.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   52% { transform: translateY(-.2px) scaleY(1.12); animation-timing-function: linear; }
   54% { transform: scale(1.08, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   60% { transform: scale(1.08, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   80%, 100% { transform: none; }
 }
 @keyframes la-cloud-download-lift {
-  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
+  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
   78%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-download .la-cloud-download__arrow, .la-cloud-download .la-cloud-download__cloud { animation: none !important; } }

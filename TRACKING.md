@@ -616,10 +616,10 @@ alphabetical order lucide.dev/icons lists them.
 | 552 | `clock-check` | `clock-check.tsx` | on time, done: clock's time-lapse runs, and as the hands brake onto the time the tick is pressed down, its long stroke pulled back, then flicked out fast the moment they land | ✅ done |
 | 553 | `clock-exclamation-point` | `clock-exclamation-point.tsx` | overdue: clock's time-lapse races the hours by, and as the hands land the ! crouches down hard, springs up to attention and stamps, knocking its dot a hop | ✅ done |
 | 554 | `clock-fading` | `clock-fading.tsx` | time-lapse: clock's time-lapse inside the faded face, which holds still | ✅ done |
-| 555 | `clock-plus` | `clock-plus.tsx` | time added: the plus is tapped, both bars drawn in to stubs, and as it snaps back out the hands are set whirling, clock's time-lapse | ✅ done |
+| 555 | `clock-plus` | `clock-plus.tsx` | time added: the plus is tapped, both bars drawn in and held a beat, and as it snaps back out the hands are set whirling, clock's time-lapse | ✅ done |
 | 559 | `cloud-check` | `cloud-check.tsx` | saved: check's flick under the cloud: the long stroke is pulled back into the corner while the tick presses down, then flicked out fast, kicking up and to the right; the cloud holds still | ✅ done |
 | 561 | `cloud-download` | `cloud-download.tsx` | downloaded: the arrow is reeled up into the cloud, hangs, and is let go: it falls out under gravity, stretching, and lands on its tip with a squash, while the cloud, lighter, gives a lift | ✅ done |
-| 562 | `cloud-drizzle` | `cloud-drizzle.tsx` | drizzle: column after column the drops fall one place, stretching into streaks, the lowest falling on and fading while a new drop falls out of the cloud into the top place, twice | ✅ done |
+| 562 | `cloud-drizzle` | `cloud-drizzle.tsx` | drizzle: column after column, left, middle, right, the drops stream down two places at a steady rain speed, new drops growing out of the cloud and the lowest shrinking away at the foot of the column, never fading | ✅ done |
 | 563 | `cloud-exclamation-point` | `cloud-exclamation-point.tsx` | alert: the ! crouches toward its dot, leaps up stretched inside the cloud, and slams back down, knocking its dot a hop | ✅ done |
 
 ## Conventions for an animated icon file

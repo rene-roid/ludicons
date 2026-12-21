@@ -6,35 +6,35 @@ export interface ClockPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Time added: the plus is the button. It is tapped, both bars drawn in toward its middle to stubs half their length
-// (centred dashes, so the caps stay round and it never shrinks to a dot), and as it snaps back out to full size the
+// Time added: the plus is the button. It is tapped, both bars drawn in toward its middle to two thirds of their length
+// (centred dashes, so the caps stay round and it never shrinks to a dot), held down a beat, and as it snaps back out to full size the
 // clock is set going: clock's time-lapse, the long hand twice round while the short hand goes round once on the
 // same easing, braking back onto the time shown. Lucide draws both hands as one path, so it is hidden while two
 // __fx stand-ins do the turning.
 const css = `
 .la-clock-plus .la-clock-plus__fx-minute, .la-clock-plus .la-clock-plus__fx-hour { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-clock-plus:hover .la-clock-plus__hands, .la-clock-plus.la-on .la-clock-plus__hands { animation: la-clock-plus-hide 1.45s steps(1, end) both; }
-.la-clock-plus:hover .la-clock-plus__fx-minute, .la-clock-plus.la-on .la-clock-plus__fx-minute { animation: la-clock-plus-minute 1.45s both; }
-.la-clock-plus:hover .la-clock-plus__fx-hour, .la-clock-plus.la-on .la-clock-plus__fx-hour { animation: la-clock-plus-hour 1.45s both; }
+.la-clock-plus:hover .la-clock-plus__hands, .la-clock-plus.la-on .la-clock-plus__hands { animation: la-clock-plus-hide 1.5s steps(1, end) both; }
+.la-clock-plus:hover .la-clock-plus__fx-minute, .la-clock-plus.la-on .la-clock-plus__fx-minute { animation: la-clock-plus-minute 1.5s both; }
+.la-clock-plus:hover .la-clock-plus__fx-hour, .la-clock-plus.la-on .la-clock-plus__fx-hour { animation: la-clock-plus-hour 1.5s both; }
 @keyframes la-clock-plus-hide {
   0% { opacity: 0; }
-  84%, 100% { opacity: 1; }
+  90%, 100% { opacity: 1; }
 }
 @keyframes la-clock-plus-minute {
-  0%, 14% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  84% { opacity: 1; transform: rotate(720deg); }
-  84.1%, 100% { opacity: 0; transform: rotate(720deg); }
+  0%, 22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  90% { opacity: 1; transform: rotate(720deg); }
+  90.1%, 100% { opacity: 0; transform: rotate(720deg); }
 }
 @keyframes la-clock-plus-hour {
-  0%, 14% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  84% { opacity: 1; transform: rotate(360deg); }
-  84.1%, 100% { opacity: 0; transform: rotate(360deg); }
+  0%, 22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  90% { opacity: 1; transform: rotate(360deg); }
+  90.1%, 100% { opacity: 0; transform: rotate(360deg); }
 }
-.la-clock-plus:hover .la-clock-plus__across, .la-clock-plus.la-on .la-clock-plus__across, .la-clock-plus:hover .la-clock-plus__upright, .la-clock-plus.la-on .la-clock-plus__upright { animation: la-clock-plus-tap 1.45s both; }
+.la-clock-plus:hover .la-clock-plus__across, .la-clock-plus.la-on .la-clock-plus__across, .la-clock-plus:hover .la-clock-plus__upright, .la-clock-plus.la-on .la-clock-plus__upright { animation: la-clock-plus-tap 1.5s both; }
 @keyframes la-clock-plus-tap {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .75, .5); }
-  10%, 12% { stroke-dasharray: .5 2; stroke-dashoffset: -.25; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  12%, 20% { stroke-dasharray: .65 2; stroke-dashoffset: -.175; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-clock-plus .la-clock-plus__hands, .la-clock-plus .la-clock-plus__fx-minute, .la-clock-plus .la-clock-plus__fx-hour, .la-clock-plus .la-clock-plus__across, .la-clock-plus .la-clock-plus__upright { animation: none !important; } }
 `
