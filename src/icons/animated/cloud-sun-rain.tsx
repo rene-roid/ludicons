@@ -11,50 +11,31 @@ export interface CloudSunRainIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 // on past the point where the sun is gone, so the last of it goes quickly) while its rays go out, each drawn back
 // into the sun; the cloud hangs there, then drifts back off, the sun comes out from behind it
 // and the rays shoot out again one after another, round from the left.
-// While the cloud is in front, it rains: the drops run down two places in cloud-drizzle's dashed columns, which ride
-// along with the cloud and reach down past the drops' places into the room the raised cloud leaves, so the rain falls
-// out below it; they stop as it drifts back.
+// It is a rain cloud, and its drops hang under it and travel with it. (Running them down in drizzle's dashed columns
+// cut the 2u drops into dots that read as hail, and stretching them into streaks made "!" marks.)
 const css = `
 .la-cloud-sun-rain:hover .la-cloud-sun-rain__cloud, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__cloud,
 .la-cloud-sun-rain:hover .la-cloud-sun-rain__shade, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__shade { animation: la-cloud-sun-rain-drift 1.2s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tl, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tl { animation: la-cloud-sun-rain-dim-e 1.2s .12s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-t, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-t { animation: la-cloud-sun-rain-dim-e 1.2s .08s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tr, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tr { animation: la-cloud-sun-rain-dim-e 1.2s .04s both; }
+.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tl, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tl { animation: la-cloud-sun-rain-dim-e 1.2s .06s both; }
+.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-t, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-t { animation: la-cloud-sun-rain-dim-e 1.2s .04s both; }
+.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tr, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tr { animation: la-cloud-sun-rain-dim-e 1.2s .02s both; }
 .la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-r, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-r { animation: la-cloud-sun-rain-dim-s 1.2s both; }
-.la-cloud-sun-rain .la-cloud-sun-rain__fx-col-l, .la-cloud-sun-rain .la-cloud-sun-rain__fx-col-r { opacity: 0; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__drops, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__drops { animation: la-cloud-sun-rain-hide 1.2s steps(1, end) both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__fx-col-l, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__fx-col-l { animation: la-cloud-sun-rain-rain-l 1.2s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__fx-col-r, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__fx-col-r { animation: la-cloud-sun-rain-rain-r 1.2s both; }
 @keyframes la-cloud-sun-rain-drift {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  32%, 48% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  32%, 48% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
   78%, 100% { transform: none; }
 }
 @keyframes la-cloud-sun-rain-dim-e {
-  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  18%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  15%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   74%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cloud-sun-rain-dim-s {
-  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  18%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  15%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   74%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-cloud-sun-rain-hide {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-@keyframes la-cloud-sun-rain-rain-l {
-  0%, 20% { opacity: 1; stroke-dasharray: 2 4.5; stroke-dashoffset: -1.5; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  62%, 99.9% { opacity: 1; stroke-dasharray: 2 4.5; stroke-dashoffset: -14.5; }
-  100% { opacity: 0; stroke-dasharray: 2 4.5; stroke-dashoffset: -14.5; }
-}
-@keyframes la-cloud-sun-rain-rain-r {
-  0%, 20% { opacity: 1; stroke-dasharray: 2 4.5; stroke-dashoffset: -1.5; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  62%, 99.9% { opacity: 1; stroke-dasharray: 2 4.5; stroke-dashoffset: -14.5; }
-  100% { opacity: 0; stroke-dasharray: 2 4.5; stroke-dashoffset: -14.5; }
-}
-@media (prefers-reduced-motion: reduce) { .la-cloud-sun-rain .la-cloud-sun-rain__cloud, .la-cloud-sun-rain .la-cloud-sun-rain__shade, .la-cloud-sun-rain .la-cloud-sun-rain__ray-tl, .la-cloud-sun-rain .la-cloud-sun-rain__ray-t, .la-cloud-sun-rain .la-cloud-sun-rain__ray-tr, .la-cloud-sun-rain .la-cloud-sun-rain__ray-r, .la-cloud-sun-rain .la-cloud-sun-rain__drops, .la-cloud-sun-rain .la-cloud-sun-rain__fx-col-l, .la-cloud-sun-rain .la-cloud-sun-rain__fx-col-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cloud-sun-rain .la-cloud-sun-rain__cloud, .la-cloud-sun-rain .la-cloud-sun-rain__shade, .la-cloud-sun-rain .la-cloud-sun-rain__ray-tl, .la-cloud-sun-rain .la-cloud-sun-rain__ray-t, .la-cloud-sun-rain .la-cloud-sun-rain__ray-tr, .la-cloud-sun-rain .la-cloud-sun-rain__ray-r { animation: none !important; } }
 `
 
 export function CloudSunRainIcon({ size = 24, animate, className, ...props }: CloudSunRainIconProps) {
@@ -92,13 +73,8 @@ export function CloudSunRainIcon({ size = 24, animate, className, ...props }: Cl
       </g>
       <g className="la-cloud-sun-rain__cloud">
         <path d="M3 20a5 5 0 1 1 8.9-4H13a3 3 0 0 1 2 5.24" />
-        <g className="la-cloud-sun-rain__drops">
-          <path d="M11 20v2" />
-          <path d="M7 19v2" />
-        </g>
-        {/* each column of drops as one dashed line riding with the cloud, as in cloud-drizzle */}
-        <path className="la-cloud-sun-rain__fx-col-l" d="M7 17.5v6.5" />
-        <path className="la-cloud-sun-rain__fx-col-r" d="M11 18.5v6.5" />
+        <path d="M11 20v2" />
+        <path d="M7 19v2" />
       </g>
     </svg>
   )

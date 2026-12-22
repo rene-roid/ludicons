@@ -8,7 +8,7 @@ export interface CloudLightningIconProps extends Omit<SVGProps<SVGSVGElement>, '
 
 // Thunderstorm: the cloud rumbles, shuddering from side to side, while its bolt is drawn up into it until it is gone;
 // the rumble stops, the empty cloud holds a beat, then the bolt cracks down out of it to its foot in an instant and
-// the cloud jumps with the thunderclap; the bolt flickers off and on twice, as lightning does, and the cloud
+// the cloud jumps with the thunderclap; the bolt flickers off and on twice, as lightning does (each blink held about 60ms so it is seen), and the cloud
 // settles. The bolt is drawn from its top (dash offset on pathLength 1), so it always grows out of the cloud.
 const css = `
 .la-cloud-lightning .la-cloud-lightning__storm { transform-box: view-box; transform-origin: 12px 12px; }
@@ -27,15 +27,15 @@ const css = `
 }
 @keyframes la-cloud-lightning-strike {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  24%, 37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  16%, 37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
   42%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cloud-lightning-flicker {
-  0%, 48% { opacity: 1; }
-  52% { opacity: 0; }
-  57% { opacity: 1; }
-  61% { opacity: 0; }
-  65%, 100% { opacity: 1; }
+  0%, 47% { opacity: 1; }
+  53% { opacity: 0; }
+  60% { opacity: 1; }
+  67% { opacity: 0; }
+  73%, 100% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-lightning .la-cloud-lightning__storm, .la-cloud-lightning .la-cloud-lightning__bolt, .la-cloud-lightning .la-cloud-lightning__flash { animation: none !important; } }
 `

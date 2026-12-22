@@ -16,7 +16,7 @@ const css = `
 .la-cloud-moon:hover .la-cloud-moon__shade, .la-cloud-moon.la-on .la-cloud-moon__shade { animation: la-cloud-moon-drift 1.2s both; }
 @keyframes la-cloud-moon-drift {
   0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .15, 1); }
-  32%, 48% { transform: translate(6px, -9px); animation-timing-function: cubic-bezier(.6, 0, .45, 1); }
+  32%, 48% { transform: translate(6px, -9px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
   78%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-moon .la-cloud-moon__cloud, .la-cloud-moon .la-cloud-moon__shade { animation: none !important; } }

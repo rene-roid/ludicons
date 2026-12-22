@@ -9,7 +9,7 @@ export interface CloudRainWindIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // Driving rain (cloud-rain's pour along the slant): each slanted column is one dashed __fx line from just inside the
 // cloud's open bottom to the foot of the column (columns reaching higher up showed the streaks as hatching inside the
 // cloud during the gust), its dashes lined up exactly on Lucide's streaks, and the streaks run down it two places.
-// Midway a gust hits: every column is whipped 9 degrees further over about its top, where it leaves the cloud,
+// Midway a gust hits: every column is whipped 14 degrees further over about its top, where it leaves the cloud,
 // so the rain stays attached to the cloud, and swings slowly back to its lean as the gust dies. All three columns run
 // together. Nothing fades.
 const css = `
@@ -35,7 +35,7 @@ const css = `
 }
 @keyframes la-cloud-rain-wind-gust {
   0%, 30% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  46%, 54% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+  46%, 54% { transform: rotate(14deg); animation-timing-function: ease-in-out; }
   92%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-rain-wind .la-cloud-rain-wind__streaks, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-l, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-m, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-r, .la-cloud-rain-wind .la-cloud-rain-wind__gust-l, .la-cloud-rain-wind .la-cloud-rain-wind__gust-m, .la-cloud-rain-wind .la-cloud-rain-wind__gust-r { animation: none !important; } }

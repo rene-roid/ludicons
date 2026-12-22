@@ -14,23 +14,23 @@ export interface CloudSunIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 const css = `
 .la-cloud-sun:hover .la-cloud-sun__cloud, .la-cloud-sun.la-on .la-cloud-sun__cloud,
 .la-cloud-sun:hover .la-cloud-sun__shade, .la-cloud-sun.la-on .la-cloud-sun__shade { animation: la-cloud-sun-drift 1.2s both; }
-.la-cloud-sun:hover .la-cloud-sun__ray-tl, .la-cloud-sun.la-on .la-cloud-sun__ray-tl { animation: la-cloud-sun-dim-e 1.2s .12s both; }
-.la-cloud-sun:hover .la-cloud-sun__ray-t, .la-cloud-sun.la-on .la-cloud-sun__ray-t { animation: la-cloud-sun-dim-e 1.2s .08s both; }
-.la-cloud-sun:hover .la-cloud-sun__ray-tr, .la-cloud-sun.la-on .la-cloud-sun__ray-tr { animation: la-cloud-sun-dim-e 1.2s .04s both; }
+.la-cloud-sun:hover .la-cloud-sun__ray-tl, .la-cloud-sun.la-on .la-cloud-sun__ray-tl { animation: la-cloud-sun-dim-e 1.2s .06s both; }
+.la-cloud-sun:hover .la-cloud-sun__ray-t, .la-cloud-sun.la-on .la-cloud-sun__ray-t { animation: la-cloud-sun-dim-e 1.2s .04s both; }
+.la-cloud-sun:hover .la-cloud-sun__ray-tr, .la-cloud-sun.la-on .la-cloud-sun__ray-tr { animation: la-cloud-sun-dim-e 1.2s .02s both; }
 .la-cloud-sun:hover .la-cloud-sun__ray-r, .la-cloud-sun.la-on .la-cloud-sun__ray-r { animation: la-cloud-sun-dim-s 1.2s both; }
 @keyframes la-cloud-sun-drift {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  32%, 48% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  32%, 48% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
   78%, 100% { transform: none; }
 }
 @keyframes la-cloud-sun-dim-e {
-  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  18%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  15%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   74%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cloud-sun-dim-s {
-  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  18%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  15%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   74%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-sun .la-cloud-sun__cloud, .la-cloud-sun .la-cloud-sun__shade, .la-cloud-sun .la-cloud-sun__ray-tl, .la-cloud-sun .la-cloud-sun__ray-t, .la-cloud-sun .la-cloud-sun__ray-tr, .la-cloud-sun .la-cloud-sun__ray-r { animation: none !important; } }
