@@ -626,6 +626,7 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
+| 566 | `cloud-lightning` | `cloud-lightning.tsx` | thunderstorm: the cloud rumbles from side to side while its bolt is drawn up into it to a stub; the rumble stops dead, the bolt cracks down out of the cloud in an instant and the cloud jumps with the thunderclap, then the bolt flickers off and on once | ✅ done |
 | 567 | `cloud-moon` | `cloud-moon.tsx` | a cloud passes in front of the moon: it drifts up and to the right across the crescent, slow as a cloud, hiding its lower half behind it, hangs, and drifts back off | ✅ done |
 | 568 | `cloud-moon-rain` | `cloud-moon-rain.tsx` | cloud-moon's drift, and while the cloud is in front of the moon its drops run down below it, then stop as it drifts back | ✅ done |
 | 569 | `cloud-off` | `cloud-off.tsx` | offline: circle-off's heal and re-cut on the cloud: the slash pulls back into its top-left end and the cloud heals whole behind it, holds a beat, then the slash swipes back and each cut opens as the tip reaches it | ✅ done |

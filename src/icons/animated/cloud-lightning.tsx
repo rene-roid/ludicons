@@ -1,0 +1,67 @@
+import type { SVGProps } from 'react'
+
+export interface CloudLightningIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  size?: number
+  /** Force the animation to play (e.g. while a parent card is hovered). Hovering the icon itself always works. */
+  animate?: boolean
+}
+
+// Thunderstorm: the cloud rumbles, shuddering from side to side, while its bolt is drawn up into it until only a stub
+// of charge is left at the top; the rumble stops dead and the bolt cracks down out of the cloud to its foot in an
+// instant, the cloud jumping with the thunderclap; the bolt flickers off and on once, as lightning does, and the
+// cloud settles. The bolt is drawn from its top (dash offset on pathLength 1), so it always grows out of the cloud.
+const css = `
+.la-cloud-lightning .la-cloud-lightning__storm { transform-box: view-box; transform-origin: 12px 12px; }
+.la-cloud-lightning:hover .la-cloud-lightning__storm, .la-cloud-lightning.la-on .la-cloud-lightning__storm { animation: la-cloud-lightning-rumble 1.1s both; }
+.la-cloud-lightning:hover .la-cloud-lightning__bolt, .la-cloud-lightning.la-on .la-cloud-lightning__bolt { animation: la-cloud-lightning-strike 1.1s both; }
+.la-cloud-lightning:hover .la-cloud-lightning__flash, .la-cloud-lightning.la-on .la-cloud-lightning__flash { animation: la-cloud-lightning-flicker 1.1s steps(1, end) both; }
+@keyframes la-cloud-lightning-rumble {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  7% { transform: translateX(-.8px) rotate(-2deg); animation-timing-function: ease-in-out; }
+  14% { transform: translateX(.8px) rotate(2deg); animation-timing-function: ease-in-out; }
+  21% { transform: translateX(-.8px) rotate(-2deg); animation-timing-function: ease-in-out; }
+  28% { transform: translateX(.8px) rotate(2deg); animation-timing-function: ease-in-out; }
+  34%, 37% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
+  70%, 100% { transform: none; }
+}
+@keyframes la-cloud-lightning-strike {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  28%, 36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .87; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  41%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-cloud-lightning-flicker {
+  0%, 47% { opacity: 1; }
+  52% { opacity: 0; }
+  57%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-cloud-lightning .la-cloud-lightning__storm, .la-cloud-lightning .la-cloud-lightning__bolt, .la-cloud-lightning .la-cloud-lightning__flash { animation: none !important; } }
+`
+
+export function CloudLightningIcon({ size = 24, animate, className, ...props }: CloudLightningIconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`la-cloud-lightning${animate ? ' la-on' : ''}${className ? ` ${className}` : ''}`}
+      {...props}
+    >
+      <style>{css}</style>
+      <g className="la-cloud-lightning__storm">
+        <path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" />
+        <g className="la-cloud-lightning__flash">
+          <path className="la-cloud-lightning__bolt" pathLength={1} d="m13 12-3 5h4l-3 5" />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
+export default CloudLightningIcon
