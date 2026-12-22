@@ -15,13 +15,13 @@ const css = `
 @keyframes la-cloud-upload-shoot {
   0% { transform: none; animation-timing-function: ease-in-out; }
   20% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  34% { transform: translateY(-4.2px); animation-timing-function: ease-out; }
-  50% { transform: translateY(-4px); animation-timing-function: ease-in-out; }
+  34% { transform: translateY(-5.2px); animation-timing-function: ease-out; }
+  50% { transform: translateY(-5px); animation-timing-function: ease-in-out; }
   86%, 100% { transform: none; }
 }
 @keyframes la-cloud-upload-bump {
   0%, 29% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38% { transform: translateY(-1.1px); animation-timing-function: ease-in-out; }
+  38% { transform: translateY(-1.3px); animation-timing-function: ease-in-out; }
   70%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-upload .la-cloud-upload__arrow, .la-cloud-upload .la-cloud-upload__cloud { animation: none !important; } }

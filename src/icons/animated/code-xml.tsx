@@ -6,38 +6,38 @@ export interface CodeXmlIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Squeezed upright (code's snap, with the slash in the way): the brackets open their arms wide like jaws and snap in
-// at the slash; the left one catches the slash's foot and the right one its head, and they keep pushing, so the
-// slanted slash is turned upright between them about its middle (the brackets' travel follows the contact point,
-// d = 6 - 4 tan(a) - 2 / cos(a)); they hold the squeeze a beat, then let go: the slash springs back to its slant,
-// pushing them off, and they ease back to their places.
+// Jammed (code's snap, with the slash in the way): the brackets open their arms wide like jaws and snap in, but the
+// slash is in the way: the left one hits its foot and the right one its head, shoving it 8 degrees toward upright about
+// its middle (the brackets' travel follows the contact point, d = 6 - 4 tan(a) - 2 / cos(a)); the slash springs straight
+// back to its slant and knocks them off, and they ease back to their places. Contact lasts under 80ms: a chevron held
+// against a bar reads as a K.
 const css = `
 .la-code-xml .la-code-xml__left { transform-box: view-box; transform-origin: 2px 12px; }
 .la-code-xml .la-code-xml__right { transform-box: view-box; transform-origin: 22px 12px; }
 .la-code-xml .la-code-xml__slash { transform-box: view-box; transform-origin: 12px 12px; }
 .la-code-xml:hover .la-code-xml__left, .la-code-xml.la-on .la-code-xml__left { animation: la-code-xml-left 1.1s both; }
 .la-code-xml:hover .la-code-xml__right, .la-code-xml.la-on .la-code-xml__right { animation: la-code-xml-right 1.1s both; }
-.la-code-xml:hover .la-code-xml__slash, .la-code-xml.la-on .la-code-xml__slash { animation: la-code-xml-upright 1.1s both; }
+.la-code-xml:hover .la-code-xml__slash, .la-code-xml.la-on .la-code-xml__slash { animation: la-code-xml-jolt 1.1s both; }
 @keyframes la-code-xml-left {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  29% { transform: translateX(2.65px); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  37%, 46% { transform: translateX(4px); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  55% { transform: translateX(2.65px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  84%, 100% { transform: none; }
+  20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  29% { transform: translateX(2.65px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  32% { transform: translateX(3.34px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  36% { transform: translateX(2.65px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  74%, 100% { transform: none; }
 }
 @keyframes la-code-xml-right {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  29% { transform: translateX(-2.65px); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  37%, 46% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  55% { transform: translateX(-2.65px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  84%, 100% { transform: none; }
+  20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  29% { transform: translateX(-2.65px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  32% { transform: translateX(-3.34px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  36% { transform: translateX(-2.65px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  74%, 100% { transform: none; }
 }
-@keyframes la-code-xml-upright {
-  0%, 29% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  37%, 46% { transform: rotate(-17.35deg); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  55%, 100% { transform: none; }
+@keyframes la-code-xml-jolt {
+  0%, 29% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  32% { transform: rotate(-8.35deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  36%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-code-xml .la-code-xml__left, .la-code-xml .la-code-xml__right, .la-code-xml .la-code-xml__slash { animation: none !important; } }
 `

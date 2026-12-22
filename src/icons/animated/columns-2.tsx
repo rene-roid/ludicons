@@ -13,8 +13,8 @@ const css = `
 .la-columns-2:hover .la-columns-2__divider, .la-columns-2.la-on .la-columns-2__divider { animation: la-columns-2-drag 1.1s both; }
 @keyframes la-columns-2-drag {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  28%, 38% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  56%, 64% { transform: translateX(4.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  28%, 38% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  56%, 64% { transform: translateX(3.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-columns-2 .la-columns-2__divider { animation: none !important; } }

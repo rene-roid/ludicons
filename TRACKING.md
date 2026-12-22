@@ -626,20 +626,20 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 566 | `cloud-lightning` | `cloud-lightning.tsx` | thunderstorm: the cloud rumbles from side to side while its bolt is drawn up into it to a stub; the rumble stops dead, the bolt cracks down out of the cloud in an instant and the cloud jumps with the thunderclap, then the bolt flickers off and on once | ✅ done |
-| 567 | `cloud-moon` | `cloud-moon.tsx` | a cloud passes in front of the moon: it drifts up and to the right across the crescent, slow as a cloud, hiding its lower half behind it, hangs, and drifts back off | ✅ done |
+| 566 | `cloud-lightning` | `cloud-lightning.tsx` | thunderstorm: the cloud rumbles from side to side while its bolt is drawn up into it until it is gone; the empty cloud holds a beat, then the bolt cracks down out of it in an instant, the cloud jumps with the thunderclap, and the bolt flickers off and on twice | ✅ done |
+| 567 | `cloud-moon` | `cloud-moon.tsx` | a cloud passes in front of the moon: it drifts all the way up and across onto the moon's place, slow as a cloud, the crescent slipping out of sight behind it, hangs, and drifts back down off it | ✅ done |
 | 568 | `cloud-moon-rain` | `cloud-moon-rain.tsx` | cloud-moon's drift, and while the cloud is in front of the moon its drops run down below it, then stop as it drifts back | ✅ done |
 | 569 | `cloud-off` | `cloud-off.tsx` | offline: circle-off's heal and re-cut on the cloud: the slash pulls back into its top-left end and the cloud heals whole behind it, holds a beat, then the slash swipes back and each cut opens as the tip reaches it | ✅ done |
 | 570 | `cloud-rain` | `cloud-rain.tsx` | it pours: drizzle's dash flow with long streaks, each column's streaks running down two places, draining into the foot while the next grows out of the cloud | ✅ done |
-| 571 | `cloud-rain-wind` | `cloud-rain-wind.tsx` | driving rain: the slanted streaks run down their columns and midway a gust whips every column 12° further over about the point where it leaves the cloud, then they swing back | ✅ done |
-| 572 | `cloud-snow` | `cloud-snow.tsx` | snowfall: the flakes float slowly down one place in dotted columns while the whole fall sways left and right on the breeze | ✅ done |
+| 571 | `cloud-rain-wind` | `cloud-rain-wind.tsx` | driving rain: the slanted streaks run down their columns from the cloud's open bottom and midway a gust whips every column 9° further over about the point where it leaves the cloud, then they swing back | ✅ done |
+| 572 | `cloud-snow` | `cloud-snow.tsx` | snowfall: the flakes float slowly down two places in dotted columns while the whole fall sways left and right on the breeze | ✅ done |
 | 573 | `cloud-sun` | `cloud-sun.tsx` | a cloud passes over the sun: it drifts up and to the right across it, the sun slips behind it and its rays go out; the cloud drifts back off and the rays shoot out again one after another | ✅ done |
 | 574 | `cloud-sun-rain` | `cloud-sun-rain.tsx` | cloud-sun's drift, and while the cloud covers the sun its drops run down below it; as it drifts off the rain stops and the sun's rays shoot out again | ✅ done |
 | 575 | `cloud-sync` | `cloud-sync.tsx` | syncing: calendar-sync's turn inside the cloud, the round arrows winding back, spinning one turn the way they point drawn in, and braking into place | ✅ done |
 | 576 | `cloud-upload` | `cloud-upload.tsx` | uploaded: cloud-download in reverse, the arrow crouches and is shot up into the cloud, which is knocked up as it takes it in, then let back down | ✅ done |
 | 580 | `code` | `code.tsx` | snapped shut: the angle brackets open their arms wide like jaws, then snap together until their open ends meet in one closed diamond, which squats with the click, hold it and ease back apart | ✅ done |
-| 581 | `code-xml` | `code-xml.tsx` | squeezed upright: code's snap with the slash in the way: the brackets catch its foot and its head and push it upright between them, hold the squeeze, then let go and it springs back to its slant, pushing them off | ✅ done |
-| 582 | `coffee` | `coffee.tsx` | fresh coffee, set down: the mug is lifted and set down with a clunk, and the jolt sends the steam up, wisp after wisp rising off each line from just above the rim, left to right, twice over | ✅ done |
+| 581 | `code-xml` | `code-xml.tsx` | jammed: code's snap with the slash in the way: the brackets open like jaws and snap in, hit the slash's foot and head and shove it toward upright, and it springs straight back and knocks them off | ✅ done |
+| 582 | `coffee` | `coffee.tsx` | fresh coffee, set down: the mug is lifted and set down with a clunk that puffs the steam off it: each line drifts up out of the frame, fading, while fresh steam grows up out of the coffee into its place, left to right | ✅ done |
 | 583 | `cog` | `cog.tsx` | cranked: the cog is wound back, then whirled clockwise a turn and a third, braking smoothly to a stop; the three long spokes show the turn | ✅ done |
 | 585 | `columns-2` | `columns-2.tsx` | resizing a split view: the divider is dragged over to the left, held, dragged quickly across past the middle to the right, and eased back to the middle | ✅ done |
 

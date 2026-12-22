@@ -20,19 +20,19 @@ const css = `
 @keyframes la-code-left {
   0% { transform: none; animation-timing-function: ease-in-out; }
   20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  34%, 50% { transform: translateX(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  82%, 100% { transform: none; }
+  34%, 44% { transform: translateX(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76%, 100% { transform: none; }
 }
 @keyframes la-code-right {
   0% { transform: none; animation-timing-function: ease-in-out; }
   20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  34%, 50% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  82%, 100% { transform: none; }
+  34%, 44% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76%, 100% { transform: none; }
 }
 @keyframes la-code-lock {
   0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   38% { transform: scale(1.08, .92); animation-timing-function: ease-in-out; }
-  50%, 100% { transform: none; }
+  44%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-code .la-code__left, .la-code .la-code__right, .la-code .la-code__box { animation: none !important; } }
 `

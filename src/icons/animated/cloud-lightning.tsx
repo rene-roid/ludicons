@@ -6,34 +6,36 @@ export interface CloudLightningIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Thunderstorm: the cloud rumbles, shuddering from side to side, while its bolt is drawn up into it until only a stub
-// of charge is left at the top; the rumble stops dead and the bolt cracks down out of the cloud to its foot in an
-// instant, the cloud jumping with the thunderclap; the bolt flickers off and on once, as lightning does, and the
-// cloud settles. The bolt is drawn from its top (dash offset on pathLength 1), so it always grows out of the cloud.
+// Thunderstorm: the cloud rumbles, shuddering from side to side, while its bolt is drawn up into it until it is gone;
+// the rumble stops, the empty cloud holds a beat, then the bolt cracks down out of it to its foot in an instant and
+// the cloud jumps with the thunderclap; the bolt flickers off and on twice, as lightning does, and the cloud
+// settles. The bolt is drawn from its top (dash offset on pathLength 1), so it always grows out of the cloud.
 const css = `
 .la-cloud-lightning .la-cloud-lightning__storm { transform-box: view-box; transform-origin: 12px 12px; }
-.la-cloud-lightning:hover .la-cloud-lightning__storm, .la-cloud-lightning.la-on .la-cloud-lightning__storm { animation: la-cloud-lightning-rumble 1.1s both; }
-.la-cloud-lightning:hover .la-cloud-lightning__bolt, .la-cloud-lightning.la-on .la-cloud-lightning__bolt { animation: la-cloud-lightning-strike 1.1s both; }
-.la-cloud-lightning:hover .la-cloud-lightning__flash, .la-cloud-lightning.la-on .la-cloud-lightning__flash { animation: la-cloud-lightning-flicker 1.1s steps(1, end) both; }
+.la-cloud-lightning:hover .la-cloud-lightning__storm, .la-cloud-lightning.la-on .la-cloud-lightning__storm { animation: la-cloud-lightning-rumble .95s both; }
+.la-cloud-lightning:hover .la-cloud-lightning__bolt, .la-cloud-lightning.la-on .la-cloud-lightning__bolt { animation: la-cloud-lightning-strike .95s both; }
+.la-cloud-lightning:hover .la-cloud-lightning__flash, .la-cloud-lightning.la-on .la-cloud-lightning__flash { animation: la-cloud-lightning-flicker .95s steps(1, end) both; }
 @keyframes la-cloud-lightning-rumble {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  7% { transform: translateX(-.8px) rotate(-2deg); animation-timing-function: ease-in-out; }
-  14% { transform: translateX(.8px) rotate(2deg); animation-timing-function: ease-in-out; }
-  21% { transform: translateX(-.8px) rotate(-2deg); animation-timing-function: ease-in-out; }
-  28% { transform: translateX(.8px) rotate(2deg); animation-timing-function: ease-in-out; }
-  34%, 37% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
-  70%, 100% { transform: none; }
+  6% { transform: translateX(-.9px) rotate(-3deg); animation-timing-function: ease-in-out; }
+  12% { transform: translateX(.9px) rotate(3deg); animation-timing-function: ease-in-out; }
+  18% { transform: translateX(-.9px) rotate(-3deg); animation-timing-function: ease-in-out; }
+  24% { transform: translateX(.9px) rotate(3deg); animation-timing-function: ease-in-out; }
+  30%, 38% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { transform: translateY(-1.5px); animation-timing-function: ease-in-out; }
+  72%, 100% { transform: none; }
 }
 @keyframes la-cloud-lightning-strike {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  28%, 36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .87; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  41%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  24%, 37% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  42%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cloud-lightning-flicker {
-  0%, 47% { opacity: 1; }
+  0%, 48% { opacity: 1; }
   52% { opacity: 0; }
-  57%, 100% { opacity: 1; }
+  57% { opacity: 1; }
+  61% { opacity: 0; }
+  65%, 100% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-lightning .la-cloud-lightning__storm, .la-cloud-lightning .la-cloud-lightning__bolt, .la-cloud-lightning .la-cloud-lightning__flash { animation: none !important; } }
 `

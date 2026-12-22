@@ -6,16 +6,17 @@ export interface CloudMoonIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// A cloud passes in front of the moon (cloud-sun's drift): the cloud drifts up and to the right across the
-// crescent, slow as a cloud, and the lower half of the moon slips out of sight behind it (masked by the moving
-// cloud's silhouette, padded by half a unit); the cloud hangs there, then drifts back off and the moon comes out from
-// behind it whole.
+// A cloud passes in front of the moon (cloud-sun's drift): the cloud drifts all the way up and across onto the
+// moon's place, slow as a cloud, and the moon slips out of sight behind it (masked by the moving cloud's silhouette,
+// padded by 1.6 units: the crescent is bigger than the cloud, so it only disappears with the cloud right over it, and
+// the cloud arrives fast and creeps the last bit so the moon's last sliver goes quickly);
+// the cloud hangs there, then drifts back down off it and the moon comes out from behind it whole.
 const css = `
 .la-cloud-moon:hover .la-cloud-moon__cloud, .la-cloud-moon.la-on .la-cloud-moon__cloud,
 .la-cloud-moon:hover .la-cloud-moon__shade, .la-cloud-moon.la-on .la-cloud-moon__shade { animation: la-cloud-moon-drift 1.2s both; }
 @keyframes la-cloud-moon-drift {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  32%, 48% { transform: translate(4.5px, -4.5px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .15, 1); }
+  32%, 48% { transform: translate(6px, -9px); animation-timing-function: cubic-bezier(.6, 0, .45, 1); }
   78%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-moon .la-cloud-moon__cloud, .la-cloud-moon .la-cloud-moon__shade { animation: none !important; } }
@@ -41,10 +42,10 @@ export function CloudMoonIcon({ size = 24, animate, className, ...props }: Cloud
     >
       <style>{css}</style>
       <defs>
-        {/* the moon is hidden wherever the cloud, padded by half a unit, passes in front of it */}
+        {/* the moon is hidden wherever the cloud, padded by 1.2 units, passes in front of it */}
         <mask id={shadeId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
           <rect x="-2" y="-2" width="28" height="28" fill="white" />
-          <path className="la-cloud-moon__shade" d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" fill="black" stroke="black" strokeWidth="3" />
+          <path className="la-cloud-moon__shade" d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" fill="black" stroke="black" strokeWidth="5.2" />
         </mask>
       </defs>
       <g mask={`url(#${shadeId})`}>

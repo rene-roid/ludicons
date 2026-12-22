@@ -6,44 +6,47 @@ export interface CoffeeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Fresh coffee, set down: the mug is lifted a little and set down on the table with a clunk (a rigid dip, no
-// squash: it is a cup), and the jolt sends the steam up: one wisp after another, left to right, each column's wisp
-// rises off the top of its line while a new one grows up out of the coffee just above the rim, twice over. Each column is one
-// dashed __fx line from just above the rim to the top of its steam line, its 2u dash lined up on Lucide's line, so at
-// rest it is identical. The steam stays where it is while the mug moves: steam is air.
+// Fresh coffee, set down: the mug is lifted a little and set down on the table with a clunk (a rigid dip, no squash:
+// it is a cup), and the jolt puffs the steam off it: each steam line drifts up and away out of the top of the frame,
+// fading as it goes (overflow visible: steam leaving is the story), and fresh steam rises up out of the coffee in its
+// place, each new line growing upward from just above the rim as it climbs to the old one's spot. Left to right, 50ms
+// apart. On the last frame the new lines hand back to Lucide's, which sit exactly where they stop.
 const css = `
-.la-coffee .la-coffee__fx-steam-l, .la-coffee .la-coffee__fx-steam-m, .la-coffee .la-coffee__fx-steam-r { opacity: 0; }
+.la-coffee { overflow: visible; }
+.la-coffee .la-coffee__fx-new-l, .la-coffee .la-coffee__fx-new-m, .la-coffee .la-coffee__fx-new-r { opacity: 0; }
 .la-coffee:hover .la-coffee__mug, .la-coffee.la-on .la-coffee__mug { animation: la-coffee-set 1.1s both; }
-.la-coffee:hover .la-coffee__steam, .la-coffee.la-on .la-coffee__steam { animation: la-coffee-hide 1.1s steps(1, end) both; }
-.la-coffee:hover .la-coffee__fx-steam-l, .la-coffee.la-on .la-coffee__fx-steam-l { animation: la-coffee-steam-l 1.1s both; }
-.la-coffee:hover .la-coffee__fx-steam-m, .la-coffee.la-on .la-coffee__fx-steam-m { animation: la-coffee-steam-m 1.1s both; }
-.la-coffee:hover .la-coffee__fx-steam-r, .la-coffee.la-on .la-coffee__fx-steam-r { animation: la-coffee-steam-r 1.1s both; }
+.la-coffee:hover .la-coffee__old-l, .la-coffee.la-on .la-coffee__old-l { animation: la-coffee-away 1.1s both; }
+.la-coffee:hover .la-coffee__old-m, .la-coffee.la-on .la-coffee__old-m { animation: la-coffee-away 1.1s .05s both; }
+.la-coffee:hover .la-coffee__old-r, .la-coffee.la-on .la-coffee__old-r { animation: la-coffee-away 1.1s .1s both; }
+.la-coffee:hover .la-coffee__new-l, .la-coffee.la-on .la-coffee__new-l { animation: la-coffee-rise 1.1s both; }
+.la-coffee:hover .la-coffee__new-m, .la-coffee.la-on .la-coffee__new-m { animation: la-coffee-rise 1.1s .05s both; }
+.la-coffee:hover .la-coffee__new-r, .la-coffee.la-on .la-coffee__new-r { animation: la-coffee-rise 1.1s .1s both; }
+.la-coffee:hover .la-coffee__fx-new-l, .la-coffee.la-on .la-coffee__fx-new-l { animation: la-coffee-grow 1.1s both; }
+.la-coffee:hover .la-coffee__fx-new-m, .la-coffee.la-on .la-coffee__fx-new-m { animation: la-coffee-grow 1.1s .05s both; }
+.la-coffee:hover .la-coffee__fx-new-r, .la-coffee.la-on .la-coffee__fx-new-r { animation: la-coffee-grow 1.1s .1s both; }
 @keyframes la-coffee-set {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   16% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   26%, 30% { transform: translateY(.6px); animation-timing-function: ease-in-out; }
   42%, 100% { transform: none; }
 }
-@keyframes la-coffee-hide {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+@keyframes la-coffee-away {
+  0%, 26% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.25, .6, .4, 1); }
+  56% { transform: translateY(-4.5px); opacity: 0; animation-timing-function: steps(1, end); }
+  56.1%, 99.9% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
+  100% { transform: none; opacity: 1; }
 }
-@keyframes la-coffee-steam-l {
-  0%, 27% { opacity: 1; stroke-dasharray: 2 2.6; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  85%, 99.9% { opacity: 1; stroke-dasharray: 2 2.6; stroke-dashoffset: -11.7; }
-  100% { opacity: 0; stroke-dasharray: 2 2.6; stroke-dashoffset: -11.7; }
+@keyframes la-coffee-rise {
+  0%, 40% { transform: translateY(2px); animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
+  80%, 100% { transform: none; }
 }
-@keyframes la-coffee-steam-m {
-  0%, 32% { opacity: 1; stroke-dasharray: 2 2.6; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  90%, 99.9% { opacity: 1; stroke-dasharray: 2 2.6; stroke-dashoffset: -11.7; }
-  100% { opacity: 0; stroke-dasharray: 2 2.6; stroke-dashoffset: -11.7; }
+@keyframes la-coffee-grow {
+  0%, 40% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
+  43% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .5; animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
+  80%, 99.9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-coffee-steam-r {
-  0%, 37% { opacity: 1; stroke-dasharray: 2 2.6; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  95%, 99.9% { opacity: 1; stroke-dasharray: 2 2.6; stroke-dashoffset: -11.7; }
-  100% { opacity: 0; stroke-dasharray: 2 2.6; stroke-dashoffset: -11.7; }
-}
-@media (prefers-reduced-motion: reduce) { .la-coffee .la-coffee__mug, .la-coffee .la-coffee__steam, .la-coffee .la-coffee__fx-steam-l, .la-coffee .la-coffee__fx-steam-m, .la-coffee .la-coffee__fx-steam-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-coffee .la-coffee__mug, .la-coffee .la-coffee__old-l, .la-coffee .la-coffee__old-m, .la-coffee .la-coffee__old-r, .la-coffee .la-coffee__new-l, .la-coffee .la-coffee__new-m, .la-coffee .la-coffee__new-r, .la-coffee .la-coffee__fx-new-l, .la-coffee .la-coffee__fx-new-m, .la-coffee .la-coffee__fx-new-r { animation: none !important; } }
 `
 
 export function CoffeeIcon({ size = 24, animate, className, ...props }: CoffeeIconProps) {
@@ -62,15 +65,19 @@ export function CoffeeIcon({ size = 24, animate, className, ...props }: CoffeeIc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-coffee__steam">
-        <path d="M10 2v2" />
-        <path d="M14 2v2" />
-        <path d="M6 2v2" />
+      <path className="la-coffee__old-m" d="M10 2v2" />
+      <path className="la-coffee__old-r" d="M14 2v2" />
+      <path className="la-coffee__old-l" d="M6 2v2" />
+      {/* fresh steam, rising out of the coffee: drawn from its foot while it climbs to the old line's place */}
+      <g className="la-coffee__new-l">
+        <path className="la-coffee__fx-new-l" pathLength={1} d="M6 4V2" />
       </g>
-      {/* each steam line as one dashed line rising from just above the rim: the dash is the wisp */}
-      <path className="la-coffee__fx-steam-l" d="M6 6.5V2" />
-      <path className="la-coffee__fx-steam-m" d="M10 6.5V2" />
-      <path className="la-coffee__fx-steam-r" d="M14 6.5V2" />
+      <g className="la-coffee__new-m">
+        <path className="la-coffee__fx-new-m" pathLength={1} d="M10 4V2" />
+      </g>
+      <g className="la-coffee__new-r">
+        <path className="la-coffee__fx-new-r" pathLength={1} d="M14 4V2" />
+      </g>
       <path className="la-coffee__mug" d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
     </svg>
   )
