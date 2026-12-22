@@ -10,8 +10,8 @@ export interface CloudSunIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // out of sight behind it (the arc is masked by the moving cloud's silhouette, padded by 1.2 units; the cloud goes
 // on past the point where the sun is gone, so the last of it goes quickly) while its rays go out, each drawn back
 // into the sun, all together; the cloud hangs there, then drifts back off, the sun comes out from behind it and the
-// rays shoot out again. The last thin slice of the sun fades in the 60ms before it would be gone (the mask's edge runs
-// along the arc there and would leave a hairline), and fades back in as it comes out.
+// rays shoot out again. The last thin slice of the sun is cut at once 170ms in (the mask's edge runs along the arc
+// there and would leave a hairline; faded, it showed as a grey smear), and fades back in as it comes out.
 const css = `
 .la-cloud-sun:hover .la-cloud-sun__cloud, .la-cloud-sun.la-on .la-cloud-sun__cloud,
 .la-cloud-sun:hover .la-cloud-sun__shade, .la-cloud-sun.la-on .la-cloud-sun__shade { animation: la-cloud-sun-drift 1.2s both; }
@@ -21,9 +21,9 @@ const css = `
 .la-cloud-sun:hover .la-cloud-sun__ray-tr, .la-cloud-sun.la-on .la-cloud-sun__ray-tr { animation: la-cloud-sun-dim-e 1.2s both; }
 .la-cloud-sun:hover .la-cloud-sun__ray-r, .la-cloud-sun.la-on .la-cloud-sun__ray-r { animation: la-cloud-sun-dim-s 1.2s both; }
 @keyframes la-cloud-sun-hide-body {
-  0%, 13% { opacity: 1; }
-  18%, 60% { opacity: 0; }
-  65%, 100% { opacity: 1; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  14%, 60% { opacity: 0; }
+  64%, 100% { opacity: 1; }
 }
 @keyframes la-cloud-sun-drift {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
