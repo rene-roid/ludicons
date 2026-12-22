@@ -7,7 +7,7 @@ export interface CloudRainWindIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 }
 
 // Driving rain, lashed by a gust: the wind drops for a moment and the streaks fall a little straighter, then a gust
-// hits from the right and whips each streak 18 degrees further over, about its top where it leaves the cloud (so the
+// hits from the right and whips each streak 16 degrees further over, about its top where it leaves the cloud (so the
 // rain stays hanging from the cloud), all three together (staggered, the streaks crossed each other); they flutter
 // there, pressed over, as the gust blows on (held still, they read as a dead freeze), and swing slowly back to their
 // lean as the gust dies. The streaks stay whole: run down in dashed columns they broke into dots that read as hail.
@@ -21,9 +21,9 @@ const css = `
 @keyframes la-cloud-rain-wind-gust {
   0% { transform: none; animation-timing-function: ease-in-out; }
   18% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  32% { transform: rotate(18deg); animation-timing-function: ease-in-out; }
-  41% { transform: rotate(11deg); animation-timing-function: ease-in-out; }
-  50% { transform: rotate(17deg); animation-timing-function: ease-in-out; }
+  32% { transform: rotate(16deg); animation-timing-function: ease-in-out; }
+  41% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
+  50% { transform: rotate(15deg); animation-timing-function: ease-in-out; }
   88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-rain-wind .la-cloud-rain-wind__l, .la-cloud-rain-wind .la-cloud-rain-wind__m, .la-cloud-rain-wind .la-cloud-rain-wind__r { animation: none !important; } }

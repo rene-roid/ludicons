@@ -9,38 +9,49 @@ export interface CloudSunRainIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 // A cloud passes over the sun: the cloud drifts up and to the right across it, slow as a cloud, and the sun slips
 // out of sight behind it (the arc is masked by the moving cloud's silhouette, padded by 1.2 units; the cloud goes
 // on past the point where the sun is gone, so the last of it goes quickly) while its rays go out, each drawn back
-// into the sun, all together; the cloud hangs there, then drifts back off, the sun comes out from behind it and the
-// rays shoot out again. The last thin slice of the sun is cut at once 170ms in (the mask's edge runs along the arc
-// there and would leave a hairline; faded, it showed as a grey smear), and fades back in as it comes out.
+// into the sun, all together; the cloud hangs there, then drifts slowly and evenly back off, the sun comes out from
+// behind it and the rays shoot out again one after another, round from the left. The last thin slice of the sun is
+// cut at once 170ms in (the mask's edge runs along the arc there and would leave a hairline; faded, it showed as a
+// grey smear), and comes back in 25ms as it comes out.
 // It is a rain cloud, and its drops hang under it and travel with it. (Running them down in drizzle's dashed columns
 // cut the 2u drops into dots that read as hail, and stretching them into streaks made "!" marks.)
 const css = `
 .la-cloud-sun-rain:hover .la-cloud-sun-rain__cloud, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__cloud,
 .la-cloud-sun-rain:hover .la-cloud-sun-rain__shade, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__shade { animation: la-cloud-sun-rain-drift 1.2s both; }
 .la-cloud-sun-rain:hover .la-cloud-sun-rain__body, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__body { animation: la-cloud-sun-rain-hide-body 1.2s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tl, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tl { animation: la-cloud-sun-rain-dim-e 1.2s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-t, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-t { animation: la-cloud-sun-rain-dim-e 1.2s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tr, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tr { animation: la-cloud-sun-rain-dim-e 1.2s both; }
-.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-r, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-r { animation: la-cloud-sun-rain-dim-s 1.2s both; }
+.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tl, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tl { animation: la-cloud-sun-rain-ray-tl 1.2s both; }
+.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-t, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-t { animation: la-cloud-sun-rain-ray-t 1.2s both; }
+.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-tr, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-tr { animation: la-cloud-sun-rain-ray-tr 1.2s both; }
+.la-cloud-sun-rain:hover .la-cloud-sun-rain__ray-r, .la-cloud-sun-rain.la-on .la-cloud-sun-rain__ray-r { animation: la-cloud-sun-rain-ray-r 1.2s both; }
 @keyframes la-cloud-sun-rain-hide-body {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  14%, 60% { opacity: 0; }
-  64%, 100% { opacity: 1; }
+  14%, 60.5% { opacity: 0; }
+  62.5%, 100% { opacity: 1; }
 }
 @keyframes la-cloud-sun-rain-drift {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  32%, 48% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  78%, 100% { transform: none; }
+  32%, 46% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  86%, 100% { transform: none; }
 }
-@keyframes la-cloud-sun-rain-dim-e {
+@keyframes la-cloud-sun-rain-ray-tl {
   0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
   12%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  73%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-cloud-sun-rain-dim-s {
+@keyframes la-cloud-sun-rain-ray-t {
   0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  12%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  12%, 65% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-cloud-sun-rain-ray-tr {
+  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  12%, 68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  79%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-cloud-sun-rain-ray-r {
+  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  12%, 71% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  82%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-sun-rain .la-cloud-sun-rain__cloud, .la-cloud-sun-rain .la-cloud-sun-rain__shade, .la-cloud-sun-rain .la-cloud-sun-rain__body, .la-cloud-sun-rain .la-cloud-sun-rain__ray-tl, .la-cloud-sun-rain .la-cloud-sun-rain__ray-t, .la-cloud-sun-rain .la-cloud-sun-rain__ray-tr, .la-cloud-sun-rain .la-cloud-sun-rain__ray-r { animation: none !important; } }
 `

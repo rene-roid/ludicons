@@ -10,9 +10,9 @@ export interface CloudMoonRainIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // moon's place, slow as a cloud, and the moon slips out of sight behind it (masked by the moving cloud's silhouette,
 // padded by 1.6 units: the crescent is bigger than the cloud, so it only disappears with the cloud right over it, and
 // the cloud arrives fast and creeps the last bit so the moon's last sliver goes quickly);
-// the cloud hangs there, then drifts back down off it and the moon comes out from behind it whole. The last thin slice
-// of the moon fades in the 60ms before it would be gone (the mask's edge would leave a hairline), and fades back in as
-// it comes out.
+// the cloud hangs there, then drifts slowly and evenly back down off it and the moon comes out from behind it whole.
+// The last thin slice of the moon is cut at once 170ms in (the mask's edge would leave a hairline, and faded it showed
+// as a grey smear), and comes back in 25ms as the moon comes out.
 // It is a rain cloud, and its drops hang under it and travel with it. (Running them down in drizzle's dashed columns
 // cut the 2u drops into dots that read as hail, and stretching them into streaks made "!" marks.)
 const css = `
@@ -20,14 +20,14 @@ const css = `
 .la-cloud-moon-rain:hover .la-cloud-moon-rain__shade, .la-cloud-moon-rain.la-on .la-cloud-moon-rain__shade { animation: la-cloud-moon-rain-drift 1.2s both; }
 .la-cloud-moon-rain:hover .la-cloud-moon-rain__body, .la-cloud-moon-rain.la-on .la-cloud-moon-rain__body { animation: la-cloud-moon-rain-hide-body 1.2s both; }
 @keyframes la-cloud-moon-rain-hide-body {
-  0%, 12% { opacity: 1; }
-  17%, 59% { opacity: 0; }
-  64%, 100% { opacity: 1; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  14%, 60% { opacity: 0; }
+  62%, 100% { opacity: 1; }
 }
 @keyframes la-cloud-moon-rain-drift {
   0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .15, 1); }
-  32%, 48% { transform: translate(6px, -9px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-  78%, 100% { transform: none; }
+  32%, 46% { transform: translate(6px, -9px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-moon-rain .la-cloud-moon-rain__cloud, .la-cloud-moon-rain .la-cloud-moon-rain__shade, .la-cloud-moon-rain .la-cloud-moon-rain__body { animation: none !important; } }
 `
