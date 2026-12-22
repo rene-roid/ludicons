@@ -622,6 +622,14 @@ alphabetical order lucide.dev/icons lists them.
 | 562 | `cloud-drizzle` | `cloud-drizzle.tsx` | drizzle: column after column, left, middle, right, the drops stream down two places at a steady rain speed, new drops growing out of the cloud and the lowest shrinking away at the foot of the column, never fading | ✅ done |
 | 563 | `cloud-exclamation-point` | `cloud-exclamation-point.tsx` | alert: the ! crouches toward its dot, leaps up stretched inside the cloud, and slams back down, knocking its dot a hop | ✅ done |
 
+## Batch 31 — up to `columns-2` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 570 | `cloud-rain` | `cloud-rain.tsx` | it pours: drizzle's dash flow with long streaks, each column's streaks running down two places, draining into the foot while the next grows out of the cloud | ✅ done |
+| 571 | `cloud-rain-wind` | `cloud-rain-wind.tsx` | driving rain: the slanted streaks run down their columns and midway a gust whips every column 12° further over about the point where it leaves the cloud, then they swing back | ✅ done |
+| 572 | `cloud-snow` | `cloud-snow.tsx` | snowfall: the flakes float slowly down one place in dotted columns while the whole fall sways left and right on the breeze | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
