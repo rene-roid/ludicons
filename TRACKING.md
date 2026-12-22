@@ -622,7 +622,7 @@ alphabetical order lucide.dev/icons lists them.
 | 562 | `cloud-drizzle` | `cloud-drizzle.tsx` | drizzle: column after column, left, middle, right, the drops stream down two places at a steady rain speed, new drops growing out of the cloud and the lowest shrinking away at the foot of the column, never fading | ✅ done |
 | 563 | `cloud-exclamation-point` | `cloud-exclamation-point.tsx` | alert: the ! crouches toward its dot, leaps up stretched inside the cloud, and slams back down, knocking its dot a hop | ✅ done |
 
-## Batch 31 — up to `columns-2` (in progress)
+## Batch 31 — up to `columns-2` (453 / 2177; 15 of 20 shipped after six blind rounds. Need human input: `cloudy` (two clouds: the only motions are a parallax drift, a generic slide in a full-width frame as with `cloud`, or a bob or billow, which reads as jelly); `clover` (the four-leaf outline is one path filling the frame and the stem runs corner to corner, so a sway or twirl throws it out of the frame and the leaves can't fold); `club` (a card suit has no action: a spin means nothing, a slam is a whole-icon squash, a flip is fake 3D); `coins` (two overlapping coins fill the frame, a flat spin is invisible or fake 3D, and the 4u "1" numerals are too small to strike); all dropped at the concept stage; and `coffee`, dropped after four blind reviews: the steam lines are only 2u long, so any swap of old steam for new passed through dots, a fade read as a grey smudge, and the full-height mug has too little room for a clunk that sells it. The icons still waiting on human input from batches 14–30 were not retried)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
