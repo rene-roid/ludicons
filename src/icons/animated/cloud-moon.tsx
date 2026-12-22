@@ -10,16 +10,24 @@ export interface CloudMoonIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 // moon's place, slow as a cloud, and the moon slips out of sight behind it (masked by the moving cloud's silhouette,
 // padded by 1.6 units: the crescent is bigger than the cloud, so it only disappears with the cloud right over it, and
 // the cloud arrives fast and creeps the last bit so the moon's last sliver goes quickly);
-// the cloud hangs there, then drifts back down off it and the moon comes out from behind it whole.
+// the cloud hangs there, then drifts back down off it and the moon comes out from behind it whole. The last thin slice
+// of the moon fades in the 60ms before it would be gone (the mask's edge would leave a hairline), and fades back in as
+// it comes out.
 const css = `
 .la-cloud-moon:hover .la-cloud-moon__cloud, .la-cloud-moon.la-on .la-cloud-moon__cloud,
 .la-cloud-moon:hover .la-cloud-moon__shade, .la-cloud-moon.la-on .la-cloud-moon__shade { animation: la-cloud-moon-drift 1.2s both; }
+.la-cloud-moon:hover .la-cloud-moon__body, .la-cloud-moon.la-on .la-cloud-moon__body { animation: la-cloud-moon-hide-body 1.2s both; }
+@keyframes la-cloud-moon-hide-body {
+  0%, 12% { opacity: 1; }
+  17%, 59% { opacity: 0; }
+  64%, 100% { opacity: 1; }
+}
 @keyframes la-cloud-moon-drift {
   0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .15, 1); }
   32%, 48% { transform: translate(6px, -9px); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
   78%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cloud-moon .la-cloud-moon__cloud, .la-cloud-moon .la-cloud-moon__shade { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cloud-moon .la-cloud-moon__cloud, .la-cloud-moon .la-cloud-moon__shade, .la-cloud-moon .la-cloud-moon__body { animation: none !important; } }
 `
 
 export function CloudMoonIcon({ size = 24, animate, className, ...props }: CloudMoonIconProps) {
@@ -48,7 +56,7 @@ export function CloudMoonIcon({ size = 24, animate, className, ...props }: Cloud
           <path className="la-cloud-moon__shade" d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" fill="black" stroke="black" strokeWidth="5.2" />
         </mask>
       </defs>
-      <g mask={`url(#${shadeId})`}>
+      <g className="la-cloud-moon__body" mask={`url(#${shadeId})`}>
         <path d="M18.376 14.512a6 6 0 0 0 3.461-4.127c.148-.625-.659-.97-1.248-.714a4 4 0 0 1-5.259-5.26c.255-.589-.09-1.395-.716-1.248a6 6 0 0 0-4.594 5.36" />
       </g>
       <path className="la-cloud-moon__cloud" d="M13 16a3 3 0 0 1 0 6H7a5 5 0 1 1 4.9-6z" />

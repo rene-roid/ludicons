@@ -6,23 +6,22 @@ export interface CodeXmlIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Slammed in: the slash is cocked up out of its slot, lifted 2 units and tipped 10 degrees toward upright, hangs a
-// beat, then is slammed back down into place like a struck key, digging in half a unit; the blow makes both brackets
-// jump, the right one a beat after the left, and they drop back to rest.
+// Slammed in: the slash is drawn up out of its slot along its own slant, 2.4 units (tipping it upright read as a pipe,
+// "<|>"), hangs a beat, then is slammed back down into place, driving in half a unit past it; the blow makes both
+// brackets jump, the right one a beat after the left, and they drop back to rest.
 const css = `
-.la-code-xml .la-code-xml__slash { transform-box: view-box; transform-origin: 12px 12px; }
 .la-code-xml:hover .la-code-xml__slash, .la-code-xml.la-on .la-code-xml__slash { animation: la-code-xml-slam 1s both; }
 .la-code-xml:hover .la-code-xml__left, .la-code-xml.la-on .la-code-xml__left { animation: la-code-xml-jump 1s both; }
 .la-code-xml:hover .la-code-xml__right, .la-code-xml.la-on .la-code-xml__right { animation: la-code-xml-jump 1s .04s both; }
 @keyframes la-code-xml-slam {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  26%, 34% { transform: translateY(-2.2px) rotate(-10deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  41% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26%, 34% { transform: translate(.72px, -2.29px); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
+  41% { transform: translate(-.18px, .57px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   56%, 100% { transform: none; }
 }
 @keyframes la-code-xml-jump {
   0%, 41% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .4, 1); }
-  52% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  52% { transform: translateY(-3.5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
   64%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-code-xml .la-code-xml__left, .la-code-xml .la-code-xml__right, .la-code-xml .la-code-xml__slash { animation: none !important; } }

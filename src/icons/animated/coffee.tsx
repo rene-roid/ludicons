@@ -6,12 +6,12 @@ export interface CoffeeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Fresh coffee, set down: the mug is lifted a little and set down on the table with a clunk (a rigid dip of a unit,
-// no squash: it is a cup), and the jolt sends the steam off it: each steam line rises a little as it quickly thins away
-// into its top end, and fresh steam rises up out of the coffee in its place, each new line already two-thirds grown just
-// above the rim and growing upward as it climbs to the old one's spot. All three at once, so the swap is one quick puff.
-// No fades, nothing leaves the frame. On the
-// last frame the new lines hand back to Lucide's, which sit exactly where they stop.
+// Fresh coffee, set down: the mug is lifted a little and set down on the table with a clunk (a rigid dip of 1.4
+// units, no squash: it is a cup), and the jolt sends the steam off it: each steam line rises a little as it quickly
+// thins away into its top end, and fresh steam rises up out of the coffee in its place, each new line whole, just
+// above the rim (lines grown from stubs read as dots), climbing to the old one's spot. All three at once, so the
+// swap is one quick puff. No fades, nothing leaves the frame. On the last frame the new lines hand back to Lucide's,
+// which sit exactly where they stop.
 const css = `
 .la-coffee .la-coffee__fx-new-l, .la-coffee .la-coffee__fx-new-m, .la-coffee .la-coffee__fx-new-r { opacity: 0; }
 .la-coffee:hover .la-coffee__mug, .la-coffee.la-on .la-coffee__mug { animation: la-coffee-set 1.1s both; }
@@ -27,7 +27,7 @@ const css = `
 @keyframes la-coffee-set {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   16% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25%, 30% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  25%, 30% { transform: translateY(1.4px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   46%, 100% { transform: none; }
 }
 @keyframes la-coffee-away {
@@ -41,8 +41,8 @@ const css = `
   80%, 100% { transform: none; }
 }
 @keyframes la-coffee-grow {
-  0%, 32% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .35; animation-timing-function: steps(1, end); }
-  32.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .35; animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
+  0%, 32% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  32.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
   80%, 99.9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }

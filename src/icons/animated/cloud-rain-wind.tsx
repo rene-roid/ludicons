@@ -6,39 +6,25 @@ export interface CloudRainWindIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Driving rain (cloud-rain's pour along the slant): each slanted column is one dashed __fx line from just inside the
-// cloud's open bottom to the foot of the column (columns reaching higher up showed the streaks as hatching inside the
-// cloud during the gust), its dashes lined up exactly on Lucide's streaks, and the streaks run down it two places.
-// Midway a gust hits: every column is whipped 14 degrees further over about its top, where it leaves the cloud,
-// so the rain stays attached to the cloud, and swings slowly back to its lean as the gust dies. All three columns run
-// together. Nothing fades.
+// Driving rain, lashed by a gust: the wind drops for a moment and the streaks fall a little straighter, then a gust
+// hits from the right and whips each streak 18 degrees further over, about its top where it leaves the cloud (so the
+// rain stays hanging from the cloud), all three together (staggered, the streaks crossed each other); they hold
+// there, pressed over, and swing slowly back to their lean as the gust dies. The streaks stay whole: run down in
+// dashed columns they broke into dots that read as hail.
 const css = `
-.la-cloud-rain-wind .la-cloud-rain-wind__fx-col-l, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-m, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-r { opacity: 0; }
-.la-cloud-rain-wind .la-cloud-rain-wind__gust-l { transform-box: view-box; transform-origin: 9.788px 11.162px; }
-.la-cloud-rain-wind .la-cloud-rain-wind__gust-m { transform-box: view-box; transform-origin: 12.988px 13.162px; }
-.la-cloud-rain-wind .la-cloud-rain-wind__gust-r { transform-box: view-box; transform-origin: 17.788px 11.162px; }
-.la-cloud-rain-wind:hover .la-cloud-rain-wind__streaks, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__streaks { animation: la-cloud-rain-wind-hide 1.1s steps(1, end) both; }
-.la-cloud-rain-wind:hover .la-cloud-rain-wind__fx-col-l, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__fx-col-l { animation: la-cloud-rain-wind-pour 1.1s cubic-bezier(.45, 0, .55, 1) both; }
-.la-cloud-rain-wind:hover .la-cloud-rain-wind__fx-col-m, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__fx-col-m { animation: la-cloud-rain-wind-pour 1.1s cubic-bezier(.45, 0, .55, 1) both; }
-.la-cloud-rain-wind:hover .la-cloud-rain-wind__fx-col-r, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__fx-col-r { animation: la-cloud-rain-wind-pour 1.1s cubic-bezier(.45, 0, .55, 1) both; }
-.la-cloud-rain-wind:hover .la-cloud-rain-wind__gust-l, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__gust-l,
-.la-cloud-rain-wind:hover .la-cloud-rain-wind__gust-m, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__gust-m,
-.la-cloud-rain-wind:hover .la-cloud-rain-wind__gust-r, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__gust-r { animation: la-cloud-rain-wind-gust 1.1s both; }
-@keyframes la-cloud-rain-wind-hide {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-@keyframes la-cloud-rain-wind-pour {
-  0% { opacity: 1; stroke-dasharray: 7.616 3.5; stroke-dashoffset: -2; }
-  99.9% { opacity: 1; stroke-dasharray: 7.616 3.5; stroke-dashoffset: -24.232; }
-  100% { opacity: 0; stroke-dasharray: 7.616 3.5; stroke-dashoffset: -24.232; }
-}
+.la-cloud-rain-wind .la-cloud-rain-wind__l { transform-box: view-box; transform-origin: 9px 13px; }
+.la-cloud-rain-wind .la-cloud-rain-wind__m { transform-box: view-box; transform-origin: 12.2px 15px; }
+.la-cloud-rain-wind .la-cloud-rain-wind__r { transform-box: view-box; transform-origin: 17px 13px; }
+.la-cloud-rain-wind:hover .la-cloud-rain-wind__r, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__r { animation: la-cloud-rain-wind-gust 1.1s both; }
+.la-cloud-rain-wind:hover .la-cloud-rain-wind__m, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__m { animation: la-cloud-rain-wind-gust 1.1s both; }
+.la-cloud-rain-wind:hover .la-cloud-rain-wind__l, .la-cloud-rain-wind.la-on .la-cloud-rain-wind__l { animation: la-cloud-rain-wind-gust 1.1s both; }
 @keyframes la-cloud-rain-wind-gust {
-  0%, 30% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  46%, 54% { transform: rotate(14deg); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  18% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  32%, 48% { transform: rotate(18deg); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cloud-rain-wind .la-cloud-rain-wind__streaks, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-l, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-m, .la-cloud-rain-wind .la-cloud-rain-wind__fx-col-r, .la-cloud-rain-wind .la-cloud-rain-wind__gust-l, .la-cloud-rain-wind .la-cloud-rain-wind__gust-m, .la-cloud-rain-wind .la-cloud-rain-wind__gust-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cloud-rain-wind .la-cloud-rain-wind__l, .la-cloud-rain-wind .la-cloud-rain-wind__m, .la-cloud-rain-wind .la-cloud-rain-wind__r { animation: none !important; } }
 `
 
 export function CloudRainWindIcon({ size = 24, animate, className, ...props }: CloudRainWindIconProps) {
@@ -58,21 +44,9 @@ export function CloudRainWindIcon({ size = 24, animate, className, ...props }: C
     >
       <style>{css}</style>
       <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
-      <g className="la-cloud-rain-wind__streaks">
-        <path d="m9.2 22 3-7" />
-        <path d="m9 13-3 7" />
-        <path d="m17 13-3 7" />
-      </g>
-      {/* each slanted column of rain as one dashed line, turned about the point where it leaves the cloud */}
-      <g className="la-cloud-rain-wind__gust-l">
-        <path className="la-cloud-rain-wind__fx-col-l" d="M9.788 11.162 6 20" />
-      </g>
-      <g className="la-cloud-rain-wind__gust-m">
-        <path className="la-cloud-rain-wind__fx-col-m" d="M12.988 13.162 9.2 22" />
-      </g>
-      <g className="la-cloud-rain-wind__gust-r">
-        <path className="la-cloud-rain-wind__fx-col-r" d="M17.788 11.162 14 20" />
-      </g>
+      <path className="la-cloud-rain-wind__m" d="m9.2 22 3-7" />
+      <path className="la-cloud-rain-wind__l" d="m9 13-3 7" />
+      <path className="la-cloud-rain-wind__r" d="m17 13-3 7" />
     </svg>
   )
 }
