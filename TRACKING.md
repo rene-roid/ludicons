@@ -639,7 +639,6 @@ alphabetical order lucide.dev/icons lists them.
 | 576 | `cloud-upload` | `cloud-upload.tsx` | uploaded: cloud-download in reverse, the arrow crouches and is shot up into the cloud, which is knocked up as it takes it in, then let back down | ✅ done |
 | 580 | `code` | `code.tsx` | snapped shut: the angle brackets open their arms wide like jaws, then snap together until their open ends meet in one closed diamond, which squats with the click, hold it and ease back apart | ✅ done |
 | 581 | `code-xml` | `code-xml.tsx` | slammed in: the slash is drawn up out of its slot along its slant, hangs, and is slammed back down into place, and both brackets jump from the blow | ✅ done |
-| 582 | `coffee` | `coffee.tsx` | fresh coffee, set down: the mug is lifted and set down with a clunk that sends the steam off it: the lines rise a little and thin away into their tops, and fresh steam rises up out of the coffee into their place | ✅ done |
 | 583 | `cog` | `cog.tsx` | cranked: the cog is wound back, then whirled clockwise a turn and a third, braking smoothly to a stop; the three long spokes show the turn | ✅ done |
 | 585 | `columns-2` | `columns-2.tsx` | resizing a split view: the divider is dragged over to the left, held, dragged quickly across past the middle to the right, and eased back to the middle | ✅ done |
 
