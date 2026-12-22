@@ -637,6 +637,11 @@ alphabetical order lucide.dev/icons lists them.
 | 574 | `cloud-sun-rain` | `cloud-sun-rain.tsx` | cloud-sun's drift, and while the cloud covers the sun its drops run down below it; as it drifts off the rain stops and the sun's rays shoot out again | ✅ done |
 | 575 | `cloud-sync` | `cloud-sync.tsx` | syncing: calendar-sync's turn inside the cloud, the round arrows winding back, spinning one turn the way they point drawn in, and braking into place | ✅ done |
 | 576 | `cloud-upload` | `cloud-upload.tsx` | uploaded: cloud-download in reverse, the arrow crouches and is shot up into the cloud, which is knocked up as it takes it in, then let back down | ✅ done |
+| 580 | `code` | `code.tsx` | snapped shut: the angle brackets open their arms wide like jaws, then snap together until their open ends meet in one closed diamond, which squats with the click, hold it and ease back apart | ✅ done |
+| 581 | `code-xml` | `code-xml.tsx` | squeezed upright: code's snap with the slash in the way: the brackets catch its foot and its head and push it upright between them, hold the squeeze, then let go and it springs back to its slant, pushing them off | ✅ done |
+| 582 | `coffee` | `coffee.tsx` | fresh coffee, set down: the mug is lifted and set down with a clunk, and the jolt sends the steam up, wisp after wisp rising off each line from just above the rim, left to right, twice over | ✅ done |
+| 583 | `cog` | `cog.tsx` | cranked: the cog is wound back, then whirled clockwise a turn and a third, braking smoothly to a stop; the three long spokes show the turn | ✅ done |
+| 585 | `columns-2` | `columns-2.tsx` | resizing a split view: the divider is dragged over to the left, held, dragged quickly across past the middle to the right, and eased back to the middle | ✅ done |
 
 ## Conventions for an animated icon file
 
