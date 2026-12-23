@@ -646,15 +646,15 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 586 | `columns-2-plus-left` | `columns-2-plus-left.tsx` | insert a column on the left: the plus draws back and is shot in through the gap in the frame's side until its arm hits the divider, which is knocked 4u over, widening the left pane, while the plus stops short of it; held, then the plus slides back out and the divider eases back (columns-2's drag) | ✅ done |
+| 586 | `columns-2-plus-left` | `columns-2-plus-left.tsx` | insert a column on the left: the plus draws back and is shot in through the gap in the frame's side; the moment it reaches the divider the divider is knocked 3.6u over, widening the left pane, and after a short hold it slides home, herding the plus back out into its gap (columns-2's drag) | ✅ done |
 | 587 | `columns-2-plus-right` | `columns-2-plus-right.tsx` | insert a column on the right: columns-2-plus-left mirrored, the plus shot in from the right and the divider knocked over to the left | ✅ done |
 | 593 | `compass` | `compass.tsx` | knocked off its bearing: the compass is jolted to the left and the needle, lagging, swings far round off its heading, swings back past it, and settles in dying swings onto its bearing | ✅ done |
 | 595 | `computer` | `computer.tsx` | typing a command: the cursor blinks, then types a line a character at a time, drops to the next line and types another, waits blinking, and on Enter the screen clears and the cursor blinks back at home | ✅ done |
-| 596 | `concierge-bell` | `concierge-bell.tsx` | ding-ding-ding: the plunger is slapped flush down into the dome three times, the last the hardest, the bell jolting a pixel on the counter with each slap (two on the last) and the plunger popping back up | ✅ done |
+| 596 | `concierge-bell` | `concierge-bell.tsx` | ding-ding-ding: the plunger is slapped flush down into the dome three times, and each slap knocks the whole bell 2px down on the counter, from where it steps back up a pixel at a time as the plunger pops back up | ✅ done |
 | 602 | `contrast` | `contrast.tsx` | inverted: the half disc is wound back and turned half a turn like a dial so it faces left, held, then wound back again and turned on round to face right where it started | ✅ done |
 | 603 | `cookie` | `cookie.tsx` | chomp: the crumbs fly back in and the bite closes into a whole cookie, it is tipped back, then a bite is chomped out of its edge in one go, the cookie jerks and the crumbs spray out of the hole | ✅ done |
 | 604 | `cooking-pot` | `cooking-pot.tsx` | on the boil: the lid, tipped up off the rim, falls shut with a clank that jolts the pot and is blown straight back open by the steam; twice | ✅ done |
-| 605 | `copy` | `copy.tsx` | copied: the front sheet draws back and is pushed up toward the original, snapping onto it 4u short so the two are one sheet, held, then a fresh copy snaps 4u off it tilted 14° like pulled paper and slides back down into place | ✅ done |
+| 605 | `copy` | `copy.tsx` | copied: the front sheet draws back and is pushed up toward the original, snapping onto it 4u short so the two are one sheet, held, then a fresh copy snaps off it tilted 14° like pulled paper and slides back down into place | ✅ done |
 
 ## Conventions for an animated icon file
 
