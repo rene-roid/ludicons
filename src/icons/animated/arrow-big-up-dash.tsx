@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface ArrowBigUpDashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,28 +6,46 @@ export interface ArrowBigUpDashIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Launches off its dash: the arrow squashes down against it, springs away the way it points while the dash kicks back and twangs, then both ease back to rest.
+// Pumped up: the dash is the handle of a pump. It is pulled out and rammed home twice, and each stroke pushes ink into
+// the hollow arrow, half full, then full to the tip; the second one sends it off up solid and kicks the handle back,
+// and the ink runs out through the tip as both come home.
 const css = `
-.la-arrow-big-up-dash__arrow { transform-box: fill-box; transform-origin: center; }
-.la-arrow-big-up-dash__dash { transform-box: fill-box; transform-origin: center; }
-.la-arrow-big-up-dash:hover .la-arrow-big-up-dash__arrow, .la-arrow-big-up-dash.la-on .la-arrow-big-up-dash__arrow { animation: la-arrow-big-up-dash-launch .9s both; }
-.la-arrow-big-up-dash:hover .la-arrow-big-up-dash__dash, .la-arrow-big-up-dash.la-on .la-arrow-big-up-dash__dash { animation: la-arrow-big-up-dash-recoil .9s both; }
-@keyframes la-arrow-big-up-dash-launch {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  28%  { transform: translateY(1.3px) scaleY(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44%  { transform: translateY(-1.7px) scaleY(1.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80%, 100% { transform: none; }
+.la-arrow-big-up-dash .la-arrow-big-up-dash__fx-full { opacity: 0; }
+.la-arrow-big-up-dash:hover .la-arrow-big-up-dash__arrow, .la-arrow-big-up-dash.la-on .la-arrow-big-up-dash__arrow { animation: la-arrow-big-up-dash-shot 1.15s both; }
+.la-arrow-big-up-dash:hover .la-arrow-big-up-dash__dash, .la-arrow-big-up-dash.la-on .la-arrow-big-up-dash__dash { animation: la-arrow-big-up-dash-pump 1.15s both; }
+.la-arrow-big-up-dash:hover .la-arrow-big-up-dash__fx-full, .la-arrow-big-up-dash.la-on .la-arrow-big-up-dash__fx-full { animation: la-arrow-big-up-dash-show 1.15s steps(1, end) both; }
+.la-arrow-big-up-dash:hover .la-arrow-big-up-dash__ink, .la-arrow-big-up-dash.la-on .la-arrow-big-up-dash__ink { animation: la-arrow-big-up-dash-ink 1.15s both; }
+@keyframes la-arrow-big-up-dash-pump {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  13%, 15% { transform: translateY(1.9px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  22%, 26% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  38%, 40% { transform: translateY(1.9px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  47%, 54% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64%, 70% { transform: translateY(1.9px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  94%, 100% { transform: none; }
 }
-@keyframes la-arrow-big-up-dash-recoil {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  28%  { transform: translateY(0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38%  { transform: translateY(2px) scaleX(1.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 100% { transform: none; }
+@keyframes la-arrow-big-up-dash-shot {
+  0%, 54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61%, 70% { transform: translateY(-2.1px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  95%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrow-big-up-dash .la-arrow-big-up-dash__arrow, .la-arrow-big-up-dash .la-arrow-big-up-dash__dash { animation: none !important; } }
+@keyframes la-arrow-big-up-dash-show {
+  0% { opacity: 0; }
+  14% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes la-arrow-big-up-dash-ink {
+  0%, 16% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24%, 41% { transform: translateY(-11.5px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  49%, 66% { transform: translateY(-19px); animation-timing-function: linear; }
+  93%, 95.5% { transform: translateY(-38px); animation-timing-function: steps(1, end); }
+  96%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-arrow-big-up-dash .la-arrow-big-up-dash__arrow, .la-arrow-big-up-dash .la-arrow-big-up-dash__dash, .la-arrow-big-up-dash .la-arrow-big-up-dash__fx-full, .la-arrow-big-up-dash .la-arrow-big-up-dash__ink { animation: none !important; } }
 `
 
 export function ArrowBigUpDashIcon({ size = 24, animate, className, ...props }: ArrowBigUpDashIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,7 +61,18 @@ export function ArrowBigUpDashIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <path className="la-arrow-big-up-dash__arrow" d="M14 16a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-6.939-6.939a1.207 1.207 0 0 0-1.708 0l-6.94 6.94a.707.707 0 0 0 .5 1.206H8a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1z" />
+      <defs>
+        <clipPath id={`la-arrow-big-up-dash-${uid}`}>
+          <rect className="la-arrow-big-up-dash__ink" x="0" y="21.5" width="24" height="18" />
+        </clipPath>
+      </defs>
+      <g className="la-arrow-big-up-dash__arrow">
+        <path d="M14 16a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-6.939-6.939a1.207 1.207 0 0 0-1.708 0l-6.94 6.94a.707.707 0 0 0 .5 1.206H8a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1z" />
+        {/* the ink inside: the same outline, filled, seen through a level that runs from tail to tip */}
+        <g clipPath={`url(#la-arrow-big-up-dash-${uid})`}>
+          <path className="la-arrow-big-up-dash__fx-full" fill="currentColor" stroke="none" d="M14 16a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-6.939-6.939a1.207 1.207 0 0 0-1.708 0l-6.94 6.94a.707.707 0 0 0 .5 1.206H8a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1z" />
+        </g>
+      </g>
       <path className="la-arrow-big-up-dash__dash" d="M9 20h6" />
     </svg>
   )

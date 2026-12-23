@@ -6,22 +6,37 @@ export interface AdIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
+// You close it and it comes straight back: a pointer glides onto the ad and clicks, the ad shrinks away to nothing
+// under it, and the moment the coast is clear it pops up again, right over the pointer.
 const css = `
-.la-ad:hover .la-a, .la-ad.la-on .la-a { animation: la-ad-roll .8s both; }
-.la-ad:hover .la-d, .la-ad.la-on .la-d { animation: la-ad-roll .8s .26s both; }
-@keyframes la-ad-roll {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  16% { transform: translateY(1px); animation-timing-function: cubic-bezier(.5,0,1,.7); }
-  44% { transform: translateY(-10px); animation-timing-function: step-end; }
-  45% { transform: translateY(10px); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  100% { transform: none; }
+.la-ad .la-ad__ad { transform-box: view-box; transform-origin: 12px 12px; }
+.la-ad .la-ad__fx-pointer { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
+.la-ad .la-ad__fx-halo { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
+.la-ad:hover .la-ad__ad, .la-ad.la-on .la-ad__ad { animation: la-ad-ad 0.96s both; }
+.la-ad:hover .la-ad__fx-pointer, .la-ad.la-on .la-ad__fx-pointer { animation: la-ad-pointer 0.96s both; }
+.la-ad:hover .la-ad__fx-halo, .la-ad.la-on .la-ad__fx-halo { animation: la-ad-pointer 0.96s both; }
+@keyframes la-ad-ad {
+  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  37.2% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  49.2% { opacity: 1; transform: scale(.12); animation-timing-function: steps(1, end); }
+  49.32% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
+  70.8% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  91.2%, 100% { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-ad .la-a, .la-ad .la-d { animation: none !important; } }
+@keyframes la-ad-pointer {
+  0% { opacity: 0; transform: translate(15.4px, 15.4px) scale(.3); animation-timing-function: steps(1, end); }
+  2.4% { opacity: 1; transform: translate(15.4px, 15.4px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28.8% { opacity: 1; transform: translate(12px, 12px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  37.2% { opacity: 1; transform: translate(12px, 12px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 67.2% { opacity: 1; transform: translate(12px, 12px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72% { opacity: 1; transform: translate(12px, 12px) scale(.3); animation-timing-function: steps(1, end); }
+  72.12%, 100% { opacity: 0; transform: translate(12px, 12px) scale(.3); }
+}
+@media (prefers-reduced-motion: reduce) { .la-ad .la-ad__ad, .la-ad .la-ad__fx-pointer, .la-ad .la-ad__fx-halo { animation: none !important; } }
 `
 
 export function AdIcon({ size = 24, animate, className, ...props }: AdIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const clipId = `la-ad-clip-${uid}`
+  const uid = `la-ad-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -38,18 +53,20 @@ export function AdIcon({ size = 24, animate, className, ...props }: AdIconProps)
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={clipId}>
-          <rect x="3" y="6" width="18" height="12" />
-        </clipPath>
+        <mask id={`${uid}-m`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-ad__fx-halo" fill="#000" stroke="#000" strokeWidth={4.4} d="M0 0l7.4 2.9-3.2 1.3L2.9 7.4z" />
+        </mask>
       </defs>
-      <rect x="2" y="5" width="20" height="14" rx="2" />
-      <g clipPath={`url(#${clipId})`}>
-        <g className="la-a">
+      <g mask={`url(#${uid}-m)`}>
+        <g className="la-ad__ad">
           <path d="M10 13H6" />
           <path d="M10 15v-4a2 2 0 0 0-4 0v4" />
+          <path d="M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z" />
+          <rect x="2" y="5" width="20" height="14" rx="2" />
         </g>
-        <path className="la-d" d="M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z" />
       </g>
+      <path className="la-ad__fx-pointer" fill="currentColor" strokeWidth={1.4} d="M0 0l7.4 2.9-3.2 1.3L2.9 7.4z" />
     </svg>
   )
 }

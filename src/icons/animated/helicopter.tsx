@@ -6,45 +6,71 @@ export interface HelicopterIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Take-off: both rotors spin up (seen edge-on, the blades sweep long and short), the machine lifts, dips its nose and
-// swings forward under the rotor, then flares nose-up and settles level.
+// Vertical take-off: the rotors spin up, it crouches on its skids and rises straight up out of the frame, and the
+// downwash hits the ground and curls away to both sides; it hovers there, then comes down and settles.
 const css = `
-.la-helicopter__craft { transform-box: view-box; transform-origin: 14px 3px; }
-.la-helicopter__rotor { transform-box: view-box; transform-origin: 14px 3px; }
-.la-helicopter__tail { transform-box: view-box; transform-origin: 2px 13px; }
-.la-helicopter:hover .la-helicopter__craft, .la-helicopter.la-on .la-helicopter__craft { animation: la-helicopter-fly 1.2s both; }
+.la-helicopter { overflow: visible; }
+.la-helicopter__rotor, .la-helicopter__tail { transform-box: fill-box; transform-origin: center; }
+.la-helicopter__fx-left, .la-helicopter__fx-right { opacity: 0; }
+.la-helicopter:hover .la-helicopter__craft, .la-helicopter.la-on .la-helicopter__craft { animation: la-helicopter-lift 1.2s both; }
 .la-helicopter:hover .la-helicopter__rotor, .la-helicopter.la-on .la-helicopter__rotor { animation: la-helicopter-rotor 1.2s linear both; }
 .la-helicopter:hover .la-helicopter__tail, .la-helicopter.la-on .la-helicopter__tail { animation: la-helicopter-tail 1.2s linear both; }
+.la-helicopter:hover .la-helicopter__fx-left, .la-helicopter.la-on .la-helicopter__fx-left { animation: la-helicopter-dust 1.2s both; }
+.la-helicopter:hover .la-helicopter__fx-right, .la-helicopter.la-on .la-helicopter__fx-right { animation: la-helicopter-dust 1.2s both; }
+@keyframes la-helicopter-lift {
+0%, 12% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+20% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+42%, 58% { transform: translateY(-5.5px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+85%, 100% { transform: none; }
+}
 @keyframes la-helicopter-rotor {
-  0% { transform: none; }
-  8% { transform: scaleX(.3); }
-  16% { transform: none; }
-  22% { transform: scaleX(.3); }
-  28% { transform: none; }
-  34% { transform: scaleX(.3); }
-  40% { transform: none; }
-  46% { transform: scaleX(.3); }
-  52% { transform: none; }
-  58% { transform: scaleX(.3); }
-  64% { transform: none; }
-  71% { transform: scaleX(.3); }
-  79% { transform: none; }
-  87% { transform: scaleX(.3); animation-timing-function: ease-out; }
-  98%, 100% { transform: none; }
+0% { transform: scaleX(1); }
+6% { transform: scaleX(0.35); }
+12% { transform: scaleX(1); }
+17% { transform: scaleX(0.3); }
+22% { transform: scaleX(1); }
+27% { transform: scaleX(0.3); }
+32% { transform: scaleX(1); }
+37% { transform: scaleX(0.3); }
+42% { transform: scaleX(1); }
+47% { transform: scaleX(0.3); }
+52% { transform: scaleX(1); }
+57% { transform: scaleX(0.3); }
+62% { transform: scaleX(1); }
+67% { transform: scaleX(0.3); }
+72% { transform: scaleX(1); }
+78% { transform: scaleX(0.35); }
+85% { transform: scaleX(1); }
+100% { transform: scaleX(1); }
 }
 @keyframes la-helicopter-tail {
-  0% { transform: none; }
-  8%, 22%, 34%, 46%, 58%, 71%, 87% { transform: scaleY(.3); }
-  16%, 28%, 40%, 52%, 64%, 79% { transform: none; }
-  98%, 100% { transform: none; }
+0% { transform: scaleY(1); }
+6% { transform: scaleY(0.35); }
+12% { transform: scaleY(1); }
+17% { transform: scaleY(0.3); }
+22% { transform: scaleY(1); }
+27% { transform: scaleY(0.3); }
+32% { transform: scaleY(1); }
+37% { transform: scaleY(0.3); }
+42% { transform: scaleY(1); }
+47% { transform: scaleY(0.3); }
+52% { transform: scaleY(1); }
+57% { transform: scaleY(0.3); }
+62% { transform: scaleY(1); }
+67% { transform: scaleY(0.3); }
+72% { transform: scaleY(1); }
+78% { transform: scaleY(0.35); }
+85% { transform: scaleY(1); }
+100% { transform: scaleY(1); }
 }
-@keyframes la-helicopter-fly {
-  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  42%, 50% { transform: translate(.8px, -.6px) rotate(9deg); animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
-  74% { transform: translate(-.5px, -.4px) rotate(-5deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  98%, 100% { transform: none; }
+@keyframes la-helicopter-dust {
+0%, 33.9% { stroke-dasharray: 0 2; stroke-dashoffset: 0; opacity: 0; }
+34% { stroke-dasharray: .12 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-out; }
+47% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in; }
+61% { stroke-dasharray: 1.05 2; stroke-dashoffset: -.95; opacity: 1; }
+61.1%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: -.95; opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-helicopter .la-helicopter__craft, .la-helicopter .la-helicopter__rotor, .la-helicopter .la-helicopter__tail { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-helicopter .la-helicopter__craft, .la-helicopter .la-helicopter__rotor, .la-helicopter .la-helicopter__tail, .la-helicopter .la-helicopter__fx-left, .la-helicopter .la-helicopter__fx-right { animation: none !important; } }
 `
 
 export function HelicopterIcon({ size = 24, animate, className, ...props }: HelicopterIconProps) {
@@ -73,6 +99,8 @@ export function HelicopterIcon({ size = 24, animate, className, ...props }: Heli
         <path d="M7 21h14" />
         <path d="M8 13H2" />
       </g>
+      <path className="la-helicopter__fx-left" pathLength={1} d="M10.5 22.4H5.2a2 2 0 1 1 1.9-2.6" />
+      <path className="la-helicopter__fx-right" pathLength={1} d="M17.5 22.4h4a2 2 0 1 0-1.9-2.6" />
     </svg>
   )
 }

@@ -10,20 +10,20 @@ export interface ArrowUpFromLineIconProps extends Omit<SVGProps<SVGSVGElement>, 
 const css = `
 .la-arrow-up-from-line__arrow, .la-arrow-up-from-line__line { transform-box: fill-box; transform-origin: 50% 0%; }
 .la-arrow-up-from-line__line { transform-origin: center; }
-.la-arrow-up-from-line:hover .la-arrow-up-from-line__arrow, .la-arrow-up-from-line.la-on .la-arrow-up-from-line__arrow { animation: la-arrow-up-from-line-fall 1.05s both; }
-.la-arrow-up-from-line:hover .la-arrow-up-from-line__line, .la-arrow-up-from-line.la-on .la-arrow-up-from-line__line { animation: la-arrow-up-from-line-release 1.05s ease-in-out both; }
+.la-arrow-up-from-line:hover .la-arrow-up-from-line__arrow, .la-arrow-up-from-line.la-on .la-arrow-up-from-line__arrow { animation: la-arrow-up-from-line-fall .77s both; }
+.la-arrow-up-from-line:hover .la-arrow-up-from-line__line, .la-arrow-up-from-line.la-on .la-arrow-up-from-line__line { animation: la-arrow-up-from-line-release .77s ease-in-out both; }
 @keyframes la-arrow-up-from-line-fall {
   0%   { transform: none; animation-timing-function: ease-in-out; }
-  8%   { transform: translateY(-1px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  20%, 25% { transform: translateY(14.5px); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
-  42%  { transform: scaleY(.9); animation-timing-function: ease-out; }
-  58%, 100% { transform: none; }
+  10.88%   { transform: translateY(-1px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  27.2%, 34% { transform: translateY(14.5px); animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
+  57.12%  { transform: scaleY(.9); animation-timing-function: ease-out; }
+  78.88%, 100% { transform: none; }
 }
 @keyframes la-arrow-up-from-line-release {
-  0%, 12%, 25%, 100% { transform: none; }
-  20% { transform: translateY(0.8px); }
-  31% { transform: translateY(-1.4px) scaleX(.92); animation-timing-function: ease-out; }
-  46% { transform: none; }
+  0%, 16.32%, 34%, 100% { transform: none; }
+  27.2% { transform: translateY(0.8px); }
+  42.16% { transform: translateY(-1.4px) scaleX(.92); animation-timing-function: ease-out; }
+  62.56% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-up-from-line .la-arrow-up-from-line__arrow, .la-arrow-up-from-line .la-arrow-up-from-line__line { animation: none !important; } }
 `

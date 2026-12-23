@@ -13,8 +13,9 @@ export interface UserShieldIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 const css = `
 .la-user-shield { overflow: visible; }
 .la-user-shield .la-user-shield__shield { transform-box: view-box; transform-origin: 18px 17px; }
-.la-user-shield .la-user-shield__fx-solid, .la-user-shield .la-user-shield__fx-ball, .la-user-shield .la-user-shield__fx-rest, .la-user-shield .la-user-shield__fx-spark { opacity: 0; }
+.la-user-shield .la-user-shield__fx-cover, .la-user-shield .la-user-shield__fx-solid, .la-user-shield .la-user-shield__fx-ball, .la-user-shield .la-user-shield__fx-rest, .la-user-shield .la-user-shield__fx-spark { opacity: 0; }
 .la-user-shield:hover .la-user-shield__shield, .la-user-shield.la-on .la-user-shield__shield { animation: la-user-shield-guard 1.15s both; }
+.la-user-shield:hover .la-user-shield__fx-cover, .la-user-shield.la-on .la-user-shield__fx-cover { animation: la-user-shield-cover 1.15s steps(1, end) both; }
 .la-user-shield:hover .la-user-shield__plate, .la-user-shield.la-on .la-user-shield__plate { animation: la-user-shield-weight 1.15s both; }
 .la-user-shield:hover .la-user-shield__fx-solid, .la-user-shield.la-on .la-user-shield__fx-solid { animation: la-user-shield-flash 1.15s both; }
 .la-user-shield:hover .la-user-shield__fx-ball, .la-user-shield.la-on .la-user-shield__fx-ball { animation: la-user-shield-ball 1.15s both; }
@@ -26,6 +27,11 @@ const css = `
   41% { transform: translate(-8.8px, -4.8px) scale(2); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
   52%, 70% { transform: translate(-8px, -4.8px) scale(2); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
   98%, 100% { transform: none; }
+}
+@keyframes la-user-shield-cover {
+  0% { opacity: 0; }
+  17% { opacity: 1; }
+  77%, 100% { opacity: 0; }
 }
 @keyframes la-user-shield-weight {
   0% { stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
@@ -55,7 +61,7 @@ const css = `
   18%, 78% { opacity: 1; animation-timing-function: steps(1, end); }
   84%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-shield .la-user-shield__shield, .la-user-shield .la-user-shield__plate, .la-user-shield .la-user-shield__fx-solid, .la-user-shield .la-user-shield__fx-ball, .la-user-shield .la-user-shield__fx-spark, .la-user-shield .la-user-shield__fx-rest { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-shield .la-user-shield__shield, .la-user-shield .la-user-shield__plate, .la-user-shield .la-user-shield__fx-cover, .la-user-shield .la-user-shield__fx-solid, .la-user-shield .la-user-shield__fx-ball, .la-user-shield .la-user-shield__fx-spark, .la-user-shield .la-user-shield__fx-rest { animation: none !important; } }
 `
 
 export function UserShieldIcon({ size = 24, animate, className, ...props }: UserShieldIconProps) {
@@ -79,6 +85,7 @@ export function UserShieldIcon({ size = 24, animate, className, ...props }: User
         <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
           <rect x="-6" y="-6" width="36" height="36" fill="#fff" stroke="none" />
           <path className="la-user-shield__shield" d="M22 17.5c0 2.499-1.75 3.749-3.83 4.474a.5.5 0 0 1-.335-.005c-2.085-.72-3.835-1.97-3.835-4.47V14a.5.5 0 0 1 .5-.499c1 0 2.25-.6 3.12-1.36a.6.6 0 0 1 .76-.001c.875.765 2.12 1.36 3.12 1.36a.5.5 0 0 1 .5.5z" fill="#000" stroke="#000" strokeWidth={1.4} />
+          <rect className="la-user-shield__fx-cover" x="-6" y="-6" width="36" height="36" fill="#000" stroke="none" />
         </mask>
         <mask id={`${id}-bust`} maskUnits="userSpaceOnUse" x="12" y="10" width="12" height="14">
           <rect x="12" y="10" width="12" height="14" fill="#fff" stroke="none" />

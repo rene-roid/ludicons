@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface CircleSmallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,28 +7,65 @@ export interface CircleSmallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Dribbled: small enough to have room, the circle is a ball. It is lifted, dropped faster and faster onto the floor of the
-// frame, flattens there for a moment, bounces back up lower than before, lands again, and the second bounce just carries
-// it back to its place, where it runs out of speed.
+// A little planet: a moon comes up from behind it, swings across in front on its tilted orbit and goes down behind it again.
+// The moon behind is masked by the planet's disc; the moon in front cuts a gap in the planet's outline.
 const css = `
-.la-circle-small .la-circle-small__ball { transform-box: view-box; transform-origin: 12px 19px; }
-.la-circle-small:hover .la-circle-small__ball, .la-circle-small.la-on .la-circle-small__ball { animation: la-circle-small-dribble 1.15s both; }
-@keyframes la-circle-small-dribble {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  21% { transform: translateY(-4.6px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  37% { transform: translateY(4.6px); animation-timing-function: ease-out; }
-  41%, 43% { transform: translateY(4.6px) scale(1.14, .85); animation-timing-function: ease-in; }
-  46% { transform: translateY(4.6px); animation-timing-function: cubic-bezier(.1, .4, .5, 1); }
-  61% { transform: translateY(-2.6px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  75% { transform: translateY(4.6px); animation-timing-function: ease-out; }
-  78%, 79% { transform: translateY(4.6px) scale(1.1, .88); animation-timing-function: ease-in; }
-  81% { transform: translateY(4.6px); animation-timing-function: cubic-bezier(.1, .4, .5, 1); }
-  97%, 100% { transform: none; }
+.la-circle-small .la-circle-small__fx-far, .la-circle-small .la-circle-small__fx-near, .la-circle-small .la-circle-small__fx-gap { opacity: 0; }
+.la-circle-small:hover .la-circle-small__moon, .la-circle-small.la-on .la-circle-small__moon { animation: la-circle-small-orbit 1.2s both; }
+.la-circle-small:hover .la-circle-small__fx-far, .la-circle-small.la-on .la-circle-small__fx-far { animation: la-circle-small-far 1.2s both; }
+.la-circle-small:hover .la-circle-small__fx-near, .la-circle-small.la-on .la-circle-small__fx-near { animation: la-circle-small-near 1.2s both; }
+.la-circle-small:hover .la-circle-small__fx-gap, .la-circle-small.la-on .la-circle-small__fx-gap { animation: la-circle-small-near 1.2s both; }
+@keyframes la-circle-small-orbit {
+  0% { transform: translate(4.36px, -4.82px); animation-timing-function: linear; }
+  3.6% { transform: translate(5.38px, -4.88px); animation-timing-function: linear; }
+  7.1% { transform: translate(6.36px, -4.84px); animation-timing-function: linear; }
+  10.7% { transform: translate(7.24px, -4.68px); animation-timing-function: linear; }
+  14.3% { transform: translate(7.99px, -4.4px); animation-timing-function: linear; }
+  17.9% { transform: translate(8.54px, -3.99px); animation-timing-function: linear; }
+  21.4% { transform: translate(8.85px, -3.44px); animation-timing-function: linear; }
+  25% { transform: translate(8.89px, -2.76px); animation-timing-function: linear; }
+  28.6% { transform: translate(8.64px, -1.98px); animation-timing-function: linear; }
+  32.1% { transform: translate(8.07px, -1.1px); animation-timing-function: linear; }
+  35.7% { transform: translate(7.2px, -0.18px); animation-timing-function: linear; }
+  39.3% { transform: translate(6.05px, 0.77px); animation-timing-function: linear; }
+  42.9% { transform: translate(4.65px, 1.7px); animation-timing-function: linear; }
+  46.4% { transform: translate(3.06px, 2.57px); animation-timing-function: linear; }
+  50% { transform: translate(1.35px, 3.34px); animation-timing-function: linear; }
+  53.6% { transform: translate(-0.42px, 3.98px); animation-timing-function: linear; }
+  57.1% { transform: translate(-2.17px, 4.46px); animation-timing-function: linear; }
+  60.7% { transform: translate(-3.82px, 4.76px); animation-timing-function: linear; }
+  64.3% { transform: translate(-5.3px, 4.88px); animation-timing-function: linear; }
+  67.9% { transform: translate(-6.57px, 4.81px); animation-timing-function: linear; }
+  71.4% { transform: translate(-7.59px, 4.58px); animation-timing-function: linear; }
+  75% { transform: translate(-8.32px, 4.19px); animation-timing-function: linear; }
+  78.6% { transform: translate(-8.76px, 3.67px); animation-timing-function: linear; }
+  82.1% { transform: translate(-8.91px, 3.06px); animation-timing-function: linear; }
+  85.7% { transform: translate(-8.8px, 2.38px); animation-timing-function: linear; }
+  89.3% { transform: translate(-8.46px, 1.66px); animation-timing-function: linear; }
+  92.9% { transform: translate(-7.94px, 0.94px); animation-timing-function: linear; }
+  96.4% { transform: translate(-7.26px, 0.23px); animation-timing-function: linear; }
+  99.5% { transform: translate(-6.49px, -0.44px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-small .la-circle-small__ball { animation: none !important; } }
+@keyframes la-circle-small-far {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  1% { opacity: 1; animation-timing-function: steps(1, end); }
+  20.7% { opacity: 0; animation-timing-function: steps(1, end); }
+  79.3% { opacity: 1; animation-timing-function: steps(1, end); }
+  99% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
+}
+@keyframes la-circle-small-near {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  20.7% { opacity: 1; animation-timing-function: steps(1, end); }
+  79.3% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-small .la-circle-small__moon, .la-circle-small .la-circle-small__fx-far, .la-circle-small .la-circle-small__fx-near, .la-circle-small .la-circle-small__fx-gap { animation: none !important; } }
 `
 
 export function CircleSmallIcon({ size = 24, animate, className, ...props }: CircleSmallIconProps) {
+  const id = `la-circle-small-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,7 +81,23 @@ export function CircleSmallIcon({ size = 24, animate, className, ...props }: Cir
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-circle-small__ball" cx="12" cy="12" r="6" />
+      <defs>
+        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle cx="12" cy="12" r="8.2" fill="#000" stroke="none" />
+        </mask>
+        <mask id={`${id}-front`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g className="la-circle-small__moon"><circle className="la-circle-small__fx-gap" cx="12" cy="12" r="3.5" fill="#000" stroke="none" /></g>
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-behind)`}>
+        <g className="la-circle-small__moon"><circle className="la-circle-small__fx-far" cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" /></g>
+      </g>
+      <g mask={`url(#${id}-front)`}>
+        <circle cx="12" cy="12" r="6" />
+      </g>
+      <g className="la-circle-small__moon"><circle className="la-circle-small__fx-near" cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" /></g>
     </svg>
   )
 }

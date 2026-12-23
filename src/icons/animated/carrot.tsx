@@ -71,8 +71,8 @@ export function CarrotIcon({ size = 24, animate, className, ...props }: CarrotIc
         <mask id={biteId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
           <g className="la-carrot__fx-bite">
-            <circle cx="3" cy="21" r="5.5" fill="#000" stroke="none" />
-            <path d="m3 21-9 9" stroke="#000" strokeWidth={11} />
+            <circle cx="3" cy="21" r="4.5" fill="#000" stroke="none" />
+            <path d="m3 21-9 9" stroke="#000" strokeWidth={9} />
           </g>
         </mask>
         <clipPath id={rootId}>

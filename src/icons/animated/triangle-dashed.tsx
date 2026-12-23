@@ -6,28 +6,49 @@ export interface TriangleDashedIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Marching ants, like square-dashed: the dashes march clockwise round the outline, bending as they turn the corners, and
-// glide to a stop a third of the way round. A stand-in outline carries the dashes; its pattern eases from the dashes as
-// drawn to the same dashes moved on one side, so both handoffs are exact.
+// The Bermuda Triangle: a plane flies in over the dashed line, its compass goes wild, and it spirals away to nothing while the
+// line on the map runs round it. The line is a stand-in outline whose dashes march a third of the way round (as square-dashed),
+// so both handoffs are exact.
 const css = `
-.la-triangle-dashed .la-triangle-dashed__fx-ants { opacity: 0; }
-.la-triangle-dashed:hover .la-triangle-dashed__dashes, .la-triangle-dashed.la-on .la-triangle-dashed__dashes { animation: la-triangle-dashed-hide 1.1s both; }
-.la-triangle-dashed:hover .la-triangle-dashed__fx-ants, .la-triangle-dashed.la-on .la-triangle-dashed__fx-ants { animation: la-triangle-dashed-show 1.1s both, la-triangle-dashed-march 1.1s both; }
+.la-triangle-dashed { overflow: visible; }
+.la-triangle-dashed .la-triangle-dashed__fx-ants, .la-triangle-dashed .la-triangle-dashed__fx-plane { opacity: 0; }
+.la-triangle-dashed .la-triangle-dashed__fx-plane { transform-box: view-box; transform-origin: 0 0; }
+.la-triangle-dashed:hover .la-triangle-dashed__dashes, .la-triangle-dashed.la-on .la-triangle-dashed__dashes { animation: la-triangle-dashed-hide 1.3s both; }
+.la-triangle-dashed:hover .la-triangle-dashed__fx-ants, .la-triangle-dashed.la-on .la-triangle-dashed__fx-ants { animation: la-triangle-dashed-show 1.3s both, la-triangle-dashed-march 1.3s both; }
+.la-triangle-dashed:hover .la-triangle-dashed__fly, .la-triangle-dashed.la-on .la-triangle-dashed__fly { animation: la-triangle-dashed-course 1.3s both; }
+.la-triangle-dashed:hover .la-triangle-dashed__fx-plane, .la-triangle-dashed.la-on .la-triangle-dashed__fx-plane { animation: la-triangle-dashed-plane-on 1.3s both, la-triangle-dashed-lost 1.3s both; }
 @keyframes la-triangle-dashed-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   1% { opacity: 0; animation-timing-function: steps(1, end); }
-  97%, 100% { opacity: 1; }
+  97% { opacity: 1; animation-timing-function: steps(1, end); }
+  100% { opacity: 1; }
 }
 @keyframes la-triangle-dashed-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   1% { opacity: 1; animation-timing-function: steps(1, end); }
-  97%, 100% { opacity: 0; }
+  97% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
 @keyframes la-triangle-dashed-march {
-  0%, 1% { stroke-dasharray: 4.62 4.1 2 4 2 3.99 4.03 3.97 2 4 2 3.99 4 4.01 2 4 2 4.09; stroke-dashoffset: .22; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  94%, 100% { stroke-dasharray: 4 4.01 2 4 2 4.09 4.62 4.1 2 4 2 3.99 4.03 3.97 2 4 2 3.99; stroke-dashoffset: 20.32; }
+  0%, 14% { stroke-dasharray: 4.62 4.1 2 4 2 3.99 4.03 3.97 2 4 2 3.99 4 4.01 2 4 2 4.09; stroke-dashoffset: .22; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  92%, 100% { stroke-dasharray: 4 4.01 2 4 2 4.09 4.62 4.1 2 4 2 3.99 4.03 3.97 2 4 2 3.99; stroke-dashoffset: 20.32; }
 }
-@media (prefers-reduced-motion: reduce) { .la-triangle-dashed .la-triangle-dashed__dashes, .la-triangle-dashed .la-triangle-dashed__fx-ants { animation: none !important; } }
+@keyframes la-triangle-dashed-course {
+  0%, 3% { transform: translate(12px, 30px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  42% { transform: translate(12px, 14px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-triangle-dashed-plane-on {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  3% { opacity: 1; animation-timing-function: steps(1, end); }
+  78% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
+}
+@keyframes la-triangle-dashed-lost {
+  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  78%, 100% { transform: rotate(600deg) scale(.12); }
+}
+@media (prefers-reduced-motion: reduce) { .la-triangle-dashed .la-triangle-dashed__dashes, .la-triangle-dashed .la-triangle-dashed__fx-ants, .la-triangle-dashed .la-triangle-dashed__fly, .la-triangle-dashed .la-triangle-dashed__fx-plane { animation: none !important; } }
 `
 
 export function TriangleDashedIcon({ size = 24, animate, className, ...props }: TriangleDashedIconProps) {
@@ -58,6 +79,7 @@ export function TriangleDashedIcon({ size = 24, animate, className, ...props }: 
         <path d="m8.102 7.743-1 1.732" />
       </g>
       <path className="la-triangle-dashed__fx-ants" d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+      <g className="la-triangle-dashed__fly"><path className="la-triangle-dashed__fx-plane" d="M0-4.4c.8 0 1.2.8 1.2 1.6v1.5l3.7 2.5v1.5L1.2 1.6V3l1.3 1v1.2L0 4.5l-2.5.7V4l1.3-1V1.6l-3.7 1.1V1.2l3.7-2.5v-1.5c0-.8.4-1.6 1.2-1.6z" fill="currentColor" stroke="none" /></g>
     </svg>
   )
 }

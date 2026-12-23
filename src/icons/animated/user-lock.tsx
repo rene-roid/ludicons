@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface UserLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,15 +6,17 @@ export interface UserLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Locked in: the padlock springs open, swells up and claps shut over the whole person, who is left peering out
-// through the shackle and bumps against it once; then it lets go, shrinks back into its corner and snaps shut.
+// Locked in: the padlock springs open, swells up and claps shut over the whole person, who ducks down behind
+// it and peers out through the shackle, left and right; then it lets go, shrinks back into its corner and snaps shut.
 const css = `
+.la-user-lock .la-user-lock__fx-eyes { opacity: 0; }
 .la-user-lock .la-user-lock__lock { transform-box: view-box; transform-origin: 21px 21px; }
 .la-user-lock .la-user-lock__person { transform-box: view-box; transform-origin: 10px 7px; }
 .la-user-lock .la-user-lock__fx-big { opacity: 0; transform-box: view-box; transform-origin: 21px 21px; }
 .la-user-lock:hover .la-user-lock__shackle, .la-user-lock.la-on .la-user-lock__shackle { animation: la-user-lock-shackle 1.25s both; }
 .la-user-lock:hover .la-user-lock__lock, .la-user-lock.la-on .la-user-lock__lock { animation: la-user-lock-lock 1.25s both; }
 .la-user-lock:hover .la-user-lock__fx-big, .la-user-lock.la-on .la-user-lock__fx-big { animation: la-user-lock-big 1.25s both; }
+.la-user-lock:hover .la-user-lock__fx-eyes, .la-user-lock.la-on .la-user-lock__fx-eyes { animation: la-user-lock-peer 1.25s both; }
 .la-user-lock:hover .la-user-lock__person, .la-user-lock.la-on .la-user-lock__person { animation: la-user-lock-duck 1.25s both; }
 .la-user-lock:hover .la-user-lock__body, .la-user-lock.la-on .la-user-lock__body { animation: la-user-lock-body 1.25s steps(1, end) both; }
 @keyframes la-user-lock-shackle {
@@ -45,16 +47,18 @@ const css = `
   100% { opacity: 0; transform: scale(.75); }
 }
 @keyframes la-user-lock-duck {
-  0% { transform: none; }
-  12% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  23.2% { transform: translate(2px, 3.5px) scale(.8); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  33.6% { transform: translate(2px, 1px) scale(.8); }
-  41.6% { transform: translate(2px, 1px) scale(.8); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  48% { transform: translate(2px, 3.5px) scale(.8); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55.2% { transform: translate(2px, 1px) scale(.8); }
-  64% { transform: translate(2px, 1px) scale(.8); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78.4% { transform: none; }
-  100% { transform: none; }
+  0%, 12% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  24% { opacity: 1; transform: translate(2px, 9.5px) scale(.8); animation-timing-function: steps(1, start); }
+  24.08%, 65.52% { opacity: 0; transform: translate(2px, 9.5px) scale(.8); animation-timing-function: steps(1, end); }
+  65.6% { opacity: 1; transform: translate(2px, 9.5px) scale(.8); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  81.6%, 100% { opacity: 1; transform: none; }
+}
+@keyframes la-user-lock-peer {
+  0%, 29.6% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  35.2%, 37.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  41.6%, 47.2% { opacity: 1; transform: translateX(-1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  51.2%, 57.6% { opacity: 1; transform: translateX(1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62.4%, 100% { opacity: 1; transform: translate(1.6px, 7px); }
 }
 @keyframes la-user-lock-body {
   0% { opacity: 1; }
@@ -62,10 +66,13 @@ const css = `
   68% { opacity: 1; }
   100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-lock .la-user-lock__shackle, .la-user-lock .la-user-lock__lock, .la-user-lock .la-user-lock__fx-big, .la-user-lock .la-user-lock__person, .la-user-lock .la-user-lock__body { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-lock .la-user-lock__fx-eyes, .la-user-lock .la-user-lock__shackle, .la-user-lock .la-user-lock__lock, .la-user-lock .la-user-lock__fx-big, .la-user-lock .la-user-lock__person, .la-user-lock .la-user-lock__body { animation: none !important; } }
 `
 
 export function UserLockIcon({ size = 24, animate, className, ...props }: UserLockIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const overId = `la-user-lock-over-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -81,6 +88,11 @@ export function UserLockIcon({ size = 24, animate, className, ...props }: UserLo
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={overId}>
+          <rect x="0" y="0" width="24" height="11.5" />
+        </clipPath>
+      </defs>
       <path className="la-user-lock__body" d="M9.5 15H7a4 4 0 0 0-4 4v2" />
       <circle className="la-user-lock__person" cx="10" cy="7" r="4" />
       <g className="la-user-lock__lock">
@@ -89,6 +101,9 @@ export function UserLockIcon({ size = 24, animate, className, ...props }: UserLo
       </g>
       <g className="la-user-lock__fx-big">
         <path className="la-user-lock__fx-big-shackle" d="M5.5 12V8.5a6.5 6.5 0 0 1 13 0V12" />
+        <g clipPath={`url(#${overId})`}>
+          <path className="la-user-lock__fx-eyes" strokeWidth={2.2} d="M10 7.7v.8M14 7.7v.8" />
+        </g>
         <path className="la-user-lock__fx-big-case" fill="currentColor" fillRule="evenodd" stroke="none" d="M4 11h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM12 13.5a1.8 1.8 0 0 0-1 3.3V19a1 1 0 0 0 2 0v-2.2a1.8 1.8 0 0 0-1-3.3z" />
       </g>
     </svg>

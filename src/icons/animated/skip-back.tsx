@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SkipBackIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,28 +6,54 @@ export interface SkipBackIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Skip to the previous track: the triangle is cocked back, squashed against its flat side, then rushes left and slams its tip into
-// the bar; the bar is knocked on to the edge of the frame while the triangle stops short, then both ease back into place.
+// Previous track: the song runs backwards, slowly filling the triangle from its flat side; then it is skipped: the
+// rest floods in at once and the triangle charges the bar and knocks it out past the left edge. The fill leaves
+// through the tip as they ease back (skip-forward, mirrored).
 const css = `
-.la-skip-back__tri { transform-box: view-box; transform-origin: 21px 12px; }
-.la-skip-back:hover .la-skip-back__tri, .la-skip-back.la-on .la-skip-back__tri { animation: la-skip-back-slam 1s both; }
-.la-skip-back:hover .la-skip-back__bar, .la-skip-back.la-on .la-skip-back__bar { animation: la-skip-back-knock 1s both; }
-@keyframes la-skip-back-slam {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  27%, 32% { transform: translateX(1px) scaleX(.74); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  42% { transform: translateX(-2.4px); animation-timing-function: linear; }
-  54% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+.la-skip-back { overflow: visible; }
+.la-skip-back .la-skip-back__fx-played { opacity: 0; }
+.la-skip-back:hover .la-skip-back__tri, .la-skip-back.la-on .la-skip-back__tri { animation: la-skip-back-tri 1.05s both; }
+.la-skip-back:hover .la-skip-back__bar, .la-skip-back.la-on .la-skip-back__bar { animation: la-skip-back-bar 1.05s both; }
+.la-skip-back:hover .la-skip-back__fx-played, .la-skip-back.la-on .la-skip-back__fx-played { animation: la-skip-back-ink 1.05s steps(1, end) both; }
+.la-skip-back:hover .la-skip-back__level, .la-skip-back.la-on .la-skip-back__level { animation: la-skip-back-level 1.05s both; }
+@keyframes la-skip-back-tri {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.95% { transform: translate(1px, 0px); }
+  42.86% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  51.43% { transform: translate(-3.6px, 0px); }
+  66.67% { transform: translate(-3.6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.48% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-skip-back-knock {
-  0%, 41% { transform: none; animation-timing-function: cubic-bezier(.1, .9, .3, 1); }
-  47%, 58% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-skip-back-bar {
+  0% { transform: none; }
+  48.1% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56.19% { transform: translate(-4px, 0px); }
+  66.67% { transform: translate(-4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.48% { transform: none; }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-skip-back .la-skip-back__tri, .la-skip-back .la-skip-back__bar { animation: none !important; } }
+@keyframes la-skip-back-ink {
+  0% { opacity: 0; }
+  3.81% { opacity: 1; }
+  91.43% { opacity: 0; }
+}
+@keyframes la-skip-back-level {
+  0% { transform: translate(15.6px, 0px); animation-timing-function: linear; }
+  41.9% { transform: translate(10.5px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  51.43% { transform: translate(0px, 0px); }
+  66.67% { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.48% { transform: translate(-19px, 0px); }
+  99.62% { transform: translate(-19px, 0px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-skip-back .la-skip-back__tri, .la-skip-back .la-skip-back__bar, .la-skip-back .la-skip-back__fx-played, .la-skip-back .la-skip-back__level { animation: none !important; } }
 `
 
 export function SkipBackIcon({ size = 24, animate, className, ...props }: SkipBackIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const playedId = `la-skip-back-played-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,8 +69,18 @@ export function SkipBackIcon({ size = 24, animate, className, ...props }: SkipBa
       {...props}
     >
       <style>{css}</style>
-      <path className="la-skip-back__tri" d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+      <defs>
+        <clipPath id={playedId}>
+          <rect className="la-skip-back__level" x="5" y="2" width="18" height="20" />
+        </clipPath>
+      </defs>
       <path className="la-skip-back__bar" d="M3 20V4" />
+      <g className="la-skip-back__tri">
+        <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+        <g clipPath={`url(#${playedId})`}>
+          <path className="la-skip-back__fx-played" fill="currentColor" stroke="none" d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+        </g>
+      </g>
     </svg>
   )
 }

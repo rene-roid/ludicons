@@ -11,36 +11,36 @@ const css = `
 .la-arrow-right-to-line__arrow { transform-box: fill-box; transform-origin: 100% 50%; }
 .la-arrow-right-to-line__fx-a { opacity: 0; transform-box: view-box; transform-origin: 21px 5px; }
 .la-arrow-right-to-line__fx-b { opacity: 0; transform-box: view-box; transform-origin: 21px 19px; }
-.la-arrow-right-to-line:hover .la-arrow-right-to-line__arrow, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__arrow { animation: la-arrow-right-to-line-hop 1.1s both; }
-.la-arrow-right-to-line:hover .la-arrow-right-to-line__line, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__line { animation: la-arrow-right-to-line-swap 1.1s steps(1, end) both; }
-.la-arrow-right-to-line:hover .la-arrow-right-to-line__fx-a, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__fx-a { animation: la-arrow-right-to-line-sag-a 1.1s both, la-arrow-right-to-line-show 1.1s steps(1, end) both; }
-.la-arrow-right-to-line:hover .la-arrow-right-to-line__fx-b, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__fx-b { animation: la-arrow-right-to-line-sag-b 1.1s both, la-arrow-right-to-line-show 1.1s steps(1, end) both; }
+.la-arrow-right-to-line:hover .la-arrow-right-to-line__arrow, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__arrow { animation: la-arrow-right-to-line-hop .87s both; }
+.la-arrow-right-to-line:hover .la-arrow-right-to-line__line, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__line { animation: la-arrow-right-to-line-swap .87s steps(1, end) both; }
+.la-arrow-right-to-line:hover .la-arrow-right-to-line__fx-a, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__fx-a { animation: la-arrow-right-to-line-sag-a .87s both, la-arrow-right-to-line-show .87s steps(1, end) both; }
+.la-arrow-right-to-line:hover .la-arrow-right-to-line__fx-b, .la-arrow-right-to-line.la-on .la-arrow-right-to-line__fx-b { animation: la-arrow-right-to-line-sag-b .87s both, la-arrow-right-to-line-show .87s steps(1, end) both; }
 @keyframes la-arrow-right-to-line-hop {
   0%   { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14%  { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  28%  { transform: translateX(2px); animation-timing-function: ease-out; }
-  38%  { transform: translateX(3.6px) scale(0.86, 1.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62%, 100% { transform: none; }
+  17.78%  { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  35.56%  { transform: translateX(2px); animation-timing-function: ease-out; }
+  48.26%  { transform: translateX(3.6px) scale(0.86, 1.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  78.74%, 100% { transform: none; }
 }
 @keyframes la-arrow-right-to-line-swap {
   0% { opacity: 1; }
-  27%, 70% { opacity: 0; }
-  71%, 100% { opacity: 1; }
+  34.29%, 88.9% { opacity: 0; }
+  90.17%, 100% { opacity: 1; }
 }
 @keyframes la-arrow-right-to-line-show {
   0% { opacity: 0; }
-  27%, 70% { opacity: 1; }
-  71%, 100% { opacity: 0; }
+  34.29%, 88.9% { opacity: 1; }
+  90.17%, 100% { opacity: 0; }
 }
 @keyframes la-arrow-right-to-line-sag-a {
-  0%, 28% { transform: none; animation-timing-function: ease-out; }
-  38%  { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 100% { transform: none; }
+  0%, 35.56% { transform: none; animation-timing-function: ease-out; }
+  48.26%  { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76.2%, 100% { transform: none; }
 }
 @keyframes la-arrow-right-to-line-sag-b {
-  0%, 28% { transform: none; animation-timing-function: ease-out; }
-  38%  { transform: rotate(13deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 100% { transform: none; }
+  0%, 35.56% { transform: none; animation-timing-function: ease-out; }
+  48.26%  { transform: rotate(13deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76.2%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-right-to-line .la-arrow-right-to-line__arrow, .la-arrow-right-to-line .la-arrow-right-to-line__line, .la-arrow-right-to-line .la-arrow-right-to-line__fx-a, .la-arrow-right-to-line .la-arrow-right-to-line__fx-b { animation: none !important; } }
 `

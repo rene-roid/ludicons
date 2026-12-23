@@ -7,9 +7,9 @@ export interface UserExclamationPointIconProps extends Omit<SVGProps<SVGSVGEleme
 }
 
 // Scared stiff: the exclamation mark leaps up with a shout, and the person drops into their collar with their hair
-// standing on end and eyes and mouth wide open, holds it frozen, then gets over it.
+// shot up in spikes and eyes and mouth wide open, holds it frozen, then gets over it.
 const css = `
-.la-user-exclamation-point .la-user-exclamation-point__head { transform-box: view-box; transform-origin: 12px 7px; }
+.la-user-exclamation-point .la-user-exclamation-point__head, .la-user-exclamation-point .la-user-exclamation-point__fx-hair { transform-box: view-box; transform-origin: 12px 7px; }
 .la-user-exclamation-point .la-user-exclamation-point__fx-hair, .la-user-exclamation-point .la-user-exclamation-point__fx-face { opacity: 0; }
 .la-user-exclamation-point:hover .la-user-exclamation-point__sym, .la-user-exclamation-point.la-on .la-user-exclamation-point__sym { animation: la-user-exclamation-point-leap 1.1s both; }
 .la-user-exclamation-point:hover .la-user-exclamation-point__head, .la-user-exclamation-point.la-on .la-user-exclamation-point__head { animation: la-user-exclamation-point-head 1.1s both; }
@@ -19,16 +19,16 @@ const css = `
 @keyframes la-user-exclamation-point-leap {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   10% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.73% { transform: translateY(-8px); }
-  34.55% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  22.73% { transform: translate(.6px, -6px); }
+  34.55% { transform: translate(.6px, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   45.45% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-user-exclamation-point-head {
   0% { transform: none; }
   15.45% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.64% { transform: translateY(2.5px) scale(1.12); }
-  74.55% { transform: translateY(2.5px) scale(1.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.64% { transform: translate(-1px, 2px) scale(1.15); }
+  74.55% { transform: translate(-1px, 2px) scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   93.64% { transform: none; }
   100% { transform: none; }
 }
@@ -41,14 +41,14 @@ const css = `
   100% { transform: none; }
 }
 @keyframes la-user-exclamation-point-hair {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  17.18% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  17.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  72.73% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  81.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  81.91% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  0% { opacity: 0; transform: scale(.72); }
+  17.18% { opacity: 0; transform: scale(.72); }
+  17.27% { opacity: 1; transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26.36% { opacity: 1; transform: none; }
+  74.55% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  81.82% { opacity: 1; transform: scale(.72); }
+  81.91% { opacity: 0; transform: scale(.72); }
+  100% { opacity: 0; transform: scale(.72); }
 }
 @keyframes la-user-exclamation-point-face {
   0% { opacity: 0; }
@@ -81,12 +81,10 @@ export function UserExclamationPointIcon({ size = 24, animate, className, ...pro
       </g>
       <g className="la-user-exclamation-point__head">
         <circle cx="12" cy="7" r="4" />
-        <path className="la-user-exclamation-point__fx-hair" pathLength={1} d="M12 3V-.2" />
-        <path className="la-user-exclamation-point__fx-hair" pathLength={1} d="M9.3 4 7.2 .6" />
-        <path className="la-user-exclamation-point__fx-hair" pathLength={1} d="M14.7 4 16.8 .6" />
+        <path className="la-user-exclamation-point__fx-hair" fill="currentColor" stroke="currentColor" strokeWidth={.5} d="M 8 4.48 L 7.22 0.65 L 9.3 2.13 L 10 -0.04 L 11.74 1.78 L 13.22 -0.22 L 14.17 2.04 L 16.35 0.57 L 16 4.48 C 14.6 3.6 9.4 3.6 8 4.48 Z" />
         <g className="la-user-exclamation-point__fx-face">
-          <path className="la-user-exclamation-point__fx-face-eyes" strokeWidth={1.8} d="M10.5 6h.01M13.5 6h.01" />
-          <circle className="la-user-exclamation-point__fx-face-mouth" cx="12" cy="8.5" r=".5" strokeWidth={1.1} />
+          <path className="la-user-exclamation-point__fx-face-eyes" strokeWidth={1.5} d="M10.65 6.6v.3M13.35 6.6v.3" />
+          <circle className="la-user-exclamation-point__fx-face-mouth" fill="currentColor" cx="12" cy="8.85" r=".4" strokeWidth={1} />
         </g>
       </g>
     </svg>

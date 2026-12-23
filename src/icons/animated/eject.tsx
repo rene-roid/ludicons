@@ -6,22 +6,59 @@ export interface EjectIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Eject: the arrow is pressed down onto its bar and pushes it down, then it is fired up to the top while the bar stays down, and both ease back.
+// The ejector seat: the arrow is pressed down on its bar and fired out of the top of the frame, then comes sailing
+// back down under a parachute, touches down and swells back to size.
 const css = `
-.la-eject:hover .la-eject__arrow, .la-eject.la-on .la-eject__arrow { animation: la-eject-eject 1s both; }
-.la-eject:hover .la-eject__bar, .la-eject.la-on .la-eject__bar { animation: la-eject-press 1s both; }
-@keyframes la-eject-eject {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.3,1); }
-  30%, 33% { transform: translateY(3.6px); animation-timing-function: cubic-bezier(.3,.8,.3,1); }
-  50%, 66% { transform: translateY(-1.3px); animation-timing-function: ease-in-out; }
+.la-eject { overflow: visible; }
+.la-eject .la-eject__fx-chute, .la-eject .la-eject__fx-solid { opacity: 0; }
+.la-eject .la-eject__fx-chute, .la-eject .la-eject__arrow { transform-box: view-box; transform-origin: 12px 14px; }
+.la-eject .la-eject__fx-solid { transform-box: view-box; transform-origin: 12px 9.7px; }
+.la-eject .la-eject__fx-chute { transform-origin: 12px -3px; }
+.la-eject:hover .la-eject__arrow, .la-eject.la-on .la-eject__arrow { animation: la-eject-arrow 1.35s both; }
+.la-eject:hover .la-eject__bar, .la-eject.la-on .la-eject__bar { animation: la-eject-bar 1.35s both; }
+.la-eject:hover .la-eject__fx-solid, .la-eject.la-on .la-eject__fx-solid { animation: la-eject-solid 1.35s both; }
+.la-eject:hover .la-eject__fx-chute, .la-eject.la-on .la-eject__fx-chute { animation: la-eject-chute 1.35s both; }
+@keyframes la-eject-arrow {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  9.63% { opacity: 1; transform: translate(0px, 2px); }
+  13.33% { opacity: 1; transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  24.44% { opacity: 1; transform: translate(0px, -17px); animation-timing-function: steps(1, end); }
+  24.52% { opacity: 0; transform: translate(0px, -17px); }
+  74.74% { opacity: 0; transform: scale(.42); }
+  74.81% { opacity: 1; transform: scale(.42); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  85.93% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes la-eject-solid {
+  0% { opacity: 0; transform: none; }
+  74.74% { opacity: 0; transform: none; }
+  74.81% { opacity: 1; transform: none; }
+  83.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.59% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
+  92.67% { opacity: 0; transform: scale(.2); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes la-eject-chute {
+  0% { opacity: 0; transform: translate(0px, -19px); }
+  29.56% { opacity: 0; transform: translate(0px, -19px); }
+  29.63% { opacity: 1; transform: translate(0px, -19px) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .5, .6, .8); }
+  51.85% { opacity: 1; transform: translate(0px, -7px) rotate(6deg); animation-timing-function: cubic-bezier(.4, .3, .7, 1); }
+  70.37% { opacity: 1; transform: none; }
+  74.74% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  74.81% { opacity: 0; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes la-eject-bar {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  9.63% { transform: translate(0px, 1px); }
+  13.33% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22.22% { transform: none; }
+  68.89% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  73.33% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85.93% { transform: none; }
   100% { transform: none; }
 }
-@keyframes la-eject-press {
-  0%, 12% { transform: none; animation-timing-function: cubic-bezier(.45,0,.3,1); }
-  30%, 66% { transform: translateY(1.7px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-eject .la-eject__arrow, .la-eject .la-eject__bar { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-eject .la-eject__arrow, .la-eject .la-eject__bar, .la-eject .la-eject__fx-solid, .la-eject .la-eject__fx-chute { animation: none !important; } }
 `
 
 export function EjectIcon({ size = 24, animate, className, ...props }: EjectIconProps) {
@@ -40,8 +77,16 @@ export function EjectIcon({ size = 24, animate, className, ...props }: EjectIcon
       {...props}
     >
       <style>{css}</style>
-      <path className="la-eject__arrow" d="M4 13a1 1 0 0 1-.72-1.695l7.257-7.668a2 2 0 0 1 2.926 0l7.256 7.668A1 1 0 0 1 20 13z" />
+      <g className="la-eject__arrow">
+        <path d="M4 13a1 1 0 0 1-.72-1.695l7.257-7.668a2 2 0 0 1 2.926 0l7.256 7.668A1 1 0 0 1 20 13z" />
+        <path className="la-eject__fx-solid" fill="currentColor" stroke="none" d="M4 13a1 1 0 0 1-.72-1.695l7.257-7.668a2 2 0 0 1 2.926 0l7.256 7.668A1 1 0 0 1 20 13z" />
+      </g>
       <rect className="la-eject__bar" x="3" y="17" width="18" height="4" rx="1" />
+      <g className="la-eject__fx-chute">
+        <path className="la-eject__fx-chute-canopy" fill="currentColor" strokeWidth={1} d="M3.5 5.5C3.5 2.5 7 .5 12 .5s8.5 2 8.5 5q-2.1-1.5-4.25 0-2.1-1.5-4.25 0-2.1-1.5-4.25 0-2.1-1.5-4.25 0z" />
+        <path className="la-eject__fx-chute-cords" strokeWidth={1.3} d="M4.3 6.5 12 10.5l7.7-4M12 6.5v4" />
+        <path className="la-eject__fx-chute-seat" fill="currentColor" strokeWidth={1.2} d="M12 10 15.9 14H8.1z" />
+      </g>
     </svg>
   )
 }

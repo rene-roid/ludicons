@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface BadgeXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,71 @@ export interface BadgeXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it eases back up to its size.
-// "No!": the X stays on the badge the whole time. It rears back with a twist as the badge is lifted, is
-// slammed flat with it, and once the badge has set it shakes its head hard, side to side, then stops.
+// The badge is made of metal: its rim floods inward until it is a solid seal, something happens on it in
+// the bare metal, and it opens up again from the middle.
+// On this one the X is slashed into it with two hard strokes, each of which knocks the badge the way it cuts.
 const css = `
-.la-badge-x .la-badge-x__seal { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-x .la-badge-x__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-x .la-badge-x__fx-ink { opacity: 0; }
 .la-badge-x .la-badge-x__fx-tick { opacity: 0; }
-.la-badge-x:hover .la-badge-x__seal, .la-badge-x.la-on .la-badge-x__seal { animation: la-badge-x-seal 1.1s both; }
-.la-badge-x:hover .la-badge-x__fx-tick, .la-badge-x.la-on .la-badge-x__fx-tick { animation: la-badge-x-tick 1.1s ease-out both; }
-@keyframes la-badge-x-seal {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.82%, 100% { transform: none; }
+.la-badge-x .la-badge-x__fx-cut-1, .la-badge-x .la-badge-x__fx-cut-2 { opacity: 0; }
+.la-badge-x:hover .la-badge-x__hole, .la-badge-x.la-on .la-badge-x__hole { animation: la-badge-x-hole 1.3s both; }
+.la-badge-x:hover .la-badge-x__fx-ink, .la-badge-x.la-on .la-badge-x__fx-ink { animation: la-badge-x-ink 1.3s both; }
+.la-badge-x:hover .la-badge-x__fx-cut-1, .la-badge-x.la-on .la-badge-x__fx-cut-1 { animation: la-badge-x-cut-1 1.3s both; }
+.la-badge-x:hover .la-badge-x__fx-cut-2, .la-badge-x.la-on .la-badge-x__fx-cut-2 { animation: la-badge-x-cut-2 1.3s both; }
+.la-badge-x:hover .la-badge-x__fx-tick, .la-badge-x.la-on .la-badge-x__fx-tick { animation: la-badge-x-tick 1.3s both; }
+.la-badge-x:hover .la-badge-x__body, .la-badge-x.la-on .la-badge-x__body { animation: la-badge-x-body 1.3s both; }
+@keyframes la-badge-x-hole {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
+  13% { transform: scale(0); animation-timing-function: steps(1, end); }
+  82% { transform: scale(.32); animation-timing-function: cubic-bezier(.3, .5, .7, 1); }
+  93% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+@keyframes la-badge-x-ink {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.1% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes la-badge-x-cut-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  23% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: linear; }
+  28% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-badge-x-cut-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  43% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: linear; }
+  48% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-badge-x-tick {
-  0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  26.36% { opacity: 1; }
-  34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  47% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  59% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  63% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
+  63.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; }
 }
-.la-badge-x .la-badge-x__x { transform-box: fill-box; transform-origin: center; }
-.la-badge-x:hover .la-badge-x__x, .la-badge-x.la-on .la-badge-x__x { animation: la-badge-x-no 1.1s both; }
-@keyframes la-badge-x-no {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18.18% { transform: rotate(-14deg) scale(1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25.45% { transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.82%, 55.45% { transform: none; animation-timing-function: ease-in-out; }
-  60.91% { transform: translateX(-2.4px) rotate(-9deg); animation-timing-function: ease-in-out; }
-  66.36% { transform: translateX(2.3px) rotate(8deg); animation-timing-function: ease-in-out; }
-  71.82% { transform: translateX(-1.6px) rotate(-5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82.73%, 100% { transform: none; }
+@keyframes la-badge-x-body {
+  0% { transform: none; }
+  23% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28% { transform: translate(-.95px, .95px); animation-timing-function: linear; }
+  31% { transform: translate(-.95px, .95px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  39% { transform: none; animation-timing-function: linear; }
+  43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { transform: translate(.95px, .95px); animation-timing-function: linear; }
+  51% { transform: translate(.95px, .95px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60% { transform: none; }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-badge-x .la-badge-x__seal, .la-badge-x .la-badge-x__fx-tick, .la-badge-x .la-badge-x__x { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-x .la-badge-x__hole, .la-badge-x .la-badge-x__fx-ink, .la-badge-x .la-badge-x__fx-cut-1, .la-badge-x .la-badge-x__fx-cut-2, .la-badge-x .la-badge-x__fx-tick, .la-badge-x .la-badge-x__body { animation: none !important; } }
 `
 
 export function BadgeXIcon({ size = 24, animate, className, ...props }: BadgeXIconProps) {
+  const id = `la-badge-x-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,17 +86,33 @@ export function BadgeXIcon({ size = 24, animate, className, ...props }: BadgeXIc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-badge-x__seal">
+      <defs>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-badge-x__fx-cut-1" pathLength={1} d="M15 9 9 15" />
+            <path className="la-badge-x__fx-cut-2" pathLength={1} d="M9 9l6 6" />
+            <path className="la-badge-x__hole" fill="#000" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path className="la-badge-x__hole" fill="#fff" stroke="#fff" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+        </mask>
+      </defs>
+      <g className="la-badge-x__body">
         <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-        <g className="la-badge-x__x">
+        <g mask={`url(#${id}-bare)`}>
           <line x1="15" x2="9" y1="9" y2="15" />
           <line x1="9" x2="15" y1="9" y2="15" />
         </g>
+        <g mask={`url(#${id}-ink)`}>
+          <path className="la-badge-x__fx-ink" fill="currentColor" stroke="none" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+        </g>
       </g>
-      <path className="la-badge-x__fx-tick" pathLength={1} strokeWidth={1.5} d="M20.9 3.1l1.4-1.4" />
-      <path className="la-badge-x__fx-tick" pathLength={1} strokeWidth={1.5} d="M3.1 3.1 1.7 1.7" />
-      <path className="la-badge-x__fx-tick" pathLength={1} strokeWidth={1.5} d="M20.9 20.9l1.4 1.4" />
-      <path className="la-badge-x__fx-tick" pathLength={1} strokeWidth={1.5} d="M3.1 20.9l-1.4 1.4" />
+      <path className="la-badge-x__fx-tick" pathLength={1} d="M20.7 3.3l1.7-1.7" />
+      <path className="la-badge-x__fx-tick" pathLength={1} d="M3.3 3.3 1.6 1.6" />
+      <path className="la-badge-x__fx-tick" pathLength={1} d="M20.7 20.7l1.7 1.7" />
+      <path className="la-badge-x__fx-tick" pathLength={1} d="M3.3 20.7l-1.7 1.7" />
     </svg>
   )
 }

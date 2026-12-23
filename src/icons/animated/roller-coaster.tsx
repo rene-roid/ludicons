@@ -1,4 +1,5 @@
-import { useId, type SVGProps } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface RollerCoasterIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,32 +7,74 @@ export interface RollerCoasterIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// The ride: a two-car train is hauled slowly up the lift hill, tips over the crest, plunges down the drop, whips
-// round the loop and shoots down out of the far side.
+// The ride: the posts duck out of the way and a train of three cars is hauled slowly up the lift hill, tips over the
+// crest, plunges down the drop, whips round the loop and shoots down out of the far side, while the posts spring
+// back up behind it, one after another. The train is a thick dashed stroke that bends along the track.
 const css = `
 .la-roller-coaster { overflow: visible; }
-.la-roller-coaster__fx-lead, .la-roller-coaster__fx-tail { offset-path: path("M2 28V9a4 4 0 0 1 4-4c2 0 4 1.33 6 4s4 4 6 4a4 4 0 1 0-4-4c0 2.2 1.8 4 4 4a4 4 0 0 0 4-4v19"); offset-anchor: 0 0; offset-rotate: auto; transform-box: view-box; transform-origin: 0 0; offset-distance: 0px; opacity: 0; }
-.la-roller-coaster:hover .la-roller-coaster__fx-lead, .la-roller-coaster.la-on .la-roller-coaster__fx-lead { animation: la-roller-coaster-lead 1.35s both; }
-.la-roller-coaster:hover .la-roller-coaster__fx-tail, .la-roller-coaster.la-on .la-roller-coaster__fx-tail { animation: la-roller-coaster-tail 1.35s both; }
-@keyframes la-roller-coaster-lead {
-  0% { opacity: 1; offset-distance: 4px; animation-timing-function: cubic-bezier(.3, .3, .6, 1); }
-  36% { opacity: 1; offset-distance: 27.6px; animation-timing-function: cubic-bezier(.6, 0, .9, .7); }
-  52% { opacity: 1; offset-distance: 41px; animation-timing-function: linear; }
-  95% { opacity: 1; offset-distance: 90px; animation-timing-function: steps(1, end); }
-  95.1%, 100% { opacity: 0; offset-distance: 90px; }
+.la-roller-coaster .la-roller-coaster__fx-train { opacity: 0; stroke-linecap: butt; stroke-width: 5; }
+.la-roller-coaster .la-roller-coaster__fx-halo { opacity: 0; stroke-linecap: butt; stroke-width: 7.4; }
+.la-roller-coaster:hover .la-roller-coaster__fx-train, .la-roller-coaster.la-on .la-roller-coaster__fx-train { animation: la-roller-coaster-train 1.35s both; }
+.la-roller-coaster:hover .la-roller-coaster__fx-halo, .la-roller-coaster.la-on .la-roller-coaster__fx-halo { animation: la-roller-coaster-halo 1.35s both; }
+.la-roller-coaster:hover .la-roller-coaster__post-1, .la-roller-coaster.la-on .la-roller-coaster__post-1 { animation: la-roller-coaster-post-1 1.35s both; }
+.la-roller-coaster:hover .la-roller-coaster__post-2, .la-roller-coaster.la-on .la-roller-coaster__post-2 { animation: la-roller-coaster-post-2 1.35s both; }
+.la-roller-coaster:hover .la-roller-coaster__post-3, .la-roller-coaster.la-on .la-roller-coaster__post-3 { animation: la-roller-coaster-post-3 1.35s both; }
+.la-roller-coaster:hover .la-roller-coaster__post-4, .la-roller-coaster.la-on .la-roller-coaster__post-4 { animation: la-roller-coaster-post-4 1.35s both; }
+.la-roller-coaster:hover .la-roller-coaster__post-5, .la-roller-coaster.la-on .la-roller-coaster__post-5 { animation: la-roller-coaster-post-5 1.35s both; }
+@keyframes la-roller-coaster-train {
+  0% { opacity: 1; stroke-dasharray: 3.4 1.2 3.4 1.2 3.4 200; stroke-dashoffset: 0px; animation-timing-function: cubic-bezier(.2, .5, .5, 1); }
+  38% { opacity: 1; stroke-dasharray: 3.4 1.2 3.4 1.2 3.4 200; stroke-dashoffset: -30px; animation-timing-function: cubic-bezier(.7, 0, .9, .7); }
+  54% { opacity: 1; stroke-dasharray: 3.4 1.2 3.4 1.2 3.4 200; stroke-dashoffset: -46px; animation-timing-function: cubic-bezier(.3, .3, .8, .8); }
+  92% { opacity: 1; stroke-dasharray: 3.4 1.2 3.4 1.2 3.4 200; stroke-dashoffset: -105px; animation-timing-function: steps(1, end); }
+  92.1%, 100% { opacity: 0; stroke-dasharray: 3.4 1.2 3.4 1.2 3.4 200; stroke-dashoffset: -105px; }
 }
-@keyframes la-roller-coaster-tail {
-  0% { opacity: 1; offset-distance: -0.20000000000000018px; animation-timing-function: cubic-bezier(.3, .3, .6, 1); }
-  36% { opacity: 1; offset-distance: 23.400000000000002px; animation-timing-function: cubic-bezier(.6, 0, .9, .7); }
-  52% { opacity: 1; offset-distance: 36.8px; animation-timing-function: linear; }
-  95% { opacity: 1; offset-distance: 85.8px; animation-timing-function: steps(1, end); }
-  95.1%, 100% { opacity: 0; offset-distance: 85.8px; }
+@keyframes la-roller-coaster-halo {
+  0% { opacity: 1; stroke-dasharray: 15 200; stroke-dashoffset: 1.2px; animation-timing-function: cubic-bezier(.2, .5, .5, 1); }
+  38% { opacity: 1; stroke-dasharray: 15 200; stroke-dashoffset: -28.8px; animation-timing-function: cubic-bezier(.7, 0, .9, .7); }
+  54% { opacity: 1; stroke-dasharray: 15 200; stroke-dashoffset: -44.8px; animation-timing-function: cubic-bezier(.3, .3, .8, .8); }
+  92% { opacity: 1; stroke-dasharray: 15 200; stroke-dashoffset: -103.8px; animation-timing-function: steps(1, end); }
+  92.1%, 100% { opacity: 0; stroke-dasharray: 15 200; stroke-dashoffset: -103.8px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-roller-coaster .la-roller-coaster__fx-lead, .la-roller-coaster .la-roller-coaster__fx-tail { animation: none !important; } }
+@keyframes la-roller-coaster-post-1 {
+  0%, 0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  9.1%, 58% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  58.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-roller-coaster-post-2 {
+  0%, 2% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  11% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  11.1%, 63% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  63.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  73%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-roller-coaster-post-3 {
+  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  13.1%, 68% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  68.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  78%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-roller-coaster-post-4 {
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  14% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  14.1%, 84% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  84.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-roller-coaster-post-5 {
+  0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  14% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  14.1%, 80% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  80.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  90%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-roller-coaster .la-roller-coaster__fx-train, .la-roller-coaster .la-roller-coaster__fx-halo, .la-roller-coaster .la-roller-coaster__post-1, .la-roller-coaster .la-roller-coaster__post-2, .la-roller-coaster .la-roller-coaster__post-3, .la-roller-coaster .la-roller-coaster__post-4, .la-roller-coaster .la-roller-coaster__post-5 { animation: none !important; } }
 `
 
 export function RollerCoasterIcon({ size = 24, animate, className, ...props }: RollerCoasterIconProps) {
-  const trackId = `la-roller-coaster-track-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -48,29 +91,27 @@ export function RollerCoasterIcon({ size = 24, animate, className, ...props }: R
     >
       <style>{css}</style>
       <defs>
-        {/* clears a thin gap round the cars so they stand out from the track and the posts */}
-        <mask id={trackId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
+        {/* clears a thin gap round the train so that it stands out from the track */}
+        <mask id={`la-roller-coaster-clear-${uid}`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
           <path fill="#fff" stroke="none" d="M-6-6h36v36H-6z" />
-          <rect className="la-roller-coaster__fx-lead" fill="#000" stroke="none" x="-2.9" y="-3.3" width="5.8" height="6.6" rx="1.8" />
-          <rect className="la-roller-coaster__fx-tail" fill="#000" stroke="none" x="-2.9" y="-3.3" width="5.8" height="6.6" rx="1.8" />
+          <path className="la-roller-coaster__fx-halo" stroke="#000" d="M2 34V9a4 4 0 0 1 4-4c2 0 4 1.33 6 4s4 4 6 4a4 4 0 1 0-4-4c0 2.2 1.8 4 4 4a4 4 0 0 0 4-4v25" />
         </mask>
-        <clipPath id={`${trackId}-ground`}>
+        <clipPath id={`la-roller-coaster-ground-${uid}`}>
           <rect x="-6" y="-6" width="36" height="26" />
         </clipPath>
       </defs>
-      <g mask={`url(#${trackId})`}>
-        <path d="M6 19V5" />
-        <path d="M10 19V6.8" />
-        <path d="M14 19v-7.8" />
-        <path d="M18 5v4" />
-        <path d="M18 19v-6" />
+      <g mask={`url(#la-roller-coaster-clear-${uid})`}>
+        <path className="la-roller-coaster__post-1" pathLength={1} d="M6 19V5" />
+        <path className="la-roller-coaster__post-2" pathLength={1} d="M10 19V6.8" />
+        <path className="la-roller-coaster__post-3" pathLength={1} d="M14 19v-7.8" />
+        <path className="la-roller-coaster__post-4" pathLength={1} d="M18 5v4" />
+        <path className="la-roller-coaster__post-5" pathLength={1} d="M18 19v-6" />
         <path d="M22 19V9" />
         <path d="M2 19V9a4 4 0 0 1 4-4c2 0 4 1.33 6 4s4 4 6 4a4 4 0 1 0-3-6.65" />
       </g>
-      {/* the train: two cars that ride the track; the clip hides them while they are below ground level */}
-      <g clipPath={`url(#${trackId}-ground)`}>
-        <rect className="la-roller-coaster__fx-lead" fill="currentColor" stroke="none" x="-1.8" y="-2.3" width="3.6" height="4.6" rx="1" />
-        <rect className="la-roller-coaster__fx-tail" fill="currentColor" stroke="none" x="-1.8" y="-2.3" width="3.6" height="4.6" rx="1" />
+      {/* the clip hides the train while it is below ground level */}
+      <g clipPath={`url(#la-roller-coaster-ground-${uid})`}>
+        <path className="la-roller-coaster__fx-train" d="M2 34V9a4 4 0 0 1 4-4c2 0 4 1.33 6 4s4 4 6 4a4 4 0 1 0-4-4c0 2.2 1.8 4 4 4a4 4 0 0 0 4-4v25" />
       </g>
     </svg>
   )

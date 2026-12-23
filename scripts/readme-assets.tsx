@@ -51,20 +51,25 @@ type Frame = { offset: number; easing: string; props: Record<string, string> }
 type Anim = { delay: number; duration: number; iterations: number; direction: string; frames: Frame[] }
 type Extracted = { name: string; css: string; inner: string; rootClass: string; rootA: string | null; anims: Anim[] }
 
-const html = `<!doctype html><body>${(
-  await Promise.all(
-    done.map(async (name) => {
-      const Icon = (await import(join(animatedDir, `${name}.tsx`))).default
-      return `<div data-icon="${name}">${renderToString(<Icon size={24} animate />)}</div>`
-    }),
-  )
-).join('')}</body>`
+const markup = await Promise.all(
+  done.map(async (name) => {
+    const Icon = (await import(join(animatedDir, `${name}.tsx`))).default
+    return `<div data-icon="${name}">${renderToString(<Icon size={24} animate />)}</div>`
+  }),
+)
 
 const browser = await chromium.launch({ executablePath: findChrome() })
 const page = await browser.newPage()
-await page.setContent(html)
-const extracted: Extracted[] = await page.evaluate(() =>
-  [...document.querySelectorAll<HTMLElement>('[data-icon]')].map((wrap) => {
+// 100 icons a page: every style tag taken out below makes the browser restyle the whole page, so with all of them
+// in one page the time grows with the square of the count (it stopped finishing at about 1500)
+const extracted: Extracted[] = []
+for (let i = 0; i < markup.length; i += 100) {
+  await page.setContent(`<!doctype html><body>${markup.slice(i, i + 100).join('')}</body>`)
+  extracted.push(...(await page.evaluate(extract)))
+}
+
+function extract(): Extracted[] {
+  return [...document.querySelectorAll<HTMLElement>('[data-icon]')].map((wrap) => {
     const svg = wrap.querySelector('svg')!
     const anims = svg.getAnimations({ subtree: true }).map((a, k) => {
       const effect = a.effect as KeyframeEffect
@@ -91,8 +96,8 @@ const extracted: Extracted[] = await page.evaluate(() =>
     style.remove()
     const rootClass = [...svg.classList].filter((c) => c !== 'la-on').join(' ')
     return { name: wrap.dataset.icon!, css, inner: svg.innerHTML, rootClass, rootA: svg.getAttribute('data-a'), anims }
-  }),
-)
+  })
+}
 
 const byName = new Map(extracted.map((e) => [e.name, e]))
 const playTime = (e: Extracted) => Math.max(0, ...e.anims.map((a) => a.delay + a.duration * a.iterations))

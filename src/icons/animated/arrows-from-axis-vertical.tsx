@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface ArrowsFromAxisVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,47 +6,39 @@ export interface ArrowsFromAxisVerticalIconProps extends Omit<SVGProps<SVGSVGEle
   animate?: boolean
 }
 
-// Like poles of two magnets: the arrows are forced in toward the axis, trembling against the push, until the axis zaps and flings them apart; they slam into the edges and squash against them.
+// Out of the axis: both arrows are swallowed by the axis while it draws itself in toward the middle, it holds its breath for a
+// moment with nothing else left, and then lets go: the axis snaps out to its length and fires an arrow each way.
 const css = `
-.la-arrows-from-axis-vertical__arrow-a { transform-box: fill-box; transform-origin: 0% 50%; }
-.la-arrows-from-axis-vertical__arrow-b { transform-box: fill-box; transform-origin: 100% 50%; }
-.la-arrows-from-axis-vertical__axis { transform-box: fill-box; transform-origin: center; }
-.la-arrows-from-axis-vertical:hover .la-arrows-from-axis-vertical__arrow-a, .la-arrows-from-axis-vertical.la-on .la-arrows-from-axis-vertical__arrow-a { animation: la-arrows-from-axis-vertical-push-a 1.1s both; }
-.la-arrows-from-axis-vertical:hover .la-arrows-from-axis-vertical__arrow-b, .la-arrows-from-axis-vertical.la-on .la-arrows-from-axis-vertical__arrow-b { animation: la-arrows-from-axis-vertical-push-b 1.1s both; }
-.la-arrows-from-axis-vertical:hover .la-arrows-from-axis-vertical__axis, .la-arrows-from-axis-vertical.la-on .la-arrows-from-axis-vertical__axis { animation: la-arrows-from-axis-vertical-zap 1.1s both; }
-@keyframes la-arrows-from-axis-vertical-push-a {
-  0% { transform: none; animation-timing-function: ease-out; }
-  24% { transform: translateX(1.8px); animation-timing-function: ease-in-out; }
-  25.3% { transform: translateX(1.4px); animation-timing-function: ease-in-out; }
-  26.6% { transform: translateX(1.9px); animation-timing-function: ease-in-out; }
-  27.8% { transform: translateX(1.5px); animation-timing-function: ease-in-out; }
-  29% { transform: translateX(1.8px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  32% { transform: translateX(0.2px) scale(1.22, 0.88); animation-timing-function: linear; }
-  36% { transform: translateX(-0.8px) scale(0.72, 1.16); animation-timing-function: ease-out; }
-  56%, 100% { transform: none; }
+.la-arrows-from-axis-vertical .la-arrows-from-axis-vertical__axis { transform-box: view-box; transform-origin: 12px 12px; }
+.la-arrows-from-axis-vertical:hover .la-arrows-from-axis-vertical__axis, .la-arrows-from-axis-vertical.la-on .la-arrows-from-axis-vertical__axis { animation: la-arrows-from-axis-vertical-axis 0.85s both; }
+.la-arrows-from-axis-vertical:hover .la-arrows-from-axis-vertical__arrow-a, .la-arrows-from-axis-vertical.la-on .la-arrows-from-axis-vertical__arrow-a { animation: la-arrows-from-axis-vertical-arrow-a 0.85s both; }
+.la-arrows-from-axis-vertical:hover .la-arrows-from-axis-vertical__arrow-b, .la-arrows-from-axis-vertical.la-on .la-arrows-from-axis-vertical__arrow-b { animation: la-arrows-from-axis-vertical-arrow-b 0.85s both; }
+@keyframes la-arrows-from-axis-vertical-axis {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  31% { transform: scaleY(0.55); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47% { transform: scaleY(0.42); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  68% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-arrows-from-axis-vertical-push-b {
-  0% { transform: none; animation-timing-function: ease-out; }
-  24% { transform: translateX(-1.8px); animation-timing-function: ease-in-out; }
-  25.3% { transform: translateX(-1.4px); animation-timing-function: ease-in-out; }
-  26.6% { transform: translateX(-1.9px); animation-timing-function: ease-in-out; }
-  27.8% { transform: translateX(-1.5px); animation-timing-function: ease-in-out; }
-  29% { transform: translateX(-1.8px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  32% { transform: translateX(-0.2px) scale(1.22, 0.88); animation-timing-function: linear; }
-  36% { transform: translateX(0.8px) scale(0.72, 1.16); animation-timing-function: ease-out; }
-  56%, 100% { transform: none; }
+@keyframes la-arrows-from-axis-vertical-arrow-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  31% { transform: translateX(10.5px); animation-timing-function: linear; }
+  49% { transform: translateX(10.5px); animation-timing-function: cubic-bezier(.15, .8, .3, 1); }
+  82% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-arrows-from-axis-vertical-zap {
-  0%, 18% { transform: none; animation-timing-function: ease-in-out; }
-  24% { transform: scale(1.25, 0.97); animation-timing-function: ease-in-out; }
-  26.5% { transform: scale(1.1, 0.98); animation-timing-function: ease-in-out; }
-  29% { transform: scale(1.7, 1.05); animation-timing-function: ease-out; }
-  46%, 100% { transform: none; }
+@keyframes la-arrows-from-axis-vertical-arrow-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  31% { transform: translateX(-10.5px); animation-timing-function: linear; }
+  49% { transform: translateX(-10.5px); animation-timing-function: cubic-bezier(.15, .8, .3, 1); }
+  82% { transform: none; }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrows-from-axis-vertical .la-arrows-from-axis-vertical__arrow-a, .la-arrows-from-axis-vertical .la-arrows-from-axis-vertical__arrow-b, .la-arrows-from-axis-vertical .la-arrows-from-axis-vertical__axis { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-arrows-from-axis-vertical .la-arrows-from-axis-vertical__axis, .la-arrows-from-axis-vertical .la-arrows-from-axis-vertical__arrow-a, .la-arrows-from-axis-vertical .la-arrows-from-axis-vertical__arrow-b { animation: none !important; } }
 `
 
 export function ArrowsFromAxisVerticalIcon({ size = 24, animate, className, ...props }: ArrowsFromAxisVerticalIconProps) {
+  const id = `la-arrows-from-axis-vertical-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -62,14 +54,27 @@ export function ArrowsFromAxisVerticalIcon({ size = 24, animate, className, ...p
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`${id}-a`}>
+          <path d="M0 0h11v24H0z" />
+        </clipPath>
+        <clipPath id={`${id}-b`}>
+          <path d="M13 0h11v24H13z" />
+        </clipPath>
+      </defs>
       <path className="la-arrows-from-axis-vertical__axis" d="M12 22V2" />
-      <g className="la-arrows-from-axis-vertical__arrow la-arrows-from-axis-vertical__arrow-a">
-        <path d="M8 12H2" />
-        <path d="m5 15-3-3 3-3" />
+      {/* each arrow lives on its own side of the axis, so it goes in behind the line */}
+      <g clipPath={`url(#${id}-a)`}>
+        <g className="la-arrows-from-axis-vertical__arrow-a">
+          <path d="M8 12H2" />
+          <path d="m5 15-3-3 3-3" />
+        </g>
       </g>
-      <g className="la-arrows-from-axis-vertical__arrow la-arrows-from-axis-vertical__arrow-b">
-        <path d="M22 12h-6" />
-        <path d="m19 15 3-3-3-3" />
+      <g clipPath={`url(#${id}-b)`}>
+        <g className="la-arrows-from-axis-vertical__arrow-b">
+          <path d="M22 12h-6" />
+          <path d="m19 15 3-3-3-3" />
+        </g>
       </g>
     </svg>
   )

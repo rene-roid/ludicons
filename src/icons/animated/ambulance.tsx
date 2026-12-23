@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface AmbulanceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,40 +6,58 @@ export interface AmbulanceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
+// Lights and siren: a beacon pops up on the cab roof, and the two take turns flashing, the side of the van lit up
+// solid with its cross cut out, then the beacon throwing rays, over and over.
 const css = `
-.la-ambulance:hover .la-ambulance__front, .la-ambulance.la-on .la-ambulance__front { animation: la-ambulance-front .9s ease-in-out both; }
-.la-ambulance:hover .la-ambulance__rear, .la-ambulance.la-on .la-ambulance__rear { animation: la-ambulance-rear .9s ease-in-out both; }
-.la-ambulance:hover .la-ambulance__wheel-f, .la-ambulance.la-on .la-ambulance__wheel-f { animation: la-ambulance-wheel .9s ease-in-out both; }
-.la-ambulance:hover .la-ambulance__wheel-r, .la-ambulance.la-on .la-ambulance__wheel-r { animation: la-ambulance-wheel .9s .3s ease-in-out both; }
-.la-ambulance:hover .la-ambulance__cross, .la-ambulance.la-on .la-ambulance__cross { animation: la-ambulance-siren .9s .12s steps(1, end) both; }
-/* one speed bump: the front wheel rides over it first, then the rear, and the body pitches on the other axle */
-@keyframes la-ambulance-wheel {
-  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  23% { transform: translateY(-.9px); animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  40%, 100% { transform: none; }
+.la-ambulance .la-ambulance__fx-panel { opacity: 0; }
+.la-ambulance .la-ambulance__fx-beacon { opacity: 0; transform-box: view-box; transform-origin: 17.4px 7px; }
+.la-ambulance .la-ambulance__fx-rays { opacity: 0; }
+.la-ambulance:hover .la-ambulance__cross, .la-ambulance.la-on .la-ambulance__cross { animation: la-ambulance-cross 1.2s steps(1, end) both; }
+.la-ambulance:hover .la-ambulance__fx-panel, .la-ambulance.la-on .la-ambulance__fx-panel { animation: la-ambulance-panel 1.2s steps(1, end) both; }
+.la-ambulance:hover .la-ambulance__fx-beacon, .la-ambulance.la-on .la-ambulance__fx-beacon { animation: la-ambulance-beacon 1.2s both; }
+.la-ambulance:hover .la-ambulance__fx-rays, .la-ambulance.la-on .la-ambulance__fx-rays { animation: la-ambulance-rays 1.2s steps(1, end) both; }
+@keyframes la-ambulance-cross {
+  0% { opacity: 1; }
+  10% { opacity: 0; }
+  23% { opacity: 1; }
+  38% { opacity: 0; }
+  51% { opacity: 1; }
+  66% { opacity: 0; }
+  79% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@keyframes la-ambulance-front {
-  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  23% { transform: translateX(.3px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  40%, 100% { transform: none; }
+@keyframes la-ambulance-panel {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  23% { opacity: 0; }
+  38% { opacity: 1; }
+  51% { opacity: 0; }
+  66% { opacity: 1; }
+  79% { opacity: 0; }
+  100% { opacity: 0; }
 }
-@keyframes la-ambulance-rear {
-  0%, 41% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  56% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  73%, 100% { transform: none; }
+@keyframes la-ambulance-beacon {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  2% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 92% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  97% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: scale(.3); }
 }
-@keyframes la-ambulance-siren {
-  0%, 30%, 60%, 90%, 100% { opacity: 1; }
-  15%, 45%, 75% { opacity: .15; }
+@keyframes la-ambulance-rays {
+  0% { opacity: 0; }
+  23% { opacity: 1; }
+  38% { opacity: 0; }
+  51% { opacity: 1; }
+  66% { opacity: 0; }
+  79% { opacity: 1; }
+  92% { opacity: 0; }
+  100% { opacity: 0; }
 }
-.la-ambulance__front { transform-box: view-box; transform-origin: 7px 18px; }
-.la-ambulance__rear { transform-box: view-box; transform-origin: 17px 18px; }
-@media (prefers-reduced-motion: reduce) {
-  .la-ambulance .la-ambulance__front, .la-ambulance .la-ambulance__rear, .la-ambulance .la-ambulance__wheel-f, .la-ambulance .la-ambulance__wheel-r, .la-ambulance .la-ambulance__cross { animation: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { .la-ambulance .la-ambulance__cross, .la-ambulance .la-ambulance__fx-panel, .la-ambulance .la-ambulance__fx-beacon, .la-ambulance .la-ambulance__fx-rays { animation: none !important; } }
 `
 
 export function AmbulanceIcon({ size = 24, animate, className, ...props }: AmbulanceIconProps) {
+  const uid = `la-ambulance-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -55,19 +73,25 @@ export function AmbulanceIcon({ size = 24, animate, className, ...props }: Ambul
       {...props}
     >
       <style>{css}</style>
-      <g className="la-ambulance__front">
-        <g className="la-ambulance__rear">
-          <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
-          <path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14" />
-          <path d="M9 18h6" />
-          <g className="la-ambulance__cross">
-            <path d="M10 10H6" />
-            <path d="M8 8v4" />
-          </g>
-        </g>
+      <defs>
+        <mask id={`${uid}-m`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path stroke="#000" d="M10 10H6M8 8v4" />
+          <circle cx="7" cy="18" r="4.2" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <path className="la-ambulance__fx-panel" mask={`url(#${uid}-m)`} fill="currentColor" stroke="none" d="M2 6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12H2z" />
+      <g className="la-ambulance__cross">
+        <path d="M10 10H6" />
+        <path d="M8 8v4" />
       </g>
-      <circle className="la-ambulance__wheel-f" cx="17" cy="18" r="2" />
-      <circle className="la-ambulance__wheel-r" cx="7" cy="18" r="2" />
+      <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+      <path d="M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14" />
+      <path d="M9 18h6" />
+      <circle cx="17" cy="18" r="2" />
+      <circle cx="7" cy="18" r="2" />
+      <path className="la-ambulance__fx-beacon" fill="currentColor" strokeWidth={1} d="M16.2 6.9V5.7a1.35 1.35 0 0 1 2.7 0v1.2z" />
+      <path className="la-ambulance__fx-rays" strokeWidth={1.8} d="M17.55 2.2v-.6M20.4 3.7l1.5-1.5M21.2 7h1.6M14.9 2.5l-.8-1" />
     </svg>
   )
 }

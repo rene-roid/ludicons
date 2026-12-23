@@ -6,28 +6,26 @@ export interface AlignStartHorizontalIconProps extends Omit<SVGProps<SVGSVGEleme
   animate?: boolean
 }
 
+// Whatever their size, they stay on the line: both boxes duck down to it and shoot back out with their sizes
+// swapped, the long one short and the short one long, then duck again and swap back.
 const css = `
-.la-align-start-horizontal:hover .la-align-start-horizontal__mover, .la-align-start-horizontal.la-on .la-align-start-horizontal__mover { animation: la-align-start-horizontal-drop .75s both; }
-.la-align-start-horizontal:hover .la-align-start-horizontal__edge, .la-align-start-horizontal.la-on .la-align-start-horizontal__edge { animation: la-align-start-horizontal-give .75s ease-out both; }
-.la-align-start-horizontal:hover .la-align-start-horizontal__other, .la-align-start-horizontal.la-on .la-align-start-horizontal__other { animation: la-align-start-horizontal-hop .75s ease-out both; }
-@keyframes la-align-start-horizontal-drop {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: translateY(5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  42%, 100% { transform: none; }
+.la-align-start-horizontal:hover .la-align-start-horizontal__long, .la-align-start-horizontal.la-on .la-align-start-horizontal__long { animation: la-align-start-horizontal-long 1.05s both; }
+.la-align-start-horizontal:hover .la-align-start-horizontal__short, .la-align-start-horizontal.la-on .la-align-start-horizontal__short { animation: la-align-start-horizontal-short 1.05s both; }
+@keyframes la-align-start-horizontal-long {
+  0% { x: 4px; y: 6px; width: 6px; height: 16px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  20% { x: 4px; y: 6px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 54% { x: 4px; y: 6px; width: 6px; height: 9px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  70% { x: 4px; y: 6px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { x: 4px; y: 6px; width: 6px; height: 16px; }
 }
-@keyframes la-align-start-horizontal-give {
-  0% { transform: none; }
-  40% { transform: none; }
-  50% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  74%, 100% { transform: none; }
+@keyframes la-align-start-horizontal-short {
+  0% { x: 14px; y: 6px; width: 6px; height: 9px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  20% { x: 14px; y: 6px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 54% { x: 14px; y: 6px; width: 6px; height: 16px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  70% { x: 14px; y: 6px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { x: 14px; y: 6px; width: 6px; height: 9px; }
 }
-@keyframes la-align-start-horizontal-hop {
-  0% { transform: none; }
-  42% { transform: none; }
-  54% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  74%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-align-start-horizontal .la-align-start-horizontal__mover, .la-align-start-horizontal .la-align-start-horizontal__edge, .la-align-start-horizontal .la-align-start-horizontal__other { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-align-start-horizontal .la-align-start-horizontal__long, .la-align-start-horizontal .la-align-start-horizontal__short { animation: none !important; } }
 `
 
 export function AlignStartHorizontalIcon({ size = 24, animate, className, ...props }: AlignStartHorizontalIconProps) {
@@ -46,9 +44,9 @@ export function AlignStartHorizontalIcon({ size = 24, animate, className, ...pro
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-start-horizontal__other" width="6" height="16" x="4" y="6" rx="2" />
-      <rect className="la-align-start-horizontal__mover" width="6" height="9" x="14" y="6" rx="2" />
-      <path className="la-align-start-horizontal__edge" d="M22 2H2" />
+      <rect className="la-align-start-horizontal__long" width="6" height="16" x="4" y="6" rx="2" />
+      <rect className="la-align-start-horizontal__short" width="6" height="9" x="14" y="6" rx="2" />
+      <path d="M22 2H2" />
     </svg>
   )
 }

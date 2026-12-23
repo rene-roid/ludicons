@@ -6,38 +6,62 @@ export interface ChartNoAxesGanttIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Time scrolls on: the whole schedule runs left past the edge of the plan, lane after lane, and each task comes round again from
-// the right and glides to a stop on its dates.
-// Each lane is a stand-in track whose dash is the task, so a bar shortens as it leaves and grows as it comes in, never sliced.
+// Handed on: a ball runs down the plan like a marble run: it rolls along the first task, drops off its end onto the second,
+// runs along that one onto the third and off the end of the project. Each task gives a little as the ball lands on it.
 const css = `
-.la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-a, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-b, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-c { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__real, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__real { animation: la-chart-no-axes-gantt-off 1.1s both; }
-.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__fx-a, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__fx-a { animation: la-chart-no-axes-gantt-scroll-a 1.1s both, la-chart-no-axes-gantt-on 1.1s both; }
-.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__fx-b, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__fx-b { animation: la-chart-no-axes-gantt-scroll-b 1.1s both, la-chart-no-axes-gantt-on 1.1s both; }
-.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__fx-c, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__fx-c { animation: la-chart-no-axes-gantt-scroll-c 1.1s both, la-chart-no-axes-gantt-on 1.1s both; }
-@keyframes la-chart-no-axes-gantt-off {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  98.5%, 100% { opacity: 1; }
+.la-chart-no-axes-gantt { overflow: visible; }
+.la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-ball { opacity: 0; }
+.la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-ball { transform-box: view-box; transform-origin: 0 0; }
+.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__x, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__x { animation: la-chart-no-axes-gantt-along 1.3s both; }
+.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__y, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__y { animation: la-chart-no-axes-gantt-down 1.3s both; }
+.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__fx-ball, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__fx-ball { animation: la-chart-no-axes-gantt-ball-on 1.3s both, la-chart-no-axes-gantt-grow 1.3s both; }
+.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__one, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__one { animation: la-chart-no-axes-gantt-give-1 1.3s both; }
+.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__two, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__two { animation: la-chart-no-axes-gantt-give-2 1.3s both; }
+.la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__three, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__three { animation: la-chart-no-axes-gantt-give-3 1.3s both; }
+@keyframes la-chart-no-axes-gantt-along {
+  0%, 5% { transform: translate(17px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  24% { transform: translate(3.4px, 0px); animation-timing-function: linear; }
+  34% { transform: translate(2.6px, 0px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54% { transform: translate(16.4px, 0px); animation-timing-function: linear; }
+  57% { transform: translate(17.4px, 0px); animation-timing-function: linear; }
+  63% { transform: translate(17.8px, 0px); animation-timing-function: linear; }
+  72% { transform: translate(22.2px, 0px); animation-timing-function: linear; }
+  92% { transform: translate(25px, 0px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-chart-no-axes-gantt-on {
+@keyframes la-chart-no-axes-gantt-down {
+  0%, 24% { transform: translate(0px, 2.1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34%, 54% { transform: translate(0px, 9.1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  63%, 72% { transform: translate(0px, 16.1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  92% { transform: translate(0px, 29px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-chart-no-axes-gantt-ball-on {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  1.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  98.5%, 100% { opacity: 0; }
+  1% { opacity: 1; animation-timing-function: steps(1, end); }
+  92% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@keyframes la-chart-no-axes-gantt-scroll-a {
-  0% { stroke-dasharray: 12 11; stroke-dashoffset: -4; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  88%, 100% { stroke-dasharray: 12 11; stroke-dashoffset: 19; }
+@keyframes la-chart-no-axes-gantt-grow {
+  0%, 1% { transform: scale(.3); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  8%, 100% { transform: none; }
 }
-@keyframes la-chart-no-axes-gantt-scroll-b {
-  0%, 5% { stroke-dasharray: 10 13; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  93%, 100% { stroke-dasharray: 10 13; stroke-dashoffset: 21; }
+@keyframes la-chart-no-axes-gantt-give-1 {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  6% { transform: translate(0px, 0.8px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  20%, 100% { transform: none; }
 }
-@keyframes la-chart-no-axes-gantt-scroll-c {
-  0%, 10% { stroke-dasharray: 8 15; stroke-dashoffset: -10; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  98%, 100% { stroke-dasharray: 8 15; stroke-dashoffset: 13; }
+@keyframes la-chart-no-axes-gantt-give-2 {
+  0%, 33% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  37% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chart-no-axes-gantt .la-chart-no-axes-gantt__real, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-a, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-b, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-c { animation: none !important; } }
+@keyframes la-chart-no-axes-gantt-give-3 {
+  0%, 62% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  66% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  82%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chart-no-axes-gantt .la-chart-no-axes-gantt__x, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__y, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__fx-ball, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__one, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__two, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__three { animation: none !important; } }
 `
 
 export function ChartNoAxesGanttIcon({ size = 24, animate, className, ...props }: ChartNoAxesGanttIconProps) {
@@ -56,14 +80,12 @@ export function ChartNoAxesGanttIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <g className="la-chart-no-axes-gantt__real">
-      <path d="M6 5h12" />
-      <path d="M4 12h10" />
-      <path d="M12 19h8" />
+      <path className="la-chart-no-axes-gantt__one" d="M6 5h12" />
+      <path className="la-chart-no-axes-gantt__two" d="M4 12h10" />
+      <path className="la-chart-no-axes-gantt__three" d="M12 19h8" />
+      <g className="la-chart-no-axes-gantt__x">
+        <g className="la-chart-no-axes-gantt__y"><circle className="la-chart-no-axes-gantt__fx-ball" r="2.1" fill="currentColor" stroke="none" /></g>
       </g>
-      <path className="la-chart-no-axes-gantt__fx-a" d="M2 5h20" />
-      <path className="la-chart-no-axes-gantt__fx-b" d="M2 12h20" />
-      <path className="la-chart-no-axes-gantt__fx-c" d="M2 19h20" />
     </svg>
   )
 }

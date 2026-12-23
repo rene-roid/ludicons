@@ -6,9 +6,8 @@ export interface AudioWaveformIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// A word travels down the line: a ripple runs through the wave from left to right. Each hump in turn
-// ducks almost flat, then springs back out past its height (the small outer humps leap, the tall middle
-// ones have no headroom and just kick) and eases back, so the pulse visibly travels.
+// Silence, then "hel-lo": the wave falls quiet, almost to a flat ripple, and then somebody speaks. The voice swells it from
+// left to right hump by hump, drops back for the breath between the two syllables, and swells it out again to rest.
 // The single Lucide path is swapped for __fx stand-ins (its arcs and the straight runs between them)
 // for the length of the play. Each hump's height lives in a registered custom property, and every arc
 // and every run computes its transform from the same properties, so the joints can never come apart.
@@ -27,36 +26,48 @@ const css = `
 .la-audio-waveform .la-audio-waveform__fx-v4 { transform-box: view-box; transform-origin: 16px 4px; transform: translateY(calc((-8 * (var(--la-audio-waveform-m3) - 1)) * 1px)) scaleY(calc(1 + ((5 * (var(--la-audio-waveform-m4) - 1)) - (-8 * (var(--la-audio-waveform-m3) - 1))) / 13)); }
 .la-audio-waveform .la-audio-waveform__fx-b2 { transform: translateY(calc(5 * (var(--la-audio-waveform-m4) - 1) * 1px)); }
 .la-audio-waveform .la-audio-waveform__fx-v5 { transform-box: view-box; transform-origin: 20px 17px; transform: translateY(calc((5 * (var(--la-audio-waveform-m4) - 1)) * 1px)) scaleY(calc(1 + (0 - (5 * (var(--la-audio-waveform-m4) - 1))) / -4)); }
-.la-audio-waveform:hover, .la-audio-waveform.la-on { animation: la-audio-waveform-h1 1.05s both, la-audio-waveform-h2 1.05s both, la-audio-waveform-h3 1.05s both, la-audio-waveform-h4 1.05s both; }
-.la-audio-waveform:hover .la-audio-waveform__wave, .la-audio-waveform.la-on .la-audio-waveform__wave { animation: la-audio-waveform-hide 1.05s both; }
-.la-audio-waveform:hover .la-audio-waveform__fx-piece, .la-audio-waveform.la-on .la-audio-waveform__fx-piece { animation: la-audio-waveform-show 1.05s both; }
+.la-audio-waveform:hover, .la-audio-waveform.la-on { animation: la-audio-waveform-h1 1.3s both, la-audio-waveform-h2 1.3s both, la-audio-waveform-h3 1.3s both, la-audio-waveform-h4 1.3s both; }
+.la-audio-waveform:hover .la-audio-waveform__wave, .la-audio-waveform.la-on .la-audio-waveform__wave { animation: la-audio-waveform-hide 1.3s both; }
+.la-audio-waveform:hover .la-audio-waveform__fx-piece, .la-audio-waveform.la-on .la-audio-waveform__fx-piece { animation: la-audio-waveform-show 1.3s both; }
 @keyframes la-audio-waveform-h1 {
-  0% { --la-audio-waveform-m1: 1; animation-timing-function: ease-in-out; }
-  4% { --la-audio-waveform-m1: 1; animation-timing-function: ease-in-out; }
-  14% { --la-audio-waveform-m1: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { --la-audio-waveform-m1: 1.6; animation-timing-function: ease-out; }
-  50%, 100% { --la-audio-waveform-m1: 1; }
+  0% { --la-audio-waveform-m1: 1; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  13% { --la-audio-waveform-m1: 0.12; animation-timing-function: linear; }
+  22% { --la-audio-waveform-m1: 0.12; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  33% { --la-audio-waveform-m1: 1.6; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  47% { --la-audio-waveform-m1: 0.3; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  59% { --la-audio-waveform-m1: 1.6; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  74% { --la-audio-waveform-m1: 1; animation-timing-function: linear; }
+  100% { --la-audio-waveform-m1: 1; }
 }
 @keyframes la-audio-waveform-h2 {
-  0% { --la-audio-waveform-m2: 1; animation-timing-function: ease-in-out; }
-  16% { --la-audio-waveform-m2: 1; animation-timing-function: ease-in-out; }
-  26% { --la-audio-waveform-m2: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { --la-audio-waveform-m2: 1.05; animation-timing-function: ease-out; }
-  62%, 100% { --la-audio-waveform-m2: 1; }
+  0% { --la-audio-waveform-m2: 1; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  13% { --la-audio-waveform-m2: 0.12; animation-timing-function: linear; }
+  27% { --la-audio-waveform-m2: 0.12; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  38% { --la-audio-waveform-m2: 1.05; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  52% { --la-audio-waveform-m2: 0.3; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  64% { --la-audio-waveform-m2: 1.05; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  79% { --la-audio-waveform-m2: 1; animation-timing-function: linear; }
+  100% { --la-audio-waveform-m2: 1; }
 }
 @keyframes la-audio-waveform-h3 {
-  0% { --la-audio-waveform-m3: 1; animation-timing-function: ease-in-out; }
-  28% { --la-audio-waveform-m3: 1; animation-timing-function: ease-in-out; }
-  38% { --la-audio-waveform-m3: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52% { --la-audio-waveform-m3: 1.05; animation-timing-function: ease-out; }
-  74%, 100% { --la-audio-waveform-m3: 1; }
+  0% { --la-audio-waveform-m3: 1; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  13% { --la-audio-waveform-m3: 0.12; animation-timing-function: linear; }
+  32% { --la-audio-waveform-m3: 0.12; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  43% { --la-audio-waveform-m3: 1.05; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  57% { --la-audio-waveform-m3: 0.3; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  69% { --la-audio-waveform-m3: 1.05; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  84% { --la-audio-waveform-m3: 1; animation-timing-function: linear; }
+  100% { --la-audio-waveform-m3: 1; }
 }
 @keyframes la-audio-waveform-h4 {
-  0% { --la-audio-waveform-m4: 1; animation-timing-function: ease-in-out; }
-  40% { --la-audio-waveform-m4: 1; animation-timing-function: ease-in-out; }
-  50% { --la-audio-waveform-m4: 0.15; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { --la-audio-waveform-m4: 1.6; animation-timing-function: ease-out; }
-  86%, 100% { --la-audio-waveform-m4: 1; }
+  0% { --la-audio-waveform-m4: 1; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  13% { --la-audio-waveform-m4: 0.12; animation-timing-function: linear; }
+  37% { --la-audio-waveform-m4: 0.12; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  48% { --la-audio-waveform-m4: 1.6; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  62% { --la-audio-waveform-m4: 0.3; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  74% { --la-audio-waveform-m4: 1.6; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  89% { --la-audio-waveform-m4: 1; animation-timing-function: linear; }
+  100% { --la-audio-waveform-m4: 1; }
 }
 @keyframes la-audio-waveform-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }

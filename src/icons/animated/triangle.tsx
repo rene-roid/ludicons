@@ -6,24 +6,47 @@ export interface TriangleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Tipped: the triangle is heaved up onto its right corner, hangs there at the point of balance with its peak right above
-// the corner, then falls back flat on its base with a rigid 1px thud.
+// The all-seeing eye: an eye opens in the triangle, looks one way, then the other, blinks at you and closes again.
 const css = `
-.la-triangle .la-triangle__body { transform-box: view-box; transform-origin: 20px 19px; }
-.la-triangle:hover .la-triangle__ground, .la-triangle.la-on .la-triangle__ground { animation: la-triangle-thud 1.05s both; }
-.la-triangle:hover .la-triangle__body, .la-triangle.la-on .la-triangle__body { animation: la-triangle-tip 1.05s both; }
-@keyframes la-triangle-tip {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  38% { transform: rotate(26deg); animation-timing-function: ease-in-out; }
-  52% { transform: rotate(28deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70%, 100% { transform: none; }
+.la-triangle .la-triangle__fx-lids, .la-triangle .la-triangle__fx-pupil { opacity: 0; }
+.la-triangle .la-triangle__lids { transform-box: view-box; transform-origin: 12px 14.3px; }
+.la-triangle:hover .la-triangle__lids, .la-triangle.la-on .la-triangle__lids { animation: la-triangle-open 1.3s both; }
+.la-triangle:hover .la-triangle__fx-lids, .la-triangle.la-on .la-triangle__fx-lids { animation: la-triangle-seen 1.3s both, la-triangle-line 1.3s both; }
+.la-triangle:hover .la-triangle__pupil, .la-triangle.la-on .la-triangle__pupil { animation: la-triangle-look 1.3s both; }
+.la-triangle:hover .la-triangle__fx-pupil, .la-triangle.la-on .la-triangle__fx-pupil { animation: la-triangle-pupil-on 1.3s both; }
+@keyframes la-triangle-open {
+  0%, 4% { transform: scaleY(.05); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  15%, 66% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  69% { transform: scaleY(.08); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  75%, 82% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  92% { transform: scaleY(.05); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-triangle-thud {
-  0%, 69.9% { transform: none; animation-timing-function: steps(1, end); }
-  70%, 76% { transform: translateY(1px); animation-timing-function: ease-out; }
-  90%, 100% { transform: none; }
+@keyframes la-triangle-seen {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  3% { opacity: 1; animation-timing-function: steps(1, end); }
+  92% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-triangle .la-triangle__ground, .la-triangle .la-triangle__body { animation: none !important; } }
+@keyframes la-triangle-line {
+  0% { stroke-width: 1.7; }
+  100% { stroke-width: 1.7; }
+}
+@keyframes la-triangle-look {
+  0%, 17% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  25%, 36% { transform: translate(-1.9px, 0px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  45%, 55% { transform: translate(1.9px, 0px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  62%, 100% { transform: none; }
+}
+@keyframes la-triangle-pupil-on {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6% { opacity: 1; animation-timing-function: steps(1, end); }
+  68% { opacity: 0; animation-timing-function: steps(1, end); }
+  70% { opacity: 1; animation-timing-function: steps(1, end); }
+  89% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-triangle .la-triangle__lids, .la-triangle .la-triangle__fx-lids, .la-triangle .la-triangle__pupil, .la-triangle .la-triangle__fx-pupil { animation: none !important; } }
 `
 
 export function TriangleIcon({ size = 24, animate, className, ...props }: TriangleIconProps) {
@@ -42,9 +65,9 @@ export function TriangleIcon({ size = 24, animate, className, ...props }: Triang
       {...props}
     >
       <style>{css}</style>
-      <g className="la-triangle__ground">
-        <path className="la-triangle__body" d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-      </g>
+      <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+      <g className="la-triangle__lids"><path className="la-triangle__fx-lids" d="M7.7 14.4Q12 7.4 16.3 14.4Q12 21.4 7.7 14.4Z" /></g>
+      <g className="la-triangle__pupil"><circle className="la-triangle__fx-pupil" cx="12" cy="14.4" r="1.5" fill="currentColor" stroke="none" /></g>
     </svg>
   )
 }

@@ -47,7 +47,7 @@ export function Tally1Icon({ size = 24, animate, className, ...props }: Tally1Ic
     >
       <style>{css}</style>
       <path className="la-tally-1__mark-1" pathLength={1} d="M4 4v16" />
-      <path className="la-tally-1__fx-pencil" fill="currentColor" strokeWidth={1} d="M0.14 -0.14 L2.9 -0.92 L0.92 -2.9 Z M4.24 -2.12 L7.42 -5.3 L5.3 -7.42 L2.12 -4.24 Z" />
+      <path className="la-tally-1__fx-pencil" fill="currentColor" strokeWidth={1} d="M0.06 -0.08 L2.96 -1.43 L0.89 -3.17 Z M1.99 -4.47 L4.06 -2.73 L6.18 -5.26 L4.11 -7.00 Z M5.20 -8.30 L7.27 -6.56 L7.53 -7.26 L5.84 -8.67 Z" />
     </svg>
   )
 }

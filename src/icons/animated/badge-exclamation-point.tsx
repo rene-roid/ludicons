@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface BadgeExclamationPointIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,72 @@ export interface BadgeExclamationPointIconProps extends Omit<SVGProps<SVGSVGElem
   animate?: boolean
 }
 
-// A seal stamped into wax: the badge is lifted toward you with a little twist, slammed down flat,
-// impact lines burst from the corners, and it eases back up to its size.
-// The slam sets the exclamation mark off like an alarm: it rattles side to side on its dot, hard at first,
-// then stops.
+// A warning beacon: the whole badge flashes solid with the exclamation mark cut out of it, twice short and once long,
+// the mark standing up bigger and light rays shooting off the corners with every flash, then it opens up again from the middle.
 const css = `
-.la-badge-exclamation-point .la-badge-exclamation-point__seal { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-exclamation-point .la-badge-exclamation-point__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-exclamation-point .la-badge-exclamation-point__fx-ink { opacity: 0; }
 .la-badge-exclamation-point .la-badge-exclamation-point__fx-tick { opacity: 0; }
-.la-badge-exclamation-point:hover .la-badge-exclamation-point__seal, .la-badge-exclamation-point.la-on .la-badge-exclamation-point__seal { animation: la-badge-exclamation-point-seal 1.1s both; }
-.la-badge-exclamation-point:hover .la-badge-exclamation-point__fx-tick, .la-badge-exclamation-point.la-on .la-badge-exclamation-point__fx-tick { animation: la-badge-exclamation-point-tick 1.1s ease-out both; }
-.la-badge-exclamation-point .la-badge-exclamation-point__alarm { transform-box: view-box; transform-origin: 12px 16px; }
-.la-badge-exclamation-point:hover .la-badge-exclamation-point__alarm, .la-badge-exclamation-point.la-on .la-badge-exclamation-point__alarm { animation: la-badge-exclamation-point-alarm 1.1s both; }
-@keyframes la-badge-exclamation-point-seal {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.18% { transform: scale(1.07) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25.45% { transform: scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.82%, 100% { transform: none; }
+.la-badge-exclamation-point .la-badge-exclamation-point__fx-mark { opacity: 0; }
+.la-badge-exclamation-point .la-badge-exclamation-point__fx-mark { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-exclamation-point:hover .la-badge-exclamation-point__hole, .la-badge-exclamation-point.la-on .la-badge-exclamation-point__hole { animation: la-badge-exclamation-point-hole 1.3s both; }
+.la-badge-exclamation-point:hover .la-badge-exclamation-point__fx-ink, .la-badge-exclamation-point.la-on .la-badge-exclamation-point__fx-ink { animation: la-badge-exclamation-point-ink 1.3s both; }
+.la-badge-exclamation-point:hover .la-badge-exclamation-point__fx-mark, .la-badge-exclamation-point.la-on .la-badge-exclamation-point__fx-mark { animation: la-badge-exclamation-point-mark 1.3s both; }
+.la-badge-exclamation-point:hover .la-badge-exclamation-point__fx-tick, .la-badge-exclamation-point.la-on .la-badge-exclamation-point__fx-tick { animation: la-badge-exclamation-point-tick 1.3s both; }
+@keyframes la-badge-exclamation-point-hole {
+  0% { transform: scale(1); animation-timing-function: steps(1, end); }
+  5% { transform: scale(0); animation-timing-function: steps(1, end); }
+  16% { transform: scale(1); animation-timing-function: steps(1, end); }
+  28% { transform: scale(0); animation-timing-function: steps(1, end); }
+  39% { transform: scale(1); animation-timing-function: steps(1, end); }
+  51% { transform: scale(0); animation-timing-function: steps(1, end); }
+  81% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .3, .7, 1); }
+  93% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+@keyframes la-badge-exclamation-point-ink {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.1% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes la-badge-exclamation-point-mark {
+  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: scale(1.35); animation-timing-function: linear; }
+  16% { opacity: 1; transform: scale(1.35); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.1% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  28% { opacity: 1; transform: scale(1.35); animation-timing-function: linear; }
+  39% { opacity: 1; transform: scale(1.35); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  39.1% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  51% { opacity: 1; transform: scale(1.35); animation-timing-function: linear; }
+  66% { opacity: 1; transform: scale(1.35); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  81.1% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 1; transform: none; }
 }
 @keyframes la-badge-exclamation-point-tick {
-  0%, 24.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  26.36% { opacity: 1; }
-  34.55% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  47.27%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
+  17.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  28% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
+  40.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  51% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  65% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  69% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
+  69.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; }
 }
-@keyframes la-badge-exclamation-point-alarm {
-  0%, 27.27% { transform: none; animation-timing-function: ease-out; }
-  32.73% { transform: rotate(-16deg); animation-timing-function: ease-in-out; }
-  39.09% { transform: rotate(15deg); animation-timing-function: ease-in-out; }
-  45.45% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
-  51.82% { transform: rotate(11deg); animation-timing-function: ease-in-out; }
-  58.18% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  64.55% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76.36%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-badge-exclamation-point .la-badge-exclamation-point__seal, .la-badge-exclamation-point .la-badge-exclamation-point__fx-tick, .la-badge-exclamation-point .la-badge-exclamation-point__alarm { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-exclamation-point .la-badge-exclamation-point__hole, .la-badge-exclamation-point .la-badge-exclamation-point__fx-ink, .la-badge-exclamation-point .la-badge-exclamation-point__fx-mark, .la-badge-exclamation-point .la-badge-exclamation-point__fx-tick { animation: none !important; } }
 `
 
 export function BadgeExclamationPointIcon({ size = 24, animate, className, ...props }: BadgeExclamationPointIconProps) {
+  const id = `la-badge-exclamation-point-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,17 +87,30 @@ export function BadgeExclamationPointIcon({ size = 24, animate, className, ...pr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-badge-exclamation-point__seal">
-        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-        <g className="la-badge-exclamation-point__alarm">
-          <line x1="12" x2="12" y1="8" y2="12" />
-          <line x1="12" x2="12.01" y1="16" y2="16" />
-        </g>
+      <defs>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-badge-exclamation-point__fx-mark" d="M12 8v4M12 16h.01" />
+            <path className="la-badge-exclamation-point__hole" fill="#000" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path className="la-badge-exclamation-point__hole" fill="#fff" stroke="#fff" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+        </mask>
+      </defs>
+      <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+      <g mask={`url(#${id}-bare)`}>
+        <line x1="12" x2="12" y1="8" y2="12" />
+        <line x1="12" x2="12.01" y1="16" y2="16" />
       </g>
-      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} strokeWidth={1.5} d="M20.9 3.1l1.4-1.4" />
-      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} strokeWidth={1.5} d="M3.1 3.1 1.7 1.7" />
-      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} strokeWidth={1.5} d="M20.9 20.9l1.4 1.4" />
-      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} strokeWidth={1.5} d="M3.1 20.9l-1.4 1.4" />
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-badge-exclamation-point__fx-ink" fill="currentColor" stroke="none" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+      </g>
+      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} d="M20.7 3.3l1.7-1.7" />
+      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} d="M3.3 3.3 1.6 1.6" />
+      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} d="M20.7 20.7l1.7 1.7" />
+      <path className="la-badge-exclamation-point__fx-tick" pathLength={1} d="M3.3 20.7l-1.7 1.7" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface BackpackIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,55 +6,53 @@ export interface BackpackIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Grabbed by the loop: the heavy pack sags and stretches as it is hoisted, dangles and swings from its
-// top loop with the front pocket sloshing a beat behind, then it is set down with a thump that squashes
-// it and kicks up two puffs of dust.
+// A stowaway: the whole front of the pack is unzipped from the top down, and in the dark inside two big eyes open, look one
+// way, look the other and blink twice before the pack is zipped up again.
 const css = `
-.la-backpack .la-backpack__thump { transform-box: view-box; transform-origin: 12px 22px; }
-.la-backpack .la-backpack__swing { transform-box: view-box; transform-origin: 12px 2px; }
-.la-backpack .la-backpack__pocket { transform-box: view-box; transform-origin: 12px 22px; }
-.la-backpack .la-backpack__fx-dust-l, .la-backpack .la-backpack__fx-dust-r { opacity: 0; }
-.la-backpack:hover .la-backpack__thump, .la-backpack.la-on .la-backpack__thump { animation: la-backpack-thump 1.15s both; }
-.la-backpack:hover .la-backpack__swing, .la-backpack.la-on .la-backpack__swing { animation: la-backpack-swing 1.15s both; }
-.la-backpack:hover .la-backpack__pocket, .la-backpack.la-on .la-backpack__pocket { animation: la-backpack-slosh 1.15s both; }
-.la-backpack:hover .la-backpack__fx-dust-l, .la-backpack.la-on .la-backpack__fx-dust-l { animation: la-backpack-dust-l 1.15s ease-out both; }
-.la-backpack:hover .la-backpack__fx-dust-r, .la-backpack.la-on .la-backpack__fx-dust-r { animation: la-backpack-dust-r 1.15s ease-out both; }
-@keyframes la-backpack-swing {
-  0% { transform: none; animation-timing-function: ease-in; }
-  13% { transform: scaleY(1.04); animation-timing-function: ease-in-out; }
-  26% { transform: rotate(-7deg) scaleY(1.02); animation-timing-function: ease-in-out; }
-  41% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
-  55% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  70%, 100% { transform: none; }
+.la-backpack .la-backpack__fx-dark, .la-backpack .la-backpack__fx-lids { opacity: 0; }
+.la-backpack .la-backpack__fx-lids { transform-box: view-box; transform-origin: 12px 14px; }
+.la-backpack:hover .la-backpack__fx-dark, .la-backpack.la-on .la-backpack__fx-dark { animation: la-backpack-dark 1.5s both; }
+.la-backpack:hover .la-backpack__eyes, .la-backpack.la-on .la-backpack__eyes { animation: la-backpack-eyes 1.5s both; }
+.la-backpack:hover .la-backpack__fx-lids, .la-backpack.la-on .la-backpack__fx-lids { animation: la-backpack-lids 1.5s both; }
+.la-backpack:hover .la-backpack__front, .la-backpack.la-on .la-backpack__front { animation: la-backpack-front 1.5s both; }
+@keyframes la-backpack-dark {
+  0% { opacity: 1; transform: translateY(-17px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  18% { opacity: 1; transform: translateY(0px); animation-timing-function: linear; }
+  80% { opacity: 1; transform: translateY(0px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  94% { opacity: 1; transform: translateY(-17px); }
+  100% { opacity: 1; transform: translateY(-17px); }
 }
-@keyframes la-backpack-slosh {
-  0%, 16% { transform: none; animation-timing-function: ease-in-out; }
-  30% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  45% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  59% { transform: rotate(3deg); animation-timing-function: ease-in-out; }
-  74%, 100% { transform: none; }
+@keyframes la-backpack-eyes {
+  0% { transform: none; animation-timing-function: linear; }
+  32% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+  38% { transform: translateX(-1.8px); animation-timing-function: linear; }
+  47% { transform: translateX(-1.8px); animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+  54% { transform: translateX(1.8px); animation-timing-function: linear; }
+  62% { transform: translateX(1.8px); animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+  67% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-backpack-thump {
-  0%, 74% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79% { transform: scale(1.05, .93); animation-timing-function: ease-out; }
-  93%, 100% { transform: none; }
+@keyframes la-backpack-lids {
+  0% { opacity: 0; transform: scaleY(.15); animation-timing-function: steps(1, end); }
+  21% { opacity: 1; transform: scaleY(0.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28% { opacity: 1; transform: scaleY(1); animation-timing-function: steps(1, end); }
+  68% { opacity: 1; transform: scaleY(0.18); animation-timing-function: steps(1, end); }
+  72% { opacity: 1; transform: scaleY(1); animation-timing-function: steps(1, end); }
+  76% { opacity: 1; transform: scaleY(0.18); animation-timing-function: steps(1, end); }
+  80% { opacity: 0; transform: none; }
+  100% { opacity: 0; transform: none; }
 }
-@keyframes la-backpack-dust-l {
-  0%, 77% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+@keyframes la-backpack-front {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  18% { opacity: 0; animation-timing-function: steps(1, end); }
   80% { opacity: 1; }
-  88% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; transform: translate(-.8px, -.6px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  100% { opacity: 1; }
 }
-@keyframes la-backpack-dust-r {
-  0%, 77% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  80% { opacity: 1; }
-  88% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; transform: translate(.8px, -.6px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
-}
-@media (prefers-reduced-motion: reduce) { .la-backpack .la-backpack__thump, .la-backpack .la-backpack__swing, .la-backpack .la-backpack__pocket, .la-backpack .la-backpack__fx-dust-l, .la-backpack .la-backpack__fx-dust-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-backpack .la-backpack__fx-dark, .la-backpack .la-backpack__eyes, .la-backpack .la-backpack__fx-lids, .la-backpack .la-backpack__front { animation: none !important; } }
 `
 
 export function BackpackIcon({ size = 24, animate, className, ...props }: BackpackIconProps) {
+  const id = `la-backpack-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -70,19 +68,26 @@ export function BackpackIcon({ size = 24, animate, className, ...props }: Backpa
       {...props}
     >
       <style>{css}</style>
-      <g className="la-backpack__thump">
-        <g className="la-backpack__swing">
-          <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
-          <path d="M8 10h8" />
-          <g className="la-backpack__pocket">
-            <path d="M8 18h8" />
-            <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />
+      <defs>
+        <mask id={`${id}-dark`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+          <g className="la-backpack__eyes">
+            <g className="la-backpack__fx-lids" fill="#000" stroke="none">
+              <ellipse cx="9.2" cy="14" rx="1.8" ry="2.3" />
+              <ellipse cx="14.8" cy="14" rx="1.8" ry="2.3" />
+            </g>
           </g>
-          <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
-        </g>
+        </mask>
+      </defs>
+      <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      <path className="la-backpack__front" d="M8 10h8" />
+      <path className="la-backpack__front" d="M8 18h8" />
+      <path className="la-backpack__front" d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />
+      <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
+      {/* the dark inside of the pack, with two eyes in it */}
+      <g mask={`url(#${id}-dark)`}>
+        <path className="la-backpack__fx-dark" fill="currentColor" stroke="none" d="M4 5h16v18H4z" />
       </g>
-      <path className="la-backpack__fx-dust-l" pathLength={1} strokeWidth={1.5} d="M1.8 21c-.6-.3-.9-.8-.9-1.4" />
-      <path className="la-backpack__fx-dust-r" pathLength={1} strokeWidth={1.5} d="M22.2 21c.6-.3.9-.8.9-1.4" />
     </svg>
   )
 }

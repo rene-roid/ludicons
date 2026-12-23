@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface AlignVerticalDistributeCenterIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,56 +6,37 @@ export interface AlignVerticalDistributeCenterIconProps extends Omit<SVGProps<SV
   animate?: boolean
 }
 
+// Spacing by the lines: each box folds away into its own line, the two bare lines bunch up together, spread out
+// again to their proper distance, and only then do the boxes unfold around the middle of them.
 const css = `
-.la-align-vertical-distribute-center__sa-l, .la-align-vertical-distribute-center__sb-l { transform-box: fill-box; transform-origin: 0% 50%; }
-.la-align-vertical-distribute-center__sa-r, .la-align-vertical-distribute-center__sb-r { transform-box: fill-box; transform-origin: 100% 50%; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__a, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__a { animation: la-align-vertical-distribute-center-move-a .85s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__b, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__b { animation: la-align-vertical-distribute-center-move-b .85s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sa-l, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sa-l { animation: la-align-vertical-distribute-center-sa-l .85s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sa-r, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sa-r { animation: la-align-vertical-distribute-center-sa-r .85s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sb-l, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sb-l { animation: la-align-vertical-distribute-center-sb-l .85s ease-in-out both; }
-.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__sb-r, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__sb-r { animation: la-align-vertical-distribute-center-sb-r .85s ease-in-out both; }
-@keyframes la-align-vertical-distribute-center-move-a {
-  0% { transform: none; }
-  12% { transform: translateX(-1.5px); }
-  30% { transform: translateX(1.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  68%, 100% { transform: none; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__col-a, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__col-a { animation: la-align-vertical-distribute-center-col-a 1.1s both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__box-a, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__box-a { animation: la-align-vertical-distribute-center-box-a 1.1s both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__col-b, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__col-b { animation: la-align-vertical-distribute-center-col-b 1.1s both; }
+.la-align-vertical-distribute-center:hover .la-align-vertical-distribute-center__box-b, .la-align-vertical-distribute-center.la-on .la-align-vertical-distribute-center__box-b { animation: la-align-vertical-distribute-center-box-b 1.1s both; }
+@keyframes la-align-vertical-distribute-center-col-a {
+  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  38%, 48% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-align-vertical-distribute-center-move-b {
-  0% { transform: none; }
-  12% { transform: translateX(2px); }
-  30% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  68%, 100% { transform: none; }
+@keyframes la-align-vertical-distribute-center-box-a {
+  0% { x: 5px; y: 14px; width: 14px; height: 6px; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  22%, 62% { x: 5px; y: 17px; width: 14px; height: 0.01px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { x: 5px; y: 14px; width: 14px; height: 6px; }
 }
-@keyframes la-align-vertical-distribute-center-sa-l {
-  0% { transform: scaleX(1); }
-  12% { transform: scaleX(0.5); }
-  30% { transform: scaleX(1.5); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  68%, 100% { transform: scaleX(1); }
+@keyframes la-align-vertical-distribute-center-col-b {
+  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  38%, 48% { transform: translateY(3px); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-align-vertical-distribute-center-sa-r {
-  0% { transform: scaleX(1); }
-  12% { transform: scaleX(1.5); }
-  30% { transform: scaleX(0.5); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  68%, 100% { transform: scaleX(1); }
+@keyframes la-align-vertical-distribute-center-box-b {
+  0% { x: 7px; y: 4px; width: 10px; height: 6px; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  22%, 62% { x: 7px; y: 7px; width: 10px; height: 0.01px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { x: 7px; y: 4px; width: 10px; height: 6px; }
 }
-@keyframes la-align-vertical-distribute-center-sb-l {
-  0% { transform: scaleX(1); }
-  12% { transform: scaleX(1.4); }
-  30% { transform: scaleX(0.6); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  68%, 100% { transform: scaleX(1); }
-}
-@keyframes la-align-vertical-distribute-center-sb-r {
-  0% { transform: scaleX(1); }
-  12% { transform: scaleX(0.6); }
-  30% { transform: scaleX(1.4); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  68%, 100% { transform: scaleX(1); }
-}
-@media (prefers-reduced-motion: reduce) { .la-align-vertical-distribute-center .la-align-vertical-distribute-center__a, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__b, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sa-l, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sa-r, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sb-l, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__sb-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-align-vertical-distribute-center .la-align-vertical-distribute-center__col-a, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__box-a, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__col-b, .la-align-vertical-distribute-center .la-align-vertical-distribute-center__box-b { animation: none !important; } }
 `
 
 export function AlignVerticalDistributeCenterIcon({ size = 24, animate, className, ...props }: AlignVerticalDistributeCenterIconProps) {
-  const maskId = `la-align-vertical-distribute-center-boxes-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,22 +52,16 @@ export function AlignVerticalDistributeCenterIcon({ size = 24, animate, classNam
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        {/* the boxes are opaque: a stretched spring's round end must not show inside its box */}
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" />
-          <rect className="la-align-vertical-distribute-center__a" x="6" y="15" width="12" height="4" rx="1" fill="#000" stroke="none" />
-          <rect className="la-align-vertical-distribute-center__b" x="8" y="5" width="8" height="4" rx="1" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <g mask={`url(#${maskId})`}>
-        <path className="la-align-vertical-distribute-center__sa-r" d="M22 17h-3" />
-        <path className="la-align-vertical-distribute-center__sb-r" d="M22 7h-5" />
-        <path className="la-align-vertical-distribute-center__sa-l" d="M5 17H2" />
-        <path className="la-align-vertical-distribute-center__sb-l" d="M7 7H2" />
+      <g className="la-align-vertical-distribute-center__col-a">
+        <rect className="la-align-vertical-distribute-center__box-a" width="14" height="6" x="5" y="14" rx="2" />
+        <path d="M22 17h-3" />
+        <path d="M5 17H2" />
       </g>
-      <rect className="la-align-vertical-distribute-center__a" x="5" y="14" width="14" height="6" rx="2" />
-      <rect className="la-align-vertical-distribute-center__b" x="7" y="4" width="10" height="6" rx="2" />
+      <g className="la-align-vertical-distribute-center__col-b">
+        <rect className="la-align-vertical-distribute-center__box-b" width="10" height="6" x="7" y="4" rx="2" />
+        <path d="M22 7h-5" />
+        <path d="M7 7H2" />
+      </g>
     </svg>
   )
 }

@@ -6,24 +6,26 @@ export interface AlignEndHorizontalIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
+// Whatever their size, they stay on the line: both boxes duck down to it and shoot back out with their sizes
+// swapped, the long one short and the short one long, then duck again and swap back.
 const css = `
-.la-align-end-horizontal:hover .la-align-end-horizontal__mover, .la-align-end-horizontal.la-on .la-align-end-horizontal__mover { animation: la-align-end-horizontal-drop .75s both; }
-.la-align-end-horizontal:hover .la-align-end-horizontal__edge, .la-align-end-horizontal.la-on .la-align-end-horizontal__edge { animation: la-align-end-horizontal-give .75s ease-out both; }
-.la-align-end-horizontal:hover .la-align-end-horizontal__other, .la-align-end-horizontal.la-on .la-align-end-horizontal__other { animation: la-align-end-horizontal-hop .75s ease-out both; }
-@keyframes la-align-end-horizontal-drop {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  42%, 100% { transform: none; }
+.la-align-end-horizontal:hover .la-align-end-horizontal__long, .la-align-end-horizontal.la-on .la-align-end-horizontal__long { animation: la-align-end-horizontal-long 1.05s both; }
+.la-align-end-horizontal:hover .la-align-end-horizontal__short, .la-align-end-horizontal.la-on .la-align-end-horizontal__short { animation: la-align-end-horizontal-short 1.05s both; }
+@keyframes la-align-end-horizontal-long {
+  0% { x: 4px; y: 2px; width: 6px; height: 16px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  20% { x: 4px; y: 12px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 54% { x: 4px; y: 9px; width: 6px; height: 9px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  70% { x: 4px; y: 12px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { x: 4px; y: 2px; width: 6px; height: 16px; }
 }
-@keyframes la-align-end-horizontal-give {
-  0%, 40%, 74%, 100% { transform: none; }
-  50% { transform: translateY(1px); }
+@keyframes la-align-end-horizontal-short {
+  0% { x: 14px; y: 9px; width: 6px; height: 9px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  20% { x: 14px; y: 12px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 54% { x: 14px; y: 2px; width: 6px; height: 16px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  70% { x: 14px; y: 12px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { x: 14px; y: 9px; width: 6px; height: 9px; }
 }
-@keyframes la-align-end-horizontal-hop {
-  0%, 42%, 74%, 100% { transform: none; }
-  54% { transform: translateY(-1px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-align-end-horizontal .la-align-end-horizontal__mover, .la-align-end-horizontal .la-align-end-horizontal__edge, .la-align-end-horizontal .la-align-end-horizontal__other { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-align-end-horizontal .la-align-end-horizontal__long, .la-align-end-horizontal .la-align-end-horizontal__short { animation: none !important; } }
 `
 
 export function AlignEndHorizontalIcon({ size = 24, animate, className, ...props }: AlignEndHorizontalIconProps) {
@@ -42,9 +44,9 @@ export function AlignEndHorizontalIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-end-horizontal__other" width="6" height="16" x="4" y="2" rx="2" />
-      <rect className="la-align-end-horizontal__mover" width="6" height="9" x="14" y="9" rx="2" />
-      <path className="la-align-end-horizontal__edge" d="M22 22H2" />
+      <rect className="la-align-end-horizontal__long" width="6" height="16" x="4" y="2" rx="2" />
+      <rect className="la-align-end-horizontal__short" width="6" height="9" x="14" y="9" rx="2" />
+      <path d="M22 22H2" />
     </svg>
   )
 }

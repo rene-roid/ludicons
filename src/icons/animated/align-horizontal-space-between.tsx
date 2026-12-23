@@ -6,30 +6,24 @@ export interface AlignHorizontalSpaceBetweenIconProps extends Omit<SVGProps<SVGS
   animate?: boolean
 }
 
+// All the space goes in between: the two boxes reach out from their walls and shut like lift doors, then slide wide
+// open, pressed flat against the walls, and ease back to leave the gap in the middle.
 const css = `
-.la-align-horizontal-space-between:hover .la-align-horizontal-space-between__box-a, .la-align-horizontal-space-between.la-on .la-align-horizontal-space-between__box-a { animation: la-align-horizontal-space-between-fly-a .8s both; }
-.la-align-horizontal-space-between:hover .la-align-horizontal-space-between__box-b, .la-align-horizontal-space-between.la-on .la-align-horizontal-space-between__box-b { animation: la-align-horizontal-space-between-fly-b .8s both; }
-.la-align-horizontal-space-between:hover .la-align-horizontal-space-between__rail-a, .la-align-horizontal-space-between.la-on .la-align-horizontal-space-between__rail-a { animation: la-align-horizontal-space-between-hit-a .8s ease-out both; }
-.la-align-horizontal-space-between:hover .la-align-horizontal-space-between__rail-b, .la-align-horizontal-space-between.la-on .la-align-horizontal-space-between__rail-b { animation: la-align-horizontal-space-between-hit-b .8s ease-out both; }
-@keyframes la-align-horizontal-space-between-fly-a {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: translateX(2px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  38%, 100% { transform: none; }
+.la-align-horizontal-space-between:hover .la-align-horizontal-space-between__door-a, .la-align-horizontal-space-between.la-on .la-align-horizontal-space-between__door-a { animation: la-align-horizontal-space-between-door-a 1.05s both; }
+.la-align-horizontal-space-between:hover .la-align-horizontal-space-between__door-b, .la-align-horizontal-space-between.la-on .la-align-horizontal-space-between__door-b { animation: la-align-horizontal-space-between-door-b 1.05s both; }
+@keyframes la-align-horizontal-space-between-door-a {
+  0% { x: 3px; y: 5px; width: 6px; height: 14px; animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
+  26%, 38% { x: 3px; y: 5px; width: 9px; height: 14px; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+  58%, 64% { x: 3px; y: 5px; width: 3.2px; height: 14px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  90%, 100% { x: 3px; y: 5px; width: 6px; height: 14px; }
 }
-@keyframes la-align-horizontal-space-between-fly-b {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  38%, 100% { transform: none; }
+@keyframes la-align-horizontal-space-between-door-b {
+  0% { x: 15px; y: 7px; width: 6px; height: 10px; animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
+  26%, 38% { x: 12px; y: 7px; width: 9px; height: 10px; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+  58%, 64% { x: 17.8px; y: 7px; width: 3.2px; height: 10px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  90%, 100% { x: 15px; y: 7px; width: 6px; height: 10px; }
 }
-@keyframes la-align-horizontal-space-between-hit-a {
-  0%, 34%, 58%, 100% { transform: none; }
-  44% { transform: translateX(-0.8px); }
-}
-@keyframes la-align-horizontal-space-between-hit-b {
-  0%, 34%, 58%, 100% { transform: none; }
-  44% { transform: translateX(0.8px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-align-horizontal-space-between .la-align-horizontal-space-between__box-a, .la-align-horizontal-space-between .la-align-horizontal-space-between__box-b, .la-align-horizontal-space-between .la-align-horizontal-space-between__rail-a, .la-align-horizontal-space-between .la-align-horizontal-space-between__rail-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-align-horizontal-space-between .la-align-horizontal-space-between__door-a, .la-align-horizontal-space-between .la-align-horizontal-space-between__door-b { animation: none !important; } }
 `
 
 export function AlignHorizontalSpaceBetweenIcon({ size = 24, animate, className, ...props }: AlignHorizontalSpaceBetweenIconProps) {
@@ -48,10 +42,10 @@ export function AlignHorizontalSpaceBetweenIcon({ size = 24, animate, className,
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-horizontal-space-between__box-a" width="6" height="14" x="3" y="5" rx="2" />
-      <rect className="la-align-horizontal-space-between__box-b" width="6" height="10" x="15" y="7" rx="2" />
-      <path className="la-align-horizontal-space-between__rail-a" d="M3 2v20" />
-      <path className="la-align-horizontal-space-between__rail-b" d="M21 2v20" />
+      <rect className="la-align-horizontal-space-between__door-a" width="6" height="14" x="3" y="5" rx="2" />
+      <rect className="la-align-horizontal-space-between__door-b" width="6" height="10" x="15" y="7" rx="2" />
+      <path d="M3 2v20" />
+      <path d="M21 2v20" />
     </svg>
   )
 }

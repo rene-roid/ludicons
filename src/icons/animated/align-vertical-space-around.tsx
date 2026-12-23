@@ -6,25 +6,31 @@ export interface AlignVerticalSpaceAroundIconProps extends Omit<SVGProps<SVGSVGE
   animate?: boolean
 }
 
+// Making room on both sides: the two lines close in on the box and squeeze it thin, it heaves them back to where
+// they belong, and relaxes in the middle with the same space on either side.
 const css = `
-.la-align-vertical-space-around:hover .la-align-vertical-space-around__box, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__box { animation: la-align-vertical-space-around-bounce 1s ease-in-out both; }
-.la-align-vertical-space-around:hover .la-align-vertical-space-around__rail-a, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__rail-a { animation: la-align-vertical-space-around-hit-a 1s ease-out both; }
-.la-align-vertical-space-around:hover .la-align-vertical-space-around__rail-b, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__rail-b { animation: la-align-vertical-space-around-hit-b 1s ease-out both; }
-@keyframes la-align-vertical-space-around-bounce {
-  0% { transform: none; }
-  16% { transform: translateY(-3px); }
-  42% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  70%, 100% { transform: none; }
+.la-align-vertical-space-around:hover .la-align-vertical-space-around__box, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__box { animation: la-align-vertical-space-around-box 1.15s both; }
+.la-align-vertical-space-around:hover .la-align-vertical-space-around__line-a, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__line-a { animation: la-align-vertical-space-around-line-a 1.15s both; }
+.la-align-vertical-space-around:hover .la-align-vertical-space-around__line-b, .la-align-vertical-space-around.la-on .la-align-vertical-space-around__line-b { animation: la-align-vertical-space-around-line-b 1.15s both; }
+@keyframes la-align-vertical-space-around-box {
+  0%, 22% { x: 7px; y: 9px; width: 10px; height: 6px; animation-timing-function: linear; }
+  30%, 44% { x: 4px; y: 10px; width: 16px; height: 4px; animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  60%, 66% { x: 8px; y: 4px; width: 8px; height: 16px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  92%, 100% { x: 7px; y: 9px; width: 10px; height: 6px; }
 }
-@keyframes la-align-vertical-space-around-hit-a {
-  0%, 13%, 27%, 100% { transform: none; }
-  19% { transform: translateY(-0.8px); }
+@keyframes la-align-vertical-space-around-line-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
+  22% { transform: translateY(5px); animation-timing-function: linear; }
+  30%, 44% { transform: translateY(6px); animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  60%, 100% { transform: none; }
 }
-@keyframes la-align-vertical-space-around-hit-b {
-  0%, 39%, 53%, 100% { transform: none; }
-  45% { transform: translateY(0.8px); }
+@keyframes la-align-vertical-space-around-line-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
+  22% { transform: translateY(-5px); animation-timing-function: linear; }
+  30%, 44% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.3, .7, .3, 1); }
+  60%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-align-vertical-space-around .la-align-vertical-space-around__box, .la-align-vertical-space-around .la-align-vertical-space-around__rail-a, .la-align-vertical-space-around .la-align-vertical-space-around__rail-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-align-vertical-space-around .la-align-vertical-space-around__box, .la-align-vertical-space-around .la-align-vertical-space-around__line-a, .la-align-vertical-space-around .la-align-vertical-space-around__line-b { animation: none !important; } }
 `
 
 export function AlignVerticalSpaceAroundIcon({ size = 24, animate, className, ...props }: AlignVerticalSpaceAroundIconProps) {
@@ -44,8 +50,8 @@ export function AlignVerticalSpaceAroundIcon({ size = 24, animate, className, ..
     >
       <style>{css}</style>
       <rect className="la-align-vertical-space-around__box" width="10" height="6" x="7" y="9" rx="2" />
-      <path className="la-align-vertical-space-around__rail-b" d="M22 20H2" />
-      <path className="la-align-vertical-space-around__rail-a" d="M22 4H2" />
+      <path className="la-align-vertical-space-around__line-a" d="M22 4H2" />
+      <path className="la-align-vertical-space-around__line-b" d="M22 20H2" />
     </svg>
   )
 }

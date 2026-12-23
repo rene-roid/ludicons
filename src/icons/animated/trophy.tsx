@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface TrophyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,55 +6,106 @@ export interface TrophyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Champions: the cup is drawn down onto its stem, then thrust up and held aloft at a tilt, filling with a golden
-// shine from the bottom up; a gleam sweeps across it, then it is set down straight and the shine sinks away.
+// Champions: the cup fills up with gold, a star is punched into it and confetti bursts out of its mouth, flutters and
+// falls; then the gold drains away again.
 const css = `
-.la-trophy .la-trophy__all { transform-box: view-box; transform-origin: 12px 13px; }
-.la-trophy .la-trophy__fx-shine { opacity: 0; }
+.la-trophy { overflow: visible; }
+.la-trophy .la-trophy__fx-gold { opacity: 0; }
+.la-trophy .la-trophy__fx-star { transform-box: view-box; transform-origin: 12px 8.3px; transform: scale(0); }
+.la-trophy .la-trophy__fx-bit-1, .la-trophy .la-trophy__fx-bit-2, .la-trophy .la-trophy__fx-bit-3, .la-trophy .la-trophy__fx-bit-4, .la-trophy .la-trophy__fx-bit-5 { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .la-trophy:hover .la-trophy__all, .la-trophy.la-on .la-trophy__all { animation: la-trophy-all 1.2s both; }
-.la-trophy:hover .la-trophy__cup, .la-trophy.la-on .la-trophy__cup { animation: la-trophy-cup 1.2s both; }
-.la-trophy:hover .la-trophy__stem, .la-trophy.la-on .la-trophy__stem { animation: la-trophy-stem 1.2s both; }
-.la-trophy:hover .la-trophy__fx-shine, .la-trophy.la-on .la-trophy__fx-shine { animation: la-trophy-shine 1.2s both; }
+.la-trophy:hover .la-trophy__fx-gold, .la-trophy.la-on .la-trophy__fx-gold { animation: la-trophy-gold 1.2s steps(1, end) both; }
 .la-trophy:hover .la-trophy__level, .la-trophy.la-on .la-trophy__level { animation: la-trophy-level 1.2s both; }
-.la-trophy:hover .la-trophy__gleam, .la-trophy.la-on .la-trophy__gleam { animation: la-trophy-gleam 1.2s both; }
+.la-trophy:hover .la-trophy__fx-star, .la-trophy.la-on .la-trophy__fx-star { animation: la-trophy-star 1.2s both; }
+.la-trophy:hover .la-trophy__fx-bit-1, .la-trophy.la-on .la-trophy__fx-bit-1 { animation: la-trophy-bit1 1.2s both; }
+.la-trophy:hover .la-trophy__fx-bit-2, .la-trophy.la-on .la-trophy__fx-bit-2 { animation: la-trophy-bit2 1.2s both; }
+.la-trophy:hover .la-trophy__fx-bit-3, .la-trophy.la-on .la-trophy__fx-bit-3 { animation: la-trophy-bit3 1.2s both; }
+.la-trophy:hover .la-trophy__fx-bit-4, .la-trophy.la-on .la-trophy__fx-bit-4 { animation: la-trophy-bit4 1.2s both; }
+.la-trophy:hover .la-trophy__fx-bit-5, .la-trophy.la-on .la-trophy__fx-bit-5 { animation: la-trophy-bit5 1.2s both; }
 @keyframes la-trophy-all {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17%, 21% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  37%, 64% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86%, 100% { transform: none; }
+  27.5% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32.5% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39.17% { transform: translateY(-1px); }
+  73.33% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.67% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-trophy-cup {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17%, 21% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  33%, 100% { transform: none; }
-}
-@keyframes la-trophy-stem {
-  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17%, 21% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: -0.2; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  33%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; }
-}
-@keyframes la-trophy-shine {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  22% { opacity: 1; animation-timing-function: steps(1, end); }
-  90%, 100% { opacity: 0; }
+@keyframes la-trophy-gold {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  93.33% { opacity: 0; }
 }
 @keyframes la-trophy-level {
-  0%, 22% { transform: translateY(15px); animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
-  39%, 70% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  90% { transform: translateY(15px); animation-timing-function: steps(1, end); }
+  0% { transform: translateY(15px); }
+  5% { transform: translateY(15px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  29.17% { transform: none; }
+  71.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.5% { transform: translateY(15px); }
+  99.67% { transform: translateY(15px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
-@keyframes la-trophy-gleam {
-  0%, 40% { transform: translateX(-12px); animation-timing-function: cubic-bezier(.3, .2, .7, .8); }
-  68% { transform: translateX(12px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+@keyframes la-trophy-star {
+  0% { transform: rotate(-72deg) scale(0); }
+  32.42% { transform: rotate(-72deg) scale(0); }
+  32.5% { transform: rotate(-72deg) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45% { transform: none; }
+  93.25% { transform: none; animation-timing-function: steps(1, end); }
+  93.33% { transform: scale(0); }
+  100% { transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-trophy .la-trophy__all, .la-trophy .la-trophy__cup, .la-trophy .la-trophy__stem, .la-trophy .la-trophy__fx-shine, .la-trophy .la-trophy__level, .la-trophy .la-trophy__gleam { animation: none !important; } }
+@keyframes la-trophy-bit1 {
+  0% { opacity: 0; transform: translate(0px, 2px); }
+  32.42% { opacity: 0; transform: translate(-2.6999999999999997px, 0.5px); }
+  32.5% { opacity: 1; transform: translate(-2.6999999999999997px, 0.5px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
+  51.67% { opacity: 1; transform: translate(-9px, -5.5px) rotate(120deg); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  75% { opacity: 1; transform: translate(-10.080000000000002px, 0px) rotate(200deg) scale(.4); animation-timing-function: steps(1, end); }
+  78.42% { opacity: 0; transform: translate(0px, 2px); }
+  100% { opacity: 0; transform: translate(0px, 2px); }
+}
+@keyframes la-trophy-bit2 {
+  0% { opacity: 0; transform: translate(0px, 2px); }
+  32.42% { opacity: 0; transform: translate(-1.38px, 0.5px); }
+  32.5% { opacity: 1; transform: translate(-1.38px, 0.5px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
+  51.67% { opacity: 1; transform: translate(-4.6px, -8px) rotate(-144deg); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  78.33% { opacity: 1; transform: translate(-5.152px, -2.5px) rotate(-240deg) scale(.4); animation-timing-function: steps(1, end); }
+  78.42% { opacity: 0; transform: translate(0px, 2px); }
+  100% { opacity: 0; transform: translate(0px, 2px); }
+}
+@keyframes la-trophy-bit3 {
+  0% { opacity: 0; transform: translate(0px, 2px); }
+  32.42% { opacity: 0; transform: translate(0px, 0.5px); }
+  32.5% { opacity: 1; transform: translate(0px, 0.5px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
+  51.67% { opacity: 1; transform: translate(0px, -9px) rotate(96deg); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  75% { opacity: 1; transform: translate(0px, -3.5px) rotate(160deg) scale(.4); animation-timing-function: steps(1, end); }
+  78.42% { opacity: 0; transform: translate(0px, 2px); }
+  100% { opacity: 0; transform: translate(0px, 2px); }
+}
+@keyframes la-trophy-bit4 {
+  0% { opacity: 0; transform: translate(0px, 2px); }
+  32.42% { opacity: 0; transform: translate(1.38px, 0.5px); }
+  32.5% { opacity: 1; transform: translate(1.38px, 0.5px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
+  51.67% { opacity: 1; transform: translate(4.6px, -7.6px) rotate(156deg); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  78.33% { opacity: 1; transform: translate(5.152px, -2.0999999999999996px) rotate(260deg) scale(.4); animation-timing-function: steps(1, end); }
+  78.42% { opacity: 0; transform: translate(0px, 2px); }
+  100% { opacity: 0; transform: translate(0px, 2px); }
+}
+@keyframes la-trophy-bit5 {
+  0% { opacity: 0; transform: translate(0px, 2px); }
+  32.42% { opacity: 0; transform: translate(2.6999999999999997px, 0.5px); }
+  32.5% { opacity: 1; transform: translate(2.6999999999999997px, 0.5px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
+  51.67% { opacity: 1; transform: translate(9px, -5px) rotate(-120deg); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  75% { opacity: 1; transform: translate(10.080000000000002px, 0.5px) rotate(-200deg) scale(.4); animation-timing-function: steps(1, end); }
+  78.42% { opacity: 0; transform: translate(0px, 2px); }
+  100% { opacity: 0; transform: translate(0px, 2px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-trophy .la-trophy__all, .la-trophy .la-trophy__fx-gold, .la-trophy .la-trophy__level, .la-trophy .la-trophy__fx-star, .la-trophy .la-trophy__fx-bit-1, .la-trophy .la-trophy__fx-bit-2, .la-trophy .la-trophy__fx-bit-3, .la-trophy .la-trophy__fx-bit-4, .la-trophy .la-trophy__fx-bit-5 { animation: none !important; } }
 `
 
 export function TrophyIcon({ size = 24, animate, className, ...props }: TrophyIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const maskId = `la-trophy-mask-${uid}`
+  const cutId = `la-trophy-cut-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,24 +122,27 @@ export function TrophyIcon({ size = 24, animate, className, ...props }: TrophyIc
     >
       <style>{css}</style>
       <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect className="la-trophy__level" x="0" y="2" width="24" height="16" fill="#fff" stroke="none" />
-          <path className="la-trophy__gleam" stroke="#000" strokeWidth={2.6} d="M15 -1 9 18" />
+        <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect className="la-trophy__level" x="0" y="1" width="24" height="15" fill="#fff" stroke="none" />
+          <path className="la-trophy__fx-star" fill="#000" stroke="#000" strokeWidth={0.8} d="M12 4.3l1.18 2.38 2.62.38-1.9 1.85.45 2.61L12 10.29l-2.35 1.23.45-2.61-1.9-1.85 2.62-.38z" />
         </mask>
       </defs>
       <g className="la-trophy__all">
-        <path className="la-trophy__stem" pathLength={1} d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
-        <path className="la-trophy__stem" pathLength={1} d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+        <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+        <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+        <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
         <path d="M4 22h16" />
-        <g className="la-trophy__cup">
-          <g mask={`url(#${maskId})`}>
-            <path className="la-trophy__fx-shine" fill="currentColor" stroke="none" d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
-          </g>
-          <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
-          <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
-          <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+        <g mask={`url(#${cutId})`}>
+          <path className="la-trophy__fx-gold" fill="currentColor" stroke="none" d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
         </g>
+        <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+        <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
       </g>
+      <path className="la-trophy__fx-bit-1" d="M12-1.2V1" />
+      <circle className="la-trophy__fx-bit-2" cx="12" cy="0" r="1.2" fill="currentColor" stroke="none" />
+      <path className="la-trophy__fx-bit-3" d="M12-1.2V1" />
+      <circle className="la-trophy__fx-bit-4" cx="12" cy="0" r="1.2" fill="currentColor" stroke="none" />
+      <path className="la-trophy__fx-bit-5" d="M12-1.2V1" />
     </svg>
   )
 }

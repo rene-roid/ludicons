@@ -6,27 +6,62 @@ export interface ClefBassIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Bass thumps: the clef rocks back on its tail and thumps forward, and the thump knocks its two dots away, twice on the beat.
+// Low notes: the head of the bass clef booms like a speaker cone, twice, and each boom blows its two dots out into
+// sound waves that roll off to the right; then the dots are back.
 const css = `
-.la-clef-bass .la-clef-bass__body { transform-box: view-box; transform-origin: 5px 19px; }
-.la-clef-bass:hover .la-clef-bass__body, .la-clef-bass.la-on .la-clef-bass__body { animation: la-clef-bass-thump 1.1s both; }
-.la-clef-bass:hover .la-clef-bass__dots, .la-clef-bass.la-on .la-clef-bass__dots { animation: la-clef-bass-knocked 1.1s both; }
-@keyframes la-clef-bass-thump {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.3,1); }
-  18%, 22% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  32%, 37% { transform: rotate(11deg); animation-timing-function: cubic-bezier(.45,0,.3,1); }
-  52%, 55% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  65%, 72% { transform: rotate(11deg); animation-timing-function: ease-out; }
+.la-clef-bass .la-clef-bass__fx-cone { transform-box: view-box; transform-origin: 7px 8px; transform: scale(0); }
+.la-clef-bass .la-clef-bass__fx-wave-1, .la-clef-bass .la-clef-bass__fx-wave-2 { opacity: 0; }
+.la-clef-bass:hover .la-clef-bass__clef, .la-clef-bass.la-on .la-clef-bass__clef { animation: la-clef-bass-kick 1.1s both; }
+.la-clef-bass:hover .la-clef-bass__dots, .la-clef-bass.la-on .la-clef-bass__dots { animation: la-clef-bass-dots 1.1s steps(1, end) both; }
+.la-clef-bass:hover .la-clef-bass__fx-cone, .la-clef-bass.la-on .la-clef-bass__fx-cone { animation: la-clef-bass-cone 1.1s both; }
+.la-clef-bass:hover .la-clef-bass__fx-wave-1, .la-clef-bass.la-on .la-clef-bass__fx-wave-1 { animation: la-clef-bass-w1 1.1s steps(1, end) both; }
+.la-clef-bass:hover .la-clef-bass__fx-wave-2, .la-clef-bass.la-on .la-clef-bass__fx-wave-2 { animation: la-clef-bass-w2 1.1s steps(1, end) both; }
+@keyframes la-clef-bass-cone {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  8.18% { transform: scale(.4); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  11.82% { transform: scale(1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.36% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.18% { transform: scale(.4); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47.27% { transform: scale(.4); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  50.91% { transform: scale(1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.45% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77.27% { transform: scale(.4); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86.36% { transform: scale(0); }
+  100% { transform: scale(0); }
+}
+@keyframes la-clef-bass-kick {
+  0% { transform: none; }
+  6.36% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  11.82% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.36% { transform: translate(-1.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.18% { transform: none; }
+  45.45% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  50.91% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.45% { transform: translate(-1.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77.27% { transform: none; }
   100% { transform: none; }
 }
-@keyframes la-clef-bass-knocked {
-  0%, 30% { transform: none; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  38%, 41% { transform: translateX(3.6px); animation-timing-function: ease-in-out; }
-  54%, 63% { transform: none; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  71%, 76% { transform: translateX(3.6px); animation-timing-function: ease-out; }
-  100% { transform: none; }
+@keyframes la-clef-bass-dots {
+  0% { opacity: 1; }
+  11.82% { opacity: 0; }
+  80.91% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-clef-bass .la-clef-bass__body, .la-clef-bass .la-clef-bass__dots { animation: none !important; } }
+@keyframes la-clef-bass-w1 {
+  0% { opacity: 0; }
+  11.82% { opacity: 1; }
+  30% { opacity: 0; }
+  50.91% { opacity: 1; }
+  69.09% { opacity: 0; }
+}
+@keyframes la-clef-bass-w2 {
+  0% { opacity: 0; }
+  19.09% { opacity: 1; }
+  39.09% { opacity: 0; }
+  58.18% { opacity: 1; }
+  78.18% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-clef-bass .la-clef-bass__clef, .la-clef-bass .la-clef-bass__dots, .la-clef-bass .la-clef-bass__fx-cone, .la-clef-bass .la-clef-bass__fx-wave-1, .la-clef-bass .la-clef-bass__fx-wave-2 { animation: none !important; } }
 `
 
 export function ClefBassIcon({ size = 24, animate, className, ...props }: ClefBassIconProps) {
@@ -49,10 +84,13 @@ export function ClefBassIcon({ size = 24, animate, className, ...props }: ClefBa
         <path d="M19 11h.01" />
         <path d="M19 6h.01" />
       </g>
-      <g className="la-clef-bass__body">
+      <g className="la-clef-bass__clef">
         <path d="M5 8c0-4 4-4 4-4 6 0 6 6 6 6 0 7-10 11-10 11" />
         <circle cx="7" cy="8" r="2" />
+        <circle className="la-clef-bass__fx-cone" cx="7" cy="8" r="3.3" fill="currentColor" stroke="none" />
       </g>
+      <path className="la-clef-bass__fx-wave-1" d="M18.3 5.5q1.3 3 0 6" />
+      <path className="la-clef-bass__fx-wave-2" d="M21.3 3q2.7 5.5 0 11" />
     </svg>
   )
 }

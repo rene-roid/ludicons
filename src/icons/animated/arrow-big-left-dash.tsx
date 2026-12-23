@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface ArrowBigLeftDashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,28 +6,46 @@ export interface ArrowBigLeftDashIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Launches off its dash: the arrow squashes down against it, springs away the way it points while the dash kicks back and twangs, then both ease back to rest.
+// Pumped up: the dash is the handle of a pump. It is pulled out and rammed home twice, and each stroke pushes ink into
+// the hollow arrow, half full, then full to the tip; the second one sends it off left solid and kicks the handle back,
+// and the ink runs out through the tip as both come home.
 const css = `
-.la-arrow-big-left-dash__arrow { transform-box: fill-box; transform-origin: center; }
-.la-arrow-big-left-dash__dash { transform-box: fill-box; transform-origin: center; }
-.la-arrow-big-left-dash:hover .la-arrow-big-left-dash__arrow, .la-arrow-big-left-dash.la-on .la-arrow-big-left-dash__arrow { animation: la-arrow-big-left-dash-launch .9s both; }
-.la-arrow-big-left-dash:hover .la-arrow-big-left-dash__dash, .la-arrow-big-left-dash.la-on .la-arrow-big-left-dash__dash { animation: la-arrow-big-left-dash-recoil .9s both; }
-@keyframes la-arrow-big-left-dash-launch {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  28%  { transform: translateX(1.3px) scaleX(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44%  { transform: translateX(-1.7px) scaleX(1.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80%, 100% { transform: none; }
+.la-arrow-big-left-dash .la-arrow-big-left-dash__fx-full { opacity: 0; }
+.la-arrow-big-left-dash:hover .la-arrow-big-left-dash__arrow, .la-arrow-big-left-dash.la-on .la-arrow-big-left-dash__arrow { animation: la-arrow-big-left-dash-shot 1.15s both; }
+.la-arrow-big-left-dash:hover .la-arrow-big-left-dash__dash, .la-arrow-big-left-dash.la-on .la-arrow-big-left-dash__dash { animation: la-arrow-big-left-dash-pump 1.15s both; }
+.la-arrow-big-left-dash:hover .la-arrow-big-left-dash__fx-full, .la-arrow-big-left-dash.la-on .la-arrow-big-left-dash__fx-full { animation: la-arrow-big-left-dash-show 1.15s steps(1, end) both; }
+.la-arrow-big-left-dash:hover .la-arrow-big-left-dash__ink, .la-arrow-big-left-dash.la-on .la-arrow-big-left-dash__ink { animation: la-arrow-big-left-dash-ink 1.15s both; }
+@keyframes la-arrow-big-left-dash-pump {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  13%, 15% { transform: translateX(1.9px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  22%, 26% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  38%, 40% { transform: translateX(1.9px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  47%, 54% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64%, 70% { transform: translateX(1.9px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  94%, 100% { transform: none; }
 }
-@keyframes la-arrow-big-left-dash-recoil {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  28%  { transform: translateX(0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38%  { transform: translateX(2px) scaleY(1.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 100% { transform: none; }
+@keyframes la-arrow-big-left-dash-shot {
+  0%, 54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61%, 70% { transform: translateX(-2.1px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  95%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrow-big-left-dash .la-arrow-big-left-dash__arrow, .la-arrow-big-left-dash .la-arrow-big-left-dash__dash { animation: none !important; } }
+@keyframes la-arrow-big-left-dash-show {
+  0% { opacity: 0; }
+  14% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes la-arrow-big-left-dash-ink {
+  0%, 16% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24%, 41% { transform: translateX(-11.5px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  49%, 66% { transform: translateX(-19px); animation-timing-function: linear; }
+  93%, 95.5% { transform: translateX(-38px); animation-timing-function: steps(1, end); }
+  96%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-arrow-big-left-dash .la-arrow-big-left-dash__arrow, .la-arrow-big-left-dash .la-arrow-big-left-dash__dash, .la-arrow-big-left-dash .la-arrow-big-left-dash__fx-full, .la-arrow-big-left-dash .la-arrow-big-left-dash__ink { animation: none !important; } }
 `
 
 export function ArrowBigLeftDashIcon({ size = 24, animate, className, ...props }: ArrowBigLeftDashIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,7 +61,18 @@ export function ArrowBigLeftDashIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <path className="la-arrow-big-left-dash__arrow" d="M13 9a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707l6.94 6.94a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z" />
+      <defs>
+        <clipPath id={`la-arrow-big-left-dash-${uid}`}>
+          <rect className="la-arrow-big-left-dash__ink" x="21.5" y="0" width="18" height="24" />
+        </clipPath>
+      </defs>
+      <g className="la-arrow-big-left-dash__arrow">
+        <path d="M13 9a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707l6.94 6.94a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z" />
+        {/* the ink inside: the same outline, filled, seen through a level that runs from tail to tip */}
+        <g clipPath={`url(#la-arrow-big-left-dash-${uid})`}>
+          <path className="la-arrow-big-left-dash__fx-full" fill="currentColor" stroke="none" d="M13 9a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707l6.94 6.94a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z" />
+        </g>
+      </g>
       <path className="la-arrow-big-left-dash__dash" d="M20 9v6" />
     </svg>
   )

@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface RewindIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,34 +7,29 @@ export interface RewindIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Racing back: the right triangle draws back, then charges left the way it points, rams the left one and shoves it 4u
-// ahead; they fall back in line and do it once more, then ease home (fast-forward, mirrored). The lunge runs out past
-// the left edge.
+// Faster and faster, backwards: solid arrow-shaped bursts stream through both triangles the way they point, the
+// first one slowly, each one quicker than the last, until the final burst carries the pair out past the left edge;
+// they ease back. The bursts are clipped to the insides of the triangles (fast-forward, mirrored).
 const css = `
 .la-rewind { overflow: visible; }
-.la-rewind:hover .la-rewind__back, .la-rewind.la-on .la-rewind__back { animation: la-rewind-charge 1.05s both; }
-.la-rewind:hover .la-rewind__front, .la-rewind.la-on .la-rewind__front { animation: la-rewind-shoved 1.05s both; }
-@keyframes la-rewind-charge {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13% { transform: translateX(2px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  19% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31%, 37% { transform: translateX(-4px); animation-timing-function: ease-in-out; }
-  54% { transform: translateX(2px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  60% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 79% { transform: translateX(-4px); animation-timing-function: ease-in-out; }
+.la-rewind .la-rewind__fx-burst { opacity: 0; }
+.la-rewind:hover .la-rewind__pair, .la-rewind.la-on .la-rewind__pair { animation: la-rewind-carry 1.1s both; }
+.la-rewind:hover .la-rewind__fx-burst, .la-rewind.la-on .la-rewind__fx-burst { animation: la-rewind-stream 1.1s both; }
+@keyframes la-rewind-carry {
+  0%, 60% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  74%, 80% { transform: translateX(-3.5px); animation-timing-function: ease-in-out; }
   100% { transform: none; }
 }
-@keyframes la-rewind-shoved {
-  0%, 19% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31%, 37% { transform: translateX(-4px); animation-timing-function: ease-in-out; }
-  52%, 60% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 79% { transform: translateX(-4px); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+@keyframes la-rewind-stream {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, .2, .7, .55); }
+  84% { opacity: 1; transform: translateX(-86px); animation-timing-function: steps(1, end); }
+  85%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-rewind .la-rewind__back, .la-rewind .la-rewind__front { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-rewind .la-rewind__pair, .la-rewind .la-rewind__fx-burst { animation: none !important; } }
 `
 
 export function RewindIcon({ size = 24, animate, className, ...props }: RewindIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -49,8 +45,19 @@ export function RewindIcon({ size = 24, animate, className, ...props }: RewindIc
       {...props}
     >
       <style>{css}</style>
-      <path className="la-rewind__front" d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z" />
-      <path className="la-rewind__back" d="M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z" />
+      <defs>
+        <clipPath id={`la-rewind-inside-${uid}`} clipPathUnits="userSpaceOnUse">
+          <path d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z" />
+          <path d="M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z" />
+        </clipPath>
+      </defs>
+      <g className="la-rewind__pair">
+        <g clipPath={`url(#la-rewind-inside-${uid})`}>
+          <path className="la-rewind__fx-burst" d="M34 2h-6l-7 10 7 10h6l-7-10zM64 2h-6l-7 10 7 10h6l-7-10zM90 2h-6l-7 10 7 10h6l-7-10z" fill="currentColor" stroke="none" />
+        </g>
+        <path d="M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z" />
+        <path d="M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z" />
+      </g>
     </svg>
   )
 }

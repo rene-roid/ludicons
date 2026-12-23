@@ -6,14 +6,35 @@ export interface AmpersandsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
+// Typed at a prompt: the pair is backspaced away one by one, the cursor waits and blinks, and then the two are
+// typed back in, tap, tap.
 const css = `
-.la-ampersands:hover .la-ampersands__first, .la-ampersands.la-on .la-ampersands__first { animation: la-ampersands-write .55s ease-in-out both; }
-.la-ampersands:hover .la-ampersands__second, .la-ampersands.la-on .la-ampersands__second { animation: la-ampersands-write .55s .16s ease-in-out both; }
-@keyframes la-ampersands-write {
-  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
-  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .8; }
+.la-ampersands .la-ampersands__fx-caret { opacity: 0; }
+.la-ampersands:hover .la-ampersands__one, .la-ampersands.la-on .la-ampersands__one { animation: la-ampersands-one 1.2s steps(1, end) both; }
+.la-ampersands:hover .la-ampersands__two, .la-ampersands.la-on .la-ampersands__two { animation: la-ampersands-two 1.2s steps(1, end) both; }
+.la-ampersands:hover .la-ampersands__fx-caret, .la-ampersands.la-on .la-ampersands__fx-caret { animation: la-ampersands-caret 1.2s steps(1, end) both; }
+@keyframes la-ampersands-one {
+  0% { opacity: 1; }
+  22% { opacity: 0; }
+  60% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-ampersands .la-ampersands__first, .la-ampersands .la-ampersands__second { animation: none !important; } }
+@keyframes la-ampersands-two {
+  0% { opacity: 1; }
+  10% { opacity: 0; }
+  76% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes la-ampersands-caret {
+  0% { opacity: 0; transform: none; }
+  10% { opacity: 1; transform: translateX(16px); }
+  22% { opacity: 1; transform: translateX(4px); }
+  35% { opacity: 0; transform: translateX(4px); }
+  45% { opacity: 1; transform: translateX(4px); }
+  60% { opacity: 1; transform: translateX(16px); }
+  76%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-ampersands .la-ampersands__one, .la-ampersands .la-ampersands__two, .la-ampersands .la-ampersands__fx-caret { animation: none !important; } }
 `
 
 export function AmpersandsIcon({ size = 24, animate, className, ...props }: AmpersandsIconProps) {
@@ -32,8 +53,9 @@ export function AmpersandsIcon({ size = 24, animate, className, ...props }: Ampe
       {...props}
     >
       <style>{css}</style>
-      <path className="la-ampersands__first" pathLength={1} d="M10 17c-5-3-7-7-7-9a2 2 0 0 1 4 0c0 2.5-5 2.5-5 6 0 1.7 1.3 3 3 3 2.8 0 5-2.2 5-5" />
-      <path className="la-ampersands__second" pathLength={1} d="M22 17c-5-3-7-7-7-9a2 2 0 0 1 4 0c0 2.5-5 2.5-5 6 0 1.7 1.3 3 3 3 2.8 0 5-2.2 5-5" />
+      <path className="la-ampersands__one" d="M10 17c-5-3-7-7-7-9a2 2 0 0 1 4 0c0 2.5-5 2.5-5 6 0 1.7 1.3 3 3 3 2.8 0 5-2.2 5-5" />
+      <path className="la-ampersands__two" d="M22 17c-5-3-7-7-7-9a2 2 0 0 1 4 0c0 2.5-5 2.5-5 6 0 1.7 1.3 3 3 3 2.8 0 5-2.2 5-5" />
+      <path className="la-ampersands__fx-caret" d="M0 6v11" />
     </svg>
   )
 }

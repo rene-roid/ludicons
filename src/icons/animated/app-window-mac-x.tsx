@@ -6,23 +6,37 @@ export interface AppWindowMacXIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Close it: the X is peeled off its corner and tilted back, held a beat, then slammed down flat again; the window is
-// knocked back by the blow and slides home.
+// Closed: the X is pressed, and the window comes undone from both sides of it, its outline running back round to
+// the far corner until only the X is left; then it opens again the way it went.
 const css = `
-.la-app-window-mac-x .la-app-window-mac-x__sym { transform-box: view-box; transform-origin: 19px 17px; }
-.la-app-window-mac-x:hover .la-app-window-mac-x__win, .la-app-window-mac-x.la-on .la-app-window-mac-x__win { animation: la-app-window-mac-x-knock .85s both; }
-.la-app-window-mac-x:hover .la-app-window-mac-x__sym, .la-app-window-mac-x.la-on .la-app-window-mac-x__sym { animation: la-app-window-mac-x-slam .85s both; }
-@keyframes la-app-window-mac-x-slam {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  24%, 36% { transform: rotate(-13deg) scale(1.32); stroke-width: 1.65px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46%, 100% { transform: none; stroke-width: 2px; }
+.la-app-window-mac-x:hover .la-app-window-mac-x__x, .la-app-window-mac-x.la-on .la-app-window-mac-x__x { animation: la-app-window-mac-x-x 0.95s both; }
+.la-app-window-mac-x:hover .la-app-window-mac-x__frame, .la-app-window-mac-x.la-on .la-app-window-mac-x__frame { animation: la-app-window-mac-x-frame 0.95s both; }
+.la-app-window-mac-x:hover .la-app-window-mac-x__dot-1, .la-app-window-mac-x.la-on .la-app-window-mac-x__dot-1 { animation: la-app-window-mac-x-dot-1 0.95s steps(1, end) both; }
+.la-app-window-mac-x:hover .la-app-window-mac-x__dot-2, .la-app-window-mac-x.la-on .la-app-window-mac-x__dot-2 { animation: la-app-window-mac-x-dot-2 0.95s steps(1, end) both; }
+@keyframes la-app-window-mac-x-x {
+  0% { stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  11% { stroke-width: 3.3px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  24.2%, 100% { stroke-width: 2px; }
 }
-@keyframes la-app-window-mac-x-knock {
-  0%, 44% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49%, 55% { transform: translate(-1px, 1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-app-window-mac-x-frame {
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  11% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
+  39.6% { opacity: 1; stroke-dasharray: .02 3; stroke-dashoffset: -.44; animation-timing-function: steps(1, end); }
+  39.71% { opacity: 0; stroke-dasharray: .02 3; stroke-dashoffset: -.44; animation-timing-function: steps(1, end); }
+  55% { opacity: 1; stroke-dasharray: .02 3; stroke-dashoffset: -.44; animation-timing-function: cubic-bezier(.3, .3, .2, 1); }
+  92.4%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-app-window-mac-x .la-app-window-mac-x__win, .la-app-window-mac-x .la-app-window-mac-x__sym { animation: none !important; } }
+@keyframes la-app-window-mac-x-dot-1 {
+  0% { opacity: 1; }
+  34.1% { opacity: 0; }
+  63.8%, 100% { opacity: 1; }
+}
+@keyframes la-app-window-mac-x-dot-2 {
+  0% { opacity: 1; }
+  29.7% { opacity: 0; }
+  70.4%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-app-window-mac-x .la-app-window-mac-x__x, .la-app-window-mac-x .la-app-window-mac-x__frame, .la-app-window-mac-x .la-app-window-mac-x__dot-1, .la-app-window-mac-x .la-app-window-mac-x__dot-2 { animation: none !important; } }
 `
 
 export function AppWindowMacXIcon({ size = 24, animate, className, ...props }: AppWindowMacXIconProps) {
@@ -41,12 +55,10 @@ export function AppWindowMacXIcon({ size = 24, animate, className, ...props }: A
       {...props}
     >
       <style>{css}</style>
-      <g className="la-app-window-mac-x__win">
-        <path d="M12.5 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4.5" />
-        <path d="M6 8h.01" />
-        <path d="M10 8h.01" />
-      </g>
-      <g className="la-app-window-mac-x__sym">
+      <path className="la-app-window-mac-x__frame" pathLength={1} d="M12.5 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4.5" />
+      <path className="la-app-window-mac-x__dot-1" d="M6 8h.01" />
+      <path className="la-app-window-mac-x__dot-2" d="M10 8h.01" />
+      <g className="la-app-window-mac-x__x">
         <path d="m16.5 14.5 5 5" />
         <path d="m21.5 14.5-5 5" />
       </g>

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface UserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,14 +6,15 @@ export interface UserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Character creator: the blank avatar tries on one identity after another in crisp snaps, a cap, then long hair, then
-// a dark suit and shades, each one pushing its head down a little as it lands, and then goes back to being itself.
+// Character creator: the blank avatar tries on one identity after another in crisp snaps, a cap, then long side-swept
+// hair, then a secret agent's suit, tie and shades, each one pushing its head down a little as it lands, and then goes back to being itself.
 const css = `
 .la-user .la-user__fx-cap, .la-user .la-user__fx-hair, .la-user .la-user__fx-shades, .la-user .la-user__fx-suit { opacity: 0; transform-box: view-box; transform-origin: 12px 8px; }
 .la-user:hover .la-user__person, .la-user.la-on .la-user__person { animation: la-user-dip 1.2s both; }
 .la-user:hover .la-user__fx-cap, .la-user.la-on .la-user__fx-cap { animation: la-user-cap 1.2s both; }
 .la-user:hover .la-user__fx-hair, .la-user.la-on .la-user__fx-hair { animation: la-user-hair 1.2s both; }
 .la-user:hover .la-user__fx-shades, .la-user.la-on .la-user__fx-shades { animation: la-user-shades 1.2s both; }
+.la-user:hover .la-user__body, .la-user.la-on .la-user__body { animation: la-user-body 1.2s steps(1, end) both; }
 .la-user:hover .la-user__fx-suit, .la-user.la-on .la-user__fx-suit { animation: la-user-suit 1.2s steps(1, end) both; }
 @keyframes la-user-dip {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -60,10 +61,18 @@ const css = `
   62.5% { opacity: 1; }
   90.83% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user .la-user__person, .la-user .la-user__fx-cap, .la-user .la-user__fx-hair, .la-user .la-user__fx-shades, .la-user .la-user__fx-suit { animation: none !important; } }
+@keyframes la-user-body {
+  0% { opacity: 1; }
+  62.5% { opacity: 0; }
+  90.83%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user .la-user__body, .la-user .la-user__person, .la-user .la-user__fx-cap, .la-user .la-user__fx-hair, .la-user .la-user__fx-shades, .la-user .la-user__fx-suit { animation: none !important; } }
 `
 
 export function UserIcon({ size = 24, animate, className, ...props }: UserIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const lapelsId = `la-user-lapels-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -79,14 +88,23 @@ export function UserIcon({ size = 24, animate, className, ...props }: UserIconPr
       {...props}
     >
       <style>{css}</style>
-      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+      <defs>
+        <mask id={lapelsId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <path fill="black" stroke="none" d="M8.6 13.8h6.8L12 20.1z" />
+          <path fill="white" stroke="none" d="M10.9 13.8h2.2l-.5 1.8.8 3L12 20.2l-1.4-1.6.8-3z" />
+        </mask>
+      </defs>
+      <path className="la-user__body" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
       <g className="la-user__person">
         <circle cx="12" cy="7" r="4" />
-        <path className="la-user__fx-cap" fill="currentColor" d="M20 6.6H7.5V6.2a4.5 4.5 0 0 1 9 0v.4" />
-        <path className="la-user__fx-hair" fill="currentColor" stroke="none" d="M6 15V7a6 6 0 0 1 12 0v8a1 1 0 0 1-1 1h-1.2a1 1 0 0 1-1-1V6.4H9.2V15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z" />
-        <path className="la-user__fx-shades" fill="currentColor" stroke="none" d="M6.5 5h11v1.8a2.4 2.4 0 0 1-2.4 2.4h-.5a2.4 2.4 0 0 1-2.2-1.6h-.8a2.4 2.4 0 0 1-2.2 1.6h-.5a2.4 2.4 0 0 1-2.4-2.4z" />
+        <path className="la-user__fx-cap" fill="currentColor" stroke="none" d="M6.2 7v-.7a5.8 5.8 0 0 1 11.5-.9l3.6.6a1 1 0 0 1-.1 2h-14a1 1 0 0 1-1-1z" />
+        <path className="la-user__fx-hair" fill="currentColor" stroke="none" d="M12 .8A6.2 6.2 0 0 0 5.8 7c0 2.9-.4 4.6-1.6 6.1-.5.6-.1 1.4.7 1.4 1.7 0 3.2-.5 4.1-1.5V7.4c2.6-.2 4.3-1.2 5-2.6.1 1.3.5 2.1 1 2.7V13c.9 1 2.4 1.5 4.1 1.5.8 0 1.2-.8.7-1.4C18.6 11.6 18.2 9.9 18.2 7A6.2 6.2 0 0 0 12 .8z" />
+        <path className="la-user__fx-shades" fill="currentColor" stroke="none" d="M5.6 5.2h12.8v1.1l-1 .3a2.5 2.5 0 0 1-4.9.4h-1a2.5 2.5 0 0 1-4.9-.4l-1-.3z" />
       </g>
-      <path className="la-user__fx-suit" fill="currentColor" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z" />
+      <g mask={`url(#${lapelsId})`}>
+        <path className="la-user__fx-suit" fill="currentColor" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z" />
+      </g>
     </svg>
   )
 }

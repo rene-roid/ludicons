@@ -6,24 +6,26 @@ export interface AlignEndVerticalIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
+// Whatever their size, they stay on the line: both boxes duck down to it and shoot back out with their sizes
+// swapped, the long one short and the short one long, then duck again and swap back.
 const css = `
-.la-align-end-vertical:hover .la-align-end-vertical__mover, .la-align-end-vertical.la-on .la-align-end-vertical__mover { animation: la-align-end-vertical-drop .75s both; }
-.la-align-end-vertical:hover .la-align-end-vertical__edge, .la-align-end-vertical.la-on .la-align-end-vertical__edge { animation: la-align-end-vertical-give .75s ease-out both; }
-.la-align-end-vertical:hover .la-align-end-vertical__other, .la-align-end-vertical.la-on .la-align-end-vertical__other { animation: la-align-end-vertical-hop .75s ease-out both; }
-@keyframes la-align-end-vertical-drop {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
-  42%, 100% { transform: none; }
+.la-align-end-vertical:hover .la-align-end-vertical__long, .la-align-end-vertical.la-on .la-align-end-vertical__long { animation: la-align-end-vertical-long 1.05s both; }
+.la-align-end-vertical:hover .la-align-end-vertical__short, .la-align-end-vertical.la-on .la-align-end-vertical__short { animation: la-align-end-vertical-short 1.05s both; }
+@keyframes la-align-end-vertical-long {
+  0% { x: 2px; y: 4px; width: 16px; height: 6px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  20% { x: 12px; y: 4px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 54% { x: 9px; y: 4px; width: 9px; height: 6px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  70% { x: 12px; y: 4px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { x: 2px; y: 4px; width: 16px; height: 6px; }
 }
-@keyframes la-align-end-vertical-give {
-  0%, 40%, 74%, 100% { transform: none; }
-  50% { transform: translateX(1px); }
+@keyframes la-align-end-vertical-short {
+  0% { x: 9px; y: 14px; width: 9px; height: 6px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  20% { x: 12px; y: 14px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 54% { x: 2px; y: 14px; width: 16px; height: 6px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  70% { x: 12px; y: 14px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { x: 9px; y: 14px; width: 9px; height: 6px; }
 }
-@keyframes la-align-end-vertical-hop {
-  0%, 42%, 74%, 100% { transform: none; }
-  54% { transform: translateX(-1px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-align-end-vertical .la-align-end-vertical__mover, .la-align-end-vertical .la-align-end-vertical__edge, .la-align-end-vertical .la-align-end-vertical__other { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-align-end-vertical .la-align-end-vertical__long, .la-align-end-vertical .la-align-end-vertical__short { animation: none !important; } }
 `
 
 export function AlignEndVerticalIcon({ size = 24, animate, className, ...props }: AlignEndVerticalIconProps) {
@@ -42,9 +44,9 @@ export function AlignEndVerticalIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-end-vertical__other" width="16" height="6" x="2" y="4" rx="2" />
-      <rect className="la-align-end-vertical__mover" width="9" height="6" x="9" y="14" rx="2" />
-      <path className="la-align-end-vertical__edge" d="M22 22V2" />
+      <rect className="la-align-end-vertical__long" width="16" height="6" x="2" y="4" rx="2" />
+      <rect className="la-align-end-vertical__short" width="9" height="6" x="9" y="14" rx="2" />
+      <path d="M22 22V2" />
     </svg>
   )
 }

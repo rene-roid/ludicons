@@ -6,20 +6,34 @@ export interface AlignHorizontalDistributeStartIconProps extends Omit<SVGProps<S
   animate?: boolean
 }
 
+// Spacing by the lines: each box folds away into its own line, the two bare lines bunch up together, spread out
+// again to their proper distance, and only then do the boxes unfold off the left of them.
 const css = `
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__a { animation: la-align-horizontal-distribute-start-wave-a .85s ease-in-out both; }
-.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__b { animation: la-align-horizontal-distribute-start-wave-b .85s .14s ease-in-out both; }
-@keyframes la-align-horizontal-distribute-start-wave-a {
-  0% { transform: none; }
-  18% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  62%, 100% { transform: none; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__col-a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__col-a { animation: la-align-horizontal-distribute-start-col-a 1.1s both; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__box-a, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__box-a { animation: la-align-horizontal-distribute-start-box-a 1.1s both; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__col-b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__col-b { animation: la-align-horizontal-distribute-start-col-b 1.1s both; }
+.la-align-horizontal-distribute-start:hover .la-align-horizontal-distribute-start__box-b, .la-align-horizontal-distribute-start.la-on .la-align-horizontal-distribute-start__box-b { animation: la-align-horizontal-distribute-start-box-b 1.1s both; }
+@keyframes la-align-horizontal-distribute-start-col-a {
+  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  38%, 48% { transform: translateX(6px); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-align-horizontal-distribute-start-wave-b {
-  0% { transform: none; }
-  18% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  62%, 100% { transform: none; }
+@keyframes la-align-horizontal-distribute-start-box-a {
+  0% { x: 4px; y: 5px; width: 6px; height: 14px; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  22%, 62% { x: 4px; y: 5px; width: 0.01px; height: 14px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { x: 4px; y: 5px; width: 6px; height: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__a, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__b { animation: none !important; } }
+@keyframes la-align-horizontal-distribute-start-col-b {
+  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  38%, 48% { transform: none; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+  66%, 100% { transform: none; }
+}
+@keyframes la-align-horizontal-distribute-start-box-b {
+  0% { x: 14px; y: 7px; width: 6px; height: 10px; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  22%, 62% { x: 13.99px; y: 7px; width: 0.01px; height: 10px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { x: 14px; y: 7px; width: 6px; height: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__col-a, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__box-a, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__col-b, .la-align-horizontal-distribute-start .la-align-horizontal-distribute-start__box-b { animation: none !important; } }
 `
 
 export function AlignHorizontalDistributeStartIcon({ size = 24, animate, className, ...props }: AlignHorizontalDistributeStartIconProps) {
@@ -38,10 +52,14 @@ export function AlignHorizontalDistributeStartIcon({ size = 24, animate, classNa
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-align-horizontal-distribute-start__a" width="6" height="14" x="4" y="5" rx="2" />
-      <rect className="la-align-horizontal-distribute-start__b" width="6" height="10" x="14" y="7" rx="2" />
-      <path d="M4 2v20" />
-      <path d="M14 2v20" />
+      <g className="la-align-horizontal-distribute-start__col-a">
+        <rect className="la-align-horizontal-distribute-start__box-a" width="6" height="14" x="4" y="5" rx="2" />
+        <path d="M4 2v20" />
+      </g>
+      <g className="la-align-horizontal-distribute-start__col-b">
+        <rect className="la-align-horizontal-distribute-start__box-b" width="6" height="10" x="14" y="7" rx="2" />
+        <path d="M14 2v20" />
+      </g>
     </svg>
   )
 }
