@@ -650,6 +650,7 @@ alphabetical order lucide.dev/icons lists them.
 | 587 | `columns-2-plus-right` | `columns-2-plus-right.tsx` | insert a column on the right: columns-2-plus-left mirrored, the divider shoved over to the left | ✅ done |
 | 588 | `columns-3` | `columns-3.tsx` | resizing the middle pane: both dividers are dragged apart toward the walls, stretching the middle column wide, held, pinched in to a thin strip, held, and eased back to even thirds | ✅ done |
 | 590 | `columns-4` | `columns-4.tsx` | dragging the first pane wider: its divider is pulled right and shoves the next, which shoves the next, so the panes on the right are squeezed one after another, held, and the dividers ease back to quarters | ✅ done |
+| 593 | `compass` | `compass.tsx` | knocked off its bearing: the compass is jolted to the left and the needle, lagging, swings far round off its heading, swings back past it, and settles in dying swings onto its bearing | ✅ done |
 
 ## Conventions for an animated icon file
 
