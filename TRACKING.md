@@ -656,6 +656,7 @@ alphabetical order lucide.dev/icons lists them.
 | 602 | `contrast` | `contrast.tsx` | inverted: the half disc is wound back and turned half a turn like a dial so it faces left, held, then wound back again and turned on round to face right where it started | ✅ done |
 | 603 | `cookie` | `cookie.tsx` | chomp: the crumbs fly back in and the bite closes into a whole cookie, it is tipped back, then a bite is chomped out of its edge in one go, the cookie jerks and the crumbs spray out of the hole | ✅ done |
 | 604 | `cooking-pot` | `cooking-pot.tsx` | on the boil: the lid, tipped up off the rim, falls shut with a clank that jolts the pot, and the steam blows it back open with a puff from under its raised end; twice | ✅ done |
+| 605 | `copy` | `copy.tsx` | copied: the front sheet draws back, is pushed up into the original until the two are one sheet, held, then a fresh copy is peeled off fast, tilting like paper, and laid flat in place | ✅ done |
 
 ## Conventions for an animated icon file
 
