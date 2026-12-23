@@ -642,6 +642,15 @@ alphabetical order lucide.dev/icons lists them.
 | 583 | `cog` | `cog.tsx` | cranked: the cog is wound back, then whirled clockwise a turn and a third, braking smoothly to a stop; the three long spokes show the turn | ✅ done |
 | 585 | `columns-2` | `columns-2.tsx` | resizing a split view: the divider is dragged over to the left, held, dragged quickly across past the middle to the right, and eased back to the middle | ✅ done |
 
+## Batch 32 — up to `copy` (in progress)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 586 | `columns-2-plus-left` | `columns-2-plus-left.tsx` | insert a column on the left: the plus is tapped, pushed into the frame with its bars drawn in and held, and as it snaps back the divider is shoved 4u away from it, widening the left pane, held, and eased back (columns-2's drag) | ✅ done |
+| 587 | `columns-2-plus-right` | `columns-2-plus-right.tsx` | insert a column on the right: columns-2-plus-left mirrored, the divider shoved over to the left | ✅ done |
+| 588 | `columns-3` | `columns-3.tsx` | resizing the middle pane: both dividers are dragged apart toward the walls, stretching the middle column wide, held, pinched in to a thin strip, held, and eased back to even thirds | ✅ done |
+| 590 | `columns-4` | `columns-4.tsx` | dragging the first pane wider: its divider is pulled right and shoves the next, which shoves the next, so the panes on the right are squeezed one after another, held, and the dividers ease back to quarters | ✅ done |
+
 ## Conventions for an animated icon file
 
 - Animations must mean something: things that flow (air, smoke, water) travel in their real direction,
