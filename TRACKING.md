@@ -652,6 +652,7 @@ alphabetical order lucide.dev/icons lists them.
 | 590 | `columns-4` | `columns-4.tsx` | dragging the first pane wider: its divider is pulled right and shoves the next, which shoves the next, so the panes on the right are squeezed one after another, held, and the dividers ease back to quarters | ✅ done |
 | 593 | `compass` | `compass.tsx` | knocked off its bearing: the compass is jolted to the left and the needle, lagging, swings far round off its heading, swings back past it, and settles in dying swings onto its bearing | ✅ done |
 | 595 | `computer` | `computer.tsx` | switched on and off like an old CRT: a bright line flashes across the middle of the screen and opens out to fill it, holds lit, then collapses back to a line, shrinks to a dot and goes out | ✅ done |
+| 596 | `concierge-bell` | `concierge-bell.tsx` | ding-ding: the plunger is slapped flush down into the dome twice, the second time harder, the bell jolting on the counter with each slap and the plunger popping back up | ✅ done |
 
 ## Conventions for an animated icon file
 
