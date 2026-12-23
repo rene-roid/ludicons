@@ -6,24 +6,33 @@ export interface ShieldUserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// The guard drops out of sight behind the shield as it leans back, stays down while it bashes forward, then stands
-// up again.
+// The user becomes a knight: a steel helmet with a T-shaped visor drops onto their head with a clank, they stand guard,
+// then it lifts off again.
 const css = `
-.la-shield-user .la-shield-user__guard { transform-box: view-box; transform-origin: 12px 22px; }
-.la-shield-user:hover .la-shield-user__guard, .la-shield-user.la-on .la-shield-user__guard { animation: la-shield-user-guard 1s both; }
-.la-shield-user:hover .la-shield-user__user, .la-shield-user.la-on .la-shield-user__user { animation: la-shield-user-duck 1s both; }
-@keyframes la-shield-user-guard {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  28%, 38% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48%, 58% { transform: translateX(1.5px) rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  86%, 100% { transform: none; }
+.la-shield-user .la-shield-user__fx-helm { opacity: 0; }
+.la-shield-user:hover .la-shield-user__user, .la-shield-user.la-on .la-shield-user__user { animation: la-shield-user-user 1.15s both; }
+.la-shield-user:hover .la-shield-user__fx-helm, .la-shield-user.la-on .la-shield-user__fx-helm { animation: la-shield-user-fx-helm 1.15s both; }
+.la-shield-user:hover .la-shield-user__shade, .la-shield-user.la-on .la-shield-user__shade { animation: la-shield-user-shade 1.15s both; }
+@keyframes la-shield-user-user {
+  0%, 26.9% { transform: none; animation-timing-function: steps(1, end); }
+  27% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  42%, 100% { transform: none; }
 }
-@keyframes la-shield-user-duck {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .5); }
-  30%, 50% { transform: translateY(16px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-shield-user-fx-helm {
+  0% { opacity: 0; transform: translateY(-17px); animation-timing-function: steps(1, end); }
+  3% { opacity: 1; transform: translateY(-17px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27%, 68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  88% { opacity: 1; transform: translateY(-17px); animation-timing-function: steps(1, end); }
+  88.1%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-shield-user .la-shield-user__guard, .la-shield-user .la-shield-user__user { animation: none !important; } }
+@keyframes la-shield-user-shade {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  3% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27%, 68% { transform: translateY(17px); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  88% { transform: none; animation-timing-function: steps(1, end); }
+  88.1%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-shield-user .la-shield-user__user, .la-shield-user .la-shield-user__fx-helm, .la-shield-user .la-shield-user__shade { animation: none !important; } }
 `
 
 export function ShieldUserIcon({ size = 24, animate, className, ...props }: ShieldUserIconProps) {
@@ -44,17 +53,28 @@ export function ShieldUserIcon({ size = 24, animate, className, ...props }: Shie
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-shield-user-${id}`}>
+        <clipPath id={`la-shield-user-clip-${id}`}>
           <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
         </clipPath>
+        <mask id={`la-shield-user-slit-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path d="M9 11.4h6M12 11.4v6" stroke="#000" strokeWidth={1.8} strokeLinecap="butt" />
+        </mask>
+        <mask id={`la-shield-user-head-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g className="la-shield-user__shade">
+            <path d="M6.6 11.4a5.4 5.4 0 0 1 10.8 0v3.8c0 1.2-1.6 1.6-3.2 1.8L12 17.8l-2.2-.8c-1.6-.2-3.2-.6-3.2-1.8z" transform="translate(0 -17)" fill="#000" stroke="#000" strokeWidth={1.4} />
+          </g>
+        </mask>
       </defs>
-      <g className="la-shield-user__guard">
-        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-        <g clipPath={`url(#la-shield-user-${id})`}>
-          <g className="la-shield-user__user">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <g clipPath={`url(#la-shield-user-clip-${id})`}>
+        <g className="la-shield-user__user">
+          <g mask={`url(#la-shield-user-head-${id})`}>
             <path d="M6.376 18.91a6 6 0 0 1 11.249.003" />
             <circle cx="12" cy="11" r="4" />
           </g>
+          <path className="la-shield-user__fx-helm" d="M6.6 11.4a5.4 5.4 0 0 1 10.8 0v3.8c0 1.2-1.6 1.6-3.2 1.8L12 17.8l-2.2-.8c-1.6-.2-3.2-.6-3.2-1.8z" fill="currentColor" stroke="none" mask={`url(#la-shield-user-slit-${id})`} />
         </g>
       </g>
     </svg>

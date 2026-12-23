@@ -6,39 +6,34 @@ export interface FolderCodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Dropped on the desk (shared by the folder-* icons): the folder hops, tilted, and lands with a thud. Code opens up: the brackets squeeze and spring apart, a slash is typed between them, and they close up again.
+// Typing a tag: the brackets part, a text cursor blinks between them, then leans over and becomes the slash of </>, and the brackets close up again.
 const css = `
-.la-folder-code__folder { transform-box: view-box; transform-origin: 12px 12px; }
-.la-folder-code__fx-slash { opacity: 0; }
-.la-folder-code:hover .la-folder-code__folder, .la-folder-code.la-on .la-folder-code__folder { animation: la-folder-code-hop .42s both; }
-.la-folder-code:hover .la-folder-code__left, .la-folder-code.la-on .la-folder-code__left { animation: la-folder-code-left 1.05s both; }
-.la-folder-code:hover .la-folder-code__right, .la-folder-code.la-on .la-folder-code__right { animation: la-folder-code-right 1.05s both; }
-.la-folder-code:hover .la-folder-code__fx-slash, .la-folder-code.la-on .la-folder-code__fx-slash { animation: la-folder-code-type 1.05s both; }
-@keyframes la-folder-code-hop {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  38% { transform: translateY(-2px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
-}
+.la-folder-code__fx-cursor { transform-box: view-box; transform-origin: 12px 13px; opacity: 0; }
+.la-folder-code:hover .la-folder-code__left, .la-folder-code.la-on .la-folder-code__left { animation: la-folder-code-left 1.15s both; }
+.la-folder-code:hover .la-folder-code__right, .la-folder-code.la-on .la-folder-code__right { animation: la-folder-code-right 1.15s both; }
+.la-folder-code:hover .la-folder-code__fx-cursor, .la-folder-code.la-on .la-folder-code__fx-cursor { animation: la-folder-code-lean 1.15s both, la-folder-code-blink 1.15s steps(1, end) both; }
 @keyframes la-folder-code-left {
-  0%, 10% { transform: none; animation-timing-function: ease-in-out; }
-  26% { transform: translateX(0.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  42%, 66% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  86%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14%, 74% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
 @keyframes la-folder-code-right {
-  0%, 10% { transform: none; animation-timing-function: ease-in-out; }
-  26% { transform: translateX(-0.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  42%, 66% { transform: translateX(3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  86%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14%, 74% { transform: translateX(3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
-@keyframes la-folder-code-type {
-  0%, 40% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0.85; opacity: 0; animation-timing-function: steps(1, end); }
-  40.1% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0.85; opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 64% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: steps(1, end); }
-  68%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 0; }
+@keyframes la-folder-code-lean {
+  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  52%, 100% { transform: rotate(24deg); }
 }
-@media (prefers-reduced-motion: reduce) { .la-folder-code .la-folder-code__folder, .la-folder-code .la-folder-code__left, .la-folder-code .la-folder-code__right, .la-folder-code .la-folder-code__fx-slash { animation: none !important; } }
+@keyframes la-folder-code-blink {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  23% { opacity: 0; }
+  32% { opacity: 1; }
+  76%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-folder-code .la-folder-code__left, .la-folder-code .la-folder-code__right, .la-folder-code .la-folder-code__fx-cursor { animation: none !important; } }
 `
 
 export function FolderCodeIcon({ size = 24, animate, className, ...props }: FolderCodeIconProps) {
@@ -57,12 +52,10 @@ export function FolderCodeIcon({ size = 24, animate, className, ...props }: Fold
       {...props}
     >
       <style>{css}</style>
-      <g className="la-folder-code__folder">
-        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" />
-        <path className="la-folder-code__left" d="M10 10.5 8 13l2 2.5" />
-        <path className="la-folder-code__right" d="m14 10.5 2 2.5-2 2.5" />
-        <path className="la-folder-code__fx-slash" pathLength={1} d="m11 15.5 2-5" />
-      </g>
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" />
+      <path className="la-folder-code__left" d="M10 10.5 8 13l2 2.5" />
+      <path className="la-folder-code__right" d="m14 10.5 2 2.5-2 2.5" />
+      <path className="la-folder-code__fx-cursor" d="M12 9.2v7.6" />
     </svg>
   )
 }

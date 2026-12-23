@@ -6,17 +6,18 @@ export interface MailQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// What is in here? The flap swings open and the ? tilts its head one way and then the other, puzzled, and
-// straightens as the flap is slapped shut.
+// What is in here? The flap swings open and the question mark snaps into an exclamation mark: "oh!" Then the flap is slapped shut
+// and it is a question again.
 const css = `
 .la-mail-question-mark__fx-lower, .la-mail-question-mark__fx-raised { transform-box: view-box; transform-origin: 12px 7px; }
 .la-mail-question-mark__fx-lower, .la-mail-question-mark__fx-raised, .la-mail-question-mark__fx-mouth { opacity: 0; }
-.la-mail-question-mark__mark { transform-box: view-box; transform-origin: 20px 22px; }
+.la-mail-question-mark__fx-stem { opacity: 0; }
 .la-mail-question-mark:hover .la-mail-question-mark__envelope, .la-mail-question-mark.la-on .la-mail-question-mark__envelope { animation: la-mail-question-mark-jolt 1s both; }
 .la-mail-question-mark:hover .la-mail-question-mark__fx-lower, .la-mail-question-mark.la-on .la-mail-question-mark__fx-lower { animation: la-mail-question-mark-flap 1s both; }
 .la-mail-question-mark:hover .la-mail-question-mark__fx-raised, .la-mail-question-mark.la-on .la-mail-question-mark__fx-raised { animation: la-mail-question-mark-raised 1s both; }
 .la-mail-question-mark:hover .la-mail-question-mark__fx-mouth, .la-mail-question-mark.la-on .la-mail-question-mark__fx-mouth { animation: la-mail-question-mark-mouth 1s both; }
-.la-mail-question-mark:hover .la-mail-question-mark__mark, .la-mail-question-mark.la-on .la-mail-question-mark__mark { animation: la-mail-question-mark-tilt 1s both; }
+.la-mail-question-mark:hover .la-mail-question-mark__hook, .la-mail-question-mark.la-on .la-mail-question-mark__hook { animation: la-mail-question-mark-hook 1s both; }
+.la-mail-question-mark:hover .la-mail-question-mark__fx-stem, .la-mail-question-mark.la-on .la-mail-question-mark__fx-stem { animation: la-mail-question-mark-stem 1s both; }
 @keyframes la-mail-question-mark-flap {
   0%, 3% { opacity: 0; transform: scaleY(.62); animation-timing-function: steps(1, end); }
   3.1% { opacity: 1; transform: scaleY(.62); animation-timing-function: linear; }
@@ -43,13 +44,21 @@ const css = `
   69% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
   85%, 100% { transform: none; }
 }
-@keyframes la-mail-question-mark-tilt {
-  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  28% { transform: rotate(-24deg); animation-timing-function: ease-in-out; }
-  56% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  76%, 100% { transform: none; }
+@keyframes la-mail-question-mark-hook {
+  0%, 6% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  16.1% { opacity: 0; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  66% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { opacity: 1; stroke-dasharray: 1.05 2; }
 }
-@media (prefers-reduced-motion: reduce) { .la-mail-question-mark .la-mail-question-mark__envelope, .la-mail-question-mark .la-mail-question-mark__fx-lower, .la-mail-question-mark .la-mail-question-mark__fx-raised, .la-mail-question-mark .la-mail-question-mark__fx-mouth, .la-mail-question-mark .la-mail-question-mark__mark { animation: none !important; } }
+@keyframes la-mail-question-mark-stem {
+  0% { opacity: 0; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  16% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26%, 58% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  66% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  66.1%, 100% { opacity: 0; stroke-dasharray: .05 2; }
+}
+@media (prefers-reduced-motion: reduce) { .la-mail-question-mark .la-mail-question-mark__envelope, .la-mail-question-mark .la-mail-question-mark__fx-lower, .la-mail-question-mark .la-mail-question-mark__fx-raised, .la-mail-question-mark .la-mail-question-mark__fx-mouth, .la-mail-question-mark .la-mail-question-mark__hook, .la-mail-question-mark .la-mail-question-mark__fx-stem { animation: none !important; } }
 `
 
 export function MailQuestionMarkIcon({ size = 24, animate, className, ...props }: MailQuestionMarkIconProps) {
@@ -83,10 +92,9 @@ export function MailQuestionMarkIcon({ size = 24, animate, className, ...props }
         <path className="la-mail-question-mark__fx-lower" d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7" />
         <path className="la-mail-question-mark__fx-raised" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
       </g>
-      <g className="la-mail-question-mark__mark">
-        <path d="M20 18.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />
-        <path d="M20 22h.01" />
-      </g>
+      <path className="la-mail-question-mark__hook" pathLength={1} d="M20 18.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />
+      <path className="la-mail-question-mark__fx-stem" pathLength={1} d="M20 18.5v-5" />
+      <path d="M20 22h.01" />
     </svg>
   )
 }

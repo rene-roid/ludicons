@@ -6,30 +6,55 @@ export interface TextAlignJustifyIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Justified: the lines draw in to ragged lengths on the right, then shoot out one after another until both edges are flush.
+// Typing justified text: the lines are cleared to the left, a caret types each one to a ragged length, and as it is
+// finished the line snaps out flush with both edges.
 const css = `
-.la-text-align-justify:hover .la-text-align-justify__top, .la-text-align-justify.la-on .la-text-align-justify__top { animation: la-text-align-justify-top .9s both; }
-.la-text-align-justify:hover .la-text-align-justify__mid, .la-text-align-justify.la-on .la-text-align-justify__mid { animation: la-text-align-justify-mid .9s 50ms both; }
-.la-text-align-justify:hover .la-text-align-justify__low, .la-text-align-justify.la-on .la-text-align-justify__low { animation: la-text-align-justify-low .9s 100ms both; }
-@keyframes la-text-align-justify-top {
-  0% { stroke-dasharray: 19 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  34% { stroke-dasharray: 13 40; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  56% { stroke-dasharray: 12 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76%, 100% { stroke-dasharray: 19 40; stroke-dashoffset: 0; }
+.la-text-align-justify .la-text-align-justify__fx-caret { opacity: 0; }
+.la-text-align-justify:hover .la-text-align-justify__line-1, .la-text-align-justify.la-on .la-text-align-justify__line-1 { animation: la-text-align-justify-line-1 1.15s both; }
+.la-text-align-justify:hover .la-text-align-justify__line-2, .la-text-align-justify.la-on .la-text-align-justify__line-2 { animation: la-text-align-justify-line-2 1.15s both; }
+.la-text-align-justify:hover .la-text-align-justify__line-3, .la-text-align-justify.la-on .la-text-align-justify__line-3 { animation: la-text-align-justify-line-3 1.15s both; }
+.la-text-align-justify:hover .la-text-align-justify__fx-caret, .la-text-align-justify.la-on .la-text-align-justify__fx-caret { animation: la-text-align-justify-caret 1.15s steps(1, end) both; }
+@keyframes la-text-align-justify-line-1 {
+  0% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  14.1%, 19.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; stroke-dasharray: 5.4 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  26% { opacity: 1; stroke-dasharray: 12.24 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  32%, 100% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; }
 }
-@keyframes la-text-align-justify-mid {
-  0% { stroke-dasharray: 19 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  34% { stroke-dasharray: 7 40; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  56% { stroke-dasharray: 6 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76%, 100% { stroke-dasharray: 19 40; stroke-dashoffset: 0; }
+@keyframes la-text-align-justify-line-2 {
+  0% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  14.1%, 39.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  40% { opacity: 1; stroke-dasharray: 5.4 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  46% { opacity: 1; stroke-dasharray: 9.9 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  52%, 100% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; }
 }
-@keyframes la-text-align-justify-low {
-  0% { stroke-dasharray: 19 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  34% { stroke-dasharray: 10 40; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  56% { stroke-dasharray: 9 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76%, 100% { stroke-dasharray: 19 40; stroke-dashoffset: 0; }
+@keyframes la-text-align-justify-line-3 {
+  0% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  14.1%, 59.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  60% { opacity: 1; stroke-dasharray: 5.4 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  66% { opacity: 1; stroke-dasharray: 13.5 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  72%, 100% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-text-align-justify .la-text-align-justify__top, .la-text-align-justify .la-text-align-justify__mid, .la-text-align-justify .la-text-align-justify__low { animation: none !important; } }
+@keyframes la-text-align-justify-caret {
+  0%, 13.9% { opacity: 0; transform: translate(3px, 5px); }
+  14% { opacity: 1; transform: translate(3px, 5px); }
+  20% { opacity: 1; transform: translate(8.4px, 5px); }
+  26% { opacity: 1; transform: translate(15.24px, 5px); }
+  32% { opacity: 1; transform: translate(21px, 5px); }
+  36% { opacity: 1; transform: translate(3px, 12px); }
+  40% { opacity: 1; transform: translate(8.4px, 12px); }
+  46% { opacity: 1; transform: translate(12.9px, 12px); }
+  52% { opacity: 1; transform: translate(21px, 12px); }
+  56% { opacity: 1; transform: translate(3px, 19px); }
+  60% { opacity: 1; transform: translate(8.4px, 19px); }
+  66% { opacity: 1; transform: translate(16.5px, 19px); }
+  72% { opacity: 1; transform: translate(21px, 19px); }
+  80%, 100% { opacity: 0; transform: translate(21px, 19px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-text-align-justify .la-text-align-justify__line-1, .la-text-align-justify .la-text-align-justify__line-2, .la-text-align-justify .la-text-align-justify__line-3, .la-text-align-justify .la-text-align-justify__fx-caret { animation: none !important; } }
 `
 
 export function TextAlignJustifyIcon({ size = 24, animate, className, ...props }: TextAlignJustifyIconProps) {
@@ -48,9 +73,10 @@ export function TextAlignJustifyIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <path className="la-text-align-justify__top" d="M3 5h18" />
-      <path className="la-text-align-justify__mid" d="M3 12h18" />
-      <path className="la-text-align-justify__low" d="M3 19h18" />
+      <path className="la-text-align-justify__line-1" d="M3 5h18" />
+      <path className="la-text-align-justify__line-2" d="M3 12h18" />
+      <path className="la-text-align-justify__line-3" d="M3 19h18" />
+      <path className="la-text-align-justify__fx-caret" d="M0-2.8v5.6" />
     </svg>
   )
 }

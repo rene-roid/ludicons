@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface FileClockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,31 +6,39 @@ export interface FileClockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Time's up: a dark wedge sweeps clockwise round the dial like a kitchen timer while the page is tipped back, the dial is
-// full as the page is slapped down, and the wedge then runs out the same way round, leaving the hands.
+// Time's up: a dark wedge sweeps round the dial like a kitchen timer until the clock is solid with white hands, and it goes off,
+// ringing out twice across the page; then the wedge runs out the same way round.
+// The hands swap from ink to white exactly where the wedge has passed.
 const css = `
-.la-file-clock__fx-time { transform-box: view-box; transform-origin: 7px 17px; transform: rotate(-90deg); opacity: 0; }
-.la-file-clock__page { transform-box: view-box; transform-origin: 12px 12px; }
-.la-file-clock:hover .la-file-clock__page, .la-file-clock.la-on .la-file-clock__page { animation: la-file-clock-handle 1s both; }
-.la-file-clock:hover .la-file-clock__fx-time, .la-file-clock.la-on .la-file-clock__fx-time { animation: la-file-clock-time 1s both; }
-@keyframes la-file-clock-handle {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  20%, 30% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  58%, 100% { transform: none; }
-}
+.la-file-clock__fx-time { transform-box: view-box; transform-origin: 7px 17px; transform: rotate(-90deg); }
+.la-file-clock__fx-time, .la-file-clock__fx-ray { opacity: 0; }
+.la-file-clock:hover .la-file-clock__fx-time, .la-file-clock.la-on .la-file-clock__fx-time { animation: la-file-clock-time 1.2s both, la-file-clock-show 1.2s both; }
+.la-file-clock:hover .la-file-clock__fx-ray, .la-file-clock.la-on .la-file-clock__fx-ray { animation: la-file-clock-ray 1.2s both; }
 @keyframes la-file-clock-time {
-  0% { opacity: 1; stroke-dasharray: 0 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
-  39.9% { opacity: 1; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  40%, 49.9% { opacity: 1; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  88% { opacity: 1; stroke-dasharray: 1.1 3; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 0; stroke-dasharray: 1.1 3; stroke-dashoffset: -1.1; }
+  0% { stroke-dasharray: 0 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  42% { stroke-dasharray: 1.02 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  66% { stroke-dasharray: 1.02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  92%, 100% { stroke-dasharray: 1.02 3; stroke-dashoffset: -1.02; }
 }
-@media (prefers-reduced-motion: reduce) { .la-file-clock .la-file-clock__page, .la-file-clock .la-file-clock__fx-time { animation: none !important; } }
+@keyframes la-file-clock-show {
+  0%, 0% { opacity: 0; }
+  0.1%, 92% { opacity: 1; }
+  92.1%, 100% { opacity: 0; }
+}
+@keyframes la-file-clock-ray {
+  0%, 42% { opacity: 0; stroke-dasharray: .01 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  42.1% { opacity: 1; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  54%, 55% { opacity: 1; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .8, .6); }
+  69% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.85; animation-timing-function: steps(1, end); }
+  69.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -.85; }
+}
+@media (prefers-reduced-motion: reduce) { .la-file-clock .la-file-clock__fx-time, .la-file-clock .la-file-clock__fx-ray { animation: none !important; } }
 `
 
 export function FileClockIcon({ size = 24, animate, className, ...props }: FileClockIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,13 +54,28 @@ export function FileClockIcon({ size = 24, animate, className, ...props }: FileC
       {...props}
     >
       <style>{css}</style>
-      <g className="la-file-clock__page">
-        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-        <path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512" />
-        <path d="M7 15.5v1.7l1 .625" />
-        <circle className="la-file-clock__fx-time" pathLength={1} cx="7" cy="17" r="2.2" strokeWidth={4.4} strokeLinecap="butt" />
-        <circle cx="7" cy="17" r="5" />
+      <defs>
+        <mask id={`la-file-clock-dial-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path d="M7 15.5v1.7l1 .625" stroke="#000" strokeWidth={1.8} />
+        </mask>
+        <mask id={`la-file-clock-hands-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-file-clock__fx-time" pathLength={1} cx="7" cy="17" r="2.5" strokeWidth={5} strokeLinecap="butt" stroke="#000" />
+        </mask>
+      </defs>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+      <path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512" />
+      <g mask={`url(#la-file-clock-dial-${id})`}>
+        <circle className="la-file-clock__fx-time" pathLength={1} cx="7" cy="17" r="2.5" strokeWidth={5} strokeLinecap="butt" />
       </g>
+      <g mask={`url(#la-file-clock-hands-${id})`}>
+        <path d="M7 15.5v1.7l1 .625" />
+      </g>
+      <circle cx="7" cy="17" r="5" />
+      <path className="la-file-clock__fx-ray" pathLength={1} d="M8.62 9.37L9.12 7.02" />
+      <path className="la-file-clock__fx-ray" pathLength={1} d="M12.8 11.78L14.58 10.17" />
+      <path className="la-file-clock__fx-ray" pathLength={1} d="M14.76 16.18L17.14 15.93" />
     </svg>
   )
 }

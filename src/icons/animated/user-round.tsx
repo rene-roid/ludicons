@@ -6,27 +6,40 @@ export interface UserRoundIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Looks around: the person leans out to one side to peek past you, holds it, then leans across to the other side and
-// straightens up. The head rolls along the shoulders, turning about the centre of their arc, so the two never come
-// apart, and the shoulders tip a little after it.
+// Says hello: the blank bust makes room, an arm shoots up from its shoulder and waves, and a smiling face shows on
+// the head for as long as the wave lasts.
 const css = `
-.la-user-round .la-user-round__head { transform-box: view-box; transform-origin: 12px 21px; }
-.la-user-round .la-user-round__body { transform-box: view-box; transform-origin: 12px 21px; }
-.la-user-round:hover .la-user-round__head, .la-user-round.la-on .la-user-round__head { animation: la-user-round-peek 1.2s both; }
-.la-user-round:hover .la-user-round__body, .la-user-round.la-on .la-user-round__body { animation: la-user-round-tip 1.2s both; }
-@keyframes la-user-round-peek {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  24%, 34% { transform: rotate(-20deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  58%, 68% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+.la-user-round .la-user-round__fx-arm { opacity: 0; transform-box: view-box; transform-origin: 16px 15px; }
+.la-user-round .la-user-round__fx-face { opacity: 0; }
+.la-user-round:hover .la-user-round__person, .la-user-round.la-on .la-user-round__person { animation: la-user-round-room 1.15s both; }
+.la-user-round:hover .la-user-round__fx-arm, .la-user-round.la-on .la-user-round__fx-arm { animation: la-user-round-wave 1.15s both; }
+.la-user-round:hover .la-user-round__fx-face, .la-user-round.la-on .la-user-round__fx-face { animation: la-user-round-face 1.15s steps(1, end) both; }
+@keyframes la-user-round-room {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13.04% { transform: translateX(-2px); }
+  76.52% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.91% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-user-round-tip {
-  0%, 3% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  27%, 36% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  61%, 70% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  96%, 100% { transform: none; }
+@keyframes la-user-round-wave {
+  0% { opacity: 0; transform: rotate(30deg) scale(.1); }
+  9.48% { opacity: 0; transform: rotate(30deg) scale(.1); }
+  9.57% { opacity: 1; transform: rotate(30deg) scale(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22.61% { opacity: 1; transform: rotate(-16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35.65% { opacity: 1; transform: rotate(16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48.7% { opacity: 1; transform: rotate(-16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  61.74% { opacity: 1; transform: rotate(16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72.17% { opacity: 1; transform: rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  80.87% { opacity: 1; transform: rotate(30deg) scale(.1); }
+  80.96% { opacity: 0; transform: rotate(30deg) scale(.1); }
+  100% { opacity: 0; transform: rotate(30deg) scale(.1); }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round .la-user-round__head, .la-user-round .la-user-round__body { animation: none !important; } }
+@keyframes la-user-round-face {
+  0% { opacity: 0; }
+  13.04% { opacity: 1; }
+  82.61% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-round .la-user-round__person, .la-user-round .la-user-round__fx-arm, .la-user-round .la-user-round__fx-face { animation: none !important; } }
 `
 
 export function UserRoundIcon({ size = 24, animate, className, ...props }: UserRoundIconProps) {
@@ -45,8 +58,18 @@ export function UserRoundIcon({ size = 24, animate, className, ...props }: UserR
       {...props}
     >
       <style>{css}</style>
-      <path className="la-user-round__body" d="M20 21a8 8 0 0 0-16 0" />
-      <circle className="la-user-round__head" cx="12" cy="8" r="5" />
+      <g className="la-user-round__person">
+        <circle cx="12" cy="8" r="5" />
+        <path d="M20 21a8 8 0 0 0-16 0" />
+        <g className="la-user-round__fx-face">
+          <path className="la-user-round__fx-face-eyes" d="M10.3 7.2h.01M13.7 7.2h.01" />
+          <path className="la-user-round__fx-face-smile" strokeWidth={1.5} d="M10.2 9.6q1.8 1.7 3.6 0" />
+        </g>
+      </g>
+      <g className="la-user-round__fx-arm">
+        <path className="la-user-round__fx-arm-bone" d="M16.5 14.5 20 7.5" />
+        <circle className="la-user-round__fx-arm-hand" cx="20.1" cy="7.2" r=".6" />
+      </g>
     </svg>
   )
 }

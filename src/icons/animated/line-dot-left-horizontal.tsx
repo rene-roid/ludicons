@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LineDotLeftHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,26 +6,35 @@ export interface LineDotLeftHorizontalIconProps extends Omit<SVGProps<SVGSVGElem
   animate?: boolean
 }
 
-// The dot is a slider: it draws back, zips along its line to the right end, holds, and slides home.
+// Loaded and fired: the dot swallows its line and fills up solid, then lets it go: sparks burst off it and the line shoots
+// out to full length while the dot empties.
 const css = `
-.la-line-dot-left-horizontal__fx-track { opacity: 0; }
-.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__dot, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__dot { animation: la-line-dot-left-horizontal-dot .95s linear both; }
-.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__fx-track, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__fx-track { animation: la-line-dot-left-horizontal-track .95s linear both; }
-@keyframes la-line-dot-left-horizontal-dot {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  14% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  48%, 60% { transform: translateX(12px); animation-timing-function: cubic-bezier(.3,0,.2,1); }
-  96%, 100% { transform: none; }
+.la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-fill { transform-box: view-box; transform-origin: 6px 12px; transform: scale(0); }
+.la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-spark { opacity: 0; }
+.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__line, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__line { animation: la-line-dot-left-horizontal-line 1.05s both; }
+.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__fx-fill, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__fx-fill { animation: la-line-dot-left-horizontal-fill 1.05s both; }
+.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__fx-spark, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__fx-spark { animation: la-line-dot-left-horizontal-spark 1.05s steps(1, end) both; }
+@keyframes la-line-dot-left-horizontal-line {
+  0% { stroke-dasharray: 12 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  28%, 44% { stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62%, 100% { stroke-dasharray: 12 60; stroke-dashoffset: 0; }
 }
-@keyframes la-line-dot-left-horizontal-track {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  97%, 100% { opacity: 0; }
+@keyframes la-line-dot-left-horizontal-fill {
+  0%, 10% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  27% { transform: scale(.5); animation-timing-function: steps(1, end); }
+  27.1%, 66% { transform: none; animation-timing-function: steps(1, end); }
+  66.1% { transform: scale(.5); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  82%, 100% { transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-line-dot-left-horizontal .la-line-dot-left-horizontal__dot, .la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-track { animation: none !important; } }
+@keyframes la-line-dot-left-horizontal-spark {
+  0% { opacity: 0; }
+  44% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-line-dot-left-horizontal .la-line-dot-left-horizontal__line, .la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-fill, .la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-spark { animation: none !important; } }
 `
 
 export function LineDotLeftHorizontalIcon({ size = 24, animate, className, ...props }: LineDotLeftHorizontalIconProps) {
-  const maskId = `la-line-dot-left-horizontal-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -41,17 +50,15 @@ export function LineDotLeftHorizontalIcon({ size = 24, animate, className, ...pr
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <circle className="la-line-dot-left-horizontal__dot" cx="6" cy="12" r="3" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <g mask={`url(#${maskId})`}>
-        <path d="M9 12h12" />
-        <path className="la-line-dot-left-horizontal__fx-track" d="M3 12h6" />
-      </g>
-      <circle className="la-line-dot-left-horizontal__dot" cx="6" cy="12" r="3" />
+      <path className="la-line-dot-left-horizontal__line" d="M9 12h12" />
+      <circle cx="6" cy="12" r="3" />
+      <circle className="la-line-dot-left-horizontal__fx-fill" cx="6" cy="12" r="3" fill="currentColor" stroke="none" />
+      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M10.313 16.313L11.02 17.02" />
+      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M6 18.1L6 19.1" />
+      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M1.687 16.313L0.98 17.02" />
+      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M10.313 7.687L11.02 6.98" />
+      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M6 5.9L6 4.9" />
+      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M1.687 7.687L0.98 6.98" />
     </svg>
   )
 }

@@ -6,28 +6,34 @@ export interface TextQuoteIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Quoted: the bar is drawn up and the two lines slip back to the margin; then the bar drives down like a gate and
-// knocks one line, then the other, into the indent.
+// Open quote: the two quoted lines are drawn back to the bar, a big quotation mark pops up in their place and is held,
+// and then the words pour out of it again, one line after the other. The mark is a __fx- prop.
 const css = `
-.la-text-quote:hover .la-text-quote__bar, .la-text-quote.la-on .la-text-quote__bar { animation: la-text-quote-bar 1.05s both; }
+.la-text-quote .la-text-quote__fx-mark { opacity: 0; transform-box: view-box; transform-origin: 13.5px 15.5px; }
 .la-text-quote:hover .la-text-quote__row-1, .la-text-quote.la-on .la-text-quote__row-1 { animation: la-text-quote-row-1 1.05s both; }
 .la-text-quote:hover .la-text-quote__row-2, .la-text-quote.la-on .la-text-quote__row-2 { animation: la-text-quote-row-2 1.05s both; }
-@keyframes la-text-quote-bar {
-  0% { opacity: 1; stroke-dasharray: 1.06 3; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  22%, 48% { opacity: 1; stroke-dasharray: .02 3; animation-timing-function: cubic-bezier(.4, 0, .8, 1); }
-  64%, 100% { opacity: 1; stroke-dasharray: 1.06 3; }
-}
+.la-text-quote:hover .la-text-quote__fx-mark, .la-text-quote.la-on .la-text-quote__fx-mark { animation: la-text-quote-mark 1.05s both; }
 @keyframes la-text-quote-row-1 {
-  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  36%, 48% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76%, 100% { transform: none; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  20% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
+  20.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
+  56% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  80%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-text-quote-row-2 {
-  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  34%, 58% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88%, 100% { transform: none; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  20% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
+  20.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
+  62% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  90%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-text-quote .la-text-quote__bar, .la-text-quote .la-text-quote__row-1, .la-text-quote .la-text-quote__row-2 { animation: none !important; } }
+@keyframes la-text-quote-mark {
+  0%, 20% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
+  20.1% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 55.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  56%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-text-quote .la-text-quote__row-1, .la-text-quote .la-text-quote__row-2, .la-text-quote .la-text-quote__fx-mark { animation: none !important; } }
 `
 
 export function TextQuoteIcon({ size = 24, animate, className, ...props }: TextQuoteIconProps) {
@@ -47,9 +53,10 @@ export function TextQuoteIcon({ size = 24, animate, className, ...props }: TextQ
     >
       <style>{css}</style>
       <path d="M17 5H3" />
-      <path className="la-text-quote__row-1" d="M21 12H8" />
-      <path className="la-text-quote__row-2" d="M21 19H8" />
-      <path className="la-text-quote__bar" pathLength={1} d="M3 12v7" />
+      <path className="la-text-quote__row-1" pathLength={1} d="M21 12H8" />
+      <path className="la-text-quote__row-2" pathLength={1} d="M21 19H8" />
+      <path d="M3 12v7" />
+      <path className="la-text-quote__fx-mark" fill="currentColor" d="M12 12c-2 .6-3 2.2-3 5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0M18.5 12c-2 .6-3 2.2-3 5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0" />
     </svg>
   )
 }

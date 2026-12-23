@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface UserCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,32 +6,58 @@ export interface UserCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Approved: the person lifts their chin as the tick's long stroke is drawn back, the tick is flicked out, and they
-// give it one deep nod, the shoulders dipping with it.
+// Verified: the tick is wiped and flicked back in, and the moment it lands the avatar fills up solid from the
+// shoulders to the crown and stands tall; then the ink drains away again.
 const css = `
-.la-user-check:hover .la-user-check__head, .la-user-check.la-on .la-user-check__head { animation: la-user-check-nod 1s both; }
-.la-user-check:hover .la-user-check__body, .la-user-check.la-on .la-user-check__body { animation: la-user-check-dip 1s both; }
-.la-user-check:hover .la-user-check__tick, .la-user-check.la-on .la-user-check__tick { animation: la-user-check-flick 1s both; }
-@keyframes la-user-check-nod {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  26%, 32% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44%, 56% { transform: translateY(2.6px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  88%, 100% { transform: none; }
+.la-user-check .la-user-check__fx-solid { opacity: 0; }
+.la-user-check .la-user-check__fx-solid-level { transform: translateY(22px); }
+.la-user-check:hover .la-user-check__tick, .la-user-check.la-on .la-user-check__tick { animation: la-user-check-tick 1.15s both; }
+.la-user-check:hover .la-user-check__gate, .la-user-check.la-on .la-user-check__gate { animation: la-user-check-gate 1.15s steps(1, end) both; }
+.la-user-check:hover .la-user-check__person, .la-user-check.la-on .la-user-check__person { animation: la-user-check-proud 1.15s both; }
+.la-user-check:hover .la-user-check__fx-solid, .la-user-check.la-on .la-user-check__fx-solid { animation: la-user-check-ink 1.15s steps(1, end) both; }
+.la-user-check:hover .la-user-check__fx-solid-level, .la-user-check.la-on .la-user-check__fx-solid-level { animation: la-user-check-flood 1.15s both; }
+@keyframes la-user-check-tick {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  13.04% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
+  23.48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  37.39% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-user-check-dip {
-  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44%, 56% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-user-check-gate {
+  0% { opacity: 1; }
+  13.04% { opacity: 0; }
+  23.48% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@keyframes la-user-check-flick {
-  0% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  26%, 32% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .45; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  44%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+@keyframes la-user-check-proud {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.61% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.91% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43.48% { transform: translateY(-1px); }
+  73.04% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.17% { transform: none; }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-check .la-user-check__head, .la-user-check .la-user-check__body, .la-user-check .la-user-check__tick { animation: none !important; } }
+@keyframes la-user-check-ink {
+  0% { opacity: 0; }
+  33.91% { opacity: 1; }
+  92.17% { opacity: 0; }
+}
+@keyframes la-user-check-flood {
+  0% { transform: translateY(22px); }
+  33.91% { transform: translateY(22px); animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  51.3% { transform: none; }
+  73.04% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.17% { transform: translateY(22px); }
+  100% { transform: translateY(22px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-check .la-user-check__tick, .la-user-check .la-user-check__gate, .la-user-check .la-user-check__person, .la-user-check .la-user-check__fx-solid, .la-user-check .la-user-check__fx-solid-level { animation: none !important; } }
 `
 
 export function UserCheckIcon({ size = 24, animate, className, ...props }: UserCheckIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const levelId = `la-user-check-level-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -47,9 +73,24 @@ export function UserCheckIcon({ size = 24, animate, className, ...props }: UserC
       {...props}
     >
       <style>{css}</style>
-      <path className="la-user-check__body" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle className="la-user-check__head" cx="9" cy="7" r="4" />
-      <path className="la-user-check__tick" pathLength={1} d="m16 11 2 2 4-4" />
+      <defs>
+        <clipPath id={levelId}>
+          <rect className="la-user-check__fx-solid-level" x="0" y="1" width="24" height="22" />
+        </clipPath>
+      </defs>
+      <g className="la-user-check__gate">
+        <path className="la-user-check__tick" pathLength={1} d="m16 11 2 2 4-4" />
+      </g>
+      <g className="la-user-check__person">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+      </g>
+      <g className="la-user-check__fx-solid" clipPath={`url(#${levelId})`}>
+        <g className="la-user-check__person" fill="currentColor">
+          <path className="la-user-check__fx-solid-body" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2z" />
+          <circle className="la-user-check__fx-solid-head" cx="9" cy="7" r="4" />
+        </g>
+      </g>
     </svg>
   )
 }

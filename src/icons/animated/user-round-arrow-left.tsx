@@ -6,31 +6,49 @@ export interface UserRoundArrowLeftIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// Sent back: the arrow draws back, then shoots left in under the person's shoulder, and the head and shoulders are
-// swept over the way it points; it slides back out and they straighten up.
+// Picked: the arrow draws back and jabs at the person twice, you there, and their hand shoots straight up, me, with a
+// big smile; it stays up for a beat and comes down again.
 const css = `
-.la-user-round-arrow-left .la-user-round-arrow-left__head { transform-box: view-box; transform-origin: 10px 21px; }
-.la-user-round-arrow-left .la-user-round-arrow-left__body { transform-box: view-box; transform-origin: 10px 21px; }
-.la-user-round-arrow-left:hover .la-user-round-arrow-left__arrow, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__arrow { animation: la-user-round-arrow-left-shoot 1.1s both; }
-.la-user-round-arrow-left:hover .la-user-round-arrow-left__head, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__head { animation: la-user-round-arrow-left-sweep 1.1s both; }
-.la-user-round-arrow-left:hover .la-user-round-arrow-left__body, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__body { animation: la-user-round-arrow-left-tip 1.1s both; }
-@keyframes la-user-round-arrow-left-shoot {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 24% { transform: translateX(.9px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  42%, 54% { transform: translateX(-7px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  88%, 100% { transform: none; }
+.la-user-round-arrow-left .la-user-round-arrow-left__fx-arm { opacity: 0; transform-box: view-box; transform-origin: 14px 15px; }
+.la-user-round-arrow-left .la-user-round-arrow-left__fx-face { opacity: 0; }
+.la-user-round-arrow-left:hover .la-user-round-arrow-left__arrow, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__arrow { animation: la-user-round-arrow-left-jab 1.15s both; }
+.la-user-round-arrow-left:hover .la-user-round-arrow-left__fx-arm, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__fx-arm { animation: la-user-round-arrow-left-arm 1.15s both; }
+.la-user-round-arrow-left:hover .la-user-round-arrow-left__head, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__head { animation: la-user-round-arrow-left-hop 1.15s both; }
+.la-user-round-arrow-left:hover .la-user-round-arrow-left__fx-face, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__fx-face { animation: la-user-round-arrow-left-face 1.15s steps(1, end) both; }
+@keyframes la-user-round-arrow-left-jab {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  9.57% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16.52% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.09% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  33.04% { transform: translateX(-4px); }
+  37.39% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.65% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-user-round-arrow-left-sweep {
-  0%, 32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 56% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-user-round-arrow-left-arm {
+  0% { opacity: 0; transform: rotate(20deg) scale(.1); }
+  33.83% { opacity: 0; transform: rotate(20deg) scale(.1); }
+  33.91% { opacity: 1; transform: rotate(20deg) scale(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46.09% { opacity: 1; transform: none; }
+  73.91% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  83.48% { opacity: 1; transform: rotate(20deg) scale(.1); }
+  83.57% { opacity: 0; transform: rotate(20deg) scale(.1); }
+  100% { opacity: 0; transform: rotate(20deg) scale(.1); }
 }
-@keyframes la-user-round-arrow-left-tip {
-  0%, 32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 56% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-user-round-arrow-left-face {
+  0% { opacity: 0; }
+  33.91% { opacity: 1; }
+  81.74% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-arrow-left .la-user-round-arrow-left__arrow, .la-user-round-arrow-left .la-user-round-arrow-left__head, .la-user-round-arrow-left .la-user-round-arrow-left__body { animation: none !important; } }
+@keyframes la-user-round-arrow-left-hop {
+  0% { transform: none; }
+  33.04% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  41.74% { transform: translateY(-1px); }
+  73.91% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85.22% { transform: none; }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-round-arrow-left .la-user-round-arrow-left__arrow, .la-user-round-arrow-left .la-user-round-arrow-left__fx-arm, .la-user-round-arrow-left .la-user-round-arrow-left__head, .la-user-round-arrow-left .la-user-round-arrow-left__fx-face { animation: none !important; } }
 `
 
 export function UserRoundArrowLeftIcon({ size = 24, animate, className, ...props }: UserRoundArrowLeftIconProps) {
@@ -49,11 +67,21 @@ export function UserRoundArrowLeftIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <path className="la-user-round-arrow-left__body" d="M2 21a8 8 0 0 1 12.664-6.5" />
-      <circle className="la-user-round-arrow-left__head" cx="10" cy="8" r="5" />
       <g className="la-user-round-arrow-left__arrow">
         <path d="m19 16-3 3" />
         <path d="M22 19h-6l3 3" />
+      </g>
+      <path d="M2 21a8 8 0 0 1 12.664-6.5" />
+      <g className="la-user-round-arrow-left__fx-arm">
+        <path className="la-user-round-arrow-left__fx-arm-bone" d="M14.664 14.5 19.5 6.5" />
+        <circle className="la-user-round-arrow-left__fx-arm-hand" cx="19.7" cy="6.2" r=".6" />
+      </g>
+      <g className="la-user-round-arrow-left__head">
+        <circle cx="10" cy="8" r="5" />
+        <g className="la-user-round-arrow-left__fx-face">
+          <path className="la-user-round-arrow-left__fx-face-eyes" d="M8.3 7.2h.01M11.7 7.2h.01" />
+          <path className="la-user-round-arrow-left__fx-face-smile" strokeWidth={1.5} d="M8.2 9.6q1.8 1.7 3.6 0" />
+        </g>
       </g>
     </svg>
   )

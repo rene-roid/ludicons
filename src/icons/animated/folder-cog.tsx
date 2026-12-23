@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface FolderCogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,38 +6,41 @@ export interface FolderCogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Dropped on the desk (shared by the folder-* icons): the folder hops, tilted, and lands with a thud. Settings: the cog turns
-// clockwise in two hard clicks and, geared to it, the folder is cranked a notch further over the other way each time; it
-// holds, then unwinds and lets the folder back level.
+// Cranked: the cog ratchets round three hard clicks and winds a page up out of the folder a notch at a time, then lets go, spins back and the page drops in with a thud.
 const css = `
-.la-folder-cog__folder { transform-box: view-box; transform-origin: 12px 12px; }
-.la-folder-cog__crank { transform-box: view-box; transform-origin: 12px 12px; }
+.la-folder-cog { overflow: visible; }
 .la-folder-cog__cog { transform-box: view-box; transform-origin: 18px 18px; }
-.la-folder-cog:hover .la-folder-cog__folder, .la-folder-cog.la-on .la-folder-cog__folder { animation: la-folder-cog-hop .42s both; }
-.la-folder-cog:hover .la-folder-cog__crank, .la-folder-cog.la-on .la-folder-cog__crank { animation: la-folder-cog-crank 1.2s both; }
-.la-folder-cog:hover .la-folder-cog__cog, .la-folder-cog.la-on .la-folder-cog__cog { animation: la-folder-cog-turn 1.2s both; }
-@keyframes la-folder-cog-hop {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  38% { transform: translateY(-2px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
-}
+.la-folder-cog__fx-page { opacity: 0; }
+.la-folder-cog:hover .la-folder-cog__cog, .la-folder-cog.la-on .la-folder-cog__cog { animation: la-folder-cog-crank 1.2s both; }
+.la-folder-cog:hover .la-folder-cog__fx-page, .la-folder-cog.la-on .la-folder-cog__fx-page { animation: la-folder-cog-lift 1.2s both; }
+.la-folder-cog:hover .la-folder-cog__folder, .la-folder-cog.la-on .la-folder-cog__folder { animation: la-folder-cog-thud 1.2s both; }
 @keyframes la-folder-cog-crank {
-  0%, 30% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  40%, 46% { transform: translateX(.3px) rotate(-4deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  56%, 66% { transform: translateX(.6px) rotate(-8deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  13%, 18% { transform: rotate(60deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  31%, 36% { transform: rotate(120deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  49%, 62% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76%, 100% { transform: none; }
 }
-@keyframes la-folder-cog-turn {
-  0%, 30% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  40%, 46% { transform: rotate(67deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  56%, 66% { transform: rotate(135deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-folder-cog-lift {
+  0% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  13%, 18% { transform: translateY(-5.5px); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  31%, 36% { transform: translateY(-9.5px); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  49%, 62% { transform: translateY(-13.5px); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
+  77%, 100% { transform: none; opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-folder-cog .la-folder-cog__folder, .la-folder-cog .la-folder-cog__crank, .la-folder-cog .la-folder-cog__cog { animation: none !important; } }
+@keyframes la-folder-cog-thud {
+  0%, 75% { transform: none; animation-timing-function: steps(1, end); }
+  76% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-folder-cog .la-folder-cog__cog, .la-folder-cog .la-folder-cog__fx-page, .la-folder-cog .la-folder-cog__folder { animation: none !important; } }
 `
 
 export function FolderCogIcon({ size = 24, animate, className, ...props }: FolderCogIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const slotId = `la-folder-cog-slot-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -53,10 +56,16 @@ export function FolderCogIcon({ size = 24, animate, className, ...props }: Folde
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={slotId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
+          <rect x="-14" y="-14" width="52" height="19.7" fill="white" />
+        </mask>
+      </defs>
       <g className="la-folder-cog__folder">
-        <g className="la-folder-cog__crank">
-          <path d="M10.3 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.98a2 2 0 0 1 1.69.9l.66 1.2A2 2 0 0 0 12 6h8a2 2 0 0 1 2 2v3.3" />
+        <g mask={`url(#${slotId})`}>
+          <path className="la-folder-cog__fx-page" d="M12.8 24V9a1 1 0 0 1 1-1h3.4l2.8 2.8V24" />
         </g>
+        <path d="M10.3 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.98a2 2 0 0 1 1.69.9l.66 1.2A2 2 0 0 0 12 6h8a2 2 0 0 1 2 2v3.3" />
         <g className="la-folder-cog__cog">
           <path d="m14.305 19.53.923-.382" />
           <path d="m15.228 16.852-.923-.383" />

@@ -6,24 +6,34 @@ export interface MonitorCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Approved: the tick is drawn back like a bowstring while the screen leans away on its stand, then it flicks out and swings the
-// screen over with it; the screen eases upright.
+// Installed: the tick is wound back to its first point, a progress bar runs across the screen from there until it is
+// full, and it snaps into the tick, which flicks out as the monitor takes the click.
 const css = `
-.la-monitor-check__screen { transform-box: view-box; transform-origin: 12px 17px; }
-.la-monitor-check:hover .la-monitor-check__screen, .la-monitor-check.la-on .la-monitor-check__screen { animation: la-monitor-check-swing 0.95s both; }
-.la-monitor-check:hover .la-monitor-check__tick, .la-monitor-check.la-on .la-monitor-check__tick { animation: la-monitor-check-flick 0.95s both; }
-@keyframes la-monitor-check-swing {
-  0%, 4% { transform: none; animation-timing-function: ease-in-out; }
-  30%, 34% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46%, 55% { transform: rotate(4.5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { transform: none; }
+.la-monitor-check .la-monitor-check__fx-bar { opacity: 0; }
+.la-monitor-check:hover .la-monitor-check__screen, .la-monitor-check.la-on .la-monitor-check__screen { animation: la-monitor-check-click 1.15s both; }
+.la-monitor-check:hover .la-monitor-check__tick, .la-monitor-check.la-on .la-monitor-check__tick { animation: la-monitor-check-tick 1.15s both; }
+.la-monitor-check:hover .la-monitor-check__fx-bar, .la-monitor-check.la-on .la-monitor-check__fx-bar { animation: la-monitor-check-load 1.15s both; }
+@keyframes la-monitor-check-click {
+  0%, 65% { transform: none; animation-timing-function: ease-out; }
+  69% { transform: translateY(1px); animation-timing-function: ease-in-out; }
+  82%, 100% { transform: none; }
 }
-@keyframes la-monitor-check-flick {
-  0%, 4% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  30%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.5; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-monitor-check-tick {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  12.9% { opacity: 1; stroke-dasharray: .25 2.1; animation-timing-function: steps(1, end); }
+  13% { opacity: 0; stroke-dasharray: .25 2.1; animation-timing-function: steps(1, end); }
+  57% { opacity: 1; stroke-dasharray: .25 2.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-monitor-check .la-monitor-check__screen, .la-monitor-check .la-monitor-check__tick { animation: none !important; } }
+@keyframes la-monitor-check-load {
+  0%, 12.9% { opacity: 0; stroke-dasharray: 2.6 30; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  13% { opacity: 1; stroke-dasharray: 2.6 30; stroke-dashoffset: 0; animation-timing-function: ease-out; }
+  24%, 28% { opacity: 1; stroke-dasharray: 5 30; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42%, 52% { opacity: 1; stroke-dasharray: 11 30; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  57% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  57.1%, 100% { opacity: 0; stroke-dasharray: 3 30; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-monitor-check .la-monitor-check__screen, .la-monitor-check .la-monitor-check__tick, .la-monitor-check .la-monitor-check__fx-bar { animation: none !important; } }
 `
 
 export function MonitorCheckIcon({ size = 24, animate, className, ...props }: MonitorCheckIconProps) {
@@ -43,8 +53,9 @@ export function MonitorCheckIcon({ size = 24, animate, className, ...props }: Mo
     >
       <style>{css}</style>
       <g className="la-monitor-check__screen">
-        <rect width="20" height="14" x="2" y="3" rx="2" />
         <path className="la-monitor-check__tick" pathLength={1} d="m9 10 2 2 4-4" />
+        <path className="la-monitor-check__fx-bar" strokeWidth={3} d="M6.7 10h10.6" />
+        <rect width="20" height="14" x="2" y="3" rx="2" />
       </g>
       <path d="M12 17v4" />
       <path d="M8 21h8" />

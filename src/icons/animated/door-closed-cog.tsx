@@ -27,7 +27,7 @@ const css = `
 @keyframes la-door-closed-cog-edge {
   0%, 12% { opacity: 0; transform: translateX(-2px) scaleY(.96); animation-timing-function: steps(1, end); }
   12.01% { opacity: 1; transform: translateX(-2.2px) scaleY(.956); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  20%, 28% { opacity: 1; transform: translateX(-1.4px) scaleY(.972); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  20%, 28% { opacity: 1; transform: translateX(-.4px) scaleY(.992); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   43%, 57% { opacity: 1; transform: translateX(1px) scaleY(1.02); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   70% { opacity: 1; transform: translateX(-2.2px) scaleY(.956); animation-timing-function: steps(1, end); }
   70.01%, 100% { opacity: 0; transform: translateX(-2px) scaleY(.96); }
@@ -35,7 +35,7 @@ const css = `
 @keyframes la-door-closed-cog-top {
   0%, 12% { opacity: 0; transform: scaleX(1.325) skewY(-3.762deg); animation-timing-function: steps(1, end); }
   12.01% { opacity: 1; transform: scaleX(1.357) skewY(-4.137deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  20%, 28% { opacity: 1; transform: scaleX(1.227) skewY(-2.636deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  20%, 28% { opacity: 1; transform: scaleX(1.065) skewY(-.751deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   43%, 57% { opacity: 1; transform: scaleX(.838) skewY(1.883deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   70% { opacity: 1; transform: scaleX(1.357) skewY(-4.137deg); animation-timing-function: steps(1, end); }
   70.01%, 100% { opacity: 0; transform: scaleX(1.325) skewY(-3.762deg); }
@@ -43,7 +43,7 @@ const css = `
 @keyframes la-door-closed-cog-bottom {
   0%, 12% { opacity: 0; transform: scaleX(1.254) skewY(2.885deg); animation-timing-function: steps(1, end); }
   12.01% { opacity: 1; transform: scaleX(1.279) skewY(3.173deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  20%, 28% { opacity: 1; transform: scaleX(1.178) skewY(2.021deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  20%, 28% { opacity: 1; transform: scaleX(1.051) skewY(.576deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   43%, 57% { opacity: 1; transform: scaleX(.873) skewY(-1.444deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   70% { opacity: 1; transform: scaleX(1.279) skewY(3.173deg); animation-timing-function: steps(1, end); }
   70.01%, 100% { opacity: 0; transform: scaleX(1.254) skewY(2.885deg); }
@@ -51,7 +51,7 @@ const css = `
 @keyframes la-door-closed-cog-cut-top {
   0%, 12% { opacity: 0; transform: scaleX(1.274); animation-timing-function: steps(1, end); }
   12.01% { opacity: 1; transform: scaleX(1.301); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  20%, 28% { opacity: 1; transform: scaleX(1.192); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  20%, 28% { opacity: 1; transform: scaleX(1.055); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   43%, 57% { opacity: 1; transform: scaleX(.863); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   70% { opacity: 1; transform: scaleX(1.301); animation-timing-function: steps(1, end); }
   70.01%, 100% { opacity: 0; transform: scaleX(1.274); }
@@ -59,7 +59,7 @@ const css = `
 @keyframes la-door-closed-cog-cut-floor {
   0%, 12% { opacity: 0; transform: scaleX(1.25); animation-timing-function: steps(1, end); }
   12.01% { opacity: 1; transform: scaleX(1.275); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  20%, 28% { opacity: 1; transform: scaleX(1.175); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  20%, 28% { opacity: 1; transform: scaleX(1.05); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   43%, 57% { opacity: 1; transform: scaleX(.875); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   70% { opacity: 1; transform: scaleX(1.275); animation-timing-function: steps(1, end); }
   70.01%, 100% { opacity: 0; transform: scaleX(1.25); }
@@ -67,7 +67,7 @@ const css = `
 @keyframes la-door-closed-cog-turn {
   0%, 12% { transform: none; animation-timing-function: steps(1, end); }
   12.01% { transform: translateX(2.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  20%, 28% { transform: translateX(2.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  20%, 28% { transform: translateX(3.7px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   43%, 57% { transform: translateX(4.7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   70% { transform: translateX(2.4px); animation-timing-function: steps(1, end); }
   70.01%, 100% { transform: none; }

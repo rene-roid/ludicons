@@ -11,9 +11,9 @@ export interface CloudyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // stands in while it moves, hidden wherever the near cloud is in front of it.
 const css = `
 .la-cloudy .la-cloudy__fx-far { opacity: 0; }
-.la-cloudy:hover .la-cloudy__back, .la-cloudy.la-on .la-cloudy__back { animation: la-cloudy-hide 1.2s steps(1, end) both; }
-.la-cloudy:hover .la-cloudy__fx-far, .la-cloudy.la-on .la-cloudy__fx-far { animation: la-cloudy-show 1.2s steps(1, end) both, la-cloudy-sink 1.2s both; }
-.la-cloudy:hover .la-cloudy__near, .la-cloudy.la-on .la-cloudy__near { animation: la-cloudy-pass 1.2s both; }
+.la-cloudy:hover .la-cloudy__back, .la-cloudy.la-on .la-cloudy__back { animation: la-cloudy-hide 1s steps(1, end) both; }
+.la-cloudy:hover .la-cloudy__fx-far, .la-cloudy.la-on .la-cloudy__fx-far { animation: la-cloudy-show 1s steps(1, end) both, la-cloudy-sink 1s both; }
+.la-cloudy:hover .la-cloudy__near, .la-cloudy.la-on .la-cloudy__near { animation: la-cloudy-pass 1s both; }
 @keyframes la-cloudy-hide {
   0% { opacity: 1; }
   1% { opacity: 0; }

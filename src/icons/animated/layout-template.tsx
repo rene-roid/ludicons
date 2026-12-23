@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LayoutTemplateIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,30 +6,38 @@ export interface LayoutTemplateIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Another template: under the fixed header the narrow block is pulled across to the left in front of the wide one,
-// which slips out from behind it to the right; a beat later they trade places back. The mask hides the wide block
-// where the narrow one covers it.
+// The template is filled in: content runs along the header, then rises in the wide block and in the narrow one until every slot is
+// solid; it holds, then clears out in the same order and leaves the empty template.
 const css = `
-.la-layout-template:hover .la-layout-template__narrow, .la-layout-template.la-on .la-layout-template__narrow { animation: la-layout-template-narrow 1.15s both; }
-.la-layout-template:hover .la-layout-template__wide, .la-layout-template.la-on .la-layout-template__wide { animation: la-layout-template-wide 1.15s both; }
-.la-layout-template:hover .la-layout-template__cover, .la-layout-template.la-on .la-layout-template__cover { animation: la-layout-template-narrow 1.15s both; }
-@keyframes la-layout-template-narrow {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13% { transform: translate(1px, 0); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  42%, 53% { transform: translate(-13px, 0); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  86%, 100% { transform: none; }
+.la-layout-template .la-layout-template__fx-head, .la-layout-template .la-layout-template__fx-wide, .la-layout-template .la-layout-template__fx-narrow { opacity: 0; transform-box: fill-box; }
+.la-layout-template .la-layout-template__fx-head { transform-origin: left; }
+.la-layout-template .la-layout-template__fx-wide { transform-origin: bottom; }
+.la-layout-template .la-layout-template__fx-narrow { transform-origin: bottom; }
+.la-layout-template:hover .la-layout-template__fx-head, .la-layout-template.la-on .la-layout-template__fx-head { animation: la-layout-template-head 1.1s both; }
+.la-layout-template:hover .la-layout-template__fx-wide, .la-layout-template.la-on .la-layout-template__fx-wide { animation: la-layout-template-wide 1.1s both; }
+.la-layout-template:hover .la-layout-template__fx-narrow, .la-layout-template.la-on .la-layout-template__fx-narrow { animation: la-layout-template-narrow 1.1s both; }
+@keyframes la-layout-template-head {
+  0% { opacity: 1; transform: scaleX(0); transform-origin: left; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  22% { opacity: 1; transform: none; transform-origin: left; animation-timing-function: steps(1, end); }
+  56% { opacity: 1; transform: none; transform-origin: right; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  73%, 100% { opacity: 1; transform: scaleX(0); transform-origin: right; }
 }
 @keyframes la-layout-template-wide {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13% { transform: translate(-1px, 0); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  42%, 53% { transform: translate(9px, 0); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  86%, 100% { transform: none; }
+  0%, 18% { opacity: 1; transform: scaleY(0); transform-origin: bottom; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  34% { opacity: 1; transform: none; transform-origin: bottom; animation-timing-function: steps(1, end); }
+  65% { opacity: 1; transform: none; transform-origin: top; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  80%, 100% { opacity: 1; transform: scaleY(0); transform-origin: top; }
 }
-@media (prefers-reduced-motion: reduce) { .la-layout-template .la-layout-template__narrow, .la-layout-template .la-layout-template__wide, .la-layout-template .la-layout-template__cover { animation: none !important; } }
+@keyframes la-layout-template-narrow {
+  0%, 29% { opacity: 1; transform: scaleY(0); transform-origin: bottom; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  44% { opacity: 1; transform: none; transform-origin: bottom; animation-timing-function: steps(1, end); }
+  74% { opacity: 1; transform: none; transform-origin: top; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  90%, 100% { opacity: 1; transform: scaleY(0); transform-origin: top; }
+}
+@media (prefers-reduced-motion: reduce) { .la-layout-template .la-layout-template__fx-head, .la-layout-template .la-layout-template__fx-wide, .la-layout-template .la-layout-template__fx-narrow { animation: none !important; } }
 `
 
 export function LayoutTemplateIcon({ size = 24, animate, className, ...props }: LayoutTemplateIconProps) {
-  const maskId = `la-layout-template-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -45,17 +53,12 @@ export function LayoutTemplateIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <rect className="la-layout-template__cover" x="14" y="12" width="9" height="12" fill="#000" stroke="none" />
-        </mask>
-      </defs>
+      <rect className="la-layout-template__fx-head" x="3" y="3" width="18" height="7" fill="currentColor" stroke="none" />
+      <rect className="la-layout-template__fx-wide" x="3" y="14" width="9" height="7" fill="currentColor" stroke="none" />
+      <rect className="la-layout-template__fx-narrow" x="16" y="14" width="5" height="7" fill="currentColor" stroke="none" />
       <rect width="18" height="7" x="3" y="3" rx="1" />
-      <g mask={`url(#${maskId})`}>
-        <rect className="la-layout-template__wide" width="9" height="7" x="3" y="14" rx="1" />
-      </g>
-      <rect className="la-layout-template__narrow" width="5" height="7" x="16" y="14" rx="1" />
+      <rect width="9" height="7" x="3" y="14" rx="1" />
+      <rect width="5" height="7" x="16" y="14" rx="1" />
     </svg>
   )
 }

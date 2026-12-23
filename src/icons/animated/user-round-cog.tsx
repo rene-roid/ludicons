@@ -6,34 +6,62 @@ export interface UserRoundCogIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Being set up: the cog cranks the person like a dial. It turns clockwise in two hard clicks, each click tipping the
-// head further over to the other side as if the two were geared, holds, then unwinds and lets them back upright.
+// Reconfigured part by part: the cog cranks round one hard click and the head snaps into a robot head with an
+// antenna, a second click squares off the shoulders, the robot blinks, and the cog spins back and puts the person
+// right again.
 const css = `
-.la-user-round-cog .la-user-round-cog__head { transform-box: view-box; transform-origin: 10px 21px; }
-.la-user-round-cog .la-user-round-cog__body { transform-box: view-box; transform-origin: 10px 21px; }
 .la-user-round-cog .la-user-round-cog__cog { transform-box: view-box; transform-origin: 18px 18px; }
-.la-user-round-cog:hover .la-user-round-cog__head, .la-user-round-cog.la-on .la-user-round-cog__head { animation: la-user-round-cog-crank 1.2s both; }
-.la-user-round-cog:hover .la-user-round-cog__body, .la-user-round-cog.la-on .la-user-round-cog__body { animation: la-user-round-cog-tip 1.2s both; }
-.la-user-round-cog:hover .la-user-round-cog__cog, .la-user-round-cog.la-on .la-user-round-cog__cog { animation: la-user-round-cog-click 1.2s both; }
+.la-user-round-cog .la-user-round-cog__fx-bothead { opacity: 0; transform-box: view-box; transform-origin: 10px 9px; }
+.la-user-round-cog .la-user-round-cog__fx-botbody { opacity: 0; }
+.la-user-round-cog:hover .la-user-round-cog__cog, .la-user-round-cog.la-on .la-user-round-cog__cog { animation: la-user-round-cog-crank 1.2s both; }
+.la-user-round-cog:hover .la-user-round-cog__head, .la-user-round-cog.la-on .la-user-round-cog__head { animation: la-user-round-cog-head 1.2s steps(1, end) both; }
+.la-user-round-cog:hover .la-user-round-cog__body, .la-user-round-cog.la-on .la-user-round-cog__body { animation: la-user-round-cog-body 1.2s steps(1, end) both; }
+.la-user-round-cog:hover .la-user-round-cog__fx-bothead, .la-user-round-cog.la-on .la-user-round-cog__fx-bothead { animation: la-user-round-cog-bothead 1.2s both; }
+.la-user-round-cog:hover .la-user-round-cog__fx-botbody, .la-user-round-cog.la-on .la-user-round-cog__fx-botbody { animation: la-user-round-cog-botbody 1.2s steps(1, end) both; }
+.la-user-round-cog:hover .la-user-round-cog__fx-bothead-eyes, .la-user-round-cog.la-on .la-user-round-cog__fx-bothead-eyes { animation: la-user-round-cog-blink 1.2s steps(1, end) both; }
 @keyframes la-user-round-cog-crank {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 27% { transform: rotate(-7.0deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  41%, 54% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  7.5% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16.67% { transform: rotate(90deg); }
+  27.5% { transform: rotate(90deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36.67% { transform: rotate(180deg); }
+  66.67% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  91.67% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-user-round-cog-tip {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 27% { transform: rotate(-2.5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  41%, 54% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-user-round-cog-head {
+  0% { opacity: 1; }
+  15.83% { opacity: 0; }
+  75% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@keyframes la-user-round-cog-click {
-  0%, 2% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 27% { transform: rotate(67.5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  41%, 54% { transform: rotate(135deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-user-round-cog-body {
+  0% { opacity: 1; }
+  35.83% { opacity: 0; }
+  75% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-cog .la-user-round-cog__head, .la-user-round-cog .la-user-round-cog__body, .la-user-round-cog .la-user-round-cog__cog { animation: none !important; } }
+@keyframes la-user-round-cog-bothead {
+  0% { opacity: 0; transform: scale(.8); }
+  15.75% { opacity: 0; transform: scale(.8); }
+  15.83% { opacity: 1; transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24.17% { opacity: 1; transform: none; }
+  74.92% { opacity: 1; transform: none; }
+  75% { opacity: 0; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes la-user-round-cog-botbody {
+  0% { opacity: 0; }
+  35.83% { opacity: 1; }
+  75% { opacity: 0; }
+}
+@keyframes la-user-round-cog-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  57.5% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-round-cog .la-user-round-cog__cog, .la-user-round-cog .la-user-round-cog__head, .la-user-round-cog .la-user-round-cog__body, .la-user-round-cog .la-user-round-cog__fx-bothead, .la-user-round-cog .la-user-round-cog__fx-botbody, .la-user-round-cog .la-user-round-cog__fx-bothead-eyes { animation: none !important; } }
 `
 
 export function UserRoundCogIcon({ size = 24, animate, className, ...props }: UserRoundCogIconProps) {
@@ -54,6 +82,12 @@ export function UserRoundCogIcon({ size = 24, animate, className, ...props }: Us
       <style>{css}</style>
       <path className="la-user-round-cog__body" d="M2 21a8 8 0 0 1 10.434-7.62" />
       <circle className="la-user-round-cog__head" cx="10" cy="8" r="5" />
+      <g className="la-user-round-cog__fx-bothead">
+        <rect className="la-user-round-cog__fx-bothead-box" x="4.5" y="5" width="11" height="8" rx="1" />
+        <path className="la-user-round-cog__fx-bothead-antenna" d="M10 5V1.5" />
+        <path className="la-user-round-cog__fx-bothead-eyes" d="M8 9h.01M12 9h.01" />
+      </g>
+      <path className="la-user-round-cog__fx-botbody" d="M11 16.5H3a1 1 0 0 0-1 1V21" />
       <g className="la-user-round-cog__cog">
         <path d="m14.305 19.53.923-.382" />
         <path d="m15.228 16.852-.923-.383" />

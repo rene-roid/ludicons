@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LayoutPanelTopIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,29 +6,38 @@ export interface LayoutPanelTopIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Header moved to the bottom: the panel slides down in front of the two tiles, which slip out from behind it into
-// the space it left; a beat later the panel goes back up. The mask hides the tiles where the panel covers them.
+// Switching tabs: the first tab of the header is picked and lights up, and the tile under it fills with its content; the pick moves
+// to the second tab, the first tile empties and the second one fills; then it is all let go.
 const css = `
-.la-layout-panel-top:hover .la-layout-panel-top__panel, .la-layout-panel-top.la-on .la-layout-panel-top__panel { animation: la-layout-panel-top-panel 1.2s both; }
-.la-layout-panel-top:hover .la-layout-panel-top__tiles, .la-layout-panel-top.la-on .la-layout-panel-top__tiles { animation: la-layout-panel-top-tiles 1.2s both; }
-.la-layout-panel-top:hover .la-layout-panel-top__cover, .la-layout-panel-top.la-on .la-layout-panel-top__cover { animation: la-layout-panel-top-panel 1.2s both; }
-@keyframes la-layout-panel-top-panel {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13% { transform: translate(0, -1.2px); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  42%, 53% { transform: translate(0, 11px); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  86%, 100% { transform: none; }
+.la-layout-panel-top .la-layout-panel-top__fx-pick, .la-layout-panel-top .la-layout-panel-top__fx-one, .la-layout-panel-top .la-layout-panel-top__fx-two { opacity: 0; transform-box: fill-box; }
+.la-layout-panel-top .la-layout-panel-top__fx-one { transform-origin: left; }
+.la-layout-panel-top .la-layout-panel-top__fx-two { transform-origin: left; }
+.la-layout-panel-top .la-layout-panel-top__fx-pick { transform-origin: center; }
+.la-layout-panel-top:hover .la-layout-panel-top__fx-pick, .la-layout-panel-top.la-on .la-layout-panel-top__fx-pick { animation: la-layout-panel-top-pick 1.2s both; }
+.la-layout-panel-top:hover .la-layout-panel-top__fx-one, .la-layout-panel-top.la-on .la-layout-panel-top__fx-one { animation: la-layout-panel-top-one 1.2s both; }
+.la-layout-panel-top:hover .la-layout-panel-top__fx-two, .la-layout-panel-top.la-on .la-layout-panel-top__fx-two { animation: la-layout-panel-top-two 1.2s both; }
+@keyframes la-layout-panel-top-pick {
+  0%, 3% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14%, 44% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  58%, 86% { opacity: 1; transform: translateX(10px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  97%, 100% { opacity: 1; transform: translateX(10px) scale(0); }
 }
-@keyframes la-layout-panel-top-tiles {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13% { transform: translate(0, 1.2px); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  42%, 53% { transform: translate(0, -11px); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-layout-panel-top-one {
+  0%, 12% { opacity: 1; transform: scaleY(0); transform-origin: top; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  25% { opacity: 1; transform: none; transform-origin: top; animation-timing-function: steps(1, end); }
+  46% { opacity: 1; transform: none; transform-origin: bottom; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  57%, 100% { opacity: 1; transform: scaleY(0); transform-origin: bottom; }
 }
-@media (prefers-reduced-motion: reduce) { .la-layout-panel-top .la-layout-panel-top__panel, .la-layout-panel-top .la-layout-panel-top__tiles, .la-layout-panel-top .la-layout-panel-top__cover { animation: none !important; } }
+@keyframes la-layout-panel-top-two {
+  0%, 56% { opacity: 1; transform: scaleY(0); transform-origin: top; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  69% { opacity: 1; transform: none; transform-origin: top; animation-timing-function: steps(1, end); }
+  86% { opacity: 1; transform: none; transform-origin: bottom; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  97%, 100% { opacity: 1; transform: scaleY(0); transform-origin: bottom; }
+}
+@media (prefers-reduced-motion: reduce) { .la-layout-panel-top .la-layout-panel-top__fx-pick, .la-layout-panel-top .la-layout-panel-top__fx-one, .la-layout-panel-top .la-layout-panel-top__fx-two { animation: none !important; } }
 `
 
 export function LayoutPanelTopIcon({ size = 24, animate, className, ...props }: LayoutPanelTopIconProps) {
-  const maskId = `la-layout-panel-top-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -44,19 +53,12 @@ export function LayoutPanelTopIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <rect className="la-layout-panel-top__cover" x="0" y="1" width="24" height="11" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <g mask={`url(#${maskId})`}>
-        <g className="la-layout-panel-top__tiles">
-          <rect width="7" height="7" x="3" y="14" rx="1" />
-          <rect width="7" height="7" x="14" y="14" rx="1" />
-        </g>
-      </g>
-      <rect className="la-layout-panel-top__panel" width="18" height="7" x="3" y="3" rx="1" />
+      <rect className="la-layout-panel-top__fx-pick" x="3" y="3" width="8" height="7" fill="currentColor" stroke="none" />
+      <rect className="la-layout-panel-top__fx-one" x="3" y="14" width="7" height="7" fill="currentColor" stroke="none" />
+      <rect className="la-layout-panel-top__fx-two" x="14" y="14" width="7" height="7" fill="currentColor" stroke="none" />
+      <rect width="18" height="7" x="3" y="3" rx="1" />
+      <rect width="7" height="7" x="3" y="14" rx="1" />
+      <rect width="7" height="7" x="14" y="14" rx="1" />
     </svg>
   )
 }

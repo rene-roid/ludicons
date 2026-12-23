@@ -12,14 +12,14 @@ export interface MoonIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // tips ride along where the edges cross. Each crater shows once that edge is well past it.
 const css = `
 .la-moon .la-moon__fx-moon, .la-moon .la-moon__fx-shadow, .la-moon .la-moon__fx-tip-a, .la-moon .la-moon__fx-tip-b, .la-moon .la-moon__fx-crater-a, .la-moon .la-moon__fx-crater-b { opacity: 0; }
-.la-moon:hover .la-moon__moon, .la-moon.la-on .la-moon__moon { animation: la-moon-hide 1.2s steps(1, end) both; }
-.la-moon:hover .la-moon__fx-moon, .la-moon.la-on .la-moon__fx-moon { animation: la-moon-show 1.2s steps(1, end) both; }
-.la-moon:hover .la-moon__fx-shadow, .la-moon.la-on .la-moon__fx-shadow { animation: la-moon-show 1.2s steps(1, end) both, la-moon-phase 1.2s both; }
-.la-moon:hover .la-moon__shade, .la-moon.la-on .la-moon__shade { animation: la-moon-phase 1.2s both; }
-.la-moon:hover .la-moon__fx-crater-a, .la-moon.la-on .la-moon__fx-crater-a { animation: la-moon-crater-a 1.2s steps(1, end) both; }
-.la-moon:hover .la-moon__fx-crater-b, .la-moon.la-on .la-moon__fx-crater-b { animation: la-moon-crater-b 1.2s steps(1, end) both; }
-.la-moon:hover .la-moon__fx-tip-a, .la-moon.la-on .la-moon__fx-tip-a { animation: la-moon-tip-a 1.2s linear both; }
-.la-moon:hover .la-moon__fx-tip-b, .la-moon.la-on .la-moon__fx-tip-b { animation: la-moon-tip-b 1.2s linear both; }
+.la-moon:hover .la-moon__moon, .la-moon.la-on .la-moon__moon { animation: la-moon-hide 1s steps(1, end) both; }
+.la-moon:hover .la-moon__fx-moon, .la-moon.la-on .la-moon__fx-moon { animation: la-moon-show 1s steps(1, end) both; }
+.la-moon:hover .la-moon__fx-shadow, .la-moon.la-on .la-moon__fx-shadow { animation: la-moon-show 1s steps(1, end) both, la-moon-phase 1s both; }
+.la-moon:hover .la-moon__shade, .la-moon.la-on .la-moon__shade { animation: la-moon-phase 1s both; }
+.la-moon:hover .la-moon__fx-crater-a, .la-moon.la-on .la-moon__fx-crater-a { animation: la-moon-crater-a 1s steps(1, end) both; }
+.la-moon:hover .la-moon__fx-crater-b, .la-moon.la-on .la-moon__fx-crater-b { animation: la-moon-crater-b 1s steps(1, end) both; }
+.la-moon:hover .la-moon__fx-tip-a, .la-moon.la-on .la-moon__fx-tip-a { animation: la-moon-tip-a 1s linear both; }
+.la-moon:hover .la-moon__fx-tip-b, .la-moon.la-on .la-moon__fx-tip-b { animation: la-moon-tip-b 1s linear both; }
 @keyframes la-moon-hide {
   0% { opacity: 1; }
   1% { opacity: 0; }

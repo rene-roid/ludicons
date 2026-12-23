@@ -6,46 +6,37 @@ export interface LetterSIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// It sways its hips: the upper and lower bowls slide opposite ways along the spine, swap sides, and line up again.
+// S is for snake: it draws its head back along its own curves, then slithers forward and strikes, flicking a forked
+// tongue out of its head twice, and slides back into its coil.
 const css = `
-.la-letter-s .la-letter-s__fx-line { opacity: 0; }
-.la-letter-s:hover .la-letter-s__fx-line, .la-letter-s.la-on .la-letter-s__fx-line { opacity: 1; }
-.la-letter-s .la-letter-s__spine { transform-box: view-box; transform-origin: 12px 12px; }
-.la-letter-s .la-letter-s__fx-stand { opacity: 0; }
-.la-letter-s:hover .la-letter-s__up, .la-letter-s.la-on .la-letter-s__up { animation: la-letter-s-up 1.1s both; }
-.la-letter-s:hover .la-letter-s__low, .la-letter-s.la-on .la-letter-s__low { animation: la-letter-s-low 1.1s both; }
-.la-letter-s:hover .la-letter-s__spine, .la-letter-s.la-on .la-letter-s__spine { animation: la-letter-s-spine 1.1s both; }
-.la-letter-s:hover .la-letter-s__whole, .la-letter-s.la-on .la-letter-s__whole { animation: la-letter-s-whole 1.1s both; }
-.la-letter-s:hover .la-letter-s__fx-stand, .la-letter-s.la-on .la-letter-s__fx-stand { animation: la-letter-s-stand 1.1s both; }
-@keyframes la-letter-s-up {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  24% { transform: translateX(-2.7px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  56% { transform: translateX(2.7px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  90%, 100% { transform: none; }
-}
-@keyframes la-letter-s-low {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  24% { transform: translateX(2.7px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  56% { transform: translateX(-2.7px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  90%, 100% { transform: none; }
-}
-@keyframes la-letter-s-spine {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  24% { transform: scaleX(2.35); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  56% { transform: scaleX(.05); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  90%, 100% { transform: none; }
-}
-@keyframes la-letter-s-whole {
+.la-letter-s .la-letter-s__fx-tongue { transform-box: view-box; transform-origin: 17px 4px; }
+.la-letter-s .la-letter-s__fx-snake, .la-letter-s .la-letter-s__fx-tongue { opacity: 0; }
+.la-letter-s:hover .la-letter-s__letter, .la-letter-s.la-on .la-letter-s__letter { animation: la-letter-s-hide 1.15s both; }
+.la-letter-s:hover .la-letter-s__fx-snake, .la-letter-s.la-on .la-letter-s__fx-snake { animation: la-letter-s-slither 1.15s both; }
+.la-letter-s:hover .la-letter-s__fx-tongue, .la-letter-s.la-on .la-letter-s__fx-tongue { animation: la-letter-s-flick 1.15s both; }
+@keyframes la-letter-s-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  .1%, 99.9% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+  2% { opacity: 0; animation-timing-function: steps(1, end); }
+  97%, 100% { opacity: 1; }
 }
-@keyframes la-letter-s-stand {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  .1%, 99.9% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-letter-s-slither {
+  0% { opacity: 0; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; animation-timing-function: steps(1, end); }
+  2% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; animation-timing-function: ease-in-out; }
+  24%, 27% { opacity: 1; stroke-dasharray: 40 70; stroke-dashoffset: -10.6; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  38%, 80% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -4.4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; animation-timing-function: steps(1, end); }
+  97%, 100% { opacity: 0; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-s .la-letter-s__up, .la-letter-s .la-letter-s__low, .la-letter-s .la-letter-s__spine, .la-letter-s .la-letter-s__whole, .la-letter-s .la-letter-s__fx-stand { animation: none !important; } }
+@keyframes la-letter-s-flick {
+  0%, 35% { opacity: 0; transform: scale(.15); animation-timing-function: steps(1, end); }
+  35.1% { opacity: 1; transform: scale(.15); animation-timing-function: ease-out; }
+  41%, 48% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
+  53% { opacity: 1; transform: scale(.45); animation-timing-function: ease-in-out; }
+  60%, 74% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83% { opacity: 1; transform: scale(.15); animation-timing-function: steps(1, end); }
+  83.1%, 100% { opacity: 0; transform: scale(.15); }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-s .la-letter-s__letter, .la-letter-s .la-letter-s__fx-snake, .la-letter-s .la-letter-s__fx-tongue { animation: none !important; } }
 `
 
 export function LetterSIcon({ size = 24, animate, className, ...props }: LetterSIconProps) {
@@ -64,14 +55,9 @@ export function LetterSIcon({ size = 24, animate, className, ...props }: LetterS
       {...props}
     >
       <style>{css}</style>
-      <g className="la-letter-s__whole">
-        <path d="M17 4h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H6" />
-      </g>
-      <g className="la-letter-s__fx-stand">
-        <path className="la-letter-s__fx-line la-letter-s__spine" strokeLinecap="butt" d="M10 12h4" />
-        <path className="la-letter-s__fx-line la-letter-s__up" d="M17 4h-7a4 4 0 0 0 0 8" />
-        <path className="la-letter-s__fx-line la-letter-s__low" d="M14 12a4 4 0 0 1 0 8H6" />
-      </g>
+      <path className="la-letter-s__letter" d="M17 4h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H6" />
+      <path className="la-letter-s__fx-snake" d="M22 4H10a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H3" />
+      <path className="la-letter-s__fx-tongue" strokeWidth={1.5} d="M16.6 4h4.6l2-2M21.2 4l2 2" />
     </svg>
   )
 }

@@ -6,31 +6,55 @@ export interface TextAlignEndIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The text is knocked over to the left margin line by line, winds up, then the lines are slammed one after another against
-// the right edge.
+// Typing right-aligned text: the lines are cleared to the right edge, and a caret that stays put there types them out
+// again, each keystroke pushing the line further to the left.
 const css = `
-.la-text-align-end:hover .la-text-align-end__top, .la-text-align-end.la-on .la-text-align-end__top { animation: la-text-align-end-top .9s both; }
-.la-text-align-end:hover .la-text-align-end__mid, .la-text-align-end.la-on .la-text-align-end__mid { animation: la-text-align-end-mid .9s 50ms both; }
-.la-text-align-end:hover .la-text-align-end__low, .la-text-align-end.la-on .la-text-align-end__low { animation: la-text-align-end-low .9s 100ms both; }
-@keyframes la-text-align-end-top {
-  0% { stroke-dasharray: 19 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  34% { stroke-dasharray: 13 40; stroke-dashoffset: -5; animation-timing-function: ease-in-out; }
-  56% { stroke-dasharray: 12 40; stroke-dashoffset: -6; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76%, 100% { stroke-dasharray: 19 40; stroke-dashoffset: 0; }
+.la-text-align-end .la-text-align-end__fx-caret { opacity: 0; }
+.la-text-align-end:hover .la-text-align-end__line-1, .la-text-align-end.la-on .la-text-align-end__line-1 { animation: la-text-align-end-line-1 1.15s both; }
+.la-text-align-end:hover .la-text-align-end__line-2, .la-text-align-end.la-on .la-text-align-end__line-2 { animation: la-text-align-end-line-2 1.15s both; }
+.la-text-align-end:hover .la-text-align-end__line-3, .la-text-align-end.la-on .la-text-align-end__line-3 { animation: la-text-align-end-line-3 1.15s both; }
+.la-text-align-end:hover .la-text-align-end__fx-caret, .la-text-align-end.la-on .la-text-align-end__fx-caret { animation: la-text-align-end-caret 1.15s steps(1, end) both; }
+@keyframes la-text-align-end-line-1 {
+  0% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  14.1%, 19.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; stroke-dasharray: 5.94 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  26% { opacity: 1; stroke-dasharray: 12.06 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  32%, 100% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; }
 }
-@keyframes la-text-align-end-mid {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  34% { transform: translateX(-6.5px); animation-timing-function: ease-in-out; }
-  56% { transform: translateX(-7.7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76%, 100% { transform: none; }
+@keyframes la-text-align-end-line-2 {
+  0% { opacity: 1; stroke-dasharray: 13 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  14.1%, 39.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  40% { opacity: 1; stroke-dasharray: 3.96 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  46% { opacity: 1; stroke-dasharray: 8.04 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  52%, 100% { opacity: 1; stroke-dasharray: 13 60; stroke-dashoffset: 0; }
 }
-@keyframes la-text-align-end-low {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  34% { transform: translateX(-4.5px); animation-timing-function: ease-in-out; }
-  56% { transform: translateX(-5.7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76%, 100% { transform: none; }
+@keyframes la-text-align-end-line-3 {
+  0% { opacity: 1; stroke-dasharray: 15 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  14.1%, 59.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  60% { opacity: 1; stroke-dasharray: 4.62 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  66% { opacity: 1; stroke-dasharray: 9.38 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
+  72%, 100% { opacity: 1; stroke-dasharray: 15 60; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-text-align-end .la-text-align-end__top, .la-text-align-end .la-text-align-end__mid, .la-text-align-end .la-text-align-end__low { animation: none !important; } }
+@keyframes la-text-align-end-caret {
+  0%, 13.9% { opacity: 0; transform: translate(21px, 5px); }
+  14% { opacity: 1; transform: translate(21px, 5px); }
+  20% { opacity: 1; transform: translate(21px, 5px); }
+  26% { opacity: 1; transform: translate(21px, 5px); }
+  32% { opacity: 1; transform: translate(21px, 5px); }
+  36% { opacity: 1; transform: translate(21px, 12px); }
+  40% { opacity: 1; transform: translate(21px, 12px); }
+  46% { opacity: 1; transform: translate(21px, 12px); }
+  52% { opacity: 1; transform: translate(21px, 12px); }
+  56% { opacity: 1; transform: translate(21px, 19px); }
+  60% { opacity: 1; transform: translate(21px, 19px); }
+  66% { opacity: 1; transform: translate(21px, 19px); }
+  72% { opacity: 1; transform: translate(21px, 19px); }
+  80%, 100% { opacity: 0; transform: translate(21px, 19px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-text-align-end .la-text-align-end__line-1, .la-text-align-end .la-text-align-end__line-2, .la-text-align-end .la-text-align-end__line-3, .la-text-align-end .la-text-align-end__fx-caret { animation: none !important; } }
 `
 
 export function TextAlignEndIcon({ size = 24, animate, className, ...props }: TextAlignEndIconProps) {
@@ -49,9 +73,10 @@ export function TextAlignEndIcon({ size = 24, animate, className, ...props }: Te
       {...props}
     >
       <style>{css}</style>
-      <path className="la-text-align-end__top" d="M21 5H3" />
-      <path className="la-text-align-end__mid" d="M21 12H9" />
-      <path className="la-text-align-end__low" d="M21 19H7" />
+      <path className="la-text-align-end__line-1" d="M21 5H3" />
+      <path className="la-text-align-end__line-2" d="M21 12H9" />
+      <path className="la-text-align-end__line-3" d="M21 19H7" />
+      <path className="la-text-align-end__fx-caret" d="M0-2.8v5.6" />
     </svg>
   )
 }

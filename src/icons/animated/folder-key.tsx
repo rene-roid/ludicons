@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface FolderKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,28 +6,34 @@ export interface FolderKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Dropped on the desk (shared by the folder-* icons): the folder hops, tilted, and lands with a thud. Unlocked: the key winds back and is turned hard over into the folder on its bow, held, and turned back.
+// Unlocked: the key is turned hard over in the corner and a sparkling treasure rises out of the folder, glints, and sinks back in as the key locks up again.
 const css = `
-.la-folder-key__folder { transform-box: view-box; transform-origin: 12px 12px; }
+.la-folder-key { overflow: visible; }
 .la-folder-key__key { transform-box: view-box; transform-origin: 19px 20px; }
-.la-folder-key:hover .la-folder-key__folder, .la-folder-key.la-on .la-folder-key__folder { animation: la-folder-key-hop .42s both; }
-.la-folder-key:hover .la-folder-key__key, .la-folder-key.la-on .la-folder-key__key { animation: la-folder-key-turn 1.05s both; }
-@keyframes la-folder-key-hop {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  38% { transform: translateY(-2px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
-}
+.la-folder-key__fx-star { transform-box: view-box; transform-origin: 15.5px 11px; opacity: 0; }
+.la-folder-key:hover .la-folder-key__key, .la-folder-key.la-on .la-folder-key__key { animation: la-folder-key-turn 1.15s both; }
+.la-folder-key:hover .la-folder-key__fx-star, .la-folder-key.la-on .la-folder-key__fx-star { animation: la-folder-key-shine 1.15s both; }
 @keyframes la-folder-key-turn {
-  0%, 14% { transform: none; animation-timing-function: ease-in-out; }
-  29% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
-  48%, 58% { transform: rotate(-62deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  10% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  28%, 60% { transform: rotate(-62deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  82%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-folder-key .la-folder-key__folder, .la-folder-key .la-folder-key__key { animation: none !important; } }
+@keyframes la-folder-key-shine {
+  0%, 26% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { transform: translateY(-12px) rotate(90deg); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  52% { transform: translateY(-12px) rotate(90deg) scale(.7); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  61% { transform: translateY(-12px) rotate(90deg); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76% { transform: rotate(90deg); opacity: 1; animation-timing-function: steps(1, end); }
+  77%, 100% { transform: rotate(90deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-folder-key .la-folder-key__key, .la-folder-key .la-folder-key__fx-star { animation: none !important; } }
 `
 
 export function FolderKeyIcon({ size = 24, animate, className, ...props }: FolderKeyIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const slotId = `la-folder-key-slot-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,13 +49,19 @@ export function FolderKeyIcon({ size = 24, animate, className, ...props }: Folde
       {...props}
     >
       <style>{css}</style>
-      <g className="la-folder-key__folder">
-        <path d="M13 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.36" />
-        <g className="la-folder-key__key">
-          <path d="M19 12v6" />
-          <path d="M19 14h2" />
-          <circle cx="19" cy="20" r="2" />
-        </g>
+      <defs>
+        <mask id={slotId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
+          <rect x="-14" y="-14" width="52" height="19.7" fill="white" />
+        </mask>
+      </defs>
+      <g mask={`url(#${slotId})`}>
+        <path className="la-folder-key__fx-star" d="M15.5 6.2Q16.268 10.232 20.3 11Q16.268 11.768 15.5 15.8Q14.732 11.768 10.7 11Q14.732 10.232 15.5 6.2Z" fill="currentColor" strokeWidth={1} />
+      </g>
+      <path d="M13 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.36" />
+      <g className="la-folder-key__key">
+        <path d="M19 12v6" />
+        <path d="M19 14h2" />
+        <circle cx="19" cy="20" r="2" />
       </g>
     </svg>
   )

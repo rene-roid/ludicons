@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface UserKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,37 +6,55 @@ export interface UserKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Unlocked: the key drives up beside the person's ear as if into a lock and is turned hard toward them; the turn
-// tips their head over the other way, and the key is turned back and drawn out.
+// Let in: a door slams shut on the person, the key swings up level, drives into its keyhole and turns, and the door
+// opens on its hinge with the person standing there again.
 const css = `
-.la-user-key .la-user-key__key { transform-box: view-box; transform-origin: 20px 19px; }
-.la-user-key .la-user-key__head { transform-box: view-box; transform-origin: 10px 21px; }
-.la-user-key .la-user-key__body { transform-box: view-box; transform-origin: 10px 21px; }
-.la-user-key:hover .la-user-key__key, .la-user-key.la-on .la-user-key__key { animation: la-user-key-turn 1.2s both; }
-.la-user-key:hover .la-user-key__head, .la-user-key.la-on .la-user-key__head { animation: la-user-key-tilt 1.2s both; }
-.la-user-key:hover .la-user-key__body, .la-user-key.la-on .la-user-key__body { animation: la-user-key-tip 1.2s both; }
-@keyframes la-user-key-turn {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  12% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  30%, 36% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  50%, 60% { transform: translateY(-6px) rotate(-38deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  76% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+.la-user-key .la-user-key__key, .la-user-key .la-user-key__keycut { transform-box: view-box; transform-origin: 20px 19px; }
+.la-user-key .la-user-key__shade { transform: scale(0); transform-box: view-box; transform-origin: 2px 12px; }
+.la-user-key .la-user-key__fx-door { opacity: 0; transform-box: view-box; transform-origin: 2px 12px; }
+.la-user-key:hover .la-user-key__fx-door, .la-user-key.la-on .la-user-key__fx-door { animation: la-user-key-door 1.2s both; }
+.la-user-key:hover .la-user-key__shade, .la-user-key.la-on .la-user-key__shade { animation: la-user-key-shade 1.2s both; }
+.la-user-key:hover .la-user-key__key, .la-user-key.la-on .la-user-key__key { animation: la-user-key-key 1.2s both; }
+.la-user-key:hover .la-user-key__keycut, .la-user-key.la-on .la-user-key__keycut { animation: la-user-key-key 1.2s both; }
+@keyframes la-user-key-door {
+  0% { opacity: 0; transform: scaleX(.1); }
+  3.25% { opacity: 0; transform: scaleX(.1); }
+  3.33% { opacity: 1; transform: scaleX(.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  15.83% { opacity: 1; transform: none; }
+  63.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  79.17% { opacity: 1; transform: scaleX(.1); }
+  79.25% { opacity: 0; transform: scaleX(.1); }
+  100% { opacity: 0; transform: scaleX(.1); }
 }
-@keyframes la-user-key-tilt {
-  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  50%, 60% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-user-key-shade {
+  0% { transform: scale(0); }
+  3.25% { transform: scale(0); }
+  3.33% { transform: scaleX(.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  15.83% { transform: none; }
+  63.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  79.17% { transform: scaleX(.1); }
+  79.25% { transform: scale(0); }
+  100% { transform: scale(0); }
 }
-@keyframes la-user-key-tip {
-  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  50%, 60% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-user-key-key {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25% { transform: translate(1px, -7.5px) rotate(-90deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  33.33% { transform: translate(-1px, -7.5px) rotate(-90deg); }
+  39.17% { transform: translate(-1px, -7.5px) rotate(-90deg); animation-timing-function: cubic-bezier(.5, 0, 1, 1); }
+  46.67% { transform: translate(-1.75px, -4.12px) rotate(-65deg); animation-timing-function: cubic-bezier(0, 0, .4, 1); }
+  54.17% { transform: translate(-3.9px, -1.4px) rotate(-40deg); }
+  63.33% { transform: translate(-3.9px, -1.4px) rotate(-40deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.83% { transform: none; }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-key .la-user-key__key, .la-user-key .la-user-key__head, .la-user-key .la-user-key__body { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-key .la-user-key__fx-door, .la-user-key .la-user-key__shade, .la-user-key .la-user-key__key, .la-user-key .la-user-key__keycut { animation: none !important; } }
 `
 
 export function UserKeyIcon({ size = 24, animate, className, ...props }: UserKeyIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const cutId = `la-user-key-cut-${uid}`
+  const behindId = `la-user-key-behind-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -52,12 +70,35 @@ export function UserKeyIcon({ size = 24, animate, className, ...props }: UserKey
       {...props}
     >
       <style>{css}</style>
-      <path className="la-user-key__body" d="M3 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 2.072.578" />
-      <circle className="la-user-key__head" cx="10" cy="7" r="4" />
-      <g className="la-user-key__key">
-        <path d="M20 11v6" />
+      <defs>
+        <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <g className="la-user-key__keycut" stroke="black">
+            <path d="M20 11v6" />
+          <path d="M20 13h2" />
+          <circle cx="20" cy="19" r="2" />
+          </g>
+        </mask>
+        <mask id={behindId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <rect className="la-user-key__shade" x="2" y="2" width="14" height="20" fill="black" stroke="none" />
+        </mask>
+      </defs>
+      <g mask={`url(#${behindId})`}>
+        <path d="M3 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 2.072.578" />
+        <circle cx="10" cy="7" r="4" />
+      </g>
+      <g mask={`url(#${cutId})`}>
+        <g className="la-user-key__fx-door">
+          <path className="la-user-key__fx-door-leaf" fill="currentColor" fillRule="evenodd" stroke="none" d="M2 22V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v19zM10.5 10a1.5 1.5 0 0 0-.8 2.77V14.5h1.6v-1.73a1.5 1.5 0 0 0-.8-2.77z" />
+        </g>
+      </g>
+      <g mask={`url(#${behindId})`}>
+        <g className="la-user-key__key">
+          <path d="M20 11v6" />
         <path d="M20 13h2" />
         <circle cx="20" cy="19" r="2" />
+        </g>
       </g>
     </svg>
   )

@@ -6,39 +6,56 @@ export interface UserRoundExclamationPointIconProps extends Omit<SVGProps<SVGSVG
   animate?: boolean
 }
 
-// Startled: the exclamation mark crouches onto its dot and leaps to attention beside the person's ear; they jump and
-// lean away from it, and settle back once it has come down with a stamp.
+// Scared stiff: the exclamation mark leaps up with a shout, and the person drops into their collar with their hair
+// standing on end and eyes and mouth wide open, holds it frozen, then gets over it.
 const css = `
-.la-user-round-exclamation-point .la-user-round-exclamation-point__stem { transform-box: view-box; transform-origin: 19.99px 17px; }
-.la-user-round-exclamation-point .la-user-round-exclamation-point__head { transform-box: view-box; transform-origin: 12px 21px; }
-.la-user-round-exclamation-point .la-user-round-exclamation-point__body { transform-box: view-box; transform-origin: 12px 21px; }
-.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__mark, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__mark { animation: la-user-round-exclamation-point-leap 1.1s both; }
-.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__stem, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__stem { animation: la-user-round-exclamation-point-crouch 1.1s both; }
-.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__head, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__head { animation: la-user-round-exclamation-point-shy 1.1s both; }
-.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__body, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__body { animation: la-user-round-exclamation-point-jump 1.1s both; }
+.la-user-round-exclamation-point .la-user-round-exclamation-point__head { transform-box: view-box; transform-origin: 12px 8px; }
+.la-user-round-exclamation-point .la-user-round-exclamation-point__fx-hair, .la-user-round-exclamation-point .la-user-round-exclamation-point__fx-face { opacity: 0; }
+.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__sym, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__sym { animation: la-user-round-exclamation-point-leap 1.1s both; }
+.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__head, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__head { animation: la-user-round-exclamation-point-head 1.1s both; }
+.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__body, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__body { animation: la-user-round-exclamation-point-body 1.1s both; }
+.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__fx-hair, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__fx-hair { animation: la-user-round-exclamation-point-hair 1.1s both; }
+.la-user-round-exclamation-point:hover .la-user-round-exclamation-point__fx-face, .la-user-round-exclamation-point.la-on .la-user-round-exclamation-point__fx-face { animation: la-user-round-exclamation-point-face 1.1s steps(1, end) both; }
 @keyframes la-user-round-exclamation-point-leap {
-  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36%, 46% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22.73% { transform: translateY(-8px); }
+  34.55% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  45.45% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-user-round-exclamation-point-crouch {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 20% { transform: scaleY(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28%, 58% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62% { transform: scaleY(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80%, 100% { transform: none; }
+@keyframes la-user-round-exclamation-point-head {
+  0% { transform: none; }
+  15.45% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.64% { transform: translateY(2px); }
+  74.55% { transform: translateY(2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.64% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-user-round-exclamation-point-shy {
-  0%, 24% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38%, 58% { transform: translateY(-1.2px) rotate(-17deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+@keyframes la-user-round-exclamation-point-body {
+  0% { transform: none; }
+  15.45% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.64% { transform: translateY(2px); }
+  74.55% { transform: translateY(2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.64% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-user-round-exclamation-point-jump {
-  0%, 24% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38%, 48% { transform: translateY(-1.2px) rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-user-round-exclamation-point-hair {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  17.18% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  17.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  72.73% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  81.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  81.91% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-exclamation-point .la-user-round-exclamation-point__mark, .la-user-round-exclamation-point .la-user-round-exclamation-point__stem, .la-user-round-exclamation-point .la-user-round-exclamation-point__head, .la-user-round-exclamation-point .la-user-round-exclamation-point__body { animation: none !important; } }
+@keyframes la-user-round-exclamation-point-face {
+  0% { opacity: 0; }
+  18.18% { opacity: 1; }
+  78.18% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-round-exclamation-point .la-user-round-exclamation-point__sym, .la-user-round-exclamation-point .la-user-round-exclamation-point__head, .la-user-round-exclamation-point .la-user-round-exclamation-point__body, .la-user-round-exclamation-point .la-user-round-exclamation-point__fx-hair, .la-user-round-exclamation-point .la-user-round-exclamation-point__fx-face { animation: none !important; } }
 `
 
 export function UserRoundExclamationPointIcon({ size = 24, animate, className, ...props }: UserRoundExclamationPointIconProps) {
@@ -58,10 +75,19 @@ export function UserRoundExclamationPointIcon({ size = 24, animate, className, .
     >
       <style>{css}</style>
       <path className="la-user-round-exclamation-point__body" d="M4 21a8 8 0 0 1 11.99-6.934" />
-      <circle className="la-user-round-exclamation-point__head" cx="12" cy="8" r="5" />
-      <g className="la-user-round-exclamation-point__mark">
-        <path className="la-user-round-exclamation-point__stem" d="M19.99 13v4" />
+      <g className="la-user-round-exclamation-point__sym">
+        <path d="M19.99 13v4" />
         <path d="M19.99 21H20" />
+      </g>
+      <g className="la-user-round-exclamation-point__head">
+        <circle cx="12" cy="8" r="5" />
+        <path className="la-user-round-exclamation-point__fx-hair" pathLength={1} d="M12 3v-3.7" />
+        <path className="la-user-round-exclamation-point__fx-hair" pathLength={1} d="M8.9 4 6.4 .3" />
+        <path className="la-user-round-exclamation-point__fx-hair" pathLength={1} d="M15.1 4 17.6 .3" />
+        <g className="la-user-round-exclamation-point__fx-face">
+          <path className="la-user-round-exclamation-point__fx-face-eyes" d="M10 7h.01M14 7h.01" />
+          <circle className="la-user-round-exclamation-point__fx-face-mouth" cx="12" cy="10" r=".7" strokeWidth={1.3} />
+        </g>
       </g>
     </svg>
   )

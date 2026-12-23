@@ -6,17 +6,28 @@ export interface LetterJIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// It rocks on the round of its hook like a rocking chair: back, forth, and upright.
+// It turns into its own lowercase: the stem ducks out from under its top end, which is left hanging in the air as the
+// dot of a j; then the stem springs back up and swallows it.
 const css = `
-.la-letter-j .la-letter-j__rock { transform-box: view-box; transform-origin: 12px 15px; }
-.la-letter-j:hover .la-letter-j__rock, .la-letter-j.la-on .la-letter-j__rock { animation: la-letter-j-rock 1.1s both; }
-@keyframes la-letter-j-rock {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  30% { transform: translateX(-3.316px) rotate(-38deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  62% { transform: translateX(1.745px) rotate(20deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  94%, 100% { transform: none; }
+.la-letter-j .la-letter-j__fx-dot { opacity: 0; }
+.la-letter-j:hover .la-letter-j__stroke, .la-letter-j.la-on .la-letter-j__stroke { animation: la-letter-j-duck 1s both; }
+.la-letter-j:hover .la-letter-j__fx-dot, .la-letter-j.la-on .la-letter-j__fx-dot { animation: la-letter-j-dot 1s both; }
+@keyframes la-letter-j-duck {
+  0%, 5% { stroke-dasharray: 28 28; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25% { stroke-dasharray: 28 28; stroke-dashoffset: -7; animation-timing-function: ease-in-out; }
+  34%, 56% { stroke-dasharray: 28 28; stroke-dashoffset: -5.8; animation-timing-function: ease-in-out; }
+  66% { stroke-dasharray: 28 28; stroke-dashoffset: -7.2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  80%, 100% { stroke-dasharray: 28 28; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-j .la-letter-j__rock { animation: none !important; } }
+@keyframes la-letter-j-dot {
+  0%, 5% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  5.1% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22% { opacity: 1; transform: translateY(-1.4px); animation-timing-function: ease-in-out; }
+  34%, 72% { opacity: 1; transform: none; }
+  80% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  81%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-j .la-letter-j__stroke, .la-letter-j .la-letter-j__fx-dot { animation: none !important; } }
 `
 
 export function LetterJIcon({ size = 24, animate, className, ...props }: LetterJIconProps) {
@@ -35,7 +46,8 @@ export function LetterJIcon({ size = 24, animate, className, ...props }: LetterJ
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-j__rock" d="M17 4v11a5 5 0 0 1-10 0" />
+      <path className="la-letter-j__stroke" d="M17 4v11a5 5 0 0 1-10 0" />
+      <path className="la-letter-j__fx-dot" d="M17 4h.01" />
     </svg>
   )
 }

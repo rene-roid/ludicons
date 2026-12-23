@@ -6,24 +6,26 @@ export interface CloudCogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Being adjusted (monitor-cog's crank): the cog turns in two hard clicks and each one jacks the cloud a notch higher and further
-// over; it holds, then unwinds and lets the cloud back down.
+// The cog drives the cloud: the outline breaks up into the links of a chain, which runs round over the top as the cog makes one full
+// turn, link by tooth, and closes up into one line again as it stops. Cog and chain share the same easing.
 const css = `
-.la-cloud-cog .la-cloud-cog__cloud { transform-box: view-box; transform-origin: 12px 12px; }
 .la-cloud-cog .la-cloud-cog__cog { transform-box: view-box; transform-origin: 12px 17px; }
-.la-cloud-cog:hover .la-cloud-cog__cloud, .la-cloud-cog.la-on .la-cloud-cog__cloud { animation: la-cloud-cog-jack 1.2s both; }
-.la-cloud-cog:hover .la-cloud-cog__cog, .la-cloud-cog.la-on .la-cloud-cog__cog { animation: la-cloud-cog-click 1.2s both; }
-@keyframes la-cloud-cog-jack {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 27% { transform: translateY(-.8px) rotate(-3deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  41%, 54% { transform: translateY(-1.4px) rotate(-6deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90%, 100% { transform: none; }
+.la-cloud-cog:hover .la-cloud-cog__cloud, .la-cloud-cog.la-on .la-cloud-cog__cloud { animation: la-cloud-cog-links 1.2s both, la-cloud-cog-run 1.2s both; }
+.la-cloud-cog:hover .la-cloud-cog__cog, .la-cloud-cog.la-on .la-cloud-cog__cog { animation: la-cloud-cog-turn 1.2s both; }
+@keyframes la-cloud-cog-links {
+  0% { stroke-dasharray: 6.5 0; animation-timing-function: ease-out; }
+  16%, 66% { stroke-dasharray: 2.3 4.2; animation-timing-function: ease-in-out; }
+  88%, 100% { stroke-dasharray: 6.5 0; }
 }
-@keyframes la-cloud-cog-click {
-  0%, 2% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 27% { transform: rotate(67.5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  41%, 54% { transform: rotate(135deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-cloud-cog-run {
+  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  90% { stroke-dashoffset: -26; animation-timing-function: steps(1, end); }
+  90.1%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes la-cloud-cog-turn {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  90% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
+  90.1%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cloud-cog .la-cloud-cog__cloud, .la-cloud-cog .la-cloud-cog__cog { animation: none !important; } }
 `

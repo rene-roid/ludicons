@@ -6,51 +6,56 @@ export interface FileAxis3dIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Axes fired from the origin: all three are drawn in while the page is tipped back, the slanted one right into the corner;
-// when the page is slapped down up, across and depth shoot out one after another, each well past its
-// length, depth clean across the page, before all three ease back to it together.
-// The axes are dashed stand-ins that start at the origin, so the slanted one, fully pulled in, hides in the L's corner.
+// From flat to solid: a square fills the corner of the two flat axes and draws them in, then it is pulled out along the third
+// one into a solid cube; it stands there a beat, folds back into the origin, and the axes shoot out again.
+// The top and side faces are rectangles held at a constant skew while they grow, so their edges always run along the depth axis.
 const css = `
-.la-file-axis-3d__fx-y, .la-file-axis-3d__fx-x, .la-file-axis-3d__fx-z { opacity: 0; }
-.la-file-axis-3d__page { transform-box: view-box; transform-origin: 12px 12px; }
-.la-file-axis-3d:hover .la-file-axis-3d__page, .la-file-axis-3d.la-on .la-file-axis-3d__page { animation: la-file-axis-3d-handle 1s both; }
-.la-file-axis-3d:hover .la-file-axis-3d__real, .la-file-axis-3d.la-on .la-file-axis-3d__real { animation: la-file-axis-3d-off 1s both; }
-.la-file-axis-3d:hover .la-file-axis-3d__fx-y, .la-file-axis-3d.la-on .la-file-axis-3d__fx-y { animation: la-file-axis-3d-y 1s both, la-file-axis-3d-on 1s both; }
-.la-file-axis-3d:hover .la-file-axis-3d__fx-x, .la-file-axis-3d.la-on .la-file-axis-3d__fx-x { animation: la-file-axis-3d-x 1s both, la-file-axis-3d-on 1s both; }
-.la-file-axis-3d:hover .la-file-axis-3d__fx-z, .la-file-axis-3d.la-on .la-file-axis-3d__fx-z { animation: la-file-axis-3d-z 1s both, la-file-axis-3d-on 1s both; }
-@keyframes la-file-axis-3d-handle {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  20%, 30% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  58%, 100% { transform: none; }
+.la-file-axis-3d__fx-cube { transform-box: view-box; transform-origin: 8px 18px; }
+.la-file-axis-3d__fx-top { transform-box: view-box; transform-origin: 8.1px 12.9px; }
+.la-file-axis-3d__fx-side { transform-box: view-box; transform-origin: 13.1px 17.9px; }
+.la-file-axis-3d__fx-front { opacity: 0; }
+.la-file-axis-3d__fx-cube, .la-file-axis-3d__fx-top, .la-file-axis-3d__fx-side, .la-file-axis-3d__fx-front { opacity: 0; }
+.la-file-axis-3d:hover .la-file-axis-3d__axes, .la-file-axis-3d.la-on .la-file-axis-3d__axes { animation: la-file-axis-3d-axes 1.1s both; }
+.la-file-axis-3d:hover .la-file-axis-3d__depth, .la-file-axis-3d.la-on .la-file-axis-3d__depth { animation: la-file-axis-3d-depth 1.1s both; }
+.la-file-axis-3d:hover .la-file-axis-3d__fx-cube, .la-file-axis-3d.la-on .la-file-axis-3d__fx-cube { animation: la-file-axis-3d-cube 1.1s both, la-file-axis-3d-show 1.1s both; }
+.la-file-axis-3d:hover .la-file-axis-3d__fx-top, .la-file-axis-3d.la-on .la-file-axis-3d__fx-top { animation: la-file-axis-3d-top 1.1s both, la-file-axis-3d-deep 1.1s both; }
+.la-file-axis-3d:hover .la-file-axis-3d__fx-side, .la-file-axis-3d.la-on .la-file-axis-3d__fx-side { animation: la-file-axis-3d-side 1.1s both, la-file-axis-3d-deep 1.1s both; }
+.la-file-axis-3d:hover .la-file-axis-3d__fx-front, .la-file-axis-3d.la-on .la-file-axis-3d__fx-front { animation: la-file-axis-3d-show 1.1s both; }
+@keyframes la-file-axis-3d-axes {
+  0%, 10% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30%, 66% { stroke-dasharray: .375 2; stroke-dashoffset: -.3125; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-file-axis-3d-y {
-  0% { stroke-dasharray: .7619 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  20%, 36% { stroke-dasharray: .32 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 80% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { stroke-dasharray: .7619 2; stroke-dashoffset: 0; }
+@keyframes la-file-axis-3d-depth {
+  0%, 24% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  24.1%, 72% { opacity: 0; stroke-dasharray: .2 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72.1% { opacity: 1; stroke-dasharray: .2 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-file-axis-3d-x {
-  0% { stroke-dasharray: .8889 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  20%, 42% { stroke-dasharray: .32 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57%, 80% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { stroke-dasharray: .8889 2; stroke-dashoffset: 0; }
+@keyframes la-file-axis-3d-cube {
+  0%, 4% { transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26%, 62% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  74%, 100% { transform: scale(.2); }
 }
-@keyframes la-file-axis-3d-z {
-  0% { stroke-dasharray: .6667 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  20%, 50% { stroke-dasharray: .01 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68%, 80% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  100% { stroke-dasharray: .6667 2; stroke-dashoffset: 0; }
+@keyframes la-file-axis-3d-show {
+  0%, 4% { opacity: 0; }
+  4.1%, 74% { opacity: 1; }
+  74.1%, 100% { opacity: 0; }
 }
-@keyframes la-file-axis-3d-on {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes la-file-axis-3d-deep {
+  0%, 28% { opacity: 0; }
+  28.1%, 74% { opacity: 1; }
+  74.1%, 100% { opacity: 0; }
 }
-@keyframes la-file-axis-3d-off {
-  0%, 99.9% { opacity: 0; }
-  100% { opacity: 1; }
+@keyframes la-file-axis-3d-top {
+  0%, 28% { transform: skewX(-45deg) scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 100% { transform: skewX(-45deg) scaleY(1); }
 }
-@media (prefers-reduced-motion: reduce) { .la-file-axis-3d .la-file-axis-3d__page, .la-file-axis-3d .la-file-axis-3d__real, .la-file-axis-3d .la-file-axis-3d__fx-y, .la-file-axis-3d .la-file-axis-3d__fx-x, .la-file-axis-3d .la-file-axis-3d__fx-z { animation: none !important; } }
+@keyframes la-file-axis-3d-side {
+  0%, 28% { transform: skewY(-45deg) scaleX(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 100% { transform: skewY(-45deg) scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) { .la-file-axis-3d .la-file-axis-3d__axes, .la-file-axis-3d .la-file-axis-3d__depth, .la-file-axis-3d .la-file-axis-3d__fx-cube, .la-file-axis-3d .la-file-axis-3d__fx-top, .la-file-axis-3d .la-file-axis-3d__fx-side, .la-file-axis-3d .la-file-axis-3d__fx-front { animation: none !important; } }
 `
 
 export function FileAxis3dIcon({ size = 24, animate, className, ...props }: FileAxis3dIconProps) {
@@ -69,14 +74,14 @@ export function FileAxis3dIcon({ size = 24, animate, className, ...props }: File
       {...props}
     >
       <style>{css}</style>
-      <g className="la-file-axis-3d__page">
-        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-        <path className="la-file-axis-3d__real" d="m8 18 4-4" />
-        <path className="la-file-axis-3d__real" d="M8 10v8h8" />
-        <path className="la-file-axis-3d__fx-y" pathLength={1} d="M8 18V7.5" />
-        <path className="la-file-axis-3d__fx-x" pathLength={1} d="M8 18h9" />
-        <path className="la-file-axis-3d__fx-z" pathLength={1} d="m8 18 6-6" />
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+      <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+      <path className="la-file-axis-3d__depth" pathLength={1} d="m8 18 4-4" />
+      <path className="la-file-axis-3d__axes" pathLength={1} d="M8 10v8h8" />
+      <g className="la-file-axis-3d__fx-cube" fill="currentColor" stroke="none">
+        <path className="la-file-axis-3d__fx-front" d="M7 14h5v5H8a1 1 0 0 1-1-1z" />
+        <path className="la-file-axis-3d__fx-top" d="M8.1 9.7h4.4v3.2H8.1z" />
+        <path className="la-file-axis-3d__fx-side" d="M13.1 13.5h3.2v4.4h-3.2z" />
       </g>
     </svg>
   )

@@ -6,34 +6,43 @@ export interface PilcrowRightIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The arrow is drawn back like a bow, pushing the paragraph mark back with it, then shoots off to the right and carries the mark
-// along, before both ease back to their margin.
+// Text that runs to the right: the arrow backs up to where the line begins and the paragraph mark is inked in; then it runs
+// to the right, leaving a line of words behind it, and the words close up into its shaft as the ink dries.
 const css = `
-.la-pilcrow-right:hover .la-pilcrow-right__mark, .la-pilcrow-right.la-on .la-pilcrow-right__mark { animation: la-pilcrow-right-mark 1s both; }
-.la-pilcrow-right:hover .la-pilcrow-right__arrow, .la-pilcrow-right.la-on .la-pilcrow-right__arrow { animation: la-pilcrow-right-arrow 1s both; }
-.la-pilcrow-right:hover .la-pilcrow-right__shaft, .la-pilcrow-right.la-on .la-pilcrow-right__shaft { animation: la-pilcrow-right-shaft 1s both; }
-@keyframes la-pilcrow-right-mark {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  30% { transform: translateX(-2.49px); animation-timing-function: ease-in-out; }
-  48% { transform: translateX(-2.9px); animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  62%, 71% { transform: translateX(0.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
-}
+.la-pilcrow-right .la-pilcrow-right__fx-ink, .la-pilcrow-right .la-pilcrow-right__fx-word-1, .la-pilcrow-right .la-pilcrow-right__fx-word-2 { opacity: 0; }
+.la-pilcrow-right:hover .la-pilcrow-right__arrow, .la-pilcrow-right.la-on .la-pilcrow-right__arrow { animation: la-pilcrow-right-arrow 1.1s both; }
+.la-pilcrow-right:hover .la-pilcrow-right__shaft, .la-pilcrow-right.la-on .la-pilcrow-right__shaft { animation: la-pilcrow-right-shaft 1.1s both; }
+.la-pilcrow-right:hover .la-pilcrow-right__fx-word-1, .la-pilcrow-right.la-on .la-pilcrow-right__fx-word-1 { animation: la-pilcrow-right-word-1 1.1s both; }
+.la-pilcrow-right:hover .la-pilcrow-right__fx-word-2, .la-pilcrow-right.la-on .la-pilcrow-right__fx-word-2 { animation: la-pilcrow-right-word-2 1.1s both; }
+.la-pilcrow-right:hover .la-pilcrow-right__fx-ink, .la-pilcrow-right.la-on .la-pilcrow-right__fx-ink { animation: la-pilcrow-right-ink 1.1s steps(1, end) both; }
 @keyframes la-pilcrow-right-arrow {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  30% { transform: translateX(-3.78px); animation-timing-function: ease-in-out; }
-  48% { transform: translateX(-4.4px); animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  62%, 71% { transform: translateX(0.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  24%, 36% { transform: translateX(-15.5px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  58%, 100% { transform: none; }
 }
 @keyframes la-pilcrow-right-shaft {
-  0% { stroke-dasharray: 27 60; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  30% { stroke-dasharray: 21.88 60; animation-timing-function: ease-in-out; }
-  48% { stroke-dasharray: 21.26 60; animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  62%, 71% { stroke-dasharray: 27 60; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { stroke-dasharray: 27 60; }
+  0% { stroke-dasharray: 27 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  24%, 80% { stroke-dasharray: 10.2 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  80.1%, 100% { stroke-dasharray: 27 60; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-pilcrow-right .la-pilcrow-right__mark, .la-pilcrow-right .la-pilcrow-right__arrow, .la-pilcrow-right .la-pilcrow-right__shaft { animation: none !important; } }
+@keyframes la-pilcrow-right-word-1 {
+  0%, 37.9% { opacity: 0; stroke-dasharray: 3 60; animation-timing-function: steps(1, end); }
+  38%, 72% { opacity: 1; stroke-dasharray: 3 60; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  80% { opacity: 1; stroke-dasharray: 7 60; animation-timing-function: steps(1, end); }
+  81%, 100% { opacity: 0; stroke-dasharray: 7 60; }
+}
+@keyframes la-pilcrow-right-word-2 {
+  0%, 44.9% { opacity: 0; stroke-dasharray: 4.5 60; animation-timing-function: steps(1, end); }
+  45%, 72% { opacity: 1; stroke-dasharray: 4.5 60; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  80% { opacity: 1; stroke-dasharray: 8.5 60; animation-timing-function: steps(1, end); }
+  81%, 100% { opacity: 0; stroke-dasharray: 8.5 60; }
+}
+@keyframes la-pilcrow-right-ink {
+  0% { opacity: 0; }
+  26% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-pilcrow-right .la-pilcrow-right__arrow, .la-pilcrow-right .la-pilcrow-right__shaft, .la-pilcrow-right .la-pilcrow-right__fx-word-1, .la-pilcrow-right .la-pilcrow-right__fx-word-2, .la-pilcrow-right .la-pilcrow-right__fx-ink { animation: none !important; } }
 `
 
 export function PilcrowRightIcon({ size = 24, animate, className, ...props }: PilcrowRightIconProps) {
@@ -52,11 +61,12 @@ export function PilcrowRightIcon({ size = 24, animate, className, ...props }: Pi
       {...props}
     >
       <style>{css}</style>
-      <g className="la-pilcrow-right__mark">
-        <path d="M10 3v11" />
-        <path d="M10 9H7a1 1 0 0 1 0-6h8" />
-        <path d="M14 3v11" />
-      </g>
+      <path d="M10 3v11" />
+      <path d="M10 9H7a1 1 0 0 1 0-6h8" />
+      <path d="M14 3v11" />
+      <path className="la-pilcrow-right__fx-ink" fill="currentColor" d="M10 9H7a1 1 0 0 1 0-6h3z" />
+      <path className="la-pilcrow-right__fx-word-1" d="M2 18H9" />
+      <path className="la-pilcrow-right__fx-word-2" d="M9 18H17.5" />
       <g className="la-pilcrow-right__arrow">
         <path className="la-pilcrow-right__shaft" d="m18 14 4 4H2" />
         <path d="m22 18-4 4" />

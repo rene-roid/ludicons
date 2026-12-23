@@ -6,39 +6,39 @@ export interface HeadsetIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Taking a call: the headset tips back as its mic boom slides up into the earcup, then a flick to the other side whips
-// the boom out in front of the mouth and the voice rises off its tip, wave after wave.
+// Answering a call: the mic boom slides up out of the way while the caller talks in both earcups, then the boom slides
+// out and the reply pops up from it as a speech bubble.
 const css = `
-.la-headset .la-headset__head { transform-box: view-box; transform-origin: 12px 11px; }
-.la-headset .la-headset__fx-voice-1, .la-headset .la-headset__fx-voice-2 { opacity: 0; }
-.la-headset:hover .la-headset__head, .la-headset.la-on .la-headset__head { animation: la-headset-head 1.15s both; }
-.la-headset:hover .la-headset__boom, .la-headset.la-on .la-headset__boom { animation: la-headset-boom 1.15s both; }
-.la-headset:hover .la-headset__fx-voice-1, .la-headset.la-on .la-headset__fx-voice-1 { animation: la-headset-voice-1 1.15s both; }
-.la-headset:hover .la-headset__fx-voice-2, .la-headset.la-on .la-headset__fx-voice-2 { animation: la-headset-voice-2 1.15s both; }
-@keyframes la-headset-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20%, 25% { transform: rotate(11deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  42%, 68% { transform: rotate(-11deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90%, 100% { transform: none; }
+.la-headset .la-headset__fx-cup { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-headset .la-headset__fx-bubble { opacity: 0; transform-box: view-box; transform-origin: 12px 19px; }
+.la-headset:hover .la-headset__fx-cup, .la-headset.la-on .la-headset__fx-cup { animation: la-headset-cup 1.2s both; }
+.la-headset:hover .la-headset__boom, .la-headset.la-on .la-headset__boom { animation: la-headset-boom 1.2s both; }
+.la-headset:hover .la-headset__fx-bubble, .la-headset.la-on .la-headset__fx-bubble { animation: la-headset-bubble 1.2s both; }
+@keyframes la-headset-cup {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  8% { opacity: 1; transform: scale(1.104); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  11% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  19.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  22% { opacity: 1; transform: scale(1.104); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  33.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
 }
 @keyframes la-headset-boom {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  18%, 27% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14%, 30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   42%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-headset-voice-1 {
-  0%, 41.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  42% { opacity: 1; transform: none; animation-timing-function: linear; }
-  57% { opacity: 1; transform: translateY(-11px); animation-timing-function: steps(1, end); }
-  58%, 100% { opacity: 0; transform: translateY(-11px); }
+@keyframes la-headset-bubble {
+  0%, 40.9% { opacity: 0; transform: scale(0.2); animation-timing-function: steps(1, end); }
+  41% { opacity: 1; transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  88% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
+  88.1%, 100% { opacity: 0; transform: scale(0.2); }
 }
-@keyframes la-headset-voice-2 {
-  0%, 57.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  58% { opacity: 1; transform: none; animation-timing-function: linear; }
-  73% { opacity: 1; transform: translateY(-11px); animation-timing-function: steps(1, end); }
-  74%, 100% { opacity: 0; transform: translateY(-11px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-headset .la-headset__head, .la-headset .la-headset__boom, .la-headset .la-headset__fx-voice-1, .la-headset .la-headset__fx-voice-2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-headset .la-headset__fx-cup, .la-headset .la-headset__boom, .la-headset .la-headset__fx-bubble { animation: none !important; } }
 `
 
 export function HeadsetIcon({ size = 24, animate, className, ...props }: HeadsetIconProps) {
@@ -57,12 +57,12 @@ export function HeadsetIcon({ size = 24, animate, className, ...props }: Headset
       {...props}
     >
       <style>{css}</style>
-      <g className="la-headset__head">
-        <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" />
-        <path className="la-headset__boom" pathLength={1} d="M21 16v2a4 4 0 0 1-4 4h-5" />
-        <path className="la-headset__fx-voice-1" d="M10 18.6a2.8 2.8 0 0 1 4 0" />
-        <path className="la-headset__fx-voice-2" d="M10 18.6a2.8 2.8 0 0 1 4 0" />
-      </g>
+      <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" />
+      <path className="la-headset__boom" pathLength={1} d="M21 16v2a4 4 0 0 1-4 4h-5" />
+      <path className="la-headset__fx-cup" fill="currentColor" d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path className="la-headset__fx-cup" fill="currentColor" d="M21 11h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z" />
+      {/* the reply: a solid bubble with its dots cut out */}
+      <path className="la-headset__fx-bubble" fill="currentColor" fillRule="evenodd" stroke="none" d="M9.4 4.6h5.2a2.6 2.6 0 0 1 0 5.2h-.9L12 13l-1.7-3.2h-.9a2.6 2.6 0 0 1 0-5.2zM8.7 7.2a.75.75 0 1 0 1.5 0a.75.75 0 1 0-1.5 0zM11.25 7.2a.75.75 0 1 0 1.5 0a.75.75 0 1 0-1.5 0zM13.8 7.2a.75.75 0 1 0 1.5 0a.75.75 0 1 0-1.5 0z" />
     </svg>
   )
 }

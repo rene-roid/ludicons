@@ -13,15 +13,15 @@ export interface MoonStarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 const css = `
 .la-moon-star .la-moon-star__fx-moon, .la-moon-star .la-moon-star__fx-shadow, .la-moon-star .la-moon-star__fx-tip-a, .la-moon-star .la-moon-star__fx-tip-b, .la-moon-star .la-moon-star__fx-crater-a, .la-moon-star .la-moon-star__fx-crater-b { opacity: 0; }
 .la-moon-star .la-moon-star__star { transform-box: view-box; transform-origin: 20px 5px; }
-.la-moon-star:hover .la-moon-star__moon, .la-moon-star.la-on .la-moon-star__moon { animation: la-moon-star-hide 1.2s steps(1, end) both; }
-.la-moon-star:hover .la-moon-star__fx-moon, .la-moon-star.la-on .la-moon-star__fx-moon { animation: la-moon-star-show 1.2s steps(1, end) both; }
-.la-moon-star:hover .la-moon-star__fx-shadow, .la-moon-star.la-on .la-moon-star__fx-shadow { animation: la-moon-star-show 1.2s steps(1, end) both, la-moon-star-phase 1.2s both; }
-.la-moon-star:hover .la-moon-star__shade, .la-moon-star.la-on .la-moon-star__shade { animation: la-moon-star-phase 1.2s both; }
-.la-moon-star:hover .la-moon-star__fx-crater-a, .la-moon-star.la-on .la-moon-star__fx-crater-a { animation: la-moon-star-crater-a 1.2s steps(1, end) both; }
-.la-moon-star:hover .la-moon-star__fx-crater-b, .la-moon-star.la-on .la-moon-star__fx-crater-b { animation: la-moon-star-crater-b 1.2s steps(1, end) both; }
-.la-moon-star:hover .la-moon-star__fx-tip-a, .la-moon-star.la-on .la-moon-star__fx-tip-a { animation: la-moon-star-tip-a 1.2s linear both; }
-.la-moon-star:hover .la-moon-star__fx-tip-b, .la-moon-star.la-on .la-moon-star__fx-tip-b { animation: la-moon-star-tip-b 1.2s linear both; }
-.la-moon-star:hover .la-moon-star__star, .la-moon-star.la-on .la-moon-star__star { animation: la-moon-star-twinkle 1.2s both; }
+.la-moon-star:hover .la-moon-star__moon, .la-moon-star.la-on .la-moon-star__moon { animation: la-moon-star-hide 1s steps(1, end) both; }
+.la-moon-star:hover .la-moon-star__fx-moon, .la-moon-star.la-on .la-moon-star__fx-moon { animation: la-moon-star-show 1s steps(1, end) both; }
+.la-moon-star:hover .la-moon-star__fx-shadow, .la-moon-star.la-on .la-moon-star__fx-shadow { animation: la-moon-star-show 1s steps(1, end) both, la-moon-star-phase 1s both; }
+.la-moon-star:hover .la-moon-star__shade, .la-moon-star.la-on .la-moon-star__shade { animation: la-moon-star-phase 1s both; }
+.la-moon-star:hover .la-moon-star__fx-crater-a, .la-moon-star.la-on .la-moon-star__fx-crater-a { animation: la-moon-star-crater-a 1s steps(1, end) both; }
+.la-moon-star:hover .la-moon-star__fx-crater-b, .la-moon-star.la-on .la-moon-star__fx-crater-b { animation: la-moon-star-crater-b 1s steps(1, end) both; }
+.la-moon-star:hover .la-moon-star__fx-tip-a, .la-moon-star.la-on .la-moon-star__fx-tip-a { animation: la-moon-star-tip-a 1s linear both; }
+.la-moon-star:hover .la-moon-star__fx-tip-b, .la-moon-star.la-on .la-moon-star__fx-tip-b { animation: la-moon-star-tip-b 1s linear both; }
+.la-moon-star:hover .la-moon-star__star, .la-moon-star.la-on .la-moon-star__star { animation: la-moon-star-twinkle 1s both; }
 @keyframes la-moon-star-hide {
   0% { opacity: 1; }
   1% { opacity: 0; }

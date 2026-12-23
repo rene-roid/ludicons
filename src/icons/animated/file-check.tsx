@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface FileCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,35 +6,41 @@ export interface FileCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Approved: the page is tipped back while the tick presses down and pulls its long stroke into the corner, like a pen at
-// the bottom of the mark; then the tick is flicked out, kicking up, and the page is slapped straight by the stroke.
+// Approved: the tick pulls back and is flicked out, and the approval floods the whole page from the tick outward: solid paper with
+// the tick and the fold left white. It stands a beat, then the ink runs off the edges the same way it came.
+// Tick and fold swap from ink to paper exactly where the wave has passed: two masks share the same two growing circles.
 const css = `
-.la-file-check__tick { transform-box: view-box; transform-origin: 11px 17px; }
-.la-file-check__page { transform-box: view-box; transform-origin: 12px 12px; }
-.la-file-check:hover .la-file-check__page, .la-file-check.la-on .la-file-check__page { animation: la-file-check-handle 1s both; }
-.la-file-check:hover .la-file-check__tick, .la-file-check.la-on .la-file-check__tick { animation: la-file-check-tick 1s both; }
-.la-file-check:hover .la-file-check__mark, .la-file-check.la-on .la-file-check__mark { animation: la-file-check-flick 1s both; }
-@keyframes la-file-check-handle {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  20%, 30% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  58%, 100% { transform: none; }
-}
-@keyframes la-file-check-tick {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20%, 30% { transform: translate(-.4px, 1.4px) rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 56% { transform: translate(.6px, -1.8px) rotate(-8deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  92%, 100% { transform: none; }
-}
+.la-file-check__fx-wave, .la-file-check__fx-gone { transform-box: view-box; transform-origin: 11px 17px; transform: scale(0); }
+.la-file-check__fx-ink { opacity: 0; }
+.la-file-check:hover .la-file-check__mark, .la-file-check.la-on .la-file-check__mark { animation: la-file-check-flick 1.1s both; }
+.la-file-check:hover .la-file-check__fx-ink, .la-file-check.la-on .la-file-check__fx-ink { animation: la-file-check-show 1.1s both; }
+.la-file-check:hover .la-file-check__fx-wave, .la-file-check.la-on .la-file-check__fx-wave { animation: la-file-check-wave 1.1s both; }
+.la-file-check:hover .la-file-check__fx-gone, .la-file-check.la-on .la-file-check__fx-gone { animation: la-file-check-gone 1.1s both; }
 @keyframes la-file-check-flick {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  20%, 30% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.45; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  18%, 24% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .5; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-file-check .la-file-check__page, .la-file-check .la-file-check__tick, .la-file-check .la-file-check__mark { animation: none !important; } }
+@keyframes la-file-check-show {
+  0%, 32% { opacity: 0; }
+  32.1%, 90% { opacity: 1; }
+  90.1%, 100% { opacity: 0; }
+}
+@keyframes la-file-check-wave {
+  0%, 32% { transform: scale(0); animation-timing-function: steps(1, end); }
+  32.1% { transform: scale(.34); animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  46%, 100% { transform: scale(1); }
+}
+@keyframes la-file-check-gone {
+  0%, 68% { transform: scale(0); animation-timing-function: steps(1, end); }
+  68.1% { transform: scale(.34); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  88%, 100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .la-file-check .la-file-check__mark, .la-file-check .la-file-check__fx-ink, .la-file-check .la-file-check__fx-wave, .la-file-check .la-file-check__fx-gone { animation: none !important; } }
 `
 
 export function FileCheckIcon({ size = 24, animate, className, ...props }: FileCheckIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -50,12 +56,26 @@ export function FileCheckIcon({ size = 24, animate, className, ...props }: FileC
       {...props}
     >
       <style>{css}</style>
-      <g className="la-file-check__page">
-        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+      <defs>
+        <mask id={`la-file-check-ink-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle className="la-file-check__fx-wave" cx="11" cy="17" r="19" fill="#fff" stroke="none" />
+          <circle className="la-file-check__fx-gone" cx="11" cy="17" r="19" fill="#000" stroke="none" />
+          <path d="m9 15 2 2 4-4" stroke="#000" />
+          <path d="M14 2v5a1 1 0 0 0 1 1h5" stroke="#000" />
+        </mask>
+        <mask id={`la-file-check-line-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-file-check__fx-wave" cx="11" cy="17" r="19" fill="#000" stroke="none" />
+          <circle className="la-file-check__fx-gone" cx="11" cy="17" r="19" fill="#fff" stroke="none" />
+        </mask>
+      </defs>
+      <g mask={`url(#la-file-check-ink-${id})`}>
+        <path className="la-file-check__fx-ink" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" fill="currentColor" stroke="none" />
+      </g>
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+      <g mask={`url(#la-file-check-line-${id})`}>
         <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-        <g className="la-file-check__tick">
-          <path className="la-file-check__mark" pathLength={1} d="m9 15 2 2 4-4" />
-        </g>
+        <path className="la-file-check__mark" pathLength={1} d="m9 15 2 2 4-4" />
       </g>
     </svg>
   )

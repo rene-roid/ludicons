@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface ShieldQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,29 +6,29 @@ export interface ShieldQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// The question mark cocks its head one way as the shield leans back, and the other way as it bashes forward, then
-// straightens up.
+// Safe or not? The shield rolls through its answers like a slot machine, a check, then an X, and still lands on the
+// question mark.
 const css = `
-.la-shield-question-mark .la-shield-question-mark__guard { transform-box: view-box; transform-origin: 12px 22px; }
-.la-shield-question-mark .la-shield-question-mark__mark { transform-box: view-box; transform-origin: 12px 17px; }
-.la-shield-question-mark:hover .la-shield-question-mark__guard, .la-shield-question-mark.la-on .la-shield-question-mark__guard { animation: la-shield-question-mark-guard 1s both; }
-.la-shield-question-mark:hover .la-shield-question-mark__mark, .la-shield-question-mark.la-on .la-shield-question-mark__mark { animation: la-shield-question-mark-wonder 1s both; }
-@keyframes la-shield-question-mark-guard {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  28%, 38% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48%, 58% { transform: translateX(1.5px) rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  86%, 100% { transform: none; }
+.la-shield-question-mark .la-shield-question-mark__fx-answer { opacity: 0; }
+.la-shield-question-mark:hover .la-shield-question-mark__reel, .la-shield-question-mark.la-on .la-shield-question-mark__reel { animation: la-shield-question-mark-reel 1.2s both; }
+.la-shield-question-mark:hover .la-shield-question-mark__fx-answer, .la-shield-question-mark.la-on .la-shield-question-mark__fx-answer { animation: la-shield-question-mark-fx-answer 1.2s steps(1, end) both; }
+@keyframes la-shield-question-mark-reel {
+  0%, 3% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  20%, 34% { transform: translateY(-18px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  51%, 65% { transform: translateY(-36px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  86% { transform: translateY(-54px); animation-timing-function: steps(1, end); }
+  88%, 100% { transform: none; }
 }
-@keyframes la-shield-question-mark-wonder {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  28%, 38% { transform: rotate(18deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50%, 58% { transform: rotate(-22deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  86%, 100% { transform: none; }
+@keyframes la-shield-question-mark-fx-answer {
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  88%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-shield-question-mark .la-shield-question-mark__guard, .la-shield-question-mark .la-shield-question-mark__mark { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-shield-question-mark .la-shield-question-mark__reel, .la-shield-question-mark .la-shield-question-mark__fx-answer { animation: none !important; } }
 `
 
 export function ShieldQuestionMarkIcon({ size = 24, animate, className, ...props }: ShieldQuestionMarkIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -44,11 +44,21 @@ export function ShieldQuestionMarkIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <g className="la-shield-question-mark__guard">
-        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-        <g className="la-shield-question-mark__mark">
+      <defs>
+        <clipPath id={`la-shield-question-mark-clip-${id}`}>
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+        </clipPath>
+      </defs>
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <g clipPath={`url(#la-shield-question-mark-clip-${id})`}>
+        <g className="la-shield-question-mark__reel">
           <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
           <path d="M12 17h.01" />
+          <path className="la-shield-question-mark__fx-answer" d="m9 30 2 2 4-4" />
+          <path className="la-shield-question-mark__fx-answer" d="m14.5 45.5-5 5" />
+          <path className="la-shield-question-mark__fx-answer" d="m9.5 45.5 5 5" />
+          <path className="la-shield-question-mark__fx-answer" d="M9 63.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+          <path className="la-shield-question-mark__fx-answer" d="M12 71h.01" />
         </g>
       </g>
     </svg>

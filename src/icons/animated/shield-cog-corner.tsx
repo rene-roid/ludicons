@@ -6,27 +6,23 @@ export interface ShieldCogCornerIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// The cog cranks the shield: two hard clicks tip it over a notch at a time, then the cog is let go and whirs round as the
-// shield swings back up.
+// The cog is the shield's winch: it turns and reels the rim in over the top, then spins back and pays it out again all
+// the way round.
 const css = `
-.la-shield-cog-corner .la-shield-cog-corner__guard { transform-box: view-box; transform-origin: 12px 22px; }
 .la-shield-cog-corner .la-shield-cog-corner__cog { transform-box: view-box; transform-origin: 17.695px 17.695px; }
-.la-shield-cog-corner:hover .la-shield-cog-corner__guard, .la-shield-cog-corner.la-on .la-shield-cog-corner__guard { animation: la-shield-cog-corner-guard 1s both; }
-.la-shield-cog-corner:hover .la-shield-cog-corner__cog, .la-shield-cog-corner.la-on .la-shield-cog-corner__cog { animation: la-shield-cog-corner-crank 1s both; }
-@keyframes la-shield-cog-corner-guard {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  8%, 15% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  23%, 38% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48%, 58% { transform: rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  86%, 100% { transform: none; }
+.la-shield-cog-corner:hover .la-shield-cog-corner__rim, .la-shield-cog-corner.la-on .la-shield-cog-corner__rim { animation: la-shield-cog-corner-rim 1.1s both; }
+.la-shield-cog-corner:hover .la-shield-cog-corner__cog, .la-shield-cog-corner.la-on .la-shield-cog-corner__cog { animation: la-shield-cog-corner-cog 1.1s both; }
+@keyframes la-shield-cog-corner-rim {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  42%, 48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.74; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  80%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-shield-cog-corner-crank {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  8%, 15% { transform: rotate(-67.5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  23%, 38% { transform: rotate(-135deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  64%, 100% { transform: none; }
+@keyframes la-shield-cog-corner-cog {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  42%, 48% { transform: rotate(200deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  80%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-shield-cog-corner .la-shield-cog-corner__guard, .la-shield-cog-corner .la-shield-cog-corner__cog { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-shield-cog-corner .la-shield-cog-corner__rim, .la-shield-cog-corner .la-shield-cog-corner__cog { animation: none !important; } }
 `
 
 export function ShieldCogCornerIcon({ size = 24, animate, className, ...props }: ShieldCogCornerIconProps) {
@@ -45,7 +41,7 @@ export function ShieldCogCornerIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <path className="la-shield-cog-corner__guard" d="M11 22c-3.806-1.45-7-3.966-7-9V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v4" />
+      <path className="la-shield-cog-corner__rim" d="M11 22c-3.806-1.45-7-3.966-7-9V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v4" pathLength={1} />
       <g className="la-shield-cog-corner__cog">
         <path d="M14.923 16.547 14 16.164" />
         <path d="m14.923 18.843-.923.383" />

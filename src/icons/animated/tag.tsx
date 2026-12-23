@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface TagIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,21 +6,60 @@ export interface TagIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Hanging by its hole: let go, the tag drops and swings to and fro on its string, and comes back up to rest.
-// (It hangs a hair smaller and lower, so its corners clear the frame.)
+// On sale: a slash is struck across the price tag and a dot lands on either side of it, a percent sign; the tag flashes
+// solid with the % left in paper, and it is wiped clean again.
 const css = `
-.la-tag__tag { transform-box: view-box; transform-origin: 7.5px 7.5px; }
-.la-tag:hover .la-tag__tag, .la-tag.la-on .la-tag__tag { animation: la-tag-swing 1.2s ease-in-out both; }
-@keyframes la-tag-swing {
-  0%, 100% { transform: none; }
-  30% { transform: translate(.4px, .25px) rotate(43deg) scale(.955); }
-  54% { transform: rotate(3deg); }
-  76% { transform: translate(.4px, .25px) rotate(24deg) scale(.955); }
+.la-tag .la-tag__fx-slash, .la-tag .la-tag__fx-dot-a, .la-tag .la-tag__fx-dot-b, .la-tag .la-tag__fx-solid { opacity: 0; }
+.la-tag .la-tag__fx-dot-a { transform-box: view-box; transform-origin: 10.4px 10.4px; }
+.la-tag .la-tag__fx-dot-b { transform-box: view-box; transform-origin: 14.9px 14.9px; }
+.la-tag:hover .la-tag__hole, .la-tag.la-on .la-tag__hole { animation: la-tag-hide 1.15s both; }
+.la-tag:hover .la-tag__mark, .la-tag.la-on .la-tag__mark { animation: la-tag-hide 1.15s both; }
+.la-tag:hover .la-tag__tag, .la-tag.la-on .la-tag__tag { animation: la-tag-knock 1.15s both; }
+.la-tag:hover .la-tag__fx-slash, .la-tag.la-on .la-tag__fx-slash { animation: la-tag-strike 1.15s both; }
+.la-tag:hover .la-tag__fx-dot-a, .la-tag.la-on .la-tag__fx-dot-a { animation: la-tag-dot-a 1.15s both; }
+.la-tag:hover .la-tag__fx-dot-b, .la-tag.la-on .la-tag__fx-dot-b { animation: la-tag-dot-b 1.15s both; }
+.la-tag:hover .la-tag__fx-solid, .la-tag.la-on .la-tag__fx-solid { animation: la-tag-flash 1.15s both; }
+@keyframes la-tag-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  40% { opacity: 0; animation-timing-function: steps(1, end); }
+  64%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-tag .la-tag__tag { animation: none !important; } }
+@keyframes la-tag-knock {
+  0%, 38% { transform: none; animation-timing-function: ease-out; }
+  43%, 48% { transform: translate(.8px, .8px); animation-timing-function: ease-in-out; }
+  64%, 100% { transform: none; }
+}
+@keyframes la-tag-strike {
+  0%, 7.9% { opacity: 0; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  8% { opacity: 1; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  19%, 74% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
+  88.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -.9; }
+}
+@keyframes la-tag-dot-a {
+  0%, 19.9% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
+  20% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28%, 74% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
+  82.1%, 100% { opacity: 0; transform: scale(.4); }
+}
+@keyframes la-tag-dot-b {
+  0%, 28.9% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
+  29% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  37%, 78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
+  86.1%, 100% { opacity: 0; transform: scale(.4); }
+}
+@keyframes la-tag-flash {
+  0%, 39.9% { opacity: 0; animation-timing-function: steps(1, end); }
+  40%, 63.9% { opacity: 1; animation-timing-function: steps(1, end); }
+  64%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-tag .la-tag__hole, .la-tag .la-tag__mark, .la-tag .la-tag__tag, .la-tag .la-tag__fx-slash, .la-tag .la-tag__fx-dot-a, .la-tag .la-tag__fx-dot-b, .la-tag .la-tag__fx-solid { animation: none !important; } }
 `
 
 export function TagIcon({ size = 24, animate, className, ...props }: TagIconProps) {
+  const id = `la-tag-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -36,9 +75,26 @@ export function TagIcon({ size = 24, animate, className, ...props }: TagIconProp
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`${id}-price`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle cx="7.5" cy="7.5" r="1.4" fill="#000" stroke="none" />
+          <path stroke="#000" d="m15.6 9.6-6 6" />
+          <circle cx="10.4" cy="10.4" r="1.3" fill="#000" stroke="none" />
+          <circle cx="14.9" cy="14.9" r="1.3" fill="#000" stroke="none" />
+        </mask>
+      </defs>
       <g className="la-tag__tag">
         <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
-        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+        <circle className="la-tag__hole" cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+        <g className="la-tag__mark">
+          <path className="la-tag__fx-slash" pathLength={1} d="m15.6 9.6-6 6" />
+          <circle className="la-tag__fx-dot-a" cx="10.4" cy="10.4" r="1.3" fill="currentColor" stroke="none" />
+          <circle className="la-tag__fx-dot-b" cx="14.9" cy="14.9" r="1.3" fill="currentColor" stroke="none" />
+        </g>
+        <g mask={`url(#${id}-price)`}>
+          <path className="la-tag__fx-solid" fill="currentColor" d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+        </g>
       </g>
     </svg>
   )

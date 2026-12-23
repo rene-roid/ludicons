@@ -6,26 +6,32 @@ export interface HazeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The haze thickens: it rises off the ground in layers and swallows the sun, whose rays go out as it climbs; it hangs there, three
-// layers deep with a break drifting along each, then sinks back and the sun comes out over it, its rays shooting out one after another from the left. The sun and
-// its side rays are masked below the top layer, and a third layer lies hidden under the bottom one.
+// The haze thickens: it rises off the ground in layers and swallows the sun up to its brow, its rays going out as it climbs; it
+// hangs there, a break drifting along each layer, then sinks back and the sun comes out over it, its rays shooting out one after
+// another from the left. The sun and its side rays are masked below the top layer, and a third layer lies hidden under the bottom one.
 const css = `
 .la-haze .la-haze__fx-floor { opacity: 0; }
-.la-haze:hover .la-haze__top, .la-haze.la-on .la-haze__top { animation: la-haze-rise-top 1.2s both, la-haze-wisp-top 1.2s both; }
-.la-haze:hover .la-haze__shade, .la-haze.la-on .la-haze__shade { animation: la-haze-rise-top 1.2s both; }
-.la-haze:hover .la-haze__low, .la-haze.la-on .la-haze__low { animation: la-haze-rise-low 1.2s both, la-haze-wisp-low 1.2s both; }
-.la-haze:hover .la-haze__fx-floor, .la-haze.la-on .la-haze__fx-floor { animation: la-haze-floor 1.2s steps(1, end) both, la-haze-wisp-floor 1.2s both; }
-.la-haze:hover .la-haze__ray-tl, .la-haze.la-on .la-haze__ray-tl { animation: la-haze-ray-tl 1.2s both; }
-.la-haze:hover .la-haze__ray-t, .la-haze.la-on .la-haze__ray-t { animation: la-haze-ray-t 1.2s both; }
-.la-haze:hover .la-haze__ray-tr, .la-haze.la-on .la-haze__ray-tr { animation: la-haze-ray-tr 1.2s both; }
+.la-haze:hover .la-haze__top, .la-haze.la-on .la-haze__top { animation: la-haze-rise-top 1.1s both, la-haze-wisp-top 1.1s both; }
+.la-haze:hover .la-haze__shade, .la-haze.la-on .la-haze__shade { animation: la-haze-rise-top 1.1s both; }
+.la-haze:hover .la-haze__low, .la-haze.la-on .la-haze__low { animation: la-haze-rise-low 1.1s both, la-haze-wisp-low 1.1s both; }
+.la-haze:hover .la-haze__fx-floor, .la-haze.la-on .la-haze__fx-floor { animation: la-haze-floor 1.1s steps(1, end) both, la-haze-wisp-floor 1.1s both; }
+.la-haze:hover .la-haze__ray-tl, .la-haze.la-on .la-haze__ray-tl { animation: la-haze-ray-tl 1.1s both; }
+.la-haze:hover .la-haze__ray-t, .la-haze.la-on .la-haze__ray-t { animation: la-haze-ray-t 1.1s both; }
+.la-haze:hover .la-haze__ray-tr, .la-haze.la-on .la-haze__ray-tr { animation: la-haze-ray-tr 1.1s both; }
+.la-haze:hover .la-haze__side, .la-haze.la-on .la-haze__side { animation: la-haze-side 1.1s steps(1, end) both; }
+@keyframes la-haze-side {
+  0% { opacity: 1; }
+  15% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+}
 @keyframes la-haze-rise-top {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  34%, 46% { transform: translateY(-8px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34%, 46% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   86%, 100% { transform: none; }
 }
 @keyframes la-haze-rise-low {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  34%, 46% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34%, 46% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   86%, 100% { transform: none; }
 }
 @keyframes la-haze-floor {
@@ -62,7 +68,7 @@ const css = `
   15%, 74% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   87%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-haze .la-haze__top, .la-haze .la-haze__shade, .la-haze .la-haze__low, .la-haze .la-haze__fx-floor, .la-haze .la-haze__ray-tl, .la-haze .la-haze__ray-t, .la-haze .la-haze__ray-tr { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-haze .la-haze__top, .la-haze .la-haze__shade, .la-haze .la-haze__low, .la-haze .la-haze__fx-floor, .la-haze .la-haze__ray-tl, .la-haze .la-haze__ray-t, .la-haze .la-haze__ray-tr, .la-haze .la-haze__side { animation: none !important; } }
 `
 
 export function HazeIcon({ size = 24, animate, className, ...props }: HazeIconProps) {
@@ -92,8 +98,8 @@ export function HazeIcon({ size = 24, animate, className, ...props }: HazeIconPr
         </mask>
       </defs>
       <g mask={`url(#${clearId})`}>
-        <path d="M2 13h2" />
-        <path d="M20 13h2" />
+        <path className="la-haze__side" d="M2 13h2" />
+        <path className="la-haze__side" d="M20 13h2" />
         <path d="M16 13a4 4 0 0 0-8 0" />
       </g>
       <path className="la-haze__ray-tl" pathLength={1} d="m5.2 6.2 1.4 1.4" />

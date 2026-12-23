@@ -6,44 +6,50 @@ export interface FileChartLineIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// The price slips, then rallies: the line's last leg sags about its low point as the page is tipped back, then rips up to a
-// new high when the page is slapped down, and eases to its value.
-// The line is swapped for two stand-ins split at the low point (12.5,16.5), so only the last leg turns.
+// Plotted: a solid data point swells at the end of the line and runs back down it, swallowing it, then races forward again
+// through the dip and up to the high, plotting the line behind it, and sinks into its tip.
+// Point and line are keyed at the same corners, so the line always ends inside the point.
 const css = `
-.la-file-chart-line__fx-leg { transform-box: view-box; transform-origin: 12.5px 16.5px; }
-.la-file-chart-line__fx-rest, .la-file-chart-line__fx-leg { opacity: 0; }
-.la-file-chart-line__page { transform-box: view-box; transform-origin: 12px 12px; }
-.la-file-chart-line:hover .la-file-chart-line__page, .la-file-chart-line.la-on .la-file-chart-line__page { animation: la-file-chart-line-handle 1s both; }
-.la-file-chart-line:hover .la-file-chart-line__real, .la-file-chart-line.la-on .la-file-chart-line__real { animation: la-file-chart-line-off 1s both; }
-.la-file-chart-line:hover .la-file-chart-line__fx-rest, .la-file-chart-line.la-on .la-file-chart-line__fx-rest { animation: la-file-chart-line-on 1s both; }
-.la-file-chart-line:hover .la-file-chart-line__fx-leg, .la-file-chart-line.la-on .la-file-chart-line__fx-leg { animation: la-file-chart-line-swing 1s both, la-file-chart-line-reach 1s both, la-file-chart-line-on 1s both; }
-@keyframes la-file-chart-line-handle {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  20%, 30% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  58%, 100% { transform: none; }
+.la-file-chart-line__fx-size { transform-box: view-box; transform-origin: 16px 13px; transform: scale(0); }
+.la-file-chart-line__fx-run { opacity: 0; }
+.la-file-chart-line:hover .la-file-chart-line__line, .la-file-chart-line.la-on .la-file-chart-line__line { animation: la-file-chart-line-line 1.1s both; }
+.la-file-chart-line:hover .la-file-chart-line__fx-run, .la-file-chart-line.la-on .la-file-chart-line__fx-run { animation: la-file-chart-line-run 1.1s both, la-file-chart-line-show 1.1s both; }
+.la-file-chart-line:hover .la-file-chart-line__fx-size, .la-file-chart-line.la-on .la-file-chart-line__fx-size { animation: la-file-chart-line-size 1.1s both; }
+@keyframes la-file-chart-line-line {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  12% { stroke-dasharray: 1.0500 2; stroke-dashoffset: 0.0000; animation-timing-function: linear; }
+  20.75% { stroke-dasharray: 0.6125 2; stroke-dashoffset: -0.4375; animation-timing-function: linear; }
+  25.75% { stroke-dasharray: 0.3625 2; stroke-dashoffset: -0.6875; animation-timing-function: linear; }
+  32% { stroke-dasharray: 0.0500 2; stroke-dashoffset: -1.0000; animation-timing-function: linear; }
+  40% { stroke-dasharray: 0.0500 2; stroke-dashoffset: -1.0000; animation-timing-function: linear; }
+  49.38% { stroke-dasharray: 0.3625 2; stroke-dashoffset: -0.6875; animation-timing-function: linear; }
+  56.87% { stroke-dasharray: 0.6125 2; stroke-dashoffset: -0.4375; animation-timing-function: linear; }
+  70% { stroke-dasharray: 1.0500 2; stroke-dashoffset: 0.0000; animation-timing-function: linear; }
+  100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-file-chart-line-swing {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  24% { transform: rotate(62deg); animation-timing-function: ease-in-out; }
-  36% { transform: rotate(68deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  58%, 68% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+@keyframes la-file-chart-line-run {
+  0% { transform: none; }
+  12% { transform: none; animation-timing-function: linear; }
+  20.75% { transform: translate(-3.5px, 3.5px); animation-timing-function: linear; }
+  25.75% { transform: translate(-5.5px, 1.5px); animation-timing-function: linear; }
+  32% { transform: translate(-8px, 4px); animation-timing-function: linear; }
+  40% { transform: translate(-8px, 4px); animation-timing-function: linear; }
+  49.38% { transform: translate(-5.5px, 1.5px); animation-timing-function: linear; }
+  56.87% { transform: translate(-3.5px, 3.5px); animation-timing-function: linear; }
+  70% { transform: none; animation-timing-function: linear; }
+  100% { transform: none; }
 }
-@keyframes la-file-chart-line-reach {
-  0%, 36% { stroke-dasharray: .7071 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  58%, 68% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { stroke-dasharray: .7071 2; stroke-dashoffset: 0; }
+@keyframes la-file-chart-line-show {
+  0%, 0% { opacity: 0; }
+  0.1%, 94% { opacity: 1; }
+  94.1%, 100% { opacity: 0; }
 }
-@keyframes la-file-chart-line-on {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes la-file-chart-line-size {
+  0% { transform: scale(.42); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  12%, 80% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  94%, 100% { transform: scale(.42); }
 }
-@keyframes la-file-chart-line-off {
-  0%, 99.9% { opacity: 0; }
-  100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-file-chart-line .la-file-chart-line__page, .la-file-chart-line .la-file-chart-line__real, .la-file-chart-line .la-file-chart-line__fx-rest, .la-file-chart-line .la-file-chart-line__fx-leg { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-chart-line .la-file-chart-line__line, .la-file-chart-line .la-file-chart-line__fx-run, .la-file-chart-line .la-file-chart-line__fx-size { animation: none !important; } }
 `
 
 export function FileChartLineIcon({ size = 24, animate, className, ...props }: FileChartLineIconProps) {
@@ -62,12 +68,11 @@ export function FileChartLineIcon({ size = 24, animate, className, ...props }: F
       {...props}
     >
       <style>{css}</style>
-      <g className="la-file-chart-line__page">
-        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-        <path className="la-file-chart-line__real" d="m16 13-3.5 3.5-2-2L8 17" />
-        <path className="la-file-chart-line__fx-rest" d="m12.5 16.5-2-2L8 17" />
-        <path className="la-file-chart-line__fx-leg" pathLength={1} d="m12.5 16.5 4.95-4.95" />
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+      <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+      <path className="la-file-chart-line__line" pathLength={1} d="m16 13-3.5 3.5-2-2L8 17" />
+      <g className="la-file-chart-line__fx-run">
+        <circle className="la-file-chart-line__fx-size" cx="16" cy="13" r="2.3" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

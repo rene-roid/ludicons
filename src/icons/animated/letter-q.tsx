@@ -6,24 +6,33 @@ export interface LetterQIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// It wags its tail and its body sways against it: one big swing round under the bowl to the other side, one back past where it started, and home.
+// Q and A: the tail is pulled out of the bowl to make room, a question mark is asked inside it, stroke first and dot
+// after, and once it has been read it is taken back and the tail pokes in again.
 const css = `
-.la-letter-q .la-letter-q__tail { transform-box: view-box; transform-origin: 12px 12px; }
-.la-letter-q:hover .la-letter-q__tail, .la-letter-q.la-on .la-letter-q__tail { animation: la-letter-q-tail 1.1s both; }
-.la-letter-q:hover .la-letter-q__sway, .la-letter-q.la-on .la-letter-q__sway { animation: la-letter-q-sway 1.1s both; }
+.la-letter-q .la-letter-q__fx-hook, .la-letter-q .la-letter-q__fx-dot { opacity: 0; }
+.la-letter-q .la-letter-q__fx-dot { transform-box: view-box; transform-origin: 12px 15.6px; }
+.la-letter-q:hover .la-letter-q__tail, .la-letter-q.la-on .la-letter-q__tail { animation: la-letter-q-tail 1.15s both; }
+.la-letter-q:hover .la-letter-q__fx-hook, .la-letter-q.la-on .la-letter-q__fx-hook { animation: la-letter-q-ask 1.15s both; }
+.la-letter-q:hover .la-letter-q__fx-dot, .la-letter-q.la-on .la-letter-q__fx-dot { animation: la-letter-q-dot 1.15s both; }
 @keyframes la-letter-q-tail {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  34% { transform: rotate(88deg) translate(-.4px, -.4px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  68% { transform: rotate(-42deg) translate(-.4px, -.4px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  96%, 100% { transform: none; }
+  0%, 3% { stroke-dasharray: 7.2 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16%, 80% { stroke-dasharray: 3.2 9; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  93%, 100% { stroke-dasharray: 7.2 9; }
 }
-@keyframes la-letter-q-sway {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  34% { transform: translateX(2px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  68% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  96%, 100% { transform: none; }
+@keyframes la-letter-q-ask {
+  0%, 14% { opacity: 0; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  14.1% { opacity: 1; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 66% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.92; animation-timing-function: steps(1, end); }
+  82.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -.92; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-q .la-letter-q__tail, .la-letter-q .la-letter-q__sway { animation: none !important; } }
+@keyframes la-letter-q-dot {
+  0%, 35.9% { opacity: 0; transform: translateY(-2px); animation-timing-function: steps(1, end); }
+  36% { opacity: 1; transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  43%, 84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  84.1%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-q .la-letter-q__tail, .la-letter-q .la-letter-q__fx-hook, .la-letter-q .la-letter-q__fx-dot { animation: none !important; } }
 `
 
 export function LetterQIcon({ size = 24, animate, className, ...props }: LetterQIconProps) {
@@ -42,10 +51,10 @@ export function LetterQIcon({ size = 24, animate, className, ...props }: LetterQ
       {...props}
     >
       <style>{css}</style>
-      <g className="la-letter-q__sway">
-        <circle cx="12" cy="12" r="8" />
-        <path className="la-letter-q__tail" d="m20 20-5-5" />
-      </g>
+      <circle cx="12" cy="12" r="8" />
+      <path className="la-letter-q__tail" d="m20 20-5-5" />
+      <path className="la-letter-q__fx-hook" pathLength={1} d="M9.7 9.4a2.35 2.35 0 0 1 4.6.7c0 1.6-2.3 2-2.3 2.6" />
+      <path className="la-letter-q__fx-dot" d="M12 15.9h.01" />
     </svg>
   )
 }

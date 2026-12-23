@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LineDotTopVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,26 +6,35 @@ export interface LineDotTopVerticalIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// The bead at the top of the rod lifts a little, drops down it to the bottom, and is hauled back up.
+// Loaded and fired: the dot swallows its line and fills up solid, then lets it go: sparks burst off it and the line shoots
+// out to full length while the dot empties.
 const css = `
-.la-line-dot-top-vertical__fx-track { opacity: 0; }
-.la-line-dot-top-vertical:hover .la-line-dot-top-vertical__dot, .la-line-dot-top-vertical.la-on .la-line-dot-top-vertical__dot { animation: la-line-dot-top-vertical-dot .95s linear both; }
-.la-line-dot-top-vertical:hover .la-line-dot-top-vertical__fx-track, .la-line-dot-top-vertical.la-on .la-line-dot-top-vertical__fx-track { animation: la-line-dot-top-vertical-track .95s linear both; }
-@keyframes la-line-dot-top-vertical-dot {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  14% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  38%, 54% { transform: translateY(12px); animation-timing-function: cubic-bezier(.3,0,.2,1); }
-  94%, 100% { transform: none; }
+.la-line-dot-top-vertical .la-line-dot-top-vertical__fx-fill { transform-box: view-box; transform-origin: 12px 6px; transform: scale(0); }
+.la-line-dot-top-vertical .la-line-dot-top-vertical__fx-spark { opacity: 0; }
+.la-line-dot-top-vertical:hover .la-line-dot-top-vertical__line, .la-line-dot-top-vertical.la-on .la-line-dot-top-vertical__line { animation: la-line-dot-top-vertical-line 1.05s both; }
+.la-line-dot-top-vertical:hover .la-line-dot-top-vertical__fx-fill, .la-line-dot-top-vertical.la-on .la-line-dot-top-vertical__fx-fill { animation: la-line-dot-top-vertical-fill 1.05s both; }
+.la-line-dot-top-vertical:hover .la-line-dot-top-vertical__fx-spark, .la-line-dot-top-vertical.la-on .la-line-dot-top-vertical__fx-spark { animation: la-line-dot-top-vertical-spark 1.05s steps(1, end) both; }
+@keyframes la-line-dot-top-vertical-line {
+  0% { stroke-dasharray: 12 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  28%, 44% { stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62%, 100% { stroke-dasharray: 12 60; stroke-dashoffset: 0; }
 }
-@keyframes la-line-dot-top-vertical-track {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  97%, 100% { opacity: 0; }
+@keyframes la-line-dot-top-vertical-fill {
+  0%, 10% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  27% { transform: scale(.5); animation-timing-function: steps(1, end); }
+  27.1%, 66% { transform: none; animation-timing-function: steps(1, end); }
+  66.1% { transform: scale(.5); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  82%, 100% { transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-line-dot-top-vertical .la-line-dot-top-vertical__dot, .la-line-dot-top-vertical .la-line-dot-top-vertical__fx-track { animation: none !important; } }
+@keyframes la-line-dot-top-vertical-spark {
+  0% { opacity: 0; }
+  44% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-line-dot-top-vertical .la-line-dot-top-vertical__line, .la-line-dot-top-vertical .la-line-dot-top-vertical__fx-fill, .la-line-dot-top-vertical .la-line-dot-top-vertical__fx-spark { animation: none !important; } }
 `
 
 export function LineDotTopVerticalIcon({ size = 24, animate, className, ...props }: LineDotTopVerticalIconProps) {
-  const maskId = `la-line-dot-top-vertical-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -41,17 +50,15 @@ export function LineDotTopVerticalIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <circle className="la-line-dot-top-vertical__dot" cx="12" cy="6" r="3" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <g mask={`url(#${maskId})`}>
-        <path d="M12 9v12" />
-        <path className="la-line-dot-top-vertical__fx-track" d="M12 3v6" />
-      </g>
-      <circle className="la-line-dot-top-vertical__dot" cx="12" cy="6" r="3" />
+      <path className="la-line-dot-top-vertical__line" d="M12 9v12" />
+      <circle cx="12" cy="6" r="3" />
+      <circle className="la-line-dot-top-vertical__fx-fill" cx="12" cy="6" r="3" fill="currentColor" stroke="none" />
+      <path className="la-line-dot-top-vertical__fx-spark" pathLength={1} d="M7.687 10.313L6.98 11.02" />
+      <path className="la-line-dot-top-vertical__fx-spark" pathLength={1} d="M5.9 6L4.9 6" />
+      <path className="la-line-dot-top-vertical__fx-spark" pathLength={1} d="M7.687 1.687L6.98 0.98" />
+      <path className="la-line-dot-top-vertical__fx-spark" pathLength={1} d="M16.313 10.313L17.02 11.02" />
+      <path className="la-line-dot-top-vertical__fx-spark" pathLength={1} d="M18.1 6L19.1 6" />
+      <path className="la-line-dot-top-vertical__fx-spark" pathLength={1} d="M16.313 1.687L17.02 0.98" />
     </svg>
   )
 }
