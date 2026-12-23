@@ -6,22 +6,24 @@ export interface ShieldCogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// The cog winds back as the shield leans, then whirs forward and drives the shield into its bash.
+// A loose wheel: as the shield leans back the cog rolls downhill against the low wall, then the bash sends it rolling
+// across and it bangs into the far wall, driving the shield forward.
 const css = `
 .la-shield-cog .la-shield-cog__guard { transform-box: view-box; transform-origin: 12px 22px; }
 .la-shield-cog .la-shield-cog__cog { transform-box: view-box; transform-origin: 12.077px 11.695px; }
 .la-shield-cog:hover .la-shield-cog__guard, .la-shield-cog.la-on .la-shield-cog__guard { animation: la-shield-cog-guard 1s both; }
-.la-shield-cog:hover .la-shield-cog__cog, .la-shield-cog.la-on .la-shield-cog__cog { animation: la-shield-cog-crank 1s both; }
+.la-shield-cog:hover .la-shield-cog__cog, .la-shield-cog.la-on .la-shield-cog__cog { animation: la-shield-cog-roll 1s both; }
 @keyframes la-shield-cog-guard {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   28%, 38% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   48%, 58% { transform: translateX(1.5px) rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   86%, 100% { transform: none; }
 }
-@keyframes la-shield-cog-crank {
+@keyframes la-shield-cog-roll {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  28%, 38% { transform: rotate(-110deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  66%, 100% { transform: none; }
+  28%, 38% { transform: translateX(-1.7px) rotate(-90deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48%, 58% { transform: translateX(1.6px) rotate(80deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  86%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-shield-cog .la-shield-cog__guard, .la-shield-cog .la-shield-cog__cog { animation: none !important; } }
 `

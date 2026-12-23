@@ -6,17 +6,17 @@ export interface MailClockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Scheduled: the flap stands open while the clock hands race round twice, and when the time is up the flap is
-// slapped shut.
+// Scheduled: the flap stands open while the clock face fills up like a timer, sweeping round from twelve; when the time
+// is up the flap is slapped shut, and the face clears again the same way round.
 const css = `
 .la-mail-clock__fx-lower, .la-mail-clock__fx-raised { transform-box: view-box; transform-origin: 12px 7px; }
 .la-mail-clock__fx-lower, .la-mail-clock__fx-raised, .la-mail-clock__fx-mouth { opacity: 0; }
-.la-mail-clock__hands { transform-box: view-box; transform-origin: 17px 17px; }
+.la-mail-clock__fx-time { opacity: 0; transform: rotate(-90deg); transform-box: view-box; transform-origin: 17px 17px; }
 .la-mail-clock:hover .la-mail-clock__envelope, .la-mail-clock.la-on .la-mail-clock__envelope { animation: la-mail-clock-jolt 1.1s both; }
 .la-mail-clock:hover .la-mail-clock__fx-lower, .la-mail-clock.la-on .la-mail-clock__fx-lower { animation: la-mail-clock-flap 1.1s both; }
 .la-mail-clock:hover .la-mail-clock__fx-raised, .la-mail-clock.la-on .la-mail-clock__fx-raised { animation: la-mail-clock-raised 1.1s both; }
 .la-mail-clock:hover .la-mail-clock__fx-mouth, .la-mail-clock.la-on .la-mail-clock__fx-mouth { animation: la-mail-clock-mouth 1.1s both; }
-.la-mail-clock:hover .la-mail-clock__hands, .la-mail-clock.la-on .la-mail-clock__hands { animation: la-mail-clock-run 1.1s both; }
+.la-mail-clock:hover .la-mail-clock__fx-time, .la-mail-clock.la-on .la-mail-clock__fx-time { animation: la-mail-clock-run 1.1s both; }
 @keyframes la-mail-clock-flap {
   0%, 3% { opacity: 0; transform: scaleY(.62); animation-timing-function: steps(1, end); }
   3.1% { opacity: 1; transform: scaleY(.62); animation-timing-function: linear; }
@@ -44,11 +44,13 @@ const css = `
   92%, 100% { transform: none; }
 }
 @keyframes la-mail-clock-run {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  72% { transform: rotate(720deg); animation-timing-function: steps(1, end); }
-  72.1%, 100% { transform: none; }
+  0%, 6% { opacity: 0; stroke-dasharray: 1.12 1.12; stroke-dashoffset: 1.12; animation-timing-function: steps(1, end); }
+  6.1% { opacity: 1; stroke-dasharray: 1.12 1.12; stroke-dashoffset: 1.12; animation-timing-function: cubic-bezier(.3, .1, .6, .9); }
+  67%, 75% { opacity: 1; stroke-dasharray: 1.12 1.12; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
+  95% { opacity: 1; stroke-dasharray: 1.12 1.12; stroke-dashoffset: -1.12; animation-timing-function: steps(1, end); }
+  95.1%, 100% { opacity: 0; stroke-dasharray: 1.12 1.12; stroke-dashoffset: -1.12; }
 }
-@media (prefers-reduced-motion: reduce) { .la-mail-clock .la-mail-clock__envelope, .la-mail-clock .la-mail-clock__fx-lower, .la-mail-clock .la-mail-clock__fx-raised, .la-mail-clock .la-mail-clock__fx-mouth, .la-mail-clock .la-mail-clock__hands { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-mail-clock .la-mail-clock__envelope, .la-mail-clock .la-mail-clock__fx-lower, .la-mail-clock .la-mail-clock__fx-raised, .la-mail-clock .la-mail-clock__fx-mouth, .la-mail-clock .la-mail-clock__fx-time { animation: none !important; } }
 `
 
 export function MailClockIcon({ size = 24, animate, className, ...props }: MailClockIconProps) {
@@ -87,7 +89,8 @@ export function MailClockIcon({ size = 24, animate, className, ...props }: MailC
         <path className="la-mail-clock__fx-raised" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
       </g>
       <circle cx="17" cy="17" r="5" />
-      <path className="la-mail-clock__hands" d="M17 15.5v1.7l1 .625" />
+      <path d="M17 15.5v1.7l1 .625" />
+      <circle className="la-mail-clock__fx-time" pathLength={1} cx="17" cy="17" r="2.25" strokeWidth={4.5} strokeLinecap="butt" />
     </svg>
   )
 }

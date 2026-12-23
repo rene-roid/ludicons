@@ -27,7 +27,7 @@ const css = `
 }
 @keyframes la-package-x-cross-act {
   0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 53% { transform: translate(.6px, -1.6px) rotate(-22deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48%, 53% { transform: translate(.6px, 2.4px) rotate(-22deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   61%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-package-x .la-package-x__tape, .la-package-x .la-package-x__box, .la-package-x .la-package-x__cross { animation: none !important; } }

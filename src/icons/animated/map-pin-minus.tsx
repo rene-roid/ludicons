@@ -7,7 +7,8 @@ export interface MapPinMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 }
 
 // The pin is plucked off the map, hangs tilted, drops and sticks in the ground by its tip, then stands up straight
-// (shared by map-pin-*). The minus draws back while the pin is up, jabs in at it as it lands, and is pushed out as the pin stands up.
+// (shared by map-pin-*). While the pin is up
+// the minus slides in under it, and the landing pin knocks it straight back out to its place.
 const css = `
 .la-map-pin-minus .la-map-pin-minus__pin { transform-box: view-box; transform-origin: 12px 22px; }
 .la-map-pin-minus:hover .la-map-pin-minus__pin, .la-map-pin-minus.la-on .la-map-pin-minus__pin { animation: la-map-pin-minus-drop 1s both; }
@@ -27,10 +28,10 @@ const css = `
   82%, 100% { transform: none; }
 }
 @keyframes la-map-pin-minus-jab {
-  0%, 10% { transform: none; animation-timing-function: ease-in-out; }
-  34%, 44% { transform: translateX(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55%, 60% { transform: translateX(-2.6px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  86%, 100% { transform: none; }
+  0%, 9% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27%, 37% { transform: translate(-7px, 3.6px); animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  52%, 58% { transform: translateX(1px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  78%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-map-pin-minus .la-map-pin-minus__pin, .la-map-pin-minus .la-map-pin-minus__dot, .la-map-pin-minus .la-map-pin-minus__minus { animation: none !important; } }
 `

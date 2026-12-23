@@ -7,7 +7,7 @@ export interface PackagePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 }
 
 // One more in the parcel: the tape is pulled back and pressed down along the lid (shared by package-*), then the plus
-// is picked up out of the corner, turning, and slammed back in, driving the parcel down.
+// is pulled out of the corner, turning, and slammed back in, and the parcel is knocked back by it.
 const css = `
 .la-package-plus .la-package-plus__plus { transform-box: view-box; transform-origin: 19px 17px; }
 .la-package-plus:hover .la-package-plus__tape, .la-package-plus.la-on .la-package-plus__tape { animation: la-package-plus-tape-act 1.1s both; }
@@ -22,14 +22,13 @@ const css = `
   0%, 30% { transform: none; animation-timing-function: steps(1, start); }
   31%, 36% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   48%, 60% { transform: none; animation-timing-function: steps(1, start); }
-  61%, 68% { transform: translate(-1.6px, 1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  61%, 68% { transform: translate(-1.6px, -1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   94%, 100% { transform: none; }
 }
 @keyframes la-package-plus-plus-act {
   0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 53% { transform: translate(.6px, -1.6px) rotate(-90deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61%, 68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  48%, 53% { transform: translate(1px, 2.4px) rotate(-90deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-package-plus .la-package-plus__tape, .la-package-plus .la-package-plus__box, .la-package-plus .la-package-plus__plus { animation: none !important; } }
 `

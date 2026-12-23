@@ -6,8 +6,8 @@ export interface ShieldCogCornerIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// The cog cranks the shield: it turns back and swings the shield away, then whirs forward and drives it upright
-// again.
+// The cog cranks the shield: two hard clicks tip it over a notch at a time, then the cog is let go and whirs round as the
+// shield swings back up.
 const css = `
 .la-shield-cog-corner .la-shield-cog-corner__guard { transform-box: view-box; transform-origin: 12px 22px; }
 .la-shield-cog-corner .la-shield-cog-corner__cog { transform-box: view-box; transform-origin: 17.695px 17.695px; }
@@ -15,14 +15,16 @@ const css = `
 .la-shield-cog-corner:hover .la-shield-cog-corner__cog, .la-shield-cog-corner.la-on .la-shield-cog-corner__cog { animation: la-shield-cog-corner-crank 1s both; }
 @keyframes la-shield-cog-corner-guard {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  28%, 38% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  8%, 15% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  23%, 38% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   48%, 58% { transform: rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   86%, 100% { transform: none; }
 }
 @keyframes la-shield-cog-corner-crank {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  28%, 38% { transform: rotate(-110deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  66%, 100% { transform: none; }
+  8%, 15% { transform: rotate(-67.5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  23%, 38% { transform: rotate(-135deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  64%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-shield-cog-corner .la-shield-cog-corner__guard, .la-shield-cog-corner .la-shield-cog-corner__cog { animation: none !important; } }
 `

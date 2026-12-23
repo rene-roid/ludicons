@@ -60,8 +60,8 @@ const css = `
 @keyframes la-laptop-minimal-check-tick {
   0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   19% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
-  64% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  88%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  64%, 73% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.58; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  87%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-laptop-minimal-check .la-laptop-minimal-check__whole, .la-laptop-minimal-check .la-laptop-minimal-check__fx-foot, .la-laptop-minimal-check .la-laptop-minimal-check__fx-top, .la-laptop-minimal-check .la-laptop-minimal-check__fx-side, .la-laptop-minimal-check .la-laptop-minimal-check__fx-shut, .la-laptop-minimal-check .la-laptop-minimal-check__desk, .la-laptop-minimal-check .la-laptop-minimal-check__gate, .la-laptop-minimal-check .la-laptop-minimal-check__tick { animation: none !important; } }
 `

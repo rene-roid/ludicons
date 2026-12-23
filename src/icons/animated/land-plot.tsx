@@ -11,9 +11,9 @@ export interface LandPlotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 const css = `
 .la-land-plot .la-land-plot__flag { transform-box: view-box; transform-origin: 12px 12px; }
 .la-land-plot .la-land-plot__line { transform-box: view-box; }
-.la-land-plot:hover .la-land-plot__flag, .la-land-plot.la-on .la-land-plot__flag { animation: la-land-plot-hoist .92s both; }
-.la-land-plot:hover .la-land-plot__line, .la-land-plot.la-on .la-land-plot__line { animation: la-land-plot-stake .92s both; }
-.la-land-plot:hover .la-land-plot__land, .la-land-plot.la-on .la-land-plot__land { animation: la-land-plot-jolt .92s both; }
+.la-land-plot:hover .la-land-plot__flag, .la-land-plot.la-on .la-land-plot__flag { animation: la-land-plot-hoist .88s both; }
+.la-land-plot:hover .la-land-plot__line, .la-land-plot.la-on .la-land-plot__line { animation: la-land-plot-stake .88s both; }
+.la-land-plot:hover .la-land-plot__land, .la-land-plot.la-on .la-land-plot__land { animation: la-land-plot-jolt .88s both; }
 @keyframes la-land-plot-hoist {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
   28% { transform: rotate(-58deg); animation-timing-function: ease-in-out; }
@@ -22,16 +22,16 @@ const css = `
 }
 @keyframes la-land-plot-stake {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
-  22% { stroke-dasharray: 0.2 2; stroke-dashoffset: -0.4; opacity: 1; animation-timing-function: steps(1, end); }
-  22.1%, 54% { stroke-dasharray: 0.2 2; stroke-dashoffset: -0.4; opacity: 0; animation-timing-function: steps(1, end); }
-  54.1% { stroke-dasharray: 0.2 2; stroke-dashoffset: -0.4; opacity: 1; animation-timing-function: cubic-bezier(.3, .2, .3, 1); }
-  90%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; }
+  22% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; opacity: 1; animation-timing-function: steps(1, end); }
+  22.1%, 54% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; opacity: 0; animation-timing-function: steps(1, end); }
+  54.1% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; opacity: 1; animation-timing-function: cubic-bezier(.4, .2, .4, 1); }
+  94%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes la-land-plot-jolt {
   0%, 54% { transform: none; animation-timing-function: steps(1, end); }
   54.1% { transform: translateY(1px); animation-timing-function: linear; }
   60% { transform: translateY(1px); animation-timing-function: ease-out; }
-  72%, 100% { transform: none; }
+  80%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-land-plot .la-land-plot__flag, .la-land-plot .la-land-plot__line, .la-land-plot .la-land-plot__land { animation: none !important; } }
 `

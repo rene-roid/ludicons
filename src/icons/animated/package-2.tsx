@@ -7,7 +7,7 @@ export interface Package2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // Taped right round: the tape is pulled on from the lid over the edge and all the way down the front, the parcel is
-// tugged down as it is pulled tight under the bottom, and then the loose length whips back up to the lid.
+// tugged down as it is pulled tight, and then the tape runs on out under the bottom and lets the parcel up again.
 const css = `
 .la-package-2 .la-package-2__fx-strip { opacity: 0; }
 .la-package-2:hover .la-package-2__box, .la-package-2.la-on .la-package-2__box { animation: la-package-2-box-act 1s both; }
@@ -16,15 +16,15 @@ const css = `
   0% { transform: none; animation-timing-function: ease-in-out; }
   12%, 16% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   34% { transform: none; animation-timing-function: steps(1, start); }
-  35%, 60% { transform: translateY(2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  35%, 68% { transform: translateY(2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   90%, 100% { transform: none; }
 }
 @keyframes la-package-2-strip-act {
-  0%, 13.9% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  14% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  35%, 54% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .8, .7); }
-  76% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  76.1%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+  0%, 13.9% { opacity: 0; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
+  14% { opacity: 1; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  35%, 54% { opacity: 1; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  76% { opacity: 1; stroke-dasharray: 1.05 2.2; stroke-dashoffset: -.97; animation-timing-function: steps(1, end); }
+  76.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.2; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-package-2 .la-package-2__box, .la-package-2 .la-package-2__fx-strip { animation: none !important; } }
 `

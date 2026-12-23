@@ -6,8 +6,8 @@ export interface PersonHeightIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Measured up: the figure squats down, then rises to its full height while the ruler's marks jump out at it one after
-// another from the bottom, the top one just as the head reaches it.
+// How tall? He sinks into a squat and the scale runs down with him, mark by mark; then he stretches up to full height
+// and the marks shoot out one above another beside him, the top one reaching right over to his head to take the reading.
 // Lucide draws both arms (and both legs) as one path, so while it moves they are swapped for exact stand-ins split at the
 // shoulder, elbows, hip and knees; the originals come back on the last frame. The feet stay planted.
 const css = `
@@ -32,11 +32,11 @@ const css = `
 .la-person-height:hover .la-person-height__shin-l, .la-person-height.la-on .la-person-height__shin-l { animation: la-person-height-shin-l 1.2s linear both; }
 .la-person-height:hover .la-person-height__arm-l, .la-person-height.la-on .la-person-height__arm-l { animation: la-person-height-arm-l 1.2s linear both; }
 .la-person-height:hover .la-person-height__hand-l, .la-person-height.la-on .la-person-height__hand-l { animation: la-person-height-hand-l 1.2s linear both; }
-.la-person-height:hover .la-person-height__tick-1, .la-person-height.la-on .la-person-height__tick-1 { animation: la-person-height-tick-1 1.2s linear both; }
-.la-person-height:hover .la-person-height__tick-2, .la-person-height.la-on .la-person-height__tick-2 { animation: la-person-height-tick-2 1.2s linear both; }
-.la-person-height:hover .la-person-height__tick-3, .la-person-height.la-on .la-person-height__tick-3 { animation: la-person-height-tick-3 1.2s linear both; }
-.la-person-height:hover .la-person-height__tick-4, .la-person-height.la-on .la-person-height__tick-4 { animation: la-person-height-tick-4 1.2s linear both; }
-.la-person-height:hover .la-person-height__tick-5, .la-person-height.la-on .la-person-height__tick-5 { animation: la-person-height-tick-5 1.2s linear both; }
+.la-person-height:hover .la-person-height__tick-1, .la-person-height.la-on .la-person-height__tick-1 { animation: la-person-height-tick-1 1.2s both; }
+.la-person-height:hover .la-person-height__tick-2, .la-person-height.la-on .la-person-height__tick-2 { animation: la-person-height-tick-2 1.2s both; }
+.la-person-height:hover .la-person-height__tick-3, .la-person-height.la-on .la-person-height__tick-3 { animation: la-person-height-tick-3 1.2s both; }
+.la-person-height:hover .la-person-height__tick-4, .la-person-height.la-on .la-person-height__tick-4 { animation: la-person-height-tick-4 1.2s both; }
+.la-person-height:hover .la-person-height__tick-5, .la-person-height.la-on .la-person-height__tick-5 { animation: la-person-height-tick-5 1.2s both; }
 @keyframes la-person-height-show { 0% { opacity: 0; animation-timing-function: steps(1, end); } .5% { opacity: 1; animation-timing-function: steps(1, end); } 99.5%, 100% { opacity: 0; } }
 @keyframes la-person-height-hide { 0% { opacity: 1; animation-timing-function: steps(1, end); } .5% { opacity: 0; animation-timing-function: steps(1, end); } 99.5%, 100% { opacity: 1; } }
 @keyframes la-person-height-body {
@@ -206,69 +206,40 @@ const css = `
   100% { transform: none; }
 }
 @keyframes la-person-height-tick-1 {
-  0% { transform: none; }
-  32.5% { transform: translate(0px, 0px); }
-  35% { transform: translate(-1.27px, 0px); }
-  37.5% { transform: translate(-1.91px, 0px); }
-  40% { transform: translate(-2px, 0px); }
-  45% { transform: translate(-2px, 0px); }
-  47.5% { transform: translate(-1.78px, 0px); }
-  55% { transform: translate(-.15px, 0px); }
-  57.5% { transform: translate(0px, 0px); }
-  100% { transform: none; }
+  0%, 19% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
+  26% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  26.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  37% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-person-height-tick-2 {
-  0% { transform: none; }
-  40% { transform: translate(0px, 0px); }
-  42.5% { transform: translate(-1.47px, 0px); }
-  45% { transform: translate(-1.95px, 0px); }
-  47.5% { transform: translate(-2px, 0px); }
-  52.5% { transform: translate(-1.99px, 0px); }
-  55% { transform: translate(-1.69px, 0px); }
-  60% { transform: translate(-.52px, 0px); }
-  62.5% { transform: translate(-.09px, 0px); }
-  65% { transform: translate(0px, 0px); }
-  100% { transform: none; }
+  0%, 15% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
+  22% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  22.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  45.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.5%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-person-height-tick-3 {
-  0% { transform: none; }
-  45% { transform: translate(0px, 0px); }
-  47.5% { transform: translate(-.4px, 0px); }
-  50% { transform: translate(-1.63px, 0px); }
-  52.5% { transform: translate(-1.98px, 0px); }
-  55% { transform: translate(-2px, 0px); }
-  60% { transform: translate(-1.96px, 0px); }
-  62.5% { transform: translate(-1.59px, 0px); }
-  67.5% { transform: translate(-.41px, 0px); }
-  70% { transform: translate(-.04px, 0px); }
-  100% { transform: none; }
+  0%, 11% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
+  18% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  18.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  54% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-person-height-tick-4 {
-  0% { transform: none; }
-  40% { transform: translate(0px, 0px); }
-  42.5% { transform: translate(-.08px, 0px); }
-  45% { transform: translate(-1.5px, 0px); }
-  47.5% { transform: translate(-1.96px, 0px); }
-  50% { transform: translate(-2px, 0px); }
-  55% { transform: translate(-1.99px, 0px); }
-  57.5% { transform: translate(-1.67px, 0px); }
-  62.5% { transform: translate(-.5px, 0px); }
-  65% { transform: translate(-.08px, 0px); }
-  67.5% { transform: translate(0px, 0px); }
-  100% { transform: none; }
+  0%, 7% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
+  14% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  14.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  62.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71.5%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @keyframes la-person-height-tick-5 {
-  0% { transform: none; }
-  70% { transform: translate(0px, 0px); }
-  72.5% { transform: translate(-.4px, 0px); }
-  75% { transform: translate(-1.63px, 0px); }
-  77.5% { transform: translate(-1.98px, 0px); }
-  80% { transform: translate(-2px, 0px); }
-  85% { transform: translate(-1.96px, 0px); }
-  87.5% { transform: translate(-1.59px, 0px); }
-  92.5% { transform: translate(-.41px, 0px); }
-  95% { transform: translate(-.04px, 0px); }
-  100% { transform: none; }
+  0%, 3% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: ease-in; }
+  10% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  10.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: steps(1, end); }
+  71% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .9; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  78%, 84% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: translateX(-3px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  96%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-person-height .la-person-height__fx-limb, .la-person-height .la-person-height__joined, .la-person-height .la-person-height__body, .la-person-height .la-person-height__leg-r, .la-person-height .la-person-height__shin-r, .la-person-height .la-person-height__arm-r, .la-person-height .la-person-height__hand-r, .la-person-height .la-person-height__leg-l, .la-person-height .la-person-height__shin-l, .la-person-height .la-person-height__arm-l, .la-person-height .la-person-height__hand-l, .la-person-height .la-person-height__tick-1, .la-person-height .la-person-height__tick-2, .la-person-height .la-person-height__tick-3, .la-person-height .la-person-height__tick-4, .la-person-height .la-person-height__tick-5 { animation: none !important; } }
 `
@@ -289,11 +260,11 @@ export function PersonHeightIcon({ size = 24, animate, className, ...props }: Pe
       {...props}
     >
       <style>{css}</style>
-      <path className="la-person-height__tick-1" d="M21 20h-4" />
-      <path className="la-person-height__tick-2" d="M21 16h-2" />
-      <path className="la-person-height__tick-3" d="M21 12h-4" />
-      <path className="la-person-height__tick-4" d="M21 8h-2" />
-      <path className="la-person-height__tick-5" d="M21 4h-4" />
+      <path className="la-person-height__tick-1" pathLength={1} d="M21 20h-4" />
+      <path className="la-person-height__tick-2" pathLength={1} d="M21 16h-2" />
+      <path className="la-person-height__tick-3" pathLength={1} d="M21 12h-4" />
+      <path className="la-person-height__tick-4" pathLength={1} d="M21 8h-2" />
+      <path className="la-person-height__tick-5" pathLength={1} d="M21 4h-4" />
       <g className="la-person-height__body">
         <path d="M8 8v6" />
         <circle cx="8" cy="4" r="1" fill="currentColor" />

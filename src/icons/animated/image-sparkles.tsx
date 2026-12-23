@@ -16,7 +16,7 @@ const css = `
 .la-image-sparkles:hover .la-image-sparkles__small, .la-image-sparkles.la-on .la-image-sparkles__small { animation: la-image-sparkles-twinkle 1.25s both; }
 @keyframes la-image-sparkles-wand {
   0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  30% { transform: translate(-11.4px, 12.4px); animation-timing-function: linear; }
+  28%, 30% { transform: translate(-10.8px, 11.8px); animation-timing-function: linear; }
   54.2% { transform: translate(-4.91px, 5.91px); animation-timing-function: linear; }
   58.3% { transform: translate(-3.5px, 5.33px); animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
   90%, 100% { transform: none; }
@@ -24,9 +24,9 @@ const css = `
 @keyframes la-image-sparkles-draw {
   0%, 3% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
   17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
-  17.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  26% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: linear; }
-  30% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.869; animation-timing-function: linear; }
+  17.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.005; animation-timing-function: steps(1, end); }
+  30% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.005; animation-timing-function: linear; }
+  54.2% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .635; animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
   74%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-image-sparkles-twinkle {

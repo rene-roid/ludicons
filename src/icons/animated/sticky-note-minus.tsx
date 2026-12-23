@@ -7,8 +7,8 @@ export interface StickyNoteMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 
 }
 
 // Slapped on the wall: the note is peeled off and tips back, then a hand smacks it down so hard that its folded corner
-// is pressed dead flat. While it is off the wall the minus slides back along its own line, and then it
-// shoots out to its corner and knocks the note sideways; after that the pressed corner curls up again.
+// is pressed dead flat. While it is off the wall the minus hops up onto the paper, and then it is
+// struck down into its corner and knocks the note; after that the pressed corner curls up again.
 // The corner is exact: while it is flat the outline is Lucide's own two corner arcs slid together into one round corner
 // (a mask hides the real one), and the crease grows back out of it.
 const css = `
@@ -29,7 +29,7 @@ const css = `
   18%, 29% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   39% { transform: translateY(1px); animation-timing-function: ease-out; }
   47%, 53.9% { transform: none; }
-  54%, 59% { transform: translate(1px, 0); animation-timing-function: ease-out; }
+  54%, 59% { transform: translate(1px, 1px); animation-timing-function: ease-out; }
   72%, 100% { transform: none; }
 }
 @keyframes la-sticky-note-minus-show {
@@ -69,7 +69,7 @@ const css = `
 }
 @keyframes la-sticky-note-minus-jab {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 44% { transform: translateX(-8.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  18%, 44% { transform: translate(-6.5px, -5.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   54%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-sticky-note-minus .la-sticky-note-minus__note, .la-sticky-note-minus .la-sticky-note-minus__fold, .la-sticky-note-minus .la-sticky-note-minus__fx-cut, .la-sticky-note-minus .la-sticky-note-minus__fx-corner, .la-sticky-note-minus .la-sticky-note-minus__fx-corner-top, .la-sticky-note-minus .la-sticky-note-minus__fx-corner-side, .la-sticky-note-minus .la-sticky-note-minus__fx-corner-mid, .la-sticky-note-minus .la-sticky-note-minus__fx-corner-crease, .la-sticky-note-minus .la-sticky-note-minus__symbol { animation: none !important; } }
@@ -95,7 +95,7 @@ export function StickyNoteMinusIcon({ size = 24, animate, className, ...props }:
       <defs>
         <mask id={`la-sticky-note-minus-sheet-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
-          <rect className="la-sticky-note-minus__fx-cut" x="15" y="0" width="9" height="8.3" fill="#000" stroke="none" />
+          <rect className="la-sticky-note-minus__fx-cut" x="15" y="0" width="9" height="8.75" fill="#000" stroke="none" />
         </mask>
         <clipPath id={`la-sticky-note-minus-inside-${id}`}>
           <path d="M0 3h21v21H0z" />
@@ -110,7 +110,7 @@ export function StickyNoteMinusIcon({ size = 24, animate, className, ...props }:
           </g>
           <path className="la-sticky-note-minus__fx-corner-top" d="M11 3h4a2.4 2.4 0 0 1 1.706.706" />
           <path className="la-sticky-note-minus__fx-corner-mid" d="m16.706 3.706 3.588 3.588" />
-          <path className="la-sticky-note-minus__fx-corner-side" d="M20.294 7.294A2.4 2.4 0 0 1 21 9v3" />
+          <path className="la-sticky-note-minus__fx-corner-side" d="M20.294 7.294A2.4 2.4 0 0 1 21 9v3.356" />
         </g>
         <path className="la-sticky-note-minus__symbol" d="M21 18h-6" />
       </g>

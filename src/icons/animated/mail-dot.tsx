@@ -51,8 +51,8 @@ const css = `
 }
 @keyframes la-mail-dot-light {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  67%, 84% { opacity: 1; animation-timing-function: ease-in-out; }
-  96%, 100% { opacity: 0; }
+  67% { opacity: 1; animation-timing-function: steps(1, end); }
+  88%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-mail-dot .la-mail-dot__envelope, .la-mail-dot .la-mail-dot__fx-lower, .la-mail-dot .la-mail-dot__fx-raised, .la-mail-dot .la-mail-dot__fx-mouth, .la-mail-dot .la-mail-dot__dot, .la-mail-dot .la-mail-dot__fx-lit { animation: none !important; } }
 `

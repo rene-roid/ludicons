@@ -7,30 +7,27 @@ export interface BuildingComplexIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// A storey goes up: the lights go out and the tower sinks into the ground until its roof is level with the wing, then
-// it shoots back up to full height and its two floors light up, the lower one first (shared by building-complex-*).
+// Built floor by floor: the lights go out and the tower sinks into the ground until its roof is level with the wing,
+// then it is pushed up one storey at a time, each floor lighting up as it is added (shared by building-complex-*).
 const css = `
-.la-building-complex:hover .la-building-complex__tower, .la-building-complex.la-on .la-building-complex__tower { animation: la-building-complex-rise 1.05s both; }
-.la-building-complex:hover .la-building-complex__floor-1, .la-building-complex.la-on .la-building-complex__floor-1 { animation: la-building-complex-floor-1 1.05s steps(1, end) both; }
-.la-building-complex:hover .la-building-complex__floor-2, .la-building-complex.la-on .la-building-complex__floor-2 { animation: la-building-complex-floor-2 1.05s steps(1, end) both; }
+.la-building-complex:hover .la-building-complex__tower, .la-building-complex.la-on .la-building-complex__tower { animation: la-building-complex-rise .95s both; }
+.la-building-complex:hover .la-building-complex__floor-1, .la-building-complex.la-on .la-building-complex__floor-1 { animation: la-building-complex-floor-1 .95s steps(1, end) both; }
+.la-building-complex:hover .la-building-complex__floor-2, .la-building-complex.la-on .la-building-complex__floor-2 { animation: la-building-complex-floor-2 .95s steps(1, end) both; }
 @keyframes la-building-complex-rise {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  26%, 34% { transform: translateY(4px); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  50%, 100% { transform: none; }
+  22%, 32% { transform: translateY(4px); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
+  42%, 58% { transform: translateY(2px); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
+  69%, 100% { transform: none; }
 }
 @keyframes la-building-complex-floor-1 {
   0% { opacity: 1; }
   4% { opacity: 0; }
-  52% { opacity: 1; }
-  56% { opacity: 0; }
-  62%, 100% { opacity: 1; }
+  42%, 100% { opacity: 1; }
 }
 @keyframes la-building-complex-floor-2 {
   0% { opacity: 1; }
   4% { opacity: 0; }
-  68% { opacity: 1; }
-  72% { opacity: 0; }
-  78%, 100% { opacity: 1; }
+  69%, 100% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-building-complex .la-building-complex__tower, .la-building-complex .la-building-complex__floor-1, .la-building-complex .la-building-complex__floor-2 { animation: none !important; } }
 `

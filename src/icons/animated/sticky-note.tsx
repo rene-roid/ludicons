@@ -86,7 +86,7 @@ export function StickyNoteIcon({ size = 24, animate, className, ...props }: Stic
       <defs>
         <mask id={`la-sticky-note-sheet-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
-          <rect className="la-sticky-note__fx-cut" x="15" y="0" width="9" height="8.3" fill="#000" stroke="none" />
+          <rect className="la-sticky-note__fx-cut" x="15" y="0" width="9" height="8.75" fill="#000" stroke="none" />
         </mask>
         <clipPath id={`la-sticky-note-inside-${id}`}>
           <path d="M0 3h21v21H0z" />
@@ -101,7 +101,7 @@ export function StickyNoteIcon({ size = 24, animate, className, ...props }: Stic
           </g>
           <path className="la-sticky-note__fx-corner-top" d="M11 3h4a2.4 2.4 0 0 1 1.706.706" />
           <path className="la-sticky-note__fx-corner-mid" d="m16.706 3.706 3.588 3.588" />
-          <path className="la-sticky-note__fx-corner-side" d="M20.294 7.294A2.4 2.4 0 0 1 21 9v3" />
+          <path className="la-sticky-note__fx-corner-side" d="M20.294 7.294A2.4 2.4 0 0 1 21 9v3.356" />
         </g>
       </g>
     </svg>

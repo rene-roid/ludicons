@@ -6,17 +6,18 @@ export interface HeartHandshakeIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// A heartfelt deal: the heart is the two clasped hands, so it is shaken on, pumped up and down twice.
+// A warm handshake: the clasped hands are pumped up and down twice, and each pump is a heartbeat. The heart swells as
+// the hands go up and is squeezed tight as they come down.
 const css = `
 .la-heart-handshake .la-heart-handshake__heart { transform-box: view-box; transform-origin: 12px 12.5px; will-change: transform; }
-.la-heart-handshake:hover .la-heart-handshake__heart, .la-heart-handshake.la-on .la-heart-handshake__heart { animation: la-heart-handshake-shake 1.05s both; }
+.la-heart-handshake:hover .la-heart-handshake__heart, .la-heart-handshake.la-on .la-heart-handshake__heart { animation: la-heart-handshake-shake 1.1s both; }
 @keyframes la-heart-handshake-shake {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  15% { transform: translateY(-1.9px) rotate(6deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29% { transform: translateY(1.7px) rotate(-6deg); animation-timing-function: ease-in-out; }
-  45% { transform: translateY(-1.9px) rotate(6deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  59%, 64% { transform: translateY(1.7px) rotate(-6deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  92%, 100% { transform: none; }
+  0% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
+  15%, 17% { transform: translateY(-.8px) rotate(6deg) scale(1.05); stroke-width: 1.9px; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  30%, 33% { transform: translateY(3px) rotate(-9deg) scale(.82); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.3, .2, .3, 1); }
+  47%, 49% { transform: translateY(-.8px) rotate(6deg) scale(1.05); stroke-width: 1.9px; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  61%, 66% { transform: translateY(3px) rotate(-9deg) scale(.82); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  94%, 100% { transform: none; stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-heart-handshake .la-heart-handshake__heart { animation: none !important; } }
 `

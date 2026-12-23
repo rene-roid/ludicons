@@ -7,8 +7,9 @@ export interface FactoryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Production line: the three machines on the floor pump one after another, and each stroke squeezes a fat puff of
-// smoke out of the chimney, which the wind carries off over the saw-tooth roof until it is gone.
+// smoke out of the chimney top, which swells and is carried off by the wind above the roof until it is gone.
 const css = `
+.la-factory { overflow: visible; }
 .la-factory .la-factory__fx-puff-1, .la-factory .la-factory__fx-puff-2, .la-factory .la-factory__fx-puff-3 { transform-box: view-box; transform-origin: 19px 3.5px; opacity: 0; }
 .la-factory:hover .la-factory__pump-1, .la-factory.la-on .la-factory__pump-1 { animation: la-factory-pump-1 1.2s both; }
 .la-factory:hover .la-factory__pump-2, .la-factory.la-on .la-factory__pump-2 { animation: la-factory-pump-2 1.2s both; }
@@ -32,28 +33,28 @@ const css = `
   66%, 100% { transform: none; }
 }
 @keyframes la-factory-puff-1 {
-  0%, 8% { opacity: 0; transform: translate(-13px, .5px) scale(.3); animation-timing-function: steps(1, end); }
-  8.1% { opacity: 1; transform: translate(-13px, .5px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18% { opacity: 1; transform: translate(-10.5px, 0) scale(.72); animation-timing-function: linear; }
-  36% { opacity: 1; transform: translate(-1px, 0) scale(1.08); animation-timing-function: ease-in; }
-  44% { opacity: 1; transform: translate(1px, -.5px) scale(.15); animation-timing-function: steps(1, end); }
-  44.1%, 100% { opacity: 0; transform: translate(1px, -.5px) scale(.15); }
+  0%, 8% { opacity: 0; transform: translate(-13px, -3.4px) scale(.45); animation-timing-function: steps(1, end); }
+  8.1% { opacity: 1; transform: translate(-13px, -3.4px) scale(.45); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+  20% { opacity: 1; transform: translate(-11.5px, -5px) scale(1.05); animation-timing-function: linear; }
+  35% { opacity: 1; transform: translate(-3px, -5.8px) scale(1.1); animation-timing-function: ease-in; }
+  44% { opacity: 1; transform: translate(1.5px, -6.2px) scale(.3); animation-timing-function: steps(1, end); }
+  44.1%, 100% { opacity: 0; transform: translate(1.5px, -6.2px) scale(.3); }
 }
 @keyframes la-factory-puff-2 {
-  0%, 31% { opacity: 0; transform: translate(-13px, .5px) scale(.3); animation-timing-function: steps(1, end); }
-  31.1% { opacity: 1; transform: translate(-13px, .5px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { opacity: 1; transform: translate(-10.5px, 0) scale(.72); animation-timing-function: linear; }
-  59% { opacity: 1; transform: translate(-1px, 0) scale(1.08); animation-timing-function: ease-in; }
-  67% { opacity: 1; transform: translate(1px, -.5px) scale(.15); animation-timing-function: steps(1, end); }
-  67.1%, 100% { opacity: 0; transform: translate(1px, -.5px) scale(.15); }
+  0%, 31% { opacity: 0; transform: translate(-13px, -3.4px) scale(.45); animation-timing-function: steps(1, end); }
+  31.1% { opacity: 1; transform: translate(-13px, -3.4px) scale(.45); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+  43% { opacity: 1; transform: translate(-11.5px, -5px) scale(1.05); animation-timing-function: linear; }
+  58% { opacity: 1; transform: translate(-3px, -5.8px) scale(1.1); animation-timing-function: ease-in; }
+  67% { opacity: 1; transform: translate(1.5px, -6.2px) scale(.3); animation-timing-function: steps(1, end); }
+  67.1%, 100% { opacity: 0; transform: translate(1.5px, -6.2px) scale(.3); }
 }
 @keyframes la-factory-puff-3 {
-  0%, 54% { opacity: 0; transform: translate(-13px, .5px) scale(.3); animation-timing-function: steps(1, end); }
-  54.1% { opacity: 1; transform: translate(-13px, .5px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { opacity: 1; transform: translate(-10.5px, 0) scale(.72); animation-timing-function: linear; }
-  82% { opacity: 1; transform: translate(-1px, 0) scale(1.08); animation-timing-function: ease-in; }
-  90% { opacity: 1; transform: translate(1px, -.5px) scale(.15); animation-timing-function: steps(1, end); }
-  90.1%, 100% { opacity: 0; transform: translate(1px, -.5px) scale(.15); }
+  0%, 54% { opacity: 0; transform: translate(-13px, -3.4px) scale(.45); animation-timing-function: steps(1, end); }
+  54.1% { opacity: 1; transform: translate(-13px, -3.4px) scale(.45); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+  66% { opacity: 1; transform: translate(-11.5px, -5px) scale(1.05); animation-timing-function: linear; }
+  81% { opacity: 1; transform: translate(-3px, -5.8px) scale(1.1); animation-timing-function: ease-in; }
+  90% { opacity: 1; transform: translate(1.5px, -6.2px) scale(.3); animation-timing-function: steps(1, end); }
+  90.1%, 100% { opacity: 0; transform: translate(1.5px, -6.2px) scale(.3); }
 }
 @media (prefers-reduced-motion: reduce) { .la-factory .la-factory__pump-1, .la-factory .la-factory__pump-2, .la-factory .la-factory__pump-3, .la-factory .la-factory__fx-puff-1, .la-factory .la-factory__fx-puff-2, .la-factory .la-factory__fx-puff-3 { animation: none !important; } }
 `
