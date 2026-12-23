@@ -6,23 +6,22 @@ export interface Columns3IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Resizing the middle pane: both dividers are grabbed and dragged apart toward the walls, so the middle column is
-// stretched wide, held, then pinched in until it is a thin strip, held, and eased back out to even thirds. The
-// dividers' ends slide along the frame's top and bottom, and they always stay at least a unit clear of the walls
-// and of each other.
+// Dragging the first pane wider: its divider is drawn back a little, then dragged 3.5u to the right; when it gets
+// within 4.5u of the second divider it starts pushing it along (a pane never gets narrower than that), so the
+// second divider is shoved 2u toward the wall; held, then both are eased back to even thirds, the first leading.
+// Every line stays at least 2.5u clear of its neighbours, so the panes never fuse into a doubled bar.
 const css = `
 .la-columns-3:hover .la-columns-3__left, .la-columns-3.la-on .la-columns-3__left { animation: la-columns-3-left 1.2s both; }
 .la-columns-3:hover .la-columns-3__right, .la-columns-3.la-on .la-columns-3__right { animation: la-columns-3-right 1.2s both; }
 @keyframes la-columns-3-left {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  26%, 36% { transform: translateX(-2.6px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  54%, 62% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  10% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  36%, 58% { transform: translateX(3.5px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  86%, 100% { transform: none; }
 }
 @keyframes la-columns-3-right {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  26%, 36% { transform: translateX(2.6px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  54%, 62% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 23% { transform: none; animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  37%, 60% { transform: translateX(2px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
   90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-columns-3 .la-columns-3__left, .la-columns-3 .la-columns-3__right { animation: none !important; } }

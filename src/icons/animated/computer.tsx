@@ -6,26 +6,45 @@ export interface ComputerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Switched on and off, like an old CRT: a bright line flashes across the middle of the screen, opens out top and
-// bottom until the picture fills the screen, holds lit, then the set is switched off and the picture collapses back
-// into a line, the line shrinks to a dot in the middle, and the dot goes out. The picture is an unstroked __fx
-// rect a unit inside the screen's stroke, so it never touches the bezel.
+// Typing a command: the cursor at the top of the screen blinks, then types a line, jumping along a character at a
+// time as the text appears a character behind it, drops to the next line and types a shorter one, waits blinking, and on Enter
+// the screen clears and the cursor is back home, blinking. The text lines are thinner __fx strokes (1.5) a unit
+// apart from each other and inside the screen; each blink is held at least 70ms.
 const css = `
-.la-computer__fx-picture { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-computer:hover .la-computer__fx-picture, .la-computer.la-on .la-computer__fx-picture { animation: la-computer-crt 1.2s both, la-computer-power 1.2s steps(1, end) both; }
-@keyframes la-computer-crt {
-  0%, 4% { transform: scale(.06, .14); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  14% { transform: scale(1, .14); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  26%, 58% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  66% { transform: scale(1, .12); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  76%, 100% { transform: scale(.07, .12); }
+.la-computer__fx-line-1, .la-computer__fx-line-2 { opacity: 0; }
+.la-computer:hover .la-computer__cursor, .la-computer.la-on .la-computer__cursor { animation: la-computer-move 1.3s both, la-computer-blink 1.3s steps(1, end) both; }
+.la-computer:hover .la-computer__fx-line-1, .la-computer.la-on .la-computer__fx-line-1 { animation: la-computer-type-1 1.3s both, la-computer-text 1.3s steps(1, end) both; }
+.la-computer:hover .la-computer__fx-line-2, .la-computer.la-on .la-computer__fx-line-2 { animation: la-computer-type-2 1.3s both, la-computer-text 1.3s steps(1, end) both; }
+@keyframes la-computer-move {
+  0%, 10% { transform: none; animation-timing-function: steps(5, end); }
+  32% { transform: translateX(7.5px); animation-timing-function: steps(1, end); }
+  36% { transform: translate(0, 3.5px); animation-timing-function: steps(4, end); }
+  52%, 70% { transform: translate(6px, 3.5px); animation-timing-function: steps(1, end); }
+  70.1%, 100% { transform: none; }
 }
-@keyframes la-computer-power {
-  0%, 4% { opacity: 0; }
-  4.1%, 84% { opacity: 1; }
-  84.1%, 100% { opacity: 0; }
+@keyframes la-computer-blink {
+  0% { opacity: 1; }
+  4% { opacity: 0; }
+  10% { opacity: 1; }
+  57% { opacity: 0; }
+  63% { opacity: 1; }
+  80% { opacity: 0; }
+  87%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-computer .la-computer__fx-picture { animation: none !important; } }
+@keyframes la-computer-type-1 {
+  0%, 10% { stroke-dasharray: 1.05 2; stroke-dashoffset: 1.6125; animation-timing-function: steps(5, end); }
+  32%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+}
+@keyframes la-computer-type-2 {
+  0%, 36% { stroke-dasharray: 1.05 2; stroke-dashoffset: 1.65; animation-timing-function: steps(4, end); }
+  52%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+}
+@keyframes la-computer-text {
+  0%, 10% { opacity: 0; }
+  10.1%, 70% { opacity: 1; }
+  70.1%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-computer .la-computer__cursor, .la-computer .la-computer__fx-line-1, .la-computer .la-computer__fx-line-2 { animation: none !important; } }
 `
 
 export function ComputerIcon({ size = 24, animate, className, ...props }: ComputerIconProps) {
@@ -46,10 +65,11 @@ export function ComputerIcon({ size = 24, animate, className, ...props }: Comput
       <style>{css}</style>
       <path d="M12 18h6" />
       <path d="M6 18h.01" />
-      <path d="M8 6h1" />
+      <path className="la-computer__cursor" d="M8 6h1" />
       <rect x="2" y="14" width="20" height="8" rx="2" />
       <rect x="4" y="2" width="16" height="12" rx="2" />
-      <rect className="la-computer__fx-picture" x="6" y="4" width="12" height="8" rx="1" fill="currentColor" stroke="none" />
+      <path className="la-computer__fx-line-1" pathLength={1} strokeWidth={1.5} d="M8 6h5.25" />
+      <path className="la-computer__fx-line-2" pathLength={1} strokeWidth={1.5} d="M8 9.5h3.75" />
     </svg>
   )
 }

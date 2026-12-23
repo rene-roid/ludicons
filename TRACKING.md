@@ -646,16 +646,16 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 586 | `columns-2-plus-left` | `columns-2-plus-left.tsx` | insert a column on the left: the plus is tapped, pushed into the frame with its bars drawn in and held, and as it snaps back the divider is shoved 4u away from it, widening the left pane, held, and eased back (columns-2's drag) | ✅ done |
-| 587 | `columns-2-plus-right` | `columns-2-plus-right.tsx` | insert a column on the right: columns-2-plus-left mirrored, the divider shoved over to the left | ✅ done |
-| 588 | `columns-3` | `columns-3.tsx` | resizing the middle pane: both dividers are dragged apart toward the walls, stretching the middle column wide, held, pinched in to a thin strip, held, and eased back to even thirds | ✅ done |
+| 586 | `columns-2-plus-left` | `columns-2-plus-left.tsx` | insert a column on the left: the plus draws back, is pushed in through the gap in the frame's side and knocks the divider 5u over, widening the left pane, held, then slides back out as the divider eases back (columns-2's drag) | ✅ done |
+| 587 | `columns-2-plus-right` | `columns-2-plus-right.tsx` | insert a column on the right: columns-2-plus-left mirrored, the plus pushed in from the right and the divider knocked over to the left | ✅ done |
+| 588 | `columns-3` | `columns-3.tsx` | dragging the first pane wider: its divider is drawn back, then dragged right and pushes the second divider along toward the wall (a pane never gets narrower than 4.5u), held, and both ease back to thirds | ✅ done |
 | 593 | `compass` | `compass.tsx` | knocked off its bearing: the compass is jolted to the left and the needle, lagging, swings far round off its heading, swings back past it, and settles in dying swings onto its bearing | ✅ done |
-| 595 | `computer` | `computer.tsx` | switched on and off like an old CRT: a bright line flashes across the middle of the screen and opens out to fill it, holds lit, then collapses back to a line, shrinks to a dot and goes out | ✅ done |
-| 596 | `concierge-bell` | `concierge-bell.tsx` | ding-ding: the plunger is slapped flush down into the dome twice, the second time harder, the bell jolting on the counter with each slap and the plunger popping back up | ✅ done |
+| 595 | `computer` | `computer.tsx` | typing a command: the cursor blinks, then types a line a character at a time, drops to the next line and types another, waits blinking, and on Enter the screen clears and the cursor blinks back at home | ✅ done |
+| 596 | `concierge-bell` | `concierge-bell.tsx` | ding-ding: the plunger is slapped flush down into the dome twice, the second time harder, the bell jolting a pixel, then two, on the counter with each slap and the plunger popping back up | ✅ done |
 | 602 | `contrast` | `contrast.tsx` | inverted: the half disc is wound back and turned half a turn like a dial so it faces left, held, then wound back again and turned on round to face right where it started | ✅ done |
 | 603 | `cookie` | `cookie.tsx` | chomp: the crumbs fly back in and the bite closes into a whole cookie, it is tipped back, then a bite is chomped out of its edge in one go, the cookie jerks and the crumbs spray out of the hole | ✅ done |
-| 604 | `cooking-pot` | `cooking-pot.tsx` | on the boil: the lid, tipped up off the rim, falls shut with a clank that jolts the pot, and the steam blows it back open with a puff from under its raised end; twice | ✅ done |
-| 605 | `copy` | `copy.tsx` | copied: the front sheet draws back, is pushed up into the original until the two are one sheet, held, then a fresh copy is peeled off fast, tilting like paper, and laid flat in place | ✅ done |
+| 604 | `cooking-pot` | `cooking-pot.tsx` | on the boil: the lid, tipped up off the rim, falls shut with a clank that jolts the pot and is blown straight back open by the steam; twice | ✅ done |
+| 605 | `copy` | `copy.tsx` | copied: the front sheet draws back and is pushed up toward the original, snapping onto it so the two are one sheet, held, then a fresh copy snaps off it tilted like pulled paper and slides back down into place | ✅ done |
 
 ## Conventions for an animated icon file
 

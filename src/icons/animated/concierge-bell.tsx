@@ -7,11 +7,12 @@ export interface ConciergeBellIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 }
 
 // Ding-ding: an impatient guest slaps the desk bell twice. The plunger is struck flush down into the dome (the part
-// inside the dome is masked away, so it sinks into it) and the whole bell jolts down on the counter, the plunger pops
-// back up, is lifted a little for the second, harder slap, and pops back up again.
+// inside the dome is masked away, so it sinks into it) and the whole bell jolts a pixel down on the counter, the plunger pops
+// back up, is lifted a little for the second, harder slap that knocks the bell down 2px, and pops back up again. The jolts are whole pixels so
+// the base stays crisp at 24px.
 const css = `
-.la-concierge-bell:hover .la-concierge-bell__bell, .la-concierge-bell.la-on .la-concierge-bell__bell { animation: la-concierge-bell-jolt .95s both; }
-.la-concierge-bell:hover .la-concierge-bell__plunger, .la-concierge-bell.la-on .la-concierge-bell__plunger { animation: la-concierge-bell-slap .95s both; }
+.la-concierge-bell:hover .la-concierge-bell__bell, .la-concierge-bell.la-on .la-concierge-bell__bell { animation: la-concierge-bell-jolt .8s both; }
+.la-concierge-bell:hover .la-concierge-bell__plunger, .la-concierge-bell.la-on .la-concierge-bell__plunger { animation: la-concierge-bell-slap .8s both; }
 @keyframes la-concierge-bell-slap {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
   6% { transform: translateY(-.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -23,9 +24,9 @@ const css = `
 }
 @keyframes la-concierge-bell-jolt {
   0%, 10% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  12% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  12% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   24%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { transform: translateY(2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   60%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-concierge-bell .la-concierge-bell__bell, .la-concierge-bell .la-concierge-bell__plunger { animation: none !important; } }

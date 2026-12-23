@@ -6,30 +6,25 @@ export interface Columns2PlusLeftIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Insert a column on the left: the plus is the button. It is tapped, pushed 1u into the frame with both bars drawn in
-// to two thirds of their length and held a beat, and as it snaps back out the divider is shoved 4u away from it,
-// widening the pane on its side to make room for the new column, held there, and eased back to the middle
-// (columns-2's drag).
+// Insert a column on the left: the plus is the new column. It draws back, then is pushed in through the gap in the
+// frame's side and knocks into the divider, which is shoved 5u over, widening the pane on its side; held there, then
+// the plus slides back out into its gap and the divider is eased back to the middle (columns-2's drag). The divider
+// always stays at least 2u clear of the plus and 3u clear of the far wall.
 const css = `
-.la-columns-2-plus-left:hover .la-columns-2-plus-left__plus, .la-columns-2-plus-left.la-on .la-columns-2-plus-left__plus { animation: la-columns-2-plus-left-push 1.15s both; }
-.la-columns-2-plus-left:hover .la-columns-2-plus-left__across, .la-columns-2-plus-left.la-on .la-columns-2-plus-left__across, .la-columns-2-plus-left:hover .la-columns-2-plus-left__upright, .la-columns-2-plus-left.la-on .la-columns-2-plus-left__upright { animation: la-columns-2-plus-left-tap 1.15s both; }
+.la-columns-2-plus-left:hover .la-columns-2-plus-left__plus, .la-columns-2-plus-left.la-on .la-columns-2-plus-left__plus { animation: la-columns-2-plus-left-insert 1.15s both; }
 .la-columns-2-plus-left:hover .la-columns-2-plus-left__divider, .la-columns-2-plus-left.la-on .la-columns-2-plus-left__divider { animation: la-columns-2-plus-left-shove 1.15s both; }
-@keyframes la-columns-2-plus-left-push {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, .5); }
-  12%, 22% { transform: translateX(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30%, 100% { transform: none; }
-}
-@keyframes la-columns-2-plus-left-tap {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .75, .5); }
-  12%, 22% { stroke-dasharray: .65 2; stroke-dashoffset: -.175; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+@keyframes la-columns-2-plus-left-insert {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  12% { transform: translateX(-.8px); animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+  29%, 54% { transform: translateX(4px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  82%, 100% { transform: none; }
 }
 @keyframes la-columns-2-plus-left-shove {
-  0%, 22% { transform: none; animation-timing-function: cubic-bezier(.15, .8, .3, 1); }
-  40%, 60% { transform: translateX(4px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  92%, 100% { transform: none; }
+  0%, 21% { transform: none; animation-timing-function: cubic-bezier(.15, .7, .3, 1); }
+  38%, 58% { transform: translateX(5px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  90%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-columns-2-plus-left .la-columns-2-plus-left__plus, .la-columns-2-plus-left .la-columns-2-plus-left__across, .la-columns-2-plus-left .la-columns-2-plus-left__upright, .la-columns-2-plus-left .la-columns-2-plus-left__divider { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-columns-2-plus-left .la-columns-2-plus-left__plus, .la-columns-2-plus-left .la-columns-2-plus-left__divider { animation: none !important; } }
 `
 
 export function Columns2PlusLeftIcon({ size = 24, animate, className, ...props }: Columns2PlusLeftIconProps) {
@@ -51,8 +46,8 @@ export function Columns2PlusLeftIcon({ size = 24, animate, className, ...props }
       <path className="la-columns-2-plus-left__divider" d="M12 3v18" />
       <path d="M3 5.536V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.535" />
       <g className="la-columns-2-plus-left__plus">
-        <path className="la-columns-2-plus-left__upright" pathLength={1} d="M5 15V9" />
-        <path className="la-columns-2-plus-left__across" pathLength={1} d="M8 12H2" />
+        <path d="M5 15V9" />
+        <path d="M8 12H2" />
       </g>
     </svg>
   )
