@@ -6,27 +6,26 @@ export interface CircleExclamationPointIconProps extends Omit<SVGProps<SVGSVGEle
   animate?: boolean
 }
 
-// Alert: the exclamation mark crouches, leaps up stretched to get your attention, hangs, and slams back down with a
-// squash that knocks its dot down a hop; the dot comes back up as the mark recovers. The ring holds still.
-// The stem scales about its bottom end, so it crouches toward the dot; at the top of the leap its cap stays
-// about 1.8u clear of the ring.
+// Snaps to attention: the exclamation mark nods off, its stem tipping slowly over to the right about its dot, and
+// slumps there a beat; then it wakes with a start: the stem whips upright and the whole mark jumps off the ground,
+// hangs, and drops back onto its spot, sinking a touch with the landing before it stands still. The stem turns about
+// the dot's centre and both keep their size; at the top of the jump the cap stays 1.6u clear of the ring.
 const css = `
-.la-circle-exclamation-point .la-circle-exclamation-point__stem { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-exclamation-point:hover .la-circle-exclamation-point__stem, .la-circle-exclamation-point.la-on .la-circle-exclamation-point__stem { animation: la-circle-exclamation-point-leap .9s both; }
-.la-circle-exclamation-point:hover .la-circle-exclamation-point__dot, .la-circle-exclamation-point.la-on .la-circle-exclamation-point__dot { animation: la-circle-exclamation-point-knock .9s both; }
-@keyframes la-circle-exclamation-point-leap {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: scaleY(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32%, 38% { transform: translateY(-1.2px) scaleY(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46% { transform: translateY(.6px) scaleY(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 100% { transform: none; }
+.la-circle-exclamation-point .la-circle-exclamation-point__stem { transform-box: view-box; transform-origin: 12px 16px; }
+.la-circle-exclamation-point:hover .la-circle-exclamation-point__stem, .la-circle-exclamation-point.la-on .la-circle-exclamation-point__stem { animation: la-circle-exclamation-point-nod 1.1s both; }
+.la-circle-exclamation-point:hover .la-circle-exclamation-point__mark, .la-circle-exclamation-point.la-on .la-circle-exclamation-point__mark { animation: la-circle-exclamation-point-jump 1.1s both; }
+@keyframes la-circle-exclamation-point-nod {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  30%, 42% { transform: rotate(58deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  52%, 100% { transform: none; }
 }
-@keyframes la-circle-exclamation-point-knock {
-  0%, 46% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54% { transform: translateY(1.4px); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+@keyframes la-circle-exclamation-point-jump {
+  0%, 44% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  56%, 62% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  71%, 75% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  92%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-exclamation-point .la-circle-exclamation-point__stem, .la-circle-exclamation-point .la-circle-exclamation-point__dot { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-exclamation-point .la-circle-exclamation-point__stem, .la-circle-exclamation-point .la-circle-exclamation-point__mark { animation: none !important; } }
 `
 
 export function CircleExclamationPointIcon({ size = 24, animate, className, ...props }: CircleExclamationPointIconProps) {
@@ -46,8 +45,10 @@ export function CircleExclamationPointIcon({ size = 24, animate, className, ...p
     >
       <style>{css}</style>
       <circle cx="12" cy="12" r="10" />
-      <line className="la-circle-exclamation-point__stem" x1="12" x2="12" y1="8" y2="12" />
-      <line className="la-circle-exclamation-point__dot" x1="12" x2="12.01" y1="16" y2="16" />
+      <g className="la-circle-exclamation-point__mark">
+        <line className="la-circle-exclamation-point__stem" x1="12" x2="12" y1="8" y2="12" />
+        <line x1="12" x2="12.01" y1="16" y2="16" />
+      </g>
     </svg>
   )
 }

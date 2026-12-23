@@ -6,31 +6,37 @@ export interface CakeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Make a wish: the three flames lean over in a breath from the left and go out one after another, a curl of
-// smoke rising off each wick; then, like trick candles, they pop back alight in the same order.
+// Make a wish: the three candle flames flare up tall, then one breath from the left bends them flat and snuffs them out,
+// one after another; smoke curls up off the wicks, and like trick candles they flare back alight in the same order.
 const css = `
-.la-cake__flame-1, .la-cake__flame-2, .la-cake__flame-3 { transform-box: fill-box; transform-origin: center; }
-.la-cake__fx-smoke-1, .la-cake__fx-smoke-2, .la-cake__fx-smoke-3 { opacity: 0; }
-.la-cake:hover .la-cake__flame-1, .la-cake.la-on .la-cake__flame-1 { animation: la-cake-blow 1s both; }
-.la-cake:hover .la-cake__flame-2, .la-cake.la-on .la-cake__flame-2 { animation: la-cake-blow 1s .07s both; }
-.la-cake:hover .la-cake__flame-3, .la-cake.la-on .la-cake__flame-3 { animation: la-cake-blow 1s .14s both; }
-.la-cake:hover .la-cake__fx-smoke-1, .la-cake.la-on .la-cake__fx-smoke-1 { animation: la-cake-smoke .55s .23s ease-out both; }
-.la-cake:hover .la-cake__fx-smoke-2, .la-cake.la-on .la-cake__fx-smoke-2 { animation: la-cake-smoke .55s .3s ease-out both; }
-.la-cake:hover .la-cake__fx-smoke-3, .la-cake.la-on .la-cake__fx-smoke-3 { animation: la-cake-smoke .55s .37s ease-out both; }
+.la-cake .la-cake__flame-1 { transform-box: view-box; transform-origin: 7px 5px; }
+.la-cake .la-cake__flame-2 { transform-box: view-box; transform-origin: 12px 5px; }
+.la-cake .la-cake__flame-3 { transform-box: view-box; transform-origin: 17px 5px; }
+.la-cake .la-cake__fx-smoke-1 { opacity: 0; }
+.la-cake .la-cake__fx-smoke-2 { opacity: 0; }
+.la-cake .la-cake__fx-smoke-3 { opacity: 0; }
+.la-cake:hover .la-cake__flame-1, .la-cake.la-on .la-cake__flame-1 { animation: la-cake-blow 1.1s both; }
+.la-cake:hover .la-cake__flame-2, .la-cake.la-on .la-cake__flame-2 { animation: la-cake-blow 1.1s .07s both; }
+.la-cake:hover .la-cake__flame-3, .la-cake.la-on .la-cake__flame-3 { animation: la-cake-blow 1.1s .14s both; }
+.la-cake:hover .la-cake__fx-smoke-1, .la-cake.la-on .la-cake__fx-smoke-1 { animation: la-cake-smoke 1.1s both; }
+.la-cake:hover .la-cake__fx-smoke-2, .la-cake.la-on .la-cake__fx-smoke-2 { animation: la-cake-smoke 1.1s .07s both; }
+.la-cake:hover .la-cake__fx-smoke-3, .la-cake.la-on .la-cake__fx-smoke-3 { animation: la-cake-smoke 1.1s .14s both; }
 @keyframes la-cake-blow {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: translate(.7px, .2px); animation-timing-function: ease-in-out; }
-  18% { transform: translate(.4px, .1px); animation-timing-function: ease-in; }
-  24% { transform: translate(1.6px, .3px); animation-timing-function: ease-in; }
-  27% { transform: translate(1.8px, .3px) scale(0); }
-  27.1%, 64% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  12% { transform: scale(1.35, 2); animation-timing-function: ease-in-out; }
+  20% { transform: scale(1.2, 1.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  30%, 32% { transform: rotate(62deg) scale(1.2, 1.75); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37% { transform: rotate(74deg) scale(0); animation-timing-function: steps(1, end); }
+  38%, 66% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76%, 80% { transform: scale(1.35, 2); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  100% { transform: none; }
 }
 @keyframes la-cake-smoke {
-  0% { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  10% { opacity: 1; }
-  50% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; transform: translate(.4px, -.8px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  0%, 37% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
+  38% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: ease-out; }
+  50% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  65% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.85; animation-timing-function: steps(1, end); }
+  66%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cake .la-cake__flame-1, .la-cake .la-cake__flame-2, .la-cake .la-cake__flame-3, .la-cake .la-cake__fx-smoke-1, .la-cake .la-cake__fx-smoke-2, .la-cake .la-cake__fx-smoke-3 { animation: none !important; } }
 `
@@ -60,10 +66,10 @@ export function CakeIcon({ size = 24, animate, className, ...props }: CakeIconPr
       <path className="la-cake__flame-1" d="M7 4h.01" />
       <path className="la-cake__flame-2" d="M12 4h.01" />
       <path className="la-cake__flame-3" d="M17 4h.01" />
-      {/* smoke curling up off the snuffed wicks: only exists once a flame is out */}
-      <path className="la-cake__fx-smoke-1" pathLength={1} strokeWidth={1.5} d="M7 6.1c-1.3-1.1 1.3-2 .5-3.8" />
-      <path className="la-cake__fx-smoke-2" pathLength={1} strokeWidth={1.5} d="M12 6.1c-1.3-1.1 1.3-2 .5-3.8" />
-      <path className="la-cake__fx-smoke-3" pathLength={1} strokeWidth={1.5} d="M17 6.1c-1.3-1.1 1.3-2 .5-3.8" />
+      {/* smoke curling up off the snuffed wicks: only exists while a flame is out */}
+      <path className="la-cake__fx-smoke-1" pathLength={1} d="M7 5.6c-1.8-1.6 1.8-2.6.2-4.3" />
+      <path className="la-cake__fx-smoke-2" pathLength={1} d="M12 5.6c-1.8-1.6 1.8-2.6.2-4.3" />
+      <path className="la-cake__fx-smoke-3" pathLength={1} d="M17 5.6c-1.8-1.6 1.8-2.6.2-4.3" />
     </svg>
   )
 }

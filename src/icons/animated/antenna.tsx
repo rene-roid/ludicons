@@ -6,25 +6,24 @@ export interface AntennaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
+// A signal arrives from the right: each element of the antenna is bent back and twangs on the boom as the wave
+// passes it, one after the other.
 const css = `
-.la-antenna__r1, .la-antenna__r2, .la-antenna__r3, .la-antenna__r4 { transform-box: view-box; }
-.la-antenna__r1 { transform-origin: 4.5px 7px; }
-.la-antenna__r2 { transform-origin: 9.5px 7px; }
-.la-antenna__r3 { transform-origin: 14.5px 7px; }
-.la-antenna__r4 { transform-origin: 19.5px 7px; }
-.la-antenna:hover .la-antenna__r4, .la-antenna.la-on .la-antenna__r4 { animation: la-antenna-catch .55s 0.00s ease-in-out both; }
-.la-antenna:hover .la-antenna__r3, .la-antenna.la-on .la-antenna__r3 { animation: la-antenna-catch .55s 0.08s ease-in-out both; }
-.la-antenna:hover .la-antenna__r2, .la-antenna.la-on .la-antenna__r2 { animation: la-antenna-catch .55s 0.16s ease-in-out both; }
-.la-antenna:hover .la-antenna__r1, .la-antenna.la-on .la-antenna__r1 { animation: la-antenna-catch .55s 0.24s ease-in-out both; }
-/* a signal arrives: each element twangs on the boom as it passes */
+.la-antenna .la-antenna__r1 { transform-box: view-box; transform-origin: 4.5px 7px; }
+.la-antenna .la-antenna__r2 { transform-box: view-box; transform-origin: 9.5px 7px; }
+.la-antenna .la-antenna__r3 { transform-box: view-box; transform-origin: 14.5px 7px; }
+.la-antenna .la-antenna__r4 { transform-box: view-box; transform-origin: 19.5px 7px; }
+.la-antenna:hover .la-antenna__r1, .la-antenna.la-on .la-antenna__r1 { animation: la-antenna-catch .62s .27s ease-in-out both; }
+.la-antenna:hover .la-antenna__r2, .la-antenna.la-on .la-antenna__r2 { animation: la-antenna-catch .62s .18s ease-in-out both; }
+.la-antenna:hover .la-antenna__r3, .la-antenna.la-on .la-antenna__r3 { animation: la-antenna-catch .62s .09s ease-in-out both; }
+.la-antenna:hover .la-antenna__r4, .la-antenna.la-on .la-antenna__r4 { animation: la-antenna-catch .62s ease-in-out both; }
 @keyframes la-antenna-catch {
-  0%, 100% { transform: none; }
-  28% { transform: rotate(-12deg); }
-  60% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0% { transform: none; }
+  30% { transform: rotate(-24deg); }
+  62% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .la-antenna .la-antenna__r1, .la-antenna .la-antenna__r2, .la-antenna .la-antenna__r3, .la-antenna .la-antenna__r4 { animation: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { .la-antenna .la-antenna__r1, .la-antenna .la-antenna__r2, .la-antenna .la-antenna__r3, .la-antenna .la-antenna__r4 { animation: none !important; } }
 `
 
 export function AntennaIcon({ size = 24, animate, className, ...props }: AntennaIconProps) {

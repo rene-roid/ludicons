@@ -37,9 +37,9 @@ const css = `
 @keyframes la-chart-column-increasing-bar-3 {
   0% { stroke-dasharray: 0.9231 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
   22% { stroke-dasharray: 0.2308 2; stroke-dashoffset: 0; }
-  52% { stroke-dasharray: 0.2308 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  58% { stroke-dasharray: 0.1846 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76% { stroke-dasharray: 0.9231 2; stroke-dashoffset: 0; }
+  55% { stroke-dasharray: 0.2308 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  62% { stroke-dasharray: 0.1846 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.25, .7, .3, 1); }
+  88% { stroke-dasharray: 0.9231 2; stroke-dashoffset: 0; }
   100% { stroke-dasharray: 0.9231 2; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chart-column-increasing .la-chart-column-increasing__real, .la-chart-column-increasing .la-chart-column-increasing__fx-bar-1, .la-chart-column-increasing .la-chart-column-increasing__fx-bar-2, .la-chart-column-increasing .la-chart-column-increasing__fx-bar-3 { animation: none !important; } }

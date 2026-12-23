@@ -6,21 +6,23 @@ export interface AppWindowXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
+// Close it: the X is peeled off its corner and tilted back, held a beat, then slammed down flat again; the window is
+// knocked back by the blow and slides home.
 const css = `
-.la-app-window-x:hover .la-app-window-x__x1, .la-app-window-x.la-on .la-app-window-x__x1 { animation: la-app-window-x-draw .3s ease-in-out both; }
-.la-app-window-x:hover .la-app-window-x__x2, .la-app-window-x.la-on .la-app-window-x__x2 { animation: la-app-window-x-draw .3s .08s ease-in-out both; }
-.la-app-window-x:hover .la-app-window-x__win, .la-app-window-x.la-on .la-app-window-x__win { animation: la-app-window-x-shake .5s .32s ease-in-out both; }
-@keyframes la-app-window-x-draw {
-  0%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
-  35% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .74; }
+.la-app-window-x .la-app-window-x__sym { transform-box: view-box; transform-origin: 19px 17px; }
+.la-app-window-x:hover .la-app-window-x__win, .la-app-window-x.la-on .la-app-window-x__win { animation: la-app-window-x-knock .85s both; }
+.la-app-window-x:hover .la-app-window-x__sym, .la-app-window-x.la-on .la-app-window-x__sym { animation: la-app-window-x-slam .85s both; }
+@keyframes la-app-window-x-slam {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  24%, 36% { transform: rotate(-13deg) scale(1.32); stroke-width: 1.65px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  46%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-app-window-x-shake {
-  0%, 100% { transform: none; }
-  22% { transform: translateX(-1px); }
-  48% { transform: translateX(1px); }
-  74% { transform: translateX(-.6px); }
+@keyframes la-app-window-x-knock {
+  0%, 44% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49%, 55% { transform: translate(-1px, 1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  86%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-app-window-x .la-app-window-x__win, .la-app-window-x .la-app-window-x__x1, .la-app-window-x .la-app-window-x__x2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-app-window-x .la-app-window-x__win, .la-app-window-x .la-app-window-x__sym { animation: none !important; } }
 `
 
 export function AppWindowXIcon({ size = 24, animate, className, ...props }: AppWindowXIconProps) {
@@ -45,8 +47,10 @@ export function AppWindowXIcon({ size = 24, animate, className, ...props }: AppW
         <path d="M18 4v4" />
         <path d="M2 8h20" />
       </g>
-      <path className="la-app-window-x__x1" pathLength={1} d="m16.5 14.5 5 5" />
-      <path className="la-app-window-x__x2" pathLength={1} d="m21.5 14.5-5 5" />
+      <g className="la-app-window-x__sym">
+        <path d="m16.5 14.5 5 5" />
+        <path d="m21.5 14.5-5 5" />
+      </g>
     </svg>
   )
 }

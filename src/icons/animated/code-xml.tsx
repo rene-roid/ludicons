@@ -10,19 +10,19 @@ export interface CodeXmlIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // "<|>"), hangs a beat, then is slammed back down into place, driving in half a unit past it; the blow makes both
 // brackets jump, the right one a beat after the left, and they drop back to rest.
 const css = `
-.la-code-xml:hover .la-code-xml__slash, .la-code-xml.la-on .la-code-xml__slash { animation: la-code-xml-slam 1s both; }
-.la-code-xml:hover .la-code-xml__left, .la-code-xml.la-on .la-code-xml__left { animation: la-code-xml-jump 1s both; }
-.la-code-xml:hover .la-code-xml__right, .la-code-xml.la-on .la-code-xml__right { animation: la-code-xml-jump 1s .04s both; }
+.la-code-xml:hover .la-code-xml__slash, .la-code-xml.la-on .la-code-xml__slash { animation: la-code-xml-slam .95s both; }
+.la-code-xml:hover .la-code-xml__left, .la-code-xml.la-on .la-code-xml__left { animation: la-code-xml-jump .95s both; }
+.la-code-xml:hover .la-code-xml__right, .la-code-xml.la-on .la-code-xml__right { animation: la-code-xml-jump .95s .04s both; }
 @keyframes la-code-xml-slam {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  26%, 34% { transform: translate(.72px, -2.29px); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  41% { transform: translate(-.18px, .57px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56%, 100% { transform: none; }
+  30%, 38% { transform: translate(.72px, -2.29px); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
+  46% { transform: translate(-.18px, .57px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66%, 100% { transform: none; }
 }
 @keyframes la-code-xml-jump {
-  0%, 41% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .4, 1); }
-  52% { transform: translateY(-3.5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  64%, 100% { transform: none; }
+  0%, 46% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .4, 1); }
+  60%, 63% { transform: translateY(-3.5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  77%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-code-xml .la-code-xml__left, .la-code-xml .la-code-xml__right, .la-code-xml .la-code-xml__slash { animation: none !important; } }
 `

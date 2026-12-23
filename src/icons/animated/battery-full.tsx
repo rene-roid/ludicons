@@ -13,11 +13,11 @@ const css = `
 .la-battery-full__cell { transform-box: view-box; transform-origin: 12px 18px; }
 .la-battery-full__nub { transform-box: fill-box; transform-origin: 0% 50%; }
 .la-battery-full__bar-0, .la-battery-full__bar-1, .la-battery-full__bar-2 { transform-box: fill-box; transform-origin: center; }
-.la-battery-full:hover .la-battery-full__cell, .la-battery-full.la-on .la-battery-full__cell { animation: la-battery-full-hop 1.2s both; }
-.la-battery-full:hover .la-battery-full__nub, .la-battery-full.la-on .la-battery-full__nub { animation: la-battery-full-pop 1.2s both; }
-.la-battery-full:hover .la-battery-full__bar-0, .la-battery-full.la-on .la-battery-full__bar-0 { animation: la-battery-full-brim 1.2s 0ms both; }
-.la-battery-full:hover .la-battery-full__bar-1, .la-battery-full.la-on .la-battery-full__bar-1 { animation: la-battery-full-brim 1.2s 70ms both; }
-.la-battery-full:hover .la-battery-full__bar-2, .la-battery-full.la-on .la-battery-full__bar-2 { animation: la-battery-full-brim 1.2s 140ms both; }
+.la-battery-full:hover .la-battery-full__cell, .la-battery-full.la-on .la-battery-full__cell { animation: la-battery-full-hop 1.1s both; }
+.la-battery-full:hover .la-battery-full__nub, .la-battery-full.la-on .la-battery-full__nub { animation: la-battery-full-pop 1.1s both; }
+.la-battery-full:hover .la-battery-full__bar-0, .la-battery-full.la-on .la-battery-full__bar-0 { animation: la-battery-full-brim 1.1s 0ms both; }
+.la-battery-full:hover .la-battery-full__bar-1, .la-battery-full.la-on .la-battery-full__bar-1 { animation: la-battery-full-brim 1.1s 70ms both; }
+.la-battery-full:hover .la-battery-full__bar-2, .la-battery-full.la-on .la-battery-full__bar-2 { animation: la-battery-full-brim 1.1s 140ms both; }
 @keyframes la-battery-full-brim {
   0% { transform: none; animation-timing-function: ease-in-out; }
   8% { transform: scaleY(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -27,16 +27,16 @@ const css = `
   52%, 100% { transform: none; }
 }
 @keyframes la-battery-full-pop {
-  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47% { transform: translateX(.8px) scaleY(1.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 100% { transform: none; }
+  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55% { transform: translateX(.8px) scaleY(1.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70%, 100% { transform: none; }
 }
 @keyframes la-battery-full-hop {
-  0%, 45% { transform: none; animation-timing-function: ease-in-out; }
-  50% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { transform: translateY(-3px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  69% { transform: translateY(.5px) rotate(1deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  84%, 100% { transform: none; }
+  0%, 53% { transform: none; animation-timing-function: ease-in-out; }
+  59% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71%, 75% { transform: translateY(-3px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  84% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-battery-full .la-battery-full__cell, .la-battery-full .la-battery-full__nub, .la-battery-full .la-battery-full__bar-0, .la-battery-full .la-battery-full__bar-1, .la-battery-full .la-battery-full__bar-2 { animation: none !important; } }
 `

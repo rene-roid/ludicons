@@ -12,20 +12,20 @@ export interface BoxesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // crosses the boxes under it.
 const css = `
 .la-boxes__lift { transform-box: view-box; transform-origin: 17px 10.5px; }
-.la-boxes:hover .la-boxes__lift, .la-boxes.la-on .la-boxes__lift { animation: la-boxes-lift .7s both; }
-.la-boxes:hover .la-boxes__base-r, .la-boxes.la-on .la-boxes__base-r { animation: la-boxes-jolt .7s both; }
-.la-boxes:hover .la-boxes__base-l, .la-boxes.la-on .la-boxes__base-l { animation: la-boxes-jolt .7s .05s both; }
+.la-boxes:hover .la-boxes__lift, .la-boxes.la-on .la-boxes__lift { animation: la-boxes-lift .85s both; }
+.la-boxes:hover .la-boxes__base-r, .la-boxes.la-on .la-boxes__base-r { animation: la-boxes-jolt .85s both; }
+.la-boxes:hover .la-boxes__base-l, .la-boxes.la-on .la-boxes__base-l { animation: la-boxes-jolt .85s .05s both; }
 @keyframes la-boxes-lift {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  25% { transform: translateY(-2.2px) rotate(6deg) scale(.86); stroke-width: 2.33px; animation-timing-function: ease-in-out; }
-  32.5% { transform: translateY(-2.3px) rotate(6.5deg) scale(.86); stroke-width: 2.33px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  41.25% { transform: rotate(3.5deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47.5%, 100% { transform: none; stroke-width: 2px; }
+  28% { transform: translateY(-2.2px) rotate(6deg) scale(.86); stroke-width: 2.33px; animation-timing-function: ease-in-out; }
+  44% { transform: translateY(-2.3px) rotate(6.5deg) scale(.86); stroke-width: 2.33px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53% { transform: rotate(3.5deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  59%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-boxes-jolt {
-  0%, 41.25% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.25% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  72.5%, 100% { transform: none; }
+  0%, 53% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58%, 63% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-boxes .la-boxes__lift, .la-boxes .la-boxes__base-r, .la-boxes .la-boxes__base-l { animation: none !important; } }
 `

@@ -26,8 +26,8 @@ const css = `
 @keyframes la-chart-line-swing {
   0% { transform: none; animation-timing-function: ease-in-out; }
   40% { transform: rotate(58deg); animation-timing-function: ease-in-out; }
-  50% { transform: rotate(64deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  74%, 100% { transform: none; }
+  54% { transform: rotate(64deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  82%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chart-line .la-chart-line__real, .la-chart-line .la-chart-line__fx-leg, .la-chart-line .la-chart-line__fx-rest { animation: none !important; } }
 `

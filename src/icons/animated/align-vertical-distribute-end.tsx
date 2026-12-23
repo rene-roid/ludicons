@@ -6,19 +6,20 @@ export interface AlignVerticalDistributeEndIconProps extends Omit<SVGProps<SVGSV
   animate?: boolean
 }
 
+// Riding the rails: each box slides along the line its end is pinned to, the big one one way and the small one the
+// other, until they are as far apart as they get; they hold, then glide back level.
 const css = `
-.la-align-vertical-distribute-end:hover .la-align-vertical-distribute-end__a, .la-align-vertical-distribute-end.la-on .la-align-vertical-distribute-end__a { animation: la-align-vertical-distribute-end-ride-a 1.1s ease-in-out both; }
-.la-align-vertical-distribute-end:hover .la-align-vertical-distribute-end__b, .la-align-vertical-distribute-end.la-on .la-align-vertical-distribute-end__b { animation: la-align-vertical-distribute-end-ride-b 1.1s ease-in-out both; }
+.la-align-vertical-distribute-end:hover .la-align-vertical-distribute-end__a, .la-align-vertical-distribute-end.la-on .la-align-vertical-distribute-end__a { animation: la-align-vertical-distribute-end-ride-a 1s both; }
+.la-align-vertical-distribute-end:hover .la-align-vertical-distribute-end__b, .la-align-vertical-distribute-end.la-on .la-align-vertical-distribute-end__b { animation: la-align-vertical-distribute-end-ride-b 1s both; }
 @keyframes la-align-vertical-distribute-end-ride-a {
-  0% { transform: none; }
-  25% { transform: translateX(-2.5px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  52%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  26%, 38% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  74%, 100% { transform: none; }
 }
 @keyframes la-align-vertical-distribute-end-ride-b {
-  0% { transform: none; }
-  35% { transform: none; }
-  60% { transform: translateX(4px); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
-  86%, 100% { transform: none; }
+  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  38%, 48% { transform: translateX(4.6px); animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  90%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-align-vertical-distribute-end .la-align-vertical-distribute-end__a, .la-align-vertical-distribute-end .la-align-vertical-distribute-end__b { animation: none !important; } }
 `
