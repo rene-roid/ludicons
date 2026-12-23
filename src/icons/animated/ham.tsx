@@ -6,13 +6,14 @@ export interface HamIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Carved in one stroke: a blade flashes down across the ham and the end comes away as one thick dark slice that drops off,
-// leaving a fresh cut face further up; then the ham fills back out to its full size.
+// Carved: a kitchen knife slides in across the ham, saws back and through, and the end comes away as one thick dark
+// slice that drops off, leaving a fresh cut face further up; then the ham fills back out to its full size.
 const css = `
+.la-ham { overflow: visible; }
 .la-ham .la-ham__face { transform-box: view-box; transform-origin: 8px 16px; }
 .la-ham .la-ham__fx-slice { opacity: 0; transform-box: view-box; transform-origin: 8px 16px; }
-.la-ham .la-ham__fx-blade { opacity: 0; transform-box: view-box; transform-origin: 2.6px 3.6px; }
-.la-ham .la-ham__gap { transform: scale(0); transform-box: view-box; transform-origin: 2.6px 3.6px; }
+.la-ham .la-ham__fx-blade { opacity: 0; transform-box: view-box; transform-origin: 2px 3px; }
+.la-ham .la-ham__gap { transform: scale(0); transform-box: view-box; transform-origin: 2px 3px; }
 .la-ham:hover .la-ham__face, .la-ham.la-on .la-ham__face { animation: la-ham-face 1.2s both; }
 .la-ham:hover .la-ham__rind, .la-ham.la-on .la-ham__rind { animation: la-ham-rind 1.2s both; }
 .la-ham:hover .la-ham__fx-slice, .la-ham.la-on .la-ham__fx-slice { animation: la-ham-fx-slice 1.2s both; }
@@ -20,7 +21,7 @@ const css = `
 .la-ham:hover .la-ham__gap, .la-ham.la-on .la-ham__gap { animation: la-ham-gap 1.2s both; }
 @keyframes la-ham-face {
   0% { transform: none; animation-timing-function: steps(1, end); }
-  27.5% { transform: translate(3.54px, -3.54px) scale(0.8780); animation-timing-function: steps(1, end); }
+  38% { transform: translate(3.54px, -3.54px) scale(0.8780); animation-timing-function: steps(1, end); }
   66.67% { transform: translate(3.54px, -3.54px) scale(0.8780); animation-timing-function: linear; }
   69.79% { transform: translate(2.64px, -2.64px) scale(0.9342); animation-timing-function: linear; }
   72.92% { transform: translate(1.88px, -1.88px) scale(0.9671); animation-timing-function: linear; }
@@ -34,7 +35,7 @@ const css = `
 }
 @keyframes la-ham-rind {
   0% { transform: none; animation-timing-function: steps(1, end); }
-  27.5% { transform: translate(3.54px, -3.54px); animation-timing-function: steps(1, end); }
+  38% { transform: translate(3.54px, -3.54px); animation-timing-function: steps(1, end); }
   66.67% { transform: translate(3.54px, -3.54px); animation-timing-function: linear; }
   69.79% { transform: translate(2.64px, -2.64px); animation-timing-function: linear; }
   72.92% { transform: translate(1.88px, -1.88px); animation-timing-function: linear; }
@@ -48,27 +49,33 @@ const css = `
 }
 @keyframes la-ham-fx-slice {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  27.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  49.17% { opacity: 1; transform: translate(-2.5px, 3.5px) rotate(-30deg) scale(.25); animation-timing-function: steps(1, end); }
-  49.25% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  38% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  59% { opacity: 1; transform: translate(-2.5px, 3.5px) rotate(-30deg) scale(.25); animation-timing-function: steps(1, end); }
+  59.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   100% { opacity: 0; transform: none; }
 }
 @keyframes la-ham-fx-blade {
   0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
-  5.83% { opacity: 1; transform: scale(.12); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  18.33% { opacity: 1; transform: none; animation-timing-function: linear; }
-  26.67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, .8); }
-  35.83% { opacity: 1; transform: translate(14.78px, 14.78px) scale(.12); animation-timing-function: steps(1, end); }
-  35.92% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  4% { opacity: 1; transform: translate(-2.12px, -2.12px) scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14% { opacity: 1; transform: none; animation-timing-function: linear; }
+  17% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
+  24% { opacity: 1; transform: translate(-3.18px, -3.18px); animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  31% { opacity: 1; transform: translate(0.57px, 0.57px); animation-timing-function: linear; }
+  34% { opacity: 1; transform: translate(0.57px, 0.57px); animation-timing-function: cubic-bezier(.4, 0, .8, .8); }
+  42% { opacity: 1; transform: translate(-6.36px, -6.36px) scale(0.6); animation-timing-function: steps(1, end); }
+  42.1% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
   100% { opacity: 0; transform: scale(0); }
 }
 @keyframes la-ham-gap {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  5.83% { transform: scale(.12); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  18.33% { transform: none; animation-timing-function: linear; }
-  26.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, .8); }
-  35.83% { transform: translate(14.78px, 14.78px) scale(.12); animation-timing-function: steps(1, end); }
-  35.92% { transform: scale(0); animation-timing-function: steps(1, end); }
+  4% { transform: translate(-2.12px, -2.12px) scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14% { transform: none; animation-timing-function: linear; }
+  17% { transform: none; animation-timing-function: ease-in-out; }
+  24% { transform: translate(-3.18px, -3.18px); animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  31% { transform: translate(0.57px, 0.57px); animation-timing-function: linear; }
+  34% { transform: translate(0.57px, 0.57px); animation-timing-function: cubic-bezier(.4, 0, .8, .8); }
+  42% { transform: translate(-6.36px, -6.36px) scale(0.6); animation-timing-function: steps(1, end); }
+  42.1% { transform: scale(0); animation-timing-function: steps(1, end); }
   100% { transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-ham .la-ham__face, .la-ham .la-ham__rind, .la-ham .la-ham__fx-slice, .la-ham .la-ham__fx-blade, .la-ham .la-ham__gap { animation: none !important; } }
@@ -95,7 +102,8 @@ export function HamIcon({ size = 24, animate, className, ...props }: HamIconProp
         <clipPath id={`la-ham-rind-${id}`}><path className="la-ham__rind" d="M-4.728 3.272 20.728 28.728 40 9 14-16z" /></clipPath>
         <mask id={`la-ham-gap-${id}`} maskUnits="userSpaceOnUse" x="-1" y="-1" width="26" height="26">
           <rect x="-1" y="-1" width="26" height="26" fill="#fff" stroke="none" />
-          <path className="la-ham__gap" stroke="#000" strokeWidth={3.4} fill="#000" d="M2.6 3.6Q12.5 12 19.4 20.4 11 14 2.6 3.6z" />
+          <path className="la-ham__gap" stroke="#000" strokeWidth={3.4} fill="#000" d="M7.25 6.56L15.74 15.04Q17.58 17.87 16.66 20.49L4.99 8.82z" />
+          <path className="la-ham__gap" stroke="#000" strokeWidth={4.8} d="M3.01 3.73L6.55 7.26" />
         </mask>
       </defs>
       <g mask={`url(#la-ham-gap-${id})`}>
@@ -109,7 +117,8 @@ export function HamIcon({ size = 24, animate, className, ...props }: HamIconProp
         <path className="la-ham__fx-slice" fill="currentColor" d="M13.144 21.144A7.274 4.365 45 0 0 2.856 10.856a7.274 4.365 45 0 0 10.288 10.288" />
       </g>
       <path d="M16.565 10.435 18.6 8.4a2.501 2.501 0 1 0 1.65-4.65 2.5 2.5 0 1 0-4.66 1.66l-2.024 2.025" />
-      <path className="la-ham__fx-blade" fill="currentColor" strokeWidth={1} d="M2.6 3.6Q12.5 12 19.4 20.4 11 14 2.6 3.6z" />
+      <path className="la-ham__fx-blade" fill="currentColor" strokeWidth={0.8} d="M7.25 6.56L15.74 15.04Q17.58 17.87 16.66 20.49L4.99 8.82z" />
+      <path className="la-ham__fx-blade" strokeWidth={2.2} d="M3.01 3.73L6.55 7.26" />
     </svg>
   )
 }

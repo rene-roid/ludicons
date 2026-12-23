@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BeerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,39 +7,54 @@ export interface BeerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Cheers: the mug is drawn back and swung forward into a clink (a spark flashes off its rim); the foam head
-// carries on with the jolt, leaps off the glass and slops back down with a squash as the mug swings back upright.
+// A pint: dark beer fills the mug from the bottom, bubbles racing up through it, and lifts the head of foam, which
+// swells over the rim; then it is drunk down in two long gulps.
 const css = `
-.la-beer .la-beer__mug { transform-box: view-box; transform-origin: 11px 13px; }
-.la-beer .la-beer__foam { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-beer .la-beer__fx-spark { opacity: 0; }
-.la-beer:hover .la-beer__mug, .la-beer.la-on .la-beer__mug { animation: la-beer-clink .9s both; }
-.la-beer:hover .la-beer__foam, .la-beer.la-on .la-beer__foam { animation: la-beer-slop .9s both; }
-.la-beer:hover .la-beer__fx-spark, .la-beer.la-on .la-beer__fx-spark { animation: la-beer-spark .9s ease-out both; }
-@keyframes la-beer-clink {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  24% { transform: translateX(.6px) rotate(16deg) scale(.92); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  36% { transform: translateX(-.72px) rotate(-14deg) scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 100% { transform: none; }
+.la-beer .la-beer__fx-beer, .la-beer .la-beer__fx-bub-b, .la-beer .la-beer__fx-bub-c { opacity: 0; }
+.la-beer .la-beer__foam { transform-box: view-box; transform-origin: 11px 8px; }
+.la-beer .la-beer__fx-bub-b { transform-box: fill-box; transform-origin: center; }
+.la-beer .la-beer__fx-bub-c { transform-box: fill-box; transform-origin: center; }
+.la-beer:hover .la-beer__fx-beer, .la-beer.la-on .la-beer__fx-beer { animation: la-beer-fx-beer 1300ms both; }
+.la-beer:hover .la-beer__foam, .la-beer.la-on .la-beer__foam { animation: la-beer-foam 1300ms both; }
+.la-beer:hover .la-beer__fx-bub-b, .la-beer.la-on .la-beer__fx-bub-b { animation: la-beer-fx-bub-b 1300ms both; }
+.la-beer:hover .la-beer__fx-bub-c, .la-beer.la-on .la-beer__fx-bub-c { animation: la-beer-fx-bub-c 1300ms both; }
+@keyframes la-beer-fx-beer {
+  0% { opacity: 1; transform: translate(0, 15px); animation-timing-function: steps(1, end); }
+  3.08% { opacity: 1; transform: translate(0, 15px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36.92% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  55.38% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.69% { opacity: 1; transform: translate(0, 7.5px); animation-timing-function: steps(1, end); }
+  72.31% { opacity: 1; transform: translate(0, 7.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85.38% { opacity: 1; transform: translate(0, 15px); animation-timing-function: steps(1, end); }
+  85.46% { opacity: 0; transform: translate(0, 15px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0, 15px); }
 }
-@keyframes la-beer-slop {
-  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44% { transform: translate(-.8px, -.5px) rotate(-8deg); animation-timing-function: ease-in-out; }
-  52% { transform: translate(-.9px, -.6px) rotate(-9deg) scale(1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60% { transform: translate(.3px, .3px) scale(1.12, .74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80%, 100% { transform: none; }
+@keyframes la-beer-foam {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  32.31% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  41.54% { transform: scale(1.09); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.38% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-beer-spark {
-  0%, 35% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  37% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .5; }
-  44% { opacity: 1; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-out; }
-  51% { opacity: 1; transform: translateX(-.1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  51.5%, 100% { opacity: 0; transform: translateX(-.1px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-beer-fx-bub-b {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; transform: none; animation-timing-function: linear; }
+  41.54% { opacity: 1; transform: translate(0, -10.5px); animation-timing-function: steps(1, end); }
+  41.62% { opacity: 0; transform: translate(0, -10.5px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0, -10.5px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-beer .la-beer__mug, .la-beer .la-beer__foam, .la-beer .la-beer__fx-spark { animation: none !important; } }
+@keyframes la-beer-fx-bub-c {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  30.77% { opacity: 1; transform: none; animation-timing-function: linear; }
+  53.08% { opacity: 1; transform: translate(0, -10.5px); animation-timing-function: steps(1, end); }
+  53.15% { opacity: 0; transform: translate(0, -10.5px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0, -10.5px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-beer .la-beer__fx-beer, .la-beer .la-beer__foam, .la-beer .la-beer__fx-bub-b, .la-beer .la-beer__fx-bub-c { animation: none !important; } }
 `
 
 export function BeerIcon({ size = 24, animate, className, ...props }: BeerIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,16 +70,25 @@ export function BeerIcon({ size = 24, animate, className, ...props }: BeerIconPr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-beer__mug">
-        <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+      <defs>
+        <clipPath id={`la-beer-glass-${id}`}><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8z" /></clipPath>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-beer-fizz-${id}`}>
+          <rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" />
+          <path stroke="#000" d="M9 12v6M13 12v6" />
+          <circle className="la-beer__fx-bub-b" cx="6.8" cy="20.2" r=".9" fill="#000" stroke="none" />
+          <circle className="la-beer__fx-bub-c" cx="15.2" cy="20" r=".9" fill="#000" stroke="none" />
+        </mask>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-beer-dry-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><g clipPath={`url(#la-beer-glass-${id})`}><path className="la-beer__fx-beer" fill="#000" stroke="none" d="M4 8h14v15H4z" /></g></mask>
+      </defs>
+      <path d="M17 11h1a3 3 0 0 1 0 6h-1" />
+      <g mask={`url(#la-beer-dry-${id})`}>
         <path d="M9 12v6" />
         <path d="M13 12v6" />
-        <path className="la-beer__foam" d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5" />
-        <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
       </g>
-      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.75} d="M2.8 11.8H1" />
-      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.75} d="M2.9 9.3 1.2 7.9" />
-      <path className="la-beer__fx-spark" pathLength={1} strokeWidth={1.75} d="M2.9 14.3 1.2 15.7" />
+      {/* the beer; the two lines on the glass show white through it */}
+      <g clipPath={`url(#la-beer-glass-${id})`}><g mask={`url(#la-beer-fizz-${id})`}><path className="la-beer__fx-beer" fill="currentColor" stroke="none" d="M4 8h14v15H4z" /></g></g>
+      <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+      <g className="la-beer__foam"><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5" /></g>
     </svg>
   )
 }

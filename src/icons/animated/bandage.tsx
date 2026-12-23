@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BandageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,39 +7,63 @@ export interface BandageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Putting on a plaster: it is peeled up by its right end and lifted off the skin toward you, held there at a
-// tilt while it is lined up, then lowered: the left end sticks first, the right end is smoothed down onto the
-// skin with a slap, and a thumb presses it down once so it stays stuck. Held above the skin is the story, so
-// overflow is visible.
+// All better: the plaster is rolled back off the skin and there is the scratch, a jagged zigzag; it draws together
+// and a little heart pops up in its place, and the plaster is rolled back down over it.
 const css = `
-.la-bandage { overflow: visible; }
-.la-bandage .la-bandage__lift { transform-box: view-box; transform-origin: 12px 12px; }
-.la-bandage .la-bandage__strip { transform-box: view-box; transform-origin: 4px 12px; }
-.la-bandage:hover .la-bandage__lift, .la-bandage.la-on .la-bandage__lift { animation: la-bandage-lift 1.2s both; }
-.la-bandage:hover .la-bandage__strip, .la-bandage.la-on .la-bandage__strip { animation: la-bandage-lay 1.2s both; }
-@keyframes la-bandage-lift {
-  0%, 8% { transform: none; animation-timing-function: ease-in-out; }
-  24% { transform: translateY(-1.5px) scale(1.12); animation-timing-function: ease-in-out; }
-  31% { transform: translateY(-1px) scale(1.1); animation-timing-function: ease-in-out; }
-  37% { transform: translateY(-1.5px) scale(1.12); animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
-  54% { transform: scale(.96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66% { transform: none; animation-timing-function: ease-in-out; }
-  74% { transform: scale(.96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88%, 100% { transform: none; }
+.la-bandage .la-bandage__fx-roll, .la-bandage .la-bandage__fx-cut, .la-bandage .la-bandage__fx-heart { opacity: 0; }
+.la-bandage .la-bandage__fx-cut { transform-box: view-box; transform-origin: 15.600px 12px; }
+.la-bandage .la-bandage__fx-heart { transform-box: view-box; transform-origin: 15.600px 12px; }
+.la-bandage:hover .la-bandage__keep, .la-bandage.la-on .la-bandage__keep { animation: la-bandage-keep 1300ms both; }
+.la-bandage:hover .la-bandage__bare, .la-bandage.la-on .la-bandage__bare { animation: la-bandage-bare 1300ms both; }
+.la-bandage:hover .la-bandage__fx-roll, .la-bandage.la-on .la-bandage__fx-roll { animation: la-bandage-fx-roll 1300ms both; }
+.la-bandage:hover .la-bandage__fx-cut, .la-bandage.la-on .la-bandage__fx-cut { animation: la-bandage-fx-cut 1300ms both; }
+.la-bandage:hover .la-bandage__fx-heart, .la-bandage.la-on .la-bandage__fx-heart { animation: la-bandage-fx-heart 1300ms both; }
+@keyframes la-bandage-keep {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  3.85% { transform: translate(-18px, 0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.38% { transform: translate(-34.4px, 0); animation-timing-function: steps(1, end); }
+  69.23% { transform: translate(-34.4px, 0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89.23% { transform: translate(-18px, 0); animation-timing-function: steps(1, end); }
+  89.31% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-bandage-lay {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(-11deg) scaleX(.95); animation-timing-function: ease-in-out; }
-  24% { transform: rotate(-13deg) scaleX(.97); animation-timing-function: ease-in-out; }
-  31% { transform: rotate(-16deg); animation-timing-function: ease-in-out; }
-  37% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
-  46% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 100% { transform: none; }
+@keyframes la-bandage-bare {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  3.85% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.38% { transform: translate(-16.4px, 0); animation-timing-function: steps(1, end); }
+  69.23% { transform: translate(-16.4px, 0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89.23% { transform: none; }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bandage .la-bandage__lift, .la-bandage .la-bandage__strip { animation: none !important; } }
+@keyframes la-bandage-fx-roll {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  3.85% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.38% { opacity: 1; transform: translate(-16.4px, 0); animation-timing-function: steps(1, end); }
+  69.23% { opacity: 1; transform: translate(-16.4px, 0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89.23% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  89.31% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes la-bandage-fx-cut {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  4.62% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  38.46% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  44.62% { opacity: 1; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  44.69% { opacity: 0; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(0.3); }
+}
+@keyframes la-bandage-fx-heart {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  44.62% { opacity: 1; transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  53.85% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  88.46% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-bandage .la-bandage__keep, .la-bandage .la-bandage__bare, .la-bandage .la-bandage__fx-roll, .la-bandage .la-bandage__fx-cut, .la-bandage .la-bandage__fx-heart { animation: none !important; } }
 `
 
 export function BandageIcon({ size = 24, animate, className, ...props }: BandageIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,17 +79,25 @@ export function BandageIcon({ size = 24, animate, className, ...props }: Bandage
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bandage__lift">
-        <g className="la-bandage__strip">
-          <rect x="2" y="6" width="20" height="12" rx="2" />
-          <path d="M18 6v12" />
-          <path d="M6 6v12" />
-          <path d="M10 10.01h.01" />
-          <path d="M10 14.01h.01" />
-          <path d="M14 10.01h.01" />
-          <path d="M14 14.01h.01" />
-        </g>
+      <defs>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-bandage-stuck-${id}`}><rect className="la-bandage__keep" x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /></mask>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-bandage-skin-${id}`}><rect className="la-bandage__bare" x="24" y="-12" width="32" height="48" fill="#fff" stroke="none" /></mask>
+      </defs>
+      {/* the skin under the plaster */}
+      <g mask={`url(#la-bandage-skin-${id})`}>
+        <path className="la-bandage__fx-cut" d="m10.6 13.8 2.5-4.1 2.5 4.6 2.5-4.6 2.5 4.1" />
+        <path className="la-bandage__fx-heart" fill="currentColor" stroke="none" d="M15.6 16.2c-3.2-2.2-4.7-3.9-4.7-5.7a2.5 2.5 0 0 1 4.7-1.2 2.5 2.5 0 0 1 4.7 1.2c0 1.8-1.5 3.5-4.7 5.7z" />
       </g>
+      <g mask={`url(#la-bandage-stuck-${id})`}>
+        <path d="M10 10.01h.01" />
+        <path d="M10 14.01h.01" />
+        <path d="M14 10.01h.01" />
+        <path d="M14 14.01h.01" />
+        <path d="M18 6v12" />
+        <path d="M6 6v12" />
+        <rect x="2" y="6" width="20" height="12" rx="2" />
+      </g>
+      <rect className="la-bandage__fx-roll" x="18" y="5" width="4.4" height="14" rx="2.2" />
     </svg>
   )
 }

@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BatteryFullIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,42 +7,44 @@ export interface BatteryFullIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Full to the brim: the three bars crouch, then a wave of charge surges through them from left to right,
-// each one stretching up against the walls, and a second, bigger wave right after; there is no room left, so
-// the terminal sparks and the whole battery hops for joy and lands.
+// Fully charged: the charge surges from bar to bar until the whole battery is solid, a happy face beams out of it
+// and it jumps for joy, twice; then the glow runs back and leaves the three bars.
 const css = `
-.la-battery-full__cell { transform-box: view-box; transform-origin: 12px 18px; }
-.la-battery-full__nub { transform-box: fill-box; transform-origin: 0% 50%; }
-.la-battery-full__bar-0, .la-battery-full__bar-1, .la-battery-full__bar-2 { transform-box: fill-box; transform-origin: center; }
-.la-battery-full:hover .la-battery-full__cell, .la-battery-full.la-on .la-battery-full__cell { animation: la-battery-full-hop 1.1s both; }
-.la-battery-full:hover .la-battery-full__nub, .la-battery-full.la-on .la-battery-full__nub { animation: la-battery-full-pop 1.1s both; }
-.la-battery-full:hover .la-battery-full__bar-0, .la-battery-full.la-on .la-battery-full__bar-0 { animation: la-battery-full-brim 1.1s 0ms both; }
-.la-battery-full:hover .la-battery-full__bar-1, .la-battery-full.la-on .la-battery-full__bar-1 { animation: la-battery-full-brim 1.1s 70ms both; }
-.la-battery-full:hover .la-battery-full__bar-2, .la-battery-full.la-on .la-battery-full__bar-2 { animation: la-battery-full-brim 1.1s 140ms both; }
-@keyframes la-battery-full-brim {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  8% { transform: scaleY(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17% { transform: scaleY(1.45); animation-timing-function: ease-in-out; }
-  25% { transform: scaleY(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { transform: scaleY(1.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 100% { transform: none; }
-}
-@keyframes la-battery-full-pop {
-  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55% { transform: translateX(.8px) scaleY(1.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%, 100% { transform: none; }
-}
-@keyframes la-battery-full-hop {
-  0%, 53% { transform: none; animation-timing-function: ease-in-out; }
-  59% { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71%, 75% { transform: translateY(-3px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+.la-battery-full .la-battery-full__fx-charge, .la-battery-full .la-battery-full__fx-face { opacity: 0; }
+.la-battery-full .la-battery-full__fx-face { transform-box: view-box; transform-origin: 10px 12px; }
+.la-battery-full:hover .la-battery-full__cell, .la-battery-full.la-on .la-battery-full__cell { animation: la-battery-full-cell 1250ms both; }
+.la-battery-full:hover .la-battery-full__fx-charge, .la-battery-full.la-on .la-battery-full__fx-charge { animation: la-battery-full-fx-charge 1250ms both; }
+.la-battery-full:hover .la-battery-full__fx-face, .la-battery-full.la-on .la-battery-full__fx-face { animation: la-battery-full-fx-face 1250ms both; }
+@keyframes la-battery-full-cell {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40% { transform: translate(0, -4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48.8% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56.8% { transform: translate(0, -2.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64.8% { transform: none; animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-battery-full .la-battery-full__cell, .la-battery-full .la-battery-full__nub, .la-battery-full .la-battery-full__bar-0, .la-battery-full .la-battery-full__bar-1, .la-battery-full .la-battery-full__bar-2 { animation: none !important; } }
+@keyframes la-battery-full-fx-charge {
+  0% { opacity: 1; transform: translate(-15.6px, 0); animation-timing-function: steps(1, end); }
+  4.8% { opacity: 1; transform: translate(-15.6px, 0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.2% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  75.2% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.2% { opacity: 1; transform: translate(-15.6px, 0); animation-timing-function: steps(1, end); }
+  91.28% { opacity: 0; transform: translate(-15.6px, 0); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(-15.6px, 0); }
+}
+@keyframes la-battery-full-fx-face {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  24.8% { opacity: 1; transform: scale(0.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30.4% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  75.6% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-battery-full .la-battery-full__cell, .la-battery-full .la-battery-full__fx-charge, .la-battery-full .la-battery-full__fx-face { animation: none !important; } }
 `
 
 export function BatteryFullIcon({ size = 24, animate, className, ...props }: BatteryFullIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,11 +60,18 @@ export function BatteryFullIcon({ size = 24, animate, className, ...props }: Bat
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`la-battery-full-cell-${id}`}><rect x="2.4" y="6.4" width="15.2" height="11.2" rx="1.6" fill="#fff" stroke="none" /></clipPath>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-battery-full-face-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><path className="la-battery-full__fx-face" stroke="#000" strokeWidth={1.7} d="m5.2 11.3 1.7-1.9 1.7 1.9M11.4 11.3l1.7-1.9 1.7 1.9M7.6 13.5q2.4 2.8 4.8 0" /></mask>
+      </defs>
       <g className="la-battery-full__cell">
-        <path className="la-battery-full__bar-1" d="M10 10v4" />
-        <path className="la-battery-full__bar-2" d="M14 10v4" />
-        <path className="la-battery-full__nub" d="M22 14v-4" />
-        <path className="la-battery-full__bar-0" d="M6 10v4" />
+        <g mask={`url(#la-battery-full-face-${id})`}>
+          <path d="M10 10v4" />
+          <path d="M14 10v4" />
+          <path d="M6 10v4" />
+          <g clipPath={`url(#la-battery-full-cell-${id})`}><rect className="la-battery-full__fx-charge" fill="currentColor" stroke="none" x="2" y="6" width="16" height="12" /></g>
+        </g>
+        <path d="M22 14v-4" />
         <rect x="2" y="6" width="16" height="12" rx="2" />
       </g>
     </svg>

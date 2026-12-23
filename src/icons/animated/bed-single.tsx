@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BedSingleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,41 +7,50 @@ export interface BedSingleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Making the bed: the pillow is fluffed where it lies: squeezed flat from its bottom edge, puffed up tall, squeezed and
-// puffed again a little less while it is rocked side to side, then given a last firm squash that thuds the frame,
-// and it puffs back up plump.
+// Fast asleep: a head pops up from under the blanket onto the pillow and settles in with slow breaths, and Zs drift
+// up out of the corner, one with each breath; then it slips back under.
 const css = `
-.la-bed-single .la-bed-single__frame { transform-box: view-box; transform-origin: 12px 20px; }
-.la-bed-single .la-bed-single__shake, .la-bed-single .la-bed-single__plump { transform-box: view-box; transform-origin: 12px 10px; }
-.la-bed-single:hover .la-bed-single__frame, .la-bed-single.la-on .la-bed-single__frame { animation: la-bed-single-thud 1.1s both; }
-.la-bed-single:hover .la-bed-single__shake, .la-bed-single.la-on .la-bed-single__shake { animation: la-bed-single-shake 1.1s both; }
-.la-bed-single:hover .la-bed-single__plump, .la-bed-single.la-on .la-bed-single__plump { animation: la-bed-single-plump 1.1s both; }
-@keyframes la-bed-single-shake {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(-3deg); animation-timing-function: ease-in-out; }
-  24% { transform: translateX(.4px) rotate(3deg); animation-timing-function: ease-in-out; }
-  35% { transform: rotate(-2.5deg); animation-timing-function: ease-in-out; }
-  45% { transform: translateX(.3px) rotate(2deg); animation-timing-function: ease-in-out; }
-  54%, 100% { transform: none; }
+.la-bed-single .la-bed-single__fx-head, .la-bed-single .la-bed-single__fx-z-a, .la-bed-single .la-bed-single__fx-z-b { opacity: 0; }
+.la-bed-single .la-bed-single__fx-z-a { transform-box: fill-box; transform-origin: center; }
+.la-bed-single .la-bed-single__fx-z-b { transform-box: fill-box; transform-origin: center; }
+.la-bed-single:hover .la-bed-single__fx-head, .la-bed-single.la-on .la-bed-single__fx-head { animation: la-bed-single-fx-head 1300ms both; }
+.la-bed-single:hover .la-bed-single__fx-z-a, .la-bed-single.la-on .la-bed-single__fx-z-a { animation: la-bed-single-fx-z-a 1300ms both; }
+.la-bed-single:hover .la-bed-single__fx-z-b, .la-bed-single.la-on .la-bed-single__fx-z-b { animation: la-bed-single-fx-z-b 1300ms both; }
+@keyframes la-bed-single-fx-head {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  3.08% { opacity: 1; transform: translate(0, 5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.46% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35.38% { opacity: 1; transform: translate(0, 0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  52.31% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  69.23% { opacity: 1; transform: translate(0, 0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  91.54% { opacity: 1; transform: translate(0, 5px); animation-timing-function: steps(1, end); }
+  91.62% { opacity: 0; transform: translate(0, 5px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0, 5px); }
 }
-@keyframes la-bed-single-plump {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: scale(1.12, .78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { transform: scale(.94, 1.15); animation-timing-function: ease-in-out; }
-  35% { transform: scale(1.08, .85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: scale(.97, 1.08); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54% { transform: scale(1.12, .8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76%, 100% { transform: none; }
+@keyframes la-bed-single-fx-z-a {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  23.08% { opacity: 1; transform: translate(-1px, 2px) scale(0.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32.31% { opacity: 1; transform: none; animation-timing-function: linear; }
+  47.69% { opacity: 1; transform: translate(0, -1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  55.38% { opacity: 1; transform: translate(0, -3px) scale(0.5); animation-timing-function: steps(1, end); }
+  55.46% { opacity: 0; transform: translate(0, -3px) scale(0.5); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0, -3px) scale(0.5); }
 }
-@keyframes la-bed-single-thud {
-  0%, 51% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  55% { transform: translateY(.55px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68%, 100% { transform: none; }
+@keyframes la-bed-single-fx-z-b {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  53.85% { opacity: 1; transform: translate(-1px, 2px) scale(0.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63.08% { opacity: 1; transform: none; animation-timing-function: linear; }
+  78.46% { opacity: 1; transform: translate(0, -1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  86.15% { opacity: 1; transform: translate(0, -3px) scale(0.5); animation-timing-function: steps(1, end); }
+  86.23% { opacity: 0; transform: translate(0, -3px) scale(0.5); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0, -3px) scale(0.5); }
 }
-@media (prefers-reduced-motion: reduce) { .la-bed-single .la-bed-single__frame, .la-bed-single .la-bed-single__shake, .la-bed-single .la-bed-single__plump { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bed-single .la-bed-single__fx-head, .la-bed-single .la-bed-single__fx-z-a, .la-bed-single .la-bed-single__fx-z-b { animation: none !important; } }
 `
 
 export function BedSingleIcon({ size = 24, animate, className, ...props }: BedSingleIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -56,15 +66,15 @@ export function BedSingleIcon({ size = 24, animate, className, ...props }: BedSi
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bed-single__frame">
-        <path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8" />
-        <path d="M3 18h18" />
-        <g className="la-bed-single__shake">
-          <g className="la-bed-single__plump">
-            <path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" />
-          </g>
-        </g>
-      </g>
+      <defs>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-bed-single-under-${id}`}><rect x="-12" y="-12" width="48" height="21.5" fill="#fff" stroke="none" /></mask>
+      </defs>
+      <path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8" />
+      <path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" />
+      <path d="M3 18h18" />
+      <g mask={`url(#la-bed-single-under-${id})`}><circle className="la-bed-single__fx-head" fill="currentColor" stroke="none" cx="12" cy="8.7" r="2.6" /></g>
+      <path className="la-bed-single__fx-z-a" strokeWidth={1.6} d="M20.4 3.2h2.6l-2.6 2.6h2.6" />
+      <path className="la-bed-single__fx-z-b" strokeWidth={1.6} d="M20.4 3.2h2.6l-2.6 2.6h2.6" />
     </svg>
   )
 }

@@ -6,46 +6,51 @@ export interface BluetoothSearchingIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// Searching: the rune leans toward its signal, looking, and rocks like a transmitter; each kick rolls a pulse
-// out to the right, knocking the dot out and then the arc wider, which ease back. Twice, with no answer, and
-// the rune straightens up.
+// Anybody there? The rune kicks out a ping to the right, listens, tries the left, and then hears back on the right
+// again, where the signal stays.
 const css = `
-.la-bluetooth-searching .la-bluetooth-searching__lean { transform-box: view-box; transform-origin: 12px 23px; }
+.la-bluetooth-searching .la-bluetooth-searching__fx-arc, .la-bluetooth-searching .la-bluetooth-searching__fx-dot { opacity: 0; }
 .la-bluetooth-searching .la-bluetooth-searching__rock { transform-box: view-box; transform-origin: 12px 12px; }
-.la-bluetooth-searching .la-bluetooth-searching__arc { transform-box: view-box; transform-origin: 18px 12px; }
-.la-bluetooth-searching:hover .la-bluetooth-searching__rock, .la-bluetooth-searching.la-on .la-bluetooth-searching__rock { animation: la-bluetooth-searching-rock 1s both; }
-.la-bluetooth-searching:hover .la-bluetooth-searching__lean, .la-bluetooth-searching.la-on .la-bluetooth-searching__lean { animation: la-bluetooth-searching-lean 1s both; }
-.la-bluetooth-searching:hover .la-bluetooth-searching__dot, .la-bluetooth-searching.la-on .la-bluetooth-searching__dot { animation: la-bluetooth-searching-dot 1s both; }
-.la-bluetooth-searching:hover .la-bluetooth-searching__arc, .la-bluetooth-searching.la-on .la-bluetooth-searching__arc { animation: la-bluetooth-searching-arc 1s both; }
+.la-bluetooth-searching:hover .la-bluetooth-searching__rock, .la-bluetooth-searching.la-on .la-bluetooth-searching__rock { animation: la-bluetooth-searching-rock 1.2s both; }
+.la-bluetooth-searching:hover .la-bluetooth-searching__dot, .la-bluetooth-searching.la-on .la-bluetooth-searching__dot { animation: la-bluetooth-searching-dot 1.2s both; }
+.la-bluetooth-searching:hover .la-bluetooth-searching__arc, .la-bluetooth-searching.la-on .la-bluetooth-searching__arc { animation: la-bluetooth-searching-arc 1.2s both; }
+.la-bluetooth-searching:hover .la-bluetooth-searching__fx-dot, .la-bluetooth-searching.la-on .la-bluetooth-searching__fx-dot { animation: la-bluetooth-searching-fx-dot 1.2s both; }
+.la-bluetooth-searching:hover .la-bluetooth-searching__fx-arc, .la-bluetooth-searching.la-on .la-bluetooth-searching__fx-arc { animation: la-bluetooth-searching-fx-arc 1.2s both; }
 @keyframes la-bluetooth-searching-rock {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  19% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  29% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  54%, 100% { transform: none; }
-}
-@keyframes la-bluetooth-searching-lean {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  66% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  7.5% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  13.33% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
+  37.5% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  43.33% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
+  67.5% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  73.33% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
+  90%, 100% { transform: none; }
 }
 @keyframes la-bluetooth-searching-dot {
-  0%, 17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  31%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39% { transform: translateX(1.3px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  48%, 100% { transform: none; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  7.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  13.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  28.33% { opacity: 0; animation-timing-function: steps(1, end); }
+  72.5%, 100% { opacity: 1; }
 }
 @keyframes la-bluetooth-searching-arc {
-  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { transform: scale(1.18); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  34%, 37% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { transform: scale(1.16); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  52%, 100% { transform: none; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  7.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; animation-timing-function: steps(1, end); }
+  31.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  79.17%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bluetooth-searching .la-bluetooth-searching__rock, .la-bluetooth-searching .la-bluetooth-searching__lean, .la-bluetooth-searching .la-bluetooth-searching__dot, .la-bluetooth-searching .la-bluetooth-searching__arc { animation: none !important; } }
+@keyframes la-bluetooth-searching-fx-dot {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  43.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  58.33%, 100% { opacity: 0; }
+}
+@keyframes la-bluetooth-searching-fx-arc {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  50% { opacity: 1; animation-timing-function: steps(1, end); }
+  61.67%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-bluetooth-searching .la-bluetooth-searching__rock, .la-bluetooth-searching .la-bluetooth-searching__dot, .la-bluetooth-searching .la-bluetooth-searching__arc, .la-bluetooth-searching .la-bluetooth-searching__fx-dot, .la-bluetooth-searching .la-bluetooth-searching__fx-arc { animation: none !important; } }
 `
 
 export function BluetoothSearchingIcon({ size = 24, animate, className, ...props }: BluetoothSearchingIconProps) {
@@ -64,13 +69,13 @@ export function BluetoothSearchingIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bluetooth-searching__lean">
-        <g className="la-bluetooth-searching__rock">
-          <path d="m7 7 10 10-5 5V2l5 5L7 17" />
-        </g>
+      <g className="la-bluetooth-searching__rock">
+        <path d="m7 7 10 10-5 5V2l5 5L7 17" />
       </g>
       <path className="la-bluetooth-searching__arc" d="M20.83 14.83a4 4 0 0 0 0-5.66" />
       <path className="la-bluetooth-searching__dot" d="M18 12h.01" />
+      <path className="la-bluetooth-searching__fx-arc" d="M3.17 14.83a4 4 0 0 1 0-5.66" />
+      <path className="la-bluetooth-searching__fx-dot" d="M6 12h.01" />
     </svg>
   )
 }

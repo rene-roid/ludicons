@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BookAudioIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,74 @@ export interface BookAudioIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud. While it is up it shrinks a little
-// (stroke-width kept at 2), so the raised corner stays in the frame.
-// Audiobook: after the thud it starts playing, and the three level bars bounce against each other, the middle one
-// down while the sides jump up, and back, then level out.
+// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books).
+// Audiobook: it starts to play, the three level bars jumping with the voice while the progress runs along the pages
+// underneath.
 const css = `
-.la-book-audio__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-audio__mid, .la-book-audio__side-l, .la-book-audio__side-r { transform-box: fill-box; transform-origin: center; }
-.la-book-audio:hover .la-book-audio__body, .la-book-audio.la-on .la-book-audio__body { animation: la-book-audio-tip 1s both; }
-.la-book-audio:hover .la-book-audio__mid, .la-book-audio.la-on .la-book-audio__mid { animation: la-book-audio-mid 1s both; }
-.la-book-audio:hover .la-book-audio__side-l, .la-book-audio.la-on .la-book-audio__side-l { animation: la-book-audio-side 1s both; }
-.la-book-audio:hover .la-book-audio__side-r, .la-book-audio.la-on .la-book-audio__side-r { animation: la-book-audio-side 1s .04s both; }
-@keyframes la-book-audio-tip {
-  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
-  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 100% { transform: none; stroke-width: 2px; }
+.la-book-audio .la-book-audio__fx-bar1, .la-book-audio .la-book-audio__fx-bar2, .la-book-audio .la-book-audio__fx-bar3, .la-book-audio .la-book-audio__fx-bar { opacity: 0; }
+.la-book-audio:hover .la-book-audio__rest, .la-book-audio.la-on .la-book-audio__rest { animation: la-book-audio-rest 1.2s both; }
+.la-book-audio:hover .la-book-audio__fx-bar1, .la-book-audio.la-on .la-book-audio__fx-bar1 { animation: la-book-audio-bar1 1.2s both; }
+.la-book-audio:hover .la-book-audio__fx-bar2, .la-book-audio.la-on .la-book-audio__fx-bar2 { animation: la-book-audio-bar2 1.2s both; }
+.la-book-audio:hover .la-book-audio__fx-bar3, .la-book-audio.la-on .la-book-audio__fx-bar3 { animation: la-book-audio-bar3 1.2s both; }
+.la-book-audio:hover .la-book-audio__fx-bar, .la-book-audio.la-on .la-book-audio__fx-bar { animation: la-book-audio-bar 1.2s both; }
+@keyframes la-book-audio-rest {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 1; }
 }
-@keyframes la-book-audio-mid {
-  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  56% { transform: scaleY(0.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65% { transform: scaleY(1.18); animation-timing-function: ease-in-out; }
-  74% { transform: scaleY(0.6); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-book-audio-bar1 {
+  0% { opacity: 0; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: steps(1, end); }
+  1.67% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10.83% { opacity: 1; stroke-dasharray: 8 30; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.67% { opacity: 1; stroke-dasharray: 2 30; stroke-dashoffset: -5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.33% { opacity: 1; stroke-dasharray: 7 30; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45% { opacity: 1; stroke-dasharray: 1 30; stroke-dashoffset: -5.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.67% { opacity: 1; stroke-dasharray: 8 30; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.33% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; stroke-dasharray: 6 30; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 0; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; }
 }
-@keyframes la-book-audio-side {
-  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  56% { transform: scaleY(1.85); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65% { transform: scaleY(0.55); animation-timing-function: ease-in-out; }
-  74% { transform: scaleY(1.55); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-book-audio-bar2 {
+  0% { opacity: 0; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: steps(1, end); }
+  1.67% { opacity: 1; stroke-dasharray: 7 30; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10.83% { opacity: 1; stroke-dasharray: 1 30; stroke-dashoffset: -5.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.67% { opacity: 1; stroke-dasharray: 8 30; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.33% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45% { opacity: 1; stroke-dasharray: 9 30; stroke-dashoffset: -1.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.67% { opacity: 1; stroke-dasharray: 2 30; stroke-dashoffset: -5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.33% { opacity: 1; stroke-dasharray: 8 30; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95% { opacity: 1; stroke-dasharray: 7 30; stroke-dashoffset: -2.5; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 0; stroke-dasharray: 7 30; stroke-dashoffset: -2.5; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-audio .la-book-audio__body, .la-book-audio .la-book-audio__mid, .la-book-audio .la-book-audio__side-l, .la-book-audio .la-book-audio__side-r { animation: none !important; } }
+@keyframes la-book-audio-bar3 {
+  0% { opacity: 0; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: steps(1, end); }
+  1.67% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10.83% { opacity: 1; stroke-dasharray: 6 30; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.67% { opacity: 1; stroke-dasharray: 1 30; stroke-dashoffset: -5.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.33% { opacity: 1; stroke-dasharray: 8 30; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.67% { opacity: 1; stroke-dasharray: 7 30; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.33% { opacity: 1; stroke-dasharray: 1 30; stroke-dashoffset: -5.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; stroke-dasharray: 7 30; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95% { opacity: 1; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 0; stroke-dasharray: 3 30; stroke-dashoffset: -4.5; }
+}
+@keyframes la-book-audio-bar {
+  0% { opacity: 0; transform: translateX(-16px); animation-timing-function: steps(1, end); }
+  3.33% { opacity: 1; transform: translateX(-16px); animation-timing-function: linear; }
+  75%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  95% { opacity: 1; transform: translateX(16px); animation-timing-function: steps(1, end); }
+  95.42%, 100% { opacity: 0; transform: translateX(16px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-audio .la-book-audio__rest, .la-book-audio .la-book-audio__fx-bar1, .la-book-audio .la-book-audio__fx-bar2, .la-book-audio .la-book-audio__fx-bar3, .la-book-audio .la-book-audio__fx-bar { animation: none !important; } }
 `
 
 export function BookAudioIcon({ size = 24, animate, className, ...props }: BookAudioIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const pagesId = `la-book-audio-pages-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,12 +89,23 @@ export function BookAudioIcon({ size = 24, animate, className, ...props }: BookA
       {...props}
     >
       <style>{css}</style>
-      <g className="la-book-audio__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <path className="la-book-audio__side-l" d="M8 8v3" />
-        <path className="la-book-audio__mid" d="M12 6v7" />
-        <path className="la-book-audio__side-r" d="M16 8v3" />
+      <defs>
+        <clipPath id={pagesId}>
+          <path d="M20 17H6.5a2.5 2.5 0 0 0 0 5H20z" />
+        </clipPath>
+      </defs>
+      <g className="la-book-audio__rest">
+        <path d="M12 6v7" />
+        <path d="M16 8v3" />
+        <path d="M8 8v3" />
       </g>
+      <path className="la-book-audio__fx-bar1" d="M8 3.5v12" />
+      <path className="la-book-audio__fx-bar2" d="M12 3.5v12" />
+      <path className="la-book-audio__fx-bar3" d="M16 3.5v12" />
+      <g clipPath={`url(#${pagesId})`}>
+        <path className="la-book-audio__fx-bar" fill="currentColor" stroke="none" d="M4 17h16v5H4z" />
+      </g>
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
     </svg>
   )
 }

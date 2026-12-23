@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BookUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,34 +6,52 @@ export interface BookUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud. While it is up it shrinks a little
-// (stroke-width kept at 2), so the raised corner stays in the frame.
-// Uploading: after the thud the arrow is launched twice: it crouches down into the book, squashing toward its
-// tail, and shoots back up stretched, stopping short of the cover's top edge.
+// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books).
+// Uploading: the arrow crouches and shoots up out of the cover, the next one comes up from the pages behind it, and
+// with each one the pages fill up like a progress bar.
 const css = `
-.la-book-up__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-up__arrow { transform-box: view-box; transform-origin: 12px 13px; }
-.la-book-up:hover .la-book-up__body, .la-book-up.la-on .la-book-up__body { animation: la-book-up-tip 1s both; }
-.la-book-up:hover .la-book-up__arrow, .la-book-up.la-on .la-book-up__arrow { animation: la-book-up-pump 1s both; }
-@keyframes la-book-up-tip {
-  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
-  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 100% { transform: none; stroke-width: 2px; }
+.la-book-up .la-book-up__fx-arrow, .la-book-up .la-book-up__fx-bar { opacity: 0; }
+.la-book-up:hover .la-book-up__dip, .la-book-up.la-on .la-book-up__dip { animation: la-book-up-dip 1.15s both; }
+.la-book-up:hover .la-book-up__lift, .la-book-up.la-on .la-book-up__lift { animation: la-book-up-lift 1.15s both; }
+.la-book-up:hover .la-book-up__fx-arrow, .la-book-up.la-on .la-book-up__fx-arrow { animation: la-book-up-arrow 1.15s both; }
+.la-book-up:hover .la-book-up__fx-bar, .la-book-up.la-on .la-book-up__fx-bar { animation: la-book-up-bar 1.15s both; }
+@keyframes la-book-up-dip {
+  0%, 13.04% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.96% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.57%, 42.61% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46.52% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.13%, 100% { transform: none; }
 }
-@keyframes la-book-up-pump {
-  0%, 46% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  55% { transform: translateY(2px) scaleY(0.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60.5% { transform: translateY(-1.9px) scaleY(1.08); animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  68% { transform: translateY(2px) scaleY(0.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  73.5% { transform: translateY(-1.9px) scaleY(1.08); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-book-up-lift {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13.04% { transform: translateY(2px); animation-timing-function: cubic-bezier(.5, 0, .7, .5); }
+  23.48% { transform: translateY(-14px); animation-timing-function: steps(1, end); }
+  23.65%, 33.91% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42.61% { transform: translateY(2px); animation-timing-function: cubic-bezier(.5, 0, .7, .5); }
+  53.04% { transform: translateY(-14px); animation-timing-function: steps(1, end); }
+  53.22%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-up .la-book-up__body, .la-book-up .la-book-up__arrow { animation: none !important; } }
+@keyframes la-book-up-arrow {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.87% { opacity: 1; animation-timing-function: steps(1, end); }
+  60.87%, 100% { opacity: 0; }
+}
+@keyframes la-book-up-bar {
+  0% { opacity: 0; transform: translateX(-16px); animation-timing-function: steps(1, end); }
+  18.7% { opacity: 1; transform: translateX(-16px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 48.26% { opacity: 1; transform: translateX(-8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.57%, 78.26% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  92.17% { opacity: 1; transform: translateX(16px); animation-timing-function: steps(1, end); }
+  92.61%, 100% { opacity: 0; transform: translateX(16px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-up .la-book-up__dip, .la-book-up .la-book-up__lift, .la-book-up .la-book-up__fx-arrow, .la-book-up .la-book-up__fx-bar { animation: none !important; } }
 `
 
 export function BookUpIcon({ size = 24, animate, className, ...props }: BookUpIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const pageId = `la-book-up-page-${uid}`
+  const pagesId = `la-book-up-pages-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -49,12 +67,26 @@ export function BookUpIcon({ size = 24, animate, className, ...props }: BookUpIc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-book-up__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <g className="la-book-up__arrow">
-        <path d="M12 13V7" />
-        <path d="m9 10 3-3 3 3" />
+      <defs>
+        <clipPath id={pageId}>
+          <path d="M4.5 2.5h15V17h-15z" />
+        </clipPath>
+        <clipPath id={pagesId}>
+          <path d="M20 17H6.5a2.5 2.5 0 0 0 0 5H20z" />
+        </clipPath>
+      </defs>
+      <g className="la-book-up__dip">
+        <g clipPath={`url(#${pageId})`}>
+          <g className="la-book-up__lift">
+            <path d="M12 13V7" />
+            <path d="m9 10 3-3 3 3" />
+            <path className="la-book-up__fx-arrow" d="M12 27v-6M9 24l3-3 3 3" />
+          </g>
         </g>
+        <g clipPath={`url(#${pagesId})`}>
+        <path className="la-book-up__fx-bar" fill="currentColor" stroke="none" d="M4 17h16v5H4z" />
+      </g>
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
       </g>
     </svg>
   )

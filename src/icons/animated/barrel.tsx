@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BarrelIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,32 +7,51 @@ export interface BarrelIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Heavy barrel: it is heaved up onto its right rim, slowly, and teeters there; then it is let go, crashes
-// back down past upright onto its other rim and lands flat with a thud that squashes it, and the loose hoops jump.
+// Somebody is hiding in the barrel: a slot slides open between the hoops, dark inside, and two eyes look out; they
+// glance one way, then the other, blink, and the slot is pulled shut.
 const css = `
-.la-barrel__barrel { transform-box: view-box; transform-origin: 12px 22px; }
-.la-barrel__hoop-t, .la-barrel__hoop-b { transform-box: fill-box; transform-origin: center; }
-.la-barrel:hover .la-barrel__barrel, .la-barrel.la-on .la-barrel__barrel { animation: la-barrel-heave 1.15s both; }
-.la-barrel:hover .la-barrel__hoop-t, .la-barrel.la-on .la-barrel__hoop-t { animation: la-barrel-hoop 1.15s both; }
-.la-barrel:hover .la-barrel__hoop-b, .la-barrel.la-on .la-barrel__hoop-b { animation: la-barrel-hoop 1.15s .04s both; }
-@keyframes la-barrel-heave {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  26% { transform: translate(0.11px, -1.04px) rotate(12deg); animation-timing-function: ease-in-out; }
-  33% { transform: translate(0.14px, -1.17px) rotate(13.5deg); animation-timing-function: ease-in-out; }
-  39% { transform: translate(0.10px, -1.00px) rotate(11.5deg); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
-  48% { transform: translate(-0.01px, -0.35px) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52% { transform: scale(1.05, .9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 100% { transform: none; }
+.la-barrel .la-barrel__fx-dark, .la-barrel .la-barrel__fx-eyes, .la-barrel .la-barrel__fx-look { opacity: 0; }
+.la-barrel .la-barrel__fx-dark { transform-box: view-box; transform-origin: 12px 12px; }
+.la-barrel .la-barrel__fx-eyes { transform-box: view-box; transform-origin: 12px 12px; }
+.la-barrel:hover .la-barrel__fx-dark, .la-barrel.la-on .la-barrel__fx-dark { animation: la-barrel-fx-dark 1250ms both; }
+.la-barrel:hover .la-barrel__fx-eyes, .la-barrel.la-on .la-barrel__fx-eyes { animation: la-barrel-fx-eyes 1250ms both; }
+.la-barrel:hover .la-barrel__fx-look, .la-barrel.la-on .la-barrel__fx-look { animation: la-barrel-fx-look 1250ms both; }
+@keyframes la-barrel-fx-dark {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  3.2% { opacity: 1; transform: scale(1, 0.12); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  77.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  88% { opacity: 1; transform: scale(1, 0.12); animation-timing-function: steps(1, end); }
+  88.08% { opacity: 0; transform: scale(1, 0.12); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(1, 0.12); }
 }
-@keyframes la-barrel-hoop {
-  0%, 51% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { transform: translateY(1.3px) rotate(-6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76%, 100% { transform: none; }
+@keyframes la-barrel-fx-eyes {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  13.6% { opacity: 1; transform: scale(1, 0.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  60.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64.8% { opacity: 1; transform: scale(1, 0.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70.4% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  74.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  79.2% { opacity: 1; transform: scale(1, 0.1); animation-timing-function: steps(1, end); }
+  79.28% { opacity: 0; transform: scale(1, 0.1); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(1, 0.1); }
 }
-@media (prefers-reduced-motion: reduce) { .la-barrel .la-barrel__barrel, .la-barrel .la-barrel__hoop-t, .la-barrel .la-barrel__hoop-b { animation: none !important; } }
+@keyframes la-barrel-fx-look {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  13.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  24% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.2% { opacity: 1; transform: translate(-1px, 0); animation-timing-function: steps(1, end); }
+  41.6% { opacity: 1; transform: translate(-1px, 0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  51.2% { opacity: 1; transform: translate(1px, 0); animation-timing-function: steps(1, end); }
+  79.28% { opacity: 0; transform: translate(1px, 0); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(1px, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-barrel .la-barrel__fx-dark, .la-barrel .la-barrel__fx-eyes, .la-barrel .la-barrel__fx-look { animation: none !important; } }
 `
 
 export function BarrelIcon({ size = 24, animate, className, ...props }: BarrelIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -47,13 +67,29 @@ export function BarrelIcon({ size = 24, animate, className, ...props }: BarrelIc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-barrel__barrel">
+      <defs>
+        <clipPath id={`la-barrel-wood-${id}`}><path d="M6.23 3.06a19 19 0 0 0 0 17.88A2 2 0 0 0 8 22h8a2 2 0 0 0 1.77-1.06 19 19 0 0 0 0-17.88A2 2 0 0 0 16 2H8a2 2 0 0 0-1.77 1.06" /></clipPath>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-barrel-slot-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><rect className="la-barrel__fx-dark" fill="#000" stroke="none" x="3" y="7" width="18" height="10" /></mask>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-barrel-eyes-${id}`}>
+          <rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" />
+          <g className="la-barrel__fx-eyes" stroke="none">
+            <ellipse cx="8.8" cy="12" rx="2.2" ry="2.7" fill="#000" />
+            <ellipse cx="15.2" cy="12" rx="2.2" ry="2.7" fill="#000" />
+            <g className="la-barrel__fx-look">
+              <circle cx="8.8" cy="12.2" r="1.1" fill="#fff" />
+              <circle cx="15.2" cy="12.2" r="1.1" fill="#fff" />
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#la-barrel-slot-${id})`}>
         <path d="M10.5 2a34.5 34.5 0 0 0 0 20" />
         <path d="M13.5 2a34.5 34.5 0 0 1 0 20" />
-        <path className="la-barrel__hoop-b" d="M4.67 17h14.67" />
-        <path className="la-barrel__hoop-t" d="M4.67 7h14.67" />
-        <path d="M6.23 3.06a19 19 0 0 0 0 17.88A2 2 0 0 0 8 22h8a2 2 0 0 0 1.77-1.06 19 19 0 0 0 0-17.88A2 2 0 0 0 16 2H8a2 2 0 0 0-1.77 1.06" />
       </g>
+      <g clipPath={`url(#la-barrel-wood-${id})`}><g mask={`url(#la-barrel-eyes-${id})`}><rect className="la-barrel__fx-dark" fill="currentColor" stroke="none" x="3" y="7" width="18" height="10" /></g></g>
+      <path d="M4.67 17h14.67" />
+      <path d="M4.67 7h14.67" />
+      <path d="M6.23 3.06a19 19 0 0 0 0 17.88A2 2 0 0 0 8 22h8a2 2 0 0 0 1.77-1.06 19 19 0 0 0 0-17.88A2 2 0 0 0 16 2H8a2 2 0 0 0-1.77 1.06" />
     </svg>
   )
 }

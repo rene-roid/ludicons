@@ -6,40 +6,91 @@ export interface BinaryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Bits shuffled like a dial: the four digits wind back, then orbit the centre half a turn together, each staying upright
-// and ducking small as it travels, and glide into place. A half turn maps every digit onto its twin (the two 0s
-// and the two 1s are translations of each other), so a steps(1,end) jump at the end of the turn hands back to the rest image.
+// Decoded: the bits flip between 0 and 1 one after another, and all at once they make sense: Hi. Then they scatter
+// back into zeros and ones.
 const css = `
-.la-binary__dial { transform-box: view-box; transform-origin: 12px 12px; }
-.la-binary__digit { transform-box: view-box; }
-.la-binary__digit--a { transform-origin: 8px 7px; }
-.la-binary__digit--b { transform-origin: 16px 7px; }
-.la-binary__digit--c { transform-origin: 8px 17px; }
-.la-binary__digit--d { transform-origin: 16px 17px; }
-.la-binary__bit { transform-box: fill-box; transform-origin: center; }
-.la-binary:hover .la-binary__dial, .la-binary.la-on .la-binary__dial { animation: la-binary-orbit 1.05s both; }
-.la-binary:hover .la-binary__digit, .la-binary.la-on .la-binary__digit { animation: la-binary-upright 1.05s both; }
-.la-binary:hover .la-binary__bit, .la-binary.la-on .la-binary__bit { animation: la-binary-duck 1.05s both; }
-@keyframes la-binary-orbit {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  17%  { transform: rotate(24deg); animation-timing-function: cubic-bezier(.55, 0, .2, 1); }
-  55%  { transform: rotate(-180deg); animation-timing-function: steps(1, end); }
-  55.1%, 100% { transform: none; }
+.la-binary .la-binary__fx-a, .la-binary .la-binary__fx-b, .la-binary .la-binary__fx-c, .la-binary .la-binary__fx-d, .la-binary .la-binary__fx-hi { opacity: 0; }
+.la-binary .la-binary__fx-hi { transform-box: view-box; transform-origin: 12px 12px; }
+.la-binary:hover .la-binary__a, .la-binary.la-on .la-binary__a { animation: la-binary-a 1.2s both; }
+.la-binary:hover .la-binary__fx-a, .la-binary.la-on .la-binary__fx-a { animation: la-binary-fx-a 1.2s both; }
+.la-binary:hover .la-binary__b, .la-binary.la-on .la-binary__b { animation: la-binary-b 1.2s both; }
+.la-binary:hover .la-binary__fx-b, .la-binary.la-on .la-binary__fx-b { animation: la-binary-fx-b 1.2s both; }
+.la-binary:hover .la-binary__c, .la-binary.la-on .la-binary__c { animation: la-binary-c 1.2s both; }
+.la-binary:hover .la-binary__fx-c, .la-binary.la-on .la-binary__fx-c { animation: la-binary-fx-c 1.2s both; }
+.la-binary:hover .la-binary__d, .la-binary.la-on .la-binary__d { animation: la-binary-d 1.2s both; }
+.la-binary:hover .la-binary__fx-d, .la-binary.la-on .la-binary__fx-d { animation: la-binary-fx-d 1.2s both; }
+.la-binary:hover .la-binary__fx-hi, .la-binary.la-on .la-binary__fx-hi { animation: la-binary-hi 1.2s both; }
+@keyframes la-binary-a {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  5% { opacity: 0; animation-timing-function: steps(1, end); }
+  16.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  25.83% { opacity: 0; animation-timing-function: steps(1, end); }
+  72.5%, 100% { opacity: 1; }
 }
-/* the exact negation of the orbit, same stops and easings, so every digit stays upright */
-@keyframes la-binary-upright {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  17%  { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.55, 0, .2, 1); }
-  55%  { transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  55.1%, 100% { transform: none; }
+@keyframes la-binary-fx-a {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; animation-timing-function: steps(1, end); }
+  16.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  25.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  72.5%, 100% { opacity: 0; }
 }
-/* each digit ducks small while it travels (so neighbours never touch), and is back to size as it lands */
-@keyframes la-binary-duck {
-  0%, 15% { transform: none; animation-timing-function: ease-in-out; }
-  30%  { transform: scale(.78); animation-timing-function: ease-in-out; }
-  55%, 100% { transform: none; }
+@keyframes la-binary-b {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  7.92% { opacity: 0; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; animation-timing-function: steps(1, end); }
+  27.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  76.67%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-binary .la-binary__dial, .la-binary .la-binary__digit, .la-binary .la-binary__bit { animation: none !important; } }
+@keyframes la-binary-fx-b {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  7.92% { opacity: 1; animation-timing-function: steps(1, end); }
+  20% { opacity: 0; animation-timing-function: steps(1, end); }
+  27.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  76.67%, 100% { opacity: 0; }
+}
+@keyframes la-binary-c {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  10.83% { opacity: 0; animation-timing-function: steps(1, end); }
+  22.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  29.17% { opacity: 0; animation-timing-function: steps(1, end); }
+  80.83%, 100% { opacity: 1; }
+}
+@keyframes la-binary-fx-c {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  10.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  22.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  29.17% { opacity: 1; animation-timing-function: steps(1, end); }
+  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  80.83%, 100% { opacity: 0; }
+}
+@keyframes la-binary-d {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  13.75% { opacity: 0; animation-timing-function: steps(1, end); }
+  25% { opacity: 1; animation-timing-function: steps(1, end); }
+  30.83% { opacity: 0; animation-timing-function: steps(1, end); }
+  85%, 100% { opacity: 1; }
+}
+@keyframes la-binary-fx-d {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  13.75% { opacity: 1; animation-timing-function: steps(1, end); }
+  25% { opacity: 0; animation-timing-function: steps(1, end); }
+  30.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  85%, 100% { opacity: 0; }
+}
+@keyframes la-binary-hi {
+  0% { opacity: 0; transform: scale(.7); animation-timing-function: steps(1, end); }
+  32.5% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  70.83%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-binary .la-binary__a, .la-binary .la-binary__fx-a, .la-binary .la-binary__b, .la-binary .la-binary__fx-b, .la-binary .la-binary__c, .la-binary .la-binary__fx-c, .la-binary .la-binary__d, .la-binary .la-binary__fx-d, .la-binary .la-binary__fx-hi { animation: none !important; } }
 `
 
 export function BinaryIcon({ size = 24, animate, className, ...props }: BinaryIconProps) {
@@ -58,30 +109,21 @@ export function BinaryIcon({ size = 24, animate, className, ...props }: BinaryIc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-binary__dial">
-        <g className="la-binary__digit la-binary__digit--a">
-          <g className="la-binary__bit">
-            <rect x="6" y="4" width="4" height="6" rx="2" />
-          </g>
-        </g>
-        <g className="la-binary__digit la-binary__digit--b">
-          <g className="la-binary__bit">
-            <path d="M14 10h4" />
-            <path d="M14 4h2v6" />
-          </g>
-        </g>
-        <g className="la-binary__digit la-binary__digit--c">
-          <g className="la-binary__bit">
-            <path d="M6 20h4" />
-            <path d="M6 14h2v6" />
-          </g>
-        </g>
-        <g className="la-binary__digit la-binary__digit--d">
-          <g className="la-binary__bit">
-            <rect x="14" y="14" width="4" height="6" rx="2" />
-          </g>
-        </g>
+      <rect className="la-binary__d" x="14" y="14" width="4" height="6" rx="2" />
+      <rect className="la-binary__a" x="6" y="4" width="4" height="6" rx="2" />
+      <g className="la-binary__c">
+        <path d="M6 20h4" />
+        <path d="M6 14h2v6" />
       </g>
+      <g className="la-binary__b">
+        <path d="M14 10h4" />
+        <path d="M14 4h2v6" />
+      </g>
+      <path className="la-binary__fx-a" d="M6 10h4M6 4h2v6" />
+      <rect className="la-binary__fx-b" x="14" y="4" width="4" height="6" rx="2" />
+      <rect className="la-binary__fx-c" x="6" y="14" width="4" height="6" rx="2" />
+      <path className="la-binary__fx-d" d="M14 20h4M14 14h2v6" />
+      <path className="la-binary__fx-hi" strokeWidth="3" d="M5 5v14M12.5 5v14M5 12h7.5M18.5 11v8M18.5 5.5v.01" />
     </svg>
   )
 }

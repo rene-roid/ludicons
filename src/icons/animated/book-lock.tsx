@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BookLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,46 @@ export interface BookLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud. While it is up it shrinks a little
-// (stroke-width kept at 2), so the raised corner stays in the frame.
-// Locked: the padlock hangs on as the book is lifted, and the thud sets it swinging and clanking, the shackle
-// jerking taut, until it hangs still.
+// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). A
+// secret diary: the shackle springs open and a heart sneaks up from behind the book, but the lock snaps shut, turns
+// solid and pulls it back in.
 const css = `
-.la-book-lock__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-lock__padlock { transform-box: view-box; transform-origin: 16px 4px; }
-.la-book-lock__shackle { transform-box: fill-box; transform-origin: center; }
-.la-book-lock:hover .la-book-lock__body, .la-book-lock.la-on .la-book-lock__body { animation: la-book-lock-tip 1s both; }
-.la-book-lock:hover .la-book-lock__padlock, .la-book-lock.la-on .la-book-lock__padlock { animation: la-book-lock-swing 1s both; }
-.la-book-lock:hover .la-book-lock__shackle, .la-book-lock.la-on .la-book-lock__shackle { animation: la-book-lock-taut 1s both; }
-@keyframes la-book-lock-tip {
-  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
-  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 100% { transform: none; stroke-width: 2px; }
+.la-book-lock { overflow: visible; }
+.la-book-lock .la-book-lock__fx-heart { opacity: 0; }
+.la-book-lock .la-book-lock__shackle { transform-box: view-box; transform-origin: 14px 6px; }
+.la-book-lock:hover .la-book-lock__dip, .la-book-lock.la-on .la-book-lock__dip { animation: la-book-lock-dip 1.15s both; }
+.la-book-lock:hover .la-book-lock__shackle, .la-book-lock.la-on .la-book-lock__shackle { animation: la-book-lock-shackle 1.15s both; }
+.la-book-lock:hover .la-book-lock__body, .la-book-lock.la-on .la-book-lock__body { animation: la-book-lock-body 1.15s both; }
+.la-book-lock:hover .la-book-lock__fx-heart, .la-book-lock.la-on .la-book-lock__fx-heart { animation: la-book-lock-heart 1.15s both; }
+@keyframes la-book-lock-dip {
+  0%, 52.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56.09% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.7%, 100% { transform: none; }
 }
-@keyframes la-book-lock-swing {
-  0%, 4% { transform: none; animation-timing-function: ease-in-out; }
-  30%, 45% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  53% { transform: rotate(20deg); animation-timing-function: ease-in-out; }
-  62% { transform: rotate(-14deg); animation-timing-function: ease-in-out; }
-  71% { transform: rotate(8deg); animation-timing-function: ease-in-out; }
-  79% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-book-lock-shackle {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  12.17%, 46.96% { transform: translateY(-.6px) rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.04%, 100% { transform: none; }
 }
-@keyframes la-book-lock-taut {
-  0%, 45% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  60%, 100% { transform: none; }
+@keyframes la-book-lock-body {
+  0% { fill: transparent; animation-timing-function: steps(1, end); }
+  53.04% { fill: currentColor; animation-timing-function: steps(1, end); }
+  78.26%, 100% { fill: transparent; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-lock .la-book-lock__body, .la-book-lock .la-book-lock__padlock, .la-book-lock .la-book-lock__shackle { animation: none !important; } }
+@keyframes la-book-lock-heart {
+  0% { opacity: 0; transform: translateY(9px); animation-timing-function: steps(1, end); }
+  10.43% { opacity: 1; transform: translateY(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.78%, 46.09% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.04% { opacity: 1; transform: translateY(9px); animation-timing-function: steps(1, end); }
+  53.48%, 100% { opacity: 0; transform: translateY(9px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-lock .la-book-lock__dip, .la-book-lock .la-book-lock__shackle, .la-book-lock .la-book-lock__body, .la-book-lock .la-book-lock__fx-heart { animation: none !important; } }
 `
 
 export function BookLockIcon({ size = 24, animate, className, ...props }: BookLockIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const aboveId = `la-book-lock-above-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,13 +61,19 @@ export function BookLockIcon({ size = 24, animate, className, ...props }: BookLo
       {...props}
     >
       <style>{css}</style>
-      <g className="la-book-lock__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H10" />
-        <path d="M20 15v6a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <g className="la-book-lock__padlock">
-        <path className="la-book-lock__shackle" d="M18 6V4a2 2 0 1 0-4 0v2" />
-        <rect x="12" y="6" width="8" height="5" rx="1" />
+      <defs>
+        <clipPath id={aboveId}>
+          <path d="M-4-14h32V1H-4z" />
+        </clipPath>
+      </defs>
+      <g className="la-book-lock__dip">
+        <g clipPath={`url(#${aboveId})`}>
+          <path className="la-book-lock__fx-heart" fill="currentColor" strokeWidth="1.6" d="M7.5-.8 4.6-3.8a1.9 1.9 0 0 1 2.9-2.5 1.9 1.9 0 0 1 2.9 2.5z" />
         </g>
+        <path className="la-book-lock__shackle" d="M18 6V4a2 2 0 1 0-4 0v2" />
+        <path d="M20 15v6a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H10" />
+        <rect className="la-book-lock__body" width="8" height="5" x="12" y="6" rx="1" />
       </g>
     </svg>
   )

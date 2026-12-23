@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BookImageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,43 @@ export interface BookImageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud. While it is up it shrinks a little
-// (stroke-width kept at 2), so the raised corner stays in the frame.
-// A pop-up picture: the thud presses the picture flat, and then the hill springs back up and the sun
-// pops out again.
+// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). A day
+// in the picture: the sun sets behind the hill, the moon comes up and goes down again, and the sun rises, shining.
 const css = `
-.la-book-image__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-image__hill { transform-box: view-box; transform-origin: 12px 17px; }
-.la-book-image__sun { transform-box: fill-box; transform-origin: center; }
-.la-book-image:hover .la-book-image__body, .la-book-image.la-on .la-book-image__body { animation: la-book-image-tip 1s both; }
-.la-book-image:hover .la-book-image__hill, .la-book-image.la-on .la-book-image__hill { animation: la-book-image-pop 1s both; }
-.la-book-image:hover .la-book-image__sun, .la-book-image.la-on .la-book-image__sun { animation: la-book-image-sun 1s both; }
-@keyframes la-book-image-tip {
-  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
-  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 100% { transform: none; stroke-width: 2px; }
-}
-@keyframes la-book-image-pop {
-  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48% { transform: scaleY(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64%, 100% { transform: none; }
+.la-book-image .la-book-image__fx-shine, .la-book-image .la-book-image__fx-moon { opacity: 0; }
+.la-book-image:hover .la-book-image__dip, .la-book-image.la-on .la-book-image__dip { animation: la-book-image-dip 1.25s both; }
+.la-book-image:hover .la-book-image__sun, .la-book-image.la-on .la-book-image__sun { animation: la-book-image-sun 1.25s both; }
+.la-book-image:hover .la-book-image__fx-moon, .la-book-image.la-on .la-book-image__fx-moon { animation: la-book-image-moon 1.25s both; }
+.la-book-image:hover .la-book-image__fx-shine, .la-book-image.la-on .la-book-image__fx-shine { animation: la-book-image-shine 1.25s both; }
+@keyframes la-book-image-dip {
+  0%, 80% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  83.6% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.2%, 100% { transform: none; }
 }
 @keyframes la-book-image-sun {
-  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48%, 54% { transform: translateY(1px) scale(.65); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68% { transform: translateY(-.3px) scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  86%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16.8%, 63.2% { transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  80%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-image .la-book-image__body, .la-book-image .la-book-image__hill, .la-book-image .la-book-image__sun { animation: none !important; } }
+@keyframes la-book-image-moon {
+  0% { opacity: 0; transform: translateY(12px); animation-timing-function: steps(1, end); }
+  18.4% { opacity: 1; transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34.4%, 48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61.6% { opacity: 1; transform: translateY(12px); animation-timing-function: steps(1, end); }
+  62%, 100% { opacity: 0; transform: translateY(12px); }
+}
+@keyframes la-book-image-shine {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  64% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.6%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-image .la-book-image__dip, .la-book-image .la-book-image__sun, .la-book-image .la-book-image__fx-moon, .la-book-image .la-book-image__fx-shine { animation: none !important; } }
 `
 
 export function BookImageIcon({ size = 24, animate, className, ...props }: BookImageIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const skyId = `la-book-image-sky-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,10 +58,21 @@ export function BookImageIcon({ size = 24, animate, className, ...props }: BookI
       {...props}
     >
       <style>{css}</style>
-      <g className="la-book-image__body">
+      <defs>
+        <clipPath id={skyId}>
+          <path d="M5 3h14v8.3l-.4-.4a3 3 0 0 0-4.2 0L8.8 16.5H5z" />
+        </clipPath>
+      </defs>
+      <g className="la-book-image__dip">
+        <path d="m20 13.7-2.1-2.1a2 2 0 0 0-2.8 0L9.7 17" />
+        <g clipPath={`url(#${skyId})`}>
+          <g className="la-book-image__sun">
+            <circle cx="10" cy="8" r="2" />
+            <circle className="la-book-image__fx-shine" cx="10" cy="8" r="2.6" fill="currentColor" />
+          </g>
+          <path className="la-book-image__fx-moon" fill="currentColor" stroke="none" d="M11.4 4.1a4.3 4.3 0 1 0 3.7 6.3 3.9 3.9 0 0 1-3.7-6.3z" />
+        </g>
         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <path className="la-book-image__hill" d="m20 13.7-2.1-2.1a2 2 0 0 0-2.8 0L9.7 17" />
-        <circle className="la-book-image__sun" cx="10" cy="8" r="2" />
       </g>
     </svg>
   )

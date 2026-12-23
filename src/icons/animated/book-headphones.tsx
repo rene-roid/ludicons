@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BookHeadphonesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,80 @@ export interface BookHeadphonesIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud. While it is up it shrinks a little
-// (stroke-width kept at 2), so the raised corner stays in the frame.
-// Listening: after the thud the music starts and the headphones nod to the beat, tipping one way and the other
-// with a dip on each beat while the ear cups thump.
+// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). An
+// audiobook with music: the left cup thumps and a note pops up from behind the book, the right cup thumps and
+// another one follows, and both hop on the last beat.
 const css = `
-.la-book-headphones__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-headphones__phones { transform-box: view-box; transform-origin: 12px 12px; }
-.la-book-headphones__cup { transform-box: fill-box; transform-origin: center; }
-.la-book-headphones:hover .la-book-headphones__body, .la-book-headphones.la-on .la-book-headphones__body { animation: la-book-headphones-tip 1s both; }
-.la-book-headphones:hover .la-book-headphones__phones, .la-book-headphones.la-on .la-book-headphones__phones { animation: la-book-headphones-bob 1s both; }
-.la-book-headphones:hover .la-book-headphones__cup, .la-book-headphones.la-on .la-book-headphones__cup { animation: la-book-headphones-thump 1s both; }
-@keyframes la-book-headphones-tip {
-  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
-  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 100% { transform: none; stroke-width: 2px; }
+.la-book-headphones { overflow: visible; }
+.la-book-headphones .la-book-headphones__fx-hop, .la-book-headphones .la-book-headphones__fx-note-l, .la-book-headphones .la-book-headphones__fx-note-r, .la-book-headphones .la-book-headphones__fx-cup-l, .la-book-headphones .la-book-headphones__fx-cup-r { opacity: 0; }
+.la-book-headphones .la-book-headphones__fx-cup-l { transform-box: fill-box; transform-origin: center; }
+.la-book-headphones .la-book-headphones__fx-cup-r { transform-box: fill-box; transform-origin: center; }
+.la-book-headphones .la-book-headphones__fx-note-l { transform-box: view-box; transform-origin: 0px 0px; }
+.la-book-headphones .la-book-headphones__fx-note-r { transform-box: view-box; transform-origin: 0px 0px; }
+.la-book-headphones:hover .la-book-headphones__dip, .la-book-headphones.la-on .la-book-headphones__dip { animation: la-book-headphones-dip 1.2s both; }
+.la-book-headphones:hover .la-book-headphones__fx-cup-l, .la-book-headphones.la-on .la-book-headphones__fx-cup-l { animation: la-book-headphones-cup-l 1.2s both; }
+.la-book-headphones:hover .la-book-headphones__fx-cup-r, .la-book-headphones.la-on .la-book-headphones__fx-cup-r { animation: la-book-headphones-cup-r 1.2s both; }
+.la-book-headphones:hover .la-book-headphones__fx-note-l, .la-book-headphones.la-on .la-book-headphones__fx-note-l { animation: la-book-headphones-note-l 1.2s both; }
+.la-book-headphones:hover .la-book-headphones__fx-note-r, .la-book-headphones.la-on .la-book-headphones__fx-note-r { animation: la-book-headphones-note-r 1.2s both; }
+.la-book-headphones:hover .la-book-headphones__fx-hop, .la-book-headphones.la-on .la-book-headphones__fx-hop { animation: la-book-headphones-hop 1.2s both; }
+@keyframes la-book-headphones-dip {
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  8.75% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 28.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32.08% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.17%, 53.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57.08% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  69.17%, 100% { transform: none; }
 }
-@keyframes la-book-headphones-bob {
-  0%, 47% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  58% { transform: translateY(.8px) rotate(-16deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  68% { transform: translateY(-.4px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  78% { transform: translateY(.8px) rotate(14deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94%, 100% { transform: none; }
+@keyframes la-book-headphones-cup-l {
+  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.33% { opacity: 1; transform: scale(.6); animation-timing-function: steps(1, end); }
+  23.5% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
+  53.33% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  71.67% { opacity: 1; transform: scale(.6); animation-timing-function: steps(1, end); }
+  71.83%, 100% { opacity: 0; transform: scale(.6); }
 }
-@keyframes la-book-headphones-thump {
-  0%, 53% { transform: none; animation-timing-function: ease-in; }
-  58% { transform: scale(1.2); animation-timing-function: ease-out; }
-  68% { transform: none; animation-timing-function: ease-in; }
-  78% { transform: scale(1.18); animation-timing-function: ease-out; }
-  88%, 100% { transform: none; }
+@keyframes la-book-headphones-cup-r {
+  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
+  28.33% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.67% { opacity: 1; transform: scale(.6); animation-timing-function: steps(1, end); }
+  46.83% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
+  53.33% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  71.67% { opacity: 1; transform: scale(.6); animation-timing-function: steps(1, end); }
+  71.83%, 100% { opacity: 0; transform: scale(.6); }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-headphones .la-book-headphones__body, .la-book-headphones .la-book-headphones__phones, .la-book-headphones .la-book-headphones__cup { animation: none !important; } }
+@keyframes la-book-headphones-note-l {
+  0% { opacity: 0; transform: translate(7.6px, 8px); animation-timing-function: steps(1, end); }
+  5.83% { opacity: 1; transform: translate(7.6px, 8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.17%, 80% { opacity: 1; transform: translate(7.6px, -1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  89.17% { opacity: 1; transform: translate(7.6px, 8px); animation-timing-function: steps(1, end); }
+  89.33%, 100% { opacity: 0; transform: translate(7.6px, 8px); }
+}
+@keyframes la-book-headphones-note-r {
+  0% { opacity: 0; transform: translate(16.6px, 8px); animation-timing-function: steps(1, end); }
+  29.17% { opacity: 1; transform: translate(16.6px, 8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42.5%, 80% { opacity: 1; transform: translate(16.6px, -1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  89.17% { opacity: 1; transform: translate(16.6px, 8px); animation-timing-function: steps(1, end); }
+  89.33%, 100% { opacity: 0; transform: translate(16.6px, 8px); }
+}
+@keyframes la-book-headphones-hop {
+  0%, 53.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.17% { opacity: 1; transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  71.67%, 99.92% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-headphones .la-book-headphones__dip, .la-book-headphones .la-book-headphones__fx-cup-l, .la-book-headphones .la-book-headphones__fx-cup-r, .la-book-headphones .la-book-headphones__fx-note-l, .la-book-headphones .la-book-headphones__fx-note-r, .la-book-headphones .la-book-headphones__fx-hop { animation: none !important; } }
 `
 
 export function BookHeadphonesIcon({ size = 24, animate, className, ...props }: BookHeadphonesIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const aboveId = `la-book-headphones-above-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,13 +95,24 @@ export function BookHeadphonesIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <g className="la-book-headphones__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <g className="la-book-headphones__phones">
-        <path d="M8 12v-2a4 4 0 0 1 8 0v2" />
-        <circle className="la-book-headphones__cup" cx="15" cy="12" r="1" />
-        <circle className="la-book-headphones__cup" cx="9" cy="12" r="1" />
+      <defs>
+        <clipPath id={aboveId}>
+          <path d="M-4-14h32V1H-4z" />
+        </clipPath>
+      </defs>
+      <g className="la-book-headphones__dip">
+        <g clipPath={`url(#${aboveId})`}>
+          <g className="la-book-headphones__fx-hop">
+            <path className="la-book-headphones__fx-note-l" d="M-2.4 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0M-.4 0V-5.6c.2 1.7 2.9 1.7 2.9 4" />
+            <path className="la-book-headphones__fx-note-r" d="M-3.2 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0M1.2-.8a1 1 0 1 0 2 0a1 1 0 1 0-2 0M-1.2 0V-5l4.4-.8v5" />
+          </g>
         </g>
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+        <path d="M8 12v-2a4 4 0 0 1 8 0v2" />
+        <circle cx="15" cy="12" r="1" />
+        <circle cx="9" cy="12" r="1" />
+        <circle className="la-book-headphones__fx-cup-l" cx="8.7" cy="12.2" r="2.8" fill="currentColor" stroke="none" />
+        <circle className="la-book-headphones__fx-cup-r" cx="15.3" cy="12.2" r="2.8" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

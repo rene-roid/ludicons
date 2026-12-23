@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BookPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,30 +6,55 @@ export interface BookPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Thumped down (shared by the closed books): the book is tipped up onto its bottom-right corner, hangs there a
-// moment, and drops flat with a thud. While it is up it shrinks a little
-// (stroke-width kept at 2), so the raised corner stays in the frame.
-// A book added: the plus spins away while the book is lifted, and spins back in after the thud.
+// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). One
+// more for the shelf: the plus is pushed down into the pages and comes back up as books, one, two, three, standing
+// in a row, before it takes its place again.
 const css = `
-.la-book-plus__body { transform-box: view-box; transform-origin: 12px 22px; }
-.la-book-plus__plus { transform-box: fill-box; transform-origin: center; }
-.la-book-plus:hover .la-book-plus__body, .la-book-plus.la-on .la-book-plus__body { animation: la-book-plus-tip 1s both; }
-.la-book-plus:hover .la-book-plus__plus, .la-book-plus.la-on .la-book-plus__plus { animation: la-book-plus-spin 1s both; }
-@keyframes la-book-plus-tip {
-  0%, 0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  30% { transform: translateX(7.36px) rotate(10deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: ease-in-out; }
-  37% { transform: translateX(7.36px) rotate(10.8deg) translateX(-7.36px) scale(0.92); stroke-width: 2.17px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 100% { transform: none; stroke-width: 2px; }
+.la-book-plus .la-book-plus__fx-book-1, .la-book-plus .la-book-plus__fx-book-2, .la-book-plus .la-book-plus__fx-book-3 { opacity: 0; }
+.la-book-plus:hover .la-book-plus__dip, .la-book-plus.la-on .la-book-plus__dip { animation: la-book-plus-dip 1.2s both; }
+.la-book-plus:hover .la-book-plus__sign, .la-book-plus.la-on .la-book-plus__sign { animation: la-book-plus-sign 1.2s both; }
+.la-book-plus:hover .la-book-plus__fx-book-1, .la-book-plus.la-on .la-book-plus__fx-book-1 { animation: la-book-plus-book-1 1.2s both; }
+.la-book-plus:hover .la-book-plus__fx-book-2, .la-book-plus.la-on .la-book-plus__fx-book-2 { animation: la-book-plus-book-2 1.2s both; }
+.la-book-plus:hover .la-book-plus__fx-book-3, .la-book-plus.la-on .la-book-plus__fx-book-3 { animation: la-book-plus-book-3 1.2s both; }
+@keyframes la-book-plus-dip {
+  0%, 15% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.75% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30.83%, 100% { transform: none; }
 }
-@keyframes la-book-plus-spin {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  30%, 47% { transform: rotate(-90deg) scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%, 100% { transform: none; }
+@keyframes la-book-plus-sign {
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  5.83% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  15.83%, 80% { transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  95.83%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-plus .la-book-plus__body, .la-book-plus .la-book-plus__plus { animation: none !important; } }
+@keyframes la-book-plus-book-1 {
+  0% { opacity: 0; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  20% { opacity: 1; transform: translateY(12.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  29.17%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  79.17% { opacity: 1; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  79.33%, 100% { opacity: 0; transform: translateY(12.5px); }
+}
+@keyframes la-book-plus-book-2 {
+  0% { opacity: 0; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  31.67% { opacity: 1; transform: translateY(12.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.83%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  79.17% { opacity: 1; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  79.33%, 100% { opacity: 0; transform: translateY(12.5px); }
+}
+@keyframes la-book-plus-book-3 {
+  0% { opacity: 0; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  43.33% { opacity: 1; transform: translateY(12.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.5%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  79.17% { opacity: 1; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  79.33%, 100% { opacity: 0; transform: translateY(12.5px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-plus .la-book-plus__dip, .la-book-plus .la-book-plus__sign, .la-book-plus .la-book-plus__fx-book-1, .la-book-plus .la-book-plus__fx-book-2, .la-book-plus .la-book-plus__fx-book-3 { animation: none !important; } }
 `
 
 export function BookPlusIcon({ size = 24, animate, className, ...props }: BookPlusIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const pageId = `la-book-plus-page-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -45,12 +70,22 @@ export function BookPlusIcon({ size = 24, animate, className, ...props }: BookPl
       {...props}
     >
       <style>{css}</style>
-      <g className="la-book-plus__body">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <g className="la-book-plus__plus">
-        <path d="M12 7v6" />
-        <path d="M9 10h6" />
+      <defs>
+        <clipPath id={pageId}>
+          <path d="M4.5 2.5h15V17h-15z" />
+        </clipPath>
+      </defs>
+      <g className="la-book-plus__dip">
+        <g clipPath={`url(#${pageId})`}>
+          <g className="la-book-plus__sign">
+            <path d="M12 7v6" />
+            <path d="M9 10h6" />
+          </g>
+          <path className="la-book-plus__fx-book-1" fill="currentColor" stroke="none" d="M6.2 17.8L9.3 17.8L9.3 9.1L6.2 9.1zM6.2 8.1L9.3 8.1L9.3 5.8L6.2 5.8z" />
+          <path className="la-book-plus__fx-book-2" fill="currentColor" stroke="none" d="M10.3 17.8L13.4 17.8L13.4 9.1L10.3 9.1zM10.3 8.1L13.4 8.1L13.4 5.8L10.3 5.8z" />
+          <path className="la-book-plus__fx-book-3" fill="currentColor" stroke="none" d="M16.54 17.77L19.55 17.02L17.59 9.16L14.58 9.91zM14.34 8.94L17.35 8.19L16.79 5.96L13.78 6.71z" />
         </g>
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
       </g>
     </svg>
   )

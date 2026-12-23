@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BanknoteCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,59 +7,46 @@ export interface BanknoteCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Freshly minted, like banknote: the press lifts the medallion up off the note, strikes it back down so the note jolts,
-// and the dots pop on like ink; then it is passed as genuine: the check pulls its long stroke back to the short leg
-// and flicks it out again with a pop.
+// Payment accepted: the machine's slot opens above the note and draws it in smoothly, all the way; the check pulls
+// back and flicks out, and the note is handed back in one glide as the slot closes.
 const css = `
-.la-banknote-check .la-banknote-check__note { transform-box: view-box; transform-origin: 12px 18px; }
-.la-banknote-check .la-banknote-check__medal, .la-banknote-check .la-banknote-check__dot-l, .la-banknote-check .la-banknote-check__dot-r { transform-box: fill-box; transform-origin: center; }
-.la-banknote-check .la-banknote-check__tick { transform-box: fill-box; transform-origin: 30% 70%; }
-.la-banknote-check:hover .la-banknote-check__note, .la-banknote-check.la-on .la-banknote-check__note { animation: la-banknote-check-jolt 1.15s both; }
-.la-banknote-check:hover .la-banknote-check__medal, .la-banknote-check.la-on .la-banknote-check__medal { animation: la-banknote-check-medal 1.15s both; }
-.la-banknote-check:hover .la-banknote-check__dot-l, .la-banknote-check.la-on .la-banknote-check__dot-l { animation: la-banknote-check-ink-l 1.15s both; }
-.la-banknote-check:hover .la-banknote-check__dot-r, .la-banknote-check.la-on .la-banknote-check__dot-r { animation: la-banknote-check-ink-r 1.15s both; }
-.la-banknote-check:hover .la-banknote-check__check, .la-banknote-check.la-on .la-banknote-check__check { animation: la-banknote-check-check 1.15s both; }
-.la-banknote-check:hover .la-banknote-check__tick, .la-banknote-check.la-on .la-banknote-check__tick { animation: la-banknote-check-tick 1.15s both; }
-@keyframes la-banknote-check-jolt {
-  0%, 38.26% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.87% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59.13%, 100% { transform: none; }
+.la-banknote-check .la-banknote-check__fx-slot { opacity: 0; }
+.la-banknote-check .la-banknote-check__fx-slot { transform-box: fill-box; transform-origin: center; }
+.la-banknote-check:hover .la-banknote-check__note, .la-banknote-check.la-on .la-banknote-check__note { animation: la-banknote-check-note 1100ms both; }
+.la-banknote-check:hover .la-banknote-check__fx-slot, .la-banknote-check.la-on .la-banknote-check__fx-slot { animation: la-banknote-check-fx-slot 1100ms both; }
+.la-banknote-check:hover .la-banknote-check__check, .la-banknote-check.la-on .la-banknote-check__check { animation: la-banknote-check-check 1100ms both; }
+@keyframes la-banknote-check-note {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  8.18% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.64% { transform: translate(0, -15px); animation-timing-function: steps(1, end); }
+  53.64% { transform: translate(0, -15px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  75.45% { transform: none; }
+  100% { transform: none; }
 }
-@keyframes la-banknote-check-medal {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  6.09% { transform: translateY(.3px) scale(.9); animation-timing-function: cubic-bezier(.25, .8, .35, 1); }
-  26.09% { transform: translateY(-.7px) scale(1.24); animation-timing-function: ease-in-out; }
-  33.04% { transform: translateY(-.9px) scale(1.26); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  38.26% { transform: translateY(.4px) scale(.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59.13%, 100% { transform: none; }
-}
-@keyframes la-banknote-check-ink-l {
-  0%, 7.83% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  20%, 43.48% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: scale(2.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.09%, 100% { transform: none; }
-}
-@keyframes la-banknote-check-ink-r {
-  0%, 10.43% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  22.61%, 52.17% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.26% { transform: scale(2.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.78%, 100% { transform: none; }
+@keyframes la-banknote-check-fx-slot {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  0.09% { opacity: 1; transform: scale(0.15, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  8.18% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  77.27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  85.45% { opacity: 1; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
+  85.55% { opacity: 0; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(0.1, 1); }
 }
 @keyframes la-banknote-check-check {
-  0%, 60.87% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  69.57% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .7; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  77.39%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  24.55% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.64% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.44; animation-timing-function: steps(1, end); }
+  37.27% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.44; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  42.73% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.18% { transform: translate(0, -1.6px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.27% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  100% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-banknote-check-tick {
-  0%, 60.87% { transform: none; animation-timing-function: ease-in-out; }
-  69.57% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  79.13% { transform: scale(1.3) rotate(-10deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  95.65%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-banknote-check .la-banknote-check__note, .la-banknote-check .la-banknote-check__medal, .la-banknote-check .la-banknote-check__dot-l, .la-banknote-check .la-banknote-check__dot-r, .la-banknote-check .la-banknote-check__check, .la-banknote-check .la-banknote-check__tick { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-banknote-check .la-banknote-check__note, .la-banknote-check .la-banknote-check__fx-slot, .la-banknote-check .la-banknote-check__check { animation: none !important; } }
 `
 
 export function BanknoteCheckIcon({ size = 24, animate, className, ...props }: BanknoteCheckIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,15 +62,20 @@ export function BanknoteCheckIcon({ size = 24, animate, className, ...props }: B
       {...props}
     >
       <style>{css}</style>
-      <g className="la-banknote-check__note">
-        <path d="M11.748 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4.875" />
-        <path className="la-banknote-check__dot-r" d="M18 12h.01" />
-        <path className="la-banknote-check__dot-l" d="M6 12h.01" />
-        <circle className="la-banknote-check__medal" cx="12" cy="12" r="2" />
-        <g className="la-banknote-check__tick">
-          <path className="la-banknote-check__check" pathLength={1} d="m16 19 2 2 4-4" />
+      <defs>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-banknote-check-slot-${id}`}><rect x="-12" y="3" width="48" height="33" fill="#fff" stroke="none" /></mask>
+      </defs>
+      {/* the slot of the machine; the note is hidden above it */}
+      <path className="la-banknote-check__fx-slot" d="M1.5 3h21" />
+      <g mask={`url(#la-banknote-check-slot-${id})`}>
+        <g className="la-banknote-check__note">
+          <path d="M11.748 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4.875" />
+          <path d="M18 12h.01" />
+          <path d="M6 12h.01" />
+          <circle cx="12" cy="12" r="2" />
         </g>
       </g>
+      <path className="la-banknote-check__check" pathLength={1} d="m16 19 2 2 4-4" />
     </svg>
   )
 }

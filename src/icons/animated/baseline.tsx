@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BaselineIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,35 +7,37 @@ export interface BaselineIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Snap to the baseline: the letter is pulled up off its line and dangles, tilting, while the line strains up
-// toward it; then it is yanked back down feet first like a magnet, stretching on the way, clacks flush with a squash
-// and the line gives under it.
+// Text colour: the A soaks up the ink of the line under it: the line draws together and is gone, and the letter
+// fills from its feet to its tip until it stands there big and bold; then the ink runs down out of it and spreads
+// back into the line.
 const css = `
-.la-baseline__letter { transform-box: view-box; transform-origin: 12px 16px; }
-.la-baseline__line { transform-box: fill-box; transform-origin: center; }
-.la-baseline:hover .la-baseline__letter, .la-baseline.la-on .la-baseline__letter { animation: la-baseline-snap 1s both; }
-.la-baseline:hover .la-baseline__line, .la-baseline.la-on .la-baseline__line { animation: la-baseline-give 1s both; }
-@keyframes la-baseline-snap {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  20% { transform: translateY(-2.6px) rotate(-14deg); animation-timing-function: ease-in-out; }
-  30% { transform: translateY(-2.7px) rotate(9deg); animation-timing-function: ease-in-out; }
-  39% { transform: translateY(-2.6px) rotate(-4deg); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  45% { transform: translateY(-.6px) scale(.9, 1.12); animation-timing-function: linear; }
-  48% { transform: translateY(1.6px) scale(1.18, .78); animation-timing-function: ease-out; }
-  56% { transform: translateY(1.4px) scale(1.14, .82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78%, 100% { transform: none; }
+.la-baseline .la-baseline__fx-ink { opacity: 0; }
+.la-baseline .la-baseline__bar { transform-box: view-box; transform-origin: 12px 20px; }
+.la-baseline:hover .la-baseline__bar, .la-baseline.la-on .la-baseline__bar { animation: la-baseline-bar 1150ms both; }
+.la-baseline:hover .la-baseline__fx-ink, .la-baseline.la-on .la-baseline__fx-ink { animation: la-baseline-fx-ink 1150ms both; }
+@keyframes la-baseline-bar {
+  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  3.48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  19.13% { opacity: 1; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
+  20% { opacity: 0; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
+  67.83% { opacity: 1; transform: scale(0.1, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  86.09% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: none; }
 }
-@keyframes la-baseline-give {
-  0%, 26% { transform: none; animation-timing-function: ease-in-out; }
-  40% { transform: translateY(-1.5px) scaleX(.94); animation-timing-function: cubic-bezier(.7, 0, 1, .5); }
-  48% { transform: translateY(1.7px) scaleX(1.07); animation-timing-function: ease-out; }
-  56% { transform: translateY(1.5px) scaleX(1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78%, 100% { transform: none; }
+@keyframes la-baseline-fx-ink {
+  0% { opacity: 1; transform: translate(0, 14.5px); animation-timing-function: steps(1, end); }
+  11.3% { opacity: 1; transform: translate(0, 14.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  37.39% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  55.65% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76.52% { opacity: 1; transform: translate(0, 14.5px); animation-timing-function: steps(1, end); }
+  76.61% { opacity: 0; transform: translate(0, 14.5px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0, 14.5px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-baseline .la-baseline__letter, .la-baseline .la-baseline__line { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-baseline .la-baseline__bar, .la-baseline .la-baseline__fx-ink { animation: none !important; } }
 `
 
 export function BaselineIcon({ size = 24, animate, className, ...props }: BaselineIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -50,11 +53,14 @@ export function BaselineIcon({ size = 24, animate, className, ...props }: Baseli
       {...props}
     >
       <style>{css}</style>
-      <path className="la-baseline__line" d="M4 20h16" />
-      <g className="la-baseline__letter">
-        <path d="m6 16 6-12 6 12" />
-        <path d="M8 12h8" />
-      </g>
+      <defs>
+        <clipPath id={`la-baseline-letter-${id}`}><path clipRule="evenodd" d="M12 4 5.2 17H9l1.4-3.2h3.2L15 17h3.8zM12 8.8l1.1 2.2h-2.2z" /></clipPath>
+      </defs>
+      <path className="la-baseline__bar" d="M4 20h16" />
+      <path d="m6 16 6-12 6 12" />
+      <path d="M8 12h8" />
+      {/* the ink that makes the letter bold */}
+      <g clipPath={`url(#la-baseline-letter-${id})`}><rect className="la-baseline__fx-ink" fill="currentColor" stroke="none" x="2" y="3" width="20" height="14.5" /></g>
     </svg>
   )
 }

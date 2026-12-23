@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BasketballIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,40 +7,47 @@ export interface BasketballIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Dribbled: the ball is scooped up into the hand, then slapped down so it squashes flat against the floor,
-// springs back up stretched into the hand and is slapped down again, softer, the seams rolling with each bounce,
-// before it eases back round.
+// Nothing but net: the ball is shot high up and away, hangs above the hoop, drops clean through it so the net
+// bellies out, and comes bouncing back up to you.
 const css = `
-.la-basketball__ball { transform-box: view-box; transform-origin: 12px 23px; }
-.la-basketball__seams { transform-box: fill-box; transform-origin: center; }
-.la-basketball:hover .la-basketball__ball, .la-basketball.la-on .la-basketball__ball { animation: la-basketball-dribble 1.1s both; }
-.la-basketball:hover .la-basketball__seams, .la-basketball.la-on .la-basketball__seams { animation: la-basketball-roll 1.1s ease-in-out both; }
-@keyframes la-basketball-dribble {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  16% { transform: translateY(-3px) scale(.86); animation-timing-function: ease-in-out; }
-  22% { transform: translateY(-3.2px) scale(.87, .85); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  29% { transform: translateY(-.6px) scale(.8, .92); animation-timing-function: linear; }
-  32% { transform: scale(1.02, .66); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { transform: translateY(-3px) scale(.82, .92); animation-timing-function: ease-out; }
-  48% { transform: translateY(-3.2px) scale(.87, .85); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  55% { transform: translateY(-.5px) scale(.82, .92); animation-timing-function: linear; }
-  58% { transform: scale(1, .74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68% { transform: translateY(-1.6px) scale(.9, .96); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  77% { transform: scale(1.03, .92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92%, 100% { transform: none; }
+.la-basketball .la-basketball__fx-hoop, .la-basketball .la-basketball__fx-net { opacity: 0; }
+.la-basketball .la-basketball__ball { transform-box: view-box; transform-origin: 12px 12px; }
+.la-basketball .la-basketball__fx-hoop { transform-box: view-box; transform-origin: 12px 11px; }
+.la-basketball .la-basketball__fx-net { transform-box: view-box; transform-origin: 12px 11px; }
+.la-basketball:hover .la-basketball__ball, .la-basketball.la-on .la-basketball__ball { animation: la-basketball-ball 1040ms both; }
+.la-basketball:hover .la-basketball__fx-hoop, .la-basketball.la-on .la-basketball__fx-hoop { animation: la-basketball-fx-hoop 1040ms both; }
+.la-basketball:hover .la-basketball__fx-net, .la-basketball.la-on .la-basketball__fx-net { animation: la-basketball-fx-net 1040ms both; }
+@keyframes la-basketball-ball {
+  0% { transform: none; animation-timing-function: ease-out; }
+  27.88% { transform: translate(0, -7.4px) rotate(-170deg) scale(0.34); animation-timing-function: steps(1, end); }
+  31.73% { transform: translate(0, -7.4px) rotate(-180deg) scale(0.34); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  43.27% { transform: rotate(-200deg) scale(0.34); animation-timing-function: linear; }
+  55.77% { transform: translate(0, 7.6px) rotate(-230deg) scale(0.34); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  79.81% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  79.9% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-basketball-roll {
-  0% { transform: none; }
-  22% { transform: rotate(28deg); }
-  32% { transform: rotate(-22deg); }
-  48% { transform: rotate(24deg); }
-  58% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-basketball-fx-hoop {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  18.27% { opacity: 1; transform: scale(0.3, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25.96% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  57.69% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-basketball .la-basketball__ball, .la-basketball .la-basketball__seams { animation: none !important; } }
+@keyframes la-basketball-fx-net {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  18.27% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  41.35% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50% { opacity: 1; transform: scale(1.12, 1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  57.69% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-basketball .la-basketball__ball, .la-basketball .la-basketball__fx-hoop, .la-basketball .la-basketball__fx-net { animation: none !important; } }
 `
 
 export function BasketballIcon({ size = 24, animate, className, ...props }: BasketballIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -55,15 +63,18 @@ export function BasketballIcon({ size = 24, animate, className, ...props }: Bask
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-basketball-front-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><circle className="la-basketball__ball" cx="12" cy="12" r="12" fill="#000" stroke="none" /></mask>
+      </defs>
       <g className="la-basketball__ball">
-        <g className="la-basketball__seams">
-          <path d="M19 4.9 5 19.1" />
-          <path d="M2 12A10 10 0 0 0 12 2" />
-          <path d="M22 12a10 10 0 0 0-10 10" />
-          <path d="m5 4.9 14 14.2" />
-        </g>
+        <path d="M19 4.9 5 19.1" />
+        <path d="M2 12A10 10 0 0 0 12 2" />
+        <path d="M22 12a10 10 0 0 0-10 10" />
+        <path d="m5 4.9 14 14.2" />
         <circle cx="12" cy="12" r="10" />
       </g>
+      <path className="la-basketball__fx-hoop" d="M5.5 11h13" />
+      <path className="la-basketball__fx-net" mask={`url(#la-basketball-front-${id})`} strokeWidth={1.5} d="m7 12.8 2.3 6.4M17 12.8l-2.3 6.4M10.3 12.8l1.7 4.7 1.7-4.7" />
     </svg>
   )
 }

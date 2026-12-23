@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface BeachBallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -6,29 +7,46 @@ export interface BeachBallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Slapped: a hand smacks the light ball from the top-left, so it dents flat along the blow and is shoved a
-// little, its band is sent spinning half a turn in one
-// decelerating sweep, and the dent eases back out round.
+// A seal's turn: the ball is tossed up and a seal pops up under it and catches it on the tip of its nose; it nudges
+// the ball into the air twice, spinning, then tosses it back to you.
 const css = `
-.la-beach-ball__ball { transform-box: view-box; transform-origin: 12px 12px; }
-.la-beach-ball__band { transform-box: view-box; transform-origin: 12px 12px; }
-.la-beach-ball:hover .la-beach-ball__ball, .la-beach-ball.la-on .la-beach-ball__ball { animation: la-beach-ball-slap 1.05s both; }
-.la-beach-ball:hover .la-beach-ball__band, .la-beach-ball.la-on .la-beach-ball__band { animation: la-beach-ball-whirl 1.05s both; }
-@keyframes la-beach-ball-slap {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: translate(-.6px, -.6px) rotate(45deg) scale(1.03, 0.98) rotate(-45deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  20% { transform: translate(.9px, .9px) rotate(45deg) scale(0.74, 1.05) rotate(-45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 100% { transform: none; }
+.la-beach-ball .la-beach-ball__fx-seal { opacity: 0; }
+.la-beach-ball .la-beach-ball__ball { transform-box: view-box; transform-origin: 12px 12px; }
+.la-beach-ball .la-beach-ball__fx-seal { transform-box: view-box; transform-origin: 14px 22px; }
+.la-beach-ball:hover .la-beach-ball__ball, .la-beach-ball.la-on .la-beach-ball__ball { animation: la-beach-ball-ball 1250ms both; }
+.la-beach-ball:hover .la-beach-ball__fx-seal, .la-beach-ball.la-on .la-beach-ball__fx-seal { animation: la-beach-ball-fx-seal 1250ms both; }
+@keyframes la-beach-ball-ball {
+  0% { transform: none; animation-timing-function: ease-out; }
+  21.6% { transform: translate(-3px, -7.8px) rotate(120deg) scale(0.36); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  28% { transform: translate(-3px, -5.9px) rotate(150deg) scale(0.36); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36.8% { transform: translate(-3px, -7.8px) rotate(210deg) scale(0.36); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  44.8% { transform: translate(-3px, -5.9px) rotate(270deg) scale(0.36); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  53.6% { transform: translate(-3px, -7.8px) rotate(330deg) scale(0.36); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61.6% { transform: translate(-3px, -5.9px) rotate(385deg) scale(0.36); animation-timing-function: linear; }
+  68% { transform: translate(-3px, -5.9px) rotate(400deg) scale(0.36); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  89.6% { transform: rotate(540deg); animation-timing-function: steps(1, end); }
+  91.28% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-beach-ball-whirl {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
-  86% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  87%, 100% { transform: none; }
+@keyframes la-beach-ball-fx-seal {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  11.2% { opacity: 1; transform: scale(0.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  28% { opacity: 1; transform: translate(0, 0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  44.8% { opacity: 1; transform: translate(0, 0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61.6% { opacity: 1; transform: translate(0, 0.5px); animation-timing-function: linear; }
+  66.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72.8% { opacity: 1; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  72.88% { opacity: 0; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(0.3); }
 }
-@media (prefers-reduced-motion: reduce) { .la-beach-ball .la-beach-ball__ball, .la-beach-ball .la-beach-ball__band { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-beach-ball .la-beach-ball__ball, .la-beach-ball .la-beach-ball__fx-seal { animation: none !important; } }
 `
 
 export function BeachBallIcon({ size = 24, animate, className, ...props }: BeachBallIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -44,9 +62,15 @@ export function BeachBallIcon({ size = 24, animate, className, ...props }: Beach
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-beach-ball-eye-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><circle cx="11.9" cy="13" r=".8" fill="#000" stroke="none" /></mask>
+      </defs>
       <g className="la-beach-ball__ball">
         <circle cx="12" cy="12" r="10" />
-        <path className="la-beach-ball__band" d="M19.07 4.93A10 4 135 0 0 4.93 19.07 10 4 135 0 0 19.07 4.93" />
+        <path d="M19.07 4.93A10 4 135 0 0 4.93 19.07 10 4 135 0 0 19.07 4.93" />
+      </g>
+      <g className="la-beach-ball__fx-seal">
+        <g mask={`url(#la-beach-ball-eye-${id})`}><path className="la-beach-ball__fx-seal-body" fill="currentColor" stroke="none" d="M8.6 11C10 9.9 12.6 9.7 13.9 11.5c1.3 1.8 1.7 3.5 3.5 5.3 1.3 1.3 2.7 1.9 4.3 1.3.9-.3 1.5.6 1 1.3-1.3 1.6-2.9 2.8-5.1 2.8H7.5c-1.3 0-1.4-1.5-.2-1.8 1.7-.4 2.8-1.3 2.8-2.8 0-1.4-.2-2.4-.5-3.6-.2-.7-.7-1-1.2-1.3-.7-.4-.5-1.3.2-1.7z" /></g>
       </g>
     </svg>
   )

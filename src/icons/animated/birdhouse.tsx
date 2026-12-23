@@ -6,40 +6,52 @@ export interface BirdhouseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// A birdhouse on a springy pole: it is knocked, leans hard over (the pole bends a little at its base, the box tips on
-// top of it), springs back past upright once and glides to rest like an inverted pendulum. The roof lags a beat behind the
-// walls (follow-through); it turns about the floor centre, so the wall tops slide along its eaves and never detach.
+// Somebody lives here: a bird pops its head out of the hole, chirps twice, its beak snapping open, blinks, and
+// pulls back inside.
 const css = `
-.la-birdhouse .la-birdhouse__pole { transform-box: view-box; transform-origin: 12px 22px; }
-.la-birdhouse .la-birdhouse__box, .la-birdhouse .la-birdhouse__roof { transform-box: view-box; transform-origin: 12px 18px; }
-.la-birdhouse:hover .la-birdhouse__pole, .la-birdhouse.la-on .la-birdhouse__pole { animation: la-birdhouse-bend 1.1s both; }
-.la-birdhouse:hover .la-birdhouse__box, .la-birdhouse.la-on .la-birdhouse__box { animation: la-birdhouse-tip 1.1s both; }
-.la-birdhouse:hover .la-birdhouse__roof, .la-birdhouse.la-on .la-birdhouse__roof { animation: la-birdhouse-lag 1.1s both; }
-@keyframes la-birdhouse-bend {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  10% { transform: rotate(-.8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22%, 28% { transform: rotate(2.5deg); animation-timing-function: ease-in-out; }
-  46% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72%, 100% { transform: none; }
+.la-birdhouse .la-birdhouse__fx-bird { opacity: 0; }
+.la-birdhouse .la-birdhouse__fx-bird { transform-box: view-box; transform-origin: 12px 10px; }
+.la-birdhouse:hover .la-birdhouse__hole, .la-birdhouse.la-on .la-birdhouse__hole { animation: la-birdhouse-hole 1.2s both; }
+.la-birdhouse:hover .la-birdhouse__fx-bird, .la-birdhouse.la-on .la-birdhouse__fx-bird { animation: la-birdhouse-bird 1.2s both; }
+.la-birdhouse:hover .la-birdhouse__fx-bird-head, .la-birdhouse.la-on .la-birdhouse__fx-bird-head { animation: la-birdhouse-bird-head 1.2s both; }
+.la-birdhouse:hover .la-birdhouse__fx-bird-shut, .la-birdhouse.la-on .la-birdhouse__fx-bird-shut { animation: la-birdhouse-bird-shut 1.2s both; }
+.la-birdhouse:hover .la-birdhouse__fx-bird-open, .la-birdhouse.la-on .la-birdhouse__fx-bird-open { animation: la-birdhouse-bird-open 1.2s both; }
+@keyframes la-birdhouse-hole {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  5.83% { opacity: 0; animation-timing-function: steps(1, end); }
+  90%, 100% { opacity: 1; }
 }
-@keyframes la-birdhouse-tip {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  10% { transform: rotate(-1.8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22%, 28% { transform: rotate(5.9deg); animation-timing-function: ease-in-out; }
-  46% { transform: rotate(-4.6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72%, 100% { transform: none; }
+@keyframes la-birdhouse-bird {
+  0% { opacity: 0; transform: scale(.45); animation-timing-function: steps(1, end); }
+  5.83% { opacity: 1; transform: scale(.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.17%, 33.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36.67% { opacity: 1; transform: translateY(-0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45%, 50% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  53.33% { opacity: 1; transform: translateY(-0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.33%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  90% { opacity: 1; transform: scale(.45); animation-timing-function: steps(1, end); }
+  90.42%, 100% { opacity: 0; transform: scale(.45); }
 }
-@keyframes la-birdhouse-lag {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  6% { transform: rotate(1.2deg); animation-timing-function: ease-in-out; }
-  13% { transform: rotate(-3.7deg); animation-timing-function: ease-in-out; }
-  22% { transform: rotate(2.7deg); animation-timing-function: ease-in-out; }
-  30% { transform: rotate(-.5deg); animation-timing-function: ease-in-out; }
-  38% { transform: rotate(3.3deg); animation-timing-function: ease-in-out; }
-  51% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74%, 100% { transform: none; }
+@keyframes la-birdhouse-bird-head {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-birdhouse .la-birdhouse__pole, .la-birdhouse .la-birdhouse__box, .la-birdhouse .la-birdhouse__roof { animation: none !important; } }
+@keyframes la-birdhouse-bird-shut {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  33.33% { opacity: 0; animation-timing-function: steps(1, end); }
+  43.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  50% { opacity: 0; animation-timing-function: steps(1, end); }
+  61.67%, 100% { opacity: 1; }
+}
+@keyframes la-birdhouse-bird-open {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  33.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  43.33% { opacity: 0; animation-timing-function: steps(1, end); }
+  50% { opacity: 1; animation-timing-function: steps(1, end); }
+  61.67%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-birdhouse .la-birdhouse__hole, .la-birdhouse .la-birdhouse__fx-bird, .la-birdhouse .la-birdhouse__fx-bird-head, .la-birdhouse .la-birdhouse__fx-bird-shut, .la-birdhouse .la-birdhouse__fx-bird-open { animation: none !important; } }
 `
 
 export function BirdhouseIcon({ size = 24, animate, className, ...props }: BirdhouseIconProps) {
@@ -58,14 +70,17 @@ export function BirdhouseIcon({ size = 24, animate, className, ...props }: Birdh
       {...props}
     >
       <style>{css}</style>
-      <g className="la-birdhouse__pole">
-        <path d="M12 18v4" />
-        <g className="la-birdhouse__box">
-          <path d="m17 18 1.956-11.468" />
-          <path d="M4 18h16" />
-          <path d="M7 18 5.044 6.532" />
-          <circle cx="12" cy="10" r="2" />
-          <path className="la-birdhouse__roof" d="m3 8 7.82-5.615a2 2 0 0 1 2.36 0L21 8" />
+      <path d="M12 18v4" />
+      <path d="m17 18 1.956-11.468" />
+      <path d="m3 8 7.82-5.615a2 2 0 0 1 2.36 0L21 8" />
+      <path d="M4 18h16" />
+      <path d="M7 18 5.044 6.532" />
+      <circle className="la-birdhouse__hole" cx="12" cy="10" r="2" />
+      <g className="la-birdhouse__fx-bird">
+        <g transform="translate(.9 1.3) scale(.88)">
+          <path className="la-birdhouse__fx-bird-head" fill="currentColor" stroke="none" fillRule="evenodd" d="M13.3 6.7c.1-1 .7-1.8 1.8-2.2-.1.7 0 1.2.3 1.7.6-.4 1.2-.5 1.9-.3-.6.5-.8 1.1-.8 1.8a4.1 4.1 0 1 1-3.2-1zM11.2 9.8a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0" />
+          <path className="la-birdhouse__fx-bird-shut" fill="currentColor" stroke="none" d="M8.9 9.5 6.6 11.4l2.6 1.2z" />
+          <path className="la-birdhouse__fx-bird-open" fill="currentColor" stroke="none" d="M9.2 8.7 6.4 8.8l2.4 2zM8.9 11.6l-2.2 2.2 3-.4z" />
         </g>
       </g>
     </svg>
