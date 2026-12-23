@@ -646,8 +646,6 @@ alphabetical order lucide.dev/icons lists them.
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 586 | `columns-2-plus-left` | `columns-2-plus-left.tsx` | insert a column on the left: the plus draws back and is shot in through the gap in the frame's side; the moment it reaches the divider the divider is knocked 3.6u over, widening the left pane, and after a short hold it slides home, herding the plus back out into its gap (columns-2's drag) | ✅ done |
-| 587 | `columns-2-plus-right` | `columns-2-plus-right.tsx` | insert a column on the right: columns-2-plus-left mirrored, the plus shot in from the right and the divider knocked over to the left | ✅ done |
 | 593 | `compass` | `compass.tsx` | knocked off its bearing: the compass is jolted to the left and the needle, lagging, swings far round off its heading, swings back past it, and settles in dying swings onto its bearing | ✅ done |
 | 595 | `computer` | `computer.tsx` | typing a command: the cursor blinks, then types a line a character at a time, drops to the next line and types another, waits blinking, and on Enter the screen clears and the cursor blinks back at home | ✅ done |
 | 596 | `concierge-bell` | `concierge-bell.tsx` | ding-ding-ding: the plunger is slapped flush down into the dome three times, and each slap knocks the whole bell 2px down on the counter, from where it steps back up a pixel at a time as the plunger pops back up | ✅ done |
