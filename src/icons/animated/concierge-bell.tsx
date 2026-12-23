@@ -6,28 +6,33 @@ export interface ConciergeBellIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Ding-ding: an impatient guest slaps the desk bell twice. The plunger is struck flush down into the dome (the part
-// inside the dome is masked away, so it sinks into it) and the whole bell jolts a pixel down on the counter, the plunger pops
-// back up, is lifted a little for the second, harder slap that knocks the bell down 2px, and pops back up again. The jolts are whole pixels so
-// the base stays crisp at 24px.
+// Ding-ding-ding: an impatient guest slaps the desk bell three times, the last the hardest. Each time the plunger
+// is struck flush down into the dome (the part inside the dome is masked away, so it sinks into it), the whole bell
+// jolts a pixel down on the counter (two on the last slap), and the plunger pops back up. The jolts are whole
+// pixels so the base stays crisp at 24px.
 const css = `
-.la-concierge-bell:hover .la-concierge-bell__bell, .la-concierge-bell.la-on .la-concierge-bell__bell { animation: la-concierge-bell-jolt .8s both; }
-.la-concierge-bell:hover .la-concierge-bell__plunger, .la-concierge-bell.la-on .la-concierge-bell__plunger { animation: la-concierge-bell-slap .8s both; }
+.la-concierge-bell:hover .la-concierge-bell__bell, .la-concierge-bell.la-on .la-concierge-bell__bell { animation: la-concierge-bell-jolt .95s both; }
+.la-concierge-bell:hover .la-concierge-bell__plunger, .la-concierge-bell.la-on .la-concierge-bell__plunger { animation: la-concierge-bell-slap .95s both; }
 @keyframes la-concierge-bell-slap {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
-  6% { transform: translateY(-.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11%, 16% { transform: translateY(2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
-  37% { transform: translateY(-.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43%, 50% { transform: translateY(2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66%, 100% { transform: none; }
+  5% { transform: translateY(-.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  9%, 13% { transform: translateY(2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  29% { transform: translateY(-.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  33%, 37% { transform: translateY(2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  55% { transform: translateY(-.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60%, 67% { transform: translateY(2.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  84%, 100% { transform: none; }
 }
 @keyframes la-concierge-bell-jolt {
-  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  12% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44% { transform: translateY(2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 100% { transform: none; }
+  0%, 8% { transform: none; }
+  9% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19%, 32% { transform: none; }
+  33% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43%, 59% { transform: none; }
+  60% { transform: translateY(2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-concierge-bell .la-concierge-bell__bell, .la-concierge-bell .la-concierge-bell__plunger { animation: none !important; } }
 `

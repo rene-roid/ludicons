@@ -6,20 +6,20 @@ export interface CopyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Copied: the front sheet draws back, then is pushed up toward the original and, 3u short of it, snaps onto it so
+// Copied: the front sheet draws back, then is pushed up toward the original and, 4u short of it, snaps onto it so
 // the two are one sheet (at that offset the back sheet's corner lies exactly on the front square's top and left
-// edges); held a beat, then a fresh copy snaps off it, tilted as paper is when it is pulled, and slides back down
+// edges); held a beat, then a fresh copy snaps 4u off it, tilted 14° as paper is when it is pulled, and slides back down
 // flat into place. The snaps skip the offsets where two same-size squares would double their outlines.
 const css = `
 .la-copy__sheet { transform-box: fill-box; transform-origin: center; }
 .la-copy:hover .la-copy__sheet, .la-copy.la-on .la-copy__sheet { animation: la-copy-peel 1.1s both; }
 @keyframes la-copy-peel {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
-  9% { transform: translate(.5px, .5px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  25% { transform: translate(-3px, -3px); animation-timing-function: steps(1, end); }
-  25.1%, 39% { transform: translate(-6px, -6px); animation-timing-function: steps(1, end); }
-  39.1% { transform: translate(-3px, -3px) rotate(-9deg); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  70%, 100% { transform: none; }
+  9% { transform: translate(.6px, .6px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  24% { transform: translate(-2px, -2px); animation-timing-function: steps(1, end); }
+  24.1%, 37% { transform: translate(-6px, -6px); animation-timing-function: steps(1, end); }
+  37.1% { transform: translate(-2px, -2px) rotate(-14deg); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
+  72%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-copy .la-copy__sheet { animation: none !important; } }
 `
