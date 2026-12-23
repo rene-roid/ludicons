@@ -6,14 +6,15 @@ export interface LetterAIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The crossbar is hoisted up between the legs to the apex, dropped to the feet, and slid back to its notch; it always spans the legs.
+// The crossbar is hoisted up between the legs, then dropped to the feet, where it closes the A into a delta (a triangle) for a
+// beat, and slides back up to its notch. It narrows and widens with the legs, so it always spans them.
 const css = `
 .la-letter-a .la-letter-a__bar { transform-box: fill-box; transform-origin: center; }
 .la-letter-a:hover .la-letter-a__bar, .la-letter-a.la-on .la-letter-a__bar { animation: la-letter-a-bar 1.05s both; }
 @keyframes la-letter-a-bar {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  34%, 42% { transform: translateY(-4.2px) scaleX(.606); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  60%, 68% { transform: translateY(3.6px) scaleX(1.338); animation-timing-function: ease-in-out; }
+  26%, 32% { transform: translateY(-3.2px) scaleX(.69); animation-timing-function: cubic-bezier(.6,0,1,.6); }
+  50%, 64% { transform: translateY(6px) scaleX(1.47); animation-timing-function: ease-in-out; }
   94%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-letter-a .la-letter-a__bar { animation: none !important; } }

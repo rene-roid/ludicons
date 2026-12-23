@@ -21,11 +21,11 @@ const css = `
 @keyframes la-calendar-chevrons-left-leaf {
   0% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
   1.43% { opacity: 1; transform: translateY(-12px); animation-timing-function: ease-out; }
-  12.8% { opacity: 1; transform: translateY(-9.8px) skewY(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  12.8% { opacity: 1; transform: translateY(-10.9px) skewY(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
   30.48% { opacity: 1; transform: translateY(-4px) skewY(-7deg); animation-timing-function: steps(1, end); }
   30.86% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
   32.86% { opacity: 1; transform: translateY(-12px); animation-timing-function: ease-out; }
-  44.23% { opacity: 1; transform: translateY(-9.8px) skewY(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  44.23% { opacity: 1; transform: translateY(-10.9px) skewY(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
   61.9% { opacity: 1; transform: translateY(-4px) skewY(-7deg); animation-timing-function: steps(1, end); }
   62.29%, 100% { opacity: 0; transform: translateY(-12px); }
 }
@@ -49,17 +49,17 @@ const css = `
 }
 @keyframes la-calendar-chevrons-left-short {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  23.76% { opacity: 1; animation-timing-function: steps(1, end); }
+  18.99% { opacity: 1; animation-timing-function: steps(1, end); }
   30.48% { opacity: 0; animation-timing-function: steps(1, end); }
-  55.19% { opacity: 1; animation-timing-function: steps(1, end); }
+  50.42% { opacity: 1; animation-timing-function: steps(1, end); }
   61.9%, 100% { opacity: 0; }
 }
 @keyframes la-calendar-chevrons-left-full {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   1.43% { opacity: 1; animation-timing-function: steps(1, end); }
-  23.76% { opacity: 0; animation-timing-function: steps(1, end); }
+  18.99% { opacity: 0; animation-timing-function: steps(1, end); }
   32.86% { opacity: 1; animation-timing-function: steps(1, end); }
-  55.19%, 100% { opacity: 0; }
+  50.42%, 100% { opacity: 0; }
 }
 @keyframes la-calendar-chevrons-left-chevs {
   0% { transform: none; animation-timing-function: ease-in-out; }
@@ -100,7 +100,7 @@ export function CalendarChevronsLeftIcon({ size = 24, animate, className, ...pro
         {/* the turning leaf's bottom edge: short while it is beside the symbol, full width above it */}
         <g className="la-calendar-chevrons-left__fx-leaf">
           <path className="la-calendar-chevrons-left__fx-short" d="M21 21h-6" />
-          <path className="la-calendar-chevrons-left__fx-full" d="M3 21h18" />
+          <path className="la-calendar-chevrons-left__fx-full" d="M3.5 21h17" />
         </g>
       </g>
       <g className="la-calendar-chevrons-left__chevs">

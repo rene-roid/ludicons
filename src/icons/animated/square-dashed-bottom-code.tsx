@@ -6,36 +6,74 @@ export interface SquareDashedBottomCodeIconProps extends Omit<SVGProps<SVGSVGEle
   animate?: boolean
 }
 
-// Snapped shut (the code family's snap): the two angle brackets open wide like jaws and snap together until their open ends
-// meet in one closed diamond, and with the same click the dashed bottom edge closes into a whole line. It holds, then the
-// brackets ease apart and the edge breaks back into dashes.
-// Each gap in the edge has a stand-in that grows out of the cap beside it.
+// Typing code into the box (as square-code): the two brackets are squeezed shut into one diamond, the walls drawing in with
+// them, then a slash is struck between them, </>, and the box bursts wider to make room, its dashed bottom edge stretching
+// apart. The slash is deleted and it all closes up again. Two stand-in halves, overlapping along the top edge, let the box
+// change width without bending a corner.
 const css = `
-.la-square-dashed-bottom-code .la-square-dashed-bottom-code__left, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__right { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-gap { opacity: 0; }
+.la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-left, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-right, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-slash { opacity: 0; }
+.la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__box, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__box { animation: la-square-dashed-bottom-code-hide 1.1s both; }
+.la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__fx-left, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__fx-left { animation: la-square-dashed-bottom-code-show 1.1s steps(1, end) both, la-square-dashed-bottom-code-wall-left 1.1s both; }
+.la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__fx-right, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__fx-right { animation: la-square-dashed-bottom-code-show 1.1s steps(1, end) both, la-square-dashed-bottom-code-wall-right 1.1s both; }
+.la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__dash-left, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__dash-left { animation: la-square-dashed-bottom-code-dash-left 1.1s both; }
+.la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__dash-right, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__dash-right { animation: la-square-dashed-bottom-code-dash-right 1.1s both; }
 .la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__left, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__left { animation: la-square-dashed-bottom-code-left 1.1s both; }
 .la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__right, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__right { animation: la-square-dashed-bottom-code-right 1.1s both; }
-.la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__fx-gap, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__fx-gap { animation: la-square-dashed-bottom-code-seal 1.1s both; }
+.la-square-dashed-bottom-code:hover .la-square-dashed-bottom-code__fx-slash, .la-square-dashed-bottom-code.la-on .la-square-dashed-bottom-code__fx-slash { animation: la-square-dashed-bottom-code-write 1.1s both; }
+@keyframes la-square-dashed-bottom-code-wall-left {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20%, 26% { transform: translateX(1px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  40%, 62% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  88%, 100% { transform: none; }
+}
+@keyframes la-square-dashed-bottom-code-wall-right {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20%, 26% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  40%, 62% { transform: translateX(2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  88%, 100% { transform: none; }
+}
+@keyframes la-square-dashed-bottom-code-dash-left {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20%, 26% { transform: translateX(0.3px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  40%, 62% { transform: translateX(-0.7px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  88%, 100% { transform: none; }
+}
+@keyframes la-square-dashed-bottom-code-dash-right {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  20%, 26% { transform: translateX(-0.3px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  40%, 62% { transform: translateX(0.7px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  88%, 100% { transform: none; }
+}
 @keyframes la-square-dashed-bottom-code-left {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  22%, 26% { transform: translateX(-1.4px) scaleY(1.3); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  36%, 54% { transform: translateX(2px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  92%, 100% { transform: none; }
+  20%, 26% { transform: translateX(2px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  40%, 62% { transform: translateX(-2.6px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
 @keyframes la-square-dashed-bottom-code-right {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  22%, 26% { transform: translateX(1.4px) scaleY(1.3); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  36%, 54% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  92%, 100% { transform: none; }
+  20%, 26% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  40%, 62% { transform: translateX(2.6px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
-@keyframes la-square-dashed-bottom-code-seal {
-  0%, 32% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  33% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
-  42%, 56% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  85% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
-  86%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+@keyframes la-square-dashed-bottom-code-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1% { opacity: 0; animation-timing-function: steps(1, end); }
+  92%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-square-dashed-bottom-code .la-square-dashed-bottom-code__left, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__right, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-gap { animation: none !important; } }
+@keyframes la-square-dashed-bottom-code-show {
+  0% { opacity: 0; }
+  1% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+@keyframes la-square-dashed-bottom-code-write {
+  0%, 27% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; animation-timing-function: steps(1, end); }
+  28% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  40%, 60% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  69% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; animation-timing-function: steps(1, end); }
+  70%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8; }
+}
+@media (prefers-reduced-motion: reduce) { .la-square-dashed-bottom-code .la-square-dashed-bottom-code__box, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-left, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-right, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__dash-left, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__dash-right, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__left, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__right, .la-square-dashed-bottom-code .la-square-dashed-bottom-code__fx-slash { animation: none !important; } }
 `
 
 export function SquareDashedBottomCodeIcon({ size = 24, animate, className, ...props }: SquareDashedBottomCodeIconProps) {
@@ -55,13 +93,13 @@ export function SquareDashedBottomCodeIcon({ size = 24, animate, className, ...p
     >
       <style>{css}</style>
       <path className="la-square-dashed-bottom-code__left" d="M10 9.5 8 12l2 2.5" />
-      <path d="M14 21h1" />
+      <path className="la-square-dashed-bottom-code__dash-right" d="M14 21h1" />
       <path className="la-square-dashed-bottom-code__right" d="m14 9.5 2 2.5-2 2.5" />
-      <path d="M5 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2" />
-      <path d="M9 21h1" />
-      <path className="la-square-dashed-bottom-code__fx-gap" pathLength={1} d="M5 21h4" />
-      <path className="la-square-dashed-bottom-code__fx-gap" pathLength={1} d="M10 21h4" />
-      <path className="la-square-dashed-bottom-code__fx-gap" pathLength={1} d="M19 21h-4" />
+      <path className="la-square-dashed-bottom-code__box" d="M5 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2" />
+      <path className="la-square-dashed-bottom-code__dash-left" d="M9 21h1" />
+      <path className="la-square-dashed-bottom-code__fx-left" d="M14.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2" />
+      <path className="la-square-dashed-bottom-code__fx-right" d="M9.5 3H19a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2" />
+      <path className="la-square-dashed-bottom-code__fx-slash" pathLength={1} d="m13 8-2 8" />
     </svg>
   )
 }

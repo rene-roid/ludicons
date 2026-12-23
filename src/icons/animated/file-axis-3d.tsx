@@ -7,8 +7,8 @@ export interface FileAxis3dIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 // Axes fired from the origin: all three are drawn in while the page is tipped back, the slanted one right into the corner;
-// when the page is slapped down up, across and depth shoot out one after another, depth clean across the page, before it
-// eases to its length.
+// when the page is slapped down up, across and depth shoot out one after another, each well past its
+// length, depth clean across the page, before all three ease back to it together.
 // The axes are dashed stand-ins that start at the origin, so the slanted one, fully pulled in, hides in the L's corner.
 const css = `
 .la-file-axis-3d__fx-y, .la-file-axis-3d__fx-x, .la-file-axis-3d__fx-z { opacity: 0; }
@@ -25,20 +25,22 @@ const css = `
   58%, 100% { transform: none; }
 }
 @keyframes la-file-axis-3d-y {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  20%, 36% { stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: .7619 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  20%, 36% { stroke-dasharray: .32 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 80% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  100% { stroke-dasharray: .7619 2; stroke-dashoffset: 0; }
 }
 @keyframes la-file-axis-3d-x {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  20%, 42% { stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: .8889 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+  20%, 42% { stroke-dasharray: .32 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57%, 80% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  100% { stroke-dasharray: .8889 2; stroke-dashoffset: 0; }
 }
 @keyframes la-file-axis-3d-z {
   0% { stroke-dasharray: .6667 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  20%, 52% { stroke-dasharray: .01 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%, 78% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  98%, 100% { stroke-dasharray: .6667 2; stroke-dashoffset: 0; }
+  20%, 50% { stroke-dasharray: .01 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 80% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  100% { stroke-dasharray: .6667 2; stroke-dashoffset: 0; }
 }
 @keyframes la-file-axis-3d-on {
   0%, 99.9% { opacity: 1; }
@@ -72,8 +74,8 @@ export function FileAxis3dIcon({ size = 24, animate, className, ...props }: File
         <path d="M14 2v5a1 1 0 0 0 1 1h5" />
         <path className="la-file-axis-3d__real" d="m8 18 4-4" />
         <path className="la-file-axis-3d__real" d="M8 10v8h8" />
-        <path className="la-file-axis-3d__fx-y" pathLength={1} d="M8 18v-8" />
-        <path className="la-file-axis-3d__fx-x" pathLength={1} d="M8 18h8" />
+        <path className="la-file-axis-3d__fx-y" pathLength={1} d="M8 18V7.5" />
+        <path className="la-file-axis-3d__fx-x" pathLength={1} d="M8 18h9" />
         <path className="la-file-axis-3d__fx-z" pathLength={1} d="m8 18 6-6" />
       </g>
     </svg>

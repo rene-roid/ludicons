@@ -22,9 +22,9 @@ const css = `
 @keyframes la-square-chart-gantt-today {
   0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
   1% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .9; animation-timing-function: ease-out; }
-  12%, 80% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  91% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
-  92%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; }
+  12%, 84% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  88% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -.7; animation-timing-function: steps(1, end); }
+  88.1%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .la-square-chart-gantt .la-square-chart-gantt__until, .la-square-chart-gantt .la-square-chart-gantt__line, .la-square-chart-gantt .la-square-chart-gantt__fx-today { animation: none !important; } }
 `

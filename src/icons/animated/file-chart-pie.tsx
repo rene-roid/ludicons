@@ -7,12 +7,12 @@ export interface FileChartPieIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 }
 
 // Exploded slice: the slice is drawn into the pie as the page is tipped back, then bursts out when the page is slapped
-// down, slice and pie flying apart, hangs out a beat, and slides back in. The slice goes out flatter than its middle line
+// down, slice and pie flying apart and the slice inked in solid, hangs out a beat, and slides back in. The slice goes out flatter than its middle line
 // so it stays clear of the folded corner.
 const css = `
 .la-file-chart-pie__page { transform-box: view-box; transform-origin: 12px 12px; }
 .la-file-chart-pie:hover .la-file-chart-pie__page, .la-file-chart-pie.la-on .la-file-chart-pie__page { animation: la-file-chart-pie-handle 1s both; }
-.la-file-chart-pie:hover .la-file-chart-pie__slice, .la-file-chart-pie.la-on .la-file-chart-pie__slice { animation: la-file-chart-pie-slice 1s both; }
+.la-file-chart-pie:hover .la-file-chart-pie__slice, .la-file-chart-pie.la-on .la-file-chart-pie__slice { animation: la-file-chart-pie-slice 1s both, la-file-chart-pie-ink 1s both; }
 .la-file-chart-pie:hover .la-file-chart-pie__rest, .la-file-chart-pie.la-on .la-file-chart-pie__rest { animation: la-file-chart-pie-rest 1s both; }
 @keyframes la-file-chart-pie-handle {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
@@ -23,8 +23,13 @@ const css = `
 @keyframes la-file-chart-pie-slice {
   0% { transform: none; animation-timing-function: ease-in-out; }
   20%, 30% { transform: translate(-1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 64% { transform: translate(1.6px, -.5px); animation-timing-function: ease-in-out; }
+  48%, 64% { transform: translate(1.8px, -.5px); animation-timing-function: ease-in-out; }
   92%, 100% { transform: none; }
+}
+@keyframes la-file-chart-pie-ink {
+  0%, 34% { fill: transparent; animation-timing-function: linear; }
+  39%, 66% { fill: currentColor; animation-timing-function: linear; }
+  71%, 100% { fill: transparent; }
 }
 @keyframes la-file-chart-pie-rest {
   0%, 30% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

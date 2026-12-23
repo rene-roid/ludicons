@@ -28,11 +28,11 @@ const css = `
   68%, 100% { opacity: 0; }
 }
 @keyframes la-folder-flap {
-  0% { transform: translateX(1px) skewX(8deg) scaleY(1.75); opacity: 0; animation-timing-function: steps(1, end); }
-  2% { transform: translateX(1px) skewX(8deg) scaleY(1.75); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 0; animation-timing-function: steps(1, end); }
+  2% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   14%, 61% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  67.9% { transform: translateX(1px) skewX(8deg) scaleY(1.75); opacity: 1; animation-timing-function: steps(1, end); }
-  68%, 100% { transform: translateX(1px) skewX(8deg) scaleY(1.75); opacity: 0; }
+  67.9% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 1; animation-timing-function: steps(1, end); }
+  68%, 100% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 0; }
 }
 @keyframes la-folder-page {
   0%, 11% { transform: translateY(-20px); animation-timing-function: cubic-bezier(.4, .15, .9, .7); }
@@ -77,7 +77,7 @@ export function FolderIcon({ size = 24, animate, className, ...props }: FolderIc
         </mask>
         <mask id={holeId} maskUnits="userSpaceOnUse" stroke="none" x="0" y="0" width="24" height="24">
           <rect x="0" y="0" width="24" height="24" fill="white" />
-          <rect className="la-folder__hole" x="6.5" y="10" width="11" height="14" rx="3" fill="black" />
+          <rect className="la-folder__hole" x="6.5" y="10" width="11" height="12.2" rx="3" fill="black" />
         </mask>
       </defs>
       <g className="la-folder__folder">

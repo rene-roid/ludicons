@@ -20,7 +20,7 @@ const css = `
 @keyframes la-calendar-arrow-down-leaf {
   0% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
   1.67% { opacity: 1; transform: translateY(-12px); animation-timing-function: ease-out; }
-  16.8% { opacity: 1; transform: translateY(-9.8px) skewY(9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  16.8% { opacity: 1; transform: translateY(-10.9px) skewY(9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
   40% { opacity: 1; transform: translateY(-4px) skewY(7deg); animation-timing-function: steps(1, end); }
   40.44%, 100% { opacity: 0; transform: translateY(-12px); }
 }
@@ -38,17 +38,17 @@ const css = `
 }
 @keyframes la-calendar-arrow-down-short {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.18% { opacity: 1; animation-timing-function: steps(1, end); }
+  25.62% { opacity: 1; animation-timing-function: steps(1, end); }
   40%, 100% { opacity: 0; }
 }
 @keyframes la-calendar-arrow-down-full {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   1.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  31.18%, 100% { opacity: 0; }
+  25.62%, 100% { opacity: 0; }
 }
 @keyframes la-calendar-arrow-down-arrow {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  16.67% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  16.67% { transform: translateY(-1.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
   38.33% { transform: translateY(1.5px); animation-timing-function: ease-out; }
   50% { transform: translateY(1.5px); animation-timing-function: ease-in-out; }
   84.44%, 100% { transform: none; }
@@ -80,7 +80,7 @@ export function CalendarArrowDownIcon({ size = 24, animate, className, ...props 
         {/* the turning leaf's bottom edge: short while it is beside the symbol, full width above it */}
         <g className="la-calendar-arrow-down__fx-leaf">
           <path className="la-calendar-arrow-down__fx-short" d="M3 21h9.37" />
-          <path className="la-calendar-arrow-down__fx-full" d="M3 21h18" />
+          <path className="la-calendar-arrow-down__fx-full" d="M3.5 21h17" />
         </g>
       </g>
       <g className="la-calendar-arrow-down__arrow">

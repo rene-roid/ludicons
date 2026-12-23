@@ -6,8 +6,8 @@ export interface SquareKanbanPlusIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Add a card: the plus winds back into its corner and jabs at the board, and a new card shoots out of its upright, runs
-// under the last column and is pushed up into the middle one, jolting the columns up a pixel. The longer column holds a
+// Add a card: the plus winds back into its corner and jabs at the board, and a new card is knocked out of its arm, lands
+// under the middle column and is pushed up into it, jolting the columns up a pixel. The longer column holds a
 // beat, then closes up again. The card and the longer column are stand-ins.
 const css = `
 .la-square-kanban-plus .la-square-kanban-plus__fx-card { opacity: 0; }
@@ -25,9 +25,9 @@ const css = `
   66%, 100% { transform: none; }
 }
 @keyframes la-square-kanban-plus-card {
-  0%, 29.9% { opacity: 0; transform: translateX(5px); animation-timing-function: steps(1, end); }
-  30% { opacity: 1; transform: translateX(5px); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
-  44%, 52.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  0%, 29.9% { opacity: 0; transform: translateX(2.5px); animation-timing-function: steps(1, end); }
+  30% { opacity: 1; transform: translateX(2.5px); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
+  36%, 52.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   53%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-square-kanban-plus-lift {

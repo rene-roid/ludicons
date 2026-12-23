@@ -662,20 +662,20 @@ alphabetical order lucide.dev/icons lists them.
 | 276 | `briefcase-business` | `briefcase-business.tsx` | set down with a thud; the latch and flap fly up, then are snapped shut and the case dips | ✅ done |
 | 277 | `briefcase-conveyor-belt` | `briefcase-conveyor-belt.tsx` | belt creeps back and shoots forward so the case tips onto its back corner, stops dead and the case pitches onto its front corner, then drops flat | ✅ done |
 | 278 | `briefcase-medical` | `briefcase-medical.tsx` | set down with a thud, then its cross thumps twice like a heartbeat | ✅ done |
-| 279 | `briefcase-plus` | `briefcase-plus.tsx` | set down with a thud, then the plus lifts and slams back into its corner, driving the case down | ✅ done |
+| 279 | `briefcase-plus` | `briefcase-plus.tsx` | set down with a thud, then the plus springs up out of its corner, the case's cut edges giving way, and is slammed back in, driving the case down | ✅ done |
 | 302 | `calendar` | `calendar.tsx` | two months fly by: the page's corner is picked up and the leaf swings up over the rings, then the next one, each tugging the calendar up | ✅ done |
 | 303 | `calendar-1` | `calendar-1.tsx` | the page and its 1 are turned up over the rings; a new 1 drops from under the header onto the fresh page with a thud | ✅ done |
-| 304 | `calendar-arrow-down` | `calendar-arrow-down.tsx` | the arrow lifts, then plunges as the last page swings back down from the rings and slaps flat | ✅ done |
+| 304 | `calendar-arrow-down` | `calendar-arrow-down.tsx` | the arrow lifts a little, then plunges as the last page swings back down from the rings and slaps flat | ✅ done |
 | 305 | `calendar-arrow-left` | `calendar-arrow-left.tsx` | the arrow draws back, then darts left as the last page swings back down and slaps flat | ✅ done |
 | 306 | `calendar-arrow-right` | `calendar-arrow-right.tsx` | the arrow draws back, then darts right as the page is turned up to the next one | ✅ done |
 | 307 | `calendar-arrow-up` | `calendar-arrow-up.tsx` | the arrow dips, then shoots up and throws the page up over the rings | ✅ done |
 | 309 | `calendar-check-2` | `calendar-check-2.tsx` | the page is turned up, then the tick draws back and flicks out, dipping the calendar | ✅ done |
 | 310 | `calendar-chevrons-left` | `calendar-chevrons-left.tsx` | the chevrons draw back and rush left while two pages in a row swing back down | ✅ done |
 | 311 | `calendar-chevrons-right` | `calendar-chevrons-right.tsx` | the chevrons draw back and rush right while two pages in a row are turned up | ✅ done |
-| 312 | `calendar-clock` | `calendar-clock.tsx` | the clock's hands race round (geared 2:1) and the page turns up as they whirl; the leaf is only a short stub beside the clock | ✅ done |
+| 312 | `calendar-clock` | `calendar-clock.tsx` | the clock's hands race round and each full turn of the long one turns a page up over the rings, two in a row, tugging the calendar up | ✅ done |
 | 752 | `file` | `file.tsx` | the folded corner is peeled down across the sheet to twice its size, held, and laid back | ✅ done |
 | 753 | `file-archive` | `file-archive.tsx` | the zip pull runs up the page swallowing the teeth, then is yanked down closing them, tugging the page | ✅ done |
-| 754 | `file-axis-3d` | `file-axis-3d.tsx` | the axes are drawn into the origin, then up, across and depth shoot out in turn, depth across the page | ✅ done |
+| 754 | `file-axis-3d` | `file-axis-3d.tsx` | the axes are drawn into the origin, then up, across and depth shoot out past their length in turn and ease back together | ✅ done |
 | 755 | `file-badge` | `file-badge.tsx` | page is slapped down, the seal is peeled off tilted and pressed back hard, jolting the page | ✅ done |
 | 756 | `file-box` | `file-box.tsx` | page is slapped down so hard the parcel is thrown up tilting and thuds back | ✅ done |
 | 757 | `file-braces` | `file-braces.tsx` | braces draw apart as the page tips, snap together on the slap, ease apart | ✅ done |
@@ -683,19 +683,19 @@ alphabetical order lucide.dev/icons lists them.
 | 759 | `file-chart-column` | `file-chart-column.tsx` | bars jump one after another to new values when the page is slapped down, hold, go back | ✅ done |
 | 760 | `file-chart-column-increasing` | `file-chart-column-increasing.tsx` | bars sink flat as the page tips, then shoot up one after another, tallest last | ✅ done |
 | 761 | `file-chart-line` | `file-chart-line.tsx` | last leg slumps as the page tips, then rips up to a new high on the slap and eases to its value | ✅ done |
-| 762 | `file-chart-pie` | `file-chart-pie.tsx` | slice and pie burst apart on the slap, hang, and slide back together | ✅ done |
+| 762 | `file-chart-pie` | `file-chart-pie.tsx` | slice and pie burst apart on the slap, the slice inked in solid, hang, and slide back together | ✅ done |
 | 763 | `file-check` | `file-check.tsx` | tick presses down pulling its long stroke in, then flicks out as the page is slapped straight | ✅ done |
 | 764 | `file-check-corner` | `file-check-corner.tsx` | same flick as file-check, at the page corner | ✅ done |
-| 765 | `file-clock` | `file-clock.tsx` | the hands race (long twice round, short once) while the page is tipped and slapped down; hands are tiny at 24px, the page carries it | ✅ done |
+| 765 | `file-clock` | `file-clock.tsx` | a dark wedge sweeps round the dial like a kitchen timer, the dial is full as the page is slapped down, and the wedge runs out again | ✅ done |
 | 766 | `file-code` | `file-code.tsx` | angle brackets draw apart as the page tips, snap into a closed diamond on the slap, ease apart | ✅ done |
-| 832 | `folder` | `folder.tsx` | The front leans open, a page drops in from above and vanishes behind it, the folder claps shut with a thud | ✅ done |
+| 832 | `folder` | `folder.tsx` | The front leans open, a page drops in from above and vanishes behind it, the folder claps shut with a thud (stray cut in the back edge and thick front fixed) | ✅ done |
 | 833 | `folder-archive` | `folder-archive.tsx` | Folder hops; the zip pull runs up the teeth, then is zipped back down into the bottom edge with a jolt | ✅ done |
 | 834 | `folder-bookmark` | `folder-bookmark.tsx` | Folder hops; the ribbon is tugged down long, held, and slides back up | ✅ done |
 | 835 | `folder-check` | `folder-check.tsx` | Folder hops while the check's long stroke is pulled back, then it flicks out and knocks the folder down | ✅ done |
-| 836 | `folder-clock` | `folder-clock.tsx` | Folder hops; the clock's hands whirl round (geared 2:1) and stop together; small dial, so a small beat | ✅ done |
+| 836 | `folder-clock` | `folder-clock.tsx` | Folder hops; a dark wedge sweeps round the dial like a kitchen timer, jolts the folder when full, and runs out again | ✅ done |
 | 837 | `folder-closed` | `folder-closed.tsx` | The front leans open, a page slides up out of it, drops back in, the folder claps shut with a thud | ✅ done |
 | 838 | `folder-code` | `folder-code.tsx` | Folder hops; the brackets squeeze, spring apart, a slash is typed between them, and they close up | ✅ done |
-| 839 | `folder-cog` | `folder-cog.tsx` | Folder hops; the cog winds back and is cranked in two hard pulls that kick the folder aside; round shape, so the turn is subtle | ✅ done |
+| 839 | `folder-cog` | `folder-cog.tsx` | Folder hops; the cog turns in two hard clicks, each cranking the folder a notch further over the other way, then unwinds | ✅ done |
 | 840 | `folder-dot` | `folder-dot.tsx` | Folder hops; the loose dot rolls into the left wall, then the right one, knocking the folder each time | ✅ done |
 | 841 | `folder-down` | `folder-down.tsx` | Folder hops; the arrow plunges out through the bottom edge and the next one comes in from the top edge | ✅ done |
 | 842 | `folder-git` | `folder-git.tsx` | Folder hops; the line stretches wall to wall, the commit slides out left as the next slides in from the right | ✅ done |
@@ -719,11 +719,11 @@ alphabetical order lucide.dev/icons lists them.
 | 909 | `git-merge-conflict` | `git-merge-conflict.tsx` | the commit runs up to merge, rams the X aside, and the X snaps back and throws it home | ✅ done |
 | 910 | `git-pull-request` | `git-pull-request.tsx` | the line draws back into its commit, then shoots across the gap, plugs into the base commit, which is knocked back and lights up | ✅ done |
 | 966 | `handbag` | `handbag.tsx` | handle flops down over the front, is snatched back up, the bag swings from the hand and is set down | ✅ done |
-| 1098 | `letter-a` | `letter-a.tsx` | The crossbar is hoisted up between the legs to the apex, dropped to the feet, and slid back to its notch; it always spans the legs. | ✅ done |
+| 1098 | `letter-a` | `letter-a.tsx` | The crossbar is hoisted between the legs, dropped to the feet where it closes the A into a triangle for a beat, and slides back to its notch. | ✅ done |
 | 1099 | `letter-b` | `letter-b.tsx` | The two bowls work like pistons on the stem: the upper one slides in as the lower one pushes out, then they swap and slide home. | ✅ done |
 | 1100 | `letter-c` | `letter-c.tsx` | A ring being closed: the gap yawns wide, the two tips snap round until they meet and it reads as an O, and it is opened up again. | ✅ done |
 | 1101 | `letter-d` | `letter-d.tsx` | It rolls over onto its round belly, rocks there once, and rolls back up onto its feet. | ✅ done |
-| 1102 | `letter-e` | `letter-e.tsx` | The three arms are pulled into the stem and shot back out one after another, top to bottom. | ✅ done |
+| 1102 | `letter-e` | `letter-e.tsx` | The stem is rammed through its three arms to their far ends, so it reads as a backwards E for a moment, and slides home. | ✅ done |
 | 1103 | `letter-f` | `letter-f.tsx` | A railway semaphore: both arms drop on their hinges at the mast, hang, and are pulled back up level. | ✅ done |
 | 1104 | `letter-g` | `letter-g.tsx` | A timer knob: it is wound back in three clicks and let go, so it runs round to where it was. | ✅ done |
 | 1105 | `letter-h` | `letter-h.tsx` | A pump: one post goes up while the other goes down, the crossbar tilting between them, then they swap and level out. | ✅ done |
@@ -796,7 +796,7 @@ alphabetical order lucide.dev/icons lists them.
 | 1762 | `square-axis-vertical` | `square-axis-vertical.tsx` | cut in two: the axis draws back while the halves close into one whole square; then it slices down from the top like a blade and the halves spring apart, jump clear and ease back | ✅ done |
 | 1763 | `square-bookmark` | `square-bookmark.tsx` | the ribbon is drawn up into the top edge, drops right down the page and slides back up to its mark | ✅ done |
 | 1764 | `square-bottom-dashed-scissors` | `square-bottom-dashed-scissors.tsx` | the dashed bottom heals into a whole line and two snips of the scissors cut the gaps back in | ✅ done |
-| 1765 | `square-chart-gantt` | `square-chart-gantt.tsx` | a "today" line is dragged back, unrolling the bars, then time runs forward and the bars fill in behind it | ✅ done |
+| 1765 | `square-chart-gantt` | `square-chart-gantt.tsx` | a "today" line is dragged back, unrolling the bars, then time runs forward and the bars fill in behind it (cleaner exit) | ✅ done |
 | 1766 | `square-check` | `square-check.tsx` | the tick is pulled part way back while pressing the box down, then flicked out as the box springs free | ✅ done |
 | 1767 | `square-check-big` | `square-check-big.tsx` | same press and flick as square-check, with the big tick shooting out through the open corner | ✅ done |
 | 1768 | `square-chevron-down` | `square-chevron-down.tsx` | go down: the chevron is drawn back, dashes down, stops dead short of the wall and its momentum shoves the whole button down; both ease home | ✅ done |
@@ -807,23 +807,23 @@ alphabetical order lucide.dev/icons lists them.
 | 1773 | `square-chevrons-left` | `square-chevrons-left.tsx` | skip ahead: the back chevron winds back and rams left into the front one, the blow shoves the front chevron and the whole button left, and all ease back into step | ✅ done |
 | 1774 | `square-chevrons-right` | `square-chevrons-right.tsx` | skip ahead: the back chevron winds back and rams right into the front one, the blow shoves the front chevron and the whole button right, and all ease back into step | ✅ done |
 | 1775 | `square-chevrons-up` | `square-chevrons-up.tsx` | skip ahead: the back chevron winds back and rams up into the front one, the blow shoves the front chevron and the whole button up, and all ease back into step | ✅ done |
-| 1776 | `square-code` | `square-code.tsx` | the brackets open wide like jaws, snap together into one closed diamond, hold, and ease apart | ✅ done |
+| 1776 | `square-code` | `square-code.tsx` | the brackets are squeezed shut into a diamond, a slash is struck between them (</>) and the box bursts wider to make room, then it all closes up | ✅ done |
 | 1777 | `square-dashed` | `square-dashed.tsx` | marching ants: like a live selection, the dashes march clockwise round the outline and glide to a stop a quarter of the way round, where they fit the original again | ✅ done |
 | 1778 | `square-dashed-bottom` | `square-dashed-bottom.tsx` | marching ants: the dashed stretch runs one whole lap clockwise round the box, spreading over half the outline on the way and closing up as it glides back into the bottom | ✅ done |
-| 1779 | `square-dashed-bottom-code` | `square-dashed-bottom-code.tsx` | the brackets snap shut into a diamond and the dashed bottom edge closes with the same click | ✅ done |
+| 1779 | `square-dashed-bottom-code` | `square-dashed-bottom-code.tsx` | as square-code: diamond, then </> bursts the box wider and stretches its dashed bottom edge apart, then it closes up | ✅ done |
 | 1780 | `square-dashed-kanban` | `square-dashed-kanban.tsx` | a card drops out of the first column, moves under the second, then on to the last; a new one fills in (matches square-kanban) | ✅ done |
 | 1781 | `square-dashed-mouse-pointer` | `square-dashed-mouse-pointer.tsx` | the pointer drags the selection's free corner in until it is small, then drags it back out to full size | ✅ done |
 | 1782 | `square-dashed-plus` | `square-dashed-plus.tsx` | the plus is pressed small, springs open to the walls and seals the dashed outline into a whole box, then lets go | ✅ done |
 | 1783 | `square-dashed-search` | `square-dashed-search.tsx` | the lens sweeps one smooth loop through the empty selection and returns; its corner is whole meanwhile | ✅ done |
 | 1784 | `square-dashed-text` | `square-dashed-text.tsx` | A caret deletes the text line by line, then types all three lines back a word at a time | ✅ done |
 | 1786 | `square-dashed-x` | `square-dashed-x.tsx` | The X lifts off tilted and slams down; the blow knocks every loose dash of the box outward, then they draw back | ✅ done |
-| 1789 | `square-divide` | `square-divide.tsx` | Bar and dots gather into one ball, then the bar slices through and splits it into two halves that fly apart | ✅ done |
+| 1789 | `square-divide` | `square-divide.tsx` | bar and dots gather into one big ball, then the bar slices through and splits it into two halves that fly apart | ✅ done |
 | 1790 | `square-dot` | `square-dot.tsx` | The dot is a ball that bounces off the right, top and left walls and rolls back to the middle; the box jolts at each hit | ✅ done |
-| 1791 | `square-equal` | `square-equal.tsx` | The top bar shortens, then the bottom one in turn, until both are the same length again | ✅ done |
+| 1791 | `square-equal` | `square-equal.tsx` | a pair of scales: the two bars tip right down to the left, over to the right, and come level: equal | ✅ done |
 | 1792 | `square-exclamation-point` | `square-exclamation-point.tsx` | The mark nods off leaning over, starts awake into an upright hop and stamps down; the sign dips 1px | ✅ done |
 | 1793 | `square-function` | `square-function.tsx` | The crossbar draws back and is shot through the stem; the f leans over with the blow | ✅ done |
 | 1794 | `square-kanban` | `square-kanban.tsx` | A card leaves the first column, stops in the middle one and docks in the last; a new card fills the first | ✅ done |
-| 1795 | `square-kanban-plus` | `square-kanban-plus.tsx` | The plus winds back and jabs; a new card shoots out of it and is pushed up into the middle column | ✅ done |
+| 1795 | `square-kanban-plus` | `square-kanban-plus.tsx` | the plus winds back and jabs, knocking a new card out under the middle column; it is pushed up into it | ✅ done |
 | 1796 | `square-letter-a` | `square-letter-a.tsx` | The A keycap pops up showing its thick front edge, holds a beat, then is typed: it slams down flush and the key dips and eases to rest | ✅ done |
 | 1797 | `square-letter-b` | `square-letter-b.tsx` | The B keycap pops up showing its thick front edge, holds a beat, then is typed: it slams down flush and the key dips and eases to rest | ✅ done |
 | 1798 | `square-letter-c` | `square-letter-c.tsx` | The C keycap pops up showing its thick front edge, holds a beat, then is typed: it slams down flush and the key dips and eases to rest | ✅ done |
@@ -857,7 +857,7 @@ alphabetical order lucide.dev/icons lists them.
 | 1826 | `square-minus` | `square-minus.tsx` | Collapse toggle: a second bar swings up to make a plus, then drops flat with a slap; the box dips 1px | ✅ done |
 | 1827 | `square-mouse-pointer` | `square-mouse-pointer.tsx` | The pointer glides into the box, which closes into a whole button, clicks it (it sinks 1px) and glides back out | ✅ done |
 | 1828 | `square-off` | `square-off.tsx` | the slash retracts and the square heals whole, holds, then the slash strikes back, reopening each cut and knocking the square 1px along the slash | ✅ done |
-| 1836 | `square-pause` | `square-pause.tsx` | the two bars pump against each other like pistons, then stop dead level: paused | ✅ done |
+| 1836 | `square-pause` | `square-pause.tsx` | the two bars pump against each other like pistons, then the pause button goes down 1px and both stop dead level | ✅ done |
 | 1837 | `square-pen` | `square-pen.tsx` | the pen writes a wavy line across the page, tip on the ink, then swings home as the line fades | ✅ done |
 | 1838 | `square-percent` | `square-percent.tsx` | the percent clicks an eighth of a turn into a division sign, holds, then rolls on round to a percent | ✅ done |
 | 1839 | `square-pi` | `square-pi.tsx` | pi turns pi radians to stand on its head, holds, then turns another pi back onto its feet | ✅ done |
@@ -868,7 +868,7 @@ alphabetical order lucide.dev/icons lists them.
 | 1844 | `square-power` | `square-power.tsx` | the upright is pressed into the ring, the button dips and the ring runs out; it pops up and a charge races round the ring | ✅ done |
 | 1845 | `square-radical` | `square-radical.tsx` | the root is reeled back to its first tick, then cracked out in one flick that shoves the button 1px | ✅ done |
 | 1847 | `square-scissors` | `square-scissors.tsx` | the blades turn about their screw with their finger holes: two wide snips | ✅ done |
-| 1848 | `square-sigma` | `square-sigma.tsx` | the top bar is pressed down like an adding-machine lever, the waist folds and the letter unfolds again | ✅ done |
+| 1848 | `square-sigma` | `square-sigma.tsx` | the sigma squeezes, its bars are pulled apart until it stands the full height of the box, then it claps shut on the total with a 1px dip | ✅ done |
 | 1849 | `square-slash` | `square-slash.tsx` | the slash winds back, strikes corner to corner, and the square's two halves slip apart along the cut and close up | ✅ done |
 | 1850 | `square-sparkles` | `square-sparkles.tsx` | the light passes between the sparkles: the big one turns and dwindles to a glint as the small one flares, then turns on and bursts back lit solid | ✅ done |
 | 1853 | `square-star` | `square-star.tsx` | the star winds back until it hangs upside down, whirls upright and swells as it fills in solid, then the light drains back to outline | ✅ done |
@@ -912,6 +912,239 @@ alphabetical order lucide.dev/icons lists them.
 | 2069 | `user-round-group` | `user-round-group.tsx` | same team cheer | ✅ done |
 
 Improved in this batch (their rows above are updated): `circle-exclamation-point`, `circle-minus`, `circle-plus`, `circuit-board`, `cloud-exclamation-point`, `code-xml`, `activity`, `air-vent`, `alarm-smoke`, `align-horizontal-distribute-end`, `align-vertical-distribute-end`, `antenna`, `app-window-mac`, `app-window-mac-plus`, `app-window-plus`, `app-window-x`, `app-window-mac-x`, `audio-waveform`, `balcony`, `banknote-arrow-down`, `banknote-arrow-up`, `barcode`, `battery-full`, `boxes`, `brain-circuit`, `cake`, `calculator`, `calendar-range`, `chart-bar-increasing`, `chart-candlestick`, `chart-column-increasing`, `chart-line`, `chart-network`, `chart-spline`, `circle-check`, `circle-check-big`.
+
+## Batch 34 — 20 agents in parallel, by family (wave 2) (938 / 2177)
+
+| # | Icon | File | Animation | Status |
+|---|------|------|-----------|--------|
+| 293 | `building-complex` | `building-complex.tsx` | lights go out, the tower sinks into the ground level with the wing, shoots back up and its floors light up, lower first | ✅ done |
+| 294 | `building-complex-plus` | `building-complex-plus.tsx` | same tower motion; the plus closes to a minus as the tower sinks and springs open as it shoots up | ✅ done |
+| 399 | `chess-bishop` | `chess-bishop.tsx` | a deep bow: the bishop draws himself up and leans back, then bows low from the waist over his planted base, holds it, and straightens up again | ✅ done |
+| 400 | `chess-king` | `chess-king.tsx` | checkmate: the king rocks back, then topples over and falls flat on his side with his cross to the right; he lies there a beat, resigned, and is stood back up | ✅ done |
+| 401 | `chess-knight` | `chess-knight.tsx` | rearing up: the horse gathers itself and rears right back on its hind corner, tosses its head, then crashes down with a leap forward and backs into place | ✅ done |
+| 402 | `chess-pawn` | `chess-pawn.tsx` | on the march: the little foot soldier stomps along on its base, left, right, left, right | ✅ done |
+| 403 | `chess-queen` | `chess-queen.tsx` | foot down: the queen tips up on one corner of her base and stamps it down so hard that the three jewels jump off the points of her crown, then drop back on one after another | ✅ done |
+| 404 | `chess-rook` | `chess-rook.tsx` | charging down its file: the rook backs up along the floor, rushes straight across and brakes so hard that it tips up on its front corner, drops flat again with a thud and slides home | ✅ done |
+| 431 | `church` | `church.tsx` | the cross is drawn up into the steeple and a solid bell comes down, tolls side to side with its clapper, and the cross returns (bell is smallish at 24px) | ✅ done |
+| 524 | `clipboard` | `clipboard.tsx` | Pulled aside, let go: the board swings from its fixed clip like a sign on a hook and comes to hang straight | ✅ done |
+| 525 | `clipboard-check` | `clipboard-check.tsx` | The tick's long stroke is pressed back, leaning the board aside; the flick out sets the board swinging from its clip | ✅ done |
+| 526 | `clipboard-clock` | `clipboard-clock.tsx` | The clock's hands race round (long hand twice, short hand once) while board and clock swing from the clip | ✅ done |
+| 527 | `clipboard-copy` | `clipboard-copy.tsx` | The arrow winds back in the slot, darts in and rams the far wall, knocking the board into a swing | ✅ done |
+| 528 | `clipboard-list` | `clipboard-list.tsx` | Board pulled aside, both lines drawn back to a dot; as it swings they are written out again one after the other | ✅ done |
+| 529 | `clipboard-minus` | `clipboard-minus.tsx` | The board tilts, the minus slides downhill into the side wall and the blow swings the board the other way | ✅ done |
+| 530 | `clipboard-paste` | `clipboard-paste.tsx` | The arrow is drawn back inside, shoots out of the slot, and the recoil swings the board the other way | ✅ done |
+| 531 | `clipboard-pen` | `clipboard-pen.tsx` | The pen reaches in and writes a wavy line across the foot of the board, dragging it on its clip; the ink runs out | ✅ done |
+| 532 | `clipboard-pen-line` | `clipboard-pen-line.tsx` | The pen returns to the start of the line, rules it across the board, tipping upright, dragging the board; the ink runs out | ✅ done |
+| 533 | `clipboard-plus` | `clipboard-plus.tsx` | The plus is lifted off tilted and slapped back on from the side, which sends the board swinging from its clip | ✅ done |
+| 580 | `club` | `club.tsx` | top-heavy: the club leans back on its thin stem, loses its balance and tumbles right over, rolling lobe over lobe, back up onto its stem | ✅ done |
+| 602 | `container` | `container.tsx` | Crane tips the container up by its far end onto its bottom corner, holds it and drops it flat; the steel box jolts | ✅ done |
+| 660 | `diamond` | `diamond.tsx` | over it goes: balanced on its point, the diamond leans back, topples over and slaps down flat on its side, a square for a beat, then is heaved on up onto its next point | ✅ done |
+| 661 | `diamond-minus` | `diamond-minus.tsx` | knocked over: the minus draws back and jabs its end into the right corner, and the diamond topples over onto its flat side, a square for a beat with the minus still level, then is heaved on up onto its next point | ✅ done |
+| 662 | `diamond-percent` | `diamond-percent.tsx` | percent means divide: the diamond topples over onto its flat side and the percent sign goes with it, a level division sign in a square for a beat, then as the diamond is heaved up onto its next point the sign swings on round, its two dots trading places | ✅ done |
+| 708 | `earth` | `earth.tsx` | leans onto its axis and turns one lap, continents drifting across the disc, then rights itself | ✅ done |
+| 709 | `earth-lock` | `earth-lock.tsx` | shackle swings open and the Earth turns freely; it snaps shut and the Earth stops dead with a clunk | ✅ done |
+| 745 | `factory` | `factory.tsx` | three machines pump in turn and each stroke pushes a cloud of smoke out of the chimney, blown over the saw-tooth roof | ✅ done |
+| 881 | `gallery-horizontal` | `gallery-horizontal.tsx` | swiped on by one: the picture glides left and folds into the thin edge, the right-hand edge unfolds into the next picture | ✅ done |
+| 882 | `gallery-horizontal-end` | `gallery-horizontal-end.tsx` | flicked to the end: the front picture folds back into the stack, the stack moves one place, a fresh picture unfolds in front | ✅ done |
+| 883 | `gallery-thumbnails` | `gallery-thumbnails.tsx` | the big picture shrinks into the first thumbnail, then the last thumbnail opens up into the big picture | ✅ done |
+| 884 | `gallery-vertical` | `gallery-vertical.tsx` | gallery-horizontal turned: swiped up by one picture | ✅ done |
+| 885 | `gallery-vertical-end` | `gallery-vertical-end.tsx` | gallery-horizontal-end turned: the front picture folds up into the stack and a fresh one unfolds below | ✅ done |
+| 918 | `globe` | `globe.tsx` | wound back, then whirls round with meridians sweeping across while the axis leans, glides upright | ✅ done |
+| 919 | `globe-ban` | `globe-ban.tsx` | ban sign turns a quarter like a valve and the globe spins; its bar is wrenched back and the globe stops dead | ✅ done |
+| 920 | `globe-check` | `globe-check.tsx` | check draws back, flicks out and sends the globe spinning | ✅ done |
+| 921 | `globe-clock` | `globe-clock.tsx` | hands wind back and race round (long twice, short once) and the globe turns with them | ✅ done |
+| 922 | `globe-code` | `globe-code.tsx` | brackets click into a diamond, spring apart and send the globe spinning | ✅ done |
+| 923 | `globe-lock` | `globe-lock.tsx` | shackle swings open and the globe spins freely; it snaps shut and the globe stops dead with a clunk | ✅ done |
+| 924 | `globe-off` | `globe-off.tsx` | slash retracts, the globe heals and spins; the slash strikes across and it stops dead | ✅ done |
+| 925 | `globe-plus` | `globe-plus.tsx` | plus is wound back and turned half round like a screw, driving the globe's spin | ✅ done |
+| 926 | `globe-x` | `globe-x.tsx` | one stroke of the X draws back and the globe spins; it strikes across again and the globe stops dead | ✅ done |
+| 957 | `hand` | `hand.tsx` | waves hello from the wrist: two broad swings (22 degrees out, 9 back), then stands up straight | ✅ done |
+| 958 | `hand-coins` | `hand-coins.tsx` | the hand dips and tosses the coin off its palm up high while the other coin drops beside it, then catches it and gives under its weight | ✅ done |
+| 959 | `hand-fist` | `hand-fist.tsx` | a punch at you: drawn back small and cocked, held an instant, then thrown so hard it bursts out of the frame (intentional overflow) | ✅ done |
+| 960 | `hand-grab` | `hand-grab.tsx` | the fingers stretch up into an open hand, reach a beat, snap shut one behind the other, and the fist is tugged down with its catch | ✅ done |
+| 961 | `hand-heart` | `hand-heart.tsx` | the hand draws the heart in, holds it out, and it beats twice in the palm, lub-dub, the hand giving under each beat | ✅ done |
+| 962 | `hand-helping` | `hand-helping.tsx` | dips low, palm open, then heaves up strongly as if giving a leg up, holds, and lowers gently | ✅ done |
+| 963 | `hand-metal` | `hand-metal.tsx` | the horns fold into the fist, shoot up, and the hand headbangs: thrown back slowly, slammed forward hard, twice | ✅ done |
+| 964 | `hand-platter` | `hand-platter.tsx` | the cloche swings open on its right rim to show a pudding, is held open, then claps shut and the hand gives (intentional overflow) | ✅ done |
+| 965 | `hand-truck` | `hand-truck.tsx` | stood upright with a thud, held, then heaved back onto its wheel and rolled off | ✅ done |
+| 968 | `hands-folded` | `hands-folded.tsx` | the praying hands open out like a book, wait, press together palm to palm and bow | ✅ done |
+| 969 | `handshake` | `handshake.tsx` | the clasped hands are pumped up and down twice, hard, tilting with each pump | ✅ done |
+| 989 | `heart-crack` | `heart-crack.tsx` | the heart clenches, the crack runs to its point, the halves break apart and are held open, then are pressed back together with a squeeze | ✅ done |
+| 990 | `heart-handshake` | `heart-handshake.tsx` | the heart of clasped hands is pumped up and down twice like handshake; one path, so it only moves as a whole | ✅ done |
+| 991 | `heart-minus` | `heart-minus.tsx` | the minus reaches into the heart, which clenches round it, is pulled back out, and the heart beats lub-dub | ✅ done |
+| 992 | `heart-off` | `heart-off.tsx` | the slash pulls out, the heart heals and gives one strong beat, then the slash strikes through the second and it stops dead, knocked down | ✅ done |
+| 993 | `heart-plus` | `heart-plus.tsx` | the plus tilts back and punches into the heart, which clenches under the push and beats lub-dub | ✅ done |
+| 994 | `heart-pulse` | `heart-pulse.tsx` | a blank sweeps the trace left to right with the new beat drawn behind it, while the heart beats lub-dub | ✅ done |
+| 995 | `heart-x` | `heart-x.tsx` | the heart swells with its first beat, the lifted X slams down, and the heart is knocked back, flinches there and recovers | ✅ done |
+| 1005 | `hospital` | `hospital.tsx` | the cross flattens into a line across the facade, two heartbeats run along it, and it springs back up as the cross | ✅ done |
+| 1007 | `hotel` | `hotel.tsx` | rooms go dark, the two doors glide wide open under the awning and shut, then room lights come on one by one | ✅ done |
+| 1010 | `house` | `house.tsx` | a solid front door swings shut on its hinge, the slam rocks the house onto its corner, it drops back and the door opens | ✅ done |
+| 1011 | `house-arrow-left` | `house-arrow-left.tsx` | the arrow winds back and darts in through the doorway, the door slams behind it and rocks the house, reopens, next arrow arrives | ✅ done |
+| 1012 | `house-arrow-right` | `house-arrow-right.tsx` | the arrow is drawn into the house, the door slams and rocks it, then the door opens and the arrow shoots out | ✅ done |
+| 1013 | `house-cog` | `house-cog.tsx` | the cog cranks the front door shut in two clicks, the slam rocks the house, and it turns back to open the door | ✅ done |
+| 1014 | `house-heart` | `house-heart.tsx` | the heart beats twice and each thump rocks the house, first onto one corner, then the other | ✅ done |
+| 1025 | `image` | `image.tsx` | a day passes: the sun arcs across the sky, sets behind the summit and rises again on the left from behind the mountain's foot | ✅ done |
+| 1026 | `image-down` | `image-down.tsx` | the arrow is drawn up behind the ridge, shoots down out of the mountain and stops hard; the jolt knocks the sun down, then it rises again | ✅ done |
+| 1027 | `image-minus` | `image-minus.tsx` | the minus jabs into the picture and pokes the sun out of the sky; a new sun comes up | ✅ done |
+| 1028 | `image-off` | `image-off.tsx` | the slash pulls back and the picture heals, the sun sets and rises, then the slash cuts through it again | ✅ done |
+| 1029 | `image-play` | `image-play.tsx` | the triangle cocks back and kicks, and the sun runs out of the right side of the picture and in again from the left | ✅ done |
+| 1030 | `image-plus` | `image-plus.tsx` | sun and mountain sink out of the frame, the plus clicks round a quarter turn and pushes the mountain up again, the sun pops up after it | ✅ done |
+| 1031 | `image-sparkles` | `image-sparkles.tsx` | the big sparkle dives to the mountain's foot and runs up the slope like a wand, drawing the ridge behind it, then flies back to its corner | ✅ done |
+| 1032 | `image-up` | `image-up.tsx` | the arrow ducks into its shaft as the sun sinks, then springs up and the sun shoots up into the sky with it | ✅ done |
+| 1033 | `image-upscale` | `image-upscale.tsx` | the arrow shoots into its corner and the small picture grows to fill the whole dashed frame, holds, then shrinks back | ✅ done |
+| 1034 | `images` | `images.tsx` | the front photo circles to the back of the pile while the one behind comes round and lands in front | ✅ done |
+| 1064 | `land-plot` | `land-plot.tsx` | The flag is lowered to the ground on its foot, hoisted up and planted with a jolt; the boundary lines shoot out from under it | ✅ done |
+| 1067 | `laptop` | `laptop.tsx` | lid tips back, folds down on its hinge, claps shut (1px thud), stays closed a beat and swings open again | ✅ done |
+| 1068 | `laptop-minimal` | `laptop-minimal.tsx` | same as laptop: lid claps flat onto the keyboard line, then swings open | ✅ done |
+| 1069 | `laptop-minimal-check` | `laptop-minimal-check.tsx` | laptop-minimal's shut and open; the tick is pulled back as the lid falls and flicked out once it is open | ✅ done |
+| 1188 | `mail` | `mail.tsx` | The flap swings up on its hinge, stands open a beat and is slapped shut; the envelope drops with the blow | ✅ done |
+| 1189 | `mail-badge` | `mail-badge.tsx` | The rosette is peeled off as the flap opens, then stamped back on as the flap is slapped shut | ✅ done |
+| 1190 | `mail-check` | `mail-check.tsx` | The tick is drawn back while the flap opens and flicks out as it is slapped shut | ✅ done |
+| 1191 | `mail-clock` | `mail-clock.tsx` | The flap stands open while the hands race round twice, then is slapped shut when the time is up | ✅ done |
+| 1192 | `mail-dot` | `mail-dot.tsx` | The dot lifts while the flap opens, lands on the corner with weight and lights up solid | ✅ done |
+| 1193 | `mail-exclamation-point` | `mail-exclamation-point.tsx` | The flap flies open and the ! shakes about its dot like an alarm until the flap is slapped shut | ✅ done |
+| 1194 | `mail-minus` | `mail-minus.tsx` | The minus reaches into the open envelope's mouth, slides out along its own line and returns as the flap shuts | ✅ done |
+| 1195 | `mail-open` | `mail-open.tsx` | A written letter rises out of the open envelope in front of its flap, holds and slips back into the pocket | ✅ done |
+| 1196 | `mail-pen` | `mail-pen.tsx` | The pen reaches across the open envelope, writes a line, and goes home as the flap is slapped shut | ✅ done |
+| 1197 | `mail-plus` | `mail-plus.tsx` | The plus is pushed into the mouth of the envelope as the flap bursts open, then flies back as it shuts | ✅ done |
+| 1198 | `mail-question-mark` | `mail-question-mark.tsx` | The flap opens and the ? tilts its head one way then the other, straightening as the flap shuts | ✅ done |
+| 1199 | `mail-search` | `mail-search.tsx` | The flap opens, the lens travels in, looks along the inside and comes back out as it shuts | ✅ done |
+| 1200 | `mail-send` | `mail-send.tsx` | The plane winds back and shoots off to the upper right; the next one comes out of the envelope into its place | ✅ done |
+| 1201 | `mail-x` | `mail-x.tsx` | The X is lifted into the open envelope tilted, then slammed back down as the flap is slapped shut | ✅ done |
+| 1202 | `mailbox` | `mailbox.tsx` | The box is thumped down by the post landing in it and its flag swings up to stand on the roof, then down | ✅ done |
+| 1203 | `mails` | `mails.tsx` | The front envelope drops square onto the back one with a thud (one envelope), then is dealt back off the pile | ✅ done |
+| 1205 | `map` | `map.tsx` | The map folds up like an accordion along its creases, right to left, and is snapped open again | ✅ done |
+| 1206 | `map-minus` | `map-minus.tsx` | Same accordion fold; the minus is folded short with the last panel and struck back out as the map opens | ✅ done |
+| 1207 | `map-pin` | `map-pin.tsx` | The pin is plucked up, hangs tilted, drops and sticks by its tip with an impact line each side, then stands up straight | ✅ done |
+| 1208 | `map-pin-check` | `map-pin-check.tsx` | Pin drops and sticks; the check draws back while it is up and flicks out on landing | ✅ done |
+| 1209 | `map-pin-check-inside` | `map-pin-check-inside.tsx` | Pin drops and sticks; the check inside draws back while it is up and flicks out on landing | ✅ done |
+| 1210 | `map-pin-house` | `map-pin-house.tsx` | Pin drops and sticks; the landing knocks the house up onto its far corner and it drops flat again | ✅ done |
+| 1211 | `map-pin-minus` | `map-pin-minus.tsx` | Pin drops and sticks; the minus jabs in at it on landing and is pushed out as the pin stands up | ✅ done |
+| 1212 | `map-pin-minus-inside` | `map-pin-minus-inside.tsx` | Pin drops and sticks; the minus slides to the low side while it hangs, jabs across on landing, then centres | ✅ done |
+| 1213 | `map-pin-off` | `map-pin-off.tsx` | The slash draws back and the pin heals, is plucked up and drops as the slash strikes down, cuts it and nails it dead | ✅ done |
+| 1214 | `map-pin-pen` | `map-pin-pen.tsx` | While the pin is up the pen writes a line on the ground, the pin lands beside it and the pen swings home as the ink runs out | ✅ done |
+| 1291 | `monitor` | `monitor.tsx` | screensaver: a logo drifts, bounces off the walls, hits the corner dead on, blinks, and the knock tips the screen on its stand | ✅ done |
+| 1292 | `monitor-activity` | `monitor-activity.tsx` | two heartbeats run across the screen like a live ECG and the last one stops in place (same idea as square-activity) | ✅ done |
+| 1293 | `monitor-check` | `monitor-check.tsx` | tick is drawn back while the screen leans away, then flicks out and swings the screen over | ✅ done |
+| 1294 | `monitor-cloud` | `monitor-cloud.tsx` | cloud leans back, sails out behind the right edge while the next one follows it in from the left | ✅ done |
+| 1295 | `monitor-cog` | `monitor-cog.tsx` | cog turns in two hard clicks, each cranking the screen a notch over on its stand, then unwinds | ✅ done |
+| 1296 | `monitor-dot` | `monitor-dot.tsx` | notification dot drops out of its corner, bounces once on the screen's floor and lands back in the notch, tipping the screen | ✅ done |
+| 1297 | `monitor-down` | `monitor-down.tsx` | arrow winds up, plunges out through the screen's floor (1px knock) and the next one comes in from the top | ✅ done |
+| 1298 | `monitor-off` | `monitor-off.tsx` | slash retracts, monitor heals, the screensaver logo drifts until the slash strikes, kills the picture and knocks the monitor 1px | ✅ done |
+| 1299 | `monitor-pause` | `monitor-pause.tsx` | pairs of bars race across the screen and stop dead; the halt pitches the screen forward on its stand | ✅ done |
+| 1372 | `package` | `package.tsx` | Parcel tumbles corner over corner in three thuds; the tape goes round from side to side and lands back on top | ✅ done |
+| 1373 | `package-2` | `package-2.tsx` | Tape is pulled over the lid and right down the front, tugging the parcel down, then whips back up | ✅ done |
+| 1374 | `package-arrow-bend-up-left` | `package-arrow-bend-up-left.tsx` | Return to sender: the arrow draws back, shoots left and knocks the parcel round; both ease home | ✅ done |
+| 1375 | `package-check` | `package-check.tsx` | Tape is pulled back and pressed down, then the tick flicks out and knocks the parcel | ✅ done |
+| 1376 | `package-minus` | `package-minus.tsx` | Tape is pressed down, then the minus draws in and jabs left, shoving the parcel aside | ✅ done |
+| 1377 | `package-open` | `package-open.tsx` | Flaps fold up and shut, the closed parcel strains for a beat, then the flaps burst open again | ✅ done |
+| 1378 | `package-pen` | `package-pen.tsx` | Pen rules a signature line beside the parcel, which tilts back to give it room, then goes back | ✅ done |
+| 1379 | `package-plus` | `package-plus.tsx` | Tape is pressed down, then the plus is picked up turning and slammed back in, driving the parcel down | ✅ done |
+| 1380 | `package-question-mark` | `package-question-mark.tsx` | Parcel is shaken to guess what is inside, then the question mark tilts its head on its dot | ✅ done |
+| 1381 | `package-search` | `package-search.tsx` | Lens leaves its corner and inspects the front and then the lid, and glides home; the cut corner heals meanwhile | ✅ done |
+| 1382 | `package-x` | `package-x.tsx` | Tape is pressed down, then the cross is lifted off tilted and slammed back, knocking the parcel away | ✅ done |
+| 1390 | `panel-bottom` | `panel-bottom.tsx` | The panel is pulled out wide, slammed shut into its wall so the frame jolts, stays shut a beat and glides open | ✅ done |
+| 1391 | `panel-bottom-close` | `panel-bottom-close.tsx` | The chevron winds back and shoves the panel shut into its wall (frame jolts), flips to the open direction, brings the panel back out and flips back | ✅ done |
+| 1392 | `panel-bottom-dashed` | `panel-bottom-dashed.tsx` | The dashes are drawn across to the far side one after another like a curtain on a rail, hold, and are drawn back | ✅ done |
+| 1393 | `panel-bottom-open` | `panel-bottom-open.tsx` | The chevron flips and slips the panel shut, flips back, winds up at the wall and flings the panel open, jolting the frame | ✅ done |
+| 1394 | `panel-left` | `panel-left.tsx` | The panel is pulled out wide, slammed shut into its wall so the frame jolts, stays shut a beat and glides open | ✅ done |
+| 1395 | `panel-left-close` | `panel-left-close.tsx` | The chevron winds back and shoves the panel shut into its wall (frame jolts), flips to the open direction, brings the panel back out and flips back | ✅ done |
+| 1396 | `panel-left-dashed` | `panel-left-dashed.tsx` | The dashes are drawn across to the far side one after another like a curtain on a rail, hold, and are drawn back | ✅ done |
+| 1397 | `panel-left-open` | `panel-left-open.tsx` | The chevron flips and slips the panel shut, flips back, winds up at the wall and flings the panel open, jolting the frame | ✅ done |
+| 1398 | `panel-left-right-dashed` | `panel-left-right-dashed.tsx` | Both dashed edges are drawn toward the middle, shut into their own walls leaving a clear window, then glide open | ✅ done |
+| 1399 | `panel-right` | `panel-right.tsx` | The panel is pulled out wide, slammed shut into its wall so the frame jolts, stays shut a beat and glides open | ✅ done |
+| 1400 | `panel-right-close` | `panel-right-close.tsx` | The chevron winds back and shoves the panel shut into its wall (frame jolts), flips to the open direction, brings the panel back out and flips back | ✅ done |
+| 1401 | `panel-right-dashed` | `panel-right-dashed.tsx` | The dashes are drawn across to the far side one after another like a curtain on a rail, hold, and are drawn back | ✅ done |
+| 1402 | `panel-right-open` | `panel-right-open.tsx` | The chevron flips and slips the panel shut, flips back, winds up at the wall and flings the panel open, jolting the frame | ✅ done |
+| 1403 | `panel-top` | `panel-top.tsx` | The panel is pulled out wide, slammed shut into its wall so the frame jolts, stays shut a beat and glides open | ✅ done |
+| 1404 | `panel-top-bottom-dashed` | `panel-top-bottom-dashed.tsx` | Both dashed edges are drawn toward the middle, shut into their own walls leaving a clear window, then glide open | ✅ done |
+| 1405 | `panel-top-close` | `panel-top-close.tsx` | The chevron winds back and shoves the panel shut into its wall (frame jolts), flips to the open direction, brings the panel back out and flips back | ✅ done |
+| 1406 | `panel-top-dashed` | `panel-top-dashed.tsx` | The dashes are drawn across to the far side one after another like a curtain on a rail, hold, and are drawn back | ✅ done |
+| 1407 | `panel-top-open` | `panel-top-open.tsx` | The chevron flips and slips the panel shut, flips back, winds up at the wall and flings the panel open, jolting the frame | ✅ done |
+| 1408 | `panels-left-bottom` | `panels-left-bottom.tsx` | The long divider is dragged across, then the short one, they hold, and the corner glides back with the lines still joined | ✅ done |
+| 1409 | `panels-right-bottom` | `panels-right-bottom.tsx` | The long divider is dragged across, then the short one, they hold, and the corner glides back with the lines still joined | ✅ done |
+| 1410 | `panels-top-left` | `panels-top-left.tsx` | The long divider is dragged across, then the short one, they hold, and the corner glides back with the lines still joined | ✅ done |
+| 1433 | `person` | `person.tsx` | Throws an arm up and waves hello, forearm swinging side to side | ✅ done |
+| 1434 | `person-arms-spread` | `person-arms-spread.tsx` | Star jump: crouches, springs into a star, hangs, lands on bent knees (matches circle-person-arms-spread) | ✅ done |
+| 1435 | `person-cycling` | `person-cycling.tsx` | Pedals round and round while popping a wheelie and setting the bike down again | ✅ done |
+| 1436 | `person-ellipse` | `person-ellipse.tsx` | Picked up like the street-view pegman, legs dangling, and dropped back into its spot (overflow is the story) | ✅ done |
+| 1437 | `person-height` | `person-height.tsx` | Squats, then rises to full height as the ruler marks jut out one after another from the bottom | ✅ done |
+| 1438 | `person-running` | `person-running.tsx` | Full run cycle, two strides on the spot with pumping arms | ✅ done |
+| 1439 | `person-sitting` | `person-sitting.tsx` | Tips the chair back with a leg kicked out, balances, drops forward again | ✅ done |
+| 1440 | `person-swimming` | `person-swimming.tsx` | Front crawl: both arms wheel over the head and through the water while the waves stream past | ✅ done |
+| 1441 | `person-walking` | `person-walking.tsx` | Walks one full stride on the spot, arms swinging against the legs | ✅ done |
+| 1442 | `person-walking-cane` | `person-walking-cane.tsx` | Leans on the planted cane, steps past it, lifts it and plants it ahead | ✅ done |
+| 1443 | `person-walking-stick` | `person-walking-stick.tsx` | Hikes past its planted staff, then swings the staff up high and plants it ahead | ✅ done |
+| 1444 | `person-wheelchair` | `person-wheelchair.tsx` | Rocks forward, then tips back into a wheelie, balances and comes down | ✅ done |
+| 1445 | `person-wheelchair-mobility` | `person-wheelchair-mobility.tsx` | Reaches back and shoves the wheel round twice, body diving into each push, wheel coasting to a stop | ✅ done |
+| 1446 | `persons-holding-hands` | `persons-holding-hands.tsx` | The pair bend their knees and throw their joined hands and free arms up in a cheer | ✅ done |
+| 1519 | `receipt` | `receipt.tsx` | drawn down into the till's printer slot, the receipt with its dollar sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1520 | `receipt-cent` | `receipt-cent.tsx` | drawn down into the till's printer slot, the receipt with its cent sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1521 | `receipt-euro` | `receipt-euro.tsx` | drawn down into the till's printer slot, the receipt with its euro sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1522 | `receipt-indian-rupee` | `receipt-indian-rupee.tsx` | drawn down into the till's printer slot, the receipt with its rupee sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1523 | `receipt-japanese-yen` | `receipt-japanese-yen.tsx` | drawn down into the till's printer slot, the receipt with its yen sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1524 | `receipt-pound-sterling` | `receipt-pound-sterling.tsx` | drawn down into the till's printer slot, the receipt with its pound sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1525 | `receipt-russian-ruble` | `receipt-russian-ruble.tsx` | drawn down into the till's printer slot, the receipt with its ruble sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1526 | `receipt-swiss-franc` | `receipt-swiss-franc.tsx` | drawn down into the till's printer slot, the receipt with its franc sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1527 | `receipt-text` | `receipt-text.tsx` | drawn into the printer slot and fed back out in jerks, each text line typed across just above the slot, then torn off with a tilt | ✅ done |
+| 1528 | `receipt-turkish-lira` | `receipt-turkish-lira.tsx` | drawn down into the till's printer slot, the receipt with its lira sign chugs back out in four jerks and is torn off with a tilt | ✅ done |
+| 1623 | `scroll` | `scroll.tsx` | the bottom roll winds the paper up until the scroll is closed, holds a beat, then runs back down and opens it | ✅ done |
+| 1624 | `scroll-text` | `scroll-text.tsx` | same roll-up as scroll; the roll covers the text lines and they come back one by one as it unrolls | ✅ done |
+| 1652 | `shield` | `shield.tsx` | Parry: the shield leans back as a ball flies in, then bashes forward and knocks the ball right back out. | ✅ done |
+| 1653 | `shield-ban` | `shield-ban.tsx` | The bar is a barrier arm hinged at the top left: it swings up while the shield leans back, then slams shut as the shield bashes forward. | ✅ done |
+| 1654 | `shield-check` | `shield-check.tsx` | The shield leans back while the tick winds in its long stroke, then it bashes forward and the tick flicks out with the blow. | ✅ done |
+| 1655 | `shield-cog` | `shield-cog.tsx` | The cog winds back as the shield leans, then whirs forward and drives the shield into its bash. | ✅ done |
+| 1656 | `shield-cog-corner` | `shield-cog-corner.tsx` | The cog cranks the shield: it turns back and swings the shield away, then whirs forward and drives it upright again. | ✅ done |
+| 1657 | `shield-ellipsis` | `shield-ellipsis.tsx` | A passcode is typed: the dots are wiped one by one, then punched in left to right, the last one landing as the shield bashes forward. | ✅ done |
+| 1658 | `shield-exclamation-point` | `shield-exclamation-point.tsx` | Caught dozing: the mark slumps over as the shield leans back, then snaps bolt upright to attention as it bashes forward. | ✅ done |
+| 1659 | `shield-half` | `shield-half.tsx` | The shield twists to cover both flanks: its centre ridge swings left as it leans back and right as it bashes forward, then it faces front again. | ✅ done |
+| 1660 | `shield-house` | `shield-house.tsx` | A ball flies at the house: the house cowers as the shield leans back, then the shield swings over it, bats the ball away and the house stands tall again. | ✅ done |
+| 1661 | `shield-keyhole` | `shield-keyhole.tsx` | An unseen key turns: the keyhole swings a quarter turn as the shield leans back, and snaps shut again as it bashes forward. | ✅ done |
+| 1662 | `shield-lock` | `shield-lock.tsx` | The shackle springs open and the shield swings away, then the shield slams back and the shackle snaps shut with it. | ✅ done |
+| 1663 | `shield-minus` | `shield-minus.tsx` | The minus draws back like a ram while the shield leans, then jabs into the far wall and drives the whole shield forward. | ✅ done |
+| 1664 | `shield-off` | `shield-off.tsx` | The slash pulls out and the shield heals whole; it leans back to bash, but the slash strikes through it halfway and stops it dead. | ✅ done |
+| 1665 | `shield-plus` | `shield-plus.tsx` | The shield leans back and the plus lifts off it, tilted; as the shield bashes forward the plus is slammed back on. | ✅ done |
+| 1666 | `shield-question-mark` | `shield-question-mark.tsx` | The question mark cocks its head one way as the shield leans back, and the other way as it bashes forward, then straightens up. | ✅ done |
+| 1667 | `shield-user` | `shield-user.tsx` | The guard drops out of sight behind the shield as it leans back, stays down while it bashes forward, then stands up again. | ✅ done |
+| 1668 | `shield-x` | `shield-x.tsx` | The shield leans back and the X lifts off it, tilted; as the shield bashes forward the X is stamped back on. | ✅ done |
+| 1890 | `sticker` | `sticker.tsx` | peeled off and tipped, then smacked flat with its eyes squeezed shut; the pressed corner curls up again and the face looks up at it | ✅ done |
+| 1891 | `sticky-note` | `sticky-note.tsx` | peeled off and tipped back, then slapped on the wall so hard the folded corner is pressed flat; the corner slowly curls up again | ✅ done |
+| 1892 | `sticky-note-check` | `sticky-note-check.tsx` | slapped on like sticky-note; the tick pulls its long stroke in, then flicks it out and knocks the note | ✅ done |
+| 1893 | `sticky-note-minus` | `sticky-note-minus.tsx` | slapped on like sticky-note; the minus slides back along its line, then shoots out to its corner and knocks the note sideways | ✅ done |
+| 1894 | `sticky-note-off` | `sticky-note-off.tsx` | the slash retracts and the note heals and peels off the wall, then the slash strikes and nails it flat | ✅ done |
+| 1895 | `sticky-note-plus` | `sticky-note-plus.tsx` | slapped on like sticky-note; the plus hops onto the paper, then is punched into its corner and knocks the note | ✅ done |
+| 1896 | `sticky-note-x` | `sticky-note-x.tsx` | slapped on like sticky-note; the X lifts off tilted, then is stamped back into its corner and knocks the note | ✅ done |
+| 1897 | `sticky-notes` | `sticky-notes.tsx` | the front note goes back onto the one behind as a single stack, then is peeled off and slapped down next to it | ✅ done |
+| 1938 | `tag` | `tag.tsx` | let go, the tag drops and swings to and fro from its hole, and comes back up to rest | ✅ done |
+| 1939 | `tag-plus` | `tag-plus.tsx` | the tag swings down from its hole while the plus slips onto the paper, then swings up and flings the plus out to its place | ✅ done |
+| 1940 | `tag-x` | `tag-x.tsx` | the tag swings down from its hole while the X slips onto the paper, then swings up and flings the X out to its place | ✅ done |
+| 1941 | `tags` | `tags.tsx` | the front tag is flicked up on its hole, falls back and knocks the one behind, which swings away and drifts back | ✅ done |
+| 1975 | `thumbs-down` | `thumbs-down.tsx` | the thumb folds onto the fist, then flicks down as the whole hand is jabbed down with it and held | ✅ done |
+| 1976 | `thumbs-up` | `thumbs-up.tsx` | the thumb folds onto the fist, then flicks up as the whole hand is jabbed up with it and held | ✅ done |
+| 1978 | `ticket` | `ticket.tsx` | the stub is ripped open down the perforation from the top, comes away to the right, and is laid back | ✅ done |
+| 1979 | `ticket-check` | `ticket-check.tsx` | the ticket is lifted at a tilt and slapped down; the tick is pulled back on the way up and flicked out on landing | ✅ done |
+| 1980 | `ticket-minus` | `ticket-minus.tsx` | the ticket is lifted and slapped down; the minus draws in to a stub and is struck out to full length on landing | ✅ done |
+| 1981 | `ticket-percent` | `ticket-percent.tsx` | the ticket is lifted and slapped down; the percent sign winds back and is dialled half a turn round on landing | ✅ done |
+| 1982 | `ticket-plus` | `ticket-plus.tsx` | the ticket is lifted and slapped down; the plus folds into a minus on the way up and snaps back upright on landing | ✅ done |
+| 1983 | `ticket-slash` | `ticket-slash.tsx` | the ticket is lifted and slapped down; a cut runs right across it corner to corner and closes up into the short slash | ✅ done |
+| 1984 | `ticket-x` | `ticket-x.tsx` | the ticket is lifted and slapped down; the X, thrown up at a tilt, lands a beat later like a stamp and knocks it down again | ✅ done |
+| 1985 | `tickets` | `tickets.tsx` | the back ticket folds out of sight behind the front one, then fans up wide from its corner while the front one drops clear | ✅ done |
+| 1986 | `tickets-plane` | `tickets-plane.tsx` | the pair is fanned like tickets while the plane takes off behind the ticket's edge and flies back in from the perforation | ✅ done |
+| 2163 | `zodiac-aquarius` | `zodiac-aquarius.tsx` | both waves roll right by two crests while heaving up and down on the swell, the lower one a beat behind | ✅ done |
+| 2164 | `zodiac-aries` | `zodiac-aries.tsx` | the ram lowers its head on a planted neck, slams upwards, the shock flies off its horns and the head recoils | ✅ done |
+| 2165 | `zodiac-cancer` | `zodiac-cancer.tsx` | both crab claws gape and pinch shut on each other, twice, turning about their own joints | ✅ done |
+| 2166 | `zodiac-capricorn` | `zodiac-capricorn.tsx` | the sea-goat's fish tail coils in, whips out and up at two joints, hangs, then slaps back down | ✅ done |
+| 2167 | `zodiac-gemini` | `zodiac-gemini.tsx` | the twins step together into one line, then split wide apart and settle side by side | ✅ done |
+| 2168 | `zodiac-leo` | `zodiac-leo.tsx` | the lion's mane leans back, is tossed forward and falls back while the head nods and the tail counter-swings | ✅ done |
+| 2169 | `zodiac-libra` | `zodiac-libra.tsx` | the beam tips hard right, swings left, finds its balance and settles level over the base | ✅ done |
+| 2170 | `zodiac-ophiuchus` | `zodiac-ophiuchus.tsx` | the serpent ripples along for a full wave while climbing up its bearer, winding down and coming back | ✅ done |
+| 2171 | `zodiac-pisces` | `zodiac-pisces.tsx` | the two fish heave apart twice against their cord, bodies bending, then the cord yanks them together | ✅ done |
+| 2172 | `zodiac-sagittarius` | `zodiac-sagittarius.tsx` | the arrow is drawn back against the bow and shot out of the top-right corner, the bow kicks, a fresh arrow is nocked | ✅ done |
+| 2173 | `zodiac-scorpio` | `zodiac-scorpio.tsx` | the tail rears up high with the stinger cocked, holds, and stabs down and forward | ✅ done |
+| 2174 | `zodiac-taurus` | `zodiac-taurus.tsx` | the bull drops its head to one side and hooks its horns up and across in one hard swing | ✅ done |
+| 2175 | `zodiac-virgo` | `zodiac-virgo.tsx` | the maiden's skirt swings aside as her feet uncross, then sweeps back into a curtsy with the feet crossed | ✅ done |
+
+Improved in this batch (their rows above are updated): `calendar`, `calendar-1`, `calendar-arrow-down`, `calendar-arrow-left`, `calendar-arrow-right`, `calendar-arrow-up`, `calendar-check-2`, `calendar-chevrons-left`, `calendar-chevrons-right`, `calendar-clock`, `briefcase-plus`, `letter-a`, `letter-e`, `square-chart-gantt`, `square-code`, `square-dashed-bottom-code`, `square-divide`, `square-equal`, `square-kanban-plus`, `square-pause`, `square-sigma`, `file-axis-3d`, `file-chart-pie`, `file-clock`, `folder`, `folder-clock`, `folder-cog`.
 
 ## Conventions for an animated icon file
 

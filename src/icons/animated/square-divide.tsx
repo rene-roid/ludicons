@@ -6,7 +6,7 @@ export interface SquareDivideIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Division: the bar draws in to the middle and both dots gather there with it into one round ball. Then the bar slices
+// Division: the bar draws in to the middle and both dots gather there with it into one big round ball. Then the bar slices
 // out through the ball and splits it in two: the halves are flung apart, up and down, hang there a beat, and ease back in
 // to be the sign's dots. The bar is cut from its own centre with a dash, so its caps stay round.
 const css = `
@@ -17,20 +17,20 @@ const css = `
 .la-square-divide:hover .la-square-divide__bottom, .la-square-divide.la-on .la-square-divide__bottom { animation: la-square-divide-bottom 1s both; }
 @keyframes la-square-divide-slice {
   0% { stroke-dasharray: 9 30; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  26%, 38% { stroke-dasharray: 0.1 30; stroke-dashoffset: -3.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16%, 36% { stroke-dasharray: 0.1 30; stroke-dashoffset: -3.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   50%, 100% { stroke-dasharray: 9 30; stroke-dashoffset: 0; }
 }
 @keyframes la-square-divide-top {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 38% { transform: translateY(4px) scale(2.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 60% { transform: translateY(-1.2px) scale(1.4); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  24%, 36% { transform: translateY(4px) scale(3.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 64% { transform: translateY(-1px) scale(1.7); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
 }
 @keyframes la-square-divide-bottom {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 38% { transform: translateY(-4px) scale(2.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 60% { transform: translateY(1.2px) scale(1.4); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+  24%, 36% { transform: translateY(-4px) scale(3.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 64% { transform: translateY(1px) scale(1.7); animation-timing-function: ease-in-out; }
+  88%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-square-divide .la-square-divide__bar, .la-square-divide .la-square-divide__top, .la-square-divide .la-square-divide__bottom { animation: none !important; } }
 `

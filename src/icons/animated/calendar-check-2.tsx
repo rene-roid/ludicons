@@ -92,7 +92,7 @@ export function CalendarCheck2Icon({ size = 24, animate, className, ...props }: 
           {/* the turning leaf's bottom edge: short while it is beside the symbol, full width above it */}
           <g className="la-calendar-check-2__fx-leaf">
             <path className="la-calendar-check-2__fx-short" d="M3 21h9.5" />
-            <path className="la-calendar-check-2__fx-full" d="M3 21h18" />
+            <path className="la-calendar-check-2__fx-full" d="M3.5 21h17" />
           </g>
         </g>
         <path className="la-calendar-check-2__check" pathLength={1} d="m16 19 2 2 4-4" />

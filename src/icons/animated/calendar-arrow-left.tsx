@@ -20,7 +20,7 @@ const css = `
 @keyframes la-calendar-arrow-left-leaf {
   0% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
   1.67% { opacity: 1; transform: translateY(-12px); animation-timing-function: ease-out; }
-  16.8% { opacity: 1; transform: translateY(-9.8px) skewY(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
+  16.8% { opacity: 1; transform: translateY(-10.9px) skewY(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
   40% { opacity: 1; transform: translateY(-4px) skewY(-7deg); animation-timing-function: steps(1, end); }
   40.44%, 100% { opacity: 0; transform: translateY(-12px); }
 }
@@ -38,13 +38,13 @@ const css = `
 }
 @keyframes la-calendar-arrow-left-short {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.18% { opacity: 1; animation-timing-function: steps(1, end); }
+  25.62% { opacity: 1; animation-timing-function: steps(1, end); }
   40%, 100% { opacity: 0; }
 }
 @keyframes la-calendar-arrow-left-full {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   1.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  31.18%, 100% { opacity: 0; }
+  25.62%, 100% { opacity: 0; }
 }
 @keyframes la-calendar-arrow-left-arrow {
   0% { transform: none; animation-timing-function: ease-in-out; }
@@ -80,7 +80,7 @@ export function CalendarArrowLeftIcon({ size = 24, animate, className, ...props 
         {/* the turning leaf's bottom edge: short while it is beside the symbol, full width above it */}
         <g className="la-calendar-arrow-left__fx-leaf">
           <path className="la-calendar-arrow-left__fx-short" d="M21 21h-9.35" />
-          <path className="la-calendar-arrow-left__fx-full" d="M3 21h18" />
+          <path className="la-calendar-arrow-left__fx-full" d="M3.5 21h17" />
         </g>
       </g>
       <g className="la-calendar-arrow-left__arrow">

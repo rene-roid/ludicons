@@ -68,7 +68,7 @@ export function CalendarIcon({ size = 24, animate, className, ...props }: Calend
         <path d="M16 2v3" />
         <rect x="3" y="3" width="18" height="18" rx="2" />
         <path className="la-calendar__head" d="M3 9h18" />
-        <path className="la-calendar__fx-leaf" d="M3 21h18" />
+        <path className="la-calendar__fx-leaf" d="M3.5 21h17" />
       </g>
     </svg>
   )

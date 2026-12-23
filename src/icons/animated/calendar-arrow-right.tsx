@@ -81,7 +81,7 @@ export function CalendarArrowRightIcon({ size = 24, animate, className, ...props
         {/* the turning leaf's bottom edge: short while it is beside the symbol, full width above it */}
         <g className="la-calendar-arrow-right__fx-leaf">
           <path className="la-calendar-arrow-right__fx-short" d="M3 21h9.37" />
-          <path className="la-calendar-arrow-right__fx-full" d="M3 21h18" />
+          <path className="la-calendar-arrow-right__fx-full" d="M3.5 21h17" />
         </g>
       </g>
       <g className="la-calendar-arrow-right__arrow">

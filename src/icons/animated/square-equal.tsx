@@ -6,22 +6,18 @@ export interface SquareEqualIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Weighed against each other: the top bar shortens, then grows back while the bottom one shortens in turn, then that one
-// grows too until both are exactly as long: equal. Both are cut from their right ends with dashes, like two gauges.
+// Weighed: the sign is a pair of scales. It tips right down to the left, then all the way over to the right, and comes level:
+// equal. The two bars swing as one beam about the middle of the box.
 const css = `
-.la-square-equal:hover .la-square-equal__top, .la-square-equal.la-on .la-square-equal__top { animation: la-square-equal-top 1.1s both; }
-.la-square-equal:hover .la-square-equal__bottom, .la-square-equal.la-on .la-square-equal__bottom { animation: la-square-equal-bottom 1.1s both; }
-@keyframes la-square-equal-top {
-  0% { stroke-dasharray: 10.6 30; animation-timing-function: ease-in-out; }
-  24%, 32% { stroke-dasharray: 2 30; animation-timing-function: ease-in-out; }
-  56%, 100% { stroke-dasharray: 10.6 30; }
+.la-square-equal .la-square-equal__beam { transform-box: view-box; transform-origin: 12px 12px; }
+.la-square-equal:hover .la-square-equal__beam, .la-square-equal.la-on .la-square-equal__beam { animation: la-square-equal-weigh 1.15s both; }
+@keyframes la-square-equal-weigh {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  24%, 32% { transform: rotate(-32deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  58%, 66% { transform: rotate(32deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
-@keyframes la-square-equal-bottom {
-  0%, 32% { stroke-dasharray: 10.6 30; animation-timing-function: ease-in-out; }
-  56%, 64% { stroke-dasharray: 2 30; animation-timing-function: ease-in-out; }
-  90%, 100% { stroke-dasharray: 10.6 30; }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-equal .la-square-equal__top, .la-square-equal .la-square-equal__bottom { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-equal .la-square-equal__beam { animation: none !important; } }
 `
 
 export function SquareEqualIcon({ size = 24, animate, className, ...props }: SquareEqualIconProps) {
@@ -41,8 +37,10 @@ export function SquareEqualIcon({ size = 24, animate, className, ...props }: Squ
     >
       <style>{css}</style>
       <rect width="18" height="18" x="3" y="3" rx="2" />
-      <path className="la-square-equal__top" d="M7 10h10" />
-      <path className="la-square-equal__bottom" d="M7 14h10" />
+      <g className="la-square-equal__beam">
+        <path d="M7 10h10" />
+        <path d="M7 14h10" />
+      </g>
     </svg>
   )
 }
