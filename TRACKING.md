@@ -654,6 +654,7 @@ alphabetical order lucide.dev/icons lists them.
 | 595 | `computer` | `computer.tsx` | switched on and off like an old CRT: a bright line flashes across the middle of the screen and opens out to fill it, holds lit, then collapses back to a line, shrinks to a dot and goes out | ✅ done |
 | 596 | `concierge-bell` | `concierge-bell.tsx` | ding-ding: the plunger is slapped flush down into the dome twice, the second time harder, the bell jolting on the counter with each slap and the plunger popping back up | ✅ done |
 | 602 | `contrast` | `contrast.tsx` | inverted: the half disc is wound back and turned half a turn like a dial so it faces left, held, then wound back again and turned on round to face right where it started | ✅ done |
+| 603 | `cookie` | `cookie.tsx` | chomp: the crumbs fly back in and the bite closes into a whole cookie, it is tipped back, then a bite is chomped out of its edge in one go, the cookie jerks and the crumbs spray out of the hole | ✅ done |
 
 ## Conventions for an animated icon file
 
