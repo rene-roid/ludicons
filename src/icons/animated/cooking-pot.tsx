@@ -17,16 +17,16 @@ const css = `
 @keyframes la-cooking-pot-clatter {
   0% { transform: none; animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
   13%, 17% { transform: translateY(1px) rotate(14deg); animation-timing-function: cubic-bezier(.15, .85, .3, 1); }
-  29% { transform: none; animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
-  45%, 49% { transform: translateY(1px) rotate(14deg); animation-timing-function: cubic-bezier(.15, .85, .3, 1); }
-  63%, 100% { transform: none; }
+  29%, 37% { transform: none; animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
+  50%, 54% { transform: translateY(1px) rotate(14deg); animation-timing-function: cubic-bezier(.15, .85, .3, 1); }
+  72%, 100% { transform: none; }
 }
 @keyframes la-cooking-pot-clank {
   0%, 12% { transform: none; }
   13% { transform: translateY(.7px); animation-timing-function: ease-out; }
-  21%, 44% { transform: none; }
-  45% { transform: translateY(.7px); animation-timing-function: ease-out; }
-  53%, 100% { transform: none; }
+  21%, 49% { transform: none; }
+  50% { transform: translateY(.7px); animation-timing-function: ease-out; }
+  58%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-cooking-pot .la-cooking-pot__lid, .la-cooking-pot .la-cooking-pot__pot { animation: none !important; } }
 `
