@@ -2449,7 +2449,7 @@ Improved in this batch (their rows above are updated): `scan-eye`, `scan-heart`,
 
 Improved in this batch (their rows above are updated): `bed-single`, `book-open`, `boxes-linked`, `cake`, `candy-cane`, `circle-divide`, `circle-dot`, `circle-percent`, `cloud-hail`, `file-chart-column-increasing`, `file-chart-column`, `file-chart-line`, `image-sparkles`, `letter-s`, `square-dashed-kanban`, `square-divide`, `square-percent`, `cloud-moon`, `cloud-moon-rain`, `search-slash`, `map-pinned`, `scan-square`, `scan-barcode`, `text-search`, `circle-x`, `square-x`, `diamond`, `diamond-minus`, `diamond-percent`, `ticket-plus`, `square-kanban`, `square-kanban-plus`, `cloud-sun`, `cloud-sun-rain`, `warehouse-waves`, `syringe`, `database-search`, `table-tennis`, `folder-tree`, `dam`, `puzzle`, `shell`.
 
-## Batch 45 — new in Lucide 1.96.0 (2194 / 2212)
+## Batch 45 — new in Lucide 1.96.0 (2193 / 2212)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -2462,7 +2462,6 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 335 | `camcorder-off` | `camcorder-off.tsx` | the slash pulls back and the camcorder heals; a cassette pops up and slides in and the record light blinks on, off and on, then the slash strikes back and the light dies at once | ✅ done |
 | 351 | `car-plug` | `car-plug.tsx` | the plug is pulled down out of the car and shoved home with a click, charge fills the car from the bottom in three gulps, holds, and drains away | ✅ done |
 | 353 | `car-zap` | `car-zap.tsx` | the bolt is drawn up out of the car and strikes back down, the car jolts down a rigid pixel, and charge fills it round the bolt in three gulps, holds, then drains away | ✅ done |
-| 469 | `circle-dollar-sign-off` | `circle-dollar-sign-off.tsx` | the slash retracts and the coin's counter rolls through € and £; the slash strikes and stops it dead on the $, and the gold drains out of the cut | ✅ done |
 | 523 | `circle-small-off` | `circle-small-off.tsx` | the slash pulls back and the little circle heals and lights up solid like a breakpoint; the slash strikes back through it and the light goes out along the cut | ✅ done |
 | 530 | `circles-small` | `circles-small.tsx` | the pair winds back and swings half a turn round each other, the ring behind sweeping out in front, and they land in each other's places | ✅ done |
 | 570 | `clock-x` | `clock-x.tsx` | the X rewinds off the corner, the hands race through a night, and as they land the X is slashed back in with two strokes that knock the clock | ✅ done |
