@@ -2449,7 +2449,7 @@ Improved in this batch (their rows above are updated): `scan-eye`, `scan-heart`,
 
 Improved in this batch (their rows above are updated): `bed-single`, `book-open`, `boxes-linked`, `cake`, `candy-cane`, `circle-divide`, `circle-dot`, `circle-percent`, `cloud-hail`, `file-chart-column-increasing`, `file-chart-column`, `file-chart-line`, `image-sparkles`, `letter-s`, `square-dashed-kanban`, `square-divide`, `square-percent`, `cloud-moon`, `cloud-moon-rain`, `search-slash`, `map-pinned`, `scan-square`, `scan-barcode`, `text-search`, `circle-x`, `square-x`, `diamond`, `diamond-minus`, `diamond-percent`, `ticket-plus`, `square-kanban`, `square-kanban-plus`, `cloud-sun`, `cloud-sun-rain`, `warehouse-waves`, `syringe`, `database-search`, `table-tennis`, `folder-tree`, `dam`, `puzzle`, `shell`.
 
-## Batch 45 — new in Lucide 1.96.0 (2197 / 2212)
+## Batch 45 — new in Lucide 1.96.0 (2196 / 2212)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -2469,7 +2469,6 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 570 | `clock-x` | `clock-x.tsx` | the X rewinds off the corner, the hands race through a night, and as they land the X is slashed back in with two strokes that knock the clock | ✅ done |
 | 717 | `duck` | `duck.tsx` | the bill snaps open into a wide gape and holds it, twice, the duck lifting its front a little with each quack | ✅ done |
 | 727 | `egg-crack` | `egg-crack.tsx` | two knocks from inside flick the crack open, then the top halves swing apart and a chick pops up between them, blinks and ducks back | ✅ done |
-| 851 | `folder-box` | `folder-box.tsx` | the cube winds back and turns a quarter turn about its upright axis, one side face narrowing as the next opens, and settles on the same view | ✅ done |
 | 974 | `hammer-ball-peen` | `hammer-ball-peen.tsx` | hammer's two blows, onto a strip of sheet metal: the first knocks its dent half flat, the second flat, sparks flying off each | ✅ done |
 | 1032 | `house-crack-ground` | `house-crack-ground.tsx` | the crack closes and the house stands up on flat ground; the ground shakes, splits and sags, and the house tips into the hollow with a thud | ✅ done |
 | 1046 | `image-exclamation-point` | `image-exclamation-point.tsx` | the ! crouches, springs to attention and stamps; the jolt knocks the sun out of the sky behind the slope, and it rises again | ✅ done |
