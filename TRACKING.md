@@ -2459,7 +2459,7 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 317 | `calendar-day-last` | `calendar-day-last.tsx` | the last day is pressed and the press turns the page up over the rings with its marker; a new marker drops onto the last day of the fresh page | ✅ done |
 | 319 | `calendar-dot` | `calendar-dot.tsx` | a page is turned up over the rings, and as it lands the corner badge floods solid like an unread notification, then clears | ✅ done |
 | 334 | `camcorder` | `camcorder.tsx` | a cassette pops up out of the slot in the top, hangs and slides back in, and the moment it is home the record light comes on, blinks off and on again while it films | ✅ done |
-| 335 | `camcorder-off` | `camcorder-off.tsx` | the slash retracts and the camcorder heals and starts recording; the slash strikes, the light dies, the camera thuds and the lens shuts | ✅ done |
+| 335 | `camcorder-off` | `camcorder-off.tsx` | the slash pulls back and the camcorder heals; a cassette pops up and slides in and the record light blinks on, off and on, then the slash strikes back and the light dies at once | ✅ done |
 | 351 | `car-plug` | `car-plug.tsx` | the plug is pulled down out of the car and shoved home with a click, charge fills the car from the bottom in three gulps, holds, and drains away | ✅ done |
 | 353 | `car-zap` | `car-zap.tsx` | the bolt is drawn up out of the car and strikes back down, the car jolts down a rigid pixel, and charge fills it round the bolt in three gulps, holds, then drains away | ✅ done |
 | 469 | `circle-dollar-sign-off` | `circle-dollar-sign-off.tsx` | the slash retracts and the coin's counter rolls through € and £; the slash strikes and stops it dead on the $, and the gold drains out of the cut | ✅ done |
