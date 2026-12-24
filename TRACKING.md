@@ -11,7 +11,7 @@ alphabetical order lucide.dev/icons lists them.
 - [x] Vite + React + TypeScript project, bun as package manager
 - [x] All 2212 base icons vendored: `icons/svg/*.svg` + `src/generated/icons.json` (`bun run sync-icons`)
 - [x] Website: searchable grid of every icon, All / Animated / To do tabs, progress bar
-- [x] Animated cards get a rainbow border, and the animation plays once per hover
+- [x] Animated icons play once per hover
 - [x] Hero header that morphs into a sticky navbar on scroll; per-letter rainbow "Animated" title
 - [x] Private GitHub repo
 - [x] Auto-registration of animated icons (drop `<lucide-name>.tsx` into `src/icons/animated/`)
