@@ -13,32 +13,32 @@ const css = `
 .la-broom-sparkles__sweep { transform-box: view-box; transform-origin: 22px 2px; }
 .la-broom-sparkles__head { transform-box: view-box; transform-origin: 13.5px 10.5px; }
 .la-broom-sparkles__sparkle { transform-box: fill-box; transform-origin: center; }
-.la-broom-sparkles:hover .la-broom-sparkles__sweep, .la-broom-sparkles.la-on .la-broom-sparkles__sweep { animation: la-broom-sparkles-sweep 1.5s both; }
-.la-broom-sparkles:hover .la-broom-sparkles__head, .la-broom-sparkles.la-on .la-broom-sparkles__head { animation: la-broom-sparkles-drag 1.5s .05s both; }
-.la-broom-sparkles:hover .la-broom-sparkles__sparkle, .la-broom-sparkles.la-on .la-broom-sparkles__sparkle { animation: la-broom-sparkles-twinkle 1.5s both; }
+.la-broom-sparkles:hover .la-broom-sparkles__sweep, .la-broom-sparkles.la-on .la-broom-sparkles__sweep { animation: la-broom-sparkles-sweep 1.15s both; }
+.la-broom-sparkles:hover .la-broom-sparkles__head, .la-broom-sparkles.la-on .la-broom-sparkles__head { animation: la-broom-sparkles-drag 1.15s .05s both; }
+.la-broom-sparkles:hover .la-broom-sparkles__sparkle, .la-broom-sparkles.la-on .la-broom-sparkles__sparkle { animation: la-broom-sparkles-twinkle 1.15s both; }
 .la-broom-sparkles .la-broom-sparkles__s2 { animation-delay: .06s !important; }
 .la-broom-sparkles .la-broom-sparkles__s3 { animation-delay: .12s !important; }
 @keyframes la-broom-sparkles-sweep {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  10.67% { transform: rotate(12deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  23% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: ease-in-out; }
-  33.67% { transform: rotate(11deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  44.47% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  61.33%, 100% { transform: none; stroke-width: 2px; }
+  13.92% { transform: rotate(12deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  30% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: ease-in-out; }
+  43.92% { transform: rotate(11deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  58% { transform: rotate(-13deg) scale(.88); stroke-width: 2.27px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-broom-sparkles-drag {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  10.67% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  23% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
-  33.67% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
-  44.47% { transform: rotate(7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  61.33%, 100% { transform: none; }
+  13.92% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  30% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
+  43.92% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.55, 0, .3, 1); }
+  58% { transform: rotate(7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-broom-sparkles-twinkle {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  6%, 54% { transform: scale(0); stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61% { transform: scale(1.3); stroke-width: 1.54px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  72%, 100% { transform: none; stroke-width: 2px; }
+  7.83%, 70.43% { transform: scale(0); stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  79.57% { transform: scale(1.3); stroke-width: 1.54px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  93.91%, 100% { transform: none; stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-broom-sparkles .la-broom-sparkles__sweep, .la-broom-sparkles .la-broom-sparkles__head, .la-broom-sparkles .la-broom-sparkles__sparkle { animation: none !important; } }
 `

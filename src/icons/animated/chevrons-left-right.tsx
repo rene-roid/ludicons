@@ -6,21 +6,54 @@ export interface ChevronsLeftRightIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Both chevrons press toward the centre or spread apart together.
+// Unfold (mirrored by chevrons-right-left): the two chevrons close up into a diamond with something hidden inside it,
+// then spring apart and the folded lines of text open out between them; they stay open a moment, then are folded away
+// and the chevrons come home.
 const css = `
-.la-chevrons-left-right:hover .la-chevrons-left-right__a, .la-chevrons-left-right.la-on .la-chevrons-left-right__a { animation: la-chevrons-left-right-push-a .68s ease-in-out both; }
-.la-chevrons-left-right:hover .la-chevrons-left-right__b, .la-chevrons-left-right.la-on .la-chevrons-left-right__b { animation: la-chevrons-left-right-push-b .68s ease-in-out both; }
-@keyframes la-chevrons-left-right-push-a {
-  0%, 100% { transform: none; }
-  26% { transform: translateX(1px); }
-  56% { transform: translateX(-2px); }
+.la-chevrons-left-right .la-chevrons-left-right__fx-line-1 { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-chevrons-left-right .la-chevrons-left-right__fx-line-2 { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-chevrons-left-right .la-chevrons-left-right__fx-line-3 { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-chevrons-left-right:hover .la-chevrons-left-right__first, .la-chevrons-left-right.la-on .la-chevrons-left-right__first { animation: la-chevrons-left-right-first 1.05s both; }
+.la-chevrons-left-right:hover .la-chevrons-left-right__second, .la-chevrons-left-right.la-on .la-chevrons-left-right__second { animation: la-chevrons-left-right-second 1.05s both; }
+.la-chevrons-left-right:hover .la-chevrons-left-right__fx-line-1, .la-chevrons-left-right.la-on .la-chevrons-left-right__fx-line-1 { animation: la-chevrons-left-right-line-1 1.05s both; }
+.la-chevrons-left-right:hover .la-chevrons-left-right__fx-line-2, .la-chevrons-left-right.la-on .la-chevrons-left-right__fx-line-2 { animation: la-chevrons-left-right-line-2 1.05s both; }
+.la-chevrons-left-right:hover .la-chevrons-left-right__fx-line-3, .la-chevrons-left-right.la-on .la-chevrons-left-right__fx-line-3 { animation: la-chevrons-left-right-line-3 1.05s both; }
+@keyframes la-chevrons-left-right-first {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.05% { transform: translate(3px, 0px); }
+  25.71% { transform: translate(3px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 68.57% { transform: translate(-2.2px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.43%, 100% { transform: none; }
 }
-@keyframes la-chevrons-left-right-push-b {
-  0%, 100% { transform: none; }
-  26% { transform: translateX(-1px); }
-  56% { transform: translateX(2px); }
+@keyframes la-chevrons-left-right-second {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.05% { transform: translate(-3px, 0px); }
+  25.71% { transform: translate(-3px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 68.57% { transform: translate(2.2px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.43%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chevrons-left-right .la-chevrons-left-right__a, .la-chevrons-left-right .la-chevrons-left-right__b { animation: none !important; } }
+@keyframes la-chevrons-left-right-line-1 {
+  0% { opacity: 0; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  28.57% { opacity: 1; transform: scaleX(.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  41.9%, 68.57% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80.95% { opacity: 1; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  81.05%, 100% { opacity: 0; transform: scaleX(.05); }
+}
+@keyframes la-chevrons-left-right-line-2 {
+  0% { opacity: 0; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  28.57% { opacity: 1; transform: scaleX(.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  41.9%, 68.57% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80.95% { opacity: 1; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  81.05%, 100% { opacity: 0; transform: scaleX(.05); }
+}
+@keyframes la-chevrons-left-right-line-3 {
+  0% { opacity: 0; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  28.57% { opacity: 1; transform: scaleX(.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  41.9%, 68.57% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80.95% { opacity: 1; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  81.05%, 100% { opacity: 0; transform: scaleX(.05); }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevrons-left-right .la-chevrons-left-right__first, .la-chevrons-left-right .la-chevrons-left-right__second, .la-chevrons-left-right .la-chevrons-left-right__fx-line-1, .la-chevrons-left-right .la-chevrons-left-right__fx-line-2, .la-chevrons-left-right .la-chevrons-left-right__fx-line-3 { animation: none !important; } }
 `
 
 export function ChevronsLeftRightIcon({ size = 24, animate, className, ...props }: ChevronsLeftRightIconProps) {
@@ -39,8 +72,11 @@ export function ChevronsLeftRightIcon({ size = 24, animate, className, ...props 
       {...props}
     >
       <style>{css}</style>
-      <path className="la-chevrons-left-right__a" d="m9 7-5 5 5 5" />
-      <path className="la-chevrons-left-right__b" d="m15 7 5 5-5 5" />
+      <path className="la-chevrons-left-right__first" d="m9 7-5 5 5 5" />
+      <path className="la-chevrons-left-right__second" d="m15 7 5 5-5 5" />
+      <path className="la-chevrons-left-right__fx-line-1" d="M10 8h4" />
+      <path className="la-chevrons-left-right__fx-line-2" d="M10 12h4" />
+      <path className="la-chevrons-left-right__fx-line-3" d="M10 16h4" />
     </svg>
   )
 }

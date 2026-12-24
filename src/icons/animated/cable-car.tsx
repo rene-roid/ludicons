@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CableCarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,32 +6,33 @@ export interface CableCarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Hauled up the wire: the rope goes slack and the grip slides back down the cable a little, then it is yanked
-// uphill; the cabin lags behind on its arm and swings back, then as the grip stops it swings forward and rocks
-// to a stop under the wire like a real gondola.
+// The view pulls back: the cabin is seen small on its wire with the mountains rising under it, it glides all the
+// way up over the peaks, and at the top station the view closes in on it again.
 const css = `
-.la-cable-car__cabin { transform-box: view-box; transform-origin: 12px 6.5px; }
-.la-cable-car:hover .la-cable-car__grip, .la-cable-car.la-on .la-cable-car__grip { animation: la-cable-car-haul 1.2s both; }
-.la-cable-car:hover .la-cable-car__cabin, .la-cable-car.la-on .la-cable-car__cabin { animation: la-cable-car-swing 1.2s both; }
-@keyframes la-cable-car-haul {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: translate(-1.16px, .29px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  30% { transform: translate(.78px, -.19px); animation-timing-function: ease-in-out; }
-  48%, 100% { transform: none; }
+.la-cable-car .la-cable-car__fx-peaks { opacity: 0; }
+.la-cable-car .la-cable-car__cabin { transform-box: view-box; transform-origin: 12px 6.5px; }
+.la-cable-car:hover .la-cable-car__cabin, .la-cable-car.la-on .la-cable-car__cabin { animation: la-cable-car-cabin 1.3s both; }
+.la-cable-car:hover .la-cable-car__fx-peaks, .la-cable-car.la-on .la-cable-car__fx-peaks { animation: la-cable-car-peaks 1.3s both; }
+@keyframes la-cable-car-cabin {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 24.62% { transform: translate(-6.5px, 1.625px) scale(.42); stroke-width: 3.9px; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  64.62%, 70.77% { transform: translate(6px, -1.5px) scale(.42); stroke-width: 3.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.54%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-cable-car-swing {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  31% { transform: rotate(11deg); animation-timing-function: ease-in-out; }
-  47% { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
-  63% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  78% { transform: rotate(-1.5deg); animation-timing-function: ease-out; }
-  92%, 100% { transform: none; }
+@keyframes la-cable-car-peaks {
+  0% { opacity: 0; transform: translateY(11px); animation-timing-function: steps(1, end); }
+  11.54% { opacity: 1; transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26.15%, 65.38% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  77.69% { opacity: 1; transform: translateY(11px); animation-timing-function: steps(1, end); }
+  78.08%, 100% { opacity: 0; transform: translateY(11px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-cable-car .la-cable-car__grip, .la-cable-car .la-cable-car__cabin { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cable-car .la-cable-car__cabin, .la-cable-car .la-cable-car__fx-peaks { animation: none !important; } }
 `
 
 export function CableCarIcon({ size = 24, animate, className, ...props }: CableCarIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const groundId = `la-cable-car-ground-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -47,17 +48,23 @@ export function CableCarIcon({ size = 24, animate, className, ...props }: CableC
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={groundId}>
+          <path d="M0 9h24v14.8H0z" />
+        </clipPath>
+      </defs>
       <path d="M10 3h.01" />
       <path d="M14 2h.01" />
       <path d="m2 9 20-5" />
-      <g className="la-cable-car__grip">
-        <g className="la-cable-car__cabin">
-          <path d="M12 12V6.5" />
-          <rect width="16" height="10" x="4" y="12" rx="3" />
-          <path d="M9 12v5" />
-          <path d="M15 12v5" />
-          <path d="M4 17h16" />
-        </g>
+      <g className="la-cable-car__cabin">
+        <path d="M12 12V6.5" />
+        <rect width="16" height="10" x="4" y="12" rx="3" />
+        <path d="M9 12v5" />
+        <path d="M15 12v5" />
+        <path d="M4 17h16" />
+      </g>
+      <g clipPath={`url(#${groundId})`}>
+        <path className="la-cable-car__fx-peaks" d="M1 22.5l5.5-4 3 2.2 6.5-6.7 7 8.5" />
       </g>
     </svg>
   )

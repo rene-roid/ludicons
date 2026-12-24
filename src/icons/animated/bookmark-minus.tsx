@@ -6,72 +6,80 @@ export interface BookmarkMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Cut short: the minus pulls itself in and shoots out to both edges, slicing right through the ribbon, and everything
-// below it drops off. Then a fresh length falls out from under the cut and snaps taut, and the jolt swings its forked
-// tail out once (the drop shared by the bookmarks). The cut ribbon is drawn by __fx stand-ins; the Lucide path takes
-// over again at the end.
+// The ribbon is drawn up short, then drops back to its full length, saved: solid ink from top to tail (shared by
+// the bookmarks). Taken away: the minus pulls itself in and shoots out to both edges, white on the ink, cutting it
+// in two, and first the lower half drops out through the tail, then the upper half falls after it.
 const css = `
-.la-bookmark-minus { overflow: visible; }
-.la-bookmark-minus .la-bookmark-minus__sway { transform-box: view-box; transform-origin: 12px 3px; }
+.la-bookmark-minus .la-bookmark-minus__fx-top, .la-bookmark-minus .la-bookmark-minus__fx-tail, .la-bookmark-minus .la-bookmark-minus__fx-ink { opacity: 0; }
 .la-bookmark-minus .la-bookmark-minus__minus { transform-box: view-box; transform-origin: 12px 10px; }
-.la-bookmark-minus .la-bookmark-minus__fx-stub { opacity: 0; }
-.la-bookmark-minus .la-bookmark-minus__fx-off { opacity: 0; transform-box: view-box; transform-origin: 12px 16px; }
-.la-bookmark-minus .la-bookmark-minus__fx-sides { opacity: 0; transform-box: view-box; transform-origin: 12px 10px; }
-.la-bookmark-minus .la-bookmark-minus__fx-fork { opacity: 0; }
-.la-bookmark-minus:hover .la-bookmark-minus__sway, .la-bookmark-minus.la-on .la-bookmark-minus__sway { animation: la-bookmark-minus-sway 1.2s both; }
-.la-bookmark-minus:hover .la-bookmark-minus__ribbon, .la-bookmark-minus.la-on .la-bookmark-minus__ribbon { animation: la-bookmark-minus-hide 1.2s steps(1, end) both; }
-.la-bookmark-minus:hover .la-bookmark-minus__fx-stub, .la-bookmark-minus.la-on .la-bookmark-minus__fx-stub { animation: la-bookmark-minus-show 1.2s steps(1, end) both; }
-.la-bookmark-minus:hover .la-bookmark-minus__fx-off, .la-bookmark-minus.la-on .la-bookmark-minus__fx-off { animation: la-bookmark-minus-fall 1.2s both; }
-.la-bookmark-minus:hover .la-bookmark-minus__fx-sides, .la-bookmark-minus.la-on .la-bookmark-minus__fx-sides { animation: la-bookmark-minus-sides 1.2s both; }
-.la-bookmark-minus:hover .la-bookmark-minus__fx-fork, .la-bookmark-minus.la-on .la-bookmark-minus__fx-fork { animation: la-bookmark-minus-fork 1.2s both; }
-.la-bookmark-minus:hover .la-bookmark-minus__minus, .la-bookmark-minus.la-on .la-bookmark-minus__minus { animation: la-bookmark-minus-cut 1.2s both; }
-@keyframes la-bookmark-minus-cut {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  9.17% { transform: scaleX(.6); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  15.83%, 46.67% { transform: scaleX(2); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  57.5%, 100% { transform: none; }
+.la-bookmark-minus:hover .la-bookmark-minus__dip, .la-bookmark-minus.la-on .la-bookmark-minus__dip { animation: la-bookmark-minus-dip 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__ribbon, .la-bookmark-minus.la-on .la-bookmark-minus__ribbon { animation: la-bookmark-minus-ribbon 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__ride, .la-bookmark-minus.la-on .la-bookmark-minus__ride { animation: la-bookmark-minus-ride 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__fx-top, .la-bookmark-minus.la-on .la-bookmark-minus__fx-top { animation: la-bookmark-minus-top 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__fx-tail, .la-bookmark-minus.la-on .la-bookmark-minus__fx-tail { animation: la-bookmark-minus-top 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__fx-ink, .la-bookmark-minus.la-on .la-bookmark-minus__fx-ink { animation: la-bookmark-minus-ink 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__low, .la-bookmark-minus.la-on .la-bookmark-minus__low { animation: la-bookmark-minus-low 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__high, .la-bookmark-minus.la-on .la-bookmark-minus__high { animation: la-bookmark-minus-high 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__symbol, .la-bookmark-minus.la-on .la-bookmark-minus__symbol { animation: la-bookmark-minus-symbol 1.15s both; }
+.la-bookmark-minus:hover .la-bookmark-minus__minus, .la-bookmark-minus.la-on .la-bookmark-minus__minus { animation: la-bookmark-minus-minus 1.15s both; }
+@keyframes la-bookmark-minus-dip {
+  0%, 29.57% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33.48% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.09%, 51.3% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.22% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.83%, 100% { transform: none; }
 }
-@keyframes la-bookmark-minus-hide {
-  0% { opacity: 1; }
-  15.83% { opacity: 0; }
-  99.5%, 100% { opacity: 1; }
+@keyframes la-bookmark-minus-ribbon {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  0.87% { opacity: 0; animation-timing-function: steps(1, end); }
+  30.43%, 100% { opacity: 1; }
 }
-@keyframes la-bookmark-minus-show {
-  0% { opacity: 0; }
-  15.83% { opacity: 1; }
-  99.5%, 100% { opacity: 0; }
+@keyframes la-bookmark-minus-ride {
+  0%, 0.87% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.52%, 21.74% { transform: translateY(-8.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  30%, 100% { transform: none; }
 }
-@keyframes la-bookmark-minus-fall {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  15.83% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  37.5% { opacity: 1; transform: translateY(17px) rotate(16deg); animation-timing-function: steps(1, end); }
-  37.58%, 100% { opacity: 0; transform: translateY(17px) rotate(16deg); }
+@keyframes la-bookmark-minus-top {
+  0% { opacity: 0; fill: transparent; animation-timing-function: steps(1, end); }
+  0.87% { opacity: 1; fill: transparent; animation-timing-function: steps(1, end); }
+  21.74% { opacity: 1; fill: currentColor; animation-timing-function: steps(1, end); }
+  30.43%, 100% { opacity: 0; fill: currentColor; }
 }
-@keyframes la-bookmark-minus-sides {
-  0% { opacity: 0; transform: scaleY(0); animation-timing-function: steps(1, end); }
-  46.67% { opacity: 1; transform: scaleY(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  58.33% { opacity: 1; transform: scaleY(1.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.67% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  99.5%, 100% { opacity: 0; transform: none; }
+@keyframes la-bookmark-minus-ink {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  30.43% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.91%, 100% { opacity: 0; }
 }
-@keyframes la-bookmark-minus-fork {
-  0% { opacity: 0; transform: translateY(-10px); animation-timing-function: steps(1, end); }
-  46.67% { opacity: 1; transform: translateY(-10px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  58.33% { opacity: 1; transform: translateY(.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.67% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  99.5%, 100% { opacity: 0; transform: none; }
+@keyframes la-bookmark-minus-low {
+  0%, 59.13% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72.17% { transform: translateY(14px); animation-timing-function: steps(1, end); }
+  94.78%, 100% { transform: none; }
 }
-@keyframes la-bookmark-minus-sway {
-  0%, 57.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.67% { transform: rotate(-4deg) skewX(9deg); animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
-  92.5%, 100% { transform: none; }
+@keyframes la-bookmark-minus-high {
+  0%, 70.43% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  93.04% { transform: translateY(23px); animation-timing-function: steps(1, end); }
+  94.78%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bookmark-minus .la-bookmark-minus__sway, .la-bookmark-minus .la-bookmark-minus__ribbon, .la-bookmark-minus .la-bookmark-minus__fx-stub, .la-bookmark-minus .la-bookmark-minus__fx-off, .la-bookmark-minus .la-bookmark-minus__fx-sides, .la-bookmark-minus .la-bookmark-minus__fx-fork, .la-bookmark-minus .la-bookmark-minus__minus { animation: none !important; } }
+@keyframes la-bookmark-minus-symbol {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  21.74% { opacity: 0; animation-timing-function: steps(1, end); }
+  83.48%, 100% { opacity: 1; }
+}
+@keyframes la-bookmark-minus-minus {
+  0%, 37.39% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.35% { transform: scaleX(.45); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  51.3%, 72.17% { transform: scaleX(2.3); animation-timing-function: steps(1, end); }
+  83.48%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-bookmark-minus .la-bookmark-minus__dip, .la-bookmark-minus .la-bookmark-minus__ribbon, .la-bookmark-minus .la-bookmark-minus__ride, .la-bookmark-minus .la-bookmark-minus__fx-top, .la-bookmark-minus .la-bookmark-minus__fx-tail, .la-bookmark-minus .la-bookmark-minus__fx-ink, .la-bookmark-minus .la-bookmark-minus__low, .la-bookmark-minus .la-bookmark-minus__high, .la-bookmark-minus .la-bookmark-minus__symbol, .la-bookmark-minus .la-bookmark-minus__minus { animation: none !important; } }
 `
 
 export function BookmarkMinusIcon({ size = 24, animate, className, ...props }: BookmarkMinusIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const belowId = `la-bookmark-minus-below-${uid}`
+  const underId = `la-bookmark-minus-under-${uid}`
+  const halvesId = `la-bookmark-minus-halves-${uid}`
+  const pageId = `la-bookmark-minus-page-${uid}`
+  const cutId = `la-bookmark-minus-cut-${uid}`
 
   return (
     <svg
@@ -89,20 +97,40 @@ export function BookmarkMinusIcon({ size = 24, animate, className, ...props }: B
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={belowId}>
-          <rect x="0" y="10" width="24" height="24" />
+        <clipPath id={underId}>
+          <path d="M0 7h24v18H0z" />
         </clipPath>
+        <clipPath id={halvesId}>
+          <path className="la-bookmark-minus__low" d="M0 10h24v14H0z" />
+          <path className="la-bookmark-minus__high" d="M0 1h24v9.1H0z" />
+        </clipPath>
+        <clipPath id={pageId}>
+          <path d="M0 5h24v20H0z" />
+        </clipPath>
+        <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-bookmark-minus__minus" stroke="#000" d="M15 10H9" />
+        </mask>
       </defs>
-      <g className="la-bookmark-minus__sway">
+      <g className="la-bookmark-minus__dip">
         <path className="la-bookmark-minus__ribbon" d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
-        <path className="la-bookmark-minus__fx-stub" d="M5 10V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5" />
-        <g clipPath={`url(#${belowId})`}>
-          <path className="la-bookmark-minus__fx-sides" d="M5 10v10M19 10v10" />
-          <path className="la-bookmark-minus__fx-fork" d="M19 20a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20" />
+        <path className="la-bookmark-minus__fx-top" d="M5 7.5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2.5" />
+        <g clipPath={`url(#${underId})`}>
+          <g className="la-bookmark-minus__ride">
+            <path className="la-bookmark-minus__fx-tail" d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+          </g>
         </g>
-        <path className="la-bookmark-minus__minus" d="M15 10H9" />
+        <g clipPath={`url(#${pageId})`}>
+          <g className="la-bookmark-minus__ride">
+            <path className="la-bookmark-minus__symbol" d="M15 10H9" />
+          </g>
+        </g>
+        <g mask={`url(#${cutId})`}>
+          <g clipPath={`url(#${halvesId})`}>
+            <path className="la-bookmark-minus__fx-ink" fill="currentColor" d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+          </g>
+        </g>
       </g>
-      <path className="la-bookmark-minus__fx-off" d="M5 13h14v7a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20z" />
     </svg>
   )
 }

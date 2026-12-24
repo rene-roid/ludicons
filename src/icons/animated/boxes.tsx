@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BoxesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,31 +6,71 @@ export interface BoxesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Stacking: the top box is hoisted off the pair, tipping up on its left (it shrinks a little, line weight kept,
-// so it clears the top edge), hangs a beat and is dropped back crooked: it lands on its right corner (the right
-// box jolts) and slaps down flat (the left box jolts). It only tilts while it is in the air, so its outline never
-// crosses the boxes under it.
+// Counting the stock: one, two, three, each box gives a hop as it is counted and turns solid, its edges white,
+// until the whole stack is dark; then the count is cleared, first box first.
 const css = `
-.la-boxes__lift { transform-box: view-box; transform-origin: 17px 10.5px; }
-.la-boxes:hover .la-boxes__lift, .la-boxes.la-on .la-boxes__lift { animation: la-boxes-lift .85s both; }
-.la-boxes:hover .la-boxes__base-r, .la-boxes.la-on .la-boxes__base-r { animation: la-boxes-jolt .85s both; }
-.la-boxes:hover .la-boxes__base-l, .la-boxes.la-on .la-boxes__base-l { animation: la-boxes-jolt .85s .05s both; }
-@keyframes la-boxes-lift {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  28% { transform: translateY(-2.2px) rotate(6deg) scale(.86); stroke-width: 2.33px; animation-timing-function: ease-in-out; }
-  44% { transform: translateY(-2.3px) rotate(6.5deg) scale(.86); stroke-width: 2.33px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  53% { transform: rotate(3.5deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  59%, 100% { transform: none; stroke-width: 2px; }
+.la-boxes .la-boxes__fx-ink-l, .la-boxes .la-boxes__fx-ink-r, .la-boxes .la-boxes__fx-ink-t { opacity: 0; }
+.la-boxes:hover .la-boxes__right, .la-boxes.la-on .la-boxes__right { animation: la-boxes-right 1.2s both; }
+.la-boxes:hover .la-boxes__left, .la-boxes.la-on .la-boxes__left { animation: la-boxes-left 1.2s both; }
+.la-boxes:hover .la-boxes__top, .la-boxes.la-on .la-boxes__top { animation: la-boxes-top 1.2s both; }
+.la-boxes:hover .la-boxes__fx-ink-l, .la-boxes.la-on .la-boxes__fx-ink-l { animation: la-boxes-ink-l 1.2s both; }
+.la-boxes:hover .la-boxes__fx-ink-r, .la-boxes.la-on .la-boxes__fx-ink-r { animation: la-boxes-ink-r 1.2s both; }
+.la-boxes:hover .la-boxes__fx-ink-t, .la-boxes.la-on .la-boxes__fx-ink-t { animation: la-boxes-ink-t 1.2s both; }
+.la-boxes:hover .la-boxes__l, .la-boxes.la-on .la-boxes__l { animation: la-boxes-l 1.2s both; }
+.la-boxes:hover .la-boxes__r, .la-boxes.la-on .la-boxes__r { animation: la-boxes-r 1.2s both; }
+.la-boxes:hover .la-boxes__t, .la-boxes.la-on .la-boxes__t { animation: la-boxes-t 1.2s both; }
+@keyframes la-boxes-right {
+  0%, 17.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.67% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27.5%, 100% { transform: none; }
 }
-@keyframes la-boxes-jolt {
-  0%, 53% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 63% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-boxes-left {
+  0%, 2.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  6.67% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  12.5%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-boxes .la-boxes__lift, .la-boxes .la-boxes__base-r, .la-boxes .la-boxes__base-l { animation: none !important; } }
+@keyframes la-boxes-top {
+  0%, 32.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36.67% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  42.5%, 100% { transform: none; }
+}
+@keyframes la-boxes-ink-l {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  68.33%, 100% { opacity: 0; }
+}
+@keyframes la-boxes-ink-r {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  21.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  75%, 100% { opacity: 0; }
+}
+@keyframes la-boxes-ink-t {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  36.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  81.67%, 100% { opacity: 0; }
+}
+@keyframes la-boxes-l {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  6.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  68.33%, 100% { opacity: 1; }
+}
+@keyframes la-boxes-r {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  21.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  75%, 100% { opacity: 1; }
+}
+@keyframes la-boxes-t {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  36.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  81.67%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-boxes .la-boxes__right, .la-boxes .la-boxes__left, .la-boxes .la-boxes__top, .la-boxes .la-boxes__fx-ink-l, .la-boxes .la-boxes__fx-ink-r, .la-boxes .la-boxes__fx-ink-t, .la-boxes .la-boxes__l, .la-boxes .la-boxes__r, .la-boxes .la-boxes__t { animation: none !important; } }
 `
 
 export function BoxesIcon({ size = 24, animate, className, ...props }: BoxesIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const edgesId = `la-boxes-edges-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,23 +86,38 @@ export function BoxesIcon({ size = 24, animate, className, ...props }: BoxesIcon
       {...props}
     >
       <style>{css}</style>
-      <g className="la-boxes__base-l">
+      <defs>
+        <mask id={edgesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path stroke="#000" strokeWidth="1.5" d="M7 21v-4.5L3 14.1M7 16.5l4.3-2.6M17 21v-4.5l4-2.4M17 16.5l-4.3-2.6M12 12.7V8L8 5.6M12 8l4-2.4" />
+        </mask>
+      </defs>
+      <g className="la-boxes__left">
         <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />
-        <path d="m7 16.5-4.74-2.85" />
-        <path d="m7 16.5 5-3" />
-        <path d="M7 16.5v5.17" />
+        <g className="la-boxes__l">
+          <path d="m7 16.5-4.74-2.85" />
+          <path d="m7 16.5 5-3" />
+          <path d="M7 16.5v5.17" />
+        </g>
+        <path className="la-boxes__fx-ink-l" mask={`url(#${edgesId})`} fill="currentColor" stroke="none" d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />
       </g>
-      <g className="la-boxes__base-r">
+      <g className="la-boxes__right">
         <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />
-        <path d="m17 16.5-5-3" />
-        <path d="m17 16.5 4.74-2.85" />
-        <path d="M17 16.5v5.17" />
+        <g className="la-boxes__r">
+          <path d="m17 16.5-5-3" />
+          <path d="m17 16.5 4.74-2.85" />
+          <path d="M17 16.5v5.17" />
+        </g>
+        <path className="la-boxes__fx-ink-r" mask={`url(#${edgesId})`} fill="currentColor" stroke="none" d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />
       </g>
-      <g className="la-boxes__lift">
+      <g className="la-boxes__top">
         <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />
-        <path d="M12 8 7.26 5.15" />
-        <path d="m12 8 4.74-2.85" />
-        <path d="M12 13.5V8" />
+        <g className="la-boxes__t">
+          <path d="M12 8 7.26 5.15" />
+          <path d="m12 8 4.74-2.85" />
+          <path d="M12 13.5V8" />
+        </g>
+        <path className="la-boxes__fx-ink-t" mask={`url(#${edgesId})`} fill="currentColor" stroke="none" d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />
       </g>
     </svg>
   )

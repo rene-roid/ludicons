@@ -10,9 +10,10 @@ export interface ChartCandlestickIconProps extends Omit<SVGProps<SVGSVGElement>,
 // open while its wick stretches to keep touching the day's high, as the left one climbs to a new high; then the market
 // turns: the right one rips up past where it was, pushing its high, the left one collapses, and both ease to their close.
 // Each body is a stand-in (fixed bottom, moving top, dash-length sides) and each upper wick a dashed stand-in whose two
-// ends follow the high and the body top, all on the same stops and easings.
+// ends follow the high and the body top, all on the same stops and easings. As on a real chart, a candle is solid
+// while its price falls and hollow while it rises.
 const css = `
-.la-chart-candlestick__fx-body, .la-chart-candlestick__fx-wick-l, .la-chart-candlestick__fx-wick-r { opacity: 0; }
+.la-chart-candlestick__fx-body, .la-chart-candlestick__fx-body-ink-l, .la-chart-candlestick__fx-body-ink-r, .la-chart-candlestick__fx-wick-l, .la-chart-candlestick__fx-wick-r { opacity: 0; }
 .la-chart-candlestick:hover .la-chart-candlestick__real, .la-chart-candlestick.la-on .la-chart-candlestick__real { animation: la-chart-candlestick-off 1s both; }
 .la-chart-candlestick:hover .la-chart-candlestick__fx-body, .la-chart-candlestick.la-on .la-chart-candlestick__fx-body { animation: la-chart-candlestick-on 1s both; }
 .la-chart-candlestick:hover .la-chart-candlestick__fx-body-cap-l, .la-chart-candlestick.la-on .la-chart-candlestick__fx-body-cap-l { animation: la-chart-candlestick-cap-l 1s both; }
@@ -21,6 +22,8 @@ const css = `
 .la-chart-candlestick:hover .la-chart-candlestick__fx-body-cap-r, .la-chart-candlestick.la-on .la-chart-candlestick__fx-body-cap-r { animation: la-chart-candlestick-cap-r 1s both; }
 .la-chart-candlestick:hover .la-chart-candlestick__fx-body-side-r, .la-chart-candlestick.la-on .la-chart-candlestick__fx-body-side-r { animation: la-chart-candlestick-side-r 1s both; }
 .la-chart-candlestick:hover .la-chart-candlestick__fx-wick-r, .la-chart-candlestick.la-on .la-chart-candlestick__fx-wick-r { animation: la-chart-candlestick-wick-r 1s both, la-chart-candlestick-on 1s both; }
+.la-chart-candlestick:hover .la-chart-candlestick__fx-body-ink-l, .la-chart-candlestick.la-on .la-chart-candlestick__fx-body-ink-l { animation: la-chart-candlestick-ink-l 1s steps(1, end) both; }
+.la-chart-candlestick:hover .la-chart-candlestick__fx-body-ink-r, .la-chart-candlestick.la-on .la-chart-candlestick__fx-body-ink-r { animation: la-chart-candlestick-ink-r 1s steps(1, end) both; }
 @keyframes la-chart-candlestick-off {
   0%, 99.9% { opacity: 0; }
   100% { opacity: 1; }
@@ -83,7 +86,9 @@ const css = `
   88% { stroke-dasharray: 0.1818 2; stroke-dashoffset: -0.1818; }
   100% { stroke-dasharray: 0.1818 2; stroke-dashoffset: -0.1818; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chart-candlestick .la-chart-candlestick__real, .la-chart-candlestick .la-chart-candlestick__fx-body, .la-chart-candlestick .la-chart-candlestick__fx-body-cap-l, .la-chart-candlestick .la-chart-candlestick__fx-body-side-l, .la-chart-candlestick .la-chart-candlestick__fx-wick-l, .la-chart-candlestick .la-chart-candlestick__fx-body-cap-r, .la-chart-candlestick .la-chart-candlestick__fx-body-side-r, .la-chart-candlestick .la-chart-candlestick__fx-wick-r { animation: none !important; } }
+@keyframes la-chart-candlestick-ink-l { 0% { opacity: 0; } 39% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes la-chart-candlestick-ink-r { 0% { opacity: 0; } 3% { opacity: 1; } 39%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .la-chart-candlestick .la-chart-candlestick__fx-body-ink-l, .la-chart-candlestick .la-chart-candlestick__fx-body-ink-r, .la-chart-candlestick .la-chart-candlestick__real, .la-chart-candlestick .la-chart-candlestick__fx-body, .la-chart-candlestick .la-chart-candlestick__fx-body-cap-l, .la-chart-candlestick .la-chart-candlestick__fx-body-side-l, .la-chart-candlestick .la-chart-candlestick__fx-wick-l, .la-chart-candlestick .la-chart-candlestick__fx-body-cap-r, .la-chart-candlestick .la-chart-candlestick__fx-body-side-r, .la-chart-candlestick .la-chart-candlestick__fx-wick-r { animation: none !important; } }
 `
 
 export function ChartCandlestickIcon({ size = 24, animate, className, ...props }: ChartCandlestickIconProps) {
@@ -115,6 +120,9 @@ export function ChartCandlestickIcon({ size = 24, animate, className, ...props }
         <path className="la-chart-candlestick__fx-body-cap-l" d="M7 10a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1" />
         <path className="la-chart-candlestick__fx-body-side-l" pathLength={1} d="M7 14V1" />
         <path className="la-chart-candlestick__fx-body-side-l" pathLength={1} d="M11 14V1" />
+        <g className="la-chart-candlestick__fx-body-ink-l">
+          <path className="la-chart-candlestick__fx-body-side-l" pathLength={1} strokeWidth={3} d="M9 14V1" />
+        </g>
       </g>
       <path className="la-chart-candlestick__fx-wick-r" pathLength={1} d="M17 1V12" />
       <g className="la-chart-candlestick__fx-body">
@@ -122,6 +130,9 @@ export function ChartCandlestickIcon({ size = 24, animate, className, ...props }
         <path className="la-chart-candlestick__fx-body-cap-r" d="M15 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1" />
         <path className="la-chart-candlestick__fx-body-side-r" pathLength={1} d="M15 12V1" />
         <path className="la-chart-candlestick__fx-body-side-r" pathLength={1} d="M19 12V1" />
+        <g className="la-chart-candlestick__fx-body-ink-r">
+          <path className="la-chart-candlestick__fx-body-side-r" pathLength={1} strokeWidth={3} d="M17 12V1" />
+        </g>
       </g>
     </svg>
   )

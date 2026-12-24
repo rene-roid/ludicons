@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CanSodaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,51 +6,71 @@ export interface CanSodaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Shaken up: the can is shaken hard from side to side, four quick shakes; when it stops, the fizz bursts out of
-// the top (allowed out of the frame): a jet straight up and drops flung up and out, and the spray pushes the
-// can down a little before it settles.
+// Shaken up: with every shake the soda climbs higher inside the can until it is full to the lid, then it goes off:
+// a fountain of fizz shoots out of the top (allowed out of the frame), pushing the can down, and the can runs empty
+// underneath it.
 const css = `
 .la-can-soda { overflow: visible; }
-.la-can-soda__can { transform-box: view-box; transform-origin: 12px 12px; }
-.la-can-soda__fx-jet, .la-can-soda__fx-drop { opacity: 0; }
-.la-can-soda__fx-drop { transform-box: view-box; }
-.la-can-soda__fx-drop-1 { --dx: -2.2px; --dy: -1.8px; }
-.la-can-soda__fx-drop-2 { --dx: -3px; --dy: -1.2px; }
-.la-can-soda__fx-drop-3 { --dx: 3px; --dy: -1.2px; }
-.la-can-soda__fx-drop-4 { --dx: 2.2px; --dy: -1.8px; }
-.la-can-soda:hover .la-can-soda__can, .la-can-soda.la-on .la-can-soda__can { animation: la-can-soda-shake 1.1s both; }
-.la-can-soda:hover .la-can-soda__fx-jet, .la-can-soda.la-on .la-can-soda__fx-jet { animation: la-can-soda-jet 1.1s ease-out both; }
-.la-can-soda:hover .la-can-soda__fx-drop, .la-can-soda.la-on .la-can-soda__fx-drop { animation: la-can-soda-drop 1.1s both; }
-@keyframes la-can-soda-shake {
+.la-can-soda .la-can-soda__fx-soda, .la-can-soda .la-can-soda__fx-jet, .la-can-soda .la-can-soda__fx-drops { opacity: 0; }
+.la-can-soda .la-can-soda__can { transform-box: view-box; transform-origin: 12px 12px; }
+.la-can-soda:hover .la-can-soda__can, .la-can-soda.la-on .la-can-soda__can { animation: la-can-soda-can 1.2s both; }
+.la-can-soda:hover .la-can-soda__fx-soda, .la-can-soda.la-on .la-can-soda__fx-soda { animation: la-can-soda-soda 1.2s both; }
+.la-can-soda:hover .la-can-soda__level, .la-can-soda.la-on .la-can-soda__level { animation: la-can-soda-level 1.2s both; }
+.la-can-soda:hover .la-can-soda__bands, .la-can-soda.la-on .la-can-soda__bands { animation: la-can-soda-bands 1.2s both; }
+.la-can-soda:hover .la-can-soda__fx-jet, .la-can-soda.la-on .la-can-soda__fx-jet { animation: la-can-soda-jet 1.2s both; }
+.la-can-soda:hover .la-can-soda__fx-drops, .la-can-soda.la-on .la-can-soda__fx-drops { animation: la-can-soda-drops 1.2s both; }
+@keyframes la-can-soda-can {
   0% { transform: none; animation-timing-function: ease-in-out; }
-  6% { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
-  12.5% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
-  19% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  25.5% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
-  32% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  38.5% { transform: rotate(10deg); animation-timing-function: ease-in-out; }
-  45% { transform: rotate(-8deg); animation-timing-function: ease-in-out; }
-  51% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55% { transform: translateY(.8px); animation-timing-function: ease-in-out; }
-  80%, 100% { transform: none; }
+  5% { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
+  10.42% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+  15.83% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
+  21.25% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+  26.67% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
+  32.08% { transform: rotate(9deg); animation-timing-function: ease-in-out; }
+  37.5% { transform: rotate(-7deg); animation-timing-function: ease-in-out; }
+  42.5%, 45% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.17%, 70.83% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.5%, 100% { transform: none; }
+}
+@keyframes la-can-soda-soda {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  2.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  85.83%, 100% { opacity: 0; }
+}
+@keyframes la-can-soda-level {
+  0%, 2.5% { transform: translateY(20px); animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
+  42.5%, 50% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  85.83% { transform: translateY(20px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-can-soda-bands {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  16.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  73.33%, 100% { opacity: 1; }
 }
 @keyframes la-can-soda-jet {
-  0%, 51% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  52% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  62% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  70% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  80%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { opacity: 0; stroke-dasharray: .45 2; stroke-dashoffset: -.02; animation-timing-function: steps(1, end); }
+  44.17% { opacity: 1; stroke-dasharray: .45 2; stroke-dashoffset: -.02; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  51.67%, 66.67% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .8, .6); }
+  79.17% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
+  79.58%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -1.1; }
 }
-@keyframes la-can-soda-drop {
-  0%, 57% { opacity: 0; transform: none; }
-  58% { opacity: 1; transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .45)); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  70% { opacity: 1; }
-  80%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+@keyframes la-can-soda-drops {
+  0% { opacity: 0; transform: translateY(1.5px); animation-timing-function: steps(1, end); }
+  50% { opacity: 1; transform: translateY(1.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { opacity: 1; transform: translateY(-0.6px); animation-timing-function: ease-in; }
+  79.17% { opacity: 1; transform: translateY(3px); animation-timing-function: steps(1, end); }
+  79.58% { opacity: 0; transform: translateY(3px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-can-soda .la-can-soda__can, .la-can-soda .la-can-soda__fx-jet, .la-can-soda .la-can-soda__fx-drop { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-can-soda .la-can-soda__can, .la-can-soda .la-can-soda__fx-soda, .la-can-soda .la-can-soda__level, .la-can-soda .la-can-soda__bands, .la-can-soda .la-can-soda__fx-jet, .la-can-soda .la-can-soda__fx-drops { animation: none !important; } }
 `
 
 export function CanSodaIcon({ size = 24, animate, className, ...props }: CanSodaIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const fillId = `la-can-soda-fill-${uid}`
+  const stripesId = `la-can-soda-stripes-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,20 +86,32 @@ export function CanSodaIcon({ size = 24, animate, className, ...props }: CanSoda
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={fillId}>
+          <path className="la-can-soda__level" d="M3 1.8h18v20.4H3z" />
+        </clipPath>
+        <mask id={stripesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path stroke="#000" strokeWidth="1.6" strokeLinecap="butt" d="M4 7h16M4 17h16" />
+        </mask>
+      </defs>
       <g className="la-can-soda__can">
         <path d="m17 22 1.664-2.496a2 2 0 0 0 .336-1.11V5.606a2 2 0 0 0-.336-1.11L17 2" />
         <path d="M18 22H6" />
         <path d="M18 2H6" />
-        <path d="M5 17h14" />
-        <path d="M5 7h14" />
+        <g className="la-can-soda__bands">
+          <path d="M5 17h14" />
+          <path d="M5 7h14" />
+        </g>
         <path d="m7 22-1.664-2.496A2 2 0 0 1 5 18.394V5.606a2 2 0 0 1 .336-1.11L7 2" />
+        <g clipPath={`url(#${fillId})`} mask={`url(#${stripesId})`}>
+          <path className="la-can-soda__fx-soda" fill="currentColor" stroke="none" d="M7 2 5.336 4.496A2 2 0 0 0 5 5.606v12.788a2 2 0 0 0 .336 1.11L7 22h10l1.664-2.496a2 2 0 0 0 .336-1.11V5.606a2 2 0 0 0-.336-1.11L17 2z" />
+        </g>
       </g>
-      {/* the fizz: a jet straight up out of the lid and four drops flung up and out of it, once the shaking stops */}
-      <path className="la-can-soda__fx-jet" pathLength={1} strokeWidth={1.5} d="M12 .9V-2.7" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-1" strokeWidth={1.5} d="M11.2 .7l-1.2-1.35" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-2" strokeWidth={1.5} d="M10.6 1.1l-1.65-.6" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-3" strokeWidth={1.5} d="M13.4 1.1l1.65-.6" />
-      <path className="la-can-soda__fx-drop la-can-soda__fx-drop-4" strokeWidth={1.5} d="M12.8 .7l1.2-1.35" />
+      <path className="la-can-soda__fx-jet" pathLength={1} d="M12 .3V-4.4" />
+      <path className="la-can-soda__fx-jet" pathLength={1} d="M10.2.3C10-2 8.8-3.2 6.4-2.6" />
+      <path className="la-can-soda__fx-jet" pathLength={1} d="M13.8.3C14-2 15.2-3.2 17.6-2.6" />
+      <path className="la-can-soda__fx-drops" d="M4-1.2h.01M20-1.2h.01M9-5h.01M15-5h.01" />
     </svg>
   )
 }

@@ -6,50 +6,89 @@ export interface ChartBarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// live data: a new reading comes in and the bars jump to new values one after another, each with a little counter-move first; they hold a beat, then the next reading puts them back
-// The bars are dashed stand-ins (dash length = value) swapped in for the Lucide bars while it plays, so the caps stay round at every length.
+// Bar chart race: a ball pops up on the end of every bar and reels it in to the start line. They are off, each
+// drawing its bar out behind it: the bottom one takes the lead, the top one gives up early, and the middle one
+// comes from behind, overtakes and wins; at the finish the balls shrink back into the bars.
 const css = `
-.la-chart-bar__fx-bar-1, .la-chart-bar__fx-bar-2, .la-chart-bar__fx-bar-3 { opacity: 0; }
-.la-chart-bar:hover .la-chart-bar__real, .la-chart-bar.la-on .la-chart-bar__real { animation: la-chart-bar-off 1s both; }
-.la-chart-bar:hover .la-chart-bar__fx-bar-1, .la-chart-bar.la-on .la-chart-bar__fx-bar-1 { animation: la-chart-bar-bar-1 1s both, la-chart-bar-on 1s both; }
-.la-chart-bar:hover .la-chart-bar__fx-bar-2, .la-chart-bar.la-on .la-chart-bar__fx-bar-2 { animation: la-chart-bar-bar-2 1s both, la-chart-bar-on 1s both; }
-.la-chart-bar:hover .la-chart-bar__fx-bar-3, .la-chart-bar.la-on .la-chart-bar__fx-bar-3 { animation: la-chart-bar-bar-3 1s both, la-chart-bar-on 1s both; }
-@keyframes la-chart-bar-off {
-  0%, 99.9% { opacity: 0; }
-  100% { opacity: 1; }
+.la-chart-bar .la-chart-bar__fx-ball-a, .la-chart-bar .la-chart-bar__fx-ball-b, .la-chart-bar .la-chart-bar__fx-ball-c { opacity: 0; }
+.la-chart-bar .la-chart-bar__fx-ball-a-dot { transform-box: fill-box; transform-origin: center; }
+.la-chart-bar .la-chart-bar__fx-ball-b-dot { transform-box: fill-box; transform-origin: center; }
+.la-chart-bar .la-chart-bar__fx-ball-c-dot { transform-box: fill-box; transform-origin: center; }
+.la-chart-bar:hover .la-chart-bar__bar-a, .la-chart-bar.la-on .la-chart-bar__bar-a { animation: la-chart-bar-bar-a 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__fx-ball-a, .la-chart-bar.la-on .la-chart-bar__fx-ball-a { animation: la-chart-bar-ball-a 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__fx-ball-a-dot, .la-chart-bar.la-on .la-chart-bar__fx-ball-a-dot { animation: la-chart-bar-ball-a-dot 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__bar-b, .la-chart-bar.la-on .la-chart-bar__bar-b { animation: la-chart-bar-bar-b 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__fx-ball-b, .la-chart-bar.la-on .la-chart-bar__fx-ball-b { animation: la-chart-bar-ball-b 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__fx-ball-b-dot, .la-chart-bar.la-on .la-chart-bar__fx-ball-b-dot { animation: la-chart-bar-ball-b-dot 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__bar-c, .la-chart-bar.la-on .la-chart-bar__bar-c { animation: la-chart-bar-bar-c 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__fx-ball-c, .la-chart-bar.la-on .la-chart-bar__fx-ball-c { animation: la-chart-bar-ball-c 1.2s both; }
+.la-chart-bar:hover .la-chart-bar__fx-ball-c-dot, .la-chart-bar.la-on .la-chart-bar__fx-ball-c-dot { animation: la-chart-bar-ball-c-dot 1.2s both; }
+@keyframes la-chart-bar-bar-a {
+  0%, 7.5% { stroke-dasharray: 3.1 99; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 33.33% { stroke-dasharray: 0.1 99; animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  46.67%, 100% { stroke-dasharray: 3.1 99; }
 }
-@keyframes la-chart-bar-on {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes la-chart-bar-ball-a {
+  0% { opacity: 0; transform: translateX(10px); animation-timing-function: steps(1, end); }
+  2.5%, 7.5% { opacity: 1; transform: translateX(10px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 33.33% { opacity: 1; transform: translateX(7px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  46.67%, 68.33% { opacity: 1; transform: translateX(10px); animation-timing-function: steps(1, end); }
+  68.5% { opacity: 0; transform: translateX(10px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
 }
-@keyframes la-chart-bar-bar-1 {
-  0% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
-  0% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  9% { stroke-dasharray: 0.1571 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { stroke-dasharray: 0.7857 2; stroke-dashoffset: 0; }
-  50% { stroke-dasharray: 0.7857 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  74% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-ball-a-dot {
+  0%, 2.5% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 46.67% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  51.67% { transform: scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  58.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68.33% { transform: scale(.45); animation-timing-function: steps(1, end); }
+  68.5%, 100% { transform: none; }
 }
-@keyframes la-chart-bar-bar-2 {
-  0% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
-  6% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  15% { stroke-dasharray: 0.9143 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { stroke-dasharray: 0.3571 2; stroke-dashoffset: 0; }
-  56% { stroke-dasharray: 0.3571 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-bar-b {
+  0%, 7.5% { stroke-dasharray: 12.1 99; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 33.33% { stroke-dasharray: 0.1 99; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  50% { stroke-dasharray: 4.1 99; animation-timing-function: cubic-bezier(.3, .3, .4, 1); }
+  71.67%, 100% { stroke-dasharray: 12.1 99; }
 }
-@keyframes la-chart-bar-bar-3 {
-  0% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
-  12% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  21% { stroke-dasharray: 0.5143 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { stroke-dasharray: 0.9286 2; stroke-dashoffset: 0; }
-  62% { stroke-dasharray: 0.9286 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  86% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-ball-b {
+  0% { opacity: 0; transform: translateX(19px); animation-timing-function: steps(1, end); }
+  2.5%, 7.5% { opacity: 1; transform: translateX(19px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 33.33% { opacity: 1; transform: translateX(7px); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  50% { opacity: 1; transform: translateX(11px); animation-timing-function: cubic-bezier(.3, .3, .4, 1); }
+  71.67%, 93.33% { opacity: 1; transform: translateX(19px); animation-timing-function: steps(1, end); }
+  93.5% { opacity: 0; transform: translateX(19px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chart-bar .la-chart-bar__real, .la-chart-bar .la-chart-bar__fx-bar-1, .la-chart-bar .la-chart-bar__fx-bar-2, .la-chart-bar .la-chart-bar__fx-bar-3 { animation: none !important; } }
+@keyframes la-chart-bar-ball-b-dot {
+  0%, 2.5% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 71.67% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76.67% { transform: scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  93.33% { transform: scale(.45); animation-timing-function: steps(1, end); }
+  93.5%, 100% { transform: none; }
+}
+@keyframes la-chart-bar-bar-c {
+  0%, 7.5% { stroke-dasharray: 8.1 99; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 33.33% { stroke-dasharray: 0.1 99; animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  55%, 100% { stroke-dasharray: 8.1 99; }
+}
+@keyframes la-chart-bar-ball-c {
+  0% { opacity: 0; transform: translateX(15px); animation-timing-function: steps(1, end); }
+  2.5%, 7.5% { opacity: 1; transform: translateX(15px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 33.33% { opacity: 1; transform: translateX(7px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  55%, 76.67% { opacity: 1; transform: translateX(15px); animation-timing-function: steps(1, end); }
+  76.83% { opacity: 0; transform: translateX(15px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes la-chart-bar-ball-c-dot {
+  0%, 2.5% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 55% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { transform: scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.67% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76.67% { transform: scale(.45); animation-timing-function: steps(1, end); }
+  76.83%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chart-bar .la-chart-bar__bar-a, .la-chart-bar .la-chart-bar__fx-ball-a, .la-chart-bar .la-chart-bar__fx-ball-a-dot, .la-chart-bar .la-chart-bar__bar-b, .la-chart-bar .la-chart-bar__fx-ball-b, .la-chart-bar .la-chart-bar__fx-ball-b-dot, .la-chart-bar .la-chart-bar__bar-c, .la-chart-bar .la-chart-bar__fx-ball-c, .la-chart-bar .la-chart-bar__fx-ball-c-dot { animation: none !important; } }
 `
 
 export function ChartBarIcon({ size = 24, animate, className, ...props }: ChartBarIconProps) {
@@ -69,12 +108,18 @@ export function ChartBarIcon({ size = 24, animate, className, ...props }: ChartB
     >
       <style>{css}</style>
       <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <path className="la-chart-bar__real" d="M7 6h3" />
-      <path className="la-chart-bar__real" d="M7 11h12" />
-      <path className="la-chart-bar__real" d="M7 16h8" />
-      <path className="la-chart-bar__fx-bar-1" pathLength={1} d="M7 6H21" />
-      <path className="la-chart-bar__fx-bar-2" pathLength={1} d="M7 11H21" />
-      <path className="la-chart-bar__fx-bar-3" pathLength={1} d="M7 16H21" />
+      <path className="la-chart-bar__bar-c" d="M7 16h8" />
+      <path className="la-chart-bar__bar-b" d="M7 11h12" />
+      <path className="la-chart-bar__bar-a" d="M7 6h3" />
+      <g className="la-chart-bar__fx-ball-a">
+        <circle className="la-chart-bar__fx-ball-a-dot" cx="0" cy="6" r="2.2" fill="currentColor" stroke="none" />
+      </g>
+      <g className="la-chart-bar__fx-ball-b">
+        <circle className="la-chart-bar__fx-ball-b-dot" cx="0" cy="11" r="2.2" fill="currentColor" stroke="none" />
+      </g>
+      <g className="la-chart-bar__fx-ball-c">
+        <circle className="la-chart-bar__fx-ball-c-dot" cx="0" cy="16" r="2.2" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

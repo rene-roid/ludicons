@@ -6,21 +6,34 @@ export interface ChevronsToAxisDashedHorizontalIconProps extends Omit<SVGProps<S
   animate?: boolean
 }
 
-// Both chevrons press toward the centre or spread apart together.
+// Pressed flat onto the axis (the opposite of chevrons-from-axis): each dash of the axis rises like dough into a thick
+// solid block while the chevrons back off, then they come down on it from both sides and squash it flat to a thin
+// line, stay clamped a moment and ease home.
 const css = `
-.la-chevrons-to-axis-dashed-horizontal:hover .la-chevrons-to-axis-dashed-horizontal__a, .la-chevrons-to-axis-dashed-horizontal.la-on .la-chevrons-to-axis-dashed-horizontal__a { animation: la-chevrons-to-axis-dashed-horizontal-push-a .68s ease-in-out both; }
-.la-chevrons-to-axis-dashed-horizontal:hover .la-chevrons-to-axis-dashed-horizontal__b, .la-chevrons-to-axis-dashed-horizontal.la-on .la-chevrons-to-axis-dashed-horizontal__b { animation: la-chevrons-to-axis-dashed-horizontal-push-b .68s ease-in-out both; }
-@keyframes la-chevrons-to-axis-dashed-horizontal-push-a {
-  0%, 100% { transform: none; }
-  26% { transform: translateY(-1px); }
-  56% { transform: translateY(1.65px); }
+.la-chevrons-to-axis-dashed-horizontal .la-chevrons-to-axis-dashed-horizontal__fx-slab { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
+.la-chevrons-to-axis-dashed-horizontal:hover .la-chevrons-to-axis-dashed-horizontal__first, .la-chevrons-to-axis-dashed-horizontal.la-on .la-chevrons-to-axis-dashed-horizontal__first { animation: la-chevrons-to-axis-dashed-horizontal-first 1.05s both; }
+.la-chevrons-to-axis-dashed-horizontal:hover .la-chevrons-to-axis-dashed-horizontal__second, .la-chevrons-to-axis-dashed-horizontal.la-on .la-chevrons-to-axis-dashed-horizontal__second { animation: la-chevrons-to-axis-dashed-horizontal-second 1.05s both; }
+.la-chevrons-to-axis-dashed-horizontal:hover .la-chevrons-to-axis-dashed-horizontal__fx-slab, .la-chevrons-to-axis-dashed-horizontal.la-on .la-chevrons-to-axis-dashed-horizontal__fx-slab { animation: la-chevrons-to-axis-dashed-horizontal-slab 1.05s both; }
+@keyframes la-chevrons-to-axis-dashed-horizontal-first {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.43%, 41.9% { transform: translate(0px, 1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.33%, 64.76% { transform: translate(0px, -2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.43%, 100% { transform: none; }
 }
-@keyframes la-chevrons-to-axis-dashed-horizontal-push-b {
-  0%, 100% { transform: none; }
-  26% { transform: translateY(1px); }
-  56% { transform: translateY(-1.65px); }
+@keyframes la-chevrons-to-axis-dashed-horizontal-second {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.43%, 41.9% { transform: translate(0px, -1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.33%, 64.76% { transform: translate(0px, 2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.43%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chevrons-to-axis-dashed-horizontal .la-chevrons-to-axis-dashed-horizontal__a, .la-chevrons-to-axis-dashed-horizontal .la-chevrons-to-axis-dashed-horizontal__b { animation: none !important; } }
+@keyframes la-chevrons-to-axis-dashed-horizontal-slab {
+  0% { opacity: 0; transform: scaleY(0.29); animation-timing-function: steps(1, end); }
+  3.81% { opacity: 1; transform: scaleY(0.29); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.43%, 44.76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.33% { opacity: 1; transform: scaleY(0.29); animation-timing-function: steps(1, end); }
+  53.43%, 100% { opacity: 0; transform: scaleY(0.29); }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevrons-to-axis-dashed-horizontal .la-chevrons-to-axis-dashed-horizontal__first, .la-chevrons-to-axis-dashed-horizontal .la-chevrons-to-axis-dashed-horizontal__second, .la-chevrons-to-axis-dashed-horizontal .la-chevrons-to-axis-dashed-horizontal__fx-slab { animation: none !important; } }
 `
 
 export function ChevronsToAxisDashedHorizontalIcon({ size = 24, animate, className, ...props }: ChevronsToAxisDashedHorizontalIconProps) {
@@ -43,8 +56,12 @@ export function ChevronsToAxisDashedHorizontalIcon({ size = 24, animate, classNa
       <path d="M16 12h-2" />
       <path d="M22 12h-2" />
       <path d="M4 12H2" />
-      <path className="la-chevrons-to-axis-dashed-horizontal__a" d="m16 3-4 4-4-4" />
-      <path className="la-chevrons-to-axis-dashed-horizontal__b" d="m16 21-4-4-4 4" />
+      <rect className="la-chevrons-to-axis-dashed-horizontal__fx-slab" fill="currentColor" stroke="none" x="1" y="8.5" width="4" height="7" rx="1.2" />
+      <rect className="la-chevrons-to-axis-dashed-horizontal__fx-slab" fill="currentColor" stroke="none" x="7" y="8.5" width="4" height="7" rx="1.2" />
+      <rect className="la-chevrons-to-axis-dashed-horizontal__fx-slab" fill="currentColor" stroke="none" x="13" y="8.5" width="4" height="7" rx="1.2" />
+      <rect className="la-chevrons-to-axis-dashed-horizontal__fx-slab" fill="currentColor" stroke="none" x="19" y="8.5" width="4" height="7" rx="1.2" />
+      <path className="la-chevrons-to-axis-dashed-horizontal__first" d="m16 21-4-4-4 4" />
+      <path className="la-chevrons-to-axis-dashed-horizontal__second" d="m16 3-4 4-4-4" />
     </svg>
   )
 }

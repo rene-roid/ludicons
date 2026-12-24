@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ChartBarBigIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,65 +6,61 @@ export interface ChartBarBigIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// live data: a new reading comes in and the bars jump to new values one after another, each with a little counter-move first; they hold a beat, then the next reading puts them back
-// The bars are dashed stand-ins (dash length = value) swapped in for the Lucide bars while it plays, so the caps stay round at every length.
+// Bar chart race: both bars are pulled in to the start line, loading up with ink on the way, and shoot out again,
+// solid black: the bottom one is off first, the top one comes from behind, overtakes and wins; at the finish the
+// ink runs out of them.
 const css = `
-.la-chart-bar-big__fx-bar-1, .la-chart-bar-big__fx-bar-2 { opacity: 0; }
-.la-chart-bar-big:hover .la-chart-bar-big__real, .la-chart-bar-big.la-on .la-chart-bar-big__real { animation: la-chart-bar-big-off 1s both; }
-.la-chart-bar-big:hover .la-chart-bar-big__fx-bar-1, .la-chart-bar-big.la-on .la-chart-bar-big__fx-bar-1 { animation: la-chart-bar-big-on 1s both; }
-.la-chart-bar-big:hover .la-chart-bar-big__fx-bar-1-cap, .la-chart-bar-big.la-on .la-chart-bar-big__fx-bar-1-cap { animation: la-chart-bar-big-bar-1-cap 1s both; }
-.la-chart-bar-big:hover .la-chart-bar-big__fx-bar-1-side, .la-chart-bar-big.la-on .la-chart-bar-big__fx-bar-1-side { animation: la-chart-bar-big-bar-1-side 1s both; }
-.la-chart-bar-big:hover .la-chart-bar-big__fx-bar-2, .la-chart-bar-big.la-on .la-chart-bar-big__fx-bar-2 { animation: la-chart-bar-big-on 1s both; }
-.la-chart-bar-big:hover .la-chart-bar-big__fx-bar-2-cap, .la-chart-bar-big.la-on .la-chart-bar-big__fx-bar-2-cap { animation: la-chart-bar-big-bar-2-cap 1s both; }
-.la-chart-bar-big:hover .la-chart-bar-big__fx-bar-2-side, .la-chart-bar-big.la-on .la-chart-bar-big__fx-bar-2-side { animation: la-chart-bar-big-bar-2-side 1s both; }
-@keyframes la-chart-bar-big-off {
-  0%, 99.9% { opacity: 0; }
-  100% { opacity: 1; }
+.la-chart-bar-big .la-chart-bar-big__fx-bars, .la-chart-bar-big .la-chart-bar-big__fx-ink-a, .la-chart-bar-big .la-chart-bar-big__fx-ink-b { opacity: 0; }
+.la-chart-bar-big:hover .la-chart-bar-big__real, .la-chart-bar-big.la-on .la-chart-bar-big__real { animation: la-chart-bar-big-real 1.2s both; }
+.la-chart-bar-big:hover .la-chart-bar-big__fx-bars, .la-chart-bar-big.la-on .la-chart-bar-big__fx-bars { animation: la-chart-bar-big-bars 1.2s both; }
+.la-chart-bar-big:hover .la-chart-bar-big__end-a, .la-chart-bar-big.la-on .la-chart-bar-big__end-a { animation: la-chart-bar-big-end-a 1.2s both; }
+.la-chart-bar-big:hover .la-chart-bar-big__fx-ink-a, .la-chart-bar-big.la-on .la-chart-bar-big__fx-ink-a { animation: la-chart-bar-big-ink-a 1.2s both; }
+.la-chart-bar-big:hover .la-chart-bar-big__end-b, .la-chart-bar-big.la-on .la-chart-bar-big__end-b { animation: la-chart-bar-big-end-b 1.2s both; }
+.la-chart-bar-big:hover .la-chart-bar-big__fx-ink-b, .la-chart-bar-big.la-on .la-chart-bar-big__fx-ink-b { animation: la-chart-bar-big-ink-b 1.2s both; }
+@keyframes la-chart-bar-big-real {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  3.33% { opacity: 0; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 1; }
 }
-@keyframes la-chart-bar-big-on {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes la-chart-bar-big-bars {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  3.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 0; }
 }
-@keyframes la-chart-bar-big-bar-1-cap {
-  0% { transform: none; }
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  9% { transform: translateX(0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: translateX(-6px); }
-  50% { transform: translateX(-6px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  74% { transform: none; }
-  100% { transform: none; }
+@keyframes la-chart-bar-big-end-a {
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.5%, 39.17% { transform: translateX(-9px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  65%, 100% { transform: none; }
 }
-@keyframes la-chart-bar-big-bar-1-side {
-  0% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; }
-  0% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  9% { stroke-dasharray: 0.72 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { stroke-dasharray: 0.2667 2; stroke-dashoffset: 0; }
-  50% { stroke-dasharray: 0.2667 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  74% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-big-ink-a {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: translateX(-12px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  26.67%, 72.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  89.17% { opacity: 1; transform: translateX(12px); animation-timing-function: steps(1, end); }
+  89.33%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-chart-bar-big-bar-2-cap {
-  0% { transform: none; }
-  6% { transform: none; animation-timing-function: ease-in-out; }
-  15% { transform: translateX(-0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { transform: translateX(4px); }
-  56% { transform: translateX(4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80% { transform: none; }
-  100% { transform: none; }
+@keyframes la-chart-bar-big-end-b {
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.5%, 32.5% { transform: translateX(-6px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  53.33%, 100% { transform: none; }
 }
-@keyframes la-chart-bar-big-bar-2-side {
-  0% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; }
-  6% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  15% { stroke-dasharray: 0.4133 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { stroke-dasharray: 0.7333 2; stroke-dashoffset: 0; }
-  56% { stroke-dasharray: 0.7333 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-big-ink-b {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: translateX(-9px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  26.67%, 60.83% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  77.5% { opacity: 1; transform: translateX(9px); animation-timing-function: steps(1, end); }
+  77.67%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chart-bar-big .la-chart-bar-big__real, .la-chart-bar-big .la-chart-bar-big__fx-bar-1, .la-chart-bar-big .la-chart-bar-big__fx-bar-1-cap, .la-chart-bar-big .la-chart-bar-big__fx-bar-1-side, .la-chart-bar-big .la-chart-bar-big__fx-bar-2, .la-chart-bar-big .la-chart-bar-big__fx-bar-2-cap, .la-chart-bar-big .la-chart-bar-big__fx-bar-2-side { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-chart-bar-big .la-chart-bar-big__real, .la-chart-bar-big .la-chart-bar-big__fx-bars, .la-chart-bar-big .la-chart-bar-big__end-a, .la-chart-bar-big .la-chart-bar-big__fx-ink-a, .la-chart-bar-big .la-chart-bar-big__end-b, .la-chart-bar-big .la-chart-bar-big__fx-ink-b { animation: none !important; } }
 `
 
 export function ChartBarBigIcon({ size = 24, animate, className, ...props }: ChartBarBigIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const laneAId = `la-chart-bar-big-lane-a-${uid}`
+  const wellAId = `la-chart-bar-big-well-a-${uid}`
+  const laneBId = `la-chart-bar-big-lane-b-${uid}`
+  const wellBId = `la-chart-bar-big-well-b-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -80,20 +76,44 @@ export function ChartBarBigIcon({ size = 24, animate, className, ...props }: Cha
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={laneAId}>
+          <path d="M8 3h16v8H8z" />
+        </clipPath>
+        <clipPath id={wellAId}>
+          <path d="M-20 5H19v4H-20z" />
+        </clipPath>
+        <clipPath id={laneBId}>
+          <path d="M8 11h16v8H8z" />
+        </clipPath>
+        <clipPath id={wellBId}>
+          <path d="M-20 13H16v4H-20z" />
+        </clipPath>
+      </defs>
       <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <rect className="la-chart-bar-big__real" x="7" y="5" width="12" height="4" rx="1" />
-      <rect className="la-chart-bar-big__real" x="7" y="13" width="9" height="4" rx="1" />
-      <g className="la-chart-bar-big__fx-bar-1">
-        <path className="la-chart-bar-big__fx-bar-1-base" d="M8 9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1" />
-        <path className="la-chart-bar-big__fx-bar-1-cap" d="M18 5a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1" />
-        <path className="la-chart-bar-big__fx-bar-1-side" pathLength={1} d="M8 5H23" />
-        <path className="la-chart-bar-big__fx-bar-1-side" pathLength={1} d="M8 9H23" />
+      <g className="la-chart-bar-big__real">
+        <rect x="7" y="13" width="9" height="4" rx="1" />
+        <rect x="7" y="5" width="12" height="4" rx="1" />
       </g>
-      <g className="la-chart-bar-big__fx-bar-2">
-        <path className="la-chart-bar-big__fx-bar-2-base" d="M8 17a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1" />
-        <path className="la-chart-bar-big__fx-bar-2-cap" d="M15 13a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1" />
-        <path className="la-chart-bar-big__fx-bar-2-side" pathLength={1} d="M8 13H23" />
-        <path className="la-chart-bar-big__fx-bar-2-side" pathLength={1} d="M8 17H23" />
+      <g className="la-chart-bar-big__fx-bars">
+        <path className="la-chart-bar-big__fx-bars-in" d="M8 5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1" />
+        <g clipPath={`url(#${laneAId})`}>
+          <g className="la-chart-bar-big__end-a">
+            <path className="la-chart-bar-big__fx-bars-in" d="M-10 5H18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H-10" />
+            <g clipPath={`url(#${wellAId})`}>
+              <path className="la-chart-bar-big__fx-ink-a" fill="currentColor" stroke="none" d="M7 5H19v4H7z" />
+            </g>
+          </g>
+        </g>
+        <path className="la-chart-bar-big__fx-bars-in" d="M8 13a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1" />
+        <g clipPath={`url(#${laneBId})`}>
+          <g className="la-chart-bar-big__end-b">
+            <path className="la-chart-bar-big__fx-bars-in" d="M-10 13H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H-10" />
+            <g clipPath={`url(#${wellBId})`}>
+              <path className="la-chart-bar-big__fx-ink-b" fill="currentColor" stroke="none" d="M7 13H16v4H7z" />
+            </g>
+          </g>
+        </g>
       </g>
     </svg>
   )

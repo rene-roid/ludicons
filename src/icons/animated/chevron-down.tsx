@@ -6,16 +6,42 @@ export interface ChevronDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// The chevron pulls back, then pushes in the direction it points.
+// It opens what it points at (shared by the four single chevrons): the chevron steps back out of the way and the lines
+// of a menu drop out from under it one after another; the open menu stays up for a moment, then it is folded away
+// again and the chevron comes home.
 const css = `
-.la-chevron-down .la-chevron-down__v { transform-box: view-box; transform-origin: 12px 12px; }
-.la-chevron-down:hover .la-chevron-down__v, .la-chevron-down.la-on .la-chevron-down__v { animation: la-chevron-down-dash .64s ease-in-out both; }
-@keyframes la-chevron-down-dash {
-  0%, 100% { transform: none; }
-  25% { transform: translateY(-2px) scaleY(.88); }
-  54% { transform: translateY(4px) scaleY(1.08); }
+.la-chevron-down .la-chevron-down__fx-item { opacity: 0; }
+.la-chevron-down:hover .la-chevron-down__chevron, .la-chevron-down.la-on .la-chevron-down__chevron { animation: la-chevron-down-step 1.05s both; }
+.la-chevron-down:hover .la-chevron-down__fx-item-1, .la-chevron-down.la-on .la-chevron-down__fx-item-1 { animation: la-chevron-down-item-1 1.05s both; }
+.la-chevron-down:hover .la-chevron-down__fx-item-2, .la-chevron-down.la-on .la-chevron-down__fx-item-2 { animation: la-chevron-down-item-2 1.05s both; }
+.la-chevron-down:hover .la-chevron-down__fx-item-3, .la-chevron-down.la-on .la-chevron-down__fx-item-3 { animation: la-chevron-down-item-3 1.05s both; }
+@keyframes la-chevron-down-step {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 75.24% { transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.24%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chevron-down .la-chevron-down__v { animation: none !important; } }
+@keyframes la-chevron-down-item-1 {
+  0% { opacity: 0; transform: translate(0px, -1px); animation-timing-function: steps(1, end); }
+  16.19% { opacity: 1; transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30.48%, 64.76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76.19% { opacity: 1; transform: translate(0px, -1px); animation-timing-function: steps(1, end); }
+  76.29%, 100% { opacity: 0; transform: translate(0px, -1px); }
+}
+@keyframes la-chevron-down-item-2 {
+  0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
+  23.81% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38.1%, 57.62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  69.05% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
+  69.14%, 100% { opacity: 0; transform: translate(0px, -4px); }
+}
+@keyframes la-chevron-down-item-3 {
+  0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
+  31.43% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45.71%, 50.48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61.9% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
+  62%, 100% { opacity: 0; transform: translate(0px, -4px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevron-down .la-chevron-down__chevron, .la-chevron-down .la-chevron-down__fx-item-1, .la-chevron-down .la-chevron-down__fx-item-2, .la-chevron-down .la-chevron-down__fx-item-3 { animation: none !important; } }
 `
 
 export function ChevronDownIcon({ size = 24, animate, className, ...props }: ChevronDownIconProps) {
@@ -34,7 +60,10 @@ export function ChevronDownIcon({ size = 24, animate, className, ...props }: Che
       {...props}
     >
       <style>{css}</style>
-      <path className="la-chevron-down__v" d="m6 9 6 6 6-6" />
+      <path className="la-chevron-down__chevron" d="m6 9 6 6 6-6" />
+      <path className="la-chevron-down__fx-item la-chevron-down__fx-item-1" d="M6 13h12" />
+      <path className="la-chevron-down__fx-item la-chevron-down__fx-item-2" d="M6 17h12" />
+      <path className="la-chevron-down__fx-item la-chevron-down__fx-item-3" d="M6 21h12" />
     </svg>
   )
 }

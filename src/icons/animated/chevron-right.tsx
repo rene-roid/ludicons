@@ -6,20 +6,42 @@ export interface ChevronRightIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Forward: chevron-left mirrored. Like a next button being pressed, the chevron is drawn back to the left, then dashes hard
-// to the right the way it points, stretching a little as it goes; it stops dead with a slight squash, holds a beat, and eases home.
-// The chevron scales about its own tip, so the stretch and squash stay on its line of travel.
+// It opens what it points at (shared by the four single chevrons): the chevron steps back out of the way and the lines
+// of a menu shoot out one after another the way it points; the open menu stays up for a moment, then it is folded away
+// again and the chevron comes home.
 const css = `
-.la-chevron-right .la-chevron-right__v { transform-box: view-box; transform-origin: 15px 12px; }
-.la-chevron-right:hover .la-chevron-right__v, .la-chevron-right.la-on .la-chevron-right__v { animation: la-chevron-right-forward 1s both; }
-@keyframes la-chevron-right-forward {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  24% { transform: translateX(-2.2px) scale(.94, 1.03); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34% { transform: translateX(4px) scale(1.1, .96); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40%, 48% { transform: translateX(5px) scale(.92, 1.04); animation-timing-function: ease-in-out; }
-  76%, 100% { transform: none; }
+.la-chevron-right .la-chevron-right__fx-item { opacity: 0; }
+.la-chevron-right:hover .la-chevron-right__chevron, .la-chevron-right.la-on .la-chevron-right__chevron { animation: la-chevron-right-step 1.05s both; }
+.la-chevron-right:hover .la-chevron-right__fx-item-1, .la-chevron-right.la-on .la-chevron-right__fx-item-1 { animation: la-chevron-right-item-1 1.05s both; }
+.la-chevron-right:hover .la-chevron-right__fx-item-2, .la-chevron-right.la-on .la-chevron-right__fx-item-2 { animation: la-chevron-right-item-2 1.05s both; }
+.la-chevron-right:hover .la-chevron-right__fx-item-3, .la-chevron-right.la-on .la-chevron-right__fx-item-3 { animation: la-chevron-right-item-3 1.05s both; }
+@keyframes la-chevron-right-step {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 75.24% { transform: translate(-5.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.24%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chevron-right .la-chevron-right__v { animation: none !important; } }
+@keyframes la-chevron-right-item-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  12.38% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.43%, 63.81% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76.19% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  76.29%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; }
+}
+@keyframes la-chevron-right-item-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39.05%, 58.1% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  70.48% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  70.57%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; }
+}
+@keyframes la-chevron-right-item-3 {
+  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  27.62% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46.67%, 52.38% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64.76% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  64.86%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevron-right .la-chevron-right__chevron, .la-chevron-right .la-chevron-right__fx-item-1, .la-chevron-right .la-chevron-right__fx-item-2, .la-chevron-right .la-chevron-right__fx-item-3 { animation: none !important; } }
 `
 
 export function ChevronRightIcon({ size = 24, animate, className, ...props }: ChevronRightIconProps) {
@@ -38,7 +60,10 @@ export function ChevronRightIcon({ size = 24, animate, className, ...props }: Ch
       {...props}
     >
       <style>{css}</style>
-      <path className="la-chevron-right__v" d="m9 18 6-6-6-6" />
+      <path className="la-chevron-right__chevron" d="m9 18 6-6-6-6" />
+      <path className="la-chevron-right__fx-item la-chevron-right__fx-item-1" pathLength={1} d="M13.5 6h8" />
+      <path className="la-chevron-right__fx-item la-chevron-right__fx-item-2" pathLength={1} d="M14.5 12h7" />
+      <path className="la-chevron-right__fx-item la-chevron-right__fx-item-3" pathLength={1} d="M13.5 18h8" />
     </svg>
   )
 }

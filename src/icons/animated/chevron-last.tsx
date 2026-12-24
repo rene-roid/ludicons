@@ -6,28 +6,52 @@ export interface ChevronLastIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// To the end: the chevron winds well back, then rushes at the bar and smacks into it tip first, squashing against it for
-// an instant as it knocks the bar on to the right; it springs straight off (a held contact reads as a K), the bar eases
-// back into place, and the chevron eases back to its own place (chevron-first, mirrored).
-// The chevron scales about its own tip, so the tip is where it meets the bar.
+// On to the last page: two pages are leafed back, each one dealt off the bar while the chevron steps aside to make
+// room; then the chevron winds up and rushes all the way on, sweeping both pages up onto the last one and knocking it
+// on a little, and they ease home (chevron-first, mirrored).
 const css = `
-.la-chevron-last .la-chevron-last__v { transform-box: view-box; transform-origin: 13px 12px; }
-.la-chevron-last:hover .la-chevron-last__v, .la-chevron-last.la-on .la-chevron-last__v { animation: la-chevron-last-rush 1s both; }
-.la-chevron-last:hover .la-chevron-last__bar, .la-chevron-last.la-on .la-chevron-last__bar { animation: la-chevron-last-shove 1s both; }
-@keyframes la-chevron-last-rush {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  26% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  36% { transform: translateX(2px) scale(1.08, .96); animation-timing-function: linear; }
-  39% { transform: translateX(3px) scale(.84, 1.06); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54% { transform: translateX(.6px); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: none; }
+.la-chevron-last .la-chevron-last__fx-page { opacity: 0; }
+.la-chevron-last:hover .la-chevron-last__bar, .la-chevron-last.la-on .la-chevron-last__bar { animation: la-chevron-last-bar 1.1s both; }
+.la-chevron-last:hover .la-chevron-last__chevron, .la-chevron-last.la-on .la-chevron-last__chevron { animation: la-chevron-last-chevron 1.1s both; }
+.la-chevron-last:hover .la-chevron-last__fx-page-1, .la-chevron-last.la-on .la-chevron-last__fx-page-1 { animation: la-chevron-last-page-1 1.1s both; }
+.la-chevron-last:hover .la-chevron-last__fx-page-2, .la-chevron-last.la-on .la-chevron-last__fx-page-2 { animation: la-chevron-last-page-2 1.1s both; }
+@keyframes la-chevron-last-bar {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  5.45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.27%, 22.73% { transform: translate(1.2px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.55%, 54.55% { transform: translate(2.5px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62.73% { transform: translate(2.5px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66.82% { transform: translate(4.5px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71.82% { transform: translate(4.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.55%, 100% { transform: none; }
 }
-@keyframes la-chevron-last-shove {
-  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46% { transform: translateX(2.4px); animation-timing-function: ease-in-out; }
-  82%, 100% { transform: none; }
+@keyframes la-chevron-last-chevron {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  5.45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.27%, 22.73% { transform: translate(-2.7px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.55%, 42.73% { transform: translate(-5.3px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50.91% { transform: translate(-5.9px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62.73% { transform: translate(4.1px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66.82% { transform: translate(5.3px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71.82% { transform: translate(5.3px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.55%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chevron-last .la-chevron-last__v, .la-chevron-last .la-chevron-last__bar { animation: none !important; } }
+@keyframes la-chevron-last-page-1 {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  5.45% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.27%, 22.73% { opacity: 1; transform: translate(-2.8px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.55%, 60.36% { opacity: 1; transform: translate(-1.4px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62.73% { opacity: 1; transform: translate(2.5px, 0px); animation-timing-function: steps(1, end); }
+  62.82%, 100% { opacity: 0; transform: translate(2.5px, 0px); }
+}
+@keyframes la-chevron-last-page-2 {
+  0% { opacity: 0; transform: translate(-2.8px, 0px); animation-timing-function: steps(1, end); }
+  22.73% { opacity: 1; transform: translate(-2.8px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.55%, 57.45% { opacity: 1; transform: translate(-5.4px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62.73% { opacity: 1; transform: translate(2.5px, 0px); animation-timing-function: steps(1, end); }
+  62.82%, 100% { opacity: 0; transform: translate(2.5px, 0px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevron-last .la-chevron-last__bar, .la-chevron-last .la-chevron-last__chevron, .la-chevron-last .la-chevron-last__fx-page-1, .la-chevron-last .la-chevron-last__fx-page-2 { animation: none !important; } }
 `
 
 export function ChevronLastIcon({ size = 24, animate, className, ...props }: ChevronLastIconProps) {
@@ -46,8 +70,10 @@ export function ChevronLastIcon({ size = 24, animate, className, ...props }: Che
       {...props}
     >
       <style>{css}</style>
-      <path className="la-chevron-last__v" d="m7 18 6-6-6-6" />
       <path className="la-chevron-last__bar" d="M17 6v12" />
+      <path className="la-chevron-last__fx-page la-chevron-last__fx-page-1" d="M17 6v12" />
+      <path className="la-chevron-last__fx-page la-chevron-last__fx-page-2" d="M17 6v12" />
+      <path className="la-chevron-last__chevron" d="m7 18 6-6-6-6" />
     </svg>
   )
 }

@@ -6,49 +6,63 @@ export interface ChessPawnIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// on the march: the little foot soldier stomps along on its base, left, right, left, right
+// Promotion: the pawn hops forward onto the last square and the moment it lands it is a queen, solid black with her
+// crown and jewels, and rays burst off her; she lets herself be admired, then it is a humble pawn again.
 const css = `
-.la-chess-pawn__pawn { transform-box: view-box; transform-origin: 12px 12px; }
-.la-chess-pawn:hover .la-chess-pawn__pawn, .la-chess-pawn.la-on .la-chess-pawn__pawn { animation: la-chess-pawn-march 1.2s linear both; }
-@keyframes la-chess-pawn-march {
-  0% { transform: none; }
-  2.8% { transform: translate(-1.74px, -.86px) rotate(-9.44deg); }
-  5.6% { transform: translate(-2.36px, -1.1px) rotate(-12.67deg); }
-  8.4% { transform: translate(-2.56px, -1.16px) rotate(-13.65deg); }
-  11.2% { transform: translate(-2.62px, -1.18px) rotate(-13.94deg); }
-  14% { transform: translate(-2.63px, -1.18px) rotate(-14deg); }
-  16.8% { transform: translate(-2.36px, -1.1px) rotate(-12.65deg); }
-  19.5% { transform: translate(-1.76px, -.87px) rotate(-9.59deg); }
-  22.3% { transform: translate(-.94px, -.51px) rotate(-5.21deg); }
-  25% { transform: none; }
-  27.8% { transform: translate(1.74px, -.86px) rotate(9.44deg); }
-  30.6% { transform: translate(2.36px, -1.1px) rotate(12.67deg); }
-  33.4% { transform: translate(2.56px, -1.16px) rotate(13.65deg); }
-  36.2% { transform: translate(2.62px, -1.18px) rotate(13.94deg); }
-  39% { transform: translate(2.63px, -1.18px) rotate(14deg); }
-  41.8% { transform: translate(2.36px, -1.1px) rotate(12.65deg); }
-  44.5% { transform: translate(1.76px, -.87px) rotate(9.59deg); }
-  47.3% { transform: translate(.94px, -.51px) rotate(5.21deg); }
-  50% { transform: none; }
-  52.8% { transform: translate(-1.74px, -.86px) rotate(-9.44deg); }
-  55.6% { transform: translate(-2.36px, -1.1px) rotate(-12.67deg); }
-  58.4% { transform: translate(-2.56px, -1.16px) rotate(-13.65deg); }
-  61.2% { transform: translate(-2.62px, -1.18px) rotate(-13.94deg); }
-  64% { transform: translate(-2.63px, -1.18px) rotate(-14deg); }
-  66.8% { transform: translate(-2.36px, -1.1px) rotate(-12.65deg); }
-  69.5% { transform: translate(-1.76px, -.87px) rotate(-9.59deg); }
-  72.3% { transform: translate(-.94px, -.51px) rotate(-5.21deg); }
-  75% { transform: none; }
-  78.3% { transform: translate(1.99px, -.96px) rotate(10.73deg); }
-  81.5% { transform: translate(2.49px, -1.14px) rotate(13.3deg); }
-  84.8% { transform: translate(2.61px, -1.18px) rotate(13.91deg); }
-  88% { transform: translate(2.63px, -1.18px) rotate(14deg); }
-  91% { transform: translate(2.27px, -1.06px) rotate(12.19deg); }
-  94% { transform: translate(1.27px, -.66px) rotate(7deg); }
-  97% { transform: translate(.32px, -.18px) rotate(1.81deg); }
-  100% { transform: none; }
+.la-chess-pawn { overflow: visible; }
+.la-chess-pawn .la-chess-pawn__fx-body, .la-chess-pawn .la-chess-pawn__fx-ray-1, .la-chess-pawn .la-chess-pawn__fx-ray-2, .la-chess-pawn .la-chess-pawn__fx-ray-3 { opacity: 0; }
+.la-chess-pawn .la-chess-pawn__queen { transform-box: view-box; transform-origin: 12px 22px; }
+.la-chess-pawn:hover .la-chess-pawn__pawn, .la-chess-pawn.la-on .la-chess-pawn__pawn { animation: la-chess-pawn-hop 1.3s both; }
+.la-chess-pawn:hover .la-chess-pawn__shown, .la-chess-pawn.la-on .la-chess-pawn__shown { animation: la-chess-pawn-swap 1.3s both; }
+.la-chess-pawn:hover .la-chess-pawn__queen, .la-chess-pawn.la-on .la-chess-pawn__queen { animation: la-chess-pawn-queen 1.3s both; }
+.la-chess-pawn:hover .la-chess-pawn__fx-body, .la-chess-pawn.la-on .la-chess-pawn__fx-body { animation: la-chess-pawn-show 1.3s both; }
+.la-chess-pawn:hover .la-chess-pawn__fx-ray-1, .la-chess-pawn.la-on .la-chess-pawn__fx-ray-1 { animation: la-chess-pawn-ray-1 1.3s both; }
+.la-chess-pawn:hover .la-chess-pawn__fx-ray-2, .la-chess-pawn.la-on .la-chess-pawn__fx-ray-2 { animation: la-chess-pawn-ray-2 1.3s both; }
+.la-chess-pawn:hover .la-chess-pawn__fx-ray-3, .la-chess-pawn.la-on .la-chess-pawn__fx-ray-3 { animation: la-chess-pawn-ray-3 1.3s both; }
+@keyframes la-chess-pawn-hop {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  6.92% { transform: translate(0px, 0.6px); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+  20% { transform: translate(0px, -5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  30.77% { transform: translate(0px, 0.6px); animation-timing-function: steps(1, end); }
+  76.92% { transform: translate(0px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85.38%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chess-pawn .la-chess-pawn__pawn { animation: none !important; } }
+@keyframes la-chess-pawn-swap {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  30.77% { opacity: 0; animation-timing-function: steps(1, end); }
+  76.92%, 100% { opacity: 1; }
+}
+@keyframes la-chess-pawn-queen {
+  0% { transform: scale(0.72); animation-timing-function: steps(1, end); }
+  30.77% { transform: scale(0.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  41.54%, 69.23% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76.92% { transform: scale(0.72); animation-timing-function: steps(1, end); }
+  77%, 100% { transform: none; }
+}
+@keyframes la-chess-pawn-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  30.77% { opacity: 1; animation-timing-function: steps(1, end); }
+  76.92%, 100% { opacity: 0; }
+}
+@keyframes la-chess-pawn-ray-1 {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  36.92% { opacity: 1; transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.23% { opacity: 1; transform: translate(0px, -2.2px); animation-timing-function: steps(1, end); }
+  49.31%, 100% { opacity: 0; transform: translate(0px, -2.2px); }
+}
+@keyframes la-chess-pawn-ray-2 {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  36.92% { opacity: 1; transform: translate(0.62px, 0.78px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.23% { opacity: 1; transform: translate(-1.36px, -1.72px); animation-timing-function: steps(1, end); }
+  49.31%, 100% { opacity: 0; transform: translate(-1.36px, -1.72px); }
+}
+@keyframes la-chess-pawn-ray-3 {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  36.92% { opacity: 1; transform: translate(-0.62px, 0.78px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.23% { opacity: 1; transform: translate(1.36px, -1.72px); animation-timing-function: steps(1, end); }
+  49.31%, 100% { opacity: 0; transform: translate(1.36px, -1.72px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-chess-pawn .la-chess-pawn__pawn, .la-chess-pawn .la-chess-pawn__shown, .la-chess-pawn .la-chess-pawn__queen, .la-chess-pawn .la-chess-pawn__fx-body, .la-chess-pawn .la-chess-pawn__fx-ray-1, .la-chess-pawn .la-chess-pawn__fx-ray-2, .la-chess-pawn .la-chess-pawn__fx-ray-3 { animation: none !important; } }
 `
 
 export function ChessPawnIcon({ size = 24, animate, className, ...props }: ChessPawnIconProps) {
@@ -68,12 +82,24 @@ export function ChessPawnIcon({ size = 24, animate, className, ...props }: Chess
     >
       <style>{css}</style>
       <g className="la-chess-pawn__pawn">
-        <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
-        <path d="m14.5 10 1.5 8" />
-        <path d="M7 10h10" />
-        <path d="m8 18 1.5-8" />
-        <circle cx="12" cy="6" r="4" />
+        <g className="la-chess-pawn__shown">
+          <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
+          <path d="m14.5 10 1.5 8" />
+          <path d="M7 10h10" />
+          <path d="m8 18 1.5-8" />
+          <circle cx="12" cy="6" r="4" />
+        </g>
       </g>
+      <g className="la-chess-pawn__queen">
+        <path className="la-chess-pawn__fx-body" fill="currentColor" d="M4 20a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
+        <path className="la-chess-pawn__fx-body" fill="currentColor" d="M4.4 8.6 5.9 7.7 8.55 10.78a.65.65 0 0 0 1.13-.3l1-4.98h2.64l1 4.98a.65.65 0 0 0 1.13.3l2.65-3.08 1.5.9L17.5 15h-11z" />
+        <circle className="la-chess-pawn__fx-body" fill="currentColor" stroke="none" cx="4" cy="7" r="2.8" />
+        <circle className="la-chess-pawn__fx-body" fill="currentColor" stroke="none" cx="12" cy="4" r="2.8" />
+        <circle className="la-chess-pawn__fx-body" fill="currentColor" stroke="none" cx="20" cy="7" r="2.8" />
+      </g>
+      <path className="la-chess-pawn__fx-ray-1" d="M12 -1.5l0 -2.6" />
+      <path className="la-chess-pawn__fx-ray-2" d="M3.2 1.4l-1.61 -2.03" />
+      <path className="la-chess-pawn__fx-ray-3" d="M20.8 1.4l1.61 -2.03" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface CircleArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,31 +6,42 @@ export interface CircleArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// The ring is a round window and the arrow keeps going the way it points: it draws back a little, then shoots down
-// and slides out under the rim at the bottom, while the next arrow (a prop) slides in from under the rim at the top
-// and eases into the middle. Both arrows are masked just inside the middle of the ring's stroke and the ring is drawn over them, so they slip behind the rim
-// instead of piling onto it or being cut in mid-air. On the last frame the arrow hands back to its own place, which looks identical.
+// A direction sign lights up: ink floods the ring down until it is a solid sign with a white arrow, and arrows stream
+// through it the way it points, one after another, slowing down until the last one stops in the middle; then the light
+// runs out the same way and the arrow is black again. Whatever part of an arrow is over the ink is cut out of it, so
+// it is always white on black or black on white.
 const css = `
+.la-circle-arrow-down .la-circle-arrow-down__fx-ink, .la-circle-arrow-down .la-circle-arrow-down__fx-lit { opacity: 0; }
 .la-circle-arrow-down .la-circle-arrow-down__fx-next { opacity: 0; }
-.la-circle-arrow-down:hover .la-circle-arrow-down__arrow, .la-circle-arrow-down.la-on .la-circle-arrow-down__arrow { animation: la-circle-arrow-down-out 1.05s both; }
-.la-circle-arrow-down:hover .la-circle-arrow-down__fx-next, .la-circle-arrow-down.la-on .la-circle-arrow-down__fx-next { animation: la-circle-arrow-down-in 1.05s both; }
-@keyframes la-circle-arrow-down-out {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  16%, 19% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.45, 0, .9, .6); }
-  35%, 99.9% { transform: translateY(15px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+.la-circle-arrow-down:hover .la-circle-arrow-down__run, .la-circle-arrow-down.la-on .la-circle-arrow-down__run { animation: la-circle-arrow-down-run 1.15s both; }
+.la-circle-arrow-down:hover .la-circle-arrow-down__fx-ink, .la-circle-arrow-down.la-on .la-circle-arrow-down__fx-ink { animation: la-circle-arrow-down-ink 1.15s both; }
+.la-circle-arrow-down:hover .la-circle-arrow-down__fx-next, .la-circle-arrow-down.la-on .la-circle-arrow-down__fx-next { animation: la-circle-arrow-down-next 1.15s both; }
+@keyframes la-circle-arrow-down-run {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.39% { transform: translate(0px, -1.5px); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
+  76.52%, 93.04% { transform: translate(0px, 30px); animation-timing-function: steps(1, end); }
+  93.13%, 100% { transform: none; }
 }
-@keyframes la-circle-arrow-down-in {
-  0%, 31% { transform: translateY(-15px); opacity: 1; animation-timing-function: cubic-bezier(.2, .65, .3, 1); }
-  75%, 99.9% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
-  100% { transform: none; opacity: 0; }
+@keyframes la-circle-arrow-down-ink {
+  0% { transform: translate(0px, -24px); opacity: 0; animation-timing-function: steps(1, end); }
+  0.09% { transform: translate(0px, -24px); opacity: 1; animation-timing-function: linear; }
+  5.22% { transform: translate(0px, -22px); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.61%, 74.78% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.17% { transform: translate(0px, 22px); opacity: 1; animation-timing-function: steps(1, end); }
+  92.26%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-arrow-down .la-circle-arrow-down__arrow, .la-circle-arrow-down .la-circle-arrow-down__fx-next { animation: none !important; } }
+@keyframes la-circle-arrow-down-next {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  18.26% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.13%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-arrow-down .la-circle-arrow-down__run, .la-circle-arrow-down .la-circle-arrow-down__fx-ink, .la-circle-arrow-down .la-circle-arrow-down__fx-next { animation: none !important; } }
 `
 
 export function CircleArrowDownIcon({ size = 24, animate, className, ...props }: CircleArrowDownIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const windowId = `la-circle-arrow-down-window-${uid}`
+  const outsideId = `la-circle-arrow-down-outside-${uid}`
+  const cutoutId = `la-circle-arrow-down-cutout-${uid}`
 
   return (
     <svg
@@ -48,22 +59,33 @@ export function CircleArrowDownIcon({ size = 24, animate, className, ...props }:
     >
       <style>{css}</style>
       <defs>
-        <mask id={windowId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <circle cx="12" cy="12" r="9.6" fill="white" />
+        <mask id={outsideId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle cx="12" cy="12" r="10" fill="#fff" stroke="none" />
+          <rect className="la-circle-arrow-down__fx-ink" x="0" y="0" width="24" height="24" fill="#000" stroke="none" />
+        </mask>
+        <mask id={cutoutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle cx="12" cy="12" r="10" fill="#fff" stroke="none" />
+          <g className="la-circle-arrow-down__run" stroke="#000">
+            <path d="M12 8v8" />
+            <path d="m8 12 4 4 4-4" />
+            <g transform="translate(0 -15)"><path d="M12 8v8" /><path d="m8 12 4 4 4-4" /></g>
+            <g transform="translate(0 -30)"><path d="M12 8v8" /><path d="m8 12 4 4 4-4" /></g>
+          </g>
         </mask>
       </defs>
-      <g mask={`url(#${windowId})`}>
-        <g className="la-circle-arrow-down__arrow">
+      <g mask={`url(#${outsideId})`}>
+        <g className="la-circle-arrow-down__run">
           <path d="M12 8v8" />
           <path d="m8 12 4 4 4-4" />
-        </g>
-        {/* the next arrow, sliding in from under the far rim: only exists while the first one leaves */}
-        <g>
-          <path className="la-circle-arrow-down__fx-next" d="M12 8v8" />
-          <path className="la-circle-arrow-down__fx-next" d="m8 12 4 4 4-4" />
+          <path className="la-circle-arrow-down__fx-next" d="M12 8v8" transform="translate(0 -15)" />
+          <path className="la-circle-arrow-down__fx-next" d="m8 12 4 4 4-4" transform="translate(0 -15)" />
+          <path className="la-circle-arrow-down__fx-next" d="M12 8v8" transform="translate(0 -30)" />
+          <path className="la-circle-arrow-down__fx-next" d="m8 12 4 4 4-4" transform="translate(0 -30)" />
         </g>
       </g>
-      {/* the rim is drawn last so it covers the arrows' cut edges as they slip behind it */}
+      <g mask={`url(#${cutoutId})`}>
+        <rect className="la-circle-arrow-down__fx-ink la-circle-arrow-down__fx-lit" x="0" y="0" width="24" height="24" fill="currentColor" stroke="none" />
+      </g>
       <circle cx="12" cy="12" r="10" />
     </svg>
   )

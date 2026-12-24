@@ -14,40 +14,40 @@ const css = `
 .la-bubbles__big { transform-box: fill-box; transform-origin: center; }
 .la-bubbles__small { transform-box: fill-box; transform-origin: center; }
 .la-bubbles__fx-burst { opacity: 0; }
-.la-bubbles:hover .la-bubbles__pop, .la-bubbles.la-on .la-bubbles__pop { animation: la-bubbles-swell 1.2s both, la-bubbles-gone 1.2s steps(1, end) both; }
-.la-bubbles:hover .la-bubbles__big, .la-bubbles.la-on .la-bubbles__big { animation: la-bubbles-jostle-big 1.2s both; }
-.la-bubbles:hover .la-bubbles__small, .la-bubbles.la-on .la-bubbles__small { animation: la-bubbles-jostle-small 1.2s both; }
-.la-bubbles:hover .la-bubbles__fx-burst, .la-bubbles.la-on .la-bubbles__fx-burst { animation: la-bubbles-burst 1.2s both; }
+.la-bubbles:hover .la-bubbles__pop, .la-bubbles.la-on .la-bubbles__pop { animation: la-bubbles-swell 1s both, la-bubbles-gone 1s steps(1, end) both; }
+.la-bubbles:hover .la-bubbles__big, .la-bubbles.la-on .la-bubbles__big { animation: la-bubbles-jostle-big 1s both; }
+.la-bubbles:hover .la-bubbles__small, .la-bubbles.la-on .la-bubbles__small { animation: la-bubbles-jostle-small 1s both; }
+.la-bubbles:hover .la-bubbles__fx-burst, .la-bubbles.la-on .la-bubbles__fx-burst { animation: la-bubbles-burst 1s both; }
 @keyframes la-bubbles-swell {
   0% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
-  16% { transform: scale(1.1); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
-  22% { transform: scale(1.14, 1.04); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
-  28% { transform: scale(1.04, 1.14); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
-  33.9% { transform: scale(1.12); stroke-width: 1.82px; animation-timing-function: steps(1, end); }
-  34%, 50% { transform: scale(0); stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  78%, 100% { transform: none; stroke-width: 2px; }
+  19.2% { transform: scale(1.1); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
+  26.4% { transform: scale(1.14, 1.04); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
+  33.6% { transform: scale(1.04, 1.14); stroke-width: 1.82px; animation-timing-function: ease-in-out; }
+  40.68% { transform: scale(1.12); stroke-width: 1.82px; animation-timing-function: steps(1, end); }
+  40.8%, 60% { transform: scale(0); stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  93.6%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-bubbles-gone {
   0% { opacity: 1; }
-  34% { opacity: 0; }
-  50%, 100% { opacity: 1; }
+  40.8% { opacity: 0; }
+  60%, 100% { opacity: 1; }
 }
 @keyframes la-bubbles-burst {
-  0%, 33.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  34% { opacity: 1; }
-  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .8, .6); }
-  50% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
-  50.5%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+  0%, 40.68% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  40.8% { opacity: 1; }
+  48% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .8, .6); }
+  60% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
+  60.6%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
 }
 @keyframes la-bubbles-jostle-big {
-  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { transform: translate(-.7px, .4px) scale(1.05, .95); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  66%, 100% { transform: none; }
+  0%, 40.8% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.2% { transform: translate(-.7px, .4px) scale(1.05, .95); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  79.2%, 100% { transform: none; }
 }
 @keyframes la-bubbles-jostle-small {
-  0%, 35% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42% { transform: translate(-.9px, .3px) scale(.95, 1.05); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  66%, 100% { transform: none; }
+  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50.4% { transform: translate(-.9px, .3px) scale(.95, 1.05); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  79.2%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-bubbles .la-bubbles__pop, .la-bubbles .la-bubbles__big, .la-bubbles .la-bubbles__small, .la-bubbles .la-bubbles__fx-burst { animation: none !important; } }
 `

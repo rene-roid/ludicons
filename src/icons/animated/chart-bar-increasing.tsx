@@ -6,43 +6,87 @@ export interface ChartBarIncreasingIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// growth: chart-column-increasing on its side: the two longer bars shrink to the shortest, hold, then shoot back out one after another like steps, the longest last
-// The bars are dashed stand-ins (dash length = value) swapped in for the Lucide bars while it plays, so the caps stay round at every length.
+// Personal best: a ball pops up on the end of every bar and reels it in to the start line. Then they are bowled out
+// one after another, each drawing its bar out behind it and each getting further than the one before, the last one
+// all the way; there the balls shrink back into the bars.
 const css = `
-.la-chart-bar-increasing__fx-bar-1, .la-chart-bar-increasing__fx-bar-2, .la-chart-bar-increasing__fx-bar-3 { opacity: 0; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__real, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__real { animation: la-chart-bar-increasing-off 1s both; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-1, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-1 { animation: la-chart-bar-increasing-bar-1 1s both, la-chart-bar-increasing-on 1s both; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-2, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-2 { animation: la-chart-bar-increasing-bar-2 1s both, la-chart-bar-increasing-on 1s both; }
-.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-bar-3, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-bar-3 { animation: la-chart-bar-increasing-bar-3 1s both, la-chart-bar-increasing-on 1s both; }
-@keyframes la-chart-bar-increasing-off {
-  0%, 99.9% { opacity: 0; }
-  100% { opacity: 1; }
+.la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-a, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-b, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-c { opacity: 0; }
+.la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-a-dot { transform-box: fill-box; transform-origin: center; }
+.la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-b-dot { transform-box: fill-box; transform-origin: center; }
+.la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-c-dot { transform-box: fill-box; transform-origin: center; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__bar-a, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__bar-a { animation: la-chart-bar-increasing-bar-a 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-ball-a, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-ball-a { animation: la-chart-bar-increasing-ball-a 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-ball-a-dot, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-ball-a-dot { animation: la-chart-bar-increasing-ball-a-dot 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__bar-b, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__bar-b { animation: la-chart-bar-increasing-bar-b 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-ball-b, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-ball-b { animation: la-chart-bar-increasing-ball-b 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-ball-b-dot, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-ball-b-dot { animation: la-chart-bar-increasing-ball-b-dot 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__bar-c, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__bar-c { animation: la-chart-bar-increasing-bar-c 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-ball-c, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-ball-c { animation: la-chart-bar-increasing-ball-c 1.2s both; }
+.la-chart-bar-increasing:hover .la-chart-bar-increasing__fx-ball-c-dot, .la-chart-bar-increasing.la-on .la-chart-bar-increasing__fx-ball-c-dot { animation: la-chart-bar-increasing-ball-c-dot 1.2s both; }
+@keyframes la-chart-bar-increasing-bar-a {
+  0%, 7.5% { stroke-dasharray: 3.1 99; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 31.67% { stroke-dasharray: 0.1 99; animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  43.33%, 100% { stroke-dasharray: 3.1 99; }
 }
-@keyframes la-chart-bar-increasing-on {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes la-chart-bar-increasing-ball-a {
+  0% { opacity: 0; transform: translateX(10px); animation-timing-function: steps(1, end); }
+  2.5%, 7.5% { opacity: 1; transform: translateX(10px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 31.67% { opacity: 1; transform: translateX(7px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  43.33%, 65% { opacity: 1; transform: translateX(10px); animation-timing-function: steps(1, end); }
+  65.17% { opacity: 0; transform: translateX(10px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
 }
-@keyframes la-chart-bar-increasing-bar-1 {
-  0% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-increasing-ball-a-dot {
+  0%, 2.5% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 43.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.33% { transform: scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  65% { transform: scale(.45); animation-timing-function: steps(1, end); }
+  65.17%, 100% { transform: none; }
 }
-@keyframes la-chart-bar-increasing-bar-2 {
-  0% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  22% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
-  36% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  42% { stroke-dasharray: 0.1714 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.5714 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-increasing-bar-b {
+  0%, 7.5% { stroke-dasharray: 8.1 99; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 41.67% { stroke-dasharray: 0.1 99; animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  58.33%, 100% { stroke-dasharray: 8.1 99; }
 }
-@keyframes la-chart-bar-increasing-bar-3 {
-  0% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  22% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; }
-  55% { stroke-dasharray: 0.2143 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  62% { stroke-dasharray: 0.1714 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.25, .7, .3, 1); }
-  88% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-increasing-ball-b {
+  0% { opacity: 0; transform: translateX(15px); animation-timing-function: steps(1, end); }
+  2.5%, 7.5% { opacity: 1; transform: translateX(15px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 41.67% { opacity: 1; transform: translateX(7px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  58.33%, 80% { opacity: 1; transform: translateX(15px); animation-timing-function: steps(1, end); }
+  80.17% { opacity: 0; transform: translateX(15px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chart-bar-increasing .la-chart-bar-increasing__real, .la-chart-bar-increasing .la-chart-bar-increasing__fx-bar-1, .la-chart-bar-increasing .la-chart-bar-increasing__fx-bar-2, .la-chart-bar-increasing .la-chart-bar-increasing__fx-bar-3 { animation: none !important; } }
+@keyframes la-chart-bar-increasing-ball-b-dot {
+  0%, 2.5% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 58.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63.33% { transform: scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  80% { transform: scale(.45); animation-timing-function: steps(1, end); }
+  80.17%, 100% { transform: none; }
+}
+@keyframes la-chart-bar-increasing-bar-c {
+  0%, 7.5% { stroke-dasharray: 12.1 99; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 53.33% { stroke-dasharray: 0.1 99; animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  75%, 100% { stroke-dasharray: 12.1 99; }
+}
+@keyframes la-chart-bar-increasing-ball-c {
+  0% { opacity: 0; transform: translateX(19px); animation-timing-function: steps(1, end); }
+  2.5%, 7.5% { opacity: 1; transform: translateX(19px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  26.67%, 53.33% { opacity: 1; transform: translateX(7px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  75%, 96.67% { opacity: 1; transform: translateX(19px); animation-timing-function: steps(1, end); }
+  96.83% { opacity: 0; transform: translateX(19px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes la-chart-bar-increasing-ball-c-dot {
+  0%, 2.5% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 75% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  80% { transform: scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86.67% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  96.67% { transform: scale(.45); animation-timing-function: steps(1, end); }
+  96.83%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chart-bar-increasing .la-chart-bar-increasing__bar-a, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-a, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-a-dot, .la-chart-bar-increasing .la-chart-bar-increasing__bar-b, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-b, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-b-dot, .la-chart-bar-increasing .la-chart-bar-increasing__bar-c, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-c, .la-chart-bar-increasing .la-chart-bar-increasing__fx-ball-c-dot { animation: none !important; } }
 `
 
 export function ChartBarIncreasingIcon({ size = 24, animate, className, ...props }: ChartBarIncreasingIconProps) {
@@ -62,12 +106,18 @@ export function ChartBarIncreasingIcon({ size = 24, animate, className, ...props
     >
       <style>{css}</style>
       <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <path className="la-chart-bar-increasing__real" d="M7 6h3" />
-      <path className="la-chart-bar-increasing__real" d="M7 11h8" />
-      <path className="la-chart-bar-increasing__real" d="M7 16h12" />
-      <path className="la-chart-bar-increasing__fx-bar-1" pathLength={1} d="M7 6H21" />
-      <path className="la-chart-bar-increasing__fx-bar-2" pathLength={1} d="M7 11H21" />
-      <path className="la-chart-bar-increasing__fx-bar-3" pathLength={1} d="M7 16H21" />
+      <path className="la-chart-bar-increasing__bar-b" d="M7 11h8" />
+      <path className="la-chart-bar-increasing__bar-c" d="M7 16h12" />
+      <path className="la-chart-bar-increasing__bar-a" d="M7 6h3" />
+      <g className="la-chart-bar-increasing__fx-ball-a">
+        <circle className="la-chart-bar-increasing__fx-ball-a-dot" cx="0" cy="6" r="2.2" fill="currentColor" stroke="none" />
+      </g>
+      <g className="la-chart-bar-increasing__fx-ball-b">
+        <circle className="la-chart-bar-increasing__fx-ball-b-dot" cx="0" cy="11" r="2.2" fill="currentColor" stroke="none" />
+      </g>
+      <g className="la-chart-bar-increasing__fx-ball-c">
+        <circle className="la-chart-bar-increasing__fx-ball-c-dot" cx="0" cy="16" r="2.2" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface ChessRookIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,49 +6,45 @@ export interface ChessRookIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// charging down its file: the rook backs up along the floor, rushes straight across and brakes so hard that it tips up on its front corner, drops flat again with a thud and slides home
+// The tower is taken: a flagpole shoots up out of the battlements, a big solid flag snaps open on it and waves in the
+// wind, then it is furled and the pole sinks back into the rook. The flag flies above the frame, which is let show.
 const css = `
 .la-chess-rook { overflow: visible; }
-.la-chess-rook__rook { transform-box: view-box; transform-origin: 12px 12px; }
-.la-chess-rook:hover .la-chess-rook__rook, .la-chess-rook.la-on .la-chess-rook__rook { animation: la-chess-rook-charge 1.1s linear both; }
-@keyframes la-chess-rook-charge {
-  0% { transform: none; }
-  3% { transform: translate(-.12px, 0px) rotate(0deg); }
-  6% { transform: translate(-.52px, 0px) rotate(0deg); }
-  9% { transform: translate(-1.17px, 0px) rotate(0deg); }
-  12% { transform: translate(-2px, 0px) rotate(0deg); }
-  15% { transform: translate(-2.83px, 0px) rotate(0deg); }
-  18% { transform: translate(-3.48px, 0px) rotate(0deg); }
-  21% { transform: translate(-3.88px, 0px) rotate(0deg); }
-  24%, 30% { transform: translate(-4px, 0px) rotate(0deg); }
-  33% { transform: translate(-3.92px, 0px) rotate(0deg); }
-  36% { transform: translate(-3.67px, 0px) rotate(0deg); }
-  39% { transform: translate(-3.24px, 0px) rotate(0deg); }
-  42% { transform: translate(-2.56px, 0px) rotate(0deg); }
-  45% { transform: translate(-1.53px, 0px) rotate(0deg); }
-  48% { transform: translate(1px, 0px) rotate(0deg); }
-  50.8% { transform: translate(2.35px, -.7px) rotate(7.42deg); }
-  53.6% { transform: translate(2.83px, -.9px) rotate(9.96deg); }
-  56.4% { transform: translate(2.98px, -.96px) rotate(10.72deg); }
-  59.2% { transform: translate(3.03px, -.98px) rotate(10.96deg); }
-  62% { transform: translate(3.04px, -.98px) rotate(11deg); }
-  64.8% { transform: translate(2.99px, -.96px) rotate(10.75deg); }
-  67.6% { transform: translate(2.83px, -.9px) rotate(9.95deg); }
-  70.4% { transform: translate(2.55px, -.79px) rotate(8.5deg); }
-  73.2% { transform: translate(2.1px, -.59px) rotate(6.11deg); }
-  76% { transform: translate(1px, 0px) rotate(0deg); }
-  78.9% { transform: translate(.96px, 0px) rotate(0deg); }
-  81.7% { transform: translate(.83px, 0px) rotate(0deg); }
-  84.6% { transform: translate(.62px, 0px) rotate(0deg); }
-  87.4% { transform: translate(.38px, 0px) rotate(0deg); }
-  90.3% { transform: translate(.17px, 0px) rotate(0deg); }
-  93.1% { transform: translate(.04px, 0px) rotate(0deg); }
-  96%, 100% { transform: none; }
+.la-chess-rook .la-chess-rook__fx-pole, .la-chess-rook .la-chess-rook__fx-flag { opacity: 0; }
+.la-chess-rook .la-chess-rook__fx-flag { transform-box: view-box; transform-origin: 12px -5.5px; }
+.la-chess-rook:hover .la-chess-rook__mast, .la-chess-rook.la-on .la-chess-rook__mast { animation: la-chess-rook-hoist 1.25s both; }
+.la-chess-rook:hover .la-chess-rook__fx-pole, .la-chess-rook.la-on .la-chess-rook__fx-pole { animation: la-chess-rook-show 1.25s both; }
+.la-chess-rook:hover .la-chess-rook__fx-flag, .la-chess-rook.la-on .la-chess-rook__fx-flag { animation: la-chess-rook-wave 1.25s both; }
+@keyframes la-chess-rook-hoist {
+  0% { transform: translate(0px, 12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20%, 73.6% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  88% { transform: translate(0px, 12px); animation-timing-function: steps(1, end); }
+  88.08% { transform: none; }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chess-rook .la-chess-rook__rook { animation: none !important; } }
+@keyframes la-chess-rook-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.8% { opacity: 1; animation-timing-function: steps(1, end); }
+  88%, 100% { opacity: 0; }
+}
+@keyframes la-chess-rook-wave {
+  0% { opacity: 0; transform: skewY(0deg) scaleX(0.12); animation-timing-function: steps(1, end); }
+  18.4% { opacity: 1; transform: skewY(0deg) scaleX(0.12); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30.4% { opacity: 1; transform: skewY(-9deg) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40% { opacity: 1; transform: skewY(9deg) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  49.6% { opacity: 1; transform: skewY(-9deg) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.2% { opacity: 1; transform: skewY(7deg) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  74.4% { opacity: 1; transform: skewY(0deg) scaleX(0.12); animation-timing-function: steps(1, end); }
+  74.48%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chess-rook .la-chess-rook__mast, .la-chess-rook .la-chess-rook__fx-pole, .la-chess-rook .la-chess-rook__fx-flag { animation: none !important; } }
 `
 
 export function ChessRookIcon({ size = 24, animate, className, ...props }: ChessRookIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const skyId = `la-chess-rook-sky-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -64,14 +60,23 @@ export function ChessRookIcon({ size = 24, animate, className, ...props }: Chess
       {...props}
     >
       <style>{css}</style>
-      <g className="la-chess-rook__rook">
-        <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
-        <path d="M10 2v2" />
-        <path d="M14 2v2" />
-        <path d="m17 18-1-9" />
-        <path d="M6 2v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2" />
-        <path d="M6 4h12" />
-        <path d="m7 18 1-9" />
+      <defs>
+        <mask id={skyId} maskUnits="userSpaceOnUse" x="0" y="-16" width="32" height="20">
+          <rect x="0" y="-16" width="32" height="19.5" fill="#fff" stroke="none" />
+        </mask>
+      </defs>
+      <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
+      <path d="M10 2v2" />
+      <path d="M14 2v2" />
+      <path d="m17 18-1-9" />
+      <path d="M6 2v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2" />
+      <path d="M6 4h12" />
+      <path d="m7 18 1-9" />
+      <g mask={`url(#${skyId})`}>
+        <g className="la-chess-rook__mast">
+          <path className="la-chess-rook__fx-pole" d="M12 3V-8.4" />
+          <path className="la-chess-rook__fx-flag" fill="currentColor" d="M12.2-9h9.6l-2.8 3.5 2.8 3.5h-9.6z" />
+        </g>
       </g>
     </svg>
   )

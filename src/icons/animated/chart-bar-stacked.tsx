@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ChartBarStackedIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,67 +6,75 @@ export interface ChartBarStackedIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// one series surges: in each bar the lower segment grows or shrinks and the upper segment rides up or down on top of it, keeping its own size, so the totals change with the split; they hold a beat, then the next reading puts them back
-// The bars are dashed stand-ins (dash length = value) swapped in for the Lucide bars while it plays, so the caps stay round at every length.
+// Adding up: both bars are pulled in to the start line, then built up again part by part: first the first part
+// shoots out, filled with ink, then the second part is pushed out from behind it, and the total is there; then the
+// ink runs out.
 const css = `
-.la-chart-bar-stacked__fx-bar-1, .la-chart-bar-stacked__fx-bar-2 { opacity: 0; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__real, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__real { animation: la-chart-bar-stacked-off 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__rider-1, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__rider-1 { animation: la-chart-bar-stacked-bar-1-cap 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-bar-1, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-bar-1 { animation: la-chart-bar-stacked-on 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-bar-1-cap, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-bar-1-cap { animation: la-chart-bar-stacked-bar-1-cap 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-bar-1-side, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-bar-1-side { animation: la-chart-bar-stacked-bar-1-side 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__rider-2, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__rider-2 { animation: la-chart-bar-stacked-bar-2-cap 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-bar-2, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-bar-2 { animation: la-chart-bar-stacked-on 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-bar-2-cap, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-bar-2-cap { animation: la-chart-bar-stacked-bar-2-cap 1s both; }
-.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-bar-2-side, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-bar-2-side { animation: la-chart-bar-stacked-bar-2-side 1s both; }
-@keyframes la-chart-bar-stacked-off {
-  0%, 99.9% { opacity: 0; }
-  100% { opacity: 1; }
+.la-chart-bar-stacked .la-chart-bar-stacked__fx-bars, .la-chart-bar-stacked .la-chart-bar-stacked__fx-ink-a, .la-chart-bar-stacked .la-chart-bar-stacked__fx-ink-b { opacity: 0; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__real, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__real { animation: la-chart-bar-stacked-real 1.2s both; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-bars, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-bars { animation: la-chart-bar-stacked-bars 1.2s both; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__end-a, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__end-a { animation: la-chart-bar-stacked-end-a 1.2s both; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__div-a, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__div-a { animation: la-chart-bar-stacked-div-a 1.2s both; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-ink-a, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-ink-a { animation: la-chart-bar-stacked-ink-a 1.2s both; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__end-b, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__end-b { animation: la-chart-bar-stacked-end-b 1.2s both; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__div-b, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__div-b { animation: la-chart-bar-stacked-div-b 1.2s both; }
+.la-chart-bar-stacked:hover .la-chart-bar-stacked__fx-ink-b, .la-chart-bar-stacked.la-on .la-chart-bar-stacked__fx-ink-b { animation: la-chart-bar-stacked-ink-b 1.2s both; }
+@keyframes la-chart-bar-stacked-real {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  3.33% { opacity: 0; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 1; }
 }
-@keyframes la-chart-bar-stacked-on {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes la-chart-bar-stacked-bars {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  3.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.67%, 100% { opacity: 0; }
 }
-@keyframes la-chart-bar-stacked-bar-1-cap {
-  0% { transform: none; }
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  9% { transform: translateX(0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: translateX(-4px); }
-  50% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  74% { transform: none; }
-  100% { transform: none; }
+@keyframes la-chart-bar-stacked-end-a {
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.5%, 31.67% { transform: translateX(-9px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  45%, 48.33% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  61.67%, 100% { transform: none; }
 }
-@keyframes la-chart-bar-stacked-bar-1-side {
-  0% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; }
-  0% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  9% { stroke-dasharray: 0.72 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { stroke-dasharray: 0.4 2; stroke-dashoffset: 0; }
-  50% { stroke-dasharray: 0.4 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  74% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-stacked-div-a {
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.5%, 31.67% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  45%, 100% { transform: none; }
 }
-@keyframes la-chart-bar-stacked-bar-2-cap {
-  0% { transform: none; }
-  6% { transform: none; animation-timing-function: ease-in-out; }
-  15% { transform: translateX(-0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { transform: translateX(3px); }
-  56% { transform: translateX(3px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80% { transform: none; }
-  100% { transform: none; }
+@keyframes la-chart-bar-stacked-ink-a {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: translateX(-8px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  26.67%, 69.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  85.83% { opacity: 1; transform: translateX(8px); animation-timing-function: steps(1, end); }
+  86%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-chart-bar-stacked-bar-2-side {
-  0% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; }
-  6% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  15% { stroke-dasharray: 0.4133 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; }
-  56% { stroke-dasharray: 0.6667 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 0.4667 2; stroke-dashoffset: 0; }
+@keyframes la-chart-bar-stacked-end-b {
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.5%, 39.17% { transform: translateX(-6px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  48.33%, 51.67% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  65%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chart-bar-stacked .la-chart-bar-stacked__real, .la-chart-bar-stacked .la-chart-bar-stacked__rider-1, .la-chart-bar-stacked .la-chart-bar-stacked__fx-bar-1, .la-chart-bar-stacked .la-chart-bar-stacked__fx-bar-1-cap, .la-chart-bar-stacked .la-chart-bar-stacked__fx-bar-1-side, .la-chart-bar-stacked .la-chart-bar-stacked__rider-2, .la-chart-bar-stacked .la-chart-bar-stacked__fx-bar-2, .la-chart-bar-stacked .la-chart-bar-stacked__fx-bar-2-cap, .la-chart-bar-stacked .la-chart-bar-stacked__fx-bar-2-side { animation: none !important; } }
+@keyframes la-chart-bar-stacked-div-b {
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.5%, 39.17% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.25, .6, .35, 1); }
+  48.33%, 100% { transform: none; }
+}
+@keyframes la-chart-bar-stacked-ink-b {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  26.67%, 72.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  89.17% { opacity: 1; transform: translateX(4px); animation-timing-function: steps(1, end); }
+  89.33%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chart-bar-stacked .la-chart-bar-stacked__real, .la-chart-bar-stacked .la-chart-bar-stacked__fx-bars, .la-chart-bar-stacked .la-chart-bar-stacked__end-a, .la-chart-bar-stacked .la-chart-bar-stacked__div-a, .la-chart-bar-stacked .la-chart-bar-stacked__fx-ink-a, .la-chart-bar-stacked .la-chart-bar-stacked__end-b, .la-chart-bar-stacked .la-chart-bar-stacked__div-b, .la-chart-bar-stacked .la-chart-bar-stacked__fx-ink-b { animation: none !important; } }
 `
 
 export function ChartBarStackedIcon({ size = 24, animate, className, ...props }: ChartBarStackedIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const laneAId = `la-chart-bar-stacked-lane-a-${uid}`
+  const wellAId = `la-chart-bar-stacked-well-a-${uid}`
+  const laneBId = `la-chart-bar-stacked-lane-b-${uid}`
+  const wellBId = `la-chart-bar-stacked-well-b-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -82,23 +90,53 @@ export function ChartBarStackedIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={laneAId}>
+          <path d="M8 3h16v8H8z" />
+        </clipPath>
+        <clipPath id={wellAId}>
+          <path d="M-20 5H15v4H-20z" />
+        </clipPath>
+        <clipPath id={laneBId}>
+          <path d="M8 11h16v8H8z" />
+        </clipPath>
+        <clipPath id={wellBId}>
+          <path d="M-20 13H11v4H-20z" />
+        </clipPath>
+      </defs>
       <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-      <rect className="la-chart-bar-stacked__real" x="7" y="5" width="12" height="4" rx="1" />
-      <rect className="la-chart-bar-stacked__real" x="7" y="13" width="9" height="4" rx="1" />
-      <g className="la-chart-bar-stacked__fx-bar-1">
-        <path className="la-chart-bar-stacked__fx-bar-1-base" d="M8 9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1" />
-        <path className="la-chart-bar-stacked__fx-bar-1-cap" d="M18 5a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1" />
-        <path className="la-chart-bar-stacked__fx-bar-1-side" pathLength={1} d="M8 5H23" />
-        <path className="la-chart-bar-stacked__fx-bar-1-side" pathLength={1} d="M8 9H23" />
+      <g className="la-chart-bar-stacked__real">
+        <path d="M11 13v4" />
+        <path d="M15 5v4" />
+        <rect x="7" y="13" width="9" height="4" rx="1" />
+        <rect x="7" y="5" width="12" height="4" rx="1" />
       </g>
-      <path className="la-chart-bar-stacked__rider-1" d="M15 5v4" />
-      <g className="la-chart-bar-stacked__fx-bar-2">
-        <path className="la-chart-bar-stacked__fx-bar-2-base" d="M8 17a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1" />
-        <path className="la-chart-bar-stacked__fx-bar-2-cap" d="M15 13a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1" />
-        <path className="la-chart-bar-stacked__fx-bar-2-side" pathLength={1} d="M8 13H23" />
-        <path className="la-chart-bar-stacked__fx-bar-2-side" pathLength={1} d="M8 17H23" />
+      <g className="la-chart-bar-stacked__fx-bars">
+        <path className="la-chart-bar-stacked__fx-bars-in" d="M8 5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1" />
+        <g clipPath={`url(#${laneAId})`}>
+          <g className="la-chart-bar-stacked__end-a">
+            <path className="la-chart-bar-stacked__fx-bars-in" d="M-10 5H18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H-10" />
+          </g>
+          <g className="la-chart-bar-stacked__div-a">
+            <path className="la-chart-bar-stacked__fx-bars-in" d="M15 5v4" />
+            <g clipPath={`url(#${wellAId})`}>
+              <path className="la-chart-bar-stacked__fx-ink-a" fill="currentColor" stroke="none" d="M7 5H15v4H7z" />
+            </g>
+          </g>
+        </g>
+        <path className="la-chart-bar-stacked__fx-bars-in" d="M8 13a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1" />
+        <g clipPath={`url(#${laneBId})`}>
+          <g className="la-chart-bar-stacked__end-b">
+            <path className="la-chart-bar-stacked__fx-bars-in" d="M-10 13H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H-10" />
+          </g>
+          <g className="la-chart-bar-stacked__div-b">
+            <path className="la-chart-bar-stacked__fx-bars-in" d="M11 13v4" />
+            <g clipPath={`url(#${wellBId})`}>
+              <path className="la-chart-bar-stacked__fx-ink-b" fill="currentColor" stroke="none" d="M7 13H11v4H7z" />
+            </g>
+          </g>
+        </g>
       </g>
-      <path className="la-chart-bar-stacked__rider-2" d="M11 13v4" />
     </svg>
   )
 }

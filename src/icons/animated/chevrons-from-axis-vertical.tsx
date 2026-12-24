@@ -6,21 +6,34 @@ export interface ChevronsFromAxisVerticalIconProps extends Omit<SVGProps<SVGSVGE
   animate?: boolean
 }
 
-// Both chevrons press toward the centre or spread apart together.
+// Opened up from the axis (the opposite of chevrons-to-axis): the chevrons are drawn in close to the axis, then the
+// axis bursts open into a thick solid block and throws them outward, as if space were being made; it stays open a
+// moment, then closes to a thin line again and they ease home.
 const css = `
-.la-chevrons-from-axis-vertical:hover .la-chevrons-from-axis-vertical__a, .la-chevrons-from-axis-vertical.la-on .la-chevrons-from-axis-vertical__a { animation: la-chevrons-from-axis-vertical-push-a .68s ease-in-out both; }
-.la-chevrons-from-axis-vertical:hover .la-chevrons-from-axis-vertical__b, .la-chevrons-from-axis-vertical.la-on .la-chevrons-from-axis-vertical__b { animation: la-chevrons-from-axis-vertical-push-b .68s ease-in-out both; }
-@keyframes la-chevrons-from-axis-vertical-push-a {
-  0%, 100% { transform: none; }
-  26% { transform: translateX(1px); }
-  56% { transform: translateX(-1.65px); }
+.la-chevrons-from-axis-vertical .la-chevrons-from-axis-vertical__fx-slab { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
+.la-chevrons-from-axis-vertical:hover .la-chevrons-from-axis-vertical__first, .la-chevrons-from-axis-vertical.la-on .la-chevrons-from-axis-vertical__first { animation: la-chevrons-from-axis-vertical-first 1.05s both; }
+.la-chevrons-from-axis-vertical:hover .la-chevrons-from-axis-vertical__second, .la-chevrons-from-axis-vertical.la-on .la-chevrons-from-axis-vertical__second { animation: la-chevrons-from-axis-vertical-second 1.05s both; }
+.la-chevrons-from-axis-vertical:hover .la-chevrons-from-axis-vertical__fx-slab, .la-chevrons-from-axis-vertical.la-on .la-chevrons-from-axis-vertical__fx-slab { animation: la-chevrons-from-axis-vertical-slab 1.05s both; }
+@keyframes la-chevrons-from-axis-vertical-first {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 25.71% { transform: translate(-2px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.95%, 66.67% { transform: translate(1.4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.43%, 100% { transform: none; }
 }
-@keyframes la-chevrons-from-axis-vertical-push-b {
-  0%, 100% { transform: none; }
-  26% { transform: translateX(-1px); }
-  56% { transform: translateX(1.65px); }
+@keyframes la-chevrons-from-axis-vertical-second {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 25.71% { transform: translate(2px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.95%, 66.67% { transform: translate(-1.4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.43%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chevrons-from-axis-vertical .la-chevrons-from-axis-vertical__a, .la-chevrons-from-axis-vertical .la-chevrons-from-axis-vertical__b { animation: none !important; } }
+@keyframes la-chevrons-from-axis-vertical-slab {
+  0% { opacity: 0; transform: scaleX(0.25); animation-timing-function: steps(1, end); }
+  25.71% { opacity: 1; transform: scaleX(0.25); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.95%, 66.67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85.71% { opacity: 1; transform: scaleX(0.25); animation-timing-function: steps(1, end); }
+  85.81%, 100% { opacity: 0; transform: scaleX(0.25); }
+}
+@media (prefers-reduced-motion: reduce) { .la-chevrons-from-axis-vertical .la-chevrons-from-axis-vertical__first, .la-chevrons-from-axis-vertical .la-chevrons-from-axis-vertical__second, .la-chevrons-from-axis-vertical .la-chevrons-from-axis-vertical__fx-slab { animation: none !important; } }
 `
 
 export function ChevronsFromAxisVerticalIcon({ size = 24, animate, className, ...props }: ChevronsFromAxisVerticalIconProps) {
@@ -40,8 +53,9 @@ export function ChevronsFromAxisVerticalIcon({ size = 24, animate, className, ..
     >
       <style>{css}</style>
       <path d="M12 2v20" />
-      <path className="la-chevrons-from-axis-vertical__a" d="m7 8-4 4 4 4" />
-      <path className="la-chevrons-from-axis-vertical__b" d="m17 8 4 4-4 4" />
+      <rect className="la-chevrons-from-axis-vertical__fx-slab" fill="currentColor" stroke="none" x="8" y="1" width="8" height="22" rx="1.2" />
+      <path className="la-chevrons-from-axis-vertical__first" d="m17 8 4 4-4 4" />
+      <path className="la-chevrons-from-axis-vertical__second" d="m7 8-4 4 4 4" />
     </svg>
   )
 }
