@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface MonitorPauseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,37 +6,58 @@ export interface MonitorPauseIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Playing, then paused: the bars race across the screen, pair after pair, and stop dead; the sudden halt pitches the screen forward
-// on its stand, and it eases back upright.
-// The following pairs are copies parked to the left; a clip on the walls' centre lines hides whatever is off screen.
+// Coffee break: the screen goes black, a hot mug comes up from below, and the two pause bars float up and turn into the steam curling
+// off it; then the mug is empty, the steam straightens out into two bars again and the picture comes back.
+// Mug and steam are cut out of the black screen with a mask.
 const css = `
-.la-monitor-pause__screen { transform-box: view-box; transform-origin: 12px 17px; }
-.la-monitor-pause__fx-more { opacity: 0; }
-.la-monitor-pause:hover .la-monitor-pause__screen, .la-monitor-pause.la-on .la-monitor-pause__screen { animation: la-monitor-pause-pitch 1.1s both; }
-.la-monitor-pause:hover .la-monitor-pause__reel, .la-monitor-pause.la-on .la-monitor-pause__reel { animation: la-monitor-pause-run 1.1s both; }
-.la-monitor-pause:hover .la-monitor-pause__fx-more, .la-monitor-pause.la-on .la-monitor-pause__fx-more { animation: la-monitor-pause-more 1.1s steps(1, end) both; }
-@keyframes la-monitor-pause-pitch {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  16% { transform: rotate(-3deg); animation-timing-function: linear; }
-  50% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 64% { transform: rotate(4.5deg); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
+.la-monitor-pause .la-monitor-pause__fx-dark { opacity: 0; transform-box: view-box; transform-origin: 12px 10px; }
+.la-monitor-pause .la-monitor-pause__fx-steam-l, .la-monitor-pause .la-monitor-pause__fx-steam-r, .la-monitor-pause .la-monitor-pause__fx-mug { opacity: 0; }
+.la-monitor-pause:hover .la-monitor-pause__bars, .la-monitor-pause.la-on .la-monitor-pause__bars { animation: la-monitor-pause-bars 1.4s both; }
+.la-monitor-pause:hover .la-monitor-pause__fx-dark, .la-monitor-pause.la-on .la-monitor-pause__fx-dark { animation: la-monitor-pause-dark 1.4s both; }
+.la-monitor-pause:hover .la-monitor-pause__fx-steam-l, .la-monitor-pause.la-on .la-monitor-pause__fx-steam-l { animation: la-monitor-pause-steam-l 1.4s both; }
+.la-monitor-pause:hover .la-monitor-pause__fx-steam-r, .la-monitor-pause.la-on .la-monitor-pause__fx-steam-r { animation: la-monitor-pause-steam-r 1.4s both; }
+.la-monitor-pause:hover .la-monitor-pause__fx-mug, .la-monitor-pause.la-on .la-monitor-pause__fx-mug { animation: la-monitor-pause-mug 1.4s both; }
+@keyframes la-monitor-pause-bars {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  10.36% { opacity: 0; animation-timing-function: steps(1, end); }
+  92.86%, 100% { opacity: 1; }
 }
-@keyframes la-monitor-pause-run {
-  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  50% { transform: translateX(26px); animation-timing-function: steps(1, end); }
-  51%, 100% { transform: none; }
+@keyframes la-monitor-pause-dark {
+  0% { opacity: 0; transform: scaleY(.1); animation-timing-function: steps(1, end); }
+  2.14% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 92.14% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  99.29% { opacity: 1; transform: scaleY(.1); animation-timing-function: steps(1, end); }
+  99.36%, 100% { opacity: 0; transform: scaleY(.1); }
 }
-@keyframes la-monitor-pause-more {
-  0% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+@keyframes la-monitor-pause-steam-l {
+  0%, 13.57% { opacity: 1; d: path('M10 13C10 11 10 9 10 7'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.71% { opacity: 1; d: path('M9.5 8.8C7.8 7.5 11.2 6.5 9.5 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36.43% { opacity: 1; d: path('M9.5 8.8C11.2 7.5 7.8 6.5 9.5 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47.14% { opacity: 1; d: path('M9.5 8.8C7.8 7.5 11.2 6.5 9.5 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.86% { opacity: 1; d: path('M9.5 8.8C11.2 7.5 7.8 6.5 9.5 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.57%, 71.43% { opacity: 1; d: path('M9.5 8.8C7.8 7.5 11.2 6.5 9.5 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82.86%, 100% { opacity: 1; d: path('M10 13C10 11 10 9 10 7'); }
 }
-@media (prefers-reduced-motion: reduce) { .la-monitor-pause .la-monitor-pause__screen, .la-monitor-pause .la-monitor-pause__reel, .la-monitor-pause .la-monitor-pause__fx-more { animation: none !important; } }
+@keyframes la-monitor-pause-steam-r {
+  0%, 13.57% { opacity: 1; d: path('M14 13C14 11 14 9 14 7'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.71% { opacity: 1; d: path('M12.9 8.8C11.2 7.5 14.6 6.5 12.9 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36.43% { opacity: 1; d: path('M12.9 8.8C14.6 7.5 11.2 6.5 12.9 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47.14% { opacity: 1; d: path('M12.9 8.8C11.2 7.5 14.6 6.5 12.9 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.86% { opacity: 1; d: path('M12.9 8.8C14.6 7.5 11.2 6.5 12.9 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.57%, 71.43% { opacity: 1; d: path('M12.9 8.8C11.2 7.5 14.6 6.5 12.9 5.2'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82.86%, 100% { opacity: 1; d: path('M14 13C14 11 14 9 14 7'); }
+}
+@keyframes la-monitor-pause-mug {
+  0%, 13.57% { opacity: 1; transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27.14%, 71.43% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  81.43%, 100% { opacity: 1; transform: translateY(9px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-monitor-pause .la-monitor-pause__bars, .la-monitor-pause .la-monitor-pause__fx-dark, .la-monitor-pause .la-monitor-pause__fx-steam-l, .la-monitor-pause .la-monitor-pause__fx-steam-r, .la-monitor-pause .la-monitor-pause__fx-mug { animation: none !important; } }
 `
 
 export function MonitorPauseIcon({ size = 24, animate, className, ...props }: MonitorPauseIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const clipId = `la-monitor-pause-screen-${uid}`
+  const breakId = `la-monitor-pause-break-${uid}`
 
   return (
     <svg
@@ -54,20 +75,26 @@ export function MonitorPauseIcon({ size = 24, animate, className, ...props }: Mo
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
-          <rect x="3" y="3" width="18" height="14" />
-        </clipPath>
-      </defs>
-      <g className="la-monitor-pause__screen">
-        <g clipPath={`url(#${clipId})`}>
-          <g className="la-monitor-pause__reel">
-            <path d="M10 13V7" />
-            <path d="M14 13V7" />
-            <path className="la-monitor-pause__fx-more" d="M-3 13V7M1 13V7M-16 13V7M-12 13V7" />
+        <mask id={breakId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <g stroke="black">
+            <path className="la-monitor-pause__fx-steam-l" d="M10 13V7" />
+            <path className="la-monitor-pause__fx-steam-r" d="M14 13V7" />
+            <g className="la-monitor-pause__fx-mug" strokeWidth={1.5}>
+              <path d="M14.6 11.6h.9a1.4 1.4 0 0 1 0 2.8h-1" />
+              <path className="la-monitor-pause__fx-mug-cup" fill="black" stroke="none" d="M7.6 10.8h7v2.7a2 2 0 0 1-2 2H9.600a2 2 0 0 1-2-2z" />
+            </g>
           </g>
-        </g>
-        <rect width="20" height="14" x="2" y="3" rx="2" />
+        </mask>
+      </defs>
+      <g className="la-monitor-pause__bars">
+        <path d="M10 13V7" />
+        <path d="M14 13V7" />
       </g>
+      <g mask={`url(#${breakId})`}>
+        <rect className="la-monitor-pause__fx-dark" x="2" y="3" width="20" height="14" rx="2" fill="currentColor" stroke="none" />
+      </g>
+      <rect width="20" height="14" x="2" y="3" rx="2" />
       <path d="M12 17v4" />
       <path d="M8 21h8" />
     </svg>

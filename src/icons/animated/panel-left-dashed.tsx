@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PanelLeftDashedIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,22 +6,74 @@ export interface PanelLeftDashedIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// An edge that isn't fixed yet: the dashes are drawn across to the far side one after another, like a curtain on a
-// rail, held there, and drawn back in the same order.
+// Cut along the dotted line: a pair of scissors comes in and snips its way along the dashes, three bites, right through to the other edge,
+// and the panel comes off, a loose strip in solid black, and falls away to the side; then it is slipped back in and the line is dashed again.
+// Two stand-in pieces take over from the frame once it is cut. Scissors and strip leave the frame on purpose.
 const css = `
-.la-panel-left-dashed:hover .la-panel-left-dashed__dash-1, .la-panel-left-dashed.la-on .la-panel-left-dashed__dash-1 { animation: la-panel-left-dashed-draw .95s both; }
-.la-panel-left-dashed:hover .la-panel-left-dashed__dash-2, .la-panel-left-dashed.la-on .la-panel-left-dashed__dash-2 { animation: la-panel-left-dashed-draw .95s 0.05s both; }
-.la-panel-left-dashed:hover .la-panel-left-dashed__dash-3, .la-panel-left-dashed.la-on .la-panel-left-dashed__dash-3 { animation: la-panel-left-dashed-draw .95s 0.1s both; }
-.la-panel-left-dashed:hover .la-panel-left-dashed__dash-4, .la-panel-left-dashed.la-on .la-panel-left-dashed__dash-4 { animation: la-panel-left-dashed-draw .95s 0.15s both; }
-@keyframes la-panel-left-dashed-draw {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  38%, 52% { transform: translateX(7px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  94%, 100% { transform: none; }
+.la-panel-left-dashed { overflow: visible; }
+.la-panel-left-dashed .la-panel-left-dashed__fx-rest, .la-panel-left-dashed .la-panel-left-dashed__fx-strip-ink { opacity: 0; }
+.la-panel-left-dashed .la-panel-left-dashed__fx-strip { opacity: 0; transform-box: view-box; transform-origin: 6px 20px; }
+.la-panel-left-dashed .la-panel-left-dashed__fx-scissors { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
+.la-panel-left-dashed .la-panel-left-dashed__fx-scissors-a, .la-panel-left-dashed .la-panel-left-dashed__fx-scissors-b { transform-box: view-box; transform-origin: 0px 0px; opacity: 0; }
+.la-panel-left-dashed:hover .la-panel-left-dashed__whole, .la-panel-left-dashed.la-on .la-panel-left-dashed__whole { animation: la-panel-left-dashed-whole 1.3s both; }
+.la-panel-left-dashed:hover .la-panel-left-dashed__fx-rest, .la-panel-left-dashed.la-on .la-panel-left-dashed__fx-rest { animation: la-panel-left-dashed-rest 1.3s both; }
+.la-panel-left-dashed:hover .la-panel-left-dashed__fx-strip, .la-panel-left-dashed.la-on .la-panel-left-dashed__fx-strip { animation: la-panel-left-dashed-strip 1.3s both; }
+.la-panel-left-dashed:hover .la-panel-left-dashed__fx-strip-ink, .la-panel-left-dashed.la-on .la-panel-left-dashed__fx-strip-ink { animation: la-panel-left-dashed-strip-ink 1.3s both; }
+.la-panel-left-dashed:hover .la-panel-left-dashed__fx-scissors, .la-panel-left-dashed.la-on .la-panel-left-dashed__fx-scissors { animation: la-panel-left-dashed-scissors 1.3s both; }
+.la-panel-left-dashed:hover .la-panel-left-dashed__fx-scissors-a, .la-panel-left-dashed.la-on .la-panel-left-dashed__fx-scissors-a { animation: la-panel-left-dashed-scissors-a 1.3s both; }
+.la-panel-left-dashed:hover .la-panel-left-dashed__fx-scissors-b, .la-panel-left-dashed.la-on .la-panel-left-dashed__fx-scissors-b { animation: la-panel-left-dashed-scissors-b 1.3s both; }
+@keyframes la-panel-left-dashed-whole {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  43.08% { opacity: 0; animation-timing-function: steps(1, end); }
+  92.31%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-panel-left-dashed .la-panel-left-dashed__dash-1, .la-panel-left-dashed .la-panel-left-dashed__dash-2, .la-panel-left-dashed .la-panel-left-dashed__dash-3, .la-panel-left-dashed .la-panel-left-dashed__dash-4 { animation: none !important; } }
+@keyframes la-panel-left-dashed-rest {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  43.08% { opacity: 1; animation-timing-function: steps(1, end); }
+  92.31%, 100% { opacity: 0; }
+}
+@keyframes la-panel-left-dashed-strip {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  43.08% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58.46%, 73.85% { opacity: 1; transform: translate(-3.4px, .8px) rotate(-6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.54% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.31%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-panel-left-dashed-strip-ink {
+  0% { opacity: 1; fill: currentColor; animation-timing-function: steps(1, end); }
+  84.62%, 100% { opacity: 1; fill: transparent; }
+}
+@keyframes la-panel-left-dashed-scissors {
+  0% { opacity: 0; transform: translate(9px, -4.76px); animation-timing-function: steps(1, end); }
+  3.08% { opacity: 1; transform: translate(9px, -4.76px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10% { opacity: 1; transform: translate(9px, -2.6px); animation-timing-function: linear; }
+  43.08% { opacity: 1; transform: translate(9px, 15.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50% { opacity: 1; transform: translate(9px, 17.56px); animation-timing-function: steps(1, end); }
+  50.08%, 100% { opacity: 0; transform: translate(9px, 17.56px); }
+}
+@keyframes la-panel-left-dashed-scissors-a {
+  0%, 10% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16.06% { opacity: 1; transform: rotate(3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.03% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27.09% { opacity: 1; transform: rotate(3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32.05% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  38.12%, 100% { opacity: 1; transform: rotate(3deg); }
+}
+@keyframes la-panel-left-dashed-scissors-b {
+  0%, 10% { opacity: 1; transform: rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16.06% { opacity: 1; transform: rotate(-3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.03% { opacity: 1; transform: rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27.09% { opacity: 1; transform: rotate(-3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32.05% { opacity: 1; transform: rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  38.12%, 100% { opacity: 1; transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) { .la-panel-left-dashed .la-panel-left-dashed__whole, .la-panel-left-dashed .la-panel-left-dashed__fx-rest, .la-panel-left-dashed .la-panel-left-dashed__fx-strip, .la-panel-left-dashed .la-panel-left-dashed__fx-strip-ink, .la-panel-left-dashed .la-panel-left-dashed__fx-scissors, .la-panel-left-dashed .la-panel-left-dashed__fx-scissors-a, .la-panel-left-dashed .la-panel-left-dashed__fx-scissors-b { animation: none !important; } }
 `
 
 export function PanelLeftDashedIcon({ size = 24, animate, className, ...props }: PanelLeftDashedIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const haloId = `la-panel-left-dashed-halo-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -37,11 +89,44 @@ export function PanelLeftDashedIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <rect width="18" height="18" x="3" y="3" rx="2" />
-      <path className="la-panel-left-dashed__dash-1" d="M9 3v2" />
-      <path className="la-panel-left-dashed__dash-2" d="M9 9v1" />
-      <path className="la-panel-left-dashed__dash-3" d="M9 14v1" />
-      <path className="la-panel-left-dashed__dash-4" d="M9 19v2" />
+      <defs>
+        <mask id={haloId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
+          <rect x="-6" y="-6" width="36" height="36" fill="white" stroke="none" />
+          <g className="la-panel-left-dashed__fx-scissors" stroke="black" strokeWidth={4}>
+            <g className="la-panel-left-dashed__fx-scissors-a">
+              <path className="la-panel-left-dashed__fx-scissors-part" d="M0 5.4V0L1.1-2.6" />
+              <circle className="la-panel-left-dashed__fx-scissors-part" cx="2" cy="-4.2" r="1.7" />
+            </g>
+            <g className="la-panel-left-dashed__fx-scissors-b">
+              <path className="la-panel-left-dashed__fx-scissors-part" d="M0 5.4V0L-1.1-2.6" />
+              <circle className="la-panel-left-dashed__fx-scissors-part" cx="-2" cy="-4.2" r="1.7" />
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#${haloId})`}>
+        <g className="la-panel-left-dashed__whole">
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="M9 14v1" />
+          <path d="M9 19v2" />
+          <path d="M9 3v2" />
+          <path d="M9 9v1" />
+        </g>
+        <path className="la-panel-left-dashed__fx-rest" d="M9 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9z" />
+        <g className="la-panel-left-dashed__fx-strip">
+          <path className="la-panel-left-dashed__fx-strip-ink" d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4z" />
+        </g>
+      </g>
+      <g className="la-panel-left-dashed__fx-scissors" strokeWidth={1.7}>
+        <g className="la-panel-left-dashed__fx-scissors-a">
+          <path className="la-panel-left-dashed__fx-scissors-part" d="M0 5.4V0L1.1-2.6" />
+          <circle className="la-panel-left-dashed__fx-scissors-part" cx="2" cy="-4.2" r="1.7" />
+        </g>
+        <g className="la-panel-left-dashed__fx-scissors-b">
+          <path className="la-panel-left-dashed__fx-scissors-part" d="M0 5.4V0L-1.1-2.6" />
+          <circle className="la-panel-left-dashed__fx-scissors-part" cx="-2" cy="-4.2" r="1.7" />
+        </g>
+      </g>
     </svg>
   )
 }

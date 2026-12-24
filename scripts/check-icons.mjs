@@ -3,9 +3,11 @@
 //     order-independent), so the icon at rest is pixel-identical to the original.
 //  2. Conventions: kebab-case lucide name, la-<name> root class, la-on support, reduced-motion,
 //     named + default export, no imports besides React types.
+//  3. The gallery's JSX tab: the types strip cleanly, or `bun run build` (and the deploy) fails.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { toJsx } from '../plugins/icon-source.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dir = join(root, 'src/icons/animated')
@@ -49,6 +51,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsx')).sort()) {
   if (imports.length) problems.push(`must be self-contained, found imports: ${imports.join(', ')}`)
   const keyframes = [...src.matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]).filter((k) => !k.startsWith(`${P}-`))
   if (keyframes.length) problems.push(`keyframes must be prefixed "${P}-": ${keyframes.join(', ')}`)
+
+  await toJsx(src, file).catch(() => problems.push('leaves types in its JSX: only the import, the Props interface and the function signature may have any'))
 
   if (problems.length) failures++
   console.log(problems.length ? `✗ ${name}\n    ${problems.join('\n    ')}` : `✓ ${name}`)

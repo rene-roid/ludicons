@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PackageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,34 +6,76 @@ export interface PackageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Tumbling down the chute: the parcel leans back, then topples over onto its next side, and the next, and the next. A
-// cube seen corner-on looks the same every third of a turn, so only the tape shows which side is up: it goes round from
-// the lid to the right side to the left side and back on top. Each side lands with a thud.
+// Flat-pack: the tape comes off and the box falls flat on the floor, a sheet of cardboard; it is folded up again into a box, the tape
+// is run over it, and its faces are slapped solid, left, right and top: packed and ready to go. Then the ink is gone again.
+// The box folds by its path, so the lines keep their weight; the edges and the tape are cut out of the solid faces.
 const css = `
-.la-package .la-package__box { transform-box: view-box; transform-origin: 12px 12px; }
-.la-package:hover .la-package__box, .la-package.la-on .la-package__box { animation: la-package-box-act 1.1s both; }
-.la-package:hover .la-package__thud, .la-package.la-on .la-package__thud { animation: la-package-thud-act 1.1s both; }
-@keyframes la-package-box-act {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  9% { transform: rotate(-10deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29%, 37% { transform: rotate(120deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 62% { transform: rotate(240deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79%, 99.8% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+.la-package .la-package__fx-left, .la-package .la-package__fx-right, .la-package .la-package__fx-top { opacity: 0; }
+.la-package:hover .la-package__box, .la-package.la-on .la-package__box { animation: la-package-box 1.35s both; }
+.la-package:hover .la-package__seam, .la-package.la-on .la-package__seam { animation: la-package-seam 1.35s both; }
+.la-package:hover .la-package__lid, .la-package.la-on .la-package__lid { animation: la-package-lid 1.35s both; }
+.la-package:hover .la-package__tape, .la-package.la-on .la-package__tape { animation: la-package-tape 1.35s both; }
+.la-package:hover .la-package__knock, .la-package.la-on .la-package__knock { animation: la-package-knock 1.35s both; }
+.la-package:hover .la-package__edges, .la-package.la-on .la-package__edges { animation: la-package-edges 1.35s both; }
+.la-package:hover .la-package__fx-left, .la-package.la-on .la-package__fx-left { animation: la-package-left 1.35s both; }
+.la-package:hover .la-package__fx-right, .la-package.la-on .la-package__fx-right { animation: la-package-right 1.35s both; }
+.la-package:hover .la-package__fx-top, .la-package.la-on .la-package__fx-top { animation: la-package-top 1.35s both; }
+@keyframes la-package-box {
+  0%, 8.15% { d: path('M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  20%, 27.41% { d: path('M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V15a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 15v1a2 2 0 0 0 1 1.73z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 100% { d: path('M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'); }
 }
-@keyframes la-package-thud-act {
-  0%, 28% { transform: none; animation-timing-function: steps(1, start); }
-  29%, 33% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  40%, 53% { transform: none; animation-timing-function: steps(1, start); }
-  54%, 58% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  65%, 78% { transform: none; animation-timing-function: steps(1, start); }
-  79%, 84% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  99%, 100% { transform: none; }
+@keyframes la-package-seam {
+  0%, 8.15% { d: path('M12 22V12'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  20%, 27.41% { d: path('M12 22V19'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 100% { d: path('M12 22V12'); }
 }
-@media (prefers-reduced-motion: reduce) { .la-package .la-package__box, .la-package .la-package__thud { animation: none !important; } }
+@keyframes la-package-lid {
+  0%, 8.15% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  20%, 27.41% { transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 100% { transform: none; }
+}
+@keyframes la-package-tape {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  8.15% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  8.22% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.63%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-package-knock {
+  0%, 19.93% { transform: none; animation-timing-function: steps(1, end); }
+  20% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.11%, 47.33% { transform: none; animation-timing-function: steps(1, end); }
+  47.41% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58.52%, 100% { transform: none; }
+}
+@keyframes la-package-edges {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  60.74% { opacity: 0; animation-timing-function: steps(1, end); }
+  82.22%, 100% { opacity: 1; }
+}
+@keyframes la-package-left {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  53.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  82.22%, 100% { opacity: 0; }
+}
+@keyframes la-package-right {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  57.04% { opacity: 1; animation-timing-function: steps(1, end); }
+  82.22%, 100% { opacity: 0; }
+}
+@keyframes la-package-top {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  60.74% { opacity: 1; animation-timing-function: steps(1, end); }
+  82.22%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-package .la-package__box, .la-package .la-package__seam, .la-package .la-package__lid, .la-package .la-package__tape, .la-package .la-package__knock, .la-package .la-package__edges, .la-package .la-package__fx-left, .la-package .la-package__fx-right, .la-package .la-package__fx-top { animation: none !important; } }
 `
 
 export function PackageIcon({ size = 24, animate, className, ...props }: PackageIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const edgesId = `la-package-edges-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -49,12 +91,25 @@ export function PackageIcon({ size = 24, animate, className, ...props }: Package
       {...props}
     >
       <style>{css}</style>
-      <g className="la-package__thud">
-        <g className="la-package__box">
-          <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
-          <path d="M12 22V12" />
-          <polyline points="3.29 7 12 12 20.71 7" />
-          <path d="m7.5 4.27 9 5.15" />
+      <defs>
+        <mask id={edgesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <path d="M3.29 7 12 12l8.71-5M12 21V12M7.5 4.27l9 5.15" stroke="black" strokeWidth={1.6} />
+        </mask>
+      </defs>
+      <g className="la-package__knock">
+        <path className="la-package__box" d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+        <g className="la-package__edges">
+          <path className="la-package__seam" d="M12 22V12" />
+          <g className="la-package__lid">
+            <polyline points="3.29 7 12 12 20.71 7" />
+            <path className="la-package__tape" pathLength={1} d="m7.5 4.27 9 5.15" />
+          </g>
+        </g>
+        <g mask={`url(#${edgesId})`} fill="currentColor" stroke="none">
+          <path className="la-package__fx-left" d="M3 6.9 12 12v10L3 17z" />
+          <path className="la-package__fx-right" d="M21 6.9 12 12v10l9-5z" />
+          <path className="la-package__fx-top" d="M12 1.9 21 7l-9 5-9-5z" />
         </g>
       </g>
     </svg>

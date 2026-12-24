@@ -16,7 +16,6 @@ const css = `
 .la-warehouse-waves:hover .la-warehouse-waves__real-a, .la-warehouse-waves.la-on .la-warehouse-waves__real-a { animation: la-warehouse-waves-real 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__real-b, .la-warehouse-waves.la-on .la-warehouse-waves__real-b { animation: la-warehouse-waves-real 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__fx-sea, .la-warehouse-waves.la-on .la-warehouse-waves__fx-sea { animation: la-warehouse-waves-sea-show 1.4s both; }
-.la-warehouse-waves:hover .la-warehouse-waves__door, .la-warehouse-waves.la-on .la-warehouse-waves__door { animation: la-warehouse-waves-away 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__near, .la-warehouse-waves.la-on .la-warehouse-waves__near { animation: la-warehouse-waves-roll-near 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__far, .la-warehouse-waves.la-on .la-warehouse-waves__far { animation: la-warehouse-waves-roll-far 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__fx-duck, .la-warehouse-waves.la-on .la-warehouse-waves__fx-duck { animation: la-warehouse-waves-duck-show 1.4s both, la-warehouse-waves-bob 1.4s both; }
@@ -30,11 +29,6 @@ const css = `
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   1.14% { opacity: 1; animation-timing-function: steps(1, end); }
   97.86%, 100% { opacity: 0; }
-}
-@keyframes la-warehouse-waves-away {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  15.36% { opacity: 0; animation-timing-function: steps(1, end); }
-  83.57%, 100% { opacity: 1; }
 }
 @keyframes la-warehouse-waves-roll-near {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
@@ -67,7 +61,7 @@ const css = `
   13.57% { opacity: 1; animation-timing-function: steps(1, end); }
   86.43%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-warehouse-waves .la-warehouse-waves__real-a, .la-warehouse-waves .la-warehouse-waves__real-b, .la-warehouse-waves .la-warehouse-waves__fx-sea, .la-warehouse-waves .la-warehouse-waves__door, .la-warehouse-waves .la-warehouse-waves__near, .la-warehouse-waves .la-warehouse-waves__far, .la-warehouse-waves .la-warehouse-waves__fx-duck, .la-warehouse-waves .la-warehouse-waves__fx-gap { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-warehouse-waves .la-warehouse-waves__real-a, .la-warehouse-waves .la-warehouse-waves__real-b, .la-warehouse-waves .la-warehouse-waves__fx-sea, .la-warehouse-waves .la-warehouse-waves__near, .la-warehouse-waves .la-warehouse-waves__far, .la-warehouse-waves .la-warehouse-waves__fx-duck, .la-warehouse-waves .la-warehouse-waves__fx-gap { animation: none !important; } }
 `
 
 export function WarehouseWavesIcon({ size = 24, animate, className, ...props }: WarehouseWavesIconProps) {
@@ -91,6 +85,8 @@ export function WarehouseWavesIcon({ size = 24, animate, className, ...props }: 
         <mask id={`la-warehouse-waves-building-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
           <path className="la-warehouse-waves__fx-gap" fill="#000" stroke="#000" strokeWidth="2.6" d="M8 12 4.9 11.5a.6.6 0 0 1-.1-1.2L7.4 9.2a3 3 0 1 1 5.3 2.3c2.3.3 4.2-.4 5.7-2 .3-.4 1-.2 1 .4.2 3.3-1 6.1-3.3 8.1H9.4C7.4 16.5 6.8 14.2 8 12z" />
+          {/* the duck floats right in front of the door and covers all of it */}
+          <path className="la-warehouse-waves__fx-gap" fill="#000" stroke="none" d="M4.6 12.5V8L7 6.3h10L19.4 8v4.5L17 20H7z" />
         </mask>
         <clipPath id={`la-warehouse-waves-sea-${uid}`}>
           <path d="M1 13h22v11H1z" />
@@ -105,7 +101,7 @@ export function WarehouseWavesIcon({ size = 24, animate, className, ...props }: 
       </g>
       <g mask={`url(#la-warehouse-waves-building-${uid})`}>
         <path d="M2 11V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8v3" />
-        <path className="la-warehouse-waves__door" d="M6 11v-1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+        <path d="M6 11v-1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
       </g>
       <path className="la-warehouse-waves__real-a" d="M2 16q2.5 2 5 0t5 0 5 0 5 0" />
       <path className="la-warehouse-waves__real-b" d="M2 21q2.5 2 5 0t5 0 5 0 5 0" />

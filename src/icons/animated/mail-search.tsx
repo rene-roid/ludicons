@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface MailSearchIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,52 +6,82 @@ export interface MailSearchIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Searched: the flap swings open and the lens travels in, looks along the inside of the envelope and comes back
-// out as the flap is slapped shut.
+// Found: the flap swings open, the lens travels up to the envelope, grows as it looks right inside, and there in
+// the glass is a heart, beating; so that is what the letter is about. The lens goes home and the flap is slapped
+// shut.
 const css = `
-.la-mail-search__flap, .la-mail-search__fx-raised { transform-box: view-box; transform-origin: 12px 7px; }
-.la-mail-search__fx-raised, .la-mail-search__fx-mouth { opacity: 0; }
-.la-mail-search__lens { transform-box: view-box; transform-origin: 18px 18px; }
-.la-mail-search:hover .la-mail-search__envelope, .la-mail-search.la-on .la-mail-search__envelope { animation: la-mail-search-jolt 1.2s both; }
-.la-mail-search:hover .la-mail-search__flap, .la-mail-search.la-on .la-mail-search__flap { animation: la-mail-search-flap 1.2s both; }
-.la-mail-search:hover .la-mail-search__fx-raised, .la-mail-search.la-on .la-mail-search__fx-raised { animation: la-mail-search-raised 1.2s both; }
-.la-mail-search:hover .la-mail-search__fx-mouth, .la-mail-search.la-on .la-mail-search__fx-mouth { animation: la-mail-search-mouth 1.2s both; }
-.la-mail-search:hover .la-mail-search__lens, .la-mail-search.la-on .la-mail-search__lens { animation: la-mail-search-look 1.2s both; }
-@keyframes la-mail-search-flap {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  13% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  13.1% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  69% { opacity: 1; transform: scaleY(.3); animation-timing-function: linear; }
-  73%, 100% { opacity: 1; transform: none; }
+.la-mail-search .la-mail-search__fx-lower { transform-box: view-box; transform-origin: 12px 7px; }
+.la-mail-search .la-mail-search__fx-raised { transform-box: view-box; transform-origin: 12px 7px; }
+.la-mail-search .la-mail-search__lens { transform-box: view-box; transform-origin: 18px 18px; }
+.la-mail-search .la-mail-search__beat { transform-box: view-box; transform-origin: 12px 7px; }
+.la-mail-search .la-mail-search__fx-mouth, .la-mail-search .la-mail-search__fx-glass, .la-mail-search .la-mail-search__fx-lower, .la-mail-search .la-mail-search__fx-raised, .la-mail-search .la-mail-search__fx-heart { opacity: 0; }
+.la-mail-search:hover .la-mail-search__envelope, .la-mail-search.la-on .la-mail-search__envelope { animation: la-mail-search-envelope 1.35s both; }
+.la-mail-search:hover .la-mail-search__fx-lower, .la-mail-search.la-on .la-mail-search__fx-lower { animation: la-mail-search-show-lower 1.35s both; }
+.la-mail-search:hover .la-mail-search__fx-raised, .la-mail-search.la-on .la-mail-search__fx-raised { animation: la-mail-search-show-raised 1.35s both; }
+.la-mail-search:hover .la-mail-search__fx-mouth, .la-mail-search.la-on .la-mail-search__fx-mouth { animation: la-mail-search-show-mouth 1.35s both; }
+.la-mail-search:hover .la-mail-search__lens, .la-mail-search.la-on .la-mail-search__lens { animation: la-mail-search-lens 1.35s both; }
+.la-mail-search:hover .la-mail-search__fx-glass, .la-mail-search.la-on .la-mail-search__fx-glass { animation: la-mail-search-show-glass 1.35s both; }
+.la-mail-search:hover .la-mail-search__fx-heart, .la-mail-search.la-on .la-mail-search__fx-heart { animation: la-mail-search-show-heart 1.35s both; }
+.la-mail-search:hover .la-mail-search__beat, .la-mail-search.la-on .la-mail-search__beat { animation: la-mail-search-beat 1.35s both; }
+@keyframes la-mail-search-envelope {
+  0% { transform: none; animation-timing-function: linear; }
+  75.556% { transform: none; animation-timing-function: ease-out; }
+  78.519% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  90.37%, 100% { transform: none; }
 }
-@keyframes la-mail-search-raised {
+@keyframes la-mail-search-show-lower {
+  0% { opacity: 0; transform: scaleY(.62); animation-timing-function: steps(1, end); }
+  2.963% { opacity: 1; transform: scaleY(.62); animation-timing-function: linear; }
+  10.37% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
+  72.593% { opacity: 1; transform: scaleY(.3); animation-timing-function: linear; }
+  75.556% { opacity: 1; transform: scaleY(.62); animation-timing-function: steps(1, end); }
+  76.296%, 100% { opacity: 0; transform: scaleY(.62); }
+}
+@keyframes la-mail-search-show-raised {
   0% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  13.1% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.1, .5, .3, 1); }
-  24%, 62% { opacity: 1; transform: scaleY(.95); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  68.9% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  69%, 100% { opacity: 0; transform: scaleY(.3); }
+  10.37% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.1, .5, .3, 1); }
+  18.519% { opacity: 1; transform: scaleY(.95); animation-timing-function: linear; }
+  65.926% { opacity: 1; transform: scaleY(.95); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  72.519% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
+  72.593%, 100% { opacity: 0; transform: scaleY(.3); }
 }
-@keyframes la-mail-search-mouth {
+@keyframes la-mail-search-show-mouth {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  13.1% { opacity: 1; animation-timing-function: steps(1, end); }
-  69%, 100% { opacity: 0; }
+  10.37% { opacity: 1; animation-timing-function: steps(1, end); }
+  72.593%, 100% { opacity: 0; }
 }
-@keyframes la-mail-search-jolt {
-  0%, 72% { transform: none; animation-timing-function: ease-out; }
-  76% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-mail-search-lens {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  8.889% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  31.111% { transform: translate(-6px, -10.5px) scale(1.8); stroke-width: 1.25px; animation-timing-function: linear; }
+  58.519% { transform: translate(-6px, -10.5px) scale(1.8); stroke-width: 1.25px; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  80%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-mail-search-look {
-  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
-  28% { transform: translate(-9px, -5px); animation-timing-function: ease-in-out; }
-  54% { transform: translate(-4px, -7.5px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  76%, 100% { transform: none; }
+@keyframes la-mail-search-show-glass {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  8.963% { opacity: 1; animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-mail-search .la-mail-search__envelope, .la-mail-search .la-mail-search__flap, .la-mail-search .la-mail-search__fx-raised, .la-mail-search .la-mail-search__fx-mouth, .la-mail-search .la-mail-search__lens { animation: none !important; } }
+@keyframes la-mail-search-show-heart {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  31.852% { opacity: 1; animation-timing-function: steps(1, end); }
+  59.259%, 100% { opacity: 0; }
+}
+@keyframes la-mail-search-beat {
+  0% { transform: scale(.3); animation-timing-function: linear; }
+  31.852% { transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38.519% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42.963% { transform: scale(1.15); animation-timing-function: ease-in-out; }
+  48.148% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.593% { transform: scale(1.15); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  59.259% { transform: scale(.3); animation-timing-function: steps(1, end); }
+  62.222%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-mail-search .la-mail-search__envelope, .la-mail-search .la-mail-search__fx-lower, .la-mail-search .la-mail-search__fx-raised, .la-mail-search .la-mail-search__fx-mouth, .la-mail-search .la-mail-search__lens, .la-mail-search .la-mail-search__fx-glass, .la-mail-search .la-mail-search__fx-heart, .la-mail-search .la-mail-search__beat { animation: none !important; } }
 `
 
 export function MailSearchIcon({ size = 24, animate, className, ...props }: MailSearchIconProps) {
-  const id = `la-mail-search-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,22 +98,35 @@ export function MailSearchIcon({ size = 24, animate, className, ...props }: Mail
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-mouth`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <rect x="-6" y="-6" width="36" height="36" fill="#fff" stroke="none" />
-          <rect className="la-mail-search__fx-mouth" x="-6" y="-6" width="36" height="13" fill="#000" stroke="none" />
+        <mask id={`la-mail-search-mouth-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-mail-search__fx-mouth" fill="#000" stroke="none" d="M0 0h24v7H0z" />
+        </mask>
+        <mask id={`la-mail-search-behind-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g className="la-mail-search__lens">
+            <path className="la-mail-search__fx-glass" fill="#000" stroke="#000" strokeWidth="3.2" d="M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+            <path className="la-mail-search__fx-glass" stroke="#000" strokeWidth="3.2" d="m22 22-1.5-1.5" />
+          </g>
         </mask>
       </defs>
-      <g className="la-mail-search__envelope">
-        <g mask={`url(#${id}-mouth)`}>
-          <path d="M22 12.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h7.5" />
+      <g mask={`url(#la-mail-search-behind-${uid})`}>
+        <g className="la-mail-search__envelope">
+          <g mask={`url(#la-mail-search-mouth-${uid})`}>
+            <path d="M22 12.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h7.5" />
+          </g>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          <path className="la-mail-search__fx-lower" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          <path className="la-mail-search__fx-raised" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
         </g>
-        <path className="la-mail-search__flap" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        <path className="la-mail-search__fx-raised" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
       </g>
       <g className="la-mail-search__lens">
         <path d="M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
         <circle cx="18" cy="18" r="3" />
         <path d="m22 22-1.5-1.5" />
+      </g>
+      <g className="la-mail-search__beat">
+        <path className="la-mail-search__fx-heart" fill="currentColor" stroke="none" d="M12 10.1 9.4 7.5a1.6 1.6 0 0 1 2.26-2.26l.34.34.34-.34a1.6 1.6 0 0 1 2.26 2.26z" />
       </g>
     </svg>
   )

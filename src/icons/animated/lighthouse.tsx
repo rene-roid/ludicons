@@ -1,4 +1,4 @@
-import type { CSSProperties, SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LighthouseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -19,6 +19,13 @@ const css = `
 .la-lighthouse:hover .la-lighthouse__fx-beam-right, .la-lighthouse.la-on .la-lighthouse__fx-beam-right { animation: la-lighthouse-beam-right 1.3s both; }
 .la-lighthouse:hover .la-lighthouse__fx-beam-left, .la-lighthouse.la-on .la-lighthouse__fx-beam-left { animation: la-lighthouse-beam-left 1.3s both; }
 .la-lighthouse:hover .la-lighthouse__fx-lamp, .la-lighthouse.la-on .la-lighthouse__fx-lamp { animation: la-lighthouse-lamp 1.3s both; }
+.la-lighthouse .la-lighthouse__ray-1 { --x: 0px; --y: 1.5px; }
+.la-lighthouse .la-lighthouse__ray-2 { --x: -2.2px; --y: 1.3px; }
+.la-lighthouse .la-lighthouse__ray-3 { --x: -2.2px; --y: -1.3px; }
+.la-lighthouse .la-lighthouse__ray-4 { --x: -2.6px; --y: 0px; }
+.la-lighthouse .la-lighthouse__ray-5 { --x: 2.6px; --y: 0px; }
+.la-lighthouse .la-lighthouse__ray-6 { --x: 2.2px; --y: -1.3px; }
+.la-lighthouse .la-lighthouse__ray-7 { --x: 2.2px; --y: 1.3px; }
 @keyframes la-lighthouse-left {
   0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   4% { opacity: 0; transform: translate(var(--x), var(--y)); animation-timing-function: steps(1, end); }
@@ -89,14 +96,14 @@ export function LighthouseIcon({ size = 24, animate, className, ...props }: Ligh
       <path className="la-lighthouse__fx-beam-right" fill="currentColor" stroke="none" d="M18.1 7.3 26.7 3.1a.6.6 0 0 1 .9.5v10.8a.6.6 0 0 1-.9.5l-8.6-4.2a.6.6 0 0 1-.3-.5V7.8a.6.6 0 0 1 .3-.5z" />
       <path className="la-lighthouse__fx-beam-left" fill="currentColor" stroke="none" d="M5.9 7.3-2.7 3.1a.6.6 0 0 0-.9.5v10.8a.6.6 0 0 0 .9.5l8.6-4.2a.6.6 0 0 0 .3-.5V7.8a.6.6 0 0 0-.3-.5z" />
       <path className="la-lighthouse__fx-lamp" fill="currentColor" stroke="none" d="M9 11V6a3 3 0 0 1 6 0v5z" />
-      <path className="la-lighthouse__top" style={{ '--x': '0px', '--y': '1.5px' } as CSSProperties} d="M12 3V2" />
+      <path className="la-lighthouse__top la-lighthouse__ray-1" d="M12 3V2" />
       <path d="M16.066 16.865 7 22l2-11V6a3 3 0 0 1 6 0v5l2 11" />
-      <path className="la-lighthouse__right" style={{ '--x': '-2.2px', '--y': '1.3px' } as CSSProperties} d="m19.792 4.5.866-.5" />
-      <path className="la-lighthouse__right" style={{ '--x': '-2.2px', '--y': '-1.3px' } as CSSProperties} d="m19.797 13.5.866.5" />
-      <path className="la-lighthouse__right" style={{ '--x': '-2.6px', '--y': '0px' } as CSSProperties} d="M21 9h1" />
-      <path className="la-lighthouse__left" style={{ '--x': '2.6px', '--y': '0px' } as CSSProperties} d="M3 9H2" />
-      <path className="la-lighthouse__left" style={{ '--x': '2.2px', '--y': '-1.3px' } as CSSProperties} d="m4.203 13.5-.866.5" />
-      <path className="la-lighthouse__left" style={{ '--x': '2.2px', '--y': '1.3px' } as CSSProperties} d="M4.208 4.5 3.342 4" />
+      <path className="la-lighthouse__right la-lighthouse__ray-2" d="m19.792 4.5.866-.5" />
+      <path className="la-lighthouse__right la-lighthouse__ray-3" d="m19.797 13.5.866.5" />
+      <path className="la-lighthouse__right la-lighthouse__ray-4" d="M21 9h1" />
+      <path className="la-lighthouse__left la-lighthouse__ray-5" d="M3 9H2" />
+      <path className="la-lighthouse__left la-lighthouse__ray-6" d="m4.203 13.5-.866.5" />
+      <path className="la-lighthouse__left la-lighthouse__ray-7" d="M4.208 4.5 3.342 4" />
       <path d="M5.5 22h13" />
       <path d="m7.932 16.875 7.377-4.178" />
       <path d="M8 11h8" />

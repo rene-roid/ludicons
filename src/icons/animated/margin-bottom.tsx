@@ -6,22 +6,30 @@ export interface MarginBottomIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The bottom edge drives in at the box, and the margin between them shoves the box up before they can touch; both glide home.
+// Keep your distance: the box stretches out until it touches the bottom edge; then the margin inflates out of that
+// edge like an airbag, solid black, shoves the box clear off it, and let go, leaving just the right amount of
+// white space.
 const css = `
-.la-margin-bottom:hover .la-margin-bottom__edge, .la-margin-bottom.la-on .la-margin-bottom__edge { animation: la-margin-bottom-edge 1s linear both; }
-.la-margin-bottom:hover .la-margin-bottom__box, .la-margin-bottom.la-on .la-margin-bottom__box { animation: la-margin-bottom-box 1s linear both; }
-@keyframes la-margin-bottom-edge {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  14% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  32%, 54% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.3,0,.2,1); }
-  88%, 100% { transform: none; }
-}
+.la-margin-bottom .la-margin-bottom__fx-bottom { opacity: 0; }
+.la-margin-bottom:hover .la-margin-bottom__box, .la-margin-bottom.la-on .la-margin-bottom__box { animation: la-margin-bottom-box 1.15s both; }
+.la-margin-bottom:hover .la-margin-bottom__fx-bottom, .la-margin-bottom.la-on .la-margin-bottom__fx-bottom { animation: la-margin-bottom-show-bottom 1.15s both; }
 @keyframes la-margin-bottom-box {
-  0%, 23% { transform: none; animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  44%, 60% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.3,0,.2,1); }
-  96%, 100% { transform: none; }
+  0% { x: 9px; y: 9px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.478% { x: 9px; y: 9px; width: 6px; height: 12px; animation-timing-function: linear; }
+  31.304% { x: 9px; y: 9px; width: 6px; height: 12px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.87% { x: 9px; y: 5px; width: 6px; height: 5.5px; animation-timing-function: linear; }
+  63.478% { x: 9px; y: 5px; width: 6px; height: 5.5px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.348%, 100% { x: 9px; y: 9px; width: 6px; height: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-margin-bottom .la-margin-bottom__edge, .la-margin-bottom .la-margin-bottom__box { animation: none !important; } }
+@keyframes la-margin-bottom-show-bottom {
+  0% { opacity: 0; y: 20px; height: 2px; animation-timing-function: steps(1, end); }
+  30.435% { opacity: 1; y: 20px; height: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.87% { opacity: 1; y: 13px; height: 9px; animation-timing-function: linear; }
+  63.478% { opacity: 1; y: 13px; height: 9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.348% { opacity: 1; y: 20px; height: 2px; animation-timing-function: steps(1, end); }
+  84.435%, 100% { opacity: 0; y: 20px; height: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-margin-bottom .la-margin-bottom__box, .la-margin-bottom .la-margin-bottom__fx-bottom { animation: none !important; } }
 `
 
 export function MarginBottomIcon({ size = 24, animate, className, ...props }: MarginBottomIconProps) {
@@ -41,7 +49,8 @@ export function MarginBottomIcon({ size = 24, animate, className, ...props }: Ma
     >
       <style>{css}</style>
       <rect className="la-margin-bottom__box" x="9" y="9" width="6" height="6" rx="1" />
-      <path className="la-margin-bottom__edge" d="M3 21h18" />
+      <path d="M3 21h18" />
+      <rect className="la-margin-bottom__fx-bottom" x="2" y="20" width="20" height="2" rx="1" fill="currentColor" stroke="none" />
     </svg>
   )
 }

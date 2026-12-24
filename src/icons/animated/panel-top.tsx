@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PanelTopIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,29 +6,59 @@ export interface PanelTopIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// A drawer: the panel is pulled out wide, slammed shut into the top wall so the frame jolts, stays shut a beat and
-// glides open again. The edge skips the last 3u before the wall, where the two lines would double.
+// Look it up: ink runs along the top panel and it is a search bar with a white lens; something is typed, enter, and what comes up on the page is,
+// of course, a cat; it looks at you, blinks twice, and is gone again as the ink runs back.
+// Lens and text are cut out of the solid panel with a mask, the cat's eyes out of the cat.
 const css = `
-.la-panel-top:hover .la-panel-top__body, .la-panel-top.la-on .la-panel-top__body { animation: la-panel-top-jolt 1.05s both; }
-.la-panel-top:hover .la-panel-top__edge, .la-panel-top.la-on .la-panel-top__edge { animation: la-panel-top-edge 1.05s both; }
-@keyframes la-panel-top-jolt {
-  0%, 43% { transform: none; animation-timing-function: steps(1, end); }
-  43.1% { transform: translateY(-2px); animation-timing-function: steps(1, end); }
-  47% { transform: translateY(-1px); animation-timing-function: steps(1, end); }
-  51%, 100% { transform: none; }
+.la-panel-top .la-panel-top__fx-side, .la-panel-top .la-panel-top__fx-type { opacity: 0; }
+.la-panel-top .la-panel-top__fx-cat { opacity: 0; transform-box: view-box; transform-origin: 12px 19px; }
+.la-panel-top .la-panel-top__eyes { transform-box: view-box; transform-origin: 12px 15px; }
+.la-panel-top:hover .la-panel-top__fx-side, .la-panel-top.la-on .la-panel-top__fx-side { animation: la-panel-top-side 1.4s both; }
+.la-panel-top:hover .la-panel-top__fx-type, .la-panel-top.la-on .la-panel-top__fx-type { animation: la-panel-top-type 1.4s both; }
+.la-panel-top:hover .la-panel-top__knock, .la-panel-top.la-on .la-panel-top__knock { animation: la-panel-top-knock 1.4s both; }
+.la-panel-top:hover .la-panel-top__fx-cat, .la-panel-top.la-on .la-panel-top__fx-cat { animation: la-panel-top-cat 1.4s both; }
+.la-panel-top:hover .la-panel-top__eyes, .la-panel-top.la-on .la-panel-top__eyes { animation: la-panel-top-eyes 1.4s both; }
+@keyframes la-panel-top-side {
+  0% { opacity: 0; d: path('M3 3 3 9 3.2 9 3.2 3z'); animation-timing-function: steps(1, end); }
+  2.14% { opacity: 1; d: path('M3 3 3 9 3.2 9 3.2 3z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.57%, 85.71% { opacity: 1; d: path('M3 3 3 9 21 9 21 3z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  95% { opacity: 1; d: path('M3 3 3 9 3.2 9 3.2 3z'); animation-timing-function: steps(1, end); }
+  95.07%, 100% { opacity: 0; d: path('M3 3 3 9 3.2 9 3.2 3z'); }
 }
-@keyframes la-panel-top-edge {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  24%, 29% { transform: translateY(5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43% { transform: translateY(-2.8px); opacity: 1; animation-timing-function: steps(1, end); }
-  43.1% { transform: translateY(-2.8px); opacity: 0; animation-timing-function: steps(1, end); }
-  60% { transform: translateY(-2.6px); opacity: 1; animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
-  88%, 100% { transform: none; opacity: 1; }
+@keyframes la-panel-top-type {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  16.43% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: steps(5, end); }
+  35.71%, 95.07% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.14%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-panel-top .la-panel-top__body, .la-panel-top .la-panel-top__edge { animation: none !important; } }
+@keyframes la-panel-top-knock {
+  0%, 39.93% { transform: none; animation-timing-function: steps(1, end); }
+  40% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50.71%, 100% { transform: none; }
+}
+@keyframes la-panel-top-cat {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  40% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 80.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  86.43% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  86.5%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-panel-top-eyes {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  57.14% { transform: scaleY(.12); animation-timing-function: steps(1, end); }
+  62.86% { transform: none; animation-timing-function: steps(1, end); }
+  70% { transform: scaleY(.12); animation-timing-function: steps(1, end); }
+  75.71%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-panel-top .la-panel-top__fx-side, .la-panel-top .la-panel-top__fx-type, .la-panel-top .la-panel-top__knock, .la-panel-top .la-panel-top__fx-cat, .la-panel-top .la-panel-top__eyes { animation: none !important; } }
 `
 
 export function PanelTopIcon({ size = 24, animate, className, ...props }: PanelTopIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const frameId = `la-panel-top-frame-${uid}`
+  const searchId = `la-panel-top-search-${uid}`
+  const faceId = `la-panel-top-face-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -44,9 +74,39 @@ export function PanelTopIcon({ size = 24, animate, className, ...props }: PanelT
       {...props}
     >
       <style>{css}</style>
-      <g className="la-panel-top__body">
+      <defs>
+        <clipPath id={frameId}>
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </clipPath>
+        <mask id={searchId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <g stroke="black" strokeWidth={1.3}>
+            <circle cx="6.5" cy="5.7" r="1.3" />
+            <path d="m7.6 6.8.9.9" />
+            <path className="la-panel-top__fx-type" pathLength={1} d="M11 6h6.8" />
+          </g>
+        </mask>
+        <mask id={faceId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <g className="la-panel-top__fx-cat" fill="black" stroke="none">
+            <g className="la-panel-top__eyes">
+              <circle cx="10" cy="14.9" r="1.05" />
+              <circle cx="14" cy="14.9" r="1.05" />
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <g className="la-panel-top__knock">
+        <g clipPath={`url(#${frameId})`}>
+          <g mask={`url(#${searchId})`}>
+            <path className="la-panel-top__fx-side" fill="currentColor" stroke="none" d="M3 3 3 9 21 9 21 3z" />
+          </g>
+        </g>
+        <g mask={`url(#${faceId})`}>
+          <path className="la-panel-top__fx-cat" fill="currentColor" stroke="none" d="M7.5 11.4a.6.6 0 0 1 1-.5l2.3 1.7a7 7 0 0 1 2.4 0l2.3-1.7a.6.6 0 0 1 1 .5l.2 3.8c0 2.3-2.1 3.9-4.7 3.9s-4.7-1.6-4.7-3.9z" />
+        </g>
         <rect width="18" height="18" x="3" y="3" rx="2" />
-        <path className="la-panel-top__edge" d="M3 9h18" />
+        <path d="M3 9h18" />
       </g>
     </svg>
   )

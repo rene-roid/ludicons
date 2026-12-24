@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface MailIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,46 +6,79 @@ export interface MailIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Opened and sealed again: the flap swings up on its hinge and the envelope stands wide open for a beat, then
-// the flap is slapped shut and the envelope drops with the blow.
+// A love letter: the flap swings open and a big solid heart rises out of the envelope, beats twice and sinks back
+// in, then the flap is slapped shut on it.
 const css = `
-.la-mail__fx-lower, .la-mail__fx-raised { transform-box: view-box; transform-origin: 12px 7px; }
-.la-mail__fx-lower, .la-mail__fx-raised, .la-mail__fx-mouth { opacity: 0; }
-.la-mail:hover .la-mail__envelope, .la-mail.la-on .la-mail__envelope { animation: la-mail-jolt .9s both; }
-.la-mail:hover .la-mail__fx-lower, .la-mail.la-on .la-mail__fx-lower { animation: la-mail-flap .9s both; }
-.la-mail:hover .la-mail__fx-raised, .la-mail.la-on .la-mail__fx-raised { animation: la-mail-raised .9s both; }
-.la-mail:hover .la-mail__fx-mouth, .la-mail.la-on .la-mail__fx-mouth { animation: la-mail-mouth .9s both; }
-@keyframes la-mail-flap {
-  0%, 3% { opacity: 0; transform: scaleY(.62); animation-timing-function: steps(1, end); }
-  3.1% { opacity: 1; transform: scaleY(.62); animation-timing-function: linear; }
-  14% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  14.1% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  65% { opacity: 1; transform: scaleY(.3); animation-timing-function: linear; }
-  69% { opacity: 1; transform: scaleY(.62); animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; transform: scaleY(.62); }
+.la-mail .la-mail__fx-lower { transform-box: view-box; transform-origin: 12px 7px; }
+.la-mail .la-mail__fx-raised { transform-box: view-box; transform-origin: 12px 7px; }
+.la-mail .la-mail__beat { transform-box: view-box; transform-origin: 12px 7px; }
+.la-mail .la-mail__fx-mouth, .la-mail .la-mail__fx-heart, .la-mail .la-mail__fx-crown, .la-mail .la-mail__fx-lower, .la-mail .la-mail__fx-raised { opacity: 0; }
+.la-mail:hover .la-mail__envelope, .la-mail.la-on .la-mail__envelope { animation: la-mail-envelope 1.2s both; }
+.la-mail:hover .la-mail__fx-lower, .la-mail.la-on .la-mail__fx-lower { animation: la-mail-show-lower 1.2s both; }
+.la-mail:hover .la-mail__fx-raised, .la-mail.la-on .la-mail__fx-raised { animation: la-mail-show-raised 1.2s both; }
+.la-mail:hover .la-mail__fx-mouth, .la-mail.la-on .la-mail__fx-mouth { animation: la-mail-show-mouth 1.2s both; }
+.la-mail:hover .la-mail__rise, .la-mail.la-on .la-mail__rise { animation: la-mail-rise 1.2s both; }
+.la-mail:hover .la-mail__beat, .la-mail.la-on .la-mail__beat { animation: la-mail-beat 1.2s both; }
+.la-mail:hover .la-mail__fx-heart, .la-mail.la-on .la-mail__fx-heart { animation: la-mail-show-heart 1.2s both; }
+.la-mail:hover .la-mail__fx-crown, .la-mail.la-on .la-mail__fx-crown { animation: la-mail-show-crown 1.2s both; }
+@keyframes la-mail-envelope {
+  0% { transform: none; animation-timing-function: linear; }
+  73.333% { transform: none; animation-timing-function: ease-out; }
+  76.667% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  90%, 100% { transform: none; }
 }
-@keyframes la-mail-raised {
+@keyframes la-mail-show-lower {
+  0% { opacity: 0; transform: scaleY(.62); animation-timing-function: steps(1, end); }
+  3.333% { opacity: 1; transform: scaleY(.62); animation-timing-function: linear; }
+  11.667% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
+  70% { opacity: 1; transform: scaleY(.3); animation-timing-function: linear; }
+  73.333% { opacity: 1; transform: scaleY(.62); animation-timing-function: steps(1, end); }
+  74.167%, 100% { opacity: 0; transform: scaleY(.62); }
+}
+@keyframes la-mail-show-raised {
   0% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  14.1% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.1, .5, .3, 1); }
-  28%, 56% { opacity: 1; transform: scaleY(.95); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  64.9% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  65%, 100% { opacity: 0; transform: scaleY(.3); }
+  11.667% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.1, .5, .3, 1); }
+  20.833% { opacity: 1; transform: scaleY(.95); animation-timing-function: linear; }
+  62.5% { opacity: 1; transform: scaleY(.95); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  69.917% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
+  70%, 100% { opacity: 0; transform: scaleY(.3); }
 }
-@keyframes la-mail-mouth {
+@keyframes la-mail-show-mouth {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  14.1% { opacity: 1; animation-timing-function: steps(1, end); }
-  65%, 100% { opacity: 0; }
+  11.667% { opacity: 1; animation-timing-function: steps(1, end); }
+  70%, 100% { opacity: 0; }
 }
-@keyframes la-mail-jolt {
-  0%, 69% { transform: none; animation-timing-function: ease-out; }
-  73% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  89%, 100% { transform: none; }
+@keyframes la-mail-rise {
+  0% { transform: translateY(12px); animation-timing-function: linear; }
+  14.167% { transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.667% { transform: none; animation-timing-function: linear; }
+  57.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68.333% { transform: translateY(12px); animation-timing-function: steps(1, end); }
+  71.667%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-mail .la-mail__envelope, .la-mail .la-mail__fx-lower, .la-mail .la-mail__fx-raised, .la-mail .la-mail__fx-mouth { animation: none !important; } }
+@keyframes la-mail-beat {
+  0% { transform: none; animation-timing-function: linear; }
+  32.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  37.5% { transform: scale(1.18); animation-timing-function: ease-in-out; }
+  43.333% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.333% { transform: scale(1.22); animation-timing-function: ease-in-out; }
+  57.5%, 100% { transform: none; }
+}
+@keyframes la-mail-show-heart {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  14.167% { opacity: 1; animation-timing-function: steps(1, end); }
+  68.333%, 100% { opacity: 0; }
+}
+@keyframes la-mail-show-crown {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  24.167% { opacity: 1; animation-timing-function: steps(1, end); }
+  60.833%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-mail .la-mail__envelope, .la-mail .la-mail__fx-lower, .la-mail .la-mail__fx-raised, .la-mail .la-mail__fx-mouth, .la-mail .la-mail__rise, .la-mail .la-mail__beat, .la-mail .la-mail__fx-heart, .la-mail .la-mail__fx-crown { animation: none !important; } }
 `
 
 export function MailIcon({ size = 24, animate, className, ...props }: MailIconProps) {
-  const id = `la-mail-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -62,18 +95,39 @@ export function MailIcon({ size = 24, animate, className, ...props }: MailIconPr
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-mouth`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <rect x="-6" y="-6" width="36" height="36" fill="#fff" stroke="none" />
-          <rect className="la-mail__fx-mouth" x="-6" y="-6" width="36" height="13" fill="#000" stroke="none" />
+        <mask id={`la-mail-mouth-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-mail__fx-mouth" fill="#000" stroke="none" d="M0 0h24v7H0z" />
+        </mask>
+        <clipPath id={`la-mail-pocket-${uid}`}>
+          <path d="M0 0h24v5.5l-1 1-9.4 6a3 3 0 0 1-3.2 0L1 6.5l-1-1z" />
+        </clipPath>
+        <mask id={`la-mail-halo-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g className="la-mail__rise">
+            <g className="la-mail__beat">
+              <path className="la-mail__fx-heart" fill="#000" stroke="#000" strokeWidth="2.6" d="M12 11.3 7.4 6.7a2.95 2.95 0 0 1 4.2-4.2l.4.4.4-.4a2.95 2.95 0 0 1 4.2 4.2z" />
+            </g>
+          </g>
+          <path className="la-mail__fx-crown" fill="#000" stroke="none" d="M9 0h6v4H9z" />
         </mask>
       </defs>
       <g className="la-mail__envelope">
-        <g mask={`url(#${id}-mouth)`}>
+        <g mask={`url(#la-mail-mouth-${uid})`}>
           <rect x="2" y="4" width="20" height="16" rx="2" />
         </g>
         <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
         <path className="la-mail__fx-lower" d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-        <path className="la-mail__fx-raised" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
+        <g mask={`url(#la-mail-halo-${uid})`}>
+          <path className="la-mail__fx-raised" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
+        </g>
+        <g clipPath={`url(#la-mail-pocket-${uid})`}>
+          <g className="la-mail__rise">
+            <g className="la-mail__beat">
+              <path className="la-mail__fx-heart" fill="currentColor" stroke="none" d="M12 11.3 7.4 6.7a2.95 2.95 0 0 1 4.2-4.2l.4.4.4-.4a2.95 2.95 0 0 1 4.2 4.2z" />
+            </g>
+          </g>
+        </g>
       </g>
     </svg>
   )

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PanelRightCloseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,58 +6,70 @@ export interface PanelRightCloseIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Collapse button: the chevron winds back and shoves the panel shut right into the wall, the frame jolts, and the
-// button flips over to "open", glides the panel back out and flips back.
+// Shut it: ink runs into the panel and its lines light up in white, wide open and in the way; the chevron draws back, throws itself at it and
+// slams it shut into the right wall, lines and all, so hard that the whole window jumps; then it is let out again to where it was.
+// Ink and divider move on the same keys; the lines are cut out of the ink with a mask.
 const css = `
-.la-panel-right-close__fx-arm-a, .la-panel-right-close__fx-arm-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-panel-right-close:hover .la-panel-right-close__body, .la-panel-right-close.la-on .la-panel-right-close__body { animation: la-panel-right-close-jolt 1.2s both; }
-.la-panel-right-close:hover .la-panel-right-close__edge, .la-panel-right-close.la-on .la-panel-right-close__edge { animation: la-panel-right-close-edge 1.2s both; }
-.la-panel-right-close:hover .la-panel-right-close__push, .la-panel-right-close.la-on .la-panel-right-close__push { animation: la-panel-right-close-push 1.2s both; }
-.la-panel-right-close:hover .la-panel-right-close__chevron, .la-panel-right-close.la-on .la-panel-right-close__chevron { animation: la-panel-right-close-swap 1.2s both; }
-.la-panel-right-close:hover .la-panel-right-close__fx-arm-a, .la-panel-right-close.la-on .la-panel-right-close__fx-arm-a { animation: la-panel-right-close-flip-a 1.2s both, la-panel-right-close-show 1.2s both; }
-.la-panel-right-close:hover .la-panel-right-close__fx-arm-b, .la-panel-right-close.la-on .la-panel-right-close__fx-arm-b { animation: la-panel-right-close-flip-b 1.2s both, la-panel-right-close-show 1.2s both; }
-@keyframes la-panel-right-close-jolt {
-  0%, 27% { transform: none; animation-timing-function: steps(1, end); }
-  27.1% { transform: translateX(2px); animation-timing-function: steps(1, end); }
-  31% { transform: translateX(1px); animation-timing-function: steps(1, end); }
-  35%, 100% { transform: none; }
+.la-panel-right-close .la-panel-right-close__fx-ink, .la-panel-right-close .la-panel-right-close__fx-line-0, .la-panel-right-close .la-panel-right-close__fx-line-1, .la-panel-right-close .la-panel-right-close__fx-line-2 { opacity: 0; }
+.la-panel-right-close:hover .la-panel-right-close__knock, .la-panel-right-close.la-on .la-panel-right-close__knock { animation: la-panel-right-close-knock 1.25s both; }
+.la-panel-right-close:hover .la-panel-right-close__divider, .la-panel-right-close.la-on .la-panel-right-close__divider { animation: la-panel-right-close-divider 1.25s both; }
+.la-panel-right-close:hover .la-panel-right-close__chevron, .la-panel-right-close.la-on .la-panel-right-close__chevron { animation: la-panel-right-close-chevron 1.25s both; }
+.la-panel-right-close:hover .la-panel-right-close__fx-ink, .la-panel-right-close.la-on .la-panel-right-close__fx-ink { animation: la-panel-right-close-ink 1.25s both; }
+.la-panel-right-close:hover .la-panel-right-close__fx-line-0, .la-panel-right-close.la-on .la-panel-right-close__fx-line-0 { animation: la-panel-right-close-line-0 1.25s both; }
+.la-panel-right-close:hover .la-panel-right-close__fx-line-1, .la-panel-right-close.la-on .la-panel-right-close__fx-line-1 { animation: la-panel-right-close-line-1 1.25s both; }
+.la-panel-right-close:hover .la-panel-right-close__fx-line-2, .la-panel-right-close.la-on .la-panel-right-close__fx-line-2 { animation: la-panel-right-close-line-2 1.25s both; }
+@keyframes la-panel-right-close-knock {
+  0%, 53.52% { transform: none; animation-timing-function: steps(1, end); }
+  53.6% { transform: translateX(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.6%, 100% { transform: none; }
 }
-@keyframes la-panel-right-close-edge {
-  0% { transform: none; animation-timing-function: ease-out; }
-  13% { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27% { transform: translateX(2.8px); opacity: 1; animation-timing-function: steps(1, end); }
-  27.1% { transform: translateX(2.8px); opacity: 0; animation-timing-function: steps(1, end); }
-  52% { transform: translateX(2.8px); opacity: 1; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  76%, 100% { transform: none; opacity: 1; }
+@keyframes la-panel-right-close-divider {
+  0%, 4.8% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.4%, 43.2% { transform: translateX(-3.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.6%, 70.4% { transform: translateX(6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  90.4%, 100% { transform: none; }
 }
-@keyframes la-panel-right-close-push {
-  0% { transform: none; animation-timing-function: ease-out; }
-  13% { transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27%, 51% { transform: translateX(5px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  76%, 100% { transform: none; }
+@keyframes la-panel-right-close-chevron {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.4%, 34.4% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  41.6%, 43.2% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.6%, 70.4% { transform: translateX(6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  90.4%, 100% { transform: none; }
 }
-@keyframes la-panel-right-close-flip-a {
-  0%, 38% { transform: none; animation-timing-function: ease-in-out; }
-  48%, 76% { transform: rotate(90deg); animation-timing-function: ease-in-out; }
-  87%, 100% { transform: none; }
+@keyframes la-panel-right-close-ink {
+  0% { opacity: 0; d: path('M21 3 15 3 15 3.2 21 3.2z'); animation-timing-function: steps(1, end); }
+  0.08% { opacity: 1; d: path('M21 3 15 3 15 3.2 21 3.2z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  4.8% { opacity: 1; d: path('M21 3 15 3 15 12 21 12z'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.4%, 43.2% { opacity: 1; d: path('M21 3 11.8 3 11.8 21 21 21z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  53.6% { opacity: 1; d: path('M21 3 21 3 21 21 21 21z'); }
+  53.68%, 100% { opacity: 0; d: path('M21 3 15 3 15 3.2 21 3.2z'); }
 }
-@keyframes la-panel-right-close-flip-b {
-  0%, 38% { transform: none; animation-timing-function: ease-in-out; }
-  48%, 76% { transform: rotate(-90deg); animation-timing-function: ease-in-out; }
-  87%, 100% { transform: none; }
+@keyframes la-panel-right-close-line-0 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  13.6% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.2%, 54.4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  54.48%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-panel-right-close-swap {
-  0%, 99.9% { opacity: 0; }
-  100% { opacity: 1; }
+@keyframes la-panel-right-close-line-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  19.2% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28.8%, 54.4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  54.48%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-panel-right-close-show {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes la-panel-right-close-line-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  24.8% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34.4%, 54.4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  54.48%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-panel-right-close .la-panel-right-close__body, .la-panel-right-close .la-panel-right-close__edge, .la-panel-right-close .la-panel-right-close__push, .la-panel-right-close .la-panel-right-close__chevron, .la-panel-right-close .la-panel-right-close__fx-arm-a, .la-panel-right-close .la-panel-right-close__fx-arm-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-panel-right-close .la-panel-right-close__knock, .la-panel-right-close .la-panel-right-close__divider, .la-panel-right-close .la-panel-right-close__chevron, .la-panel-right-close .la-panel-right-close__fx-ink, .la-panel-right-close .la-panel-right-close__fx-line-0, .la-panel-right-close .la-panel-right-close__fx-line-1, .la-panel-right-close .la-panel-right-close__fx-line-2 { animation: none !important; } }
 `
 
 export function PanelRightCloseIcon({ size = 24, animate, className, ...props }: PanelRightCloseIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const frameId = `la-panel-right-close-frame-${uid}`
+  const linesId = `la-panel-right-close-lines-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -73,15 +85,28 @@ export function PanelRightCloseIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <g className="la-panel-right-close__body">
-        <rect width="18" height="18" x="3" y="3" rx="2" />
-        <path className="la-panel-right-close__edge" d="M15 3v18" />
-        <g className="la-panel-right-close__push">
-          <path className="la-panel-right-close__chevron" d="m8 9 3 3-3 3" />
-          {/* the chevron's two arms, turned about their middles to flip it */}
-          <path className="la-panel-right-close__fx-arm-a" d="M11 12 8 9" />
-          <path className="la-panel-right-close__fx-arm-b" d="M11 12 8 15" />
+      <defs>
+        <clipPath id={frameId}>
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </clipPath>
+        <mask id={linesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <g stroke="black" strokeWidth={1.8}>
+            <path className="la-panel-right-close__fx-line-0" pathLength={1} d="M18.1 7H14.2" />
+            <path className="la-panel-right-close__fx-line-1" pathLength={1} d="M18.1 11H14.2" />
+            <path className="la-panel-right-close__fx-line-2" pathLength={1} d="M18.1 15H15.4" />
+          </g>
+        </mask>
+      </defs>
+      <g className="la-panel-right-close__knock">
+        <g clipPath={`url(#${frameId})`}>
+          <g mask={`url(#${linesId})`}>
+            <path className="la-panel-right-close__fx-ink" fill="currentColor" stroke="none" d="M21 3 15 3 15 21 21 21z" />
+          </g>
+          <path className="la-panel-right-close__divider" d="M15 3v18" />
         </g>
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path className="la-panel-right-close__chevron" d="m8 9 3 3-3 3" />
       </g>
     </svg>
   )

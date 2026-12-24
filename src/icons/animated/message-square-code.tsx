@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface MessageSquareCodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,87 +6,91 @@ export interface MessageSquareCodeIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Code review: the brackets part and there is a bug in the code, scuttling up between them; they clap shut on it so hard that
-// sparks fly, one solid diamond, and open again on clean code.
+// There is a bug in the code: the brackets shoot apart, out of the way, and there it is, a fat beetle scuttling up the middle of the
+// bubble; then the brackets slam shut on it, so hard that sparks fly, one solid diamond, and open again on clean code.
+// A clip on the bubble's own outline hides the brackets while they are outside.
 // The bubble pops up out of the tip of its tail, as if it had just come in (shared by message-*).
 const css = `
 .la-message-square-code .la-message-square-code__bubble { transform-box: view-box; transform-origin: 2.4px 21.6px; }
 .la-message-square-code .la-message-square-code__fx-bug { opacity: 0; transform-box: view-box; transform-origin: 12px 11px; }
-.la-message-square-code .la-message-square-code__fx-bug-b, .la-message-square-code .la-message-square-code__fx-solid, .la-message-square-code .la-message-square-code__fx-sparks { opacity: 0; }
-.la-message-square-code:hover .la-message-square-code__bubble, .la-message-square-code.la-on .la-message-square-code__bubble { animation: la-message-square-code-bubble 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__jolt, .la-message-square-code.la-on .la-message-square-code__jolt { animation: la-message-square-code-jolt 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__left, .la-message-square-code.la-on .la-message-square-code__left { animation: la-message-square-code-left 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__right, .la-message-square-code.la-on .la-message-square-code__right { animation: la-message-square-code-right 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__fx-bug, .la-message-square-code.la-on .la-message-square-code__fx-bug { animation: la-message-square-code-bug 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__fx-bug-a, .la-message-square-code.la-on .la-message-square-code__fx-bug-a { animation: la-message-square-code-bug-a 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__fx-bug-b, .la-message-square-code.la-on .la-message-square-code__fx-bug-b { animation: la-message-square-code-bug-b 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__fx-solid, .la-message-square-code.la-on .la-message-square-code__fx-solid { animation: la-message-square-code-solid 1.2s both; }
-.la-message-square-code:hover .la-message-square-code__fx-sparks, .la-message-square-code.la-on .la-message-square-code__fx-sparks { animation: la-message-square-code-sparks 1.2s both; }
+.la-message-square-code .la-message-square-code__fx-bug-legs-b, .la-message-square-code .la-message-square-code__fx-solid, .la-message-square-code .la-message-square-code__fx-sparks { opacity: 0; }
+.la-message-square-code:hover .la-message-square-code__bubble, .la-message-square-code.la-on .la-message-square-code__bubble { animation: la-message-square-code-bubble 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__jolt, .la-message-square-code.la-on .la-message-square-code__jolt { animation: la-message-square-code-jolt 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__left, .la-message-square-code.la-on .la-message-square-code__left { animation: la-message-square-code-left 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__right, .la-message-square-code.la-on .la-message-square-code__right { animation: la-message-square-code-right 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__fx-bug, .la-message-square-code.la-on .la-message-square-code__fx-bug { animation: la-message-square-code-bug 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__fx-bug-legs-a, .la-message-square-code.la-on .la-message-square-code__fx-bug-legs-a { animation: la-message-square-code-bug-legs-a 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__fx-bug-legs-b, .la-message-square-code.la-on .la-message-square-code__fx-bug-legs-b { animation: la-message-square-code-bug-legs-b 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__fx-solid, .la-message-square-code.la-on .la-message-square-code__fx-solid { animation: la-message-square-code-solid 1.25s both; }
+.la-message-square-code:hover .la-message-square-code__fx-sparks, .la-message-square-code.la-on .la-message-square-code__fx-sparks { animation: la-message-square-code-sparks 1.25s both; }
 @keyframes la-message-square-code-bubble {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 100% { transform: none; }
+  7.2% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.2%, 100% { transform: none; }
 }
 @keyframes la-message-square-code-jolt {
-  0%, 56.58% { transform: none; animation-timing-function: steps(1, end); }
-  56.67% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.17%, 100% { transform: none; }
+  0%, 55.92% { transform: none; animation-timing-function: steps(1, end); }
+  56% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-message-square-code-left {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: translateX(0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 50.83% { transform: translateX(-2.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56.67%, 70% { transform: translateX(2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  84.17%, 100% { transform: none; }
+  7.2% { transform: translateX(0.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  18.4%, 48% { transform: translateX(-9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  56%, 70.4% { transform: translateX(2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.8%, 100% { transform: none; }
 }
 @keyframes la-message-square-code-right {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: translateX(-0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 50.83% { transform: translateX(2.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56.67%, 70% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  84.17%, 100% { transform: none; }
+  7.2% { transform: translateX(-0.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  18.4%, 48% { transform: translateX(9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  56%, 70.4% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.8%, 100% { transform: none; }
 }
 @keyframes la-message-square-code-bug {
-  0% { opacity: 0; transform: translateY(4px) scale(.4); animation-timing-function: steps(1, end); }
-  16.67% { opacity: 1; transform: translateY(3px) scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { opacity: 1; transform: translateY(1.8px) scale(.88); animation-timing-function: steps(4, end); }
-  50%, 56.58% { opacity: 1; transform: translateY(-.8px) scale(.88); animation-timing-function: steps(1, end); }
-  56.67%, 100% { opacity: 0; transform: translateY(-.8px) scale(.88); }
+  0% { opacity: 0; transform: translateY(5px) scale(0.3); animation-timing-function: steps(1, end); }
+  18% { opacity: 1; transform: translateY(5px) scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27.2% { opacity: 1; transform: translateY(0.8px) scale(0.94); animation-timing-function: steps(5, end); }
+  51.2%, 55.92% { opacity: 1; transform: translateY(-0.8px) scale(0.94); animation-timing-function: steps(1, end); }
+  56%, 100% { opacity: 0; transform: translateY(-0.8px) scale(0.94); }
 }
-@keyframes la-message-square-code-bug-a {
+@keyframes la-message-square-code-bug-legs-a {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  25% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.25% { opacity: 1; animation-timing-function: steps(1, end); }
-  37.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.75% { opacity: 1; animation-timing-function: steps(1, end); }
-  50% { opacity: 0; animation-timing-function: steps(1, end); }
-  56.67%, 100% { opacity: 1; }
+  24% { opacity: 0; animation-timing-function: steps(1, end); }
+  30% { opacity: 1; animation-timing-function: steps(1, end); }
+  36% { opacity: 0; animation-timing-function: steps(1, end); }
+  42% { opacity: 1; animation-timing-function: steps(1, end); }
+  48% { opacity: 0; animation-timing-function: steps(1, end); }
+  54%, 100% { opacity: 1; }
 }
-@keyframes la-message-square-code-bug-b {
+@keyframes la-message-square-code-bug-legs-b {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  25% { opacity: 1; animation-timing-function: steps(1, end); }
-  31.25% { opacity: 0; animation-timing-function: steps(1, end); }
-  37.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.75% { opacity: 0; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; animation-timing-function: steps(1, end); }
-  56.67%, 100% { opacity: 0; }
+  24% { opacity: 1; animation-timing-function: steps(1, end); }
+  30% { opacity: 0; animation-timing-function: steps(1, end); }
+  36% { opacity: 1; animation-timing-function: steps(1, end); }
+  42% { opacity: 0; animation-timing-function: steps(1, end); }
+  48% { opacity: 1; animation-timing-function: steps(1, end); }
+  54%, 100% { opacity: 0; }
 }
 @keyframes la-message-square-code-solid {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  56.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; }
+  56% { opacity: 1; animation-timing-function: steps(1, end); }
+  70.4%, 100% { opacity: 0; }
 }
 @keyframes la-message-square-code-sparks {
   0% { opacity: 0; stroke-dasharray: 0.6 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  56.67% { opacity: 1; stroke-dasharray: 0.6 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65.83% { opacity: 1; stroke-dasharray: 0.6 3; stroke-dashoffset: -0.4; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  73.33% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: -.8; animation-timing-function: steps(1, end); }
-  73.42%, 100% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: -.8; }
+  56% { opacity: 1; stroke-dasharray: 0.6 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64.8% { opacity: 1; stroke-dasharray: 0.6 3; stroke-dashoffset: -0.4; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: -.8; animation-timing-function: steps(1, end); }
+  72.08%, 100% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: -.8; }
 }
-@media (prefers-reduced-motion: reduce) { .la-message-square-code .la-message-square-code__bubble, .la-message-square-code .la-message-square-code__jolt, .la-message-square-code .la-message-square-code__left, .la-message-square-code .la-message-square-code__right, .la-message-square-code .la-message-square-code__fx-bug, .la-message-square-code .la-message-square-code__fx-bug-a, .la-message-square-code .la-message-square-code__fx-bug-b, .la-message-square-code .la-message-square-code__fx-solid, .la-message-square-code .la-message-square-code__fx-sparks { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-message-square-code .la-message-square-code__bubble, .la-message-square-code .la-message-square-code__jolt, .la-message-square-code .la-message-square-code__left, .la-message-square-code .la-message-square-code__right, .la-message-square-code .la-message-square-code__fx-bug, .la-message-square-code .la-message-square-code__fx-bug-legs-a, .la-message-square-code .la-message-square-code__fx-bug-legs-b, .la-message-square-code .la-message-square-code__fx-solid, .la-message-square-code .la-message-square-code__fx-sparks { animation: none !important; } }
 `
 
 export function MessageSquareCodeIcon({ size = 24, animate, className, ...props }: MessageSquareCodeIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const insideId = `la-message-square-code-inside-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -102,26 +106,35 @@ export function MessageSquareCodeIcon({ size = 24, animate, className, ...props 
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={insideId}>
+          <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+        </clipPath>
+      </defs>
       <g className="la-message-square-code__jolt">
         <g className="la-message-square-code__bubble">
+          <g clipPath={`url(#${insideId})`}>
+            <path className="la-message-square-code__left" d="m10 8-3 3 3 3" />
+            <path className="la-message-square-code__right" d="m14 14 3-3-3-3" />
+          </g>
           <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
-          <path className="la-message-square-code__left" d="m10 8-3 3 3 3" />
-          <path className="la-message-square-code__right" d="m14 14 3-3-3-3" />
         </g>
-        <g className="la-message-square-code__fx-bug" strokeWidth={1.2}>
-          <path className="la-message-square-code__fx-bug-body" fill="currentColor" stroke="none" d="M12 8.6a2.3 2.3 0 0 1 2.3 2.3v1.8a2.3 2.3 0 0 1-4.6 0v-1.8A2.3 2.3 0 0 1 12 8.6zM10.5 7.8a1.5 1.7 0 0 1 3 0z" />
-          <path className="la-message-square-code__fx-bug-a" d="M10 9.8 8.9 7.9M10 11.5 8 10.9M10 13.4 9.3 15.4M14 9.8l1.5-1.2M14 11.5l2 .7M14 13.4l1.3 1.3" />
-          <path className="la-message-square-code__fx-bug-b" d="M10 9.8 8.5 8.6M10 11.5l-2 .7M10 13.4l-1.3 1.3M14 9.8l1.1-1.9M14 11.5l2-.6M14 13.4l.7 2" />
+        <g className="la-message-square-code__fx-bug">
+          <g transform="translate(12 11)" strokeWidth={1.5}>
+            <path className="la-message-square-code__fx-bug-shell" fill="currentColor" stroke="none" d="M-2.4-3.9a2.4 2.2 0 0 1 4.8 0zM-.5-2.9H-3a3.1 4.3 0 0 0 2.5 7.1zM.5-2.9H3a3.1 4.3 0 0 1-2.5 7.1z" />
+            <path className="la-message-square-code__fx-bug-legs-a" d="M-2.8-1.6-5-3.4M-3.2 1h-2.6M-2.6 3.2-4.6 5M2.8-1.6 5-2.4M3.2 1l2.6 1M2.6 3.2 4 5.4" />
+            <path className="la-message-square-code__fx-bug-legs-b" d="M-2.8-1.6-5-2.4M-3.2 1l-2.6 1M-2.6 3.2-4 5.4M2.8-1.6 5-3.4M3.2 1h2.6M2.6 3.2 4.6 5" />
+          </g>
         </g>
         <path className="la-message-square-code__fx-solid" fill="currentColor" d="m12 8-3 3 3 3 3-3z" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M12 6 12 4" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M15.54 7.46 17.3 5.7" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M17 11 20.3 11" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M15.54 14.54 17.3 16.3" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M12 16 12 17.8" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M8.46 14.54 6.7 16.3" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M7 11 3.7 11" />
-        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M8.46 7.46 6.7 5.7" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M12 5.8 12 3.8" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M15.68 7.32 17.44 5.56" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M17.2 11 20.4 11" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M15.68 14.68 17.44 16.44" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M12 16.2 12 18" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M8.32 14.68 6.56 16.44" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M6.8 11 3.6 11" />
+        <path className="la-message-square-code__fx-sparks" pathLength={1} d="M8.32 7.32 6.56 5.56" />
       </g>
     </svg>
   )

@@ -6,53 +6,57 @@ export interface MarginIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The four margins push in turn, top, right, bottom, left like the CSS shorthand, and pass the box round the middle before it settles in the centre.
+// Keep your distance: the box swells until it fills the whole page; then the margins inflate out of all four edges
+// like airbags, solid black, and squeeze it down to a little square, and let go, leaving just the right amount of
+// white space.
 const css = `
-.la-margin:hover .la-margin__top, .la-margin.la-on .la-margin__top { animation: la-margin-top 1.2s linear both; }
-.la-margin:hover .la-margin__right, .la-margin.la-on .la-margin__right { animation: la-margin-right 1.2s linear both; }
-.la-margin:hover .la-margin__bottom, .la-margin.la-on .la-margin__bottom { animation: la-margin-bottom 1.2s linear both; }
-.la-margin:hover .la-margin__left, .la-margin.la-on .la-margin__left { animation: la-margin-left 1.2s linear both; }
-.la-margin:hover .la-margin__box, .la-margin.la-on .la-margin__box { animation: la-margin-box 1.2s linear both; }
-@keyframes la-margin-top {
-  0%, 2% { transform: none; animation-timing-function: cubic-bezier(.4,0,.6,1); }
-  16% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  34%, 40% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  52% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  66%, 100% { transform: none; }
-}
-@keyframes la-margin-right {
-  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.4,0,.6,1); }
-  34% { transform: translateX(-2.5px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  52%, 58% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  70% { transform: translateX(1px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  84%, 100% { transform: none; }
-}
-@keyframes la-margin-bottom {
-  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  22% { transform: translateY(1px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  36%, 38% { transform: none; animation-timing-function: cubic-bezier(.4,0,.6,1); }
-  52% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  70%, 100% { transform: none; }
-}
-@keyframes la-margin-left {
-  0%, 26% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  38% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  52%, 54% { transform: none; animation-timing-function: cubic-bezier(.4,0,.6,1); }
-  68% { transform: translateX(2.5px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  86%, 100% { transform: none; }
-}
+.la-margin .la-margin__fx-top, .la-margin .la-margin__fx-right, .la-margin .la-margin__fx-bottom, .la-margin .la-margin__fx-left { opacity: 0; }
+.la-margin:hover .la-margin__box, .la-margin.la-on .la-margin__box { animation: la-margin-box 1.15s both; }
+.la-margin:hover .la-margin__fx-top, .la-margin.la-on .la-margin__fx-top { animation: la-margin-show-top 1.15s both; }
+.la-margin:hover .la-margin__fx-right, .la-margin.la-on .la-margin__fx-right { animation: la-margin-show-right 1.15s both; }
+.la-margin:hover .la-margin__fx-bottom, .la-margin.la-on .la-margin__fx-bottom { animation: la-margin-show-bottom 1.15s both; }
+.la-margin:hover .la-margin__fx-left, .la-margin.la-on .la-margin__fx-left { animation: la-margin-show-left 1.15s both; }
 @keyframes la-margin-box {
-  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  22% { transform: translate(0px, 3px); }
-  30% { transform: translate(-2.1px, 2.1px); }
-  38% { transform: translate(-3px, 0px); }
-  46% { transform: translate(-2.1px, -2.1px); }
-  54% { transform: translate(0px, -3px); }
-  62% { transform: translate(2.1px, -2.1px); }
-  70% { transform: translate(3px, 0px); animation-timing-function: cubic-bezier(.3,0,.2,1); }
-  96%, 100% { transform: none; }
+  0% { x: 9px; y: 9px; width: 6px; height: 6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.478% { x: 3px; y: 3px; width: 18px; height: 18px; animation-timing-function: linear; }
+  31.304% { x: 3px; y: 3px; width: 18px; height: 18px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.87% { x: 10px; y: 10px; width: 4px; height: 4px; animation-timing-function: linear; }
+  63.478% { x: 10px; y: 10px; width: 4px; height: 4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.348%, 100% { x: 9px; y: 9px; width: 6px; height: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-margin .la-margin__top, .la-margin .la-margin__right, .la-margin .la-margin__bottom, .la-margin .la-margin__left, .la-margin .la-margin__box { animation: none !important; } }
+@keyframes la-margin-show-top {
+  0% { opacity: 0; y: 2px; height: 2px; animation-timing-function: steps(1, end); }
+  30.435% { opacity: 1; y: 2px; height: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.87% { opacity: 1; y: 2px; height: 4.5px; animation-timing-function: linear; }
+  63.478% { opacity: 1; y: 2px; height: 4.5px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.348% { opacity: 1; y: 2px; height: 2px; animation-timing-function: steps(1, end); }
+  84.435%, 100% { opacity: 0; y: 2px; height: 2px; }
+}
+@keyframes la-margin-show-right {
+  0% { opacity: 0; x: 20px; width: 2px; animation-timing-function: steps(1, end); }
+  30.435% { opacity: 1; x: 20px; width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.87% { opacity: 1; x: 17.5px; width: 4.5px; animation-timing-function: linear; }
+  63.478% { opacity: 1; x: 17.5px; width: 4.5px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.348% { opacity: 1; x: 20px; width: 2px; animation-timing-function: steps(1, end); }
+  84.435%, 100% { opacity: 0; x: 20px; width: 2px; }
+}
+@keyframes la-margin-show-bottom {
+  0% { opacity: 0; y: 20px; height: 2px; animation-timing-function: steps(1, end); }
+  30.435% { opacity: 1; y: 20px; height: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.87% { opacity: 1; y: 17.5px; height: 4.5px; animation-timing-function: linear; }
+  63.478% { opacity: 1; y: 17.5px; height: 4.5px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.348% { opacity: 1; y: 20px; height: 2px; animation-timing-function: steps(1, end); }
+  84.435%, 100% { opacity: 0; y: 20px; height: 2px; }
+}
+@keyframes la-margin-show-left {
+  0% { opacity: 0; x: 2px; width: 2px; animation-timing-function: steps(1, end); }
+  30.435% { opacity: 1; x: 2px; width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40.87% { opacity: 1; x: 2px; width: 4.5px; animation-timing-function: linear; }
+  63.478% { opacity: 1; x: 2px; width: 4.5px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.348% { opacity: 1; x: 2px; width: 2px; animation-timing-function: steps(1, end); }
+  84.435%, 100% { opacity: 0; x: 2px; width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-margin .la-margin__box, .la-margin .la-margin__fx-top, .la-margin .la-margin__fx-right, .la-margin .la-margin__fx-bottom, .la-margin .la-margin__fx-left { animation: none !important; } }
 `
 
 export function MarginIcon({ size = 24, animate, className, ...props }: MarginIconProps) {
@@ -72,10 +76,14 @@ export function MarginIcon({ size = 24, animate, className, ...props }: MarginIc
     >
       <style>{css}</style>
       <rect className="la-margin__box" x="9" y="9" width="6" height="6" rx="1" />
-      <path className="la-margin__right" d="M21 6v12" />
-      <path className="la-margin__left" d="M3 6v12" />
-      <path className="la-margin__bottom" d="M6 21h12" />
-      <path className="la-margin__top" d="M6 3h12" />
+      <path d="M6 3h12" />
+      <rect className="la-margin__fx-top" x="5" y="2" width="14" height="2" rx="1" fill="currentColor" stroke="none" />
+      <path d="M21 6v12" />
+      <rect className="la-margin__fx-right" x="20" y="5" width="2" height="14" rx="1" fill="currentColor" stroke="none" />
+      <path d="M6 21h12" />
+      <rect className="la-margin__fx-bottom" x="5" y="20" width="14" height="2" rx="1" fill="currentColor" stroke="none" />
+      <path d="M3 6v12" />
+      <rect className="la-margin__fx-left" x="2" y="5" width="2" height="14" rx="1" fill="currentColor" stroke="none" />
     </svg>
   )
 }

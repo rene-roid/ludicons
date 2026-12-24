@@ -7,7 +7,7 @@
 
 <!-- progress:start -->
 <p align="center">
-  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2006%20%2F%202177-ff3b3b?style=flat-square" alt="2006 of 2177 icons animated"></a>
+  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2177%20%2F%202177-ff3b3b?style=flat-square" alt="2177 of 2177 icons animated"></a>
   <img src="https://img.shields.io/badge/lucide-1.87.0-f56565?style=flat-square" alt="Lucide 1.87.0">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
@@ -55,7 +55,7 @@ package to install, no animation library, no runtime dependencies.
 </p>
 
 <!-- next:start -->
-**2,006** of **2,177** icons animated (92.1%). Up next: `chevrons-down-up-offset`, `chevrons-left-right-ellipsis`, `chevrons-right-left-offset`, `database-x`, `database-zap`.
+**2,177** of **2,177** icons animated (100.0%). Up next: .
 <!-- next:end -->
 
 Icons are animated in the same alphabetical order [lucide.dev](https://lucide.dev/icons/) lists them. Every batch,

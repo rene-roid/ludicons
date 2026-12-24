@@ -6,19 +6,51 @@ export interface MessageCircleIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// A message arrives: the bubble is drawn back down into the tip of its tail, leaning over, then pops up out of it to full
-// size, tipping forward, hangs there a beat and eases upright.
-// Everything scales and turns about the tail's tip, where the voice comes from, so the tail stays planted.
+// Says hi: the message comes in and spells it out, a big H, an i, and an exclamation mark that lands so hard the bubble drops
+// with it; then the word pops away and the bubble is blank again.
+// The bubble pops up out of the tip of its tail, as if it had just come in (shared by message-*).
 const css = `
 .la-message-circle .la-message-circle__bubble { transform-box: view-box; transform-origin: 2.3px 21.7px; }
-.la-message-circle:hover .la-message-circle__bubble, .la-message-circle.la-on .la-message-circle__bubble { animation: la-message-circle-pop 0.9s both; }
-@keyframes la-message-circle-pop {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  26%, 30% { transform: scale(.5) rotate(-8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 56% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+.la-message-circle .la-message-circle__fx-h { opacity: 0; transform-box: view-box; transform-origin: 8.5px 16px; }
+.la-message-circle .la-message-circle__fx-i { opacity: 0; transform-box: view-box; transform-origin: 14.2px 16px; }
+.la-message-circle .la-message-circle__fx-bang { opacity: 0; transform-box: view-box; transform-origin: 17.8px 16px; }
+.la-message-circle:hover .la-message-circle__bubble, .la-message-circle.la-on .la-message-circle__bubble { animation: la-message-circle-bubble 1.2s both; }
+.la-message-circle:hover .la-message-circle__jolt, .la-message-circle.la-on .la-message-circle__jolt { animation: la-message-circle-jolt 1.2s both; }
+.la-message-circle:hover .la-message-circle__fx-h, .la-message-circle.la-on .la-message-circle__fx-h { animation: la-message-circle-h 1.2s both; }
+.la-message-circle:hover .la-message-circle__fx-i, .la-message-circle.la-on .la-message-circle__fx-i { animation: la-message-circle-i 1.2s both; }
+.la-message-circle:hover .la-message-circle__fx-bang, .la-message-circle.la-on .la-message-circle__fx-bang { animation: la-message-circle-bang 1.2s both; }
+@keyframes la-message-circle-bubble {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  7.5% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-message-circle .la-message-circle__bubble { animation: none !important; } }
+@keyframes la-message-circle-jolt {
+  0%, 39.92% { transform: none; animation-timing-function: steps(1, end); }
+  40% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.5%, 100% { transform: none; }
+}
+@keyframes la-message-circle-h {
+  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
+  10.83% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20.83%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  84.17% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
+  84.25%, 100% { opacity: 0; transform: scale(.4); }
+}
+@keyframes la-message-circle-i {
+  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
+  24.17% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34.17%, 78.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  87.5% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
+  87.58%, 100% { opacity: 0; transform: scale(.4); }
+}
+@keyframes la-message-circle-bang {
+  0% { opacity: 0; transform: translateY(-3px) scale(1.25); animation-timing-function: steps(1, end); }
+  35% { opacity: 1; transform: translateY(-3px) scale(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  40%, 81.67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  90.83% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
+  90.92%, 100% { opacity: 0; transform: scale(.4); }
+}
+@media (prefers-reduced-motion: reduce) { .la-message-circle .la-message-circle__bubble, .la-message-circle .la-message-circle__jolt, .la-message-circle .la-message-circle__fx-h, .la-message-circle .la-message-circle__fx-i, .la-message-circle .la-message-circle__fx-bang { animation: none !important; } }
 `
 
 export function MessageCircleIcon({ size = 24, animate, className, ...props }: MessageCircleIconProps) {
@@ -37,8 +69,13 @@ export function MessageCircleIcon({ size = 24, animate, className, ...props }: M
       {...props}
     >
       <style>{css}</style>
-      <g className="la-message-circle__bubble">
-        <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+      <g className="la-message-circle__jolt">
+        <g className="la-message-circle__bubble">
+          <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+          <path className="la-message-circle__fx-h" d="M6.4 8v8M6.4 12h4.2M10.6 8v8" />
+          <path className="la-message-circle__fx-i" d="M14.2 11.8V16M14.2 8h.01" />
+          <path className="la-message-circle__fx-bang" d="M17.8 8v4M17.8 16h.01" />
+        </g>
       </g>
     </svg>
   )

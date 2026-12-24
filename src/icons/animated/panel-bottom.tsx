@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PanelBottomIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,29 +6,70 @@ export interface PanelBottomIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// A drawer: the panel is pulled out wide, slammed shut into the bottom wall so the frame jolts, stays shut a beat
-// and glides open again. The edge skips the last 3u before the wall, where the two lines would double.
+// Hello, world: ink runs through the bottom panel and it is a terminal with a white prompt; a command is typed, enter, and the program starts up in
+// the window above: two eyes, a big smile and a wink; then it is stopped and the ink runs back.
+// Prompt and command are cut out of the solid panel with a mask.
 const css = `
-.la-panel-bottom:hover .la-panel-bottom__body, .la-panel-bottom.la-on .la-panel-bottom__body { animation: la-panel-bottom-jolt 1.05s both; }
-.la-panel-bottom:hover .la-panel-bottom__edge, .la-panel-bottom.la-on .la-panel-bottom__edge { animation: la-panel-bottom-edge 1.05s both; }
-@keyframes la-panel-bottom-jolt {
-  0%, 43% { transform: none; animation-timing-function: steps(1, end); }
-  43.1% { transform: translateY(2px); animation-timing-function: steps(1, end); }
-  47% { transform: translateY(1px); animation-timing-function: steps(1, end); }
-  51%, 100% { transform: none; }
+.la-panel-bottom .la-panel-bottom__fx-side, .la-panel-bottom .la-panel-bottom__fx-type, .la-panel-bottom .la-panel-bottom__fx-eye, .la-panel-bottom .la-panel-bottom__fx-wink, .la-panel-bottom .la-panel-bottom__fx-smile { opacity: 0; }
+.la-panel-bottom .la-panel-bottom__fx-eyes { opacity: 0; transform-box: view-box; transform-origin: 12px 8px; }
+.la-panel-bottom:hover .la-panel-bottom__fx-side, .la-panel-bottom.la-on .la-panel-bottom__fx-side { animation: la-panel-bottom-side 1.4s both; }
+.la-panel-bottom:hover .la-panel-bottom__fx-type, .la-panel-bottom.la-on .la-panel-bottom__fx-type { animation: la-panel-bottom-type 1.4s both; }
+.la-panel-bottom:hover .la-panel-bottom__knock, .la-panel-bottom.la-on .la-panel-bottom__knock { animation: la-panel-bottom-knock 1.4s both; }
+.la-panel-bottom:hover .la-panel-bottom__fx-eyes, .la-panel-bottom.la-on .la-panel-bottom__fx-eyes { animation: la-panel-bottom-eyes 1.4s both; }
+.la-panel-bottom:hover .la-panel-bottom__fx-eye, .la-panel-bottom.la-on .la-panel-bottom__fx-eye { animation: la-panel-bottom-eye 1.4s both; }
+.la-panel-bottom:hover .la-panel-bottom__fx-wink, .la-panel-bottom.la-on .la-panel-bottom__fx-wink { animation: la-panel-bottom-wink 1.4s both; }
+.la-panel-bottom:hover .la-panel-bottom__fx-smile, .la-panel-bottom.la-on .la-panel-bottom__fx-smile { animation: la-panel-bottom-smile 1.4s both; }
+@keyframes la-panel-bottom-side {
+  0% { opacity: 0; d: path('M3 21 3 15 3.2 15 3.2 21z'); animation-timing-function: steps(1, end); }
+  2.14% { opacity: 1; d: path('M3 21 3 15 3.2 15 3.2 21z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.57%, 85.71% { opacity: 1; d: path('M3 21 3 15 21 15 21 21z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  95% { opacity: 1; d: path('M3 21 3 15 3.2 15 3.2 21z'); animation-timing-function: steps(1, end); }
+  95.07%, 100% { opacity: 0; d: path('M3 21 3 15 3.2 15 3.2 21z'); }
 }
-@keyframes la-panel-bottom-edge {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  24%, 29% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43% { transform: translateY(2.8px); opacity: 1; animation-timing-function: steps(1, end); }
-  43.1% { transform: translateY(2.8px); opacity: 0; animation-timing-function: steps(1, end); }
-  60% { transform: translateY(2.6px); opacity: 1; animation-timing-function: cubic-bezier(.3, .5, .4, 1); }
-  88%, 100% { transform: none; opacity: 1; }
+@keyframes la-panel-bottom-type {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  18.57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: steps(5, end); }
+  37.14%, 95.07% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.14%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-panel-bottom .la-panel-bottom__body, .la-panel-bottom .la-panel-bottom__edge { animation: none !important; } }
+@keyframes la-panel-bottom-knock {
+  0%, 41.36% { transform: none; animation-timing-function: steps(1, end); }
+  41.43% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.14%, 100% { transform: none; }
+}
+@keyframes la-panel-bottom-eyes {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  41.43% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 80.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  86.43% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  86.5%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-panel-bottom-eye {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  41.43% { opacity: 1; animation-timing-function: steps(1, end); }
+  62.86% { opacity: 0; animation-timing-function: steps(1, end); }
+  72.14%, 100% { opacity: 1; }
+}
+@keyframes la-panel-bottom-wink {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  62.86% { opacity: 1; animation-timing-function: steps(1, end); }
+  72.14%, 100% { opacity: 0; }
+}
+@keyframes la-panel-bottom-smile {
+  0% { opacity: 0; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: steps(1, end); }
+  45.71% { opacity: 1; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.71%, 79.29% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .025; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  85.71% { opacity: 1; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: steps(1, end); }
+  85.79%, 100% { opacity: 0; stroke-dasharray: .04 3; stroke-dashoffset: -.48; }
+}
+@media (prefers-reduced-motion: reduce) { .la-panel-bottom .la-panel-bottom__fx-side, .la-panel-bottom .la-panel-bottom__fx-type, .la-panel-bottom .la-panel-bottom__knock, .la-panel-bottom .la-panel-bottom__fx-eyes, .la-panel-bottom .la-panel-bottom__fx-eye, .la-panel-bottom .la-panel-bottom__fx-wink, .la-panel-bottom .la-panel-bottom__fx-smile { animation: none !important; } }
 `
 
 export function PanelBottomIcon({ size = 24, animate, className, ...props }: PanelBottomIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const frameId = `la-panel-bottom-frame-${uid}`
+  const promptId = `la-panel-bottom-prompt-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -44,9 +85,32 @@ export function PanelBottomIcon({ size = 24, animate, className, ...props }: Pan
       {...props}
     >
       <style>{css}</style>
-      <g className="la-panel-bottom__body">
+      <defs>
+        <clipPath id={frameId}>
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </clipPath>
+        <mask id={promptId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <g stroke="black" strokeWidth={1.5}>
+            <path d="m6 16.9 1.4 1.2L6 19.3" />
+            <path className="la-panel-bottom__fx-type" pathLength={1} d="M10 19h7" />
+          </g>
+        </mask>
+      </defs>
+      <g className="la-panel-bottom__knock">
+        <g clipPath={`url(#${frameId})`}>
+          <g mask={`url(#${promptId})`}>
+            <path className="la-panel-bottom__fx-side" fill="currentColor" stroke="none" d="M3 21 3 15 21 15 21 21z" />
+          </g>
+        </g>
+        <g className="la-panel-bottom__fx-eyes">
+          <path className="la-panel-bottom__fx-eyes-l" strokeWidth={2.2} d="M9 6.6v.6" />
+          <path className="la-panel-bottom__fx-eye" strokeWidth={2.2} d="M15 6.6v.6" />
+          <path className="la-panel-bottom__fx-wink" d="M13.7 7h2.6" />
+        </g>
+        <path className="la-panel-bottom__fx-smile" pathLength={1} d="M8.4 9.9q3.6 3.2 7.2 0" />
         <rect width="18" height="18" x="3" y="3" rx="2" />
-        <path className="la-panel-bottom__edge" d="M3 15h18" />
+        <path d="M3 15h18" />
       </g>
     </svg>
   )

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface NfcIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,68 +6,66 @@ export interface NfcIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Tap to pay: the waves fold back into the first one, which presses back like a card touching the reader, and
-// the signal bursts out again: each wave shoots from the source to its own place, the farthest first.
+// Tap to pay: the waves fall silent, a phone is held up to the reader, beep, beep, and the waves run out from it, near to far, twice,
+// while a tick lights up on its screen: paid. Then the phone is put away and its first wave is back.
 const css = `
-.la-nfc .la-nfc__w1, .la-nfc .la-nfc__w2, .la-nfc .la-nfc__w3, .la-nfc .la-nfc__w4 { transform-box: view-box; transform-origin: -.8px 12px; }
-.la-nfc:hover .la-nfc__w4, .la-nfc.la-on .la-nfc__w4 { animation: la-nfc-w4 0.95s linear both; }
-.la-nfc:hover .la-nfc__w3, .la-nfc.la-on .la-nfc__w3 { animation: la-nfc-w3 0.95s linear both; }
-.la-nfc:hover .la-nfc__w2, .la-nfc.la-on .la-nfc__w2 { animation: la-nfc-w2 0.95s linear both; }
-.la-nfc:hover .la-nfc__w1, .la-nfc.la-on .la-nfc__w1 { animation: la-nfc-w1 0.95s linear both; }
-@keyframes la-nfc-w4 {
-  0% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  2.71% { opacity: 1; transform: scale(.968); stroke-width: 2.067; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  5.43% { opacity: 1; transform: scale(.936); stroke-width: 2.138; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  8.14% { opacity: 1; transform: scale(.903); stroke-width: 2.214; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  8.15%, 39.52% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  39.53% { opacity: 1; transform: scale(.513); stroke-width: 3.902; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  45.12% { opacity: 1; transform: scale(.702); stroke-width: 2.85; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  50.7% { opacity: 1; transform: scale(.842); stroke-width: 2.377; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  56.28% { opacity: 1; transform: scale(.935); stroke-width: 2.139; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  61.86% { opacity: 1; transform: scale(.986); stroke-width: 2.029; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  67.44%, 100% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+.la-nfc .la-nfc__fx-phone { opacity: 0; transform-box: view-box; transform-origin: 4.9px 12px; }
+.la-nfc .la-nfc__fx-tick { opacity: 0; }
+.la-nfc:hover .la-nfc__a, .la-nfc.la-on .la-nfc__a { animation: la-nfc-a 1.25s both; }
+.la-nfc:hover .la-nfc__b, .la-nfc.la-on .la-nfc__b { animation: la-nfc-b 1.25s both; }
+.la-nfc:hover .la-nfc__c, .la-nfc.la-on .la-nfc__c { animation: la-nfc-c 1.25s both; }
+.la-nfc:hover .la-nfc__d, .la-nfc.la-on .la-nfc__d { animation: la-nfc-d 1.25s both; }
+.la-nfc:hover .la-nfc__fx-phone, .la-nfc.la-on .la-nfc__fx-phone { animation: la-nfc-phone 1.25s both; }
+.la-nfc:hover .la-nfc__fx-tick, .la-nfc.la-on .la-nfc__fx-tick { animation: la-nfc-tick 1.25s both; }
+@keyframes la-nfc-a {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  12.4% { opacity: 0; animation-timing-function: steps(1, end); }
+  90.4%, 100% { opacity: 1; }
 }
-@keyframes la-nfc-w3 {
-  0%, 6.98% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  9.69% { opacity: 1; transform: scale(.96); stroke-width: 2.084; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  12.41% { opacity: 1; transform: scale(.92); stroke-width: 2.174; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  15.12% { opacity: 1; transform: scale(.88); stroke-width: 2.274; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  15.13%, 48.83% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  48.84% { opacity: 1; transform: scale(.642); stroke-width: 3.116; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  53.72% { opacity: 1; transform: scale(.781); stroke-width: 2.561; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  58.6% { opacity: 1; transform: scale(.884); stroke-width: 2.263; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  63.49% { opacity: 1; transform: scale(.952); stroke-width: 2.1; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  68.37% { opacity: 1; transform: scale(.99); stroke-width: 2.021; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  73.26%, 100% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+@keyframes la-nfc-b {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  8.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  29.6% { opacity: 1; animation-timing-function: steps(1, end); }
+  44.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  55.2%, 100% { opacity: 1; }
 }
-@keyframes la-nfc-w2 {
-  0%, 13.95% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  16.66% { opacity: 1; transform: scale(.946); stroke-width: 2.114; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  19.38% { opacity: 1; transform: scale(.892); stroke-width: 2.242; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  22.09% { opacity: 1; transform: scale(.838); stroke-width: 2.386; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  22.1%, 58.13% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  58.14% { opacity: 1; transform: scale(.858); stroke-width: 2.332; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  65.12% { opacity: 1; transform: scale(.942); stroke-width: 2.124; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  72.09% { opacity: 1; transform: scale(.987); stroke-width: 2.026; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  79.07%, 100% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+@keyframes la-nfc-c {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  5.2% { opacity: 0; animation-timing-function: steps(1, end); }
+  35.2% { opacity: 1; animation-timing-function: steps(1, end); }
+  50.4% { opacity: 0; animation-timing-function: steps(1, end); }
+  60.8%, 100% { opacity: 1; }
 }
-@keyframes la-nfc-w1 {
-  0%, 20.93% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  23.26% { opacity: 1; transform: scale(.863); stroke-width: 2.317; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  25.58% { opacity: 1; transform: scale(.762); stroke-width: 2.625; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  27.91% { opacity: 1; transform: scale(.694); stroke-width: 2.882; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  30.23% { opacity: 1; transform: scale(.657); stroke-width: 3.043; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  32.56%, 37.21% { opacity: 1; transform: scale(.647); stroke-width: 3.091; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  38.37% { opacity: 1; transform: scale(.661); stroke-width: 3.025; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  39.53% { opacity: 1; transform: scale(.704); stroke-width: 2.843; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  40.7% { opacity: 1; transform: scale(.774); stroke-width: 2.584; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  41.86% { opacity: 1; transform: scale(.873); stroke-width: 2.291; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  43.02%, 100% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+@keyframes la-nfc-d {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1.6% { opacity: 0; animation-timing-function: steps(1, end); }
+  40.8% { opacity: 1; animation-timing-function: steps(1, end); }
+  56% { opacity: 0; animation-timing-function: steps(1, end); }
+  66.4%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-nfc .la-nfc__w4, .la-nfc .la-nfc__w3, .la-nfc .la-nfc__w2, .la-nfc .la-nfc__w1 { animation: none !important; } }
+@keyframes la-nfc-phone {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  9.6% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20.8%, 23.92% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  24% { opacity: 1; transform: scale(1.07); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33.6%, 49.52% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  49.6% { opacity: 1; transform: scale(1.07); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.2%, 82.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  90.4% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  90.48%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-nfc-tick {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  49.6% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.2%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-nfc .la-nfc__a, .la-nfc .la-nfc__b, .la-nfc .la-nfc__c, .la-nfc .la-nfc__d, .la-nfc .la-nfc__fx-phone, .la-nfc .la-nfc__fx-tick { animation: none !important; } }
 `
 
 export function NfcIcon({ size = 24, animate, className, ...props }: NfcIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const screenId = `la-nfc-screen-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -83,10 +81,20 @@ export function NfcIcon({ size = 24, animate, className, ...props }: NfcIconProp
       {...props}
     >
       <style>{css}</style>
-      <path className="la-nfc__w1" pathLength={1} d="M6 8.32a7.43 7.43 0 0 1 0 7.36" />
-      <path className="la-nfc__w2" pathLength={1} d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" />
-      <path className="la-nfc__w3" pathLength={1} d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
-      <path className="la-nfc__w4" pathLength={1} d="M16.37 2a20.16 20.16 0 0 1 0 20" />
+      <defs>
+        <mask id={screenId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <path stroke="black" strokeWidth={1.2} d="M4.1 16.6h1.4" />
+          <path className="la-nfc__fx-tick" stroke="black" strokeWidth={1.5} pathLength={1} d="m3.1 11.1 1.3 1.4 2.3-2.9" />
+        </mask>
+      </defs>
+      <path className="la-nfc__a" d="M6 8.32a7.43 7.43 0 0 1 0 7.36" />
+      <path className="la-nfc__b" d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+      <path className="la-nfc__c" d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
+      <path className="la-nfc__d" d="M16.37 2a20.16 20.16 0 0 1 0 20" />
+      <g className="la-nfc__fx-phone">
+        <rect className="la-nfc__fx-phone-body" x="1" y="5" width="7.6" height="14" rx="2" fill="currentColor" stroke="none" mask={`url(#${screenId})`} />
+      </g>
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LetterJIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,31 +6,95 @@ export interface LetterJIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// It turns into its own lowercase: the stem ducks out from under its top end, which is left hanging in the air as the
-// dot of a j; then the stem springs back up and swallows it.
+// J is for jellyfish: the hook of the J uncurls into a long tentacle, a big dark bell with two bright eyes puffs
+// up on top of it and three more tentacles drop out, and it swims, squeeze and glide, squeeze and glide; then it
+// all curls up into a J again.
 const css = `
-.la-letter-j .la-letter-j__fx-dot { opacity: 0; }
-.la-letter-j:hover .la-letter-j__stroke, .la-letter-j.la-on .la-letter-j__stroke { animation: la-letter-j-duck 1s both; }
-.la-letter-j:hover .la-letter-j__fx-dot, .la-letter-j.la-on .la-letter-j__fx-dot { animation: la-letter-j-dot 1s both; }
-@keyframes la-letter-j-duck {
-  0%, 5% { stroke-dasharray: 28 28; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  25% { stroke-dasharray: 28 28; stroke-dashoffset: -7; animation-timing-function: ease-in-out; }
-  34%, 56% { stroke-dasharray: 28 28; stroke-dashoffset: -5.8; animation-timing-function: ease-in-out; }
-  66% { stroke-dasharray: 28 28; stroke-dashoffset: -7.2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80%, 100% { stroke-dasharray: 28 28; stroke-dashoffset: 0; }
+.la-letter-j .la-letter-j__swim { transform-box: view-box; transform-origin: 12px 10px; }
+.la-letter-j .la-letter-j__bell { transform-box: view-box; transform-origin: 12px 11px; }
+.la-letter-j .la-letter-j__fx-bell { transform-box: view-box; transform-origin: 12px 11px; }
+.la-letter-j .la-letter-j__pop { transform-box: view-box; transform-origin: 12px 11px; }
+.la-letter-j .la-letter-j__fx-one, .la-letter-j .la-letter-j__fx-two, .la-letter-j .la-letter-j__fx-three, .la-letter-j .la-letter-j__fx-long, .la-letter-j .la-letter-j__fx-bell { opacity: 0; }
+.la-letter-j:hover .la-letter-j__letter, .la-letter-j.la-on .la-letter-j__letter { animation: la-letter-j-letter 1.5s both; }
+.la-letter-j:hover .la-letter-j__fx-long, .la-letter-j.la-on .la-letter-j__fx-long { animation: la-letter-j-show-long 1.5s both; }
+.la-letter-j:hover .la-letter-j__fx-bell, .la-letter-j.la-on .la-letter-j__fx-bell { animation: la-letter-j-show-bell 1.5s both; }
+.la-letter-j:hover .la-letter-j__bell, .la-letter-j.la-on .la-letter-j__bell { animation: la-letter-j-bell 1.5s both; }
+.la-letter-j:hover .la-letter-j__swim, .la-letter-j.la-on .la-letter-j__swim { animation: la-letter-j-swim 1.5s both; }
+.la-letter-j:hover .la-letter-j__fx-one, .la-letter-j.la-on .la-letter-j__fx-one { animation: la-letter-j-show-one 1.5s both; }
+.la-letter-j:hover .la-letter-j__fx-two, .la-letter-j.la-on .la-letter-j__fx-two { animation: la-letter-j-show-two 1.5s both; }
+.la-letter-j:hover .la-letter-j__fx-three, .la-letter-j.la-on .la-letter-j__fx-three { animation: la-letter-j-show-three 1.5s both; }
+@keyframes la-letter-j-letter {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1.333% { opacity: 0; animation-timing-function: steps(1, end); }
+  94.667%, 100% { opacity: 1; }
 }
-@keyframes la-letter-j-dot {
-  0%, 5% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  5.1% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22% { opacity: 1; transform: translateY(-1.4px); animation-timing-function: ease-in-out; }
-  34%, 72% { opacity: 1; transform: none; }
-  80% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  81%, 100% { opacity: 0; transform: none; }
+@keyframes la-letter-j-show-long {
+  0% { opacity: 0; d: path("M17 4C17 7.5 17 11.5 17 15C17 17.76 14.76 20 12 20C9.24 20 7 17.76 7 15"); animation-timing-function: steps(1, end); }
+  1.333% { opacity: 1; d: path("M17 4C17 7.5 17 11.5 17 15C17 17.76 14.76 20 12 20C9.24 20 7 17.76 7 15"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.333% { opacity: 1; d: path("M16.5 11C17.9 12.5 17.9 14 16.5 15.5C15.1 17 15.1 18.5 16.5 20C16.5 20.3 16.5 20.6 16.5 21"); animation-timing-function: ease-in-out; }
+  33.333% { opacity: 1; d: path("M16.5 11C15.1 12.5 15.1 14 16.5 15.5C17.9 17 17.9 18.5 16.5 20C16.5 20.3 16.5 20.6 16.5 21"); animation-timing-function: ease-in-out; }
+  44.667% { opacity: 1; d: path("M16.5 11C17.9 12.5 17.9 14 16.5 15.5C15.1 17 15.1 18.5 16.5 20C16.5 20.3 16.5 20.6 16.5 21"); animation-timing-function: ease-in-out; }
+  56% { opacity: 1; d: path("M16.5 11C15.1 12.5 15.1 14 16.5 15.5C17.9 17 17.9 18.5 16.5 20C16.5 20.3 16.5 20.6 16.5 21"); animation-timing-function: ease-in-out; }
+  67.333% { opacity: 1; d: path("M16.5 11C17.9 12.5 17.9 14 16.5 15.5C15.1 17 15.1 18.5 16.5 20C16.5 20.3 16.5 20.6 16.5 21"); animation-timing-function: ease-in-out; }
+  79.333% { opacity: 1; d: path("M16.5 11C15.1 12.5 15.1 14 16.5 15.5C17.9 17 17.9 18.5 16.5 20C16.5 20.3 16.5 20.6 16.5 21"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.333% { opacity: 1; d: path("M17 4C17 7.5 17 11.5 17 15C17 17.76 14.76 20 12 20C9.24 20 7 17.76 7 15"); animation-timing-function: steps(1, end); }
+  94.667%, 100% { opacity: 0; d: path("M17 4C17 7.5 17 11.5 17 15C17 17.76 14.76 20 12 20C9.24 20 7 17.76 7 15"); }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-j .la-letter-j__stroke, .la-letter-j .la-letter-j__fx-dot { animation: none !important; } }
+@keyframes la-letter-j-show-bell {
+  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
+  10% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20% { opacity: 1; transform: none; animation-timing-function: linear; }
+  76.667% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  84% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
+  84.067%, 100% { opacity: 0; transform: scale(.2); }
+}
+@keyframes la-letter-j-bell {
+  0% { transform: none; animation-timing-function: linear; }
+  24% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.333% { transform: scale(.84, 1.1); animation-timing-function: ease-in-out; }
+  44% { transform: none; animation-timing-function: linear; }
+  46.667% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54% { transform: scale(.84, 1.1); animation-timing-function: ease-in-out; }
+  66.667%, 100% { transform: none; }
+}
+@keyframes la-letter-j-swim {
+  0% { transform: none; animation-timing-function: linear; }
+  15.333% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.667% { transform: translateY(1.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38.667% { transform: translateY(-.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47.333% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62% { transform: translateY(-.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77.333%, 100% { transform: none; }
+}
+@keyframes la-letter-j-show-one {
+  0% { opacity: 0; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  16% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: linear; }
+  77.333% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  82.667% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  82.733%, 100% { opacity: 0; stroke-dasharray: .05 2; }
+}
+@keyframes la-letter-j-show-two {
+  0% { opacity: 0; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  18% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: linear; }
+  77.333% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  82.667% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  82.733%, 100% { opacity: 0; stroke-dasharray: .05 2; }
+}
+@keyframes la-letter-j-show-three {
+  0% { opacity: 0; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: linear; }
+  77.333% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  82.667% { opacity: 1; stroke-dasharray: .05 2; animation-timing-function: steps(1, end); }
+  82.733%, 100% { opacity: 0; stroke-dasharray: .05 2; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-j .la-letter-j__letter, .la-letter-j .la-letter-j__fx-long, .la-letter-j .la-letter-j__fx-bell, .la-letter-j .la-letter-j__bell, .la-letter-j .la-letter-j__swim, .la-letter-j .la-letter-j__fx-one, .la-letter-j .la-letter-j__fx-two, .la-letter-j .la-letter-j__fx-three { animation: none !important; } }
 `
 
 export function LetterJIcon({ size = 24, animate, className, ...props }: LetterJIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,8 +110,23 @@ export function LetterJIcon({ size = 24, animate, className, ...props }: LetterJ
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-j__stroke" d="M17 4v11a5 5 0 0 1-10 0" />
-      <path className="la-letter-j__fx-dot" d="M17 4h.01" />
+      <defs>
+        <mask id={`la-letter-j-eyes-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle cx="9.2" cy="8" r="1.3" fill="#000" stroke="none" />
+          <circle cx="14.8" cy="8" r="1.3" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <path className="la-letter-j__letter" d="M17 4v11a5 5 0 0 1-10 0" />
+      <g className="la-letter-j__swim">
+        <path className="la-letter-j__fx-one" pathLength={1} d="M7.5 11C8.8 13 8.8 14 7.5 15.7C6.2 17.3 6.2 18.3 7.5 20" />
+        <path className="la-letter-j__fx-two" pathLength={1} d="M10.5 11C11.8 13 11.8 14 10.5 15.7C9.2 17.3 9.2 18.3 10.5 20" />
+        <path className="la-letter-j__fx-three" pathLength={1} d="M13.5 11C14.8 13 14.8 14 13.5 15.7C12.2 17.3 12.2 18.3 13.5 20" />
+        <path className="la-letter-j__fx-long" d="M17 4C17 7.5 17 11.5 17 15C17 17.76 14.76 20 12 20C9.24 20 7 17.76 7 15" />
+        <g className="la-letter-j__bell">
+          <path className="la-letter-j__fx-bell" mask={`url(#la-letter-j-eyes-${uid})`} fill="currentColor" d="M5 11.2a7 7.7 0 0 1 14 0c-1.2 1-2.3 1-3.5 0-1.2 1-2.3 1-3.5 0-1.2 1-2.3 1-3.5 0-1.2 1-2.3 1-3.5 0z" />
+        </g>
+      </g>
     </svg>
   )
 }
