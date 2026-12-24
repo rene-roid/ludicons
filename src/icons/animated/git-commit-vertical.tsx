@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GitCommitVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,44 +6,57 @@ export interface GitCommitVerticalIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Committing: the commit is pulled off the line to the right, which closes up behind it into one unbroken line of history; then it is
-// slammed back on, the taut line gives under it, and both ease back straight.
-// The missing middle of the line is an __fx- piece, seen only while the commit is off it; a mask riding with the commit
-// keeps the line out of it. Each half turns about its outer end by the angle that keeps it aimed at the commit.
+// What is in this commit? It opens up on its line and shows the diff, a plus and then a minus, snaps shut again,
+// solid for a moment: committed.
 const css = `
-.la-git-commit-vertical .la-git-commit-vertical__in { transform-box: view-box; transform-origin: 12px 3px; }
-.la-git-commit-vertical .la-git-commit-vertical__out { transform-box: view-box; transform-origin: 12px 21px; }
-.la-git-commit-vertical .la-git-commit-vertical__fx-gap { opacity: 0; }
-.la-git-commit-vertical:hover .la-git-commit-vertical__node, .la-git-commit-vertical.la-on .la-git-commit-vertical__node { animation: la-git-commit-vertical-slam 0.95s both; }
-.la-git-commit-vertical:hover .la-git-commit-vertical__in, .la-git-commit-vertical.la-on .la-git-commit-vertical__in { animation: la-git-commit-vertical-give-in 0.95s both; }
-.la-git-commit-vertical:hover .la-git-commit-vertical__out, .la-git-commit-vertical.la-on .la-git-commit-vertical__out { animation: la-git-commit-vertical-give-out 0.95s both; }
-.la-git-commit-vertical:hover .la-git-commit-vertical__fx-gap, .la-git-commit-vertical.la-on .la-git-commit-vertical__fx-gap { animation: la-git-commit-vertical-heal 0.95s both; }
-@keyframes la-git-commit-vertical-slam {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30%, 38% { transform: translateX(7px); animation-timing-function: cubic-bezier(.5, 0, 1, .8); }
-  50% { transform: none; animation-timing-function: ease-out; }
-  56%, 60% { transform: translateX(-2.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+.la-git-commit-vertical .la-git-commit-vertical__fx-plus { transform-box: view-box; transform-origin: 8.3px 12px; opacity: 0; }
+.la-git-commit-vertical .la-git-commit-vertical__fx-minus { transform-box: view-box; transform-origin: 15.8px 12px; opacity: 0; }
+.la-git-commit-vertical .la-git-commit-vertical__fx-core { opacity: 0; }
+.la-git-commit-vertical:hover .la-git-commit-vertical__node, .la-git-commit-vertical.la-on .la-git-commit-vertical__node { animation: la-git-commit-vertical-open 1.25s both; }
+.la-git-commit-vertical:hover .la-git-commit-vertical__room, .la-git-commit-vertical.la-on .la-git-commit-vertical__room { animation: la-git-commit-vertical-room 1.25s both; }
+.la-git-commit-vertical:hover .la-git-commit-vertical__fx-plus, .la-git-commit-vertical.la-on .la-git-commit-vertical__fx-plus { animation: la-git-commit-vertical-plus 1.25s both; }
+.la-git-commit-vertical:hover .la-git-commit-vertical__fx-minus, .la-git-commit-vertical.la-on .la-git-commit-vertical__fx-minus { animation: la-git-commit-vertical-minus 1.25s both; }
+.la-git-commit-vertical:hover .la-git-commit-vertical__fx-core, .la-git-commit-vertical.la-on .la-git-commit-vertical__fx-core { animation: la-git-commit-vertical-core 1.25s both; }
+@keyframes la-git-commit-vertical-open {
+  0% { r: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  6.4% { r: 2.6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.6% { r: 8.7px; animation-timing-function: linear; }
+  63.2% { r: 8.7px; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  73.6%, 100% { r: 3px; }
 }
-@keyframes la-git-commit-vertical-give-in {
-  0%, 50% { transform: none; animation-timing-function: ease-out; }
-  56%, 60% { transform: rotate(16.11deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-git-commit-vertical-room {
+  0% { r: 4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  6.4% { r: 3.6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.6% { r: 9.7px; animation-timing-function: linear; }
+  63.2% { r: 9.7px; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  73.6%, 100% { r: 4px; }
 }
-@keyframes la-git-commit-vertical-give-out {
-  0%, 50% { transform: none; animation-timing-function: ease-out; }
-  56%, 60% { transform: rotate(-16.11deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-git-commit-vertical-plus {
+  0% { opacity: 0; transform: scale(0.4); animation-timing-function: steps(1, end); }
+  16.8% { opacity: 1; transform: scale(0.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26.4% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68%, 100% { opacity: 0; transform: scale(0.4); }
 }
-@keyframes la-git-commit-vertical-heal {
-  0%, 50% { opacity: 1; animation-timing-function: steps(1, end); }
-  50.1%, 100% { opacity: 0; }
+@keyframes la-git-commit-vertical-minus {
+  0% { opacity: 0; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  34.4% { opacity: 1; transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68%, 100% { opacity: 0; transform: scale(0.3); }
 }
-@media (prefers-reduced-motion: reduce) { .la-git-commit-vertical .la-git-commit-vertical__node, .la-git-commit-vertical .la-git-commit-vertical__in, .la-git-commit-vertical .la-git-commit-vertical__out, .la-git-commit-vertical .la-git-commit-vertical__fx-gap { animation: none !important; } }
+@keyframes la-git-commit-vertical-core {
+  0% { opacity: 0; r: 3px; animation-timing-function: steps(1, end); }
+  69.6% { opacity: 1; r: 3px; animation-timing-function: linear; }
+  83.2% { opacity: 1; r: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.2% { opacity: 1; r: .1px; animation-timing-function: steps(1, end); }
+  95.28%, 100% { opacity: 0; r: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-git-commit-vertical .la-git-commit-vertical__node, .la-git-commit-vertical .la-git-commit-vertical__room, .la-git-commit-vertical .la-git-commit-vertical__fx-plus, .la-git-commit-vertical .la-git-commit-vertical__fx-minus, .la-git-commit-vertical .la-git-commit-vertical__fx-core { animation: none !important; } }
 `
 
 export function GitCommitVerticalIcon({ size = 24, animate, className, ...props }: GitCommitVerticalIconProps) {
-  const mask = `la-git-commit-vertical-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -60,17 +73,19 @@ export function GitCommitVerticalIcon({ size = 24, animate, className, ...props 
     >
       <style>{css}</style>
       <defs>
-        <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <circle className="la-git-commit-vertical__node" cx="12" cy="12" r="2.9" fill="#000" stroke="none" />
+        <mask id={`la-git-commit-vertical-line-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <circle className="la-git-commit-vertical__room" cx="12" cy="12" r="3" fill="#000" stroke="none" />
         </mask>
       </defs>
-      <g mask={`url(#${mask})`}>
-        <path className="la-git-commit-vertical__in" d="M12 3v6" />
-        <path className="la-git-commit-vertical__fx-gap" d="M12 9v6" />
-        <path className="la-git-commit-vertical__out" d="M12 15v6" />
+      <g mask={`url(#la-git-commit-vertical-line-${uid})`}>
+        <path d="M12 3v6" />
+        <path d="M12 15v6" />
       </g>
       <circle className="la-git-commit-vertical__node" cx="12" cy="12" r="3" />
+      <circle className="la-git-commit-vertical__fx-core" cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
+      <path className="la-git-commit-vertical__fx-plus" d="M6.3 12h4M8.3 10v4" />
+      <path className="la-git-commit-vertical__fx-minus" d="M13.8 12h4" />
     </svg>
   )
 }

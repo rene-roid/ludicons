@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface FileIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,54 +6,43 @@ export interface FileIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Peeking under the page: the folded corner is peeled right down across the sheet until the fold is twice as big, held
-// a beat, and laid back. The crease slides down-left while both edges of the page shorten to meet it.
-// The peel is exact: a mask square rides with the fold and cuts the old crease and the page edges back, and the moving
-// crease is Lucide's own two corner arcs plus a middle run, all driven by one easing.
+// A sheet of paper is a paper plane waiting to happen: the top corners are folded in, then the sides, it is drawn
+// back and thrown, off up into the distance until it is a speck; and there is a fresh sheet on the desk.
 const css = `
-.la-file__fx-cut, .la-file__fx-peel { opacity: 0; }
-.la-file:hover .la-file__fold, .la-file.la-on .la-file__fold { animation: la-file-away 1s both; }
-.la-file:hover .la-file__fx-cut, .la-file.la-on .la-file__fx-cut { animation: la-file-peel 1s both, la-file-show 1s both; }
-.la-file:hover .la-file__fx-peel, .la-file.la-on .la-file__fx-peel { animation: la-file-show 1s both; }
-.la-file:hover .la-file__fx-peel-flap, .la-file.la-on .la-file__fx-peel-flap { animation: la-file-peel 1s both; }
-.la-file:hover .la-file__fx-peel-top, .la-file.la-on .la-file__fx-peel-top { animation: la-file-top 1s both; }
-.la-file:hover .la-file__fx-peel-side, .la-file.la-on .la-file__fx-peel-side { animation: la-file-side 1s both; }
-.la-file:hover .la-file__fx-peel-mid, .la-file.la-on .la-file__fx-peel-mid { animation: la-file-mid 1s both; }
-@keyframes la-file-show {
-  0% { opacity: 0; }
-  .1%, 84% { opacity: 1; }
-  84.1%, 100% { opacity: 0; }
+.la-file .la-file__page { transform-box: view-box; transform-origin: 12px 22px; }
+.la-file .la-file__fx-fold { transform-box: view-box; transform-origin: 12px 22px; }
+.la-file .la-file__fx-plane { transform-box: view-box; transform-origin: 12px 12px; }
+.la-file .la-file__fx-fold, .la-file .la-file__fx-plane { opacity: 0; }
+.la-file:hover .la-file__page, .la-file.la-on .la-file__page { animation: la-file-page 1.3s both; }
+.la-file:hover .la-file__fx-fold, .la-file.la-on .la-file__fx-fold { animation: la-file-fold 1.3s both; }
+.la-file:hover .la-file__fx-plane, .la-file.la-on .la-file__fx-plane { animation: la-file-fly 1.3s both; }
+@keyframes la-file-page {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  5.38% { opacity: 1; transform: translate(0px, 0.6px); animation-timing-function: steps(1, end); }
+  8.46% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  63.85% { opacity: 1; transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  84.62%, 100% { opacity: 1; transform: none; }
 }
-@keyframes la-file-away {
-  0% { opacity: 1; }
-  .1%, 84% { opacity: 0; }
-  84.1%, 100% { opacity: 1; }
+@keyframes la-file-fold {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  8.46% { opacity: 1; transform: translate(0px, 0.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  15.38% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  20%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-file-peel {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  36%, 52% { transform: translate(-6px, 6px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  84%, 100% { transform: none; }
+@keyframes la-file-fly {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; transform: rotate(0deg) scale(0.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27.69% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  41.54% { opacity: 1; transform: translate(-0.9px, 0.4px) rotate(24deg) scale(0.84); animation-timing-function: linear; }
+  43.85% { opacity: 1; transform: translate(-0.9px, 0.4px) rotate(24deg) scale(0.84); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  65.38% { opacity: 1; transform: translate(7.6px, -8px) rotate(48deg) scale(0.12); animation-timing-function: steps(1, end); }
+  65.46%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-file-top {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  36%, 52% { transform: translateX(-6px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  84%, 100% { transform: none; }
-}
-@keyframes la-file-side {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  36%, 52% { transform: translateY(6px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  84%, 100% { transform: none; }
-}
-@keyframes la-file-mid {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  36%, 52% { transform: translate(-3px, 3px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  84%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-file .la-file__fold, .la-file .la-file__fx-cut, .la-file .la-file__fx-peel, .la-file .la-file__fx-peel-flap, .la-file .la-file__fx-peel-top, .la-file .la-file__fx-peel-side, .la-file .la-file__fx-peel-mid { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file .la-file__page, .la-file .la-file__fx-fold, .la-file .la-file__fx-plane { animation: none !important; } }
 `
 
 export function FileIcon({ size = 24, animate, className, ...props }: FileIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -70,23 +59,21 @@ export function FileIcon({ size = 24, animate, className, ...props }: FileIconPr
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-file-page-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <rect className="la-file__fx-cut" x="14" y="-8" width="16" height="16" fill="#000" stroke="none" />
+        <mask id={`la-file-crease-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <path stroke="#000" strokeWidth={1.4} strokeLinecap="butt" d="M12 5.5V20" />
         </mask>
-        <clipPath id={`la-file-inside-${id}`}>
-          <path d="M0 2h20v22H0z" />
-        </clipPath>
       </defs>
-      <path mask={`url(#la-file-page-${id})`} d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-      <path className="la-file__fold" d="M14 2v5a1 1 0 0 0 1 1h5" />
-      <g className="la-file__fx-peel">
-        <g clipPath={`url(#la-file-inside-${id})`}>
-          <path className="la-file__fx-peel-flap" d="M14-6v13a1 1 0 0 0 1 1h13" />
-        </g>
-        <path className="la-file__fx-peel-top" d="M14 2a2.4 2.4 0 0 1 1.704.706l3.588 3.588" />
-        <path className="la-file__fx-peel-mid" d="m15.704 2.706 3.588 3.588" />
-        <path className="la-file__fx-peel-side" d="m15.704 2.706 3.588 3.588A2.4 2.4 0 0 1 20 8" />
+      <g className="la-file__page">
+        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+      </g>
+      <g className="la-file__fx-fold">
+        <path className="la-file__fx-fold-sheet" d="M6 22a2 2 0 0 1-2-2v-9.5L12 2.5l8 8V20a2 2 0 0 1-2 2zM12 11v11" />
+        <path className="la-file__fx-fold-flaps" mask={`url(#la-file-crease-${uid})`} fill="currentColor" d="M12 2.5 4 10.5h8zM12 2.5l8 8h-8z" />
+      </g>
+      <g className="la-file__fx-plane">
+        <path className="la-file__fx-plane-dart" mask={`url(#la-file-crease-${uid})`} fill="currentColor" d="M12 2.5 19.5 21 12 17.5 4.5 21z" />
       </g>
     </svg>
   )

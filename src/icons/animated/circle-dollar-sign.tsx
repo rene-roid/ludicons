@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CircleDollarSignIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,26 +6,39 @@ export interface CircleDollarSignIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Struck (shared by the circle coins): the die presses on the dollar sign, then the press lifts it up off the coin,
-// tilting, hangs a beat, and strikes it back into the metal hard and fast; the blow knocks it down below its
-// place, squashed flat from the top, and it stays pressed in a moment before easing back up. The ring is the
-// coin's rim and holds still. The sign keeps its size while it is lifted (growing read as a zoom), so the lift
-// is carried by the rise and the tilt; at its top the sign stays at least 1u clear of the rim.
+// What is it worth today? The coin is an exchange counter: the dollar sign rolls away and a strip of solid gold
+// comes down with the other currencies struck into it, one after another, until it stops on this one, white on gold:
+// ka-ching. It shines for a moment, then the counter rolls on and the coin is plain again. The coin (the ring) gives
+// a pixel as the counter stops.
 const css = `
-.la-circle-dollar-sign .la-circle-dollar-sign__sign { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-dollar-sign:hover .la-circle-dollar-sign__sign, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__sign { animation: la-circle-dollar-sign-strike 1s both; }
-@keyframes la-circle-dollar-sign-strike {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
-  10% { transform: translateY(.6px) scale(.95); stroke-width: 2px; animation-timing-function: cubic-bezier(.25, .8, .35, 1); }
-  30% { transform: translateY(-0.8px) rotate(-13deg); stroke-width: 2px; animation-timing-function: ease-in-out; }
-  38% { transform: translateY(-0.9px) rotate(-14deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  44%, 50% { transform: translateY(.8px) scale(1.08, .84); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  72%, 100% { transform: none; stroke-width: 2px; }
+.la-circle-dollar-sign .la-circle-dollar-sign__fx-more { opacity: 0; }
+.la-circle-dollar-sign:hover .la-circle-dollar-sign__reel, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__reel { animation: la-circle-dollar-sign-roll 1.2s both; }
+.la-circle-dollar-sign:hover .la-circle-dollar-sign__coin, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__coin { animation: la-circle-dollar-sign-stop 1.2s both; }
+.la-circle-dollar-sign:hover .la-circle-dollar-sign__fx-more, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__fx-more { animation: la-circle-dollar-sign-more-show 1.2s both; }
+@keyframes la-circle-dollar-sign-roll {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  5.83% { transform: translate(0px, -1.2px); animation-timing-function: cubic-bezier(.45, .05, .3, 1); }
+  51.67% { transform: translate(0px, 51px); animation-timing-function: linear; }
+  69.17% { transform: translate(0px, 51px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  92.5% { transform: translate(0px, 68px); animation-timing-function: steps(1, end); }
+  92.92%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-dollar-sign .la-circle-dollar-sign__sign { animation: none !important; } }
+@keyframes la-circle-dollar-sign-stop {
+  0% { transform: none; animation-timing-function: linear; }
+  43.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.17% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.33%, 100% { transform: none; }
+}
+@keyframes la-circle-dollar-sign-more-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.42% { opacity: 1; animation-timing-function: steps(1, end); }
+  92.92%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-dollar-sign .la-circle-dollar-sign__reel, .la-circle-dollar-sign .la-circle-dollar-sign__coin, .la-circle-dollar-sign .la-circle-dollar-sign__fx-more { animation: none !important; } }
 `
 
 export function CircleDollarSignIcon({ size = 24, animate, className, ...props }: CircleDollarSignIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -41,10 +54,31 @@ export function CircleDollarSignIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <circle cx="12" cy="12" r="10" />
-      <g className="la-circle-dollar-sign__sign">
-        <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
-        <path d="M12 18V6" />
+      <defs>
+        <clipPath id={`la-circle-dollar-sign-coin-${uid}`}>
+          <circle cx="12" cy="12" r="10" />
+        </clipPath>
+        <mask id={`la-circle-dollar-sign-struck-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-60" width="48" height="100">
+          <path fill="#fff" stroke="none" d="M-12 -60h48v100h-48z" />
+          <g stroke="#000">
+            <path d="M15 9.4a4 4 0 1 0 0 5.2M7 12h5" transform="translate(0 -17)" />
+            <path d="M10 16V9.5a1 1 0 0 1 5 0M8 12h4M8 16h7" transform="translate(0 -34)" />
+            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6" transform="translate(0 -51)" />
+          </g>
+        </mask>
+      </defs>
+      <g className="la-circle-dollar-sign__coin">
+        <g clipPath={`url(#la-circle-dollar-sign-coin-${uid})`}>
+          <g className="la-circle-dollar-sign__reel">
+            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+            <path d="M12 18V6" />
+            <g className="la-circle-dollar-sign__fx-more">
+              <path className="la-circle-dollar-sign__fx-more-gold" mask={`url(#la-circle-dollar-sign-struck-${uid})`} fill="currentColor" stroke="none" d="M0 -47.5h24v51H0z" />
+              <path className="la-circle-dollar-sign__fx-more-last" d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6" transform="translate(0 -68)" />
+            </g>
+          </g>
+        </g>
+        <circle cx="12" cy="12" r="10" />
       </g>
     </svg>
   )

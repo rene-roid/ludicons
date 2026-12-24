@@ -6,36 +6,69 @@ export interface HandCoinsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Payday: the hand dips and tosses the coin off its palm high into the air while the other coin drops beside it,
-// then the tossed coin falls back and is caught, the hand giving under its weight.
+// Money to juggle with: the hand tosses the coin off its palm high over the other one, which drops into the palm in
+// its place; then that one is thrown up and the first comes back down, each caught with a little give.
 const css = `
-.la-hand-coins .la-hand-coins__hand { transform-box: view-box; transform-origin: 5px 19px; }
-.la-hand-coins:hover .la-hand-coins__hand, .la-hand-coins.la-on .la-hand-coins__hand { animation: la-hand-coins-toss 1.1s both; }
-.la-hand-coins:hover .la-hand-coins__coin, .la-hand-coins.la-on .la-hand-coins__coin { animation: la-hand-coins-fly 1.1s both; }
-.la-hand-coins:hover .la-hand-coins__other, .la-hand-coins.la-on .la-hand-coins__other { animation: la-hand-coins-drop 1.1s both; }
+.la-hand-coins { overflow: visible; }
+.la-hand-coins:hover .la-hand-coins__coin, .la-hand-coins.la-on .la-hand-coins__coin { animation: la-hand-coins-coin 1.25s both; }
+.la-hand-coins:hover .la-hand-coins__other, .la-hand-coins.la-on .la-hand-coins__other { animation: la-hand-coins-other 1.25s both; }
+.la-hand-coins:hover .la-hand-coins__hand, .la-hand-coins.la-on .la-hand-coins__hand { animation: la-hand-coins-toss 1.25s both; }
+@keyframes la-hand-coins-coin {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  8.8% { transform: translate(0px, 1.3px); animation-timing-function: linear; }
+  13.6% { transform: none; animation-timing-function: linear; }
+  17.6% { transform: translate(-1.25px, -5.09px); animation-timing-function: linear; }
+  21.6% { transform: translate(-2.5px, -8.88px); animation-timing-function: linear; }
+  25.6% { transform: translate(-3.75px, -11.34px); animation-timing-function: linear; }
+  29.6% { transform: translate(-5px, -12.5px); animation-timing-function: linear; }
+  33.6% { transform: translate(-6.25px, -12.34px); animation-timing-function: linear; }
+  37.6% { transform: translate(-7.5px, -10.88px); animation-timing-function: linear; }
+  41.6% { transform: translate(-8.75px, -8.09px); animation-timing-function: linear; }
+  45.6% { transform: translate(-10px, -4px); animation-timing-function: linear; }
+  61.6% { transform: translate(-10px, -4px); animation-timing-function: linear; }
+  65.07% { transform: translate(-8.33px, -4.22px); animation-timing-function: linear; }
+  68.53% { transform: translate(-6.67px, -4.09px); animation-timing-function: linear; }
+  72% { transform: translate(-5px, -3.6px); animation-timing-function: linear; }
+  75.47% { transform: translate(-3.33px, -2.76px); animation-timing-function: linear; }
+  78.93% { transform: translate(-1.67px, -1.56px); animation-timing-function: linear; }
+  82.4% { transform: none; animation-timing-function: linear; }
+  87.2% { transform: translate(0px, 1.3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.6%, 100% { transform: none; }
+}
+@keyframes la-hand-coins-other {
+  0% { transform: none; animation-timing-function: linear; }
+  24.8% { transform: none; animation-timing-function: linear; }
+  28.27% { transform: translate(1.67px, -0.22px); animation-timing-function: linear; }
+  31.73% { transform: translate(3.33px, -0.09px); animation-timing-function: linear; }
+  35.2% { transform: translate(5px, 0.4px); animation-timing-function: linear; }
+  38.67% { transform: translate(6.67px, 1.24px); animation-timing-function: linear; }
+  42.13% { transform: translate(8.33px, 2.44px); animation-timing-function: linear; }
+  45.6% { transform: translate(10px, 4px); animation-timing-function: linear; }
+  48% { transform: translate(10px, 5.2px); animation-timing-function: linear; }
+  50.4% { transform: translate(10px, 4px); animation-timing-function: linear; }
+  54.4% { transform: translate(8.75px, -1.09px); animation-timing-function: linear; }
+  58.4% { transform: translate(7.5px, -4.88px); animation-timing-function: linear; }
+  62.4% { transform: translate(6.25px, -7.34px); animation-timing-function: linear; }
+  66.4% { transform: translate(5px, -8.5px); animation-timing-function: linear; }
+  70.4% { transform: translate(3.75px, -8.34px); animation-timing-function: linear; }
+  74.4% { transform: translate(2.5px, -6.88px); animation-timing-function: linear; }
+  78.4% { transform: translate(1.25px, -4.09px); animation-timing-function: linear; }
+  82.4%, 100% { transform: none; }
+}
 @keyframes la-hand-coins-toss {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: translateY(1px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27% { transform: translateY(-.4px) rotate(-2deg); animation-timing-function: ease-in-out; }
-  45%, 61% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69%, 72% { transform: translateY(1px) rotate(5deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  8.8% { transform: translate(0px, 1.3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14.4% { transform: translate(0px, -0.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.8% { transform: none; animation-timing-function: linear; }
+  45.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { transform: translate(0px, 1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52% { transform: translate(0px, -0.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77.6% { transform: none; animation-timing-function: linear; }
+  82.4% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  87.2% { transform: translate(0px, 1.3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.6%, 100% { transform: none; }
 }
-@keyframes la-hand-coins-fly {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: translateY(2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40%, 44% { transform: translateY(-4.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69%, 72% { transform: translateY(2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
-}
-@keyframes la-hand-coins-drop {
-  0%, 18% { transform: none; animation-timing-function: ease-in-out; }
-  42%, 47% { transform: translate(-1.6px, 2.6px); animation-timing-function: ease-in-out; }
-  70% { transform: translateY(-.8px); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-hand-coins .la-hand-coins__hand, .la-hand-coins .la-hand-coins__coin, .la-hand-coins .la-hand-coins__other { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-hand-coins .la-hand-coins__coin, .la-hand-coins .la-hand-coins__other, .la-hand-coins .la-hand-coins__hand { animation: none !important; } }
 `
 
 export function HandCoinsIcon({ size = 24, animate, className, ...props }: HandCoinsIconProps) {

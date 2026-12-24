@@ -6,21 +6,124 @@ export interface CircleDashedIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Made real: each dash of the placeholder stretches forward round the ring until it meets the next one and the
-// outline closes into a solid circle; it holds a beat, then the dashes shrink back to a placeholder.
-// The join is drawn by eight stand-in arcs, one per gap, from the end of one dash to the start of the next on the
-// same circle; each starts hidden inside its dash's round cap, so nothing shows until it grows.
+// A trail of pellets: a hungry little round fellow pops up between two dashes, runs once round the ring gobbling up
+// every dash in his way, and is off; then the dashes pop back in one after another.
 const css = `
-.la-circle-dashed .la-circle-dashed__fx-gap { opacity: 0; }
-.la-circle-dashed:hover .la-circle-dashed__fx-gap, .la-circle-dashed.la-on .la-circle-dashed__fx-gap { animation: la-circle-dashed-join 1.1s both; }
-@keyframes la-circle-dashed-join {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  1% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
-  30%, 62% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  91% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
-  92%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+.la-circle-dashed .la-circle-dashed__fx-lap { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle-dashed .la-circle-dashed__fx-lap-out, .la-circle-dashed .la-circle-dashed__fx-lap-top, .la-circle-dashed .la-circle-dashed__fx-lap-low { transform-origin: 0 0; }
+.la-circle-dashed .la-circle-dashed__fx-lap { opacity: 0; }
+.la-circle-dashed:hover .la-circle-dashed__fx-lap, .la-circle-dashed.la-on .la-circle-dashed__fx-lap { animation: la-circle-dashed-lap 1.25s both, la-circle-dashed-lap-show 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__fx-lap-out, .la-circle-dashed.la-on .la-circle-dashed__fx-lap-out { animation: la-circle-dashed-out 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__fx-lap-top, .la-circle-dashed.la-on .la-circle-dashed__fx-lap-top { animation: la-circle-dashed-lap-top 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__fx-lap-low, .la-circle-dashed.la-on .la-circle-dashed__fx-lap-low { animation: la-circle-dashed-lap-low 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d0, .la-circle-dashed.la-on .la-circle-dashed__d0 { animation: la-circle-dashed-d0-hide 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d1, .la-circle-dashed.la-on .la-circle-dashed__d1 { animation: la-circle-dashed-d1-hide 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d2, .la-circle-dashed.la-on .la-circle-dashed__d2 { animation: la-circle-dashed-d2-hide 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d3, .la-circle-dashed.la-on .la-circle-dashed__d3 { animation: la-circle-dashed-d3-hide 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d4, .la-circle-dashed.la-on .la-circle-dashed__d4 { animation: la-circle-dashed-d4-hide 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d5, .la-circle-dashed.la-on .la-circle-dashed__d5 { animation: la-circle-dashed-d5-hide 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d6, .la-circle-dashed.la-on .la-circle-dashed__d6 { animation: la-circle-dashed-d6-hide 1.25s both; }
+.la-circle-dashed:hover .la-circle-dashed__d7, .la-circle-dashed.la-on .la-circle-dashed__d7 { animation: la-circle-dashed-d7-hide 1.25s both; }
+@keyframes la-circle-dashed-lap {
+  0% { transform: rotate(-22.5deg); animation-timing-function: linear; }
+  8.8% { transform: rotate(-22.5deg); animation-timing-function: linear; }
+  68%, 100% { transform: rotate(337.5deg); }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-dashed .la-circle-dashed__fx-gap { animation: none !important; } }
+@keyframes la-circle-dashed-lap-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  1.6% { opacity: 1; animation-timing-function: steps(1, end); }
+  74.8%, 100% { opacity: 0; }
+}
+@keyframes la-circle-dashed-out {
+  0% { transform: scale(0.3); animation-timing-function: linear; }
+  1.6% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  8% { transform: none; animation-timing-function: linear; }
+  68% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  74.4%, 100% { transform: scale(0.2); }
+}
+@keyframes la-circle-dashed-lap-top {
+  0% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  8.8% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  12.5% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.2% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.9% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.6% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.3% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.7% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.4% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42.1% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.8% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  49.5% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.2% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.9% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60.6% { transform: rotate(-42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.3% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.2%, 100% { transform: rotate(-2deg); }
+}
+@keyframes la-circle-dashed-lap-low {
+  0% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  8.8% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  12.5% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.2% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.9% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.6% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.3% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.7% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.4% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42.1% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.8% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  49.5% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.2% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.9% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60.6% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.3% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.2%, 100% { transform: rotate(2deg); }
+}
+@keyframes la-circle-dashed-d0-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  12.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  71.2%, 100% { opacity: 1; }
+}
+@keyframes la-circle-dashed-d1-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  19.9% { opacity: 0; animation-timing-function: steps(1, end); }
+  73.6%, 100% { opacity: 1; }
+}
+@keyframes la-circle-dashed-d2-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  27.3% { opacity: 0; animation-timing-function: steps(1, end); }
+  76%, 100% { opacity: 1; }
+}
+@keyframes la-circle-dashed-d3-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  34.7% { opacity: 0; animation-timing-function: steps(1, end); }
+  78.4%, 100% { opacity: 1; }
+}
+@keyframes la-circle-dashed-d4-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  42.1% { opacity: 0; animation-timing-function: steps(1, end); }
+  80.8%, 100% { opacity: 1; }
+}
+@keyframes la-circle-dashed-d5-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  49.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  83.2%, 100% { opacity: 1; }
+}
+@keyframes la-circle-dashed-d6-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  56.9% { opacity: 0; animation-timing-function: steps(1, end); }
+  85.6%, 100% { opacity: 1; }
+}
+@keyframes la-circle-dashed-d7-hide {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  64.3% { opacity: 0; animation-timing-function: steps(1, end); }
+  88%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-dashed .la-circle-dashed__fx-lap, .la-circle-dashed .la-circle-dashed__fx-lap-out, .la-circle-dashed .la-circle-dashed__fx-lap-top, .la-circle-dashed .la-circle-dashed__fx-lap-low, .la-circle-dashed .la-circle-dashed__d0, .la-circle-dashed .la-circle-dashed__d1, .la-circle-dashed .la-circle-dashed__d2, .la-circle-dashed .la-circle-dashed__d3, .la-circle-dashed .la-circle-dashed__d4, .la-circle-dashed .la-circle-dashed__d5, .la-circle-dashed .la-circle-dashed__d6, .la-circle-dashed .la-circle-dashed__d7 { animation: none !important; } }
 `
 
 export function CircleDashedIcon({ size = 24, animate, className, ...props }: CircleDashedIconProps) {
@@ -39,23 +142,21 @@ export function CircleDashedIcon({ size = 24, animate, className, ...props }: Ci
       {...props}
     >
       <style>{css}</style>
-      <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />
-      <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />
-      <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
-      <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />
-      <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
-      <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />
-      <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
-      <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
-      <g>
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M6.421 3.701A10 10 0 0 1 10.1 2.182" />
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M13.9 2.182A10 10 0 0 1 17.609 3.721" />
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M20.299 6.421A10 10 0 0 1 21.818 10.1" />
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M21.818 13.9A10 10 0 0 1 20.279 17.609" />
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M17.579 20.299A10 10 0 0 1 13.9 21.818" />
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M10.1 21.818A10 10 0 0 1 6.391 20.279" />
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M3.701 17.579A10 10 0 0 1 2.182 13.9" />
-        <path className="la-circle-dashed__fx-gap" pathLength={1} d="M2.182 10.1A10 10 0 0 1 3.721 6.391" />
+      <path className="la-circle-dashed__d0" d="M10.1 2.182a10 10 0 0 1 3.8 0" />
+      <path className="la-circle-dashed__d1" d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />
+      <path className="la-circle-dashed__d2" d="M21.818 10.1a10 10 0 0 1 0 3.8" />
+      <path className="la-circle-dashed__d3" d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />
+      <path className="la-circle-dashed__d4" d="M13.9 21.818a10 10 0 0 1-3.8 0" />
+      <path className="la-circle-dashed__d5" d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />
+      <path className="la-circle-dashed__d6" d="M2.182 13.9a10 10 0 0 1 0-3.8" />
+      <path className="la-circle-dashed__d7" d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />
+      <g className="la-circle-dashed__fx-lap">
+        <g transform="translate(12 3.7)">
+          <g className="la-circle-dashed__fx-lap-out" fill="currentColor" strokeWidth={.5}>
+            <path className="la-circle-dashed__fx-lap-top" d="M-3.4 0A3.4 3.4 0 0 1 3.4 0z" />
+            <path className="la-circle-dashed__fx-lap-low" d="M-3.4 0A3.4 3.4 0 0 0 3.4 0z" />
+          </g>
+        </g>
       </g>
     </svg>
   )

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GitMergeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,34 +6,60 @@ export interface GitMergeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Merging in: the branch's commit fills up solid, its load drops down the branch line and round the bend into the
-// merge commit, which is knocked along by it, holds it a moment, eases back and soaks it up.
-// The load is an __fx- disc the size of a commit that rides the line with offset-path.
+// Merged: the branch's commit fills up and its load drops down the line and round the bend into the merge commit,
+// which swells up solid with it and gets its white check; then it goes back to size.
 const css = `
-.la-git-merge .la-git-merge__fx-load { offset-path: path('M6 6V9A9 9 0 0 0 15 18H20'); offset-rotate: 0deg; offset-anchor: 6px 6px; transform-box: view-box; transform-origin: 6px 6px; }
-.la-git-merge .la-git-merge__fx-load { transform: scale(0); }
-.la-git-merge:hover .la-git-merge__fx-load, .la-git-merge.la-on .la-git-merge__fx-load { animation: la-git-merge-load 1.05s both, la-git-merge-run 1.05s both; }
-.la-git-merge:hover .la-git-merge__target, .la-git-merge.la-on .la-git-merge__target { animation: la-git-merge-knock 1.05s both; }
-@keyframes la-git-merge-load {
-  0%, 2% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  16%, 66% { transform: none; animation-timing-function: ease-in; }
-  78%, 100% { transform: scale(0); }
+.la-git-merge .la-git-merge__fx-load { opacity: 0; }
+.la-git-merge .la-git-merge__fx-load { offset-path: path('M6 6V9A9 9 0 0 0 15 18H18'); offset-rotate: 0deg; }
+.la-git-merge .la-git-merge__fx-solid { opacity: 0; }
+.la-git-merge .la-git-merge__fx-tick { opacity: 0; }
+.la-git-merge:hover .la-git-merge__fx-load, .la-git-merge.la-on .la-git-merge__fx-load { animation: la-git-merge-drop 1.3s both, la-git-merge-load-show 1.3s both; }
+.la-git-merge:hover .la-git-merge__goal, .la-git-merge.la-on .la-git-merge__goal { animation: la-git-merge-swell 1.3s both; }
+.la-git-merge:hover .la-git-merge__fx-solid, .la-git-merge.la-on .la-git-merge__fx-solid { animation: la-git-merge-solid 1.3s both, la-git-merge-solid-show 1.3s both; }
+.la-git-merge:hover .la-git-merge__fx-tick, .la-git-merge.la-on .la-git-merge__fx-tick { animation: la-git-merge-fx-tick 1.3s both; }
+@keyframes la-git-merge-drop {
+  0% { offset-distance: 0%; r: .1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  11.54% { offset-distance: 0%; r: 3.9px; animation-timing-function: linear; }
+  16.15% { offset-distance: 0%; r: 3.9px; animation-timing-function: cubic-bezier(.6, 0, .8, .7); }
+  33.85%, 100% { offset-distance: 100%; r: 3.9px; }
 }
-@keyframes la-git-merge-run {
-  0%, 18% { offset-distance: 0px; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  43% { offset-distance: 20.137px; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  50%, 56% { offset-distance: 21.537px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78%, 100% { offset-distance: 20.137px; }
+@keyframes la-git-merge-load-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.38% { opacity: 1; animation-timing-function: steps(1, end); }
+  34.62%, 100% { opacity: 0; }
 }
-@keyframes la-git-merge-knock {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  50%, 56% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78%, 100% { transform: none; }
+@keyframes la-git-merge-swell {
+  0% { r: 3px; animation-timing-function: steps(1, end); }
+  32.31% { r: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43.08% { r: 4.9px; animation-timing-function: linear; }
+  75.38% { r: 4.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.69%, 100% { r: 3px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-git-merge .la-git-merge__fx-load, .la-git-merge .la-git-merge__target { animation: none !important; } }
+@keyframes la-git-merge-solid {
+  0% { r: 3px; animation-timing-function: steps(1, end); }
+  32.31% { r: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43.08% { r: 4.9px; animation-timing-function: linear; }
+  75.38% { r: 4.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.69% { r: 3px; animation-timing-function: linear; }
+  87.77% { r: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.15%, 100% { r: 0.1px; }
+}
+@keyframes la-git-merge-solid-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  32.31% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.15%, 100% { opacity: 0; }
+}
+@keyframes la-git-merge-fx-tick {
+  0% { opacity: 0; stroke-dasharray: 0.1 3; animation-timing-function: steps(1, end); }
+  43.08% { opacity: 1; stroke-dasharray: 0.1 3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.38% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: steps(1, end); }
+  75.38%, 100% { opacity: 0; stroke-dasharray: 1.05 3; }
+}
+@media (prefers-reduced-motion: reduce) { .la-git-merge .la-git-merge__fx-load, .la-git-merge .la-git-merge__goal, .la-git-merge .la-git-merge__fx-solid, .la-git-merge .la-git-merge__fx-tick { animation: none !important; } }
 `
 
 export function GitMergeIcon({ size = 24, animate, className, ...props }: GitMergeIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -49,10 +75,19 @@ export function GitMergeIcon({ size = 24, animate, className, ...props }: GitMer
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-git-merge__target" cx="18" cy="18" r="3" />
-      <circle cx="6" cy="6" r="3" />
+      <defs>
+        <mask id={`la-git-merge-check-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <path className="la-git-merge__fx-tick" stroke="#000" pathLength={1} d="m15.4 18.2 1.9 1.9 3.5-3.9" />
+        </mask>
+      </defs>
       <path d="M6 21V9a9 9 0 0 0 9 9" />
-      <circle className="la-git-merge__fx-load" cx="6" cy="6" r="4" fill="currentColor" stroke="none" />
+      <circle cx="6" cy="6" r="3" />
+      <circle className="la-git-merge__goal" cx="18" cy="18" r="3" />
+      <g mask={`url(#la-git-merge-check-${uid})`}>
+        <circle className="la-git-merge__fx-solid" cx="18" cy="18" r="3" fill="currentColor" stroke="none" />
+      </g>
+      <circle className="la-git-merge__fx-load" r="3.9" fill="currentColor" stroke="none" />
     </svg>
   )
 }

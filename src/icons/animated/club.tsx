@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ClubIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,53 +6,59 @@ export interface ClubIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// top-heavy: the club leans back on its thin stem, loses its balance and tumbles right over, rolling lobe over lobe, back up onto its stem
+// What is trumps? The club fills up with ink and the deck is run through, spades, hearts, diamonds, each suit
+// slapped down in place of the last, until it is clubs again; then the ink drains away.
 const css = `
-.la-club__leaf { transform-box: view-box; transform-origin: 12px 12px; }
-.la-club:hover .la-club__leaf, .la-club.la-on .la-club__leaf { animation: la-club-tumble 1.1s linear both; }
-@keyframes la-club-tumble {
-  0% { transform: none; }
-  2.6% { transform: translate(0px, 0px) rotate(-.84deg); }
-  5.1% { transform: translate(0px, .02px) rotate(-3.34deg); }
-  7.7% { transform: translate(0px, .09px) rotate(-7.54deg); }
-  10.3% { transform: translate(0px, .24px) rotate(-12.46deg); }
-  12.9% { transform: translate(0px, .42px) rotate(-16.66deg); }
-  15.4% { transform: translate(0px, .55px) rotate(-19.16deg); }
-  18% { transform: translate(0px, .6px) rotate(-20deg); }
-  20.5% { transform: translate(0px, .49px) rotate(-18.08deg); }
-  23.1% { transform: translate(0px, .24px) rotate(-12.66deg); }
-  25.6% { transform: translate(0px, .04px) rotate(-4.83deg); }
-  28.2% { transform: translate(0px, .05px) rotate(5.55deg); }
-  30.7% { transform: translate(0px, .46px) rotate(17.37deg); }
-  33.3% { transform: translate(0px, .03px) rotate(31.33deg); }
-  35.8% { transform: translate(0px, -.48px) rotate(46.18deg); }
-  38.4% { transform: translate(0px, -.63px) rotate(62.99deg); }
-  40.9% { transform: translate(0px, -.36px) rotate(80.41deg); }
-  43.5% { transform: translate(0px, .5px) rotate(99.83deg); }
-  46% { transform: translate(0px, 1.87px) rotate(120deg); }
-  48.7% { transform: translate(0px, 1.05px) rotate(140.25deg); }
-  51.3% { transform: translate(0px, .29px) rotate(159.75deg); }
-  54% { transform: translate(0px, .01px) rotate(180deg); }
-  56.7% { transform: translate(0px, .29px) rotate(200.25deg); }
-  59.3% { transform: translate(0px, 1.05px) rotate(219.75deg); }
-  62% { transform: translate(0px, 1.87px) rotate(240deg); }
-  64.5% { transform: translate(0px, .66px) rotate(257.29deg); }
-  67.1% { transform: translate(0px, -.14px) rotate(273.93deg); }
-  69.6% { transform: translate(0px, -.56px) rotate(288.87deg); }
-  72.2% { transform: translate(0px, -.63px) rotate(303.28deg); }
-  74.7% { transform: translate(0px, -.41px) rotate(316.01deg); }
-  77.3% { transform: translate(0px, .01px) rotate(327.97deg); }
-  79.8% { transform: translate(0px, .51px) rotate(338.1deg); }
-  82.4% { transform: translate(0px, .26px) rotate(347deg); }
-  84.9% { transform: translate(0px, .06px) rotate(353.71deg); }
-  87.5% { transform: translate(0px, 0px) rotate(358.35deg); }
-  90%, 99% { transform: translate(0px, 0px) rotate(360deg); animation-timing-function: step-end; }
-  100% { transform: none; }
+.la-club .la-club__fx-spade, .la-club .la-club__fx-heart, .la-club .la-club__fx-diamond, .la-club .la-club__ace { transform-box: view-box; transform-origin: 12px 12px; }
+.la-club .la-club__fx-spade { opacity: 0; }
+.la-club .la-club__fx-heart { opacity: 0; }
+.la-club .la-club__fx-diamond { opacity: 0; }
+.la-club .la-club__fx-ink { opacity: 0; }
+.la-club:hover .la-club__fx-spade, .la-club.la-on .la-club__fx-spade { animation: la-club-spade 1.3s both; }
+.la-club:hover .la-club__fx-heart, .la-club.la-on .la-club__fx-heart { animation: la-club-heart 1.3s both; }
+.la-club:hover .la-club__fx-diamond, .la-club.la-on .la-club__fx-diamond { animation: la-club-diamond 1.3s both; }
+.la-club:hover .la-club__ace, .la-club.la-on .la-club__ace { animation: la-club-slap 1.3s both; }
+.la-club:hover .la-club__fx-ink, .la-club.la-on .la-club__fx-ink { animation: la-club-ink 1.3s both, la-club-ink-show 1.3s both; }
+@keyframes la-club-spade {
+  0% { opacity: 0; transform: scale(0.72); animation-timing-function: steps(1, end); }
+  16.15% { opacity: 1; transform: scale(0.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26.15% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  33.85%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-club .la-club__leaf { animation: none !important; } }
+@keyframes la-club-heart {
+  0% { opacity: 0; transform: scale(0.72); animation-timing-function: steps(1, end); }
+  33.85% { opacity: 1; transform: scale(0.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43.85% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  51.54%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-club-diamond {
+  0% { opacity: 0; transform: scale(0.72); animation-timing-function: steps(1, end); }
+  51.54% { opacity: 1; transform: scale(0.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61.54% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  69.23%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-club-slap {
+  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  16.15% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  69.23% { opacity: 1; transform: scale(0.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  79.23%, 100% { opacity: 1; transform: none; }
+}
+@keyframes la-club-ink {
+  0% { transform: translate(0px, 18px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13.08% { transform: none; animation-timing-function: linear; }
+  81.54% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.15%, 100% { transform: translate(0px, 18px); }
+}
+@keyframes la-club-ink-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.38% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.54%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-club .la-club__fx-spade, .la-club .la-club__fx-heart, .la-club .la-club__fx-diamond, .la-club .la-club__ace, .la-club .la-club__fx-ink { animation: none !important; } }
 `
 
 export function ClubIcon({ size = 24, animate, className, ...props }: ClubIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,10 +74,21 @@ export function ClubIcon({ size = 24, animate, className, ...props }: ClubIconPr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-club__leaf">
+      <defs>
+        <clipPath id={`la-club-leaf-${uid}`}>
+          <path d="M17.28 9.05a5.5 5.5 0 1 0-10.56 0A5.5 5.5 0 1 0 12 17.66a5.5 5.5 0 1 0 5.28-8.6Z" />
+        </clipPath>
+      </defs>
+      <g className="la-club__ace">
+        <g clipPath={`url(#la-club-leaf-${uid})`}>
+          <path className="la-club__fx-ink" fill="currentColor" stroke="none" d="M0 1h24v18H0z" />
+        </g>
         <path d="M17.28 9.05a5.5 5.5 0 1 0-10.56 0A5.5 5.5 0 1 0 12 17.66a5.5 5.5 0 1 0 5.28-8.6Z" />
         <path d="M12 17.66V22" />
       </g>
+      <path className="la-club__fx-spade" fill="currentColor" d="M12 18v4-4M2 14.5a5.5 5.5 0 0 0 9.6 3.7.6.6 0 0 1 .8 0A5.5 5.5 0 0 0 22 14.5c0-2.3-1.5-4-3-5.5l-5.5-5.3a2 2 0 0 0-3 0L5 9c-1.5 1.5-3 3.2-3 5.5" />
+      <path className="la-club__fx-heart" fill="currentColor" d="M2 9.5a5.5 5.5 0 0 1 9.6-3.7.6.6 0 0 0 .8 0A5.5 5.5 0 0 1 22 9.5c0 2.3-1.5 4-3 5.5l-5.5 5.3a2 2 0 0 1-3 0L5 15c-1.5-1.5-3-3.2-3-5.5" />
+      <path className="la-club__fx-diamond" fill="currentColor" d="M13.2 2.8 19 10.9a2 2 0 0 1 0 2.2l-5.8 8.1a1.5 1.5 0 0 1-2.4 0L5 13.1a2 2 0 0 1 0-2.2l5.8-8.1a1.5 1.5 0 0 1 2.4 0z" />
     </svg>
   )
 }

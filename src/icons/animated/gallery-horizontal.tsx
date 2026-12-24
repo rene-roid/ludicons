@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GalleryHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,33 @@ export interface GalleryHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Carousel: swiped on by one picture. The middle picture glides left and folds up into the thin edge at the left,
-// while the edge waiting at the right unfolds into the next picture right behind it, and a new edge grows in. It ends
-// on the same layout, so the next play is the next swipe.
+// Flicking through the album: one photo after another is swiped across through the frame, the hills, a heart, a
+// smiling face, until the next one is an empty frame again.
 const css = `
-.la-gallery-horizontal .la-gallery-horizontal__fx-next { opacity: 0; }
-.la-gallery-horizontal:hover .la-gallery-horizontal__card, .la-gallery-horizontal.la-on .la-gallery-horizontal__card { animation: la-gallery-horizontal-fold .95s both; }
-.la-gallery-horizontal:hover .la-gallery-horizontal__fx-next, .la-gallery-horizontal.la-on .la-gallery-horizontal__fx-next { animation: la-gallery-horizontal-unfold .95s both; }
-.la-gallery-horizontal:hover .la-gallery-horizontal__first, .la-gallery-horizontal.la-on .la-gallery-horizontal__first { animation: la-gallery-horizontal-leave .95s both; }
-.la-gallery-horizontal:hover .la-gallery-horizontal__last, .la-gallery-horizontal.la-on .la-gallery-horizontal__last { animation: la-gallery-horizontal-enter .95s both; }
-@keyframes la-gallery-horizontal-fold {
-  0% { x: 6px; y: 3px; width: 12px; height: 18px; animation-timing-function: cubic-bezier(.5, 0, .5, .8); }
-  50% { x: 2px; y: 3px; width: 2.6px; height: 18px; animation-timing-function: steps(1, end); }
-  50.1%, 99.9% { x: 2px; y: 3px; width: 0.01px; height: 18px; animation-timing-function: steps(1, end); }
-  100% { x: 6px; y: 3px; width: 12px; height: 18px; }
+.la-gallery-horizontal .la-gallery-horizontal__fx-photos { opacity: 0; }
+.la-gallery-horizontal:hover .la-gallery-horizontal__fx-photos-film, .la-gallery-horizontal.la-on .la-gallery-horizontal__fx-photos-film { animation: la-gallery-horizontal-film 1.26s both; }
+.la-gallery-horizontal:hover .la-gallery-horizontal__fx-photos, .la-gallery-horizontal.la-on .la-gallery-horizontal__fx-photos { animation: la-gallery-horizontal-photos-show 1.26s both; }
+@keyframes la-gallery-horizontal-film {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  4.76% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { transform: translate(-12.4px, 0px); animation-timing-function: linear; }
+  28.57% { transform: translate(-12.4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.48% { transform: translate(-24.8px, 0px); animation-timing-function: linear; }
+  52.38% { transform: translate(-24.8px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.29% { transform: translate(-37.2px, 0px); animation-timing-function: linear; }
+  76.19% { transform: translate(-37.2px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.1%, 100% { transform: translate(-49.6px, 0px); }
 }
-@keyframes la-gallery-horizontal-unfold {
-  0% { opacity: 0; x: 22px; y: 3px; width: 0.01px; height: 18px; animation-timing-function: steps(1, end); }
-  21% { opacity: 1; x: 19.4px; y: 3px; width: 2.6px; height: 18px; animation-timing-function: cubic-bezier(.5, .1, .25, 1); }
-  80%, 99.9% { opacity: 1; x: 6px; y: 3px; width: 12px; height: 18px; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; x: 6px; y: 3px; width: 12px; height: 18px; }
+@keyframes la-gallery-horizontal-photos-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.37% { opacity: 1; animation-timing-function: steps(1, end); }
+  89.68%, 100% { opacity: 0; }
 }
-@keyframes la-gallery-horizontal-leave {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  26% { opacity: 1; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: steps(1, end); }
-  26.1%, 99.9% { opacity: 0; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
-}
-@keyframes la-gallery-horizontal-enter {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  21% { opacity: 0; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
-  84%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-gallery-horizontal .la-gallery-horizontal__card, .la-gallery-horizontal .la-gallery-horizontal__fx-next, .la-gallery-horizontal .la-gallery-horizontal__first, .la-gallery-horizontal .la-gallery-horizontal__last { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-gallery-horizontal .la-gallery-horizontal__fx-photos-film, .la-gallery-horizontal .la-gallery-horizontal__fx-photos { animation: none !important; } }
 `
 
 export function GalleryHorizontalIcon({ size = 24, animate, className, ...props }: GalleryHorizontalIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,11 +48,30 @@ export function GalleryHorizontalIcon({ size = 24, animate, className, ...props 
       {...props}
     >
       <style>{css}</style>
-      <path className="la-gallery-horizontal__first" pathLength={1} d="M2 3v18" />
-      <rect className="la-gallery-horizontal__card" width="12" height="18" x="6" y="3" rx="2" />
-      {/* the next picture, folded onto the far edge until the swipe */}
-      <rect className="la-gallery-horizontal__fx-next" width="0.01" height="18" x="22" y="3" rx="2" />
-      <path className="la-gallery-horizontal__last" pathLength={1} d="M22 3v18" />
+      <defs>
+        <clipPath id={`la-gallery-horizontal-frame-${uid}`}>
+          <rect x="6.6" y="3.6" width="10.8" height="16.8" rx="1.4" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#la-gallery-horizontal-frame-${uid})`}>
+        <g className="la-gallery-horizontal__fx-photos" fill="currentColor" stroke="none">
+          <g className="la-gallery-horizontal__fx-photos-film">
+            <g transform="translate(24.4 12)">
+              <circle className="la-gallery-horizontal__fx-photos-pic" cx="1.5" cy="-3" r="1.7" />
+              <path className="la-gallery-horizontal__fx-photos-pic" d="M-5.4 8.4V2.2L-1.2-.2 5.4 4V8.4z" />
+            </g>
+            <g transform="translate(36.8 12)">
+              <path className="la-gallery-horizontal__fx-photos-pic" fillRule="evenodd" d="M-5.4 -8.4H5.4V8.4H-5.4zM0 3.5 -2.9.5A1.9 1.9 0 0 1 0-1.9 1.9 1.9 0 0 1 2.9.5z" />
+            </g>
+            <g transform="translate(49.2 12)">
+              <path className="la-gallery-horizontal__fx-photos-pic" fill="none" stroke="currentColor" d="M-1.9-1.7v.2M1.9-1.7v.2M-2.3 1.5c1.2 1.5 3.4 1.5 4.6 0" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <rect width="12" height="18" x="6" y="3" rx="2" />
+      <path d="M2 3v18" />
+      <path d="M22 3v18" />
     </svg>
   )
 }

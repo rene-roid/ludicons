@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CastleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,72 +6,64 @@ export interface CastleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A royal wedding: rockets hiss up from the walls and burst into fireworks over the castle, one to the left, one to
-// the right and the biggest of all right above the tower (allowed out of the frame).
+// Evening at the castle: night comes down over the towers until it is one dark silhouette, somebody goes round and
+// the windows light up one after another, and last of all the gate; then day breaks from the ground up and the walls
+// are plain again.
 const css = `
-.la-castle { overflow: visible; }
-.la-castle .la-castle__fx-trail-a, .la-castle .la-castle__fx-trail-b, .la-castle .la-castle__fx-trail-c, .la-castle .la-castle__fx-boom-a, .la-castle .la-castle__fx-boom-b, .la-castle .la-castle__fx-boom-c { opacity: 0; }
-.la-castle:hover .la-castle__fx-trail-a, .la-castle.la-on .la-castle__fx-trail-a { animation: la-castle-trail-a 1.3s both; }
-.la-castle:hover .la-castle__fx-trail-b, .la-castle.la-on .la-castle__fx-trail-b { animation: la-castle-trail-b 1.3s both; }
-.la-castle:hover .la-castle__fx-trail-c, .la-castle.la-on .la-castle__fx-trail-c { animation: la-castle-trail-c 1.3s both; }
-.la-castle:hover .la-castle__fx-boom-a, .la-castle.la-on .la-castle__fx-boom-a { animation: la-castle-boom-a 1.3s both; }
-.la-castle:hover .la-castle__fx-boom-b, .la-castle.la-on .la-castle__fx-boom-b { animation: la-castle-boom-b 1.3s both; }
-.la-castle:hover .la-castle__fx-boom-c, .la-castle.la-on .la-castle__fx-boom-c { animation: la-castle-boom-c 1.3s both; }
-.la-castle:hover .la-castle__fx-boom-a-ray, .la-castle.la-on .la-castle__fx-boom-a-ray { animation: la-castle-boom-a-ray 1.3s both; }
-.la-castle:hover .la-castle__fx-boom-b-ray, .la-castle.la-on .la-castle__fx-boom-b-ray { animation: la-castle-boom-b-ray 1.3s both; }
-.la-castle:hover .la-castle__fx-boom-c-ray, .la-castle.la-on .la-castle__fx-boom-c-ray { animation: la-castle-boom-c-ray 1.3s both; }
-@keyframes la-castle-trail-a {
-  0% { opacity: 0; stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  3.08% { opacity: 1; stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
-  14.62% { opacity: 1; stroke-dasharray: .4 2; stroke-dashoffset: -.65; animation-timing-function: steps(1, end); }
-  14.77%, 100% { opacity: 0; stroke-dasharray: .4 2; stroke-dashoffset: -.65; }
+.la-castle .la-castle__fx-night { opacity: 0; }
+.la-castle .la-castle__w0 { transform-box: view-box; transform-origin: 9.6px 8px; }
+.la-castle .la-castle__w1 { transform-box: view-box; transform-origin: 14.4px 8px; }
+.la-castle .la-castle__w2 { transform-box: view-box; transform-origin: 5.8px 15.5px; }
+.la-castle .la-castle__w3 { transform-box: view-box; transform-origin: 18.2px 15.5px; }
+.la-castle .la-castle__gate { transform-box: view-box; transform-origin: 12px 21px; }
+.la-castle:hover .la-castle__fx-night, .la-castle.la-on .la-castle__fx-night { animation: la-castle-night 1.35s both, la-castle-night-show 1.35s both; }
+.la-castle:hover .la-castle__w0, .la-castle.la-on .la-castle__w0 { animation: la-castle-window-0 1.35s both; }
+.la-castle:hover .la-castle__w1, .la-castle.la-on .la-castle__w1 { animation: la-castle-window-1 1.35s both; }
+.la-castle:hover .la-castle__w2, .la-castle.la-on .la-castle__w2 { animation: la-castle-window-2 1.35s both; }
+.la-castle:hover .la-castle__w3, .la-castle.la-on .la-castle__w3 { animation: la-castle-window-3 1.35s both; }
+.la-castle:hover .la-castle__gate, .la-castle.la-on .la-castle__gate { animation: la-castle-gate 1.35s both; }
+@keyframes la-castle-night {
+  0% { transform: translate(0px, -20px); animation-timing-function: linear; }
+  1.48% { transform: translate(0px, -20px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.22% { transform: none; animation-timing-function: linear; }
+  74.81% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.56%, 100% { transform: translate(0px, -20px); }
 }
-@keyframes la-castle-trail-b {
-  0% { opacity: 0; stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  20% { opacity: 1; stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
-  31.54% { opacity: 1; stroke-dasharray: .4 2; stroke-dashoffset: -.65; animation-timing-function: steps(1, end); }
-  31.69%, 100% { opacity: 0; stroke-dasharray: .4 2; stroke-dashoffset: -.65; }
-}
-@keyframes la-castle-trail-c {
-  0% { opacity: 0; stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  36.92% { opacity: 1; stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: ease-out; }
-  48.46% { opacity: 1; stroke-dasharray: .4 2; stroke-dashoffset: -.65; animation-timing-function: steps(1, end); }
-  48.62%, 100% { opacity: 0; stroke-dasharray: .4 2; stroke-dashoffset: -.65; }
-}
-@keyframes la-castle-boom-a {
+@keyframes la-castle-night-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  14.62% { opacity: 1; animation-timing-function: steps(1, end); }
-  47.85%, 100% { opacity: 0; }
+  1.11% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.93%, 100% { opacity: 0; }
 }
-@keyframes la-castle-boom-b {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.54% { opacity: 1; animation-timing-function: steps(1, end); }
-  64.77%, 100% { opacity: 0; }
+@keyframes la-castle-window-0 {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  28.15% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34.07%, 100% { transform: none; }
 }
-@keyframes la-castle-boom-c {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  49.23% { opacity: 1; animation-timing-function: steps(1, end); }
-  82.46%, 100% { opacity: 0; }
+@keyframes la-castle-window-1 {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  34.81% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.74%, 100% { transform: none; }
 }
-@keyframes la-castle-boom-a-ray {
-  0%, 14.62% { stroke-dasharray: .1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  40% { stroke-dasharray: .34 3; stroke-dashoffset: -.66; animation-timing-function: ease-in; }
-  47.69%, 100% { stroke-dasharray: .12 3; stroke-dashoffset: -.88; }
+@keyframes la-castle-window-2 {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  41.48% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47.41%, 100% { transform: none; }
 }
-@keyframes la-castle-boom-b-ray {
-  0%, 31.54% { stroke-dasharray: .1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  56.92% { stroke-dasharray: .34 3; stroke-dashoffset: -.66; animation-timing-function: ease-in; }
-  64.62%, 100% { stroke-dasharray: .12 3; stroke-dashoffset: -.88; }
+@keyframes la-castle-window-3 {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  48.15% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.07%, 100% { transform: none; }
 }
-@keyframes la-castle-boom-c-ray {
-  0%, 49.23% { stroke-dasharray: .1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  74.62% { stroke-dasharray: .34 3; stroke-dashoffset: -.66; animation-timing-function: ease-in; }
-  82.31%, 100% { stroke-dasharray: .12 3; stroke-dashoffset: -.88; }
+@keyframes la-castle-gate {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  55.56% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64.44%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-castle .la-castle__fx-trail-a, .la-castle .la-castle__fx-trail-b, .la-castle .la-castle__fx-trail-c, .la-castle .la-castle__fx-boom-a, .la-castle .la-castle__fx-boom-b, .la-castle .la-castle__fx-boom-c, .la-castle .la-castle__fx-boom-a-ray, .la-castle .la-castle__fx-boom-b-ray, .la-castle .la-castle__fx-boom-c-ray { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-castle .la-castle__fx-night, .la-castle .la-castle__w0, .la-castle .la-castle__w1, .la-castle .la-castle__w2, .la-castle .la-castle__w3, .la-castle .la-castle__gate { animation: none !important; } }
 `
 
 export function CastleIcon({ size = 24, animate, className, ...props }: CastleIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -87,6 +79,26 @@ export function CastleIcon({ size = 24, animate, className, ...props }: CastleIc
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`la-castle-lights-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <g fill="#000" stroke="none">
+            <path className="la-castle__w0" d="M8.6 9.4V7.6a1 1 0 0 1 2 0v1.8z" />
+            <path className="la-castle__w1" d="M13.4 9.4V7.6a1 1 0 0 1 2 0v1.8z" />
+            <path className="la-castle__w2" d="M4.5 17.4v-2.5a1.3 1.3 0 0 1 2.6 0v2.5z" />
+            <path className="la-castle__w3" d="M16.9 17.4v-2.5a1.3 1.3 0 0 1 2.6 0v2.5z" />
+            <path className="la-castle__gate" d="M10 22v-4a2 2 0 0 1 4 0v4z" />
+          </g>
+        </mask>
+        <clipPath id={`la-castle-walls-${uid}`}>
+          <path d="M6 5h12v6h4v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8h4z" />
+        </clipPath>
+      </defs>
+      <g mask={`url(#la-castle-lights-${uid})`}>
+        <g clipPath={`url(#la-castle-walls-${uid})`}>
+          <path className="la-castle__fx-night" fill="currentColor" stroke="none" d="M0 2h24v20H0z" />
+        </g>
+      </g>
       <path d="M10 5V3" />
       <path d="M14 5V3" />
       <path d="M15 21v-3a3 3 0 0 0-6 0v3" />
@@ -95,39 +107,6 @@ export function CastleIcon({ size = 24, animate, className, ...props }: CastleIc
       <path d="M22 11H2" />
       <path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9" />
       <path d="M6 3v8" />
-      <path className="la-castle__fx-trail-a" pathLength={1} d="M2.3 6.4V.6" />
-      <path className="la-castle__fx-trail-b" pathLength={1} d="M21.7 6.4V.6" />
-      <path className="la-castle__fx-trail-c" pathLength={1} d="M12 1.2V-3.6" />
-      <g className="la-castle__fx-boom-a" strokeWidth="1.7">
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M1.83 1.54L4.7 2.73" />
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M1.34 2.03L2.53 4.9" />
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M0.66 2.03L-0.53 4.9" />
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M0.17 1.54L-2.7 2.73" />
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M0.17 0.86L-2.7 -0.33" />
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M0.66 0.37L-0.53 -2.5" />
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M1.34 0.37L2.53 -2.5" />
-        <path className="la-castle__fx-boom-a-ray" pathLength={1} d="M1.83 0.86L4.7 -0.33" />
-      </g>
-      <g className="la-castle__fx-boom-b" strokeWidth="1.7">
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M23.83 1.54L26.7 2.73" />
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M23.34 2.03L24.53 4.9" />
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M22.66 2.03L21.47 4.9" />
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M22.17 1.54L19.3 2.73" />
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M22.17 0.86L19.3 -0.33" />
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M22.66 0.37L21.47 -2.5" />
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M23.34 0.37L24.53 -2.5" />
-        <path className="la-castle__fx-boom-b-ray" pathLength={1} d="M23.83 0.86L26.7 -0.33" />
-      </g>
-      <g className="la-castle__fx-boom-c" strokeWidth="1.7">
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M12.83 -2.86L15.97 -1.55" />
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M12.34 -2.37L13.65 0.77" />
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M11.66 -2.37L10.35 0.77" />
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M11.17 -2.86L8.03 -1.55" />
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M11.17 -3.54L8.03 -4.85" />
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M11.66 -4.03L10.35 -7.17" />
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M12.34 -4.03L13.65 -7.17" />
-        <path className="la-castle__fx-boom-c-ray" pathLength={1} d="M12.83 -3.54L15.97 -4.85" />
-      </g>
     </svg>
   )
 }

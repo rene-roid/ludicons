@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface SquareArrowLeftEnterIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,30 +6,44 @@ export interface SquareArrowLeftEnterIconProps extends Omit<SVGProps<SVGSVGEleme
   animate?: boolean
 }
 
-// Way in: the arrow is pulled right out through the opening and waits at the door, then darts in; the box catches
-// it and is carried 2u along by the blow, arrow and all, before both ease home. It is the -exit icons' cannon
-// played the other way round. The arrow starts outside the box, so it is meant to leave the frame (overflow:
-// visible).
+// Come in: the arrow is drawn right out through the opening, waits at the door and darts in to the middle of the
+// box; the opening slides shut behind it and the box lights up solid around a white arrow: it is in. Then the light
+// runs on out the way the arrow points, the doors slide open and the arrow eases back to its place on the doorstep.
+// It starts outside the box, so it is meant to leave the frame.
 const css = `
 .la-square-arrow-left-enter { overflow: visible; }
-.la-square-arrow-left-enter:hover .la-square-arrow-left-enter__arrow, .la-square-arrow-left-enter.la-on .la-square-arrow-left-enter__arrow { animation: la-square-arrow-left-enter-dart 1.1s both; }
-.la-square-arrow-left-enter:hover .la-square-arrow-left-enter__box, .la-square-arrow-left-enter.la-on .la-square-arrow-left-enter__box { animation: la-square-arrow-left-enter-catch 1.1s both; }
+.la-square-arrow-left-enter .la-square-arrow-left-enter__fx-ink, .la-square-arrow-left-enter .la-square-arrow-left-enter__fx-door { opacity: 0; }
+.la-square-arrow-left-enter:hover .la-square-arrow-left-enter__arrow, .la-square-arrow-left-enter.la-on .la-square-arrow-left-enter__arrow { animation: la-square-arrow-left-enter-dart 1.2s both; }
+.la-square-arrow-left-enter:hover .la-square-arrow-left-enter__fx-door, .la-square-arrow-left-enter.la-on .la-square-arrow-left-enter__fx-door { animation: la-square-arrow-left-enter-door 1.2s both; }
+.la-square-arrow-left-enter:hover .la-square-arrow-left-enter__fx-ink, .la-square-arrow-left-enter.la-on .la-square-arrow-left-enter__fx-ink { animation: la-square-arrow-left-enter-ink 1.2s both; }
 @keyframes la-square-arrow-left-enter-dart {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
-  28%, 36% { transform: translateX(11px); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
-  48% { transform: none; animation-timing-function: linear; }
-  51%, 61% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  20%, 26% { transform: translate(12px, 0px); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  40%, 82% { transform: translate(-4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: none; }
 }
-@keyframes la-square-arrow-left-enter-catch {
-  0%, 48% { transform: none; animation-timing-function: linear; }
-  51%, 61% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-square-arrow-left-enter-door {
+  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  35% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  42%, 77% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  86.1%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; }
 }
-@media (prefers-reduced-motion: reduce) { .la-square-arrow-left-enter .la-square-arrow-left-enter__arrow, .la-square-arrow-left-enter .la-square-arrow-left-enter__box { animation: none !important; } }
+@keyframes la-square-arrow-left-enter-ink {
+  0% { transform: translate(24px, 0px); opacity: 0; animation-timing-function: steps(1, end); }
+  41% { transform: translate(21px, 0px); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53%, 68% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { transform: translate(-21px, 0px); opacity: 1; animation-timing-function: steps(1, end); }
+  80.1%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-square-arrow-left-enter .la-square-arrow-left-enter__arrow, .la-square-arrow-left-enter .la-square-arrow-left-enter__fx-door, .la-square-arrow-left-enter .la-square-arrow-left-enter__fx-ink { animation: none !important; } }
 `
 
 export function SquareArrowLeftEnterIcon({ size = 24, animate, className, ...props }: SquareArrowLeftEnterIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const outsideId = `la-square-arrow-left-enter-outside-${uid}`
+  const cutoutId = `la-square-arrow-left-enter-cutout-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -45,11 +59,31 @@ export function SquareArrowLeftEnterIcon({ size = 24, animate, className, ...pro
       {...props}
     >
       <style>{css}</style>
-      <path className="la-square-arrow-left-enter__box" d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3" />
-      <g className="la-square-arrow-left-enter__arrow">
-        <path d="m15 8-4 4 4 4" />
-        <path d="M21 12H11" />
+      <defs>
+        <mask id={outsideId} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" />
+          <rect className="la-square-arrow-left-enter__fx-ink" x="0" y="0" width="24" height="24" fill="#000" stroke="none" />
+        </mask>
+        <mask id={cutoutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="3" y="3" width="18" height="18" rx="2" fill="#fff" stroke="none" />
+          <g className="la-square-arrow-left-enter__arrow" stroke="#000">
+            <path d="m15 8-4 4 4 4" />
+            <path d="M21 12H11" />
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#${outsideId})`}>
+        <g className="la-square-arrow-left-enter__arrow">
+          <path d="m15 8-4 4 4 4" />
+          <path d="M21 12H11" />
+        </g>
       </g>
+      <g mask={`url(#${cutoutId})`}>
+        <rect className="la-square-arrow-left-enter__fx-ink" x="0" y="0" width="24" height="24" fill="currentColor" stroke="none" />
+      </g>
+      <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3" />
+      <path className="la-square-arrow-left-enter__fx-door" pathLength={1} d="M21 8V12" />
+      <path className="la-square-arrow-left-enter__fx-door" pathLength={1} d="M21 16V12" />
     </svg>
   )
 }

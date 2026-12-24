@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GlobeBanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,108 +6,54 @@ export interface GlobeBanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Blocked: the ban sign is turned a quarter, like a valve, and the globe runs free, leaning over and spinning; the sign's
-// bar is wrenched back across and the globe is stopped dead, back upright, with a clunk.
+// Blocked everywhere: the ban sign backs off a little, then grows until its ring is the rim of the whole globe and
+// the sign stands across the whole world, slammed shut; it holds, and shrinks back into its corner.
 const css = `
-.la-globe-ban .la-globe-ban__fx-globe, .la-globe-ban .la-globe-ban__fx-line, .la-globe-ban .la-globe-ban__fx-meridian-1, .la-globe-ban .la-globe-ban__fx-meridian-2, .la-globe-ban .la-globe-ban__fx-meridian-3 { opacity: 0; }
-.la-globe-ban .la-globe-ban__axis { transform-box: view-box; transform-origin: 12px 12px; }
-.la-globe-ban:hover .la-globe-ban__art, .la-globe-ban.la-on .la-globe-ban__art { animation: la-globe-ban-art 1.15s steps(1, end) both; }
-.la-globe-ban:hover .la-globe-ban__fx-globe, .la-globe-ban.la-on .la-globe-ban__fx-globe { animation: la-globe-ban-fx-globe 1.15s steps(1, end) both; }
-.la-globe-ban:hover .la-globe-ban__fx-line, .la-globe-ban.la-on .la-globe-ban__fx-line { animation: la-globe-ban-fx-globe 1.15s steps(1, end) both; }
-.la-globe-ban:hover .la-globe-ban__axis, .la-globe-ban.la-on .la-globe-ban__axis { animation: la-globe-ban-tilt 1.15s both; }
-.la-globe-ban:hover .la-globe-ban__fx-meridian-1, .la-globe-ban.la-on .la-globe-ban__fx-meridian-1 { animation: la-globe-ban-meridian-1 1.15s linear both; }
-.la-globe-ban:hover .la-globe-ban__fx-meridian-2, .la-globe-ban.la-on .la-globe-ban__fx-meridian-2 { animation: la-globe-ban-meridian-2 1.15s linear both; }
-.la-globe-ban:hover .la-globe-ban__fx-meridian-3, .la-globe-ban.la-on .la-globe-ban__fx-meridian-3 { animation: la-globe-ban-meridian-3 1.15s linear both; }
-.la-globe-ban:hover .la-globe-ban__body, .la-globe-ban.la-on .la-globe-ban__body { animation: la-globe-ban-jolt 1.15s both; }
-.la-globe-ban .la-globe-ban__ban { transform-box: view-box; transform-origin: 18px 6px; }
-.la-globe-ban:hover .la-globe-ban__ban, .la-globe-ban.la-on .la-globe-ban__ban { animation: la-globe-ban-ban 1.15s both; }
-@keyframes la-globe-ban-art {
-  0% { opacity: 1; }
-  6% { opacity: 0; }
-  73%, 100% { opacity: 1; }
+.la-globe-ban .la-globe-ban__ban, .la-globe-ban .la-globe-ban__halo { transform-box: view-box; transform-origin: 18px 6px; }
+.la-globe-ban:hover .la-globe-ban__ban, .la-globe-ban.la-on .la-globe-ban__ban { animation: la-globe-ban-grow 1.25s both; }
+.la-globe-ban:hover .la-globe-ban__halo, .la-globe-ban.la-on .la-globe-ban__halo { animation: la-globe-ban-halo 1.25s both; }
+.la-globe-ban:hover .la-globe-ban__world, .la-globe-ban.la-on .la-globe-ban__world { animation: la-globe-ban-thud 1.25s both; }
+@keyframes la-globe-ban-grow {
+  0% { transform: translate(0px, 0px) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10.4% { transform: translate(0.72px, -0.72px) scale(0.82); stroke-width: 2.44px; animation-timing-function: linear; }
+  13.2% { transform: translate(-0.72px, 0.72px) scale(1.18); stroke-width: 1.69px; animation-timing-function: linear; }
+  16% { transform: translate(-2.1px, 2.1px) scale(1.52); stroke-width: 1.31px; animation-timing-function: linear; }
+  18.8% { transform: translate(-4.08px, 4.08px) scale(2.02); stroke-width: 0.99px; animation-timing-function: linear; }
+  21.6% { transform: translate(-6px, 6px) scale(2.5); stroke-width: 0.8px; animation-timing-function: linear; }
+  67.2% { transform: translate(-6px, 6px) scale(2.5); stroke-width: 0.8px; animation-timing-function: linear; }
+  71.2% { transform: translate(-5.4px, 5.4px) scale(2.35); stroke-width: 0.85px; animation-timing-function: linear; }
+  74.8% { transform: translate(-4.08px, 4.08px) scale(2.02); stroke-width: 0.99px; animation-timing-function: linear; }
+  78.4% { transform: translate(-2.4px, 2.4px) scale(1.6); stroke-width: 1.25px; animation-timing-function: linear; }
+  82% { transform: translate(-0.96px, 0.96px) scale(1.24); stroke-width: 1.61px; animation-timing-function: linear; }
+  85.6% { transform: translate(-0.24px, 0.24px) scale(1.06); stroke-width: 1.89px; animation-timing-function: linear; }
+  89.2%, 100% { transform: translate(0px, 0px) scale(1); stroke-width: 2px; }
 }
-@keyframes la-globe-ban-fx-globe {
-  0% { opacity: 0; }
-  6% { opacity: 1; }
-  73%, 100% { opacity: 0; }
+@keyframes la-globe-ban-halo {
+  0% { transform: translate(0px, 0px) scale(1); stroke-width: 5.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  10.4% { transform: translate(0.72px, -0.72px) scale(0.82); stroke-width: 6.59px; animation-timing-function: linear; }
+  13.2% { transform: translate(-0.72px, 0.72px) scale(1.18); stroke-width: 4.58px; animation-timing-function: linear; }
+  16% { transform: translate(-2.1px, 2.1px) scale(1.52); stroke-width: 3.54px; animation-timing-function: linear; }
+  18.8% { transform: translate(-4.08px, 4.08px) scale(2.02); stroke-width: 2.67px; animation-timing-function: linear; }
+  21.6% { transform: translate(-6px, 6px) scale(2.5); stroke-width: 2.16px; animation-timing-function: linear; }
+  67.2% { transform: translate(-6px, 6px) scale(2.5); stroke-width: 2.16px; animation-timing-function: linear; }
+  71.2% { transform: translate(-5.4px, 5.4px) scale(2.35); stroke-width: 2.3px; animation-timing-function: linear; }
+  74.8% { transform: translate(-4.08px, 4.08px) scale(2.02); stroke-width: 2.67px; animation-timing-function: linear; }
+  78.4% { transform: translate(-2.4px, 2.4px) scale(1.6); stroke-width: 3.38px; animation-timing-function: linear; }
+  82% { transform: translate(-0.96px, 0.96px) scale(1.24); stroke-width: 4.35px; animation-timing-function: linear; }
+  85.6% { transform: translate(-0.24px, 0.24px) scale(1.06); stroke-width: 5.09px; animation-timing-function: linear; }
+  89.2%, 100% { transform: translate(0px, 0px) scale(1); stroke-width: 5.4px; }
 }
-@keyframes la-globe-ban-tilt {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  42%, 70% { transform: rotate(13deg); animation-timing-function: linear; }
-  73%, 100% { transform: none; }
+@keyframes la-globe-ban-thud {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  20.96% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24.8% { transform: translate(0px, 0.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.4%, 100% { transform: none; }
 }
-@keyframes la-globe-ban-meridian-1 {
-  0% { opacity: 1; rx: 4px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  7.39% { opacity: 1; rx: 3.85px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  12.17% { opacity: 1; rx: 2.64px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  16.09% { opacity: 1; rx: 1.77px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  21.3% { opacity: 1; rx: 1.79px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  27.83% { opacity: 1; rx: 2.76px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  34.78% { opacity: 1; rx: 4.75px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  41.74% { opacity: 1; rx: 7.32px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  41.79% { opacity: 0; rx: 7.32px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  54.3% { opacity: 0; rx: 7.33px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  54.35% { opacity: 1; rx: 7.33px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  59.13% { opacity: 1; rx: 4.46px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  61.74% { opacity: 1; rx: 2.61px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  62.12% { opacity: 1; rx: 2.42px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  62.17% { opacity: 1; rx: 2.3px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  65.22% { opacity: 1; rx: 0.1px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  65.6% { opacity: 1; rx: 0.05px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  65.65% { opacity: 1; rx: 0.21px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  70.43% { opacity: 1; rx: 3.22px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  72.17% { opacity: 1; rx: 4px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  100% { opacity: 1; rx: 4px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-}
-@keyframes la-globe-ban-meridian-2 {
-  0% { opacity: 1; rx: 4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  7.39% { opacity: 1; rx: 4.15px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  15.65% { opacity: 1; rx: 5.97px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  21.3% { opacity: 1; rx: 6px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  27.83% { opacity: 1; rx: 5.17px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  33.91% { opacity: 1; rx: 3.53px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  36.52% { opacity: 1; rx: 2.53px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  36.91% { opacity: 1; rx: 2.42px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  36.96% { opacity: 1; rx: 2.35px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  41.74% { opacity: 1; rx: 0.05px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  42.12% { opacity: 1; rx: 0.05px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  42.17% { opacity: 1; rx: 0.22px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  54.35% { opacity: 1; rx: 7.33px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  54.4% { opacity: 0; rx: 7.33px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  65.17% { opacity: 0; rx: 7.4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  65.22% { opacity: 1; rx: 7.4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  72.17% { opacity: 1; rx: 4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  100% { opacity: 1; rx: 4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-}
-@keyframes la-globe-ban-meridian-3 {
-  41.69% { opacity: 0; rx: 7.34px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  41.74% { opacity: 1; rx: 7.34px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  46.52% { opacity: 1; rx: 5.16px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  50.87% { opacity: 1; rx: 2.48px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  51.25% { opacity: 1; rx: 2.42px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.25; }
-  51.3% { opacity: 1; rx: 2.19px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  53.91% { opacity: 1; rx: 0.32px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  54.3% { opacity: 1; rx: 0.05px; stroke-dasharray: 0.25 0.75; stroke-dashoffset: -0.25; }
-  54.35% { opacity: 1; rx: 0.05px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  61.74% { opacity: 1; rx: 5.3px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  65.22% { opacity: 1; rx: 7.27px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-  65.27% { opacity: 0; rx: 7.27px; stroke-dasharray: 0.22 0.78; stroke-dashoffset: -0.03; }
-}
-@keyframes la-globe-ban-jolt {
-  0%, 71% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: translate(-1px, 1px); animation-timing-function: steps(1, end); }
-  80%, 100% { transform: none; }
-}
-@keyframes la-globe-ban-ban {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  18%, 60% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-globe-ban .la-globe-ban__art, .la-globe-ban .la-globe-ban__fx-globe, .la-globe-ban .la-globe-ban__fx-line, .la-globe-ban .la-globe-ban__axis, .la-globe-ban .la-globe-ban__fx-meridian-1, .la-globe-ban .la-globe-ban__fx-meridian-2, .la-globe-ban .la-globe-ban__fx-meridian-3, .la-globe-ban .la-globe-ban__body, .la-globe-ban .la-globe-ban__ban { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-globe-ban .la-globe-ban__ban, .la-globe-ban .la-globe-ban__halo, .la-globe-ban .la-globe-ban__world { animation: none !important; } }
 `
 
 export function GlobeBanIcon({ size = 24, animate, className, ...props }: GlobeBanIconProps) {
-  const id = `la-globe-ban-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -124,31 +70,23 @@ export function GlobeBanIcon({ size = 24, animate, className, ...props }: GlobeB
     >
       <style>{css}</style>
       <defs>
-        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <circle cx="18" cy="6" r="7" fill="#000" stroke="none" />
+        <mask id={`la-globe-ban-ban-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <g className="la-globe-ban__halo" stroke="#000" fill="none" strokeWidth={5.4}>
+            <circle cx="18" cy="6" r="4" fill="#000" stroke="none" />
+          </g>
         </mask>
       </defs>
-      <g className="la-globe-ban__body">
-        <g className="la-globe-ban__art">
+      <g className="la-globe-ban__world">
+        <g mask={`url(#la-globe-ban-ban-${uid})`}>
           <path d="M12 22a14.48 14.48 0 0 1-4.008-10C7.993 9.136 9 5.258 11 2.05A10 10 0 0 0 12 22" />
           <path d="M15.86 14a14.5 14.5 0 0 1-3.859 8 10 10 0 0 0 9.949-9" />
+          <path d="M2 12h10.5" />
         </g>
-        <path className="la-globe-ban__axis" d="M2 12h10.5" />
-        <g className="la-globe-ban__fx-globe">
-          <path className="la-globe-ban__fx-line" d="M11 2.05A10 10 0 0 0 12 22a10 10 0 0 0 9.949-9" />
-          <g mask={`url(#${id})`}>
-            <g className="la-globe-ban__axis">
-              <ellipse className="la-globe-ban__fx-meridian-1" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
-              <ellipse className="la-globe-ban__fx-meridian-2" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
-              <ellipse className="la-globe-ban__fx-meridian-3" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
-            </g>
-          </g>
+        <g className="la-globe-ban__ban">
+          <path d="m15.172 3.172 5.656 5.656" />
+          <circle cx="18" cy="6" r="4" />
         </g>
-      </g>
-      <g className="la-globe-ban__ban">
-        <path d="m15.172 3.172 5.656 5.656" />
-        <circle cx="18" cy="6" r="4" />
       </g>
     </svg>
   )

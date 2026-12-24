@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GalleryVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,33 @@ export interface GalleryVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Carousel: swiped on by one picture. The middle picture glides up and folds up into the thin edge at the top, while
-// the edge waiting at the bottom unfolds into the next picture right behind it, and a new edge grows in. It ends on
-// the same layout, so the next play is the next swipe.
+// Flicking through the album: one photo after another is swiped up through the frame, the hills, a heart, a smiling
+// face, until the next one is an empty frame again.
 const css = `
-.la-gallery-vertical .la-gallery-vertical__fx-next { opacity: 0; }
-.la-gallery-vertical:hover .la-gallery-vertical__card, .la-gallery-vertical.la-on .la-gallery-vertical__card { animation: la-gallery-vertical-fold .95s both; }
-.la-gallery-vertical:hover .la-gallery-vertical__fx-next, .la-gallery-vertical.la-on .la-gallery-vertical__fx-next { animation: la-gallery-vertical-unfold .95s both; }
-.la-gallery-vertical:hover .la-gallery-vertical__first, .la-gallery-vertical.la-on .la-gallery-vertical__first { animation: la-gallery-vertical-leave .95s both; }
-.la-gallery-vertical:hover .la-gallery-vertical__last, .la-gallery-vertical.la-on .la-gallery-vertical__last { animation: la-gallery-vertical-enter .95s both; }
-@keyframes la-gallery-vertical-fold {
-  0% { x: 3px; y: 6px; width: 18px; height: 12px; animation-timing-function: cubic-bezier(.5, 0, .5, .8); }
-  50% { x: 3px; y: 2px; width: 18px; height: 2.6px; animation-timing-function: steps(1, end); }
-  50.1%, 99.9% { x: 3px; y: 2px; width: 18px; height: 0.01px; animation-timing-function: steps(1, end); }
-  100% { x: 3px; y: 6px; width: 18px; height: 12px; }
+.la-gallery-vertical .la-gallery-vertical__fx-photos { opacity: 0; }
+.la-gallery-vertical:hover .la-gallery-vertical__fx-photos-film, .la-gallery-vertical.la-on .la-gallery-vertical__fx-photos-film { animation: la-gallery-vertical-film 1.26s both; }
+.la-gallery-vertical:hover .la-gallery-vertical__fx-photos, .la-gallery-vertical.la-on .la-gallery-vertical__fx-photos { animation: la-gallery-vertical-photos-show 1.26s both; }
+@keyframes la-gallery-vertical-film {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  4.76% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { transform: translate(0px, -12.4px); animation-timing-function: linear; }
+  28.57% { transform: translate(0px, -12.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.48% { transform: translate(0px, -24.8px); animation-timing-function: linear; }
+  52.38% { transform: translate(0px, -24.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.29% { transform: translate(0px, -37.2px); animation-timing-function: linear; }
+  76.19% { transform: translate(0px, -37.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.1%, 100% { transform: translate(0px, -49.6px); }
 }
-@keyframes la-gallery-vertical-unfold {
-  0% { opacity: 0; x: 3px; y: 22px; width: 18px; height: 0.01px; animation-timing-function: steps(1, end); }
-  21% { opacity: 1; x: 3px; y: 19.4px; width: 18px; height: 2.6px; animation-timing-function: cubic-bezier(.5, .1, .25, 1); }
-  80%, 99.9% { opacity: 1; x: 3px; y: 6px; width: 18px; height: 12px; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; x: 3px; y: 6px; width: 18px; height: 12px; }
+@keyframes la-gallery-vertical-photos-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.37% { opacity: 1; animation-timing-function: steps(1, end); }
+  89.68%, 100% { opacity: 0; }
 }
-@keyframes la-gallery-vertical-leave {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  26% { opacity: 1; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: steps(1, end); }
-  26.1%, 99.9% { opacity: 0; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
-}
-@keyframes la-gallery-vertical-enter {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  21% { opacity: 0; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; stroke-dasharray: 0.05 2; stroke-dashoffset: -0.475; animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
-  84%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-gallery-vertical .la-gallery-vertical__card, .la-gallery-vertical .la-gallery-vertical__fx-next, .la-gallery-vertical .la-gallery-vertical__first, .la-gallery-vertical .la-gallery-vertical__last { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-gallery-vertical .la-gallery-vertical__fx-photos-film, .la-gallery-vertical .la-gallery-vertical__fx-photos { animation: none !important; } }
 `
 
 export function GalleryVerticalIcon({ size = 24, animate, className, ...props }: GalleryVerticalIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,11 +48,30 @@ export function GalleryVerticalIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <path className="la-gallery-vertical__first" pathLength={1} d="M3 2h18" />
-      <rect className="la-gallery-vertical__card" width="18" height="12" x="3" y="6" rx="2" />
-      {/* the next picture, folded onto the far edge until the swipe */}
-      <rect className="la-gallery-vertical__fx-next" width="18" height="0.01" x="3" y="22" rx="2" />
-      <path className="la-gallery-vertical__last" pathLength={1} d="M3 22h18" />
+      <defs>
+        <clipPath id={`la-gallery-vertical-frame-${uid}`}>
+          <rect x="3.6" y="6.6" width="16.8" height="10.8" rx="1.4" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#la-gallery-vertical-frame-${uid})`}>
+        <g className="la-gallery-vertical__fx-photos" fill="currentColor" stroke="none">
+          <g className="la-gallery-vertical__fx-photos-film">
+            <g transform="translate(12 24.4)">
+              <circle className="la-gallery-vertical__fx-photos-pic" cx="3.4" cy="-1.5" r="1.7" />
+              <path className="la-gallery-vertical__fx-photos-pic" d="M-8.4 5.4V.4L-3.4-2.2 1.2 2.4 3.2 .9 8.4 3.6V5.4z" />
+            </g>
+            <g transform="translate(12 36.8)">
+              <path className="la-gallery-vertical__fx-photos-pic" fillRule="evenodd" d="M-8.4 -5.4H8.4V5.4H-8.4zM0 3.5 -2.9.5A1.9 1.9 0 0 1 0-1.9 1.9 1.9 0 0 1 2.9.5z" />
+            </g>
+            <g transform="translate(12 49.2)">
+              <path className="la-gallery-vertical__fx-photos-pic" fill="none" stroke="currentColor" d="M-1.9-1.7v.2M1.9-1.7v.2M-2.3 1.5c1.2 1.5 3.4 1.5 4.6 0" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <rect width="18" height="12" x="3" y="6" rx="2" />
+      <path d="M3 2h18" />
+      <path d="M3 22h18" />
     </svg>
   )
 }

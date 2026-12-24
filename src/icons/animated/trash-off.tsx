@@ -103,7 +103,7 @@ export function TrashOffIcon({ size = 24, animate, className, ...props }: TrashO
       <defs>
         <mask id={`la-trash-off-crease-${uid}`} maskUnits="userSpaceOnUse" x="-5" y="-5" width="10" height="10">
           <path fill="#fff" stroke="none" d="M-5-5H5V5H-5z" />
-          <path stroke="#000" strokeWidth={1} d="M-1.4-1.3.1-.2 1.6-1M.1-.2-.5 1.5" />
+          <path stroke="#000" strokeWidth={1} d="M-2-.7-.5-1.3.5.1 2.1-.6M-1.1 1.4.2 1.7 1.2 1.1" />
         </mask>
       </defs>
       <g className="la-trash-off__jolt">
@@ -128,7 +128,7 @@ export function TrashOffIcon({ size = 24, animate, className, ...props }: TrashO
         <g className="la-trash-off__fx-litter-toss">
           <g className="la-trash-off__fx-litter-arc">
             <g className="la-trash-off__fx-litter-spin" mask={`url(#la-trash-off-crease-${uid})`}>
-              <path className="la-trash-off__fx-litter-ball" fill="currentColor" strokeWidth={1} d="M-1.3-2.9 1-2.7 2.7-1.2 2.8.9 1.5 2.6-.8 2.9-2.7 1.5-2.8-.8z" />
+              <path className="la-trash-off__fx-litter-ball" fill="currentColor" strokeWidth={1} d="M-1.9-2.6-.4-3.2 1.3-2.5 2.6-2.4 2.8-.6 3.3.9 1.9 2.2.9 3.2-.9 2.7-2.3 2.6-2.7.9-3.3-.7z" />
             </g>
           </g>
         </g>

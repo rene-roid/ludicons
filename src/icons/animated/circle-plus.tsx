@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CirclePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,30 +6,76 @@ export interface CirclePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// One more: a plus is a minus with a bar added. The ring is a round window: the upright dips, then shoots up out of
-// the sign and away behind the top of the rim, leaving the crossbar alone for a beat; then it drops back in from
-// above, faster and faster, and slams down through the crossbar, driving the whole sign 1.2u down, and the finished
-// plus eases back up to its place. The bars keep their size and the ring is drawn over the window's edge.
+// One more, and one more, and one more: the button is pressed three times and every press adds another third of ink,
+// the plus turning white where it is under, until the ring is full to the brim; then the ink clears from the middle
+// (circle-minus counts the other way).
 const css = `
-.la-circle-plus:hover .la-circle-plus__upright, .la-circle-plus.la-on .la-circle-plus__upright { animation: la-circle-plus-drop 1s both; }
-.la-circle-plus:hover .la-circle-plus__bar, .la-circle-plus.la-on .la-circle-plus__bar { animation: la-circle-plus-knock 1s both; }
-@keyframes la-circle-plus-drop {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: translateY(1.6px); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
-  30%, 42% { transform: translateY(-15.5px); animation-timing-function: cubic-bezier(.4, 0, .9, .6); }
-  60%, 66% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  88%, 100% { transform: none; }
+.la-circle-plus .la-circle-plus__sign { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle-plus .la-circle-plus__fx-level { opacity: 0; }
+.la-circle-plus .la-circle-plus__fx-hole { transform: scale(0); transform-box: fill-box; transform-origin: center; }
+.la-circle-plus:hover .la-circle-plus__button, .la-circle-plus.la-on .la-circle-plus__button { animation: la-circle-plus-press 1.25s both; }
+.la-circle-plus:hover .la-circle-plus__fx-level, .la-circle-plus.la-on .la-circle-plus__fx-level { animation: la-circle-plus-level 1.25s both, la-circle-plus-level-show 1.25s both; }
+.la-circle-plus:hover .la-circle-plus__fx-hole, .la-circle-plus.la-on .la-circle-plus__fx-hole { animation: la-circle-plus-clear 1.25s both; }
+.la-circle-plus:hover .la-circle-plus__sign, .la-circle-plus.la-on .la-circle-plus__sign { animation: la-circle-plus-tap 1.25s both; }
+@keyframes la-circle-plus-press {
+  0% { transform: none; animation-timing-function: linear; }
+  3.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  8% { transform: translate(0px, 1px); animation-timing-function: linear; }
+  9.6% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.8% { transform: none; animation-timing-function: linear; }
+  22.4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.2% { transform: translate(0px, 1px); animation-timing-function: linear; }
+  28.8% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36% { transform: none; animation-timing-function: linear; }
+  41.6% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.4% { transform: translate(0px, 1px); animation-timing-function: linear; }
+  48% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.2%, 100% { transform: none; }
 }
-@keyframes la-circle-plus-knock {
-  0%, 57% { transform: none; animation-timing-function: linear; }
-  60%, 66% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-circle-plus-level {
+  0% { transform: translate(0px, 23.5px); animation-timing-function: linear; }
+  8% { transform: translate(0px, 23.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  18.4% { transform: translate(0px, 15.3px); animation-timing-function: linear; }
+  27.2% { transform: translate(0px, 15.3px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  37.6% { transform: translate(0px, 8.7px); animation-timing-function: linear; }
+  46.4% { transform: translate(0px, 8.7px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  56.8% { transform: none; animation-timing-function: linear; }
+  93.2% { transform: none; animation-timing-function: steps(1, end); }
+  93.28%, 100% { transform: translate(0px, 23.5px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-plus .la-circle-plus__upright, .la-circle-plus .la-circle-plus__bar { animation: none !important; } }
+@keyframes la-circle-plus-level-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.4% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.92%, 100% { opacity: 0; }
+}
+@keyframes la-circle-plus-clear {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  73.6% { transform: scale(0.05); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.8% { transform: none; animation-timing-function: steps(1, end); }
+  93.2%, 100% { transform: scale(0); }
+}
+@keyframes la-circle-plus-tap {
+  0% { transform: none; animation-timing-function: linear; }
+  3.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  8% { transform: scale(0.74); animation-timing-function: linear; }
+  9.6% { transform: scale(0.74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  17.6% { transform: none; animation-timing-function: linear; }
+  22.4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.2% { transform: scale(0.74); animation-timing-function: linear; }
+  28.8% { transform: scale(0.74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36.8% { transform: none; animation-timing-function: linear; }
+  41.6% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.4% { transform: scale(0.74); animation-timing-function: linear; }
+  48% { transform: scale(0.74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56% { transform: scale(1.2); animation-timing-function: linear; }
+  72% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89.6%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-plus .la-circle-plus__button, .la-circle-plus .la-circle-plus__fx-level, .la-circle-plus .la-circle-plus__fx-hole, .la-circle-plus .la-circle-plus__sign { animation: none !important; } }
 `
 
 export function CirclePlusIcon({ size = 24, animate, className, ...props }: CirclePlusIconProps) {
-  const maskId = `la-circle-plus-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,16 +92,34 @@ export function CirclePlusIcon({ size = 24, animate, className, ...props }: Circ
     >
       <style>{css}</style>
       <defs>
-        {/* the round window: ends in the middle of the ring's stroke, so the bar slips behind the rim */}
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <circle cx="12" cy="12" r="10" fill="#fff" stroke="none" />
+        <mask id={`la-circle-plus-dry-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <rect className="la-circle-plus__fx-level" x="0" y="0" width="24" height="24" fill="#000" stroke="none" />
+          <circle className="la-circle-plus__fx-hole" cx="12" cy="12" r="11" fill="#fff" stroke="none" />
+        </mask>
+        <mask id={`la-circle-plus-wet-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <circle cx="12" cy="12" r="11" fill="#fff" stroke="none" />
+          <circle className="la-circle-plus__fx-hole" cx="12" cy="12" r="11" fill="#000" stroke="none" />
+          <g stroke="#000">
+            <g className="la-circle-plus__sign">
+              <path d="M8 12h8" />
+              <path d="M12 8v8" />
+            </g>
+          </g>
         </mask>
       </defs>
-      <g mask={`url(#${maskId})`}>
-        <path className="la-circle-plus__bar" d="M8 12h8" />
-        <path className="la-circle-plus__upright" d="M12 8v8" />
+      <g className="la-circle-plus__button">
+        <g mask={`url(#la-circle-plus-dry-${uid})`}>
+          <g className="la-circle-plus__sign">
+            <path d="M8 12h8" />
+            <path d="M12 8v8" />
+          </g>
+        </g>
+        <g mask={`url(#la-circle-plus-wet-${uid})`}>
+          <rect className="la-circle-plus__fx-level" x="0" y="0" width="24" height="24" fill="currentColor" stroke="none" />
+        </g>
+        <circle cx="12" cy="12" r="10" />
       </g>
-      <circle cx="12" cy="12" r="10" />
     </svg>
   )
 }

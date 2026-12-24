@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GlobeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,8 +6,8 @@ export interface GlobeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Spun by hand: the globe is wound back a little, then whirls round, its meridians sweeping across the front from
-// left to right while the axis leans over, and it glides upright to a stop.
+// Round the world: the globe leans over and spins, and a plane comes up over the edge, grows as it crosses the front
+// and is gone over the horizon on the other side.
 // The meridians are true projections: ellipses whose half width is the sine of their longitude, half drawn with a dash.
 const css = `
 .la-globe .la-globe__fx-globe, .la-globe .la-globe__fx-meridian-1, .la-globe .la-globe__fx-meridian-2, .la-globe .la-globe__fx-meridian-3 { opacity: 0; }
@@ -86,10 +86,33 @@ const css = `
   66.96% { opacity: 1; rx: 7.4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.75; }
   67.01% { opacity: 0; rx: 7.4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.75; }
 }
-@media (prefers-reduced-motion: reduce) { .la-globe .la-globe__art, .la-globe .la-globe__fx-globe, .la-globe .la-globe__axis, .la-globe .la-globe__fx-meridian-1, .la-globe .la-globe__fx-meridian-2, .la-globe .la-globe__fx-meridian-3 { animation: none !important; } }
+.la-globe .la-globe__fx-flight-plane { transform-origin: 0 0; }
+.la-globe .la-globe__fx-flight { opacity: 0; }
+.la-globe:hover .la-globe__fx-flight-plane, .la-globe.la-on .la-globe__fx-flight-plane { animation: la-globe-fly 1.15s both; }
+.la-globe:hover .la-globe__fx-flight, .la-globe.la-on .la-globe__fx-flight { animation: la-globe-flight-show 1.15s both; }
+@keyframes la-globe-fly {
+  0% { transform: translate(3.6px, 15.74px) rotate(-37.04deg) scale(0.1) translate(-12px, -12px); animation-timing-function: steps(1, end); }
+  14.78% { transform: translate(3.6px, 15.74px) rotate(-37.04deg) scale(0.1) translate(-12px, -12px); animation-timing-function: linear; }
+  21.84% { transform: translate(3.74px, 14.7px) rotate(-16.83deg) scale(0.25) translate(-12px, -12px); animation-timing-function: linear; }
+  28.89% { transform: translate(4.88px, 13.34px) rotate(2.39deg) scale(0.35) translate(-12px, -12px); animation-timing-function: linear; }
+  35.94% { transform: translate(6.88px, 11.81px) rotate(11.73deg) scale(0.42) translate(-12px, -12px); animation-timing-function: linear; }
+  43% { transform: translate(9.5px, 10.31px) rotate(18.15deg) scale(0.46) translate(-12px, -12px); animation-timing-function: linear; }
+  50.05% { transform: translate(12.42px, 9.01px) rotate(23.85deg) scale(0.46) translate(-12px, -12px); animation-timing-function: linear; }
+  57.1% { transform: translate(15.29px, 8.07px) rotate(30.27deg) scale(0.42) translate(-12px, -12px); animation-timing-function: linear; }
+  64.15% { transform: translate(17.76px, 7.61px) rotate(39.61deg) scale(0.35) translate(-12px, -12px); animation-timing-function: linear; }
+  71.21% { transform: translate(19.54px, 7.67px) rotate(58.83deg) scale(0.25) translate(-12px, -12px); animation-timing-function: linear; }
+  78.26%, 100% { transform: translate(20.4px, 8.26px) rotate(79.04deg) scale(0.1) translate(-12px, -12px); }
+}
+@keyframes la-globe-flight-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  14.78% { opacity: 1; animation-timing-function: steps(1, end); }
+  77.83%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-globe .la-globe__fx-flight-plane, .la-globe .la-globe__fx-flight, .la-globe .la-globe__art, .la-globe .la-globe__fx-globe, .la-globe .la-globe__axis, .la-globe .la-globe__fx-meridian-1, .la-globe .la-globe__fx-meridian-2, .la-globe .la-globe__fx-meridian-3 { animation: none !important; } }
 `
 
 export function GlobeIcon({ size = 24, animate, className, ...props }: GlobeIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -105,17 +128,30 @@ export function GlobeIcon({ size = 24, animate, className, ...props }: GlobeIcon
       {...props}
     >
       <style>{css}</style>
-      <g className="la-globe__art">
-        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-      </g>
-      <circle cx="12" cy="12" r="10" />
-      <path className="la-globe__axis" d="M2 12h20" />
-      <g className="la-globe__fx-globe">
-        <g className="la-globe__axis">
-          <ellipse className="la-globe__fx-meridian-1" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
-          <ellipse className="la-globe__fx-meridian-2" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
-          <ellipse className="la-globe__fx-meridian-3" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
+      <defs>
+        <mask id={`la-globe-sky-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g className="la-globe__fx-flight">
+            <path className="la-globe__fx-flight-plane" fill="#000" stroke="#000" strokeWidth={5} d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#la-globe-sky-${uid})`}>
+        <g className="la-globe__art">
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
         </g>
+        <circle cx="12" cy="12" r="10" />
+        <path className="la-globe__axis" d="M2 12h20" />
+        <g className="la-globe__fx-globe">
+          <g className="la-globe__axis">
+            <ellipse className="la-globe__fx-meridian-1" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
+            <ellipse className="la-globe__fx-meridian-2" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
+            <ellipse className="la-globe__fx-meridian-3" cx="12" cy="12" rx="4" ry="10" pathLength={1} />
+          </g>
+        </g>
+      </g>
+      <g className="la-globe__fx-flight">
+        <path className="la-globe__fx-flight-plane" fill="currentColor" stroke="none" d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
       </g>
     </svg>
   )

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface SquareArrowLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,28 +6,41 @@ export interface SquareArrowLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Ram: the arrow backs up to the far side of the box, charges the way it points and rams the left wall from the
-// inside, knocking the whole box 2u along with it; they lean there for a beat, then both ease home. The box only
-// starts to move in the frame the arrowhead gets there.
+// A direction sign lights up: ink floods the box to the left until it is a solid sign with a white arrow, and
+// arrows stream through it the way it points, one after another, slowing down until the last one stops in the
+// middle; then the light runs out the same way and the arrow is black again. Whatever part of an arrow is over the
+// ink is cut out of it, so it is always white on black or black on white.
 const css = `
-.la-square-arrow-left:hover .la-square-arrow-left__arrow, .la-square-arrow-left.la-on .la-square-arrow-left__arrow { animation: la-square-arrow-left-charge 1s both; }
-.la-square-arrow-left:hover .la-square-arrow-left__box, .la-square-arrow-left.la-on .la-square-arrow-left__box { animation: la-square-arrow-left-shove 1s both; }
-@keyframes la-square-arrow-left-charge {
+.la-square-arrow-left .la-square-arrow-left__fx-ink, .la-square-arrow-left .la-square-arrow-left__fx-next { opacity: 0; }
+.la-square-arrow-left:hover .la-square-arrow-left__run, .la-square-arrow-left.la-on .la-square-arrow-left__run { animation: la-square-arrow-left-run 1.15s both; }
+.la-square-arrow-left:hover .la-square-arrow-left__fx-ink, .la-square-arrow-left.la-on .la-square-arrow-left__fx-ink { animation: la-square-arrow-left-ink 1.15s both; }
+.la-square-arrow-left:hover .la-square-arrow-left__fx-next, .la-square-arrow-left.la-on .la-square-arrow-left__fx-next { animation: la-square-arrow-left-next 1.15s both; }
+@keyframes la-square-arrow-left-run {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  22%, 27% { transform: translateX(2.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
-  38% { transform: translateX(-3px); animation-timing-function: linear; }
-  42%, 53% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
-  90%, 100% { transform: none; }
+  17.4% { transform: translate(1.5px, 0px); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
+  76.5%, 93% { transform: translate(-30px, 0px); animation-timing-function: steps(1, end); }
+  93.1%, 100% { transform: none; }
 }
-@keyframes la-square-arrow-left-shove {
-  0%, 38% { transform: none; animation-timing-function: linear; }
-  42%, 53% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.25, .6, .3, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-square-arrow-left-ink {
+  0% { transform: translate(24px, 0px); opacity: 0; animation-timing-function: steps(1, end); }
+  5.2% { transform: translate(21px, 0px); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.6%, 74.8% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.2% { transform: translate(-21px, 0px); opacity: 1; animation-timing-function: steps(1, end); }
+  92.3%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-square-arrow-left .la-square-arrow-left__arrow, .la-square-arrow-left .la-square-arrow-left__box { animation: none !important; } }
+@keyframes la-square-arrow-left-next {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  18.3% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.1%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-square-arrow-left .la-square-arrow-left__run, .la-square-arrow-left .la-square-arrow-left__fx-ink, .la-square-arrow-left .la-square-arrow-left__fx-next { animation: none !important; } }
 `
 
 export function SquareArrowLeftIcon({ size = 24, animate, className, ...props }: SquareArrowLeftIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const outsideId = `la-square-arrow-left-outside-${uid}`
+  const cutoutId = `la-square-arrow-left-cutout-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,11 +56,35 @@ export function SquareArrowLeftIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-square-arrow-left__box" width="18" height="18" x="3" y="3" rx="2" />
-      <g className="la-square-arrow-left__arrow">
-        <path d="m12 8-4 4 4 4" />
-        <path d="M16 12H8" />
+      <defs>
+        <mask id={outsideId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="3" y="3" width="18" height="18" rx="2" fill="#fff" stroke="none" />
+          <rect className="la-square-arrow-left__fx-ink" x="0" y="0" width="24" height="24" fill="#000" stroke="none" />
+        </mask>
+        <mask id={cutoutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="3" y="3" width="18" height="18" rx="2" fill="#fff" stroke="none" />
+          <g className="la-square-arrow-left__run" stroke="#000">
+            <path d="m12 8-4 4 4 4" />
+            <path d="M16 12H8" />
+            <g transform="translate(15 0)"><path d="m12 8-4 4 4 4" /><path d="M16 12H8" /></g>
+            <g transform="translate(30 0)"><path d="m12 8-4 4 4 4" /><path d="M16 12H8" /></g>
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#${outsideId})`}>
+        <g className="la-square-arrow-left__run">
+          <path d="m12 8-4 4 4 4" />
+          <path d="M16 12H8" />
+          <path className="la-square-arrow-left__fx-next" transform="translate(15 0)" d="m12 8-4 4 4 4" />
+          <path className="la-square-arrow-left__fx-next" transform="translate(15 0)" d="M16 12H8" />
+          <path className="la-square-arrow-left__fx-next" transform="translate(30 0)" d="m12 8-4 4 4 4" />
+          <path className="la-square-arrow-left__fx-next" transform="translate(30 0)" d="M16 12H8" />
+        </g>
       </g>
+      <g mask={`url(#${cutoutId})`}>
+        <rect className="la-square-arrow-left__fx-ink" x="0" y="0" width="24" height="24" fill="currentColor" stroke="none" />
+      </g>
+      <rect width="18" height="18" x="3" y="3" rx="2" />
     </svg>
   )
 }

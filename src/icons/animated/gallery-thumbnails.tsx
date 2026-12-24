@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GalleryThumbnailsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,27 +6,85 @@ export interface GalleryThumbnailsIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Another thumbnail is picked: the big picture shrinks down into the first thumbnail, then the last thumbnail opens
-// up into the big picture. Both boxes change size, not scale, so the lines stay the same width.
+// Slideshow: the four thumbnails are picked one after another, each stretching out while it is on, and its picture
+// comes up large in the frame: the hills, a heart, a smiling face, the moon.
 const css = `
-.la-gallery-thumbnails .la-gallery-thumbnails__fx-next { opacity: 0; }
-.la-gallery-thumbnails:hover .la-gallery-thumbnails__picture, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__picture { animation: la-gallery-thumbnails-close 1.1s both; }
-.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-next, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-next { animation: la-gallery-thumbnails-open 1.1s both; }
-@keyframes la-gallery-thumbnails-close {
-  0% { x: 3px; y: 3px; width: 18px; height: 14px; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
-  36%, 99.9% { x: 4px; y: 21px; width: 1px; height: 0.01px; animation-timing-function: steps(1, end); }
-  100% { x: 3px; y: 3px; width: 18px; height: 14px; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-hills { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-1 { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-1 { transform-box: fill-box; transform-origin: center; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-heart { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-2 { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-2 { transform-box: fill-box; transform-origin: center; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-face { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-3 { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-3 { transform-box: fill-box; transform-origin: center; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-moon { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-4 { opacity: 0; }
+.la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-4 { transform-box: fill-box; transform-origin: center; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-hills, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-hills { animation: la-gallery-thumbnails-hills-show 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-pick-1, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-pick-1 { animation: la-gallery-thumbnails-pick-1 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-heart, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-heart { animation: la-gallery-thumbnails-heart-show 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-pick-2, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-pick-2 { animation: la-gallery-thumbnails-pick-2 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-face, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-face { animation: la-gallery-thumbnails-face-show 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-pick-3, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-pick-3 { animation: la-gallery-thumbnails-pick-3 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-moon, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-moon { animation: la-gallery-thumbnails-moon-show 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__fx-pick-4, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__fx-pick-4 { animation: la-gallery-thumbnails-pick-4 1.35s both; }
+.la-gallery-thumbnails:hover .la-gallery-thumbnails__dots, .la-gallery-thumbnails.la-on .la-gallery-thumbnails__dots { animation: la-gallery-thumbnails-dots 1.35s both; }
+@keyframes la-gallery-thumbnails-hills-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  27.41%, 100% { opacity: 0; }
 }
-@keyframes la-gallery-thumbnails-open {
-  0% { opacity: 0; x: 19px; y: 21px; width: 1px; height: 0.01px; animation-timing-function: steps(1, end); }
-  34% { opacity: 1; x: 19px; y: 21px; width: 1px; height: 0.01px; animation-timing-function: cubic-bezier(.4, .3, .3, 1); }
-  86%, 99.9% { opacity: 1; x: 3px; y: 3px; width: 18px; height: 14px; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; x: 3px; y: 3px; width: 18px; height: 14px; }
+@keyframes la-gallery-thumbnails-pick-1 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.44% { opacity: 1; stroke-width: 2px; transform: scaleX(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  11.11% { opacity: 1; stroke-width: 2.6px; transform: none; animation-timing-function: steps(1, end); }
+  25.19%, 100% { opacity: 0; stroke-width: 2px; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-gallery-thumbnails .la-gallery-thumbnails__picture, .la-gallery-thumbnails .la-gallery-thumbnails__fx-next { animation: none !important; } }
+@keyframes la-gallery-thumbnails-heart-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  27.41% { opacity: 1; animation-timing-function: steps(1, end); }
+  48.15%, 100% { opacity: 0; }
+}
+@keyframes la-gallery-thumbnails-pick-2 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  25.19% { opacity: 1; stroke-width: 2px; transform: scaleX(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.85% { opacity: 1; stroke-width: 2.6px; transform: none; animation-timing-function: steps(1, end); }
+  45.93%, 100% { opacity: 0; stroke-width: 2px; transform: none; }
+}
+@keyframes la-gallery-thumbnails-face-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  48.15% { opacity: 1; animation-timing-function: steps(1, end); }
+  68.89%, 100% { opacity: 0; }
+}
+@keyframes la-gallery-thumbnails-pick-3 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  45.93% { opacity: 1; stroke-width: 2px; transform: scaleX(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.59% { opacity: 1; stroke-width: 2.6px; transform: none; animation-timing-function: steps(1, end); }
+  66.67%, 100% { opacity: 0; stroke-width: 2px; transform: none; }
+}
+@keyframes la-gallery-thumbnails-moon-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  68.89% { opacity: 1; animation-timing-function: steps(1, end); }
+  87.41%, 100% { opacity: 0; }
+}
+@keyframes la-gallery-thumbnails-pick-4 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  66.67% { opacity: 1; stroke-width: 2px; transform: scaleX(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  73.33% { opacity: 1; stroke-width: 2.6px; transform: none; animation-timing-function: steps(1, end); }
+  87.41%, 100% { opacity: 0; stroke-width: 2px; transform: none; }
+}
+@keyframes la-gallery-thumbnails-dots {
+  0% { stroke-dasharray: 1.05 3; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  4.44% { stroke-dasharray: .05 3; transform: translateX(.5px); animation-timing-function: linear; }
+  87.41% { stroke-dasharray: .05 3; transform: translateX(.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94.81%, 100% { stroke-dasharray: 1.05 3; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-gallery-thumbnails .la-gallery-thumbnails__fx-hills, .la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-1, .la-gallery-thumbnails .la-gallery-thumbnails__fx-heart, .la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-2, .la-gallery-thumbnails .la-gallery-thumbnails__fx-face, .la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-3, .la-gallery-thumbnails .la-gallery-thumbnails__fx-moon, .la-gallery-thumbnails .la-gallery-thumbnails__fx-pick-4, .la-gallery-thumbnails .la-gallery-thumbnails__dots { animation: none !important; } }
 `
 
 export function GalleryThumbnailsIcon({ size = 24, animate, className, ...props }: GalleryThumbnailsIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -42,13 +100,43 @@ export function GalleryThumbnailsIcon({ size = 24, animate, className, ...props 
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-gallery-thumbnails__picture" width="18" height="14" x="3" y="3" rx="2" />
-      {/* the picture that opens out of the last thumbnail */}
-      <rect className="la-gallery-thumbnails__fx-next" width="1" height=".01" x="19" y="21" rx="2" />
-      <path d="M4 21h1" />
-      <path d="M9 21h1" />
-      <path d="M14 21h1" />
-      <path d="M19 21h1" />
+      <defs>
+        <clipPath id={`la-gallery-thumbnails-frame-${uid}`}>
+          <rect x="3.6" y="3.6" width="16.8" height="12.8" rx="1.4" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#la-gallery-thumbnails-frame-${uid})`} fill="currentColor" stroke="none">
+        <g className="la-gallery-thumbnails__fx-hills">
+          <g transform="translate(12 10)">
+            <circle className="la-gallery-thumbnails__fx-hills-pic" cx="3.4" cy="-1.5" r="1.7" />
+            <path className="la-gallery-thumbnails__fx-hills-pic" d="M-8.4 6.4V.4L-3.4-2.2 1.2 2.4 3.2 .9 8.4 3.6V6.4z" />
+          </g>
+        </g>
+        <g className="la-gallery-thumbnails__fx-heart">
+          <g transform="translate(12 10)">
+            <path className="la-gallery-thumbnails__fx-heart-pic" fillRule="evenodd" d="M-8.4 -6.4H8.4V6.4H-8.4zM0 3.5 -2.9.5A1.9 1.9 0 0 1 0-1.9 1.9 1.9 0 0 1 2.9.5z" />
+          </g>
+        </g>
+        <g className="la-gallery-thumbnails__fx-face">
+          <g transform="translate(12 10)">
+            <path className="la-gallery-thumbnails__fx-face-pic" fill="none" stroke="currentColor" d="M-1.9-1.7v.2M1.9-1.7v.2M-2.3 1.5c1.2 1.5 3.4 1.5 4.6 0" />
+          </g>
+        </g>
+        <g className="la-gallery-thumbnails__fx-moon">
+          <g transform="translate(12 10)">
+            <path className="la-gallery-thumbnails__fx-moon-pic" fillRule="evenodd" d="M-8.4 -6.4H8.4V6.4H-8.4zM.6-3.2A3.2 3.2 0 1 0 3.2.6 2.5 2.5 0 0 1 .6-3.2z" />
+          </g>
+        </g>
+      </g>
+      <rect width="18" height="14" x="3" y="3" rx="2" />
+      <path className="la-gallery-thumbnails__dots" d="M4 21h1" />
+      <path className="la-gallery-thumbnails__dots" d="M9 21h1" />
+      <path className="la-gallery-thumbnails__dots" d="M14 21h1" />
+      <path className="la-gallery-thumbnails__dots" d="M19 21h1" />
+      <path className="la-gallery-thumbnails__fx-pick-1" d="M3.4 21h2.2" />
+      <path className="la-gallery-thumbnails__fx-pick-2" d="M8.4 21h2.2" />
+      <path className="la-gallery-thumbnails__fx-pick-3" d="M13.4 21h2.2" />
+      <path className="la-gallery-thumbnails__fx-pick-4" d="M18.4 21h2.2" />
     </svg>
   )
 }

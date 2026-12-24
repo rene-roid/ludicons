@@ -6,25 +6,66 @@ export interface CircleUserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Peekaboo: the person in the round window ducks down behind the bottom of the rim, falling faster and faster, and
-// is gone for a moment; then the top of their head slowly rises back over the rim and peeks, cut off by it, and the
-// whole person pops back up into place. The bust is masked to the ring's centre line, so it slips behind the rim;
-// its shoulders end on that line, so at rest the mask hides nothing the ring's stroke doesn't already cover.
+// Pick an avatar: the person ducks out of the round picture and up pops a cat, ears and all, and blinks; it ducks
+// too and up comes a robot, which blinks as well; then the person is back: no, just me.
 const css = `
-.la-circle-user:hover .la-circle-user__bust, .la-circle-user.la-on .la-circle-user__bust { animation: la-circle-user-duck 1.3s both; }
-@keyframes la-circle-user-duck {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .75, .3); }
-  16%, 20% { transform: translateY(16px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36%, 56% { transform: translateY(8.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86%, 100% { transform: none; }
+.la-circle-user .la-circle-user__fx-cat { opacity: 0; }
+.la-circle-user .la-circle-user__fx-bot { opacity: 0; }
+.la-circle-user .la-circle-user__cat-eyes { transform-box: view-box; transform-origin: 12px 11.6px; }
+.la-circle-user .la-circle-user__bot-eyes { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle-user:hover .la-circle-user__bust, .la-circle-user.la-on .la-circle-user__bust { animation: la-circle-user-bust 1.35s both; }
+.la-circle-user:hover .la-circle-user__fx-cat, .la-circle-user.la-on .la-circle-user__fx-cat { animation: la-circle-user-cat-show 1.35s both, la-circle-user-cat 1.35s both; }
+.la-circle-user:hover .la-circle-user__fx-bot, .la-circle-user.la-on .la-circle-user__fx-bot { animation: la-circle-user-bot-show 1.35s both, la-circle-user-bot 1.35s both; }
+.la-circle-user:hover .la-circle-user__cat-eyes, .la-circle-user.la-on .la-circle-user__cat-eyes { animation: la-circle-user-cat-eyes-blink 1.35s both; }
+.la-circle-user:hover .la-circle-user__bot-eyes, .la-circle-user.la-on .la-circle-user__bot-eyes { animation: la-circle-user-bot-eyes-blink 1.35s both; }
+@keyframes la-circle-user-bust {
+  0% { transform: none; animation-timing-function: linear; }
+  1.48% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  8.89% { transform: translate(0px, 17px); animation-timing-function: linear; }
+  68.89% { transform: translate(0px, 17px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  80%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-user .la-circle-user__bust { animation: none !important; } }
+@keyframes la-circle-user-cat-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  8.15% { opacity: 1; animation-timing-function: steps(1, end); }
+  37.78%, 100% { opacity: 0; }
+}
+@keyframes la-circle-user-bot-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  37.78% { opacity: 1; animation-timing-function: steps(1, end); }
+  69.63%, 100% { opacity: 0; }
+}
+@keyframes la-circle-user-cat {
+  0% { transform: translate(0px, 17px); animation-timing-function: linear; }
+  8.52% { transform: translate(0px, 17px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.63% { transform: none; animation-timing-function: linear; }
+  29.63% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  37.04%, 100% { transform: translate(0px, 17px); }
+}
+@keyframes la-circle-user-bot {
+  0% { transform: translate(0px, 17px); animation-timing-function: linear; }
+  38.15% { transform: translate(0px, 17px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.26% { transform: none; animation-timing-function: linear; }
+  61.11% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  68.52%, 100% { transform: translate(0px, 17px); }
+}
+@keyframes la-circle-user-cat-eyes-blink {
+  0% { transform: none; animation-timing-function: linear; }
+  22.22% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.56% { transform: scaleY(.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  28.89%, 100% { transform: none; }
+}
+@keyframes la-circle-user-bot-eyes-blink {
+  0% { transform: none; animation-timing-function: linear; }
+  51.85% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.19% { transform: scaleY(.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  58.52%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-user .la-circle-user__bust, .la-circle-user .la-circle-user__fx-cat, .la-circle-user .la-circle-user__fx-bot, .la-circle-user .la-circle-user__cat-eyes, .la-circle-user .la-circle-user__bot-eyes { animation: none !important; } }
 `
 
 export function CircleUserIcon({ size = 24, animate, className, ...props }: CircleUserIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const windowId = `la-circle-user-window-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -41,14 +82,32 @@ export function CircleUserIcon({ size = 24, animate, className, ...props }: Circ
     >
       <style>{css}</style>
       <defs>
-        <mask id={windowId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <circle cx="12" cy="12" r="10" fill="white" />
+        <mask id={`la-circle-user-window-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <circle cx="12" cy="12" r="10" fill="#fff" />
+        </mask>
+        <mask id={`la-circle-user-cat-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <path className="la-circle-user__cat-eyes" stroke="#000" strokeWidth={2.2} d="M9.3 11.3v.6M14.7 11.3v.6" />
+          <path stroke="#000" strokeWidth={1.4} d="M10.7 15q.65.7 1.3 0 .65.7 1.3 0" />
+        </mask>
+        <mask id={`la-circle-user-bot-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <path className="la-circle-user__bot-eyes" stroke="#000" strokeWidth={2.4} strokeLinecap="butt" d="M9.4 10.8v2.4M14.6 10.8v2.4" />
+          <path stroke="#000" strokeWidth={1.4} strokeLinecap="butt" d="M9.3 15.8h5.4" />
         </mask>
       </defs>
-      <g mask={`url(#${windowId})`}>
+      <g mask={`url(#la-circle-user-window-${uid})`}>
         <g className="la-circle-user__bust">
           <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" />
           <circle cx="12" cy="10" r="3" />
+        </g>
+        <g className="la-circle-user__fx-cat">
+          <path className="la-circle-user__fx-cat-head" mask={`url(#la-circle-user-cat-${uid})`} fill="currentColor" stroke="none" d="M6.6 9.6C5.9 7.3 6.2 5 7.2 4.8c1.1-.2 2.3 1.2 3 2.2a8 8 0 0 1 3.6 0c.7-1 1.9-2.4 3-2.2 1 .2 1.3 2.5.6 4.8.5.9.8 1.9.8 2.9 0 3.4-2.7 5.7-6.2 5.7s-6.2-2.3-6.2-5.7c0-1 .3-2 .8-2.9z" />
+        </g>
+        <g className="la-circle-user__fx-bot">
+          <path className="la-circle-user__fx-bot-head" mask={`url(#la-circle-user-bot-${uid})`} fill="currentColor" stroke="none" d="M7.8 8.2h8.4a1.6 1.6 0 0 1 1.6 1.6v6.8a1.6 1.6 0 0 1-1.6 1.6H7.8a1.6 1.6 0 0 1-1.6-1.6V9.8a1.6 1.6 0 0 1 1.6-1.6z" />
+          <path className="la-circle-user__fx-bot-aerial" strokeWidth={1.4} d="M12 8.5V6" />
+          <circle className="la-circle-user__fx-bot-bulb" cx="12" cy="5" r="1.5" fill="currentColor" stroke="none" />
         </g>
       </g>
       <circle cx="12" cy="12" r="10" />

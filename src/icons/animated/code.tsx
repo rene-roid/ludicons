@@ -6,35 +6,67 @@ export interface CodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Snapped shut (the bracket family's snap, as in brackets and braces): the two angle brackets open their arms wide
-// like jaws, then snap together so hard that their open ends meet in the middle and they lock into one closed
-// diamond, which squats a little with the click; they hold it a beat and ease back apart to their places. The frame
-// is full width, so the wind-up is the arms opening (scaleY about each tip) rather than a lean outward.
+// Every kind of bracket there is: the two are squeezed together like a key being hit, and out jumps the next pair,
+// curly, round, square, and the angle brackets again, one keystroke each.
 const css = `
-.la-code .la-code__left { transform-box: view-box; transform-origin: 2px 12px; }
-.la-code .la-code__right { transform-box: view-box; transform-origin: 22px 12px; }
-.la-code .la-code__box { transform-box: view-box; transform-origin: 12px 12px; }
-.la-code:hover .la-code__left, .la-code.la-on .la-code__left { animation: la-code-left 1.1s both; }
-.la-code:hover .la-code__right, .la-code.la-on .la-code__right { animation: la-code-right 1.1s both; }
-.la-code:hover .la-code__box, .la-code.la-on .la-code__box { animation: la-code-lock 1.1s both; }
-@keyframes la-code-left {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  34%, 44% { transform: translateX(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  76%, 100% { transform: none; }
+.la-code .la-code__fx-curly { opacity: 0; }
+.la-code .la-code__fx-round { opacity: 0; }
+.la-code .la-code__fx-square { opacity: 0; }
+.la-code:hover .la-code__left, .la-code.la-on .la-code__left { animation: la-code-press-left 1.2s both; }
+.la-code:hover .la-code__right, .la-code.la-on .la-code__right { animation: la-code-press-right 1.2s both; }
+.la-code:hover .la-code__fx-curly, .la-code.la-on .la-code__fx-curly { animation: la-code-curly-show 1.2s both; }
+.la-code:hover .la-code__fx-round, .la-code.la-on .la-code__fx-round { animation: la-code-round-show 1.2s both; }
+.la-code:hover .la-code__fx-square, .la-code.la-on .la-code__fx-square { animation: la-code-square-show 1.2s both; }
+.la-code:hover .la-code__angle, .la-code.la-on .la-code__angle { animation: la-code-angle 1.2s both; }
+@keyframes la-code-press-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  7.5% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.33% { transform: none; animation-timing-function: linear; }
+  23.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40% { transform: none; animation-timing-function: linear; }
+  45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50.83% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61.67% { transform: none; animation-timing-function: linear; }
+  66.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72.5% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  85%, 100% { transform: none; }
 }
-@keyframes la-code-right {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  20% { transform: scaleY(1.16); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
-  34%, 44% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  76%, 100% { transform: none; }
+@keyframes la-code-press-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  7.5% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.33% { transform: none; animation-timing-function: linear; }
+  23.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40% { transform: none; animation-timing-function: linear; }
+  45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50.83% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61.67% { transform: none; animation-timing-function: linear; }
+  66.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72.5% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  85%, 100% { transform: none; }
 }
-@keyframes la-code-lock {
-  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38% { transform: scale(1.08, .92); animation-timing-function: ease-in-out; }
-  44%, 100% { transform: none; }
+@keyframes la-code-curly-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  7.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  29.17%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-code .la-code__left, .la-code .la-code__right, .la-code .la-code__box { animation: none !important; } }
+@keyframes la-code-round-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  29.17% { opacity: 1; animation-timing-function: steps(1, end); }
+  50.83%, 100% { opacity: 0; }
+}
+@keyframes la-code-square-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  50.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  72.5%, 100% { opacity: 0; }
+}
+@keyframes la-code-angle {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  7.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  72.5%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-code .la-code__left, .la-code .la-code__right, .la-code .la-code__fx-curly, .la-code .la-code__fx-round, .la-code .la-code__fx-square, .la-code .la-code__angle { animation: none !important; } }
 `
 
 export function CodeIcon({ size = 24, animate, className, ...props }: CodeIconProps) {
@@ -53,9 +85,17 @@ export function CodeIcon({ size = 24, animate, className, ...props }: CodeIconPr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-code__box">
-        <path className="la-code__right" d="m16 18 6-6-6-6" />
-        <path className="la-code__left" d="m8 6-6 6 6 6" />
+      <g className="la-code__left">
+        <path className="la-code__angle" d="m8 6-6 6 6 6" />
+        <path className="la-code__fx-curly" d="M8.5 4.5H8a2.6 2.6 0 0 0-2.6 2.6v2.3A2.6 2.6 0 0 1 2.8 12a2.6 2.6 0 0 1 2.6 2.6v2.3A2.6 2.6 0 0 0 8 19.5h.5" />
+        <path className="la-code__fx-round" d="M7.5 4.5a11 11 0 0 0 0 15" />
+        <path className="la-code__fx-square" d="M8 4.5H3.5v15H8" />
+      </g>
+      <g className="la-code__right">
+        <path className="la-code__angle" d="m16 18 6-6-6-6" />
+        <path className="la-code__fx-curly" transform="matrix(-1 0 0 1 24 0)" d="M8.5 4.5H8a2.6 2.6 0 0 0-2.6 2.6v2.3A2.6 2.6 0 0 1 2.8 12a2.6 2.6 0 0 1 2.6 2.6v2.3A2.6 2.6 0 0 0 8 19.5h.5" />
+        <path className="la-code__fx-round" transform="matrix(-1 0 0 1 24 0)" d="M7.5 4.5a11 11 0 0 0 0 15" />
+        <path className="la-code__fx-square" transform="matrix(-1 0 0 1 24 0)" d="M8 4.5H3.5v15H8" />
       </g>
     </svg>
   )
