@@ -6,23 +6,99 @@ export interface LetterRIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// It puts its foot down: the leg is drawn up under the bowl, leaving a P, and stamped back out with a jolt.
+// R is for run: it has two legs, after all. The R hops up on its toes and sprints on the spot, legs flying, speed
+// lines streaming off its back, and pulls up in its place.
 const css = `
-.la-letter-r .la-letter-r__body { transform-box: view-box; transform-origin: 6px 20px; }
-.la-letter-r:hover .la-letter-r__leg, .la-letter-r.la-on .la-letter-r__leg { animation: la-letter-r-leg 1s both; }
-.la-letter-r:hover .la-letter-r__body, .la-letter-r.la-on .la-letter-r__body { animation: la-letter-r-body 1s both; }
-@keyframes la-letter-r-leg {
-  0% { stroke-dasharray: 1.05 2.5; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  26%, 42% { stroke-dasharray: 1.05 2.5; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  60%, 100% { stroke-dasharray: 1.05 2.5; stroke-dashoffset: 0; }
+.la-letter-r .la-letter-r__fx-runner { opacity: 0; }
+.la-letter-r .la-letter-r__fx-runner-back { transform-box: view-box; transform-origin: 6px 12px; }
+.la-letter-r .la-letter-r__fx-runner-front { transform-box: view-box; transform-origin: 10px 12px; }
+.la-letter-r .la-letter-r__fx-wind-a { opacity: 0; }
+.la-letter-r .la-letter-r__fx-wind-b { opacity: 0; }
+.la-letter-r:hover .la-letter-r__letter, .la-letter-r.la-on .la-letter-r__letter { animation: la-letter-r-letter 1.2s both; }
+.la-letter-r:hover .la-letter-r__kick, .la-letter-r.la-on .la-letter-r__kick { animation: la-letter-r-letter 1.2s both; }
+.la-letter-r:hover .la-letter-r__fx-runner, .la-letter-r.la-on .la-letter-r__fx-runner { animation: la-letter-r-runner 1.2s both; }
+.la-letter-r:hover .la-letter-r__fx-runner-back, .la-letter-r.la-on .la-letter-r__fx-runner-back { animation: la-letter-r-leg-a 1.2s both; }
+.la-letter-r:hover .la-letter-r__fx-runner-front, .la-letter-r.la-on .la-letter-r__fx-runner-front { animation: la-letter-r-leg-b 1.2s both; }
+.la-letter-r:hover .la-letter-r__run, .la-letter-r.la-on .la-letter-r__run { animation: la-letter-r-bob 1.2s both; }
+.la-letter-r:hover .la-letter-r__fx-wind-a, .la-letter-r.la-on .la-letter-r__fx-wind-a { animation: la-letter-r-wind-a 1.2s both; }
+.la-letter-r:hover .la-letter-r__fx-wind-b, .la-letter-r.la-on .la-letter-r__fx-wind-b { animation: la-letter-r-wind-b 1.2s both; }
+@keyframes la-letter-r-letter {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  98.33%, 100% { opacity: 1; }
 }
-@keyframes la-letter-r-body {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 42% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  60% { transform: rotate(-5deg); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
+@keyframes la-letter-r-runner {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  1.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  98.33%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-r .la-letter-r__leg, .la-letter-r .la-letter-r__body { animation: none !important; } }
+@keyframes la-letter-r-leg-a {
+  0% { transform: none; animation-timing-function: linear; }
+  5% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.25% { transform: rotate(34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35.83% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.42% { transform: rotate(34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.58% { transform: rotate(34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74.17% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.83%, 100% { transform: none; }
+}
+@keyframes la-letter-r-leg-b {
+  0% { transform: none; animation-timing-function: linear; }
+  5% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { transform: rotate(72deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.25% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35.83% { transform: rotate(72deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.42% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55% { transform: rotate(72deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.58% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74.17% { transform: rotate(72deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.83%, 100% { transform: none; }
+}
+@keyframes la-letter-r-bob {
+  0% { transform: none; animation-timing-function: linear; }
+  5% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { transform: translate(2.6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.46% { transform: translate(2.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.25% { transform: translate(2.6px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.04% { transform: translate(2.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35.83% { transform: translate(2.6px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.62% { transform: translate(2.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.42% { transform: translate(2.6px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50.21% { transform: translate(2.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55% { transform: translate(2.6px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.79% { transform: translate(2.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.58% { transform: translate(2.6px, 0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  69.38% { transform: translate(2.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74.17% { transform: translate(2.6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.83%, 100% { transform: none; }
+}
+@keyframes la-letter-r-wind-a {
+  0% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  19.17% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: linear; }
+  30% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
+  30.08% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  37.5% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: linear; }
+  48.33% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
+  48.42% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  55.83% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: linear; }
+  66.67% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
+  66.75%, 100% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; }
+}
+@keyframes la-letter-r-wind-b {
+  0% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  27.5% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: linear; }
+  38.33% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
+  38.42% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  45.83% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: linear; }
+  56.67% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
+  56.75% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  64.17% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: 0; animation-timing-function: linear; }
+  75% { opacity: 1; stroke-dasharray: 3 20; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
+  75.08%, 100% { opacity: 0; stroke-dasharray: 3 20; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-r .la-letter-r__letter, .la-letter-r .la-letter-r__kick, .la-letter-r .la-letter-r__fx-runner, .la-letter-r .la-letter-r__fx-runner-back, .la-letter-r .la-letter-r__fx-runner-front, .la-letter-r .la-letter-r__run, .la-letter-r .la-letter-r__fx-wind-a, .la-letter-r .la-letter-r__fx-wind-b { animation: none !important; } }
 `
 
 export function LetterRIcon({ size = 24, animate, className, ...props }: LetterRIconProps) {
@@ -41,10 +117,17 @@ export function LetterRIcon({ size = 24, animate, className, ...props }: LetterR
       {...props}
     >
       <style>{css}</style>
-      <g className="la-letter-r__body">
-        <path className="la-letter-r__leg" pathLength={1} d="m10 12 8 8" />
-        <path d="M6 12h8a4 4 0 0 0 0-8H7a1 1 0 0 0-1 1v15" />
+      <path className="la-letter-r__kick" d="m10 12 8 8" />
+      <path className="la-letter-r__letter" d="M6 12h8a4 4 0 0 0 0-8H7a1 1 0 0 0-1 1v15" />
+      <g className="la-letter-r__fx-runner">
+        <g className="la-letter-r__run">
+          <path className="la-letter-r__fx-runner-head" d="M6 12h8a4 4 0 0 0 0-8H7a1 1 0 0 0-1 1v7" />
+          <path className="la-letter-r__fx-runner-back" d="M6 12v8" />
+          <path className="la-letter-r__fx-runner-front" d="m10 12 8 8" />
+        </g>
       </g>
+      <path className="la-letter-r__fx-wind-a" d="M5 6.5H1.5" />
+      <path className="la-letter-r__fx-wind-b" d="M5 11H1.5" />
     </svg>
   )
 }

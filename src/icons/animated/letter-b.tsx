@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LetterBIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,87 @@ export interface LetterBIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The two bowls work like pistons on the stem: the upper one slides in as the lower one pushes out, then they swap and slide home.
+// B is for butterfly: the B steps to the middle and its mirror twin unfolds from the stem, and the two pairs of
+// wings are a butterfly, solid with white spots; it flaps three times and flutters up, then folds one side away and
+// is a B again.
 const css = `
-.la-letter-b .la-letter-b__fx-line { opacity: 0; }
-.la-letter-b:hover .la-letter-b__fx-line, .la-letter-b.la-on .la-letter-b__fx-line { opacity: 1; }
-.la-letter-b .la-letter-b__fx-stand { opacity: 0; }
-.la-letter-b:hover .la-letter-b__top, .la-letter-b.la-on .la-letter-b__top { animation: la-letter-b-top 1.05s both; }
-.la-letter-b:hover .la-letter-b__low, .la-letter-b.la-on .la-letter-b__low { animation: la-letter-b-low 1.05s both; }
-.la-letter-b:hover .la-letter-b__whole, .la-letter-b.la-on .la-letter-b__whole { animation: la-letter-b-whole 1.05s both; }
-.la-letter-b:hover .la-letter-b__fx-stand, .la-letter-b.la-on .la-letter-b__fx-stand { animation: la-letter-b-stand 1.05s both; }
-@keyframes la-letter-b-top {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 34% { transform: translateX(-6px); animation-timing-function: ease-in-out; }
-  60%, 68% { transform: translateX(3px); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
+.la-letter-b .la-letter-b__wing { transform-box: view-box; transform-origin: 6px 12px; }
+.la-letter-b .la-letter-b__fx-twin { transform-box: view-box; transform-origin: 6px 12px; }
+.la-letter-b .la-letter-b__fx-twin { opacity: 0; }
+.la-letter-b .la-letter-b__fx-fly { opacity: 0; }
+.la-letter-b .la-letter-b__right, .la-letter-b .la-letter-b__left { transform-box: view-box; transform-origin: 12px 12px; }
+.la-letter-b:hover .la-letter-b__wing, .la-letter-b.la-on .la-letter-b__wing { animation: la-letter-b-wing 1.25s both, la-letter-b-wing-hide 1.25s both; }
+.la-letter-b:hover .la-letter-b__fx-twin, .la-letter-b.la-on .la-letter-b__fx-twin { animation: la-letter-b-twin 1.25s both, la-letter-b-twin-show 1.25s both; }
+.la-letter-b:hover .la-letter-b__fx-fly, .la-letter-b.la-on .la-letter-b__fx-fly { animation: la-letter-b-fly-show 1.25s both; }
+.la-letter-b:hover .la-letter-b__right, .la-letter-b.la-on .la-letter-b__right { animation: la-letter-b-flap-r 1.25s both; }
+.la-letter-b:hover .la-letter-b__left, .la-letter-b.la-on .la-letter-b__left { animation: la-letter-b-flap-l 1.25s both; }
+.la-letter-b:hover .la-letter-b__up, .la-letter-b.la-on .la-letter-b__up { animation: la-letter-b-flutter 1.25s both; }
+@keyframes la-letter-b-wing {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.4% { transform: translateX(6px) scaleX(0.8); animation-timing-function: linear; }
+  79.2% { transform: translateX(6px) scaleX(0.8); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-letter-b-low {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 34% { transform: translateX(2.6px); animation-timing-function: ease-in-out; }
-  60%, 68% { transform: translateX(-7px); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
-}
-@keyframes la-letter-b-whole {
+@keyframes la-letter-b-wing-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  .1%, 99.9% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+  20.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  76%, 100% { opacity: 1; }
 }
-@keyframes la-letter-b-stand {
+@keyframes la-letter-b-twin {
+  0% { transform: translateX(6px) scaleX(-.01); animation-timing-function: steps(1, end); }
+  8% { transform: translateX(6px) scaleX(-.01); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20% { transform: translateX(6px) scaleX(-0.8); animation-timing-function: linear; }
+  76% { transform: translateX(6px) scaleX(-0.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  85.6%, 100% { transform: translateX(6px) scaleX(-.01); }
+}
+@keyframes la-letter-b-twin-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  .1%, 99.9% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  8% { opacity: 1; animation-timing-function: steps(1, end); }
+  20.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  76% { opacity: 1; animation-timing-function: steps(1, end); }
+  85.6%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-b .la-letter-b__top, .la-letter-b .la-letter-b__low, .la-letter-b .la-letter-b__whole, .la-letter-b .la-letter-b__fx-stand { animation: none !important; } }
+@keyframes la-letter-b-fly-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  20.8% { opacity: 1; animation-timing-function: steps(1, end); }
+  76%, 100% { opacity: 0; }
+}
+@keyframes la-letter-b-flap-r {
+  0% { transform: none; animation-timing-function: linear; }
+  26.4% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32% { transform: scaleX(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  46.4% { transform: scaleX(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.4% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60.8% { transform: scaleX(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68.8%, 100% { transform: none; }
+}
+@keyframes la-letter-b-flap-l {
+  0% { transform: scaleX(-1); animation-timing-function: linear; }
+  26.4% { transform: scaleX(-1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32% { transform: scaleX(-0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40% { transform: scaleX(-1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  46.4% { transform: scaleX(-0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.4% { transform: scaleX(-1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60.8% { transform: scaleX(-0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68.8% { transform: scaleX(-1); animation-timing-function: linear; }
+  99.92% { transform: scaleX(-1); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-letter-b-flutter {
+  0% { transform: none; animation-timing-function: linear; }
+  26.4% { transform: translate(0px, 0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  32% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.8% { transform: translate(0px, 0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.4% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.2% { transform: translate(0px, 0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60.8% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-b .la-letter-b__wing, .la-letter-b .la-letter-b__fx-twin, .la-letter-b .la-letter-b__fx-fly, .la-letter-b .la-letter-b__right, .la-letter-b .la-letter-b__left, .la-letter-b .la-letter-b__up { animation: none !important; } }
 `
 
 export function LetterBIcon({ size = 24, animate, className, ...props }: LetterBIconProps) {
-  const id = `la-letter-b-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,19 +102,18 @@ export function LetterBIcon({ size = 24, animate, className, ...props }: LetterB
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={id}>
-          <rect x="7" y="0" width="17" height="24" />
-        </clipPath>
-      </defs>
-      <g className="la-letter-b__whole">
-        <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
-      </g>
-      <g className="la-letter-b__fx-stand">
-        <path className="la-letter-b__fx-line" d="M7 4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1M6 12h1" />
-        <g clipPath={`url(#${id})`}>
-          <path className="la-letter-b__fx-line la-letter-b__top" d="M-4 4h18a4 4 0 0 1 0 8H-4" />
-          <path className="la-letter-b__fx-line la-letter-b__low" d="M-4 12h19a4 4 0 0 1 0 8H-4" />
+      <path className="la-letter-b__wing" d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
+      <path className="la-letter-b__fx-twin" d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
+      <g className="la-letter-b__fx-fly">
+        <g className="la-letter-b__up">
+          <path className="la-letter-b__fx-fly-bit" strokeWidth={1.6} d="M9.4 2.6C11 3.2 12 5 12 7M14.6 2.6C13 3.2 12 5 12 7" />
+          <path className="la-letter-b__fx-fly-bit" strokeWidth={1.8} d="M12 8v11" />
+          <g className="la-letter-b__right">
+            <path className="la-letter-b__fx-fly-bit" fill="currentColor" stroke="none" fillRule="evenodd" d="M13.4 11.2C13.6 6.6 16.8 3 20.6 3 23.4 3 23.5 6.6 22 9.2 21 11 19.4 12 17.6 12.4 20.2 12.8 21.2 15 20.4 17.6 19.2 21.4 14.6 21.4 13.4 16.4zM18.2 7.4a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM16 16.2a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z" />
+          </g>
+          <g className="la-letter-b__left">
+            <path className="la-letter-b__fx-fly-bit" fill="currentColor" stroke="none" fillRule="evenodd" d="M13.4 11.2C13.6 6.6 16.8 3 20.6 3 23.4 3 23.5 6.6 22 9.2 21 11 19.4 12 17.6 12.4 20.2 12.8 21.2 15 20.4 17.6 19.2 21.4 14.6 21.4 13.4 16.4zM18.2 7.4a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0zM16 16.2a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0z" />
+          </g>
         </g>
       </g>
     </svg>

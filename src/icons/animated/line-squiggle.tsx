@@ -6,17 +6,21 @@ export interface LineSquiggleIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The squiggle comes alive: it bunches up at its far end, slithers back along its own curves, and stretches out to full length.
+// A marble run: the squiggle is the track, and two marbles are let go at the top, creep round the first bend, dive
+// down, swoop up over the hump, down again and round the loop, one chasing the other, and are gone.
 const css = `
-.la-line-squiggle:hover .la-line-squiggle__line, .la-line-squiggle.la-on .la-line-squiggle__line { animation: la-line-squiggle-line 1.2s linear both; }
-@keyframes la-line-squiggle-line {
-  0% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  32% { stroke-dasharray: 0.3 3; stroke-dashoffset: -0.72; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  38% { stroke-dasharray: 0.3 3; stroke-dashoffset: -0.72; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  72% { stroke-dasharray: 0.3 3; stroke-dashoffset: -0.02; animation-timing-function: cubic-bezier(.3,0,.2,1); }
-  98%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
+.la-line-squiggle .la-line-squiggle__fx-marbles { opacity: 0; }
+.la-line-squiggle:hover .la-line-squiggle__fx-marbles, .la-line-squiggle.la-on .la-line-squiggle__fx-marbles { animation: la-line-squiggle-roll 1.3s both; }
+@keyframes la-line-squiggle-roll {
+  0% { opacity: 0; stroke-dasharray: .01 13 .01 200; stroke-dashoffset: 13; stroke-width: 5px; animation-timing-function: steps(1, end); }
+  3.08% { opacity: 1; stroke-dasharray: .01 13 .01 200; stroke-dashoffset: 13; stroke-width: 5px; animation-timing-function: cubic-bezier(.3, 0, .8, .7); }
+  27.69% { opacity: 1; stroke-dasharray: .01 13 .01 200; stroke-dashoffset: -6; stroke-width: 5px; animation-timing-function: cubic-bezier(.3, .3, .8, .8); }
+  47.69% { opacity: 1; stroke-dasharray: .01 13 .01 200; stroke-dashoffset: -32; stroke-width: 5px; animation-timing-function: cubic-bezier(.3, .4, .7, .6); }
+  66.92% { opacity: 1; stroke-dasharray: .01 13 .01 200; stroke-dashoffset: -58; stroke-width: 5px; animation-timing-function: cubic-bezier(.3, .3, .7, .7); }
+  92.31% { opacity: 1; stroke-dasharray: .01 13 .01 200; stroke-dashoffset: -100.5; stroke-width: 5px; animation-timing-function: steps(1, end); }
+  92.38%, 100% { opacity: 0; stroke-dasharray: .01 13 .01 200; stroke-dashoffset: -100.5; stroke-width: 5px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-line-squiggle .la-line-squiggle__line { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-line-squiggle .la-line-squiggle__fx-marbles { animation: none !important; } }
 `
 
 export function LineSquiggleIcon({ size = 24, animate, className, ...props }: LineSquiggleIconProps) {
@@ -35,7 +39,8 @@ export function LineSquiggleIcon({ size = 24, animate, className, ...props }: Li
       {...props}
     >
       <style>{css}</style>
-      <path className="la-line-squiggle__line" pathLength={1} d="M7 3.5c5-2 7 2.5 3 4C1.5 10 2 15 5 16c5 2 9-10 14-7s.5 13.5-4 12c-5-2.5.5-11 6-2" />
+      <path d="M7 3.5c5-2 7 2.5 3 4C1.5 10 2 15 5 16c5 2 9-10 14-7s.5 13.5-4 12c-5-2.5.5-11 6-2" />
+      <path className="la-line-squiggle__fx-marbles" pathLength={100} d="M7 3.5c5-2 7 2.5 3 4C1.5 10 2 15 5 16c5 2 9-10 14-7s.5 13.5-4 12c-5-2.5.5-11 6-2" />
     </svg>
   )
 }

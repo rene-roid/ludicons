@@ -6,25 +6,41 @@ export interface LetterKIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A high kick: the leg draws back, kicks up level while the body leans away from it, and is set down again.
+// K is for kick: a ball drops out of the sky, the leg swings back and volleys it, bang, straight up out of the
+// picture, stays up in the air for a moment and is put down again.
 const css = `
-.la-letter-k .la-letter-k__body { transform-box: view-box; transform-origin: 6px 20px; }
+.la-letter-k { overflow: visible; }
 .la-letter-k .la-letter-k__leg { transform-box: view-box; transform-origin: 9px 12px; }
-.la-letter-k:hover .la-letter-k__body, .la-letter-k.la-on .la-letter-k__body { animation: la-letter-k-body 1s both; }
-.la-letter-k:hover .la-letter-k__leg, .la-letter-k.la-on .la-letter-k__leg { animation: la-letter-k-leg 1s both; }
-@keyframes la-letter-k-body {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  22% { transform: rotate(3deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  38%, 52% { transform: rotate(-9deg); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
-}
+.la-letter-k .la-letter-k__body { transform-box: view-box; transform-origin: 6px 20px; }
+.la-letter-k .la-letter-k__fx-ball { opacity: 0; }
+.la-letter-k:hover .la-letter-k__leg, .la-letter-k.la-on .la-letter-k__leg { animation: la-letter-k-leg 1.15s both; }
+.la-letter-k:hover .la-letter-k__body, .la-letter-k.la-on .la-letter-k__body { animation: la-letter-k-back 1.15s both; }
+.la-letter-k:hover .la-letter-k__fx-ball, .la-letter-k.la-on .la-letter-k__fx-ball { animation: la-letter-k-ball 1.15s both; }
 @keyframes la-letter-k-leg {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  22% { transform: rotate(16deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  38%, 52% { transform: rotate(-41deg); animation-timing-function: ease-in-out; }
-  88%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.48% { transform: rotate(27deg); animation-timing-function: linear; }
+  28.7% { transform: rotate(27deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36.52% { transform: rotate(-22deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43.48% { transform: rotate(-52deg); animation-timing-function: linear; }
+  60.87% { transform: rotate(-52deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83.48%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-k .la-letter-k__body, .la-letter-k .la-letter-k__leg { animation: none !important; } }
+@keyframes la-letter-k-back {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.48% { transform: none; animation-timing-function: linear; }
+  28.7% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36.52% { transform: rotate(-6deg); animation-timing-function: linear; }
+  60.87% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83.48%, 100% { transform: none; }
+}
+@keyframes la-letter-k-ball {
+  0% { opacity: 0; transform: translate(21px, -4px); animation-timing-function: steps(1, end); }
+  5.22% { opacity: 1; transform: translate(21px, -4px); animation-timing-function: cubic-bezier(.4, 0, 1, .7); }
+  35.65% { opacity: 1; transform: translate(21px, 14.4px); animation-timing-function: cubic-bezier(0, .4, .6, 1); }
+  57.39% { opacity: 1; transform: translate(21.4px, -5px); animation-timing-function: steps(1, end); }
+  57.48%, 100% { opacity: 0; transform: translate(21.4px, -5px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-k .la-letter-k__leg, .la-letter-k .la-letter-k__body, .la-letter-k .la-letter-k__fx-ball { animation: none !important; } }
 `
 
 export function LetterKIcon({ size = 24, animate, className, ...props }: LetterKIconProps) {
@@ -48,6 +64,7 @@ export function LetterKIcon({ size = 24, animate, className, ...props }: LetterK
         <path d="M6 20V4" />
         <path className="la-letter-k__leg" d="m9 12 8 8" />
       </g>
+      <circle className="la-letter-k__fx-ball" r="2.7" fill="currentColor" stroke="none" />
     </svg>
   )
 }

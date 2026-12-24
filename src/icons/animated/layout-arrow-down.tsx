@@ -6,38 +6,59 @@ export interface LayoutArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Everything down: the arrow's head is drawn back up its shaft while the two tiles bunch up at the top, then it
-// shoots down and the tiles are thrown against the bottom with it, and spread back into place.
+// This way round: the arrow is wound in to its tail and sets off down the column, and as its head comes past each
+// tile the tile goes solid with a kick, the first one, then the next; they stay lit for a moment and are let go in
+// the same order.
 const css = `
-.la-layout-arrow-down:hover .la-layout-arrow-down__shaft, .la-layout-arrow-down.la-on .la-layout-arrow-down__shaft { animation: la-layout-arrow-down-shaft 1.1s both; }
-.la-layout-arrow-down:hover .la-layout-arrow-down__head, .la-layout-arrow-down.la-on .la-layout-arrow-down__head { animation: la-layout-arrow-down-head 1.1s both; }
-.la-layout-arrow-down:hover .la-layout-arrow-down__first, .la-layout-arrow-down.la-on .la-layout-arrow-down__first { animation: la-layout-arrow-down-first 1.1s both; }
-.la-layout-arrow-down:hover .la-layout-arrow-down__second, .la-layout-arrow-down.la-on .la-layout-arrow-down__second { animation: la-layout-arrow-down-second 1.1s both; }
+.la-layout-arrow-down .la-layout-arrow-down__fx-a { transform-box: view-box; transform-origin: 6.5px 6.5px; }
+.la-layout-arrow-down .la-layout-arrow-down__fx-b { transform-box: view-box; transform-origin: 6.5px 17.5px; }
+.la-layout-arrow-down .la-layout-arrow-down__fx-a { opacity: 0; }
+.la-layout-arrow-down .la-layout-arrow-down__fx-b { opacity: 0; }
+.la-layout-arrow-down:hover .la-layout-arrow-down__shaft, .la-layout-arrow-down.la-on .la-layout-arrow-down__shaft { animation: la-layout-arrow-down-shaft 1.2s both; }
+.la-layout-arrow-down:hover .la-layout-arrow-down__head, .la-layout-arrow-down.la-on .la-layout-arrow-down__head { animation: la-layout-arrow-down-head 1.2s both; }
+.la-layout-arrow-down:hover .la-layout-arrow-down__fx-a, .la-layout-arrow-down.la-on .la-layout-arrow-down__fx-a { animation: la-layout-arrow-down-light-a 1.2s both; }
+.la-layout-arrow-down:hover .la-layout-arrow-down__tile-a, .la-layout-arrow-down.la-on .la-layout-arrow-down__tile-a { animation: la-layout-arrow-down-kick-a 1.2s both; }
+.la-layout-arrow-down:hover .la-layout-arrow-down__fx-b, .la-layout-arrow-down.la-on .la-layout-arrow-down__fx-b { animation: la-layout-arrow-down-light-b 1.2s both; }
+.la-layout-arrow-down:hover .la-layout-arrow-down__tile-b, .la-layout-arrow-down.la-on .la-layout-arrow-down__tile-b { animation: la-layout-arrow-down-kick-b 1.2s both; }
 @keyframes la-layout-arrow-down-shaft {
-  0% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  .1% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .05; animation-timing-function: ease-in-out; }
-  26%, 33% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .65; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .05; animation-timing-function: steps(1, end); }
-  45.1%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0% { d: path("M18 3v18"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.17% { d: path("M18 3v4.4"); animation-timing-function: linear; }
+  23.33% { d: path("M18 3v4.4"); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  51.67%, 100% { d: path("M18 3v18"); }
 }
 @keyframes la-layout-arrow-down-head {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 33% { transform: translate(0, -10.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.17% { transform: translate(0px, -13.6px); animation-timing-function: linear; }
+  23.33% { transform: translate(0px, -13.6px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  51.67%, 100% { transform: none; }
 }
-@keyframes la-layout-arrow-down-first {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 34% { transform: translate(0, -1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47%, 56% { transform: translate(0, 3.3px); animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-layout-arrow-down-light-a {
+  0% { opacity: 0; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  25.83% { opacity: 1; transform: scale(0.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.67% { opacity: 1; transform: none; animation-timing-function: linear; }
+  77.5% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  77.58%, 100% { opacity: 0; transform: scale(0.3); }
 }
-@keyframes la-layout-arrow-down-second {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  26%, 33% { transform: translate(0, -3.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 56% { transform: translate(0, 1.5px); animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-layout-arrow-down-kick-a {
+  0% { transform: none; animation-timing-function: linear; }
+  25.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.67% { transform: translate(0px, 1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.83%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-layout-arrow-down .la-layout-arrow-down__shaft, .la-layout-arrow-down .la-layout-arrow-down__head, .la-layout-arrow-down .la-layout-arrow-down__first, .la-layout-arrow-down .la-layout-arrow-down__second { animation: none !important; } }
+@keyframes la-layout-arrow-down-light-b {
+  0% { opacity: 0; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  46.67% { opacity: 1; transform: scale(0.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.5% { opacity: 1; transform: none; animation-timing-function: linear; }
+  85% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  85.08%, 100% { opacity: 0; transform: scale(0.3); }
+}
+@keyframes la-layout-arrow-down-kick-b {
+  0% { transform: none; animation-timing-function: linear; }
+  46.67% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.5% { transform: translate(0px, 1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.67%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-layout-arrow-down .la-layout-arrow-down__shaft, .la-layout-arrow-down .la-layout-arrow-down__head, .la-layout-arrow-down .la-layout-arrow-down__fx-a, .la-layout-arrow-down .la-layout-arrow-down__tile-a, .la-layout-arrow-down .la-layout-arrow-down__fx-b, .la-layout-arrow-down .la-layout-arrow-down__tile-b { animation: none !important; } }
 `
 
 export function LayoutArrowDownIcon({ size = 24, animate, className, ...props }: LayoutArrowDownIconProps) {
@@ -56,9 +77,15 @@ export function LayoutArrowDownIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-layout-arrow-down__first" width="7" height="7" x="3" y="3" rx="1" />
-      <rect className="la-layout-arrow-down__second" width="7" height="7" x="3" y="14" rx="1" />
-      <path className="la-layout-arrow-down__shaft" pathLength={1} d="M18 3v18" />
+      <g className="la-layout-arrow-down__tile-a">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect className="la-layout-arrow-down__fx-a" width="7" height="7" x="3" y="3" rx="1" fill="currentColor" />
+      </g>
+      <g className="la-layout-arrow-down__tile-b">
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+        <rect className="la-layout-arrow-down__fx-b" width="7" height="7" x="3" y="14" rx="1" fill="currentColor" />
+      </g>
+      <path className="la-layout-arrow-down__shaft" d="M18 3v18" />
       <path className="la-layout-arrow-down__head" d="m21 18-3 3-3-3" />
     </svg>
   )

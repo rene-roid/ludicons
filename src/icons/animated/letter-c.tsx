@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LetterCIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,41 +6,79 @@ export interface LetterCIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A ring being closed: the gap yawns wide, the two tips snap round until they meet and it reads as an O, and it is opened up again.
+// C is for chomp: its open side is a mouth. The C goes solid, grows an eye and gobbles up three dots that come
+// rolling in, jaws wide for each one and snapping shut on it, and is a C again.
 const css = `
-.la-letter-c .la-letter-c__fx-line { opacity: 0; }
-.la-letter-c:hover .la-letter-c__fx-line, .la-letter-c.la-on .la-letter-c__fx-line { opacity: 1; }
-.la-letter-c .la-letter-c__fx-stand { opacity: 0; }
-.la-letter-c:hover .la-letter-c__up, .la-letter-c.la-on .la-letter-c__up { animation: la-letter-c-up 1s both; }
-.la-letter-c:hover .la-letter-c__down, .la-letter-c.la-on .la-letter-c__down { animation: la-letter-c-down 1s both; }
-.la-letter-c:hover .la-letter-c__whole, .la-letter-c.la-on .la-letter-c__whole { animation: la-letter-c-whole 1s both; }
-.la-letter-c:hover .la-letter-c__fx-stand, .la-letter-c.la-on .la-letter-c__fx-stand { animation: la-letter-c-stand 1s both; }
-@keyframes la-letter-c-up {
-  0% { stroke-dasharray: 138.6 400; animation-timing-function: ease-in-out; }
-  26% { stroke-dasharray: 92 400; animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  42%, 56% { stroke-dasharray: 180 400; animation-timing-function: ease-in-out; }
-  94%, 100% { stroke-dasharray: 138.6 400; }
+.la-letter-c .la-letter-c__fx-jaws { opacity: 0; }
+.la-letter-c .la-letter-c__fx-dot-a { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-c .la-letter-c__fx-dot-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-c .la-letter-c__fx-dot-c { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-c:hover .la-letter-c__fx-jaws, .la-letter-c.la-on .la-letter-c__fx-jaws { animation: la-letter-c-jaws 1.25s both; }
+.la-letter-c:hover .la-letter-c__letter, .la-letter-c.la-on .la-letter-c__letter { animation: la-letter-c-letter 1.25s both; }
+.la-letter-c:hover .la-letter-c__fx-dot-a, .la-letter-c.la-on .la-letter-c__fx-dot-a { animation: la-letter-c-dot-a 1.25s both; }
+.la-letter-c:hover .la-letter-c__fx-dot-b, .la-letter-c.la-on .la-letter-c__fx-dot-b { animation: la-letter-c-dot-b 1.25s both; }
+.la-letter-c:hover .la-letter-c__fx-dot-c, .la-letter-c.la-on .la-letter-c__fx-dot-c { animation: la-letter-c-dot-c 1.25s both; }
+.la-letter-c:hover .la-letter-c__head, .la-letter-c.la-on .la-letter-c__head { animation: la-letter-c-gulp 1.25s both; }
+@keyframes la-letter-c-jaws {
+  0% { opacity: 0; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: steps(1, end); }
+  4.8% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: linear; }
+  11.2% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16.8% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: linear; }
+  20.8% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27.2% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: linear; }
+  32% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37.6% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: linear; }
+  41.6% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: linear; }
+  52.8% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58.4% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: linear; }
+  62.4% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68.8% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 0; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); }
 }
-@keyframes la-letter-c-down {
-  0% { stroke-dasharray: 138.6 400; animation-timing-function: ease-in-out; }
-  26% { stroke-dasharray: 92 400; animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  42%, 56% { stroke-dasharray: 180 400; animation-timing-function: ease-in-out; }
-  94%, 100% { stroke-dasharray: 138.6 400; }
-}
-@keyframes la-letter-c-whole {
+@keyframes la-letter-c-letter {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  .1%, 99.9% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+  4.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 1; }
 }
-@keyframes la-letter-c-stand {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  .1%, 99.9% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-letter-c-dot-a {
+  0% { opacity: 0; transform: translate(23px, 12px); animation-timing-function: steps(1, end); }
+  1.6% { opacity: 1; transform: translate(23px, 12px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  5.6% { opacity: 1; transform: translate(22px, 12px) scale(1); animation-timing-function: linear; }
+  16% { opacity: 1; transform: translate(15px, 12px) scale(1); animation-timing-function: steps(1, end); }
+  16.08%, 100% { opacity: 0; transform: translate(15px, 12px) scale(1); }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-c .la-letter-c__up, .la-letter-c .la-letter-c__down, .la-letter-c .la-letter-c__whole, .la-letter-c .la-letter-c__fx-stand { animation: none !important; } }
+@keyframes la-letter-c-dot-b {
+  0% { opacity: 0; transform: translate(23px, 12px); animation-timing-function: steps(1, end); }
+  19.2% { opacity: 1; transform: translate(23px, 12px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.2% { opacity: 1; transform: translate(22px, 12px) scale(1); animation-timing-function: linear; }
+  36.8% { opacity: 1; transform: translate(15px, 12px) scale(1); animation-timing-function: steps(1, end); }
+  36.88%, 100% { opacity: 0; transform: translate(15px, 12px) scale(1); }
+}
+@keyframes la-letter-c-dot-c {
+  0% { opacity: 0; transform: translate(23px, 12px); animation-timing-function: steps(1, end); }
+  40% { opacity: 1; transform: translate(23px, 12px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { opacity: 1; transform: translate(22px, 12px) scale(1); animation-timing-function: linear; }
+  57.6% { opacity: 1; transform: translate(15px, 12px) scale(1); animation-timing-function: steps(1, end); }
+  57.68%, 100% { opacity: 0; transform: translate(15px, 12px) scale(1); }
+}
+@keyframes la-letter-c-gulp {
+  0% { transform: none; animation-timing-function: linear; }
+  13.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.4% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.6% { transform: none; }
+  34.4% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39.2% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.4% { transform: none; }
+  55.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.2%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-c .la-letter-c__fx-jaws, .la-letter-c .la-letter-c__letter, .la-letter-c .la-letter-c__fx-dot-a, .la-letter-c .la-letter-c__fx-dot-b, .la-letter-c .la-letter-c__fx-dot-c, .la-letter-c .la-letter-c__head { animation: none !important; } }
 `
 
 export function LetterCIcon({ size = 24, animate, className, ...props }: LetterCIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -56,13 +94,21 @@ export function LetterCIcon({ size = 24, animate, className, ...props }: LetterC
       {...props}
     >
       <style>{css}</style>
-      <g className="la-letter-c__whole">
-        <path d="M19 6.708a8 8 0 1 0 0 10.584" />
+      <defs>
+        <mask id={`la-letter-c-eye-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
+          <circle cx="12.4" cy="7.4" r="1.4" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <path className="la-letter-c__letter" d="M19 6.708a8 8 0 1 0 0 10.584" />
+      <g className="la-letter-c__head">
+        <g mask={`url(#la-letter-c-eye-${uid})`}>
+          <path className="la-letter-c__fx-jaws" fill="currentColor" d="M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z" />
+        </g>
       </g>
-      <g className="la-letter-c__fx-stand">
-        <path className="la-letter-c__fx-line la-letter-c__up" pathLength={180} d="M5 12a8 8 0 0 1 16 0" />
-        <path className="la-letter-c__fx-line la-letter-c__down" pathLength={180} d="M5 12a8 8 0 0 0 16 0" />
-      </g>
+      <circle className="la-letter-c__fx-dot-a" r="1.7" fill="currentColor" stroke="none" />
+      <circle className="la-letter-c__fx-dot-b" r="1.7" fill="currentColor" stroke="none" />
+      <circle className="la-letter-c__fx-dot-c" r="1.7" fill="currentColor" stroke="none" />
     </svg>
   )
 }

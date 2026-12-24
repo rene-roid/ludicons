@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LetterDIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,22 +6,52 @@ export interface LetterDIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// It rolls over onto its round belly, rocks there once, and rolls back up onto its feet.
+// D is for :D, the big grin: the D rolls over onto its round belly, two happy eyes pop up above it, and the wide
+// open mouth goes dark with a tongue in it and laughs, ha, ha, ha; then it rolls back up onto its feet.
 const css = `
-.la-letter-d .la-letter-d__roll { transform-box: view-box; transform-origin: 11px 12px; }
-.la-letter-d:hover .la-letter-d__roll, .la-letter-d.la-on .la-letter-d__roll { animation: la-letter-d-roll 1.15s both; }
+.la-letter-d .la-letter-d__letter { transform-box: view-box; transform-origin: 12.5px 12px; }
+.la-letter-d .la-letter-d__fx-ink { opacity: 0; }
+.la-letter-d .la-letter-d__fx-eyes { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-d:hover .la-letter-d__letter, .la-letter-d.la-on .la-letter-d__letter { animation: la-letter-d-roll 1.25s both; }
+.la-letter-d:hover .la-letter-d__fx-ink, .la-letter-d.la-on .la-letter-d__fx-ink { animation: la-letter-d-ink-show 1.25s both; }
+.la-letter-d:hover .la-letter-d__fx-eyes, .la-letter-d.la-on .la-letter-d__fx-eyes { animation: la-letter-d-eyes 1.25s both; }
+.la-letter-d:hover .la-letter-d__face, .la-letter-d.la-on .la-letter-d__face { animation: la-letter-d-laugh 1.25s both; }
 @keyframes la-letter-d-roll {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  12% { transform: translateX(-.2px) rotate(-12deg); animation-timing-function: ease-in-out; }
-  42% { transform: translateX(1.767px) rotate(106deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  58% { transform: translateX(1.2px) rotate(72deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  66% { transform: translateX(1.333px) rotate(80deg); animation-timing-function: ease-in-out; }
-  95%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.8% { transform: translate(-.5px, 3px) rotate(90deg) scale(.86); animation-timing-function: linear; }
+  76.8% { transform: translate(-.5px, 3px) rotate(90deg) scale(.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-d .la-letter-d__roll { animation: none !important; } }
+@keyframes la-letter-d-ink-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  23.2% { opacity: 1; animation-timing-function: steps(1, end); }
+  76%, 100% { opacity: 0; }
+}
+@keyframes la-letter-d-eyes {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  20% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28.8% { opacity: 1; transform: none; animation-timing-function: linear; }
+  74.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  80.8% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  80.88%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes la-letter-d-laugh {
+  0% { transform: none; animation-timing-function: linear; }
+  32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36% { transform: translate(0px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.8% { transform: none; }
+  45.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.6% { transform: translate(0px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  58.4% { transform: none; }
+  59.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63.2% { transform: translate(0px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-d .la-letter-d__letter, .la-letter-d .la-letter-d__fx-ink, .la-letter-d .la-letter-d__fx-eyes, .la-letter-d .la-letter-d__face { animation: none !important; } }
 `
 
 export function LetterDIcon({ size = 24, animate, className, ...props }: LetterDIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -37,7 +67,26 @@ export function LetterDIcon({ size = 24, animate, className, ...props }: LetterD
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-d__roll" d="M11 4a8 8 0 0 1 0 16H6.406A.406.406 0 0 1 6 19.594V4.406A.406.406 0 0 1 6.406 4z" />
+      <defs>
+        <clipPath id={`la-letter-d-mouth-${uid}`}>
+          <path d="M11 4a8 8 0 0 1 0 16H6.406A.406.406 0 0 1 6 19.594V4.406A.406.406 0 0 1 6.406 4z" />
+        </clipPath>
+        <mask id={`la-letter-d-tongue-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
+          <circle cx="19.6" cy="12" r="4.4" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <g className="la-letter-d__face">
+        <path className="la-letter-d__fx-eyes" d="M5 6q2.2-3.6 4.4 0m5.2 0q2.2-3.6 4.4 0" />
+        <g className="la-letter-d__letter">
+          <path d="M11 4a8 8 0 0 1 0 16H6.406A.406.406 0 0 1 6 19.594V4.406A.406.406 0 0 1 6.406 4z" />
+          <g clipPath={`url(#la-letter-d-mouth-${uid})`}>
+            <g mask={`url(#la-letter-d-tongue-${uid})`}>
+              <path className="la-letter-d__fx-ink" fill="currentColor" stroke="none" d="M5 3h15v18H5z" />
+            </g>
+          </g>
+        </g>
+      </g>
     </svg>
   )
 }

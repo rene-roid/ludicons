@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LetterEIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,51 +6,50 @@ export interface LetterEIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The stem is rammed through its three arms to their far ends, so the E reads as a backwards E for a moment, and slides home.
-// Stand-ins: the arms stay where they are (the short middle one is carried along by the stem) while the stem runs along them.
+// E is for elephant: the E pops into an elephant, which swings its trunk up over its head, gives itself a shower and
+// lets it hang again.
 const css = `
-.la-letter-e .la-letter-e__fx-stand, .la-letter-e .la-letter-e__fx-arms, .la-letter-e .la-letter-e__fx-mid, .la-letter-e .la-letter-e__fx-stem { opacity: 0; }
-.la-letter-e:hover .la-letter-e__fx-arms, .la-letter-e.la-on .la-letter-e__fx-arms, .la-letter-e:hover .la-letter-e__fx-mid, .la-letter-e.la-on .la-letter-e__fx-mid, .la-letter-e:hover .la-letter-e__fx-stem, .la-letter-e.la-on .la-letter-e__fx-stem { opacity: 1; }
-.la-letter-e .la-letter-e__fx-arms { transform-box: view-box; transform-origin: 18px 12px; }
-.la-letter-e:hover .la-letter-e__whole, .la-letter-e.la-on .la-letter-e__whole { animation: la-letter-e-whole 1.05s both; }
-.la-letter-e:hover .la-letter-e__fx-stand, .la-letter-e.la-on .la-letter-e__fx-stand { animation: la-letter-e-stand 1.05s both, la-letter-e-jolt 1.05s both; }
-.la-letter-e:hover .la-letter-e__fx-stem, .la-letter-e.la-on .la-letter-e__fx-stem { animation: la-letter-e-stem 1.05s both; }
-.la-letter-e:hover .la-letter-e__fx-mid, .la-letter-e.la-on .la-letter-e__fx-mid { animation: la-letter-e-mid 1.05s both; }
-.la-letter-e:hover .la-letter-e__fx-arms, .la-letter-e.la-on .la-letter-e__fx-arms { animation: la-letter-e-arms 1.05s both; }
-@keyframes la-letter-e-stem {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.6); }
-  30%, 48% { transform: translateX(12px); animation-timing-function: cubic-bezier(.5,0,.2,1); }
-  88%, 100% { transform: none; }
+.la-letter-e .la-letter-e__letter { transform-box: view-box; transform-origin: 11px 13px; }
+.la-letter-e .la-letter-e__fx-elephant { transform-box: view-box; transform-origin: 11px 13px; }
+.la-letter-e .la-letter-e__fx-elephant { opacity: 0; }
+.la-letter-e .la-letter-e__fx-water { opacity: 0; }
+.la-letter-e:hover .la-letter-e__letter, .la-letter-e.la-on .la-letter-e__letter { animation: la-letter-e-letter 1.3s both; }
+.la-letter-e:hover .la-letter-e__fx-elephant, .la-letter-e.la-on .la-letter-e__fx-elephant { animation: la-letter-e-thing 1.3s both; }
+.la-letter-e:hover .la-letter-e__trunk, .la-letter-e.la-on .la-letter-e__trunk { animation: la-letter-e-trunk 1.3s both; }
+.la-letter-e:hover .la-letter-e__fx-water, .la-letter-e.la-on .la-letter-e__fx-water { animation: la-letter-e-shower 1.3s both; }
+@keyframes la-letter-e-letter {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  4.62% { opacity: 1; transform: scale(0.6); animation-timing-function: steps(1, end); }
+  4.69% { opacity: 0; transform: scale(0.6); animation-timing-function: steps(1, end); }
+  86.15% { opacity: 1; transform: scale(0.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  96.15%, 100% { opacity: 1; transform: none; }
 }
-@keyframes la-letter-e-mid {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6,0,.9,.6); }
-  30%, 48% { transform: translateX(4px); animation-timing-function: cubic-bezier(.5,0,.2,1); }
-  88%, 100% { transform: none; }
+@keyframes la-letter-e-thing {
+  0% { opacity: 0; transform: scale(0.6); animation-timing-function: steps(1, end); }
+  4.62% { opacity: 1; transform: scale(0.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14.62% { opacity: 1; transform: none; animation-timing-function: linear; }
+  82.31% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  86.15% { opacity: 1; transform: scale(0.6); animation-timing-function: steps(1, end); }
+  86.23%, 100% { opacity: 0; transform: scale(0.6); }
 }
-@keyframes la-letter-e-arms {
-  0% { transform: scaleX(.917); animation-timing-function: linear; }
-  10%, 74% { transform: none; animation-timing-function: linear; }
-  88%, 100% { transform: scaleX(.917); }
+@keyframes la-letter-e-trunk {
+  0% { d: path("M18.6 10.5C20.8 11.5 21.2 14.5 20.4 18.6"); animation-timing-function: linear; }
+  17.69% { d: path("M18.6 10.5C20.8 11.5 21.2 14.5 20.4 18.6"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  32.31% { d: path("M18.6 10.5C21.4 10.6 22 7 20.6 3.6"); animation-timing-function: linear; }
+  64.62% { d: path("M18.6 10.5C21.4 10.6 22 7 20.6 3.6"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78.46%, 100% { d: path("M18.6 10.5C20.8 11.5 21.2 14.5 20.4 18.6"); }
 }
-@keyframes la-letter-e-jolt {
-  0%, 29.9% { transform: none; animation-timing-function: linear; }
-  34%, 48% { transform: translateX(2px); animation-timing-function: cubic-bezier(.5,0,.2,1); }
-  88%, 100% { transform: none; }
+@keyframes la-letter-e-shower {
+  0% { opacity: 0; stroke-dasharray: 1 3 1 3 1 30; stroke-dashoffset: 17; animation-timing-function: steps(1, end); }
+  32.31% { opacity: 1; stroke-dasharray: 1 3 1 3 1 30; stroke-dashoffset: 17; animation-timing-function: linear; }
+  66.15% { opacity: 1; stroke-dasharray: 1 3 1 3 1 30; stroke-dashoffset: -13; animation-timing-function: steps(1, end); }
+  66.23%, 100% { opacity: 0; stroke-dasharray: 1 3 1 3 1 30; stroke-dashoffset: -13; }
 }
-@keyframes la-letter-e-whole {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  3%, 88% { opacity: 0; animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 1; }
-}
-@keyframes la-letter-e-stand {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  3%, 88% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-letter-e .la-letter-e__whole, .la-letter-e .la-letter-e__fx-stand, .la-letter-e .la-letter-e__fx-stem, .la-letter-e .la-letter-e__fx-mid, .la-letter-e .la-letter-e__fx-arms { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-e .la-letter-e__letter, .la-letter-e .la-letter-e__fx-elephant, .la-letter-e .la-letter-e__trunk, .la-letter-e .la-letter-e__fx-water { animation: none !important; } }
 `
 
 export function LetterEIcon({ size = 24, animate, className, ...props }: LetterEIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,15 +65,25 @@ export function LetterEIcon({ size = 24, animate, className, ...props }: LetterE
       {...props}
     >
       <style>{css}</style>
-      <g className="la-letter-e__whole">
+      <defs>
+        <mask id={`la-letter-e-features-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
+          <path stroke="#000" strokeWidth={1.4} d="M12.6 8.2c-2.6-.2-3.6 5.6-.2 6.4 1.6.3 2.4-1 2.3-2.4" />
+          <circle cx="17.2" cy="9.4" r=".9" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <g className="la-letter-e__letter">
         <path d="M18 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11" />
         <path d="M6 12h8" />
       </g>
-      <g className="la-letter-e__fx-stand">
-        <path className="la-letter-e__fx-arms" d="M6 4h12M6 20h12" />
-        <path className="la-letter-e__fx-mid" d="M6 12h8" />
-        <path className="la-letter-e__fx-stem" d="M6 4v16" />
+      <g className="la-letter-e__fx-elephant">
+        <path className="la-letter-e__fx-elephant-bit" strokeWidth={1.6} d="M2.6 11.5c-1 1-1.2 2.5-1 4" />
+        <g mask={`url(#la-letter-e-features-${uid})`}>
+          <path className="la-letter-e__fx-elephant-bit" fill="currentColor" stroke="none" d="M7.5 7H15c3 0 5 1.8 5 4.6 0 2.4-1.6 4-3.6 4.2v4.4a.8.8 0 0 1-.8.8h-2.4a.8.8 0 0 1-.8-.8V17H7v3.2a.8.8 0 0 1-.8.8H3.8a.8.8 0 0 1-.8-.8L2.5 12c0-3 2-5 5-5z" />
+        </g>
+        <path className="la-letter-e__fx-elephant-bit la-letter-e__trunk" strokeWidth={3} d="M18.6 10.5C20.8 11.5 21.2 14.5 20.4 18.6" />
       </g>
+      <path className="la-letter-e__fx-water" d="M18.4 2.6C14 .8 8 1.4 6 6" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LayerArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,36 +6,49 @@ export interface LayerArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Sent down a layer: the arrow is drawn back up into the sheet, then shoots down out of it and drags the sheet
-// along, which lets go and rises back.
+// Sent down a layer: the arrow is drawn back up into the sheet and the layer is picked, solid black; then the arrow
+// shoots down and takes it along, out from under the sheet, white on the layer it carries, and the layer sinks away
+// below.
 const css = `
-.la-layer-arrow-down:hover .la-layer-arrow-down__head, .la-layer-arrow-down.la-on .la-layer-arrow-down__head { animation: la-layer-arrow-down-head 1.05s both; }
-.la-layer-arrow-down:hover .la-layer-arrow-down__shaft, .la-layer-arrow-down.la-on .la-layer-arrow-down__shaft { animation: la-layer-arrow-down-shaft 1.05s both; }
-.la-layer-arrow-down:hover .la-layer-arrow-down__sheet, .la-layer-arrow-down.la-on .la-layer-arrow-down__sheet { animation: la-layer-arrow-down-sheet 1.05s both; }
-@keyframes la-layer-arrow-down-head {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  27%, 33% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 55% { transform: translate(0, 2px); animation-timing-function: cubic-bezier(.35, .1, .35, 1); }
-  90%, 100% { transform: none; }
+.la-layer-arrow-down .la-layer-arrow-down__fx-pick { opacity: 0; transform: translate(0px, -13px); }
+.la-layer-arrow-down .la-layer-arrow-down__fx-layer { opacity: 0; }
+.la-layer-arrow-down:hover .la-layer-arrow-down__arrow, .la-layer-arrow-down.la-on .la-layer-arrow-down__arrow { animation: la-layer-arrow-down-arrow 1.2s both; }
+.la-layer-arrow-down:hover .la-layer-arrow-down__fx-pick, .la-layer-arrow-down.la-on .la-layer-arrow-down__fx-pick { animation: la-layer-arrow-down-pick 1.2s both; }
+.la-layer-arrow-down:hover .la-layer-arrow-down__fall, .la-layer-arrow-down.la-on .la-layer-arrow-down__fall { animation: la-layer-arrow-down-fall 1.2s both; }
+.la-layer-arrow-down:hover .la-layer-arrow-down__fx-layer, .la-layer-arrow-down.la-on .la-layer-arrow-down__fx-layer { animation: la-layer-arrow-down-layer-show 1.2s both; }
+@keyframes la-layer-arrow-down-arrow {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83% { transform: translate(0px, -3.9px); animation-timing-function: linear; }
+  27.5% { transform: translate(0px, -3.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  39.17% { transform: translate(0px, 1.2px); animation-timing-function: linear; }
+  75% { transform: translate(0px, 1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.17%, 100% { transform: none; }
 }
-@keyframes la-layer-arrow-down-shaft {
-  0% { transform: none; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  .1% { transform: none; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .05; animation-timing-function: ease-in-out; }
-  27%, 33% { transform: translate(0, -2px); stroke-dasharray: 1.05 1.05; stroke-dashoffset: .45; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: translate(0, 2px); stroke-dasharray: 1.05 1.05; stroke-dashoffset: .05; animation-timing-function: steps(1, end); }
-  45.1%, 55% { transform: translate(0, 2px); stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.35, .1, .35, 1); }
-  90%, 100% { transform: none; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+@keyframes la-layer-arrow-down-pick {
+  0% { opacity: 1; transform: translate(0px, -13px); animation-timing-function: linear; }
+  9.17% { opacity: 1; transform: translate(0px, -13px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.17% { opacity: 1; transform: none; animation-timing-function: linear; }
+  61.67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; transform: translate(0px, 13px); animation-timing-function: steps(1, end); }
+  80.08%, 100% { opacity: 1; transform: translate(0px, -13px); }
 }
-@keyframes la-layer-arrow-down-sheet {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  27%, 36% { transform: translate(0, -2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46%, 55% { transform: translate(0, 3.5px); animation-timing-function: cubic-bezier(.35, .1, .35, 1); }
-  90%, 100% { transform: none; }
+@keyframes la-layer-arrow-down-fall {
+  0% { transform: none; animation-timing-function: linear; }
+  27.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  39.17% { transform: translate(0px, 7.4px); animation-timing-function: linear; }
+  80.08% { transform: translate(0px, 7.4px); animation-timing-function: steps(1, end); }
+  80.17%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-layer-arrow-down .la-layer-arrow-down__head, .la-layer-arrow-down .la-layer-arrow-down__shaft, .la-layer-arrow-down .la-layer-arrow-down__sheet { animation: none !important; } }
+@keyframes la-layer-arrow-down-layer-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  5% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.17%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-layer-arrow-down .la-layer-arrow-down__arrow, .la-layer-arrow-down .la-layer-arrow-down__fx-pick, .la-layer-arrow-down .la-layer-arrow-down__fall, .la-layer-arrow-down .la-layer-arrow-down__fx-layer { animation: none !important; } }
 `
 
 export function LayerArrowDownIcon({ size = 24, animate, className, ...props }: LayerArrowDownIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -51,12 +64,53 @@ export function LayerArrowDownIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <g className="la-layer-arrow-down__sheet">
+      <defs>
+        <clipPath id={`la-layer-arrow-down-window-${uid}`}>
+          <path className="la-layer-arrow-down__fx-pick" d="M0 3.2h24v13.6H0z" />
+        </clipPath>
+        <mask id={`la-layer-arrow-down-behind-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <g className="la-layer-arrow-down__fall">
+            <g clipPath={`url(#la-layer-arrow-down-window-${uid})`}>
+              <path fill="#000" stroke="#000" strokeWidth={4.6} d="M12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+            </g>
+          </g>
+        </mask>
+        <mask id={`la-layer-arrow-down-over-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <g className="la-layer-arrow-down__fall">
+            <g clipPath={`url(#la-layer-arrow-down-window-${uid})`}>
+              <path fill="#000" stroke="#000" d="M12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+            </g>
+          </g>
+        </mask>
+        <mask id={`la-layer-arrow-down-cut-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+          <g stroke="#000">
+            <g className="la-layer-arrow-down__arrow">
+              <path d="M12 10v10" />
+              <path d="m9 17 3 3 3-3" />
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <g mask={`url(#la-layer-arrow-down-behind-${uid})`}>
         <path d="M22 10a1 1 0 0 1-.59.92l-5.077 2.308" />
         <path d="M22.017 10.005a1 1 0 0 0-.597-.916l-8.59-3.91a2 2 0 0 0-1.66.001L2.6 9.08a1 1 0 0 0-.02 1.831l5.093 2.316" />
       </g>
-      <path className="la-layer-arrow-down__shaft" pathLength={1} d="M12 10v10" />
-      <path className="la-layer-arrow-down__head" d="m9 17 3 3 3-3" />
+      <g mask={`url(#la-layer-arrow-down-over-${uid})`}>
+        <g className="la-layer-arrow-down__arrow">
+          <path d="M12 10v10" />
+          <path d="m9 17 3 3 3-3" />
+        </g>
+      </g>
+      <g mask={`url(#la-layer-arrow-down-cut-${uid})`}>
+        <g className="la-layer-arrow-down__fall">
+          <g clipPath={`url(#la-layer-arrow-down-window-${uid})`}>
+            <path className="la-layer-arrow-down__fx-layer" fill="currentColor" stroke="currentColor" d="M12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+          </g>
+        </g>
+      </g>
     </svg>
   )
 }

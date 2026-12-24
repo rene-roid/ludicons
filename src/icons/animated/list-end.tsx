@@ -6,45 +6,37 @@ export interface ListEndIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Added to the end: the arrow draws back, then drives home through the last slot of the list and, as it pulls out again,
-// leaves the new row lying in its wake.
+// Put at the end of the queue: the last row makes way, and a fat new one slides in down the arrow, round the bend
+// and out of its point, slots in at the end of the list with a bump and settles down as an ordinary row.
 const css = `
-.la-list-end .la-list-end__fx-reach { opacity: 0; }
-.la-list-end:hover .la-list-end__head, .la-list-end.la-on .la-list-end__head { animation: la-list-end-drive 1s linear both; }
-.la-list-end:hover .la-list-end__shaft, .la-list-end.la-on .la-list-end__shaft { animation: la-list-end-reel 1s linear both; }
-.la-list-end:hover .la-list-end__fx-reach, .la-list-end.la-on .la-list-end__fx-reach { animation: la-list-end-reach 1s linear both; }
-.la-list-end:hover .la-list-end__row-3, .la-list-end.la-on .la-list-end__row-3 { animation: la-list-end-lay 1s linear both; }
-@keyframes la-list-end-drive {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  20% { transform: translateX(1.5px); animation-timing-function: ease-in; }
-  26% { transform: none; animation-timing-function: linear; }
-  33% { transform: translateX(-6px); animation-timing-function: ease-out; }
-  38%, 52% { transform: translateX(-8.5px); animation-timing-function: ease-in; }
-  61% { transform: translateX(-6px); animation-timing-function: ease-out; }
-  90%, 100% { transform: none; }
+.la-list-end .la-list-end__fx-new { opacity: 0; }
+.la-list-end:hover .la-list-end__fx-new, .la-list-end.la-on .la-list-end__fx-new { animation: la-list-end-slide 1.2s both; }
+.la-list-end:hover .la-list-end__last, .la-list-end.la-on .la-list-end__last { animation: la-list-end-last 1.2s both; }
+.la-list-end:hover .la-list-end__list, .la-list-end.la-on .la-list-end__list { animation: la-list-end-bump 1.2s both; }
+@keyframes la-list-end-slide {
+  0% { opacity: 0; stroke-dasharray: 0.1 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: steps(1, end); }
+  10.83% { opacity: 1; stroke-dasharray: 0.1 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.33% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: linear; }
+  27.5% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
+  58.33% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 4.6px; animation-timing-function: linear; }
+  75% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 4.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.67% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  91.75%, 100% { opacity: 0; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 2px; }
 }
-@keyframes la-list-end-reel {
-  0% { stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  20% { stroke-dasharray: 0.9290 2; animation-timing-function: ease-in; }
-  26%, 100% { stroke-dasharray: 1.05 2; }
+@keyframes la-list-end-last {
+  0% { opacity: 1; d: path("M9 19H3"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.17% { opacity: 1; d: path("M3.1 19H3"); animation-timing-function: steps(1, end); }
+  14.25% { opacity: 0; d: path("M3.1 19H3"); animation-timing-function: steps(1, end); }
+  91.67% { opacity: 1; d: path("M9 19H3"); animation-timing-function: linear; }
+  100% { opacity: 1; d: path("M9 19H3"); }
 }
-@keyframes la-list-end-reach {
-  0%, 26% { stroke-dasharray: .01 2; opacity: 0; animation-timing-function: steps(1, end); }
-  26.1% { stroke-dasharray: .01 2; opacity: 1; animation-timing-function: linear; }
-  33% { stroke-dasharray: .706 2; opacity: 1; animation-timing-function: ease-out; }
-  38%, 52% { stroke-dasharray: 1.05 2; opacity: 1; animation-timing-function: ease-in; }
-  61% { stroke-dasharray: .706 2; opacity: 1; animation-timing-function: ease-out; }
-  90% { stroke-dasharray: .01 2; opacity: 1; animation-timing-function: steps(1, end); }
-  90.1%, 100% { stroke-dasharray: .01 2; opacity: 0; }
+@keyframes la-list-end-bump {
+  0% { transform: none; animation-timing-function: linear; }
+  57.92% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62.5% { transform: translate(-1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75%, 100% { transform: none; }
 }
-@keyframes la-list-end-lay {
-  0%, 26% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: linear; }
-  33% { stroke-dasharray: 1.05 2; stroke-dashoffset: -.95; opacity: 1; animation-timing-function: steps(1, end); }
-  33.1%, 61% { stroke-dasharray: 1.05 2; stroke-dashoffset: -.95; opacity: 0; animation-timing-function: steps(1, end); }
-  61.1% { stroke-dasharray: 1.05 2; stroke-dashoffset: -.95; opacity: 1; animation-timing-function: ease-out; }
-  90%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-list-end .la-list-end__head, .la-list-end .la-list-end__shaft, .la-list-end .la-list-end__fx-reach, .la-list-end .la-list-end__row-3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-list-end .la-list-end__fx-new, .la-list-end .la-list-end__last, .la-list-end .la-list-end__list { animation: none !important; } }
 `
 
 export function ListEndIcon({ size = 24, animate, className, ...props }: ListEndIconProps) {
@@ -63,13 +55,14 @@ export function ListEndIcon({ size = 24, animate, className, ...props }: ListEnd
       {...props}
     >
       <style>{css}</style>
-      <path d="M16 5H3" />
-      <path d="M16 12H3" />
-      <path className="la-list-end__row-3" pathLength={1} d="M9 19H3" />
-      <path className="la-list-end__head" d="m16 16-3 3 3 3" />
-      <path className="la-list-end__shaft" pathLength={1} d="M21 5v12a2 2 0 0 1-2 2h-6" />
-      {/* the arrow's line, reaching on into the last slot */}
-      <path className="la-list-end__fx-reach" pathLength={1} d="M13 19H4.5" />
+      <g className="la-list-end__list">
+        <path d="M16 5H3" />
+        <path d="M16 12H3" />
+        <path className="la-list-end__last" d="M9 19H3" />
+      </g>
+      <path d="m16 16-3 3 3 3" />
+      <path d="M21 5v12a2 2 0 0 1-2 2h-6" />
+      <path className="la-list-end__fx-new" d="M21 4v13a2 2 0 0 1-2 2H3" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LetterWIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,75 @@ export interface LetterWIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A turned sort: it tumbles upside down and reads as an M for a moment, then tumbles on until it is a W again.
+// W is for winner: the W's two points are pulled up and spread into a base, and it is a solid gold crown; a jewel
+// pops onto each of its three tips, it is held up high, and then it is a W again.
 const css = `
-.la-letter-w .la-letter-w__turn { transform-box: view-box; transform-origin: 12px 12px; }
-.la-letter-w:hover .la-letter-w__turn, .la-letter-w.la-on .la-letter-w__turn { animation: la-letter-w-turn 1.15s both; }
-@keyframes la-letter-w-turn {
-  0% { transform: none; animation-timing-function: linear; }
-  3% { transform: rotate(-.417deg); animation-timing-function: linear; }
-  6% { transform: rotate(-3.333deg); animation-timing-function: linear; }
-  9% { transform: rotate(-11.25deg); animation-timing-function: linear; }
-  12% { transform: rotate(-26.667deg) scale(.934); animation-timing-function: linear; }
-  15% { transform: rotate(-52.083deg) scale(.907); animation-timing-function: linear; }
-  18% { transform: rotate(-90deg); animation-timing-function: linear; }
-  21% { transform: rotate(-127.917deg) scale(.907); animation-timing-function: linear; }
-  24% { transform: rotate(-153.333deg) scale(.934); animation-timing-function: linear; }
-  27% { transform: rotate(-168.75deg); animation-timing-function: linear; }
-  30% { transform: rotate(-176.667deg); animation-timing-function: linear; }
-  33% { transform: rotate(-179.583deg); animation-timing-function: linear; }
-  36% { transform: rotate(-180deg); animation-timing-function: linear; }
-  56% { transform: rotate(-180deg); animation-timing-function: linear; }
-  59.167% { transform: rotate(-180.417deg); animation-timing-function: linear; }
-  62.333% { transform: rotate(-183.333deg); animation-timing-function: linear; }
-  65.5% { transform: rotate(-191.25deg); animation-timing-function: linear; }
-  68.667% { transform: rotate(-206.667deg) scale(.934); animation-timing-function: linear; }
-  71.833% { transform: rotate(-232.083deg) scale(.907); animation-timing-function: linear; }
-  75% { transform: rotate(-270deg); animation-timing-function: linear; }
-  78.167% { transform: rotate(-307.917deg) scale(.907); animation-timing-function: linear; }
-  81.333% { transform: rotate(-333.333deg) scale(.934); animation-timing-function: linear; }
-  84.5% { transform: rotate(-348.75deg); animation-timing-function: linear; }
-  87.667% { transform: rotate(-356.667deg); animation-timing-function: linear; }
-  90.833% { transform: rotate(-359.583deg); animation-timing-function: linear; }
-  94%, 99.9% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+.la-letter-w .la-letter-w__fx-crown { opacity: 0; }
+.la-letter-w .la-letter-w__fx-gem-a { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-w .la-letter-w__fx-gem-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-w .la-letter-w__fx-gem-c { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-w .la-letter-w__fx-band { opacity: 0; }
+.la-letter-w:hover .la-letter-w__letter, .la-letter-w.la-on .la-letter-w__letter { animation: la-letter-w-letter 1.25s both; }
+.la-letter-w:hover .la-letter-w__fx-crown, .la-letter-w.la-on .la-letter-w__fx-crown { animation: la-letter-w-crown 1.25s both; }
+.la-letter-w:hover .la-letter-w__fx-gem-a, .la-letter-w.la-on .la-letter-w__fx-gem-a { animation: la-letter-w-gem-a 1.25s both; }
+.la-letter-w:hover .la-letter-w__fx-gem-b, .la-letter-w.la-on .la-letter-w__fx-gem-b { animation: la-letter-w-gem-b 1.25s both; }
+.la-letter-w:hover .la-letter-w__fx-gem-c, .la-letter-w.la-on .la-letter-w__fx-gem-c { animation: la-letter-w-gem-c 1.25s both; }
+.la-letter-w:hover .la-letter-w__lift, .la-letter-w.la-on .la-letter-w__lift { animation: la-letter-w-lift 1.25s both; }
+.la-letter-w:hover .la-letter-w__fx-band, .la-letter-w.la-on .la-letter-w__fx-band { animation: la-letter-w-band-show 1.25s both; }
+@keyframes la-letter-w-letter {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1.6% { opacity: 0; animation-timing-function: steps(1, end); }
+  97.6%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-w .la-letter-w__turn { animation: none !important; } }
+@keyframes la-letter-w-crown {
+  0% { opacity: 0; d: path("M3 4L8.03 19.95L12 10.95L15.97 19.95L21 4L15.97 19.95L12 10.95L8.03 19.95Z"); animation-timing-function: steps(1, end); }
+  1.6% { opacity: 1; d: path("M3 4L8.03 19.95L12 10.95L15.97 19.95L21 4L15.97 19.95L12 10.95L8.03 19.95Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.6% { opacity: 1; d: path("M3.2 8.2L7.8 12.7L12 6.2L16.2 12.7L20.8 8.2L19 19.8L12 19.8L5 19.8Z"); animation-timing-function: linear; }
+  78.4% { opacity: 1; d: path("M3.2 8.2L7.8 12.7L12 6.2L16.2 12.7L20.8 8.2L19 19.8L12 19.8L5 19.8Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.52% { opacity: 1; d: path("M3 4L8.03 19.95L12 10.95L15.97 19.95L21 4L15.97 19.95L12 10.95L8.03 19.95Z"); animation-timing-function: steps(1, end); }
+  97.6%, 100% { opacity: 0; d: path("M3 4L8.03 19.95L12 10.95L15.97 19.95L21 4L15.97 19.95L12 10.95L8.03 19.95Z"); }
+}
+@keyframes la-letter-w-gem-a {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  20.8% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30.4% { opacity: 1; transform: none; animation-timing-function: linear; }
+  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  77.6% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  77.68%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes la-letter-w-gem-b {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  28% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  37.6% { opacity: 1; transform: none; animation-timing-function: linear; }
+  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  77.6% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  77.68%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes la-letter-w-gem-c {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  35.2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44.8% { opacity: 1; transform: none; animation-timing-function: linear; }
+  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  77.6% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  77.68%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes la-letter-w-lift {
+  0% { transform: none; animation-timing-function: linear; }
+  44.8% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.4% { transform: translate(0px, -1px); animation-timing-function: linear; }
+  64% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.2%, 100% { transform: none; }
+}
+@keyframes la-letter-w-band-show {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  24% { opacity: 1; animation-timing-function: steps(1, end); }
+  76.8%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-w .la-letter-w__letter, .la-letter-w .la-letter-w__fx-crown, .la-letter-w .la-letter-w__fx-gem-a, .la-letter-w .la-letter-w__fx-gem-b, .la-letter-w .la-letter-w__fx-gem-c, .la-letter-w .la-letter-w__lift, .la-letter-w .la-letter-w__fx-band { animation: none !important; } }
 `
 
 export function LetterWIcon({ size = 24, animate, className, ...props }: LetterWIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,7 +90,21 @@ export function LetterWIcon({ size = 24, animate, className, ...props }: LetterW
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-w__turn" d="m21 4-4.794 15.821a.25.25 0 0 1-.471.021l-3.503-8.685a.25.25 0 0 0-.464 0l-3.503 8.685a.25.25 0 0 1-.47-.021L3 4" />
+      <defs>
+        <mask id={`la-letter-w-band-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
+          <path className="la-letter-w__fx-band" stroke="#000" strokeWidth={1.5} strokeLinecap="butt" d="M3 17h18" />
+        </mask>
+      </defs>
+      <path className="la-letter-w__letter" d="m21 4-4.794 15.821a.25.25 0 0 1-.471.021l-3.503-8.685a.25.25 0 0 0-.464 0l-3.503 8.685a.25.25 0 0 1-.47-.021L3 4" />
+      <g className="la-letter-w__lift">
+        <g mask={`url(#la-letter-w-band-${uid})`}>
+          <path className="la-letter-w__fx-crown" fill="currentColor" d="M3 4L8.03 19.95L12 10.95L15.97 19.95L21 4L15.97 19.95L12 10.95L8.03 19.95Z" />
+        </g>
+        <circle className="la-letter-w__fx-gem-a" cx="3" cy="6.2" r="2" fill="currentColor" stroke="none" />
+        <circle className="la-letter-w__fx-gem-b" cx="12" cy="4" r="2.3" fill="currentColor" stroke="none" />
+        <circle className="la-letter-w__fx-gem-c" cx="21" cy="6.2" r="2" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }
