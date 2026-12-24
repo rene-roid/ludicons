@@ -2453,7 +2453,7 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
-| 138 | `badge-off` | `badge-off.tsx` | the slash retracts and the badge heals, floods solid like a seal, then the slash strikes back and the ink drains out of the cut | ✅ done |
+| 138 | `badge-off` | `badge-off.tsx` | the slash pulls back and the badge heals and floods solid like a seal; the slash strikes back with a straight cut and the ink drains out from the cut | ✅ done |
 | 198 | `big-wave` | `big-wave.tsx` | the wave rears back and pitches forward over its barrel, spray flies off the lip and the swell below rolls on | ✅ done |
 | 316 | `calendar-day-first` | `calendar-day-first.tsx` | the page and its dot are turned up over the rings, and a fat marker drops from under the header onto the first day of the new page with a thud | ✅ done |
 | 317 | `calendar-day-last` | `calendar-day-last.tsx` | the last day is pressed and the press turns the page up over the rings with its marker; a new marker drops onto the last day of the fresh page | ✅ done |
@@ -2461,7 +2461,7 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 328 | `calendar-rss` | `calendar-rss.tsx` | the feed dot winds back and punches twice; each punch throws a wave out and turns a page up over the rings | ✅ done |
 | 334 | `camcorder` | `camcorder.tsx` | the lens irises down to a pinhole and snaps wide, the record button dips the camera and a solid record light blinks twice | ✅ done |
 | 335 | `camcorder-off` | `camcorder-off.tsx` | the slash retracts and the camcorder heals and starts recording; the slash strikes, the light dies, the camera thuds and the lens shuts | ✅ done |
-| 351 | `car-plug` | `car-plug.tsx` | the plug slides down out of the car and is shoved home with a click, and charge fills the car from the bottom in three gulps, then drains | ✅ done |
+| 351 | `car-plug` | `car-plug.tsx` | the plug is pulled down out of the car and shoved home with a click, charge fills the car from the bottom in three gulps, holds, and drains away | ✅ done |
 | 353 | `car-zap` | `car-zap.tsx` | the bolt is drawn up out of the car and strikes back down, the car squats, and charge fills it round the bolt in three gulps, then drains | ✅ done |
 | 469 | `circle-dollar-sign-off` | `circle-dollar-sign-off.tsx` | the slash retracts and the coin's counter rolls through € and £; the slash strikes and stops it dead on the $, and the gold drains out of the cut | ✅ done |
 | 523 | `circle-small-off` | `circle-small-off.tsx` | the slash pulls back and the little circle heals and lights up solid like a breakpoint; the slash strikes back through it and the light goes out along the cut | ✅ done |
