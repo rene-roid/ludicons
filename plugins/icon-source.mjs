@@ -7,6 +7,8 @@ import { resolve } from 'node:path'
 import { transformWithOxc } from 'vite'
 
 const ICON_DIR = resolve(import.meta.dirname, '../src/icons/animated')
+/** Second takes on some icons, `<name>-playful.tsx`. They get a registry item too. */
+const PLAYFUL_DIR = resolve(import.meta.dirname, '../src/icons/playful')
 const PREFIX = '\0icon-jsx:'
 
 /** TSX -> JSX for the icon file shape (see the animate-lucide-icon skill), keeping its formatting. */
@@ -26,8 +28,15 @@ export async function toJsx(tsx, file) {
   return jsx
 }
 
+const tsxNames = (dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.tsx'))
+    .map((f) => f.slice(0, -4))
+const iconNames = () => tsxNames(ICON_DIR)
+const registryNames = () => [...iconNames(), ...tsxNames(PLAYFUL_DIR)]
+
 const registryItem = (name) => {
-  const content = readFileSync(resolve(ICON_DIR, `${name}.tsx`), 'utf8')
+  const content = readFileSync(resolve(name.endsWith('-playful') ? PLAYFUL_DIR : ICON_DIR, `${name}.tsx`), 'utf8')
   return JSON.stringify(
     {
       $schema: 'https://ui.shadcn.com/schema/registry-item.json',
@@ -42,11 +51,6 @@ const registryItem = (name) => {
     2,
   )
 }
-
-const iconNames = () =>
-  readdirSync(ICON_DIR)
-    .filter((f) => f.endsWith('.tsx') && f !== 'index.tsx')
-    .map((f) => f.slice(0, -4))
 
 /** The animated icons as modules, not their ?raw or ?jsx copies. */
 export const ICON_FILE = /^(?!\0)[^?]*src[\\/]icons[\\/]animated[\\/]([^?\\/]*)\.tsx$/
@@ -78,13 +82,13 @@ export function iconSource() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const m = req.url?.match(/^\/r\/([a-z0-9-]+)\.json$/)
-        if (!m || !iconNames().includes(m[1])) return next()
+        if (!m || !registryNames().includes(m[1])) return next()
         res.setHeader('Content-Type', 'application/json')
         res.end(registryItem(m[1]))
       })
     },
     generateBundle() {
-      for (const name of iconNames()) {
+      for (const name of registryNames()) {
         this.emitFile({ type: 'asset', fileName: `r/${name}.json`, source: registryItem(name) })
       }
     },

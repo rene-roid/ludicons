@@ -1,0 +1,116 @@
+import { type SVGProps, useId } from 'react'
+
+export interface LetterCPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  size?: number
+  /** Force the animation to play (e.g. while a parent card is hovered). Hovering the icon itself always works. */
+  animate?: boolean
+}
+
+// C is for chomp: its open side is a mouth. The C goes solid, grows an eye and gobbles up three dots that come
+// rolling in, jaws wide for each one and snapping shut on it, and is a C again.
+const css = `
+.la-letter-c-playful .la-letter-c-playful__fx-jaws { opacity: 0; }
+.la-letter-c-playful .la-letter-c-playful__fx-dot-a { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-c-playful .la-letter-c-playful__fx-dot-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-c-playful .la-letter-c-playful__fx-dot-c { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-letter-c-playful:hover .la-letter-c-playful__fx-jaws, .la-letter-c-playful.la-on .la-letter-c-playful__fx-jaws { animation: la-letter-c-playful-jaws 1.25s both; }
+.la-letter-c-playful:hover .la-letter-c-playful__letter, .la-letter-c-playful.la-on .la-letter-c-playful__letter { animation: la-letter-c-playful-letter 1.25s both; }
+.la-letter-c-playful:hover .la-letter-c-playful__fx-dot-a, .la-letter-c-playful.la-on .la-letter-c-playful__fx-dot-a { animation: la-letter-c-playful-dot-a 1.25s both; }
+.la-letter-c-playful:hover .la-letter-c-playful__fx-dot-b, .la-letter-c-playful.la-on .la-letter-c-playful__fx-dot-b { animation: la-letter-c-playful-dot-b 1.25s both; }
+.la-letter-c-playful:hover .la-letter-c-playful__fx-dot-c, .la-letter-c-playful.la-on .la-letter-c-playful__fx-dot-c { animation: la-letter-c-playful-dot-c 1.25s both; }
+.la-letter-c-playful:hover .la-letter-c-playful__head, .la-letter-c-playful.la-on .la-letter-c-playful__head { animation: la-letter-c-playful-gulp 1.25s both; }
+@keyframes la-letter-c-playful-jaws {
+  0% { opacity: 0; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: steps(1, end); }
+  4.8% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: linear; }
+  11.2% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  16.8% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: linear; }
+  20.8% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27.2% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: linear; }
+  32% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37.6% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: linear; }
+  41.6% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: linear; }
+  52.8% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58.4% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: linear; }
+  62.4% { opacity: 1; d: path("M12 12L19.99 11.58A8 8 0 1 0 19.99 12.42Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68.8% { opacity: 1; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 0; d: path("M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z"); }
+}
+@keyframes la-letter-c-playful-letter {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  4.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 1; }
+}
+@keyframes la-letter-c-playful-dot-a {
+  0% { opacity: 0; transform: translate(23px, 12px); animation-timing-function: steps(1, end); }
+  1.6% { opacity: 1; transform: translate(23px, 12px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  5.6% { opacity: 1; transform: translate(22px, 12px) scale(1); animation-timing-function: linear; }
+  16% { opacity: 1; transform: translate(15px, 12px) scale(1); animation-timing-function: steps(1, end); }
+  16.08%, 100% { opacity: 0; transform: translate(15px, 12px) scale(1); }
+}
+@keyframes la-letter-c-playful-dot-b {
+  0% { opacity: 0; transform: translate(23px, 12px); animation-timing-function: steps(1, end); }
+  19.2% { opacity: 1; transform: translate(23px, 12px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.2% { opacity: 1; transform: translate(22px, 12px) scale(1); animation-timing-function: linear; }
+  36.8% { opacity: 1; transform: translate(15px, 12px) scale(1); animation-timing-function: steps(1, end); }
+  36.88%, 100% { opacity: 0; transform: translate(15px, 12px) scale(1); }
+}
+@keyframes la-letter-c-playful-dot-c {
+  0% { opacity: 0; transform: translate(23px, 12px); animation-timing-function: steps(1, end); }
+  40% { opacity: 1; transform: translate(23px, 12px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44% { opacity: 1; transform: translate(22px, 12px) scale(1); animation-timing-function: linear; }
+  57.6% { opacity: 1; transform: translate(15px, 12px) scale(1); animation-timing-function: steps(1, end); }
+  57.68%, 100% { opacity: 0; transform: translate(15px, 12px) scale(1); }
+}
+@keyframes la-letter-c-playful-gulp {
+  0% { transform: none; animation-timing-function: linear; }
+  13.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.4% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.6% { transform: none; }
+  34.4% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39.2% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.4% { transform: none; }
+  55.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.2%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-c-playful .la-letter-c-playful__fx-jaws, .la-letter-c-playful .la-letter-c-playful__letter, .la-letter-c-playful .la-letter-c-playful__fx-dot-a, .la-letter-c-playful .la-letter-c-playful__fx-dot-b, .la-letter-c-playful .la-letter-c-playful__fx-dot-c, .la-letter-c-playful .la-letter-c-playful__head { animation: none !important; } }
+`
+
+export function LetterCPlayfulIcon({ size = 24, animate, className, ...props }: LetterCPlayfulIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`la-letter-c-playful${animate ? ' la-on' : ''}${className ? ` ${className}` : ''}`}
+      {...props}
+    >
+      <style>{css}</style>
+      <defs>
+        <mask id={`la-letter-c-playful-eye-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
+          <circle cx="12.4" cy="7.4" r="1.4" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <path className="la-letter-c-playful__letter" d="M19 6.708a8 8 0 1 0 0 10.584" />
+      <g className="la-letter-c-playful__head">
+        <g mask={`url(#la-letter-c-playful-eye-${uid})`}>
+          <path className="la-letter-c-playful__fx-jaws" fill="currentColor" d="M12 12L17.95 6.65A8 8 0 1 0 17.95 17.35Z" />
+        </g>
+      </g>
+      <circle className="la-letter-c-playful__fx-dot-a" r="1.7" fill="currentColor" stroke="none" />
+      <circle className="la-letter-c-playful__fx-dot-b" r="1.7" fill="currentColor" stroke="none" />
+      <circle className="la-letter-c-playful__fx-dot-c" r="1.7" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+export default LetterCPlayfulIcon

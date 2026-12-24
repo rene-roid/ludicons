@@ -2,7 +2,7 @@ import { memo, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useR
 import { BaseIcon, type IconNode } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
 import { categories, icons, nodesOf, version, type Icon } from './data'
-import { useAnimationLoop, useHover, useMediaQuery } from './hooks'
+import { useHover, useIconPlay, useMediaQuery } from './hooks'
 import { CopyButton, IconDialog, IconDrawer, shadcnCommand } from './IconPanel'
 import { loadSource } from './source'
 import { VirtualGrid } from './VirtualGrid'
@@ -25,7 +25,8 @@ const ordered = [...icons].sort((a, b) => Number(isAnimated(b)) - Number(isAnima
 const SHOWS: { key: Show; label: string; icon: string }[] = [
   { key: 'all', label: 'All icons', icon: 'layout-grid' },
   { key: 'animated', label: 'Animated', icon: 'sparkles' },
-  { key: 'todo', label: 'To do', icon: 'circle-dashed' },
+  // gone once there is nothing left to animate
+  ...(animatedCount < icons.length ? [{ key: 'todo' as const, label: 'To do', icon: 'circle-dashed' }] : []),
 ]
 const matchesShow = (i: Icon, show: Show) => show === 'all' || (show === 'animated') === isAnimated(i)
 
@@ -68,7 +69,7 @@ const IconCard = memo(function IconCard({
 }) {
   const { hover, handlers } = useHover()
   const Animated = animatedIcons[name]
-  const { ref, animate } = useAnimationLoop<HTMLDivElement>(Boolean(Animated) && (hover || autoplay))
+  const { ref, animate } = useIconPlay<HTMLDivElement>(Boolean(Animated) && (hover || autoplay), { loop: autoplay })
 
   if (!Animated)
     return (
@@ -123,6 +124,7 @@ function SideItem({
   onSelect: () => void
 }) {
   const { hover, handlers } = useHover()
+  const { ref, animate } = useIconPlay<HTMLButtonElement>(hover)
   // these icons come from all over the alphabet, so each loads its block only once its row is hovered
   const [hovered, setHovered] = useState(false)
   if (hover && !hovered) setHovered(true)
@@ -130,6 +132,7 @@ function SideItem({
   const still = <BaseIcon nodes={nodesOf(icon)} size={16} aria-hidden="true" />
   return (
     <button
+      ref={ref}
       type="button"
       className="side-item"
       aria-current={current || undefined}
@@ -139,7 +142,7 @@ function SideItem({
     >
       {Animated ? (
         <Suspense fallback={still}>
-          <Animated size={16} animate={hover} aria-hidden="true" />
+          <Animated size={16} animate={animate} aria-hidden="true" />
         </Suspense>
       ) : (
         still

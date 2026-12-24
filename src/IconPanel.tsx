@@ -1,8 +1,9 @@
-import { Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { startTransition, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { BaseIcon } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
+import { playfulIcons } from './icons/playful'
 import { nodesOf } from './data'
-import { setPlaybackRate, useAnimationLoop } from './hooks'
+import { useHover, useIconPlay } from './hooks'
 import { highlight } from './highlight'
 import { componentName, loadSource, scaleDurations, svgMarkup } from './source'
 
@@ -264,16 +265,48 @@ function Customize({
   )
 }
 
-/** The icon's header, live preview and code. Shared by the mobile dialog and the desktop drawer. */
+type Style = 'default' | 'playful'
+
+/** One icon's panel, on the version picked: some icons also come with a jokier second take. */
 function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
+  const [style, setStyleNow] = useState<Style>('default')
+  // a transition keeps the version on screen until the other one has loaded
+  const setStyle = (s: Style) => startTransition(() => setStyleNow(s))
+  const styles = playfulIcons[name] ? { style, setStyle } : null
+  const playful = styles && style === 'playful'
+  return <IconVersion key={style} lucideName={name} name={playful ? `${name}-playful` : name} styles={styles} onClose={onClose} />
+}
+
+/** The icon's header, live preview and code. Shared by the mobile dialog and the desktop drawer. */
+function IconVersion({
+  lucideName,
+  name,
+  styles,
+  onClose,
+}: {
+  lucideName: string
+  /** The version's own name, used for its files, component and registry item. */
+  name: string
+  styles: { style: Style; setStyle: (s: Style) => void } | null
+  onClose: () => void
+}) {
   const staticSvg = useRef<HTMLDivElement>(null)
   const [tab, setTab] = useState<Tab>(() => oneOf(localGet('ludicons:tab'), TABS.map(([t]) => t), 'tsx'))
   const [runner, setRunner] = useState<Runner>(() => oneOf(localGet('ludicons:runner'), Object.keys(RUNNERS) as Runner[], 'npx'))
   const [source, setSource] = useState<{ tsx?: string; jsx?: string; svg?: string }>({})
-  const Animated = animatedIcons[name]
+  const Animated = name === lucideName ? animatedIcons[name] : playfulIcons[lucideName]
   const customize = useCustomize()
   const { color, duration } = customize
-  const { ref: preview, animate } = useAnimationLoop<HTMLDivElement>(true, 1 / duration)
+  // once per hover, the way it will on a page
+  const { hover, handlers } = useHover()
+  const { ref: preview, animate, replay } = useIconPlay<HTMLDivElement>(hover, { rate: 1 / duration })
+  // plays when the panel opens, and again to show a new duration once the slider rests
+  const opened = useRef(false)
+  useEffect(() => {
+    const t = setTimeout(replay, opened.current ? 200 : 0)
+    opened.current = true
+    return () => clearTimeout(t)
+  }, [duration, replay])
 
   useEffect(() => {
     let live = true
@@ -306,13 +339,13 @@ function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
       <header className="panel__head">
         <div>
           <h2 id="panel-title" className="panel__title">
-            {name}
+            {lucideName}
           </h2>
           <code className="panel__comp">{`<${componentName(name)} />`}</code>
         </div>
         <a
           className="btn btn--ghost"
-          href={`https://lucide.dev/icons/${name}`}
+          href={`https://lucide.dev/icons/${lucideName}`}
           target="_blank"
           rel="noreferrer"
           title="Open on lucide.dev"
@@ -330,9 +363,24 @@ function IconDetails({ name, onClose }: { name: string; onClose: () => void }) {
             className="panel__preview"
             ref={preview}
             style={color ? { color } : undefined}
-            // hovering starts the animation outside the loop, so it needs the rate too
-            onPointerEnter={() => requestAnimationFrame(() => setPlaybackRate(preview.current, 1 / duration))}
+            {...handlers}
           >
+            {styles && (
+              <div className="panel__styles">
+                <Segmented
+                  items={[
+                    ['default', 'Default'],
+                    ['playful', 'Playful'],
+                  ]}
+                  value={styles.style}
+                  onChange={styles.setStyle}
+                  label="Version"
+                />
+              </div>
+            )}
+            <button type="button" className="btn btn--icon btn--ghost panel__replay" onClick={replay} aria-label="Replay the animation" title="Replay">
+              <BaseIcon nodes={nodesOf('rotate-ccw')} size={15} aria-hidden="true" />
+            </button>
             {Animated && <Animated size={96} strokeWidth={1.75} animate={animate} />}
             <div className="panel__sizes" aria-hidden="true">
               {[16, 24, 32].map((s) => Animated && <Animated key={s} size={s} animate={animate} />)}

@@ -1,4 +1,4 @@
-// Static lint for the CSS inside src/icons/animated/*.tsx: catches the code-level mistakes that the
+// Static lint for the CSS inside src/icons/animated/*.tsx and src/icons/playful/*.tsx: catches the code-level mistakes that the
 // fidelity check (bun run check) and the pixel audits (bun run audit, audit-ends) don't.
 //
 //   bun run lint-anim                  # all animated icons
@@ -6,11 +6,14 @@
 //
 // Errors exit 1; warnings are printed but don't fail.
 import { readdirSync, readFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { basename, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const dir = join(root, 'src/icons/animated')
+const files = ['animated', 'playful'].flatMap((d) => {
+  const dir = join(root, 'src/icons', d)
+  return readdirSync(dir).filter((f) => f.endsWith('.tsx')).sort().map((f) => join(dir, f))
+})
 const only = process.argv[2]?.split(',')
 
 // split "a { b } c { d { e } }" into top-level [selector, body] pairs, honouring nested braces
@@ -35,10 +38,11 @@ function blocks(css) {
 
 let errors = 0
 let warnings = 0
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsx')).sort()) {
+for (const path of files) {
+  const file = basename(path)
   const name = file.replace(/\.tsx$/, '')
   if (only && !only.includes(name)) continue
-  const src = readFileSync(join(dir, file), 'utf8')
+  const src = readFileSync(path, 'utf8')
   const P = `la-${name}`
   const css = (src.match(/const css = `([\s\S]*?)`/)?.[1] ?? '').replace(/\/\*[\s\S]*?\*\//g, '')
   const jsx = src.slice(src.indexOf('return ('))

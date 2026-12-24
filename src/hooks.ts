@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const REST_MS = 1000
 
@@ -13,18 +13,23 @@ export function setPlaybackRate(el: Element | null, rate: number) {
 }
 
 /**
- * Loops an icon's entry animation while `active`: play, wait for it to end, rest REST_MS, play again.
- * Turning it off never cuts a play short; the current one finishes first. Infinite animations
+ * Plays an icon's animation while `active`. By default once per activation, like a hover on a real page: it plays
+ * through and then rests until `active` goes off and on again. With `loop` it rests REST_MS and plays again.
+ * Turning `active` off never cuts a play short; the current one finishes first. Infinite animations
  * (like the rainbow border) are ignored. `rate` speeds every play up or slows it down.
+ * `replay` starts the animation over, or plays it once if it is at rest.
  */
-export function useAnimationLoop<T extends HTMLElement>(active: boolean, rate = 1) {
+export function useIconPlay<T extends HTMLElement>(active: boolean, { loop = false, rate = 1 } = {}) {
   const ref = useRef<T>(null)
   const [on, setOn] = useState(false)
   const activeRef = useRef(active)
+  const loopRef = useRef(loop)
   const rateRef = useRef(rate)
   const mounted = useRef(false)
-  const looping = useRef(false)
+  const running = useRef(false)
+  const wake = useRef<() => void>(undefined)
   activeRef.current = active
+  loopRef.current = loop
   rateRef.current = rate
 
   // a new rate applies to the play in progress too
@@ -32,30 +37,53 @@ export function useAnimationLoop<T extends HTMLElement>(active: boolean, rate = 
 
   useEffect(() => {
     mounted.current = true
-    return () => void (mounted.current = false)
+    return () => {
+      mounted.current = false
+      wake.current?.()
+    }
   }, [])
 
-  useEffect(() => {
-    if (!active || looping.current) return
-    looping.current = true
-    const loop = async () => {
+  const start = useCallback(() => {
+    running.current = true
+    const finished = () =>
+      Promise.all(finiteAnimations(ref.current).map((a) => a.finished.catch(() => undefined)))
+    const run = async () => {
       const keepGoing = () => activeRef.current && mounted.current
-      while (keepGoing()) {
+      do {
         setOn(true)
         // two frames: React commits the class, then the browser creates the CSS animations
         await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
         setPlaybackRate(ref.current, rateRef.current)
-        await Promise.all(finiteAnimations(ref.current).map((a) => a.finished.catch(() => undefined)))
+        await finished()
+        if (!loopRef.current && keepGoing()) {
+          // stay on until the pointer leaves. Dropping the class now would let the icon's own :hover play it again
+          await new Promise<void>((r) => (wake.current = r))
+          wake.current = undefined
+          await finished()
+        }
         setOn(false)
         if (!keepGoing()) break
         await new Promise((r) => setTimeout(r, REST_MS))
-      }
-      looping.current = false
+      } while (keepGoing())
+      running.current = false
     }
-    loop()
-  }, [active])
+    run()
+  }, [])
 
-  return { ref, animate: on }
+  useEffect(() => {
+    if (!active) wake.current?.()
+    else if (!running.current) start()
+  }, [active, start])
+
+  const replay = useCallback(() => {
+    if (!running.current) return start()
+    for (const a of finiteAnimations(ref.current)) {
+      a.currentTime = 0
+      a.play()
+    }
+  }, [start])
+
+  return { ref, animate: on, replay }
 }
 
 export function useHover() {

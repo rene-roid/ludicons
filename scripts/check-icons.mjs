@@ -1,16 +1,19 @@
-// Quality gate for src/icons/animated/*.tsx. Exit code 1 on any failure.
+// Quality gate for src/icons/animated/*.tsx and their playful variants, src/icons/playful/*-playful.tsx. Exit code 1 on any failure.
 //  1. Fidelity: the file's shapes are exactly the Lucide icon's shapes (same tags + attributes,
 //     order-independent), so the icon at rest is pixel-identical to the original.
 //  2. Conventions: kebab-case lucide name, la-<name> root class, la-on support, reduced-motion,
 //     named + default export, no imports besides React types.
 //  3. The gallery's JSX tab: the types strip cleanly, or `bun run build` (and the deploy) fails.
 import { readdirSync, readFileSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { basename, join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { toJsx } from '../plugins/icon-source.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const dir = join(root, 'src/icons/animated')
+const files = ['animated', 'playful'].flatMap((d) => {
+  const dir = join(root, 'src/icons', d)
+  return readdirSync(dir).filter((f) => f.endsWith('.tsx')).sort().map((f) => join(dir, f))
+})
 const { icons } = JSON.parse(readFileSync(join(root, 'src/generated/icons.json'), 'utf8'))
 const byName = Object.fromEntries(icons.map((i) => [i.name, i]))
 const only = process.argv[2]?.split(',')
@@ -18,14 +21,15 @@ const pascal = (n) => n.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase()) + '
 const IGNORED_ATTRS = new Set(['className', 'pathLength', 'mask'])
 
 let failures = 0
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsx')).sort()) {
+for (const path of files) {
+  const file = basename(path)
   const name = file.replace(/\.tsx$/, '')
   if (only && !only.includes(name)) continue
-  const src = readFileSync(join(dir, file), 'utf8')
+  const src = readFileSync(path, 'utf8')
   // helper shapes inside <defs> (masks, clip paths) never render directly, so they're not compared
   const visible = src.replace(/<defs>[\s\S]*?<\/defs>/g, '')
   const problems = []
-  const icon = byName[name]
+  const icon = byName[path.includes('/playful/') ? name.replace(/-playful$/, '') : name]
   if (!icon) problems.push('not a canonical Lucide icon name')
   else {
     const shapes = [...visible.matchAll(/<(path|circle|rect|line|polyline|polygon|ellipse)\b([^>]*?)\/>/g)]

@@ -4,8 +4,9 @@ type Loader = () => Promise<string>
 const byName = (mods: Record<string, Loader>) =>
   Object.fromEntries(Object.entries(mods).map(([path, load]) => [path.replace(/^.*\/|\.tsx$/g, ''), load]))
 
-const tsx = byName(import.meta.glob<string>('./icons/animated/*.tsx', { query: '?raw', import: 'default' }))
-const jsx = byName(import.meta.glob<string>('./icons/animated/*.tsx', { query: '?jsx', import: 'default' }))
+// `menu` is the default, `menu-playful` its playful variant
+const tsx = byName(import.meta.glob<string>('./icons/{animated,playful}/*.tsx', { query: '?raw', import: 'default' }))
+const jsx = byName(import.meta.glob<string>('./icons/{animated,playful}/*.tsx', { query: '?jsx', import: 'default' }))
 
 export const loadSource = (name: string, lang: 'tsx' | 'jsx') => (lang === 'tsx' ? tsx : jsx)[name]()
 
