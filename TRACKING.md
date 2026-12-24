@@ -2449,7 +2449,7 @@ Improved in this batch (their rows above are updated): `scan-eye`, `scan-heart`,
 
 Improved in this batch (their rows above are updated): `bed-single`, `book-open`, `boxes-linked`, `cake`, `candy-cane`, `circle-divide`, `circle-dot`, `circle-percent`, `cloud-hail`, `file-chart-column-increasing`, `file-chart-column`, `file-chart-line`, `image-sparkles`, `letter-s`, `square-dashed-kanban`, `square-divide`, `square-percent`, `cloud-moon`, `cloud-moon-rain`, `search-slash`, `map-pinned`, `scan-square`, `scan-barcode`, `text-search`, `circle-x`, `square-x`, `diamond`, `diamond-minus`, `diamond-percent`, `ticket-plus`, `square-kanban`, `square-kanban-plus`, `cloud-sun`, `cloud-sun-rain`, `warehouse-waves`, `syringe`, `database-search`, `table-tennis`, `folder-tree`, `dam`, `puzzle`, `shell`.
 
-## Batch 45 — new in Lucide 1.96.0 (2185 / 2212)
+## Batch 45 — new in Lucide 1.96.0 (2186 / 2212)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -2460,6 +2460,7 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 328 | `calendar-rss` | `calendar-rss.tsx` | the feed dot winds back and punches twice; each punch throws a wave out and turns a page up over the rings | ✅ done |
 | 469 | `circle-dollar-sign-off` | `circle-dollar-sign-off.tsx` | the slash retracts and the coin's counter rolls through € and £; the slash strikes and stops it dead on the $, and the gold drains out of the cut | ✅ done |
 | 523 | `circle-small-off` | `circle-small-off.tsx` | the slash retracts and the planet heals; its moon swings out in front, sees the slash coming and ducks back as it slices down | ✅ done |
+| 530 | `circles-small` | `circles-small.tsx` | the pair winds back and swings half a turn round each other, the ring behind sweeping out in front, and they land in each other's places | ✅ done |
 | 570 | `clock-x` | `clock-x.tsx` | the X rewinds off the corner, the hands race through a night, and as they land the X is slashed back in with two strokes that knock the clock | ✅ done |
 
 ## Conventions for an animated icon file
