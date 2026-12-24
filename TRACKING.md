@@ -2454,7 +2454,7 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 138 | `badge-off` | `badge-off.tsx` | the slash pulls back and the badge heals and floods solid like a seal; the slash strikes back with a straight cut and the ink drains out from the cut | ✅ done |
-| 198 | `big-wave` | `big-wave.tsx` | the wave rears back and pitches forward over its barrel, spray flies off the lip and the swell below rolls on | ✅ done |
+| 198 | `big-wave` | `big-wave.tsx` | the wave draws back, pitches forward and throws its lip down into a tight hook over the barrel; the swell below drops with the crash, and the spent wave sinks a little and rises back into its curl | ✅ done |
 | 316 | `calendar-day-first` | `calendar-day-first.tsx` | the page and its dot are turned up over the rings, and a fat marker drops from under the header onto the first day of the new page with a thud | ✅ done |
 | 317 | `calendar-day-last` | `calendar-day-last.tsx` | the last day is pressed and the press turns the page up over the rings with its marker; a new marker drops onto the last day of the fresh page | ✅ done |
 | 319 | `calendar-dot` | `calendar-dot.tsx` | a page is turned up over the rings, and as it lands the corner badge floods solid like an unread notification, then clears | ✅ done |
@@ -2468,9 +2468,9 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 530 | `circles-small` | `circles-small.tsx` | the pair winds back and swings half a turn round each other, the ring behind sweeping out in front, and they land in each other's places | ✅ done |
 | 570 | `clock-x` | `clock-x.tsx` | the X rewinds off the corner, the hands race through a night, and as they land the X is slashed back in with two strokes that knock the clock | ✅ done |
 | 717 | `duck` | `duck.tsx` | the bill snaps open into a wide gape and holds it, twice, the duck lifting its front a little with each quack | ✅ done |
-| 727 | `egg-crack` | `egg-crack.tsx` | two knocks from inside flick the crack open, then the top halves swing apart and a chick pops up between them, blinks and ducks back | ✅ done |
+| 727 | `egg-crack` | `egg-crack.tsx` | two knocks from inside run a zigzag crack across the egg, then a chick stands up wearing the cut-off top of the shell, blinks, and ducks back in as the cap comes down | ✅ done |
 | 974 | `hammer-ball-peen` | `hammer-ball-peen.tsx` | hammer's two blows, onto a strip of sheet metal: the first knocks its dent half flat, the second flat, sparks flying off each | ✅ done |
-| 1032 | `house-crack-ground` | `house-crack-ground.tsx` | the crack closes and the house stands up on flat ground; the ground shakes, splits and sags, and the house tips into the hollow with a thud | ✅ done |
+| 1032 | `house-crack-ground` | `house-crack-ground.tsx` | the crack closes and the house stands up on flat ground; the ground jolts sideways four times with the house riding on it, then splits and sags, and the house tips into the hollow with a thud | ✅ done |
 | 1046 | `image-exclamation-point` | `image-exclamation-point.tsx` | the ! crouches, springs to attention and stamps; the jolt knocks the sun out of the sky behind the slope, and it rises again | ✅ done |
 
 ## Conventions for an animated icon file
