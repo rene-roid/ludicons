@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface SearchSlashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,73 +6,54 @@ export interface SearchSlashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Nothing here but a tumbleweed: the slash is wiped off the glass, and all there is to see through it is an empty
-// plain, and a tumbleweed that comes bouncing in from the left, across, and out on the right; so the slash strikes
-// back over it: nothing.
+// No results: the slash swings level and sinks to become a flat mouth, two eyes open over it in the glass and look for
+// it, left, then right, then blink; nothing there, and the mouth drops into a frown. Then the eyes close and the mouth
+// swings back up into the slash.
 const css = `
-.la-search-slash .la-search-slash__roll { transform-box: view-box; transform-origin: 0px 0px; }
-.la-search-slash .la-search-slash__fx-plain, .la-search-slash .la-search-slash__fx-weed { opacity: 0; }
-.la-search-slash:hover .la-search-slash__lens, .la-search-slash.la-on .la-search-slash__lens { animation: la-search-slash-lens 1.22s both; }
-.la-search-slash:hover .la-search-slash__slash, .la-search-slash.la-on .la-search-slash__slash { animation: la-search-slash-slash 1.22s both; }
-.la-search-slash:hover .la-search-slash__fx-plain, .la-search-slash.la-on .la-search-slash__fx-plain { animation: la-search-slash-show-plain 1.22s both; }
-.la-search-slash:hover .la-search-slash__weed, .la-search-slash.la-on .la-search-slash__weed { animation: la-search-slash-weed 1.22s both; }
-.la-search-slash:hover .la-search-slash__fx-weed, .la-search-slash.la-on .la-search-slash__fx-weed { animation: la-search-slash-show-weed 1.22s both; }
-.la-search-slash:hover .la-search-slash__hop, .la-search-slash.la-on .la-search-slash__hop { animation: la-search-slash-hop 1.22s both; }
-.la-search-slash:hover .la-search-slash__roll, .la-search-slash.la-on .la-search-slash__roll { animation: la-search-slash-roll 1.22s both; }
-@keyframes la-search-slash-lens {
-  0% { transform: none; animation-timing-function: linear; }
-  83.607% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.885% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.721%, 100% { transform: none; }
-}
+.la-search-slash .la-search-slash__fx-eye, .la-search-slash .la-search-slash__fx-frown { opacity: 0; }
+.la-search-slash .la-search-slash__slash { transform-box: view-box; transform-origin: 11px 11px; }
+.la-search-slash .la-search-slash__fx-eye { transform-box: fill-box; transform-origin: center; }
+.la-search-slash:hover .la-search-slash__slash, .la-search-slash.la-on .la-search-slash__slash { animation: la-search-slash-slash 1.3s both; }
+.la-search-slash:hover .la-search-slash__look, .la-search-slash.la-on .la-search-slash__look { animation: la-search-slash-look 1.3s both; }
+.la-search-slash:hover .la-search-slash__fx-eye, .la-search-slash.la-on .la-search-slash__fx-eye { animation: la-search-slash-show-eye 1.3s both; }
+.la-search-slash:hover .la-search-slash__fx-frown, .la-search-slash.la-on .la-search-slash__fx-frown { animation: la-search-slash-show-frown 1.3s both; }
+.la-search-slash:hover .la-search-slash__lens, .la-search-slash.la-on .la-search-slash__lens { animation: la-search-slash-lens 1.3s both; }
 @keyframes la-search-slash-slash {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  10.656% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.97; animation-timing-function: steps(1, end); }
-  10.738% { opacity: 0; stroke-dasharray: .1 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  77.869% { opacity: 1; stroke-dasharray: .1 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.426%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { opacity: 1; transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.62% { opacity: 1; transform: translateY(3.4px) rotate(45deg); stroke-dasharray: .64 2; stroke-dashoffset: -.18; animation-timing-function: steps(1, end); }
+  58.46% { opacity: 0; transform: translateY(3.4px) rotate(45deg); stroke-dasharray: .64 2; stroke-dashoffset: -.18; animation-timing-function: steps(1, end); }
+  80% { opacity: 1; transform: translateY(3.4px) rotate(45deg); stroke-dasharray: .64 2; stroke-dashoffset: -.18; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.08%, 100% { opacity: 1; transform: none; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-search-slash-show-plain {
-  0% { opacity: 0; stroke-dasharray: .05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  9.016% { opacity: 1; stroke-dasharray: .05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.311% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  67.213% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  77.869% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
-  77.951%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -1.02; }
+@keyframes la-search-slash-look {
+  0%, 18.46% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.62%, 33.08% { transform: translateX(-1.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.77%, 49.23% { transform: translateX(1.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.15%, 100% { transform: none; }
 }
-@keyframes la-search-slash-weed {
-  0% { transform: translateX(-3px); animation-timing-function: linear; }
-  12.295% { transform: translateX(-3px); animation-timing-function: linear; }
-  74.59% { transform: translateX(25px); animation-timing-function: steps(1, end); }
-  74.672%, 100% { transform: none; }
+@keyframes la-search-slash-show-eye {
+  0% { opacity: 0; transform: scaleY(.2); animation-timing-function: steps(1, end); }
+  11.54% { opacity: 1; transform: scaleY(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  17.69%, 53.85% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.31% { opacity: 1; transform: scaleY(.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  61.54%, 76.15% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80.77% { opacity: 1; transform: scaleY(.2); animation-timing-function: steps(1, end); }
+  80.85%, 100% { opacity: 0; transform: scaleY(.2); }
 }
-@keyframes la-search-slash-show-weed {
+@keyframes la-search-slash-show-frown {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  12.295% { opacity: 1; animation-timing-function: steps(1, end); }
-  74.59%, 100% { opacity: 0; }
+  58.46% { opacity: 1; animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 0; }
 }
-@keyframes la-search-slash-hop {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  12.295% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23.77% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  35.246% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46.721% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.377% { transform: translateY(-3.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.033% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.59% { transform: translateY(-2px); animation-timing-function: steps(1, end); }
-  74.672%, 100% { transform: none; }
+@keyframes la-search-slash-lens {
+  0%, 57.31% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.38%, 76.92% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86.15%, 100% { transform: none; }
 }
-@keyframes la-search-slash-roll {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  12.295% { transform: none; animation-timing-function: linear; }
-  74.59% { transform: rotate(620deg); animation-timing-function: steps(1, end); }
-  74.672%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-search-slash .la-search-slash__lens, .la-search-slash .la-search-slash__slash, .la-search-slash .la-search-slash__fx-plain, .la-search-slash .la-search-slash__weed, .la-search-slash .la-search-slash__fx-weed, .la-search-slash .la-search-slash__hop, .la-search-slash .la-search-slash__roll { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-search-slash .la-search-slash__slash, .la-search-slash .la-search-slash__look, .la-search-slash .la-search-slash__fx-eye, .la-search-slash .la-search-slash__fx-frown, .la-search-slash .la-search-slash__lens { animation: none !important; } }
 `
 
 export function SearchSlashIcon({ size = 24, animate, className, ...props }: SearchSlashIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -88,29 +69,16 @@ export function SearchSlashIcon({ size = 24, animate, className, ...props }: Sea
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={`la-search-slash-glass-${uid}`}>
-          <circle cx="11" cy="11" r="7" />
-        </clipPath>
-      </defs>
       <g className="la-search-slash__lens">
         <circle cx="11" cy="11" r="8" />
         <path d="m21 21-4.3-4.3" />
-      </g>
-      <g clipPath={`url(#la-search-slash-glass-${uid})`}>
-        <path className="la-search-slash__fx-plain" pathLength={1} strokeWidth={1.7} d="M4 15.7h14" />
-        <g className="la-search-slash__weed">
-          <g className="la-search-slash__hop">
-            <g transform="translate(0 11.7)">
-              <g className="la-search-slash__roll" strokeWidth={1.1}>
-                <circle className="la-search-slash__fx-weed" r="3.1" />
-                <path className="la-search-slash__fx-weed" d="M-2.7-1.6C-.6-2 1.6-.6 2.2 2.2M-3 .8C-1-.5.9-.3 1 2.9M-.5-3C-1.3-.9.9 1 3 .8" />
-              </g>
-            </g>
-          </g>
+        <g className="la-search-slash__look">
+          <path className="la-search-slash__fx-eye" strokeWidth={2.6} d="M8.4 8.3v1.6" />
+          <path className="la-search-slash__fx-eye" strokeWidth={2.6} d="M13.6 8.3v1.6" />
+          <path className="la-search-slash__slash" pathLength={1} d="m13.5 8.5-5 5" />
+          <path className="la-search-slash__fx-frown" d="M8.3 15.1a3.2 3.2 0 0 1 5.4 0" />
         </g>
       </g>
-      <path className="la-search-slash__slash" pathLength={1} d="m13.5 8.5-5 5" />
     </svg>
   )
 }

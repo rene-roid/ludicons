@@ -37,7 +37,7 @@ const css = `
 @keyframes la-syringe-rod {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   16.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  58.33%, 100% { opacity: 0; }
+  62.5%, 100% { opacity: 0; }
 }
 @keyframes la-syringe-jet {
   0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }

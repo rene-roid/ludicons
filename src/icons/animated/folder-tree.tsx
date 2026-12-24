@@ -10,37 +10,37 @@ export interface FolderTreeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 const css = `
 .la-folder-tree__top { transform-box: view-box; transform-origin: 9px 7px; }
 .la-folder-tree__bottom { transform-box: view-box; transform-origin: 9px 18px; }
-.la-folder-tree:hover .la-folder-tree__top, .la-folder-tree.la-on .la-folder-tree__top { animation: la-folder-tree-top 1.2s both; }
-.la-folder-tree:hover .la-folder-tree__bottom, .la-folder-tree.la-on .la-folder-tree__bottom { animation: la-folder-tree-bottom 1.2s both; }
-.la-folder-tree:hover .la-folder-tree__trunk, .la-folder-tree.la-on .la-folder-tree__trunk { animation: la-folder-tree-trunk 1.2s both; }
-.la-folder-tree:hover .la-folder-tree__branch, .la-folder-tree.la-on .la-folder-tree__branch { animation: la-folder-tree-branch 1.2s both; }
+.la-folder-tree:hover .la-folder-tree__top, .la-folder-tree.la-on .la-folder-tree__top { animation: la-folder-tree-top 1.1s both; }
+.la-folder-tree:hover .la-folder-tree__bottom, .la-folder-tree.la-on .la-folder-tree__bottom { animation: la-folder-tree-bottom 1.1s both; }
+.la-folder-tree:hover .la-folder-tree__trunk, .la-folder-tree.la-on .la-folder-tree__trunk { animation: la-folder-tree-trunk 1.1s both; }
+.la-folder-tree:hover .la-folder-tree__branch, .la-folder-tree.la-on .la-folder-tree__branch { animation: la-folder-tree-branch 1.1s both; }
 @keyframes la-folder-tree-top {
   0%, 4% { transform: none; opacity: 1; fill: transparent; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
   15% { transform: scale(.12); opacity: 1; fill: transparent; animation-timing-function: steps(1, end); }
   15.1% { transform: scale(.12); opacity: 0; fill: currentColor; animation-timing-function: steps(1, end); }
-  46% { transform: scale(.12); opacity: 1; fill: currentColor; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 88% { transform: none; opacity: 1; fill: currentColor; animation-timing-function: ease-out; }
+  33% { transform: scale(.12); opacity: 1; fill: currentColor; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  46%, 86% { transform: none; opacity: 1; fill: currentColor; animation-timing-function: ease-out; }
   100% { transform: none; opacity: 1; fill: transparent; }
 }
 @keyframes la-folder-tree-bottom {
   0% { transform: none; opacity: 1; fill: transparent; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
   11% { transform: scale(.12); opacity: 1; fill: transparent; animation-timing-function: steps(1, end); }
   11.1% { transform: scale(.12); opacity: 0; fill: currentColor; animation-timing-function: steps(1, end); }
-  66% { transform: scale(.12); opacity: 1; fill: currentColor; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80%, 88% { transform: none; opacity: 1; fill: currentColor; animation-timing-function: ease-out; }
+  47% { transform: scale(.12); opacity: 1; fill: currentColor; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60%, 86% { transform: none; opacity: 1; fill: currentColor; animation-timing-function: ease-out; }
   100% { transform: none; opacity: 1; fill: transparent; }
 }
 @keyframes la-folder-tree-trunk {
-  0%, 9% { stroke-dasharray: 20 40; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
-  24% { stroke-dasharray: 5 40; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  64%, 100% { stroke-dasharray: 20 40; }
+  0%, 6% { stroke-dasharray: 20 40; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
+  18% { stroke-dasharray: 5 40; animation-timing-function: cubic-bezier(.35, 0, .6, 1); }
+  47%, 100% { stroke-dasharray: 20 40; }
 }
 @keyframes la-folder-tree-branch {
-  0%, 13% { stroke-dasharray: 6.5 40; opacity: 1; animation-timing-function: ease-in; }
-  20% { stroke-dasharray: 0.5 40; opacity: 1; animation-timing-function: steps(1, end); }
-  20.1% { stroke-dasharray: 0.5 40; opacity: 0; animation-timing-function: steps(1, end); }
-  32% { stroke-dasharray: 0.5 40; opacity: 1; animation-timing-function: ease-out; }
-  46%, 100% { stroke-dasharray: 6.5 40; opacity: 1; }
+  0%, 8% { stroke-dasharray: 6.5 40; opacity: 1; animation-timing-function: ease-in; }
+  15% { stroke-dasharray: 0.5 40; opacity: 1; animation-timing-function: steps(1, end); }
+  15.1% { stroke-dasharray: 0.5 40; opacity: 0; animation-timing-function: steps(1, end); }
+  22% { stroke-dasharray: 0.5 40; opacity: 1; animation-timing-function: ease-out; }
+  33%, 100% { stroke-dasharray: 6.5 40; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-folder-tree .la-folder-tree__top, .la-folder-tree .la-folder-tree__bottom, .la-folder-tree .la-folder-tree__trunk, .la-folder-tree .la-folder-tree__branch { animation: none !important; } }
 `

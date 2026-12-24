@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface TextSearchIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,63 @@ export interface TextSearchIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Hunting through the text: the magnifier runs up to the first line, back along it, down over the starts of the other
-// two and home again; the lines are hidden where the glass passes over them.
+// The small print: the magnifying glass comes up close to the text and reads down it, and what looked like plain
+// lines turns out to say, line by line, H, I, and a smiley face, which winks; then the glass goes back to its corner.
+// The letters are on a strip that runs up behind the glass as it moves down; the lines are cut clear round it by a
+// mask.
 const css = `
-.la-text-search:hover .la-text-search__lens, .la-text-search.la-on .la-text-search__lens { animation: la-text-search-lens 1.15s both; }
+.la-text-search .la-text-search__lens, .la-text-search .la-text-search__halo { transform-box: view-box; transform-origin: 17px 15px; }
+.la-text-search .la-text-search__fx-letter, .la-text-search .la-text-search__fx-eye, .la-text-search .la-text-search__fx-wink { opacity: 0; }
+.la-text-search:hover .la-text-search__lens, .la-text-search.la-on .la-text-search__lens { animation: la-text-search-lens 1.6s both; }
+.la-text-search:hover .la-text-search__halo, .la-text-search.la-on .la-text-search__halo { animation: la-text-search-halo 1.6s both; }
+.la-text-search:hover .la-text-search__reel, .la-text-search.la-on .la-text-search__reel { animation: la-text-search-reel 1.6s both; }
+.la-text-search:hover .la-text-search__fx-letter, .la-text-search.la-on .la-text-search__fx-letter { animation: la-text-search-show-letter 1.6s both; }
+.la-text-search:hover .la-text-search__fx-eye, .la-text-search.la-on .la-text-search__fx-eye { animation: la-text-search-show-eye 1.6s both; }
+.la-text-search:hover .la-text-search__fx-wink, .la-text-search.la-on .la-text-search__fx-wink { animation: la-text-search-show-wink 1.6s both; }
 @keyframes la-text-search-lens {
-  0% { transform: none; animation-timing-function: linear; }
-  4% { transform: translate(0.008px, -0.162px); animation-timing-function: linear; }
-  8% { transform: translate(0.033px, -0.667px); animation-timing-function: linear; }
-  12% { transform: translate(0.077px, -1.541px); animation-timing-function: linear; }
-  16% { transform: translate(0.14px, -2.805px); animation-timing-function: linear; }
-  20% { transform: translate(0.224px, -4.475px); animation-timing-function: linear; }
-  24% { transform: translate(0.328px, -6.551px); animation-timing-function: linear; }
-  28% { transform: translate(0.089px, -8.97px); animation-timing-function: linear; }
-  32% { transform: translate(-2.359px, -10px); animation-timing-function: linear; }
-  36% { transform: translate(-5.438px, -10px); animation-timing-function: linear; }
-  40% { transform: translate(-8.693px, -10px); animation-timing-function: linear; }
-  44% { transform: translate(-11.278px, -8.399px); animation-timing-function: linear; }
-  48% { transform: translate(-11.4px, -5.141px); animation-timing-function: linear; }
-  52% { transform: translate(-11.4px, -2.02px); animation-timing-function: linear; }
-  56% { transform: translate(-11.392px, 0.876px); animation-timing-function: linear; }
-  60% { transform: translate(-9.884px, 2.645px); animation-timing-function: linear; }
-  64% { transform: translate(-7.634px, 2.143px); animation-timing-function: linear; }
-  68% { transform: translate(-5.713px, 1.604px); animation-timing-function: linear; }
-  72% { transform: translate(-4.096px, 1.15px); animation-timing-function: linear; }
-  76% { transform: translate(-2.773px, 0.778px); animation-timing-function: linear; }
-  80% { transform: translate(-1.729px, 0.485px); animation-timing-function: linear; }
-  84% { transform: translate(-0.947px, 0.266px); animation-timing-function: linear; }
-  88% { transform: translate(-0.41px, 0.115px); animation-timing-function: linear; }
-  92% { transform: translate(-0.1px, 0.028px); animation-timing-function: linear; }
-  96%, 100% { transform: none; }
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.5%, 26.88% { transform: translate(-2px, -7.3px) scale(1.9); stroke-width: 1.05px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.5%, 46.88% { transform: translate(-2.5px, -3px) scale(1.9); stroke-width: 1.05px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.5%, 79.38% { transform: translate(-2.7px, 0.1px) scale(1.9); stroke-width: 1.05px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.5%, 100% { transform: none; stroke-width: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-text-search .la-text-search__lens { animation: none !important; } }
+@keyframes la-text-search-halo {
+  0% { transform: none; stroke-width: 4.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.5%, 26.88% { transform: translate(-2px, -7.3px) scale(1.9); stroke-width: 2.3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.5%, 46.88% { transform: translate(-2.5px, -3px) scale(1.9); stroke-width: 2.3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.5%, 79.38% { transform: translate(-2.7px, 0.1px) scale(1.9); stroke-width: 2.3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.5%, 100% { transform: none; stroke-width: 4.2px; }
+}
+@keyframes la-text-search-reel {
+  0%, 6.88% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.5%, 26.88% { transform: translate(0px, -7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.5%, 46.88% { transform: translate(0px, -14px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.5%, 79.38% { transform: translate(0px, -21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86.88% { transform: translate(0px, -27px); animation-timing-function: steps(1, end); }
+  87.5%, 100% { transform: none; }
+}
+@keyframes la-text-search-show-letter {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6.88% { opacity: 1; animation-timing-function: steps(1, end); }
+  86.88%, 100% { opacity: 0; }
+}
+@keyframes la-text-search-show-eye {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6.88% { opacity: 1; animation-timing-function: steps(1, end); }
+  65% { opacity: 0; animation-timing-function: steps(1, end); }
+  71.88% { opacity: 1; animation-timing-function: steps(1, end); }
+  86.88%, 100% { opacity: 0; }
+}
+@keyframes la-text-search-show-wink {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  65% { opacity: 1; animation-timing-function: steps(1, end); }
+  71.88%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-text-search .la-text-search__lens, .la-text-search .la-text-search__halo, .la-text-search .la-text-search__reel, .la-text-search .la-text-search__fx-letter, .la-text-search .la-text-search__fx-eye, .la-text-search .la-text-search__fx-wink { animation: none !important; } }
 `
 
 export function TextSearchIcon({ size = 24, animate, className, ...props }: TextSearchIconProps) {
-  const id = `la-text-search-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,15 +79,18 @@ export function TextSearchIcon({ size = 24, animate, className, ...props }: Text
     >
       <style>{css}</style>
       <defs>
-        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <g className="la-text-search__lens" stroke="#000" strokeWidth={4.2}>
-            <circle cx="17" cy="15" r="3" fill="#000" />
+        <clipPath id={`la-text-search-glass-${uid}`}>
+          <circle cx="17" cy="15" r="2.5" />
+        </clipPath>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={`la-text-search-clear-${uid}`}>
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g className="la-text-search__halo" stroke="#000" fill="#000">
+            <circle cx="17" cy="15" r="3" />
             <path d="m21 19-1.9-1.9" />
           </g>
         </mask>
       </defs>
-      <g mask={`url(#${id})`}>
+      <g mask={`url(#la-text-search-clear-${uid})`}>
         <path d="M21 5H3" />
         <path d="M10 12H3" />
         <path d="M10 19H3" />
@@ -74,6 +98,15 @@ export function TextSearchIcon({ size = 24, animate, className, ...props }: Text
       <g className="la-text-search__lens">
         <circle cx="17" cy="15" r="3" />
         <path d="m21 19-1.9-1.9" />
+        <g clipPath={`url(#la-text-search-glass-${uid})`}>
+          <g className="la-text-search__reel" strokeWidth={1}>
+            <path className="la-text-search__fx-letter" d="M15.8 20.5v3M18.2 20.5v3M15.8 22h2.4" />
+            <path className="la-text-search__fx-letter" d="M17 27.5v3M16.1 27.5h1.8M16.1 30.5h1.8" />
+            <path className="la-text-search__fx-letter" d="M15.95 35v.3M15.6 36.7a1.75 1.75 0 0 0 2.8 0" />
+            <path className="la-text-search__fx-eye" d="M18.05 35v.3" />
+            <path className="la-text-search__fx-wink" d="M17.6 35.2h.95" />
+          </g>
+        </g>
       </g>
     </svg>
   )

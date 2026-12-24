@@ -15,6 +15,27 @@ setup, a punchline and a reaction, that makes someone smile and could only belon
 correct but timid or generic animation (a nudge, a pulse, a fade, a slide) is a failure, even if it
 passes every check. The user has rejected both "samey slides" and "too subtle" batches.
 
+## Where the set stands, and the bar it set
+
+All 2177 icons are animated (December 2026). The work now is improving them, and animating what a new Lucide
+release brings (`bun run sync-icons`, then `bun run status`). No icon is dropped: if an ambitious idea fails after
+about three rounds, ship the simplest crisp motion that reads.
+
+The user's latest feedback, which wins over anything older in these files:
+
+- **Leaning, swaying, sliding sideways or nodding is never the story.** They called it lazy and cheap, above all
+  on people icons ("it's just the head moving"). It can be a small part of a story.
+- **Custom to each piece.** Headphones play notes, a microphone gives off waves. Ask what would make someone smile
+  and say "of course": bring in a well-drawn prop, change state, fill solid, transform, assemble, emit, reveal.
+- **It still has to look good as an SVG:** same 2px strokes, round caps, clean spacing at 24px.
+
+Open these before you start, for the level: `user` (tries on a cap, long hair, a suit), `gamepad`,
+`fingerprint-pattern`, `dog`, `chess-pawn`, `euro`, `road`, `croissant`, `letters`. The user's favourites are
+`mouse-pointer-click`, `recycle` and `scan-face`: leave those alone.
+
+Families share a base (books, files, folders, messages, calendars, badges, chevrons, square and circle arrows).
+When you change one icon, read its siblings and change them too, or it stops matching.
+
 ## Workflow (do every step, for every icon)
 
 1. **Pick the icons.** `bun run status` prints progress and the next icons in lucide.dev's canonical

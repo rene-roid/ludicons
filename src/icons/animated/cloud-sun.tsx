@@ -6,58 +6,92 @@ export interface CloudSunIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// A cloud passes over the sun: the cloud drifts up and to the right across it, slow as a cloud, and the sun slips
-// out of sight behind it (the arc is masked by the moving cloud's silhouette, padded by 1.2 units; the cloud goes
-// on past the point where the sun is gone, so the last of it goes quickly) while its rays go out, each drawn back
-// into the sun, all together; the cloud hangs there, then drifts slowly and evenly back off, the sun comes out from
-// behind it and the rays shoot out again one after another, round from the left. The last thin slice of the sun is
-// cut at once 170ms in (the mask's edge runs along the arc there and would leave a hairline; faded, it showed as a
-// grey smear), and comes back in 25ms as it comes out.
+// Peekaboo: the cloud drifts up over the sun, its rays go out and it is gone; and as the cloud drifts back off, there
+// is the sun, popping up from behind it with a big smile, its rays beaming by turns; then it sinks back to where it
+// was. The sun is hidden by the moving cloud's silhouette, padded; the big sun with the face is a stand-in for the
+// drawn arc.
 const css = `
-.la-cloud-sun:hover .la-cloud-sun__cloud, .la-cloud-sun.la-on .la-cloud-sun__cloud,
-.la-cloud-sun:hover .la-cloud-sun__shade, .la-cloud-sun.la-on .la-cloud-sun__shade { animation: la-cloud-sun-drift 1.2s both; }
-.la-cloud-sun:hover .la-cloud-sun__body, .la-cloud-sun.la-on .la-cloud-sun__body { animation: la-cloud-sun-hide-body 1.2s both; }
-.la-cloud-sun:hover .la-cloud-sun__ray-tl, .la-cloud-sun.la-on .la-cloud-sun__ray-tl { animation: la-cloud-sun-ray-tl 1.2s both; }
-.la-cloud-sun:hover .la-cloud-sun__ray-t, .la-cloud-sun.la-on .la-cloud-sun__ray-t { animation: la-cloud-sun-ray-t 1.2s both; }
-.la-cloud-sun:hover .la-cloud-sun__ray-tr, .la-cloud-sun.la-on .la-cloud-sun__ray-tr { animation: la-cloud-sun-ray-tr 1.2s both; }
-.la-cloud-sun:hover .la-cloud-sun__ray-r, .la-cloud-sun.la-on .la-cloud-sun__ray-r { animation: la-cloud-sun-ray-r 1.2s both; }
-@keyframes la-cloud-sun-hide-body {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  14%, 60.5% { opacity: 0; }
-  62.5%, 100% { opacity: 1; }
-}
-@keyframes la-cloud-sun-drift {
+.la-cloud-sun .la-cloud-sun__fx-disc, .la-cloud-sun .la-cloud-sun__fx-face, .la-cloud-sun .la-cloud-sun__fx-beam-a, .la-cloud-sun .la-cloud-sun__fx-beam-b { opacity: 0; }
+.la-cloud-sun:hover .la-cloud-sun__cloud, .la-cloud-sun.la-on .la-cloud-sun__cloud { animation: la-cloud-sun-cloud 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__shade, .la-cloud-sun.la-on .la-cloud-sun__shade { animation: la-cloud-sun-cloud 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__arc, .la-cloud-sun.la-on .la-cloud-sun__arc { animation: la-cloud-sun-arc 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__sun, .la-cloud-sun.la-on .la-cloud-sun__sun { animation: la-cloud-sun-sun 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__fx-disc, .la-cloud-sun.la-on .la-cloud-sun__fx-disc { animation: la-cloud-sun-show-disc 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__fx-face, .la-cloud-sun.la-on .la-cloud-sun__fx-face { animation: la-cloud-sun-show-face 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__fx-beam-a, .la-cloud-sun.la-on .la-cloud-sun__fx-beam-a { animation: la-cloud-sun-show-beam-a 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__fx-beam-b, .la-cloud-sun.la-on .la-cloud-sun__fx-beam-b { animation: la-cloud-sun-show-beam-b 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__ray-tl, .la-cloud-sun.la-on .la-cloud-sun__ray-tl { animation: la-cloud-sun-ray-tl 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__ray-t, .la-cloud-sun.la-on .la-cloud-sun__ray-t { animation: la-cloud-sun-ray-t 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__ray-tr, .la-cloud-sun.la-on .la-cloud-sun__ray-tr { animation: la-cloud-sun-ray-tr 1.55s both; }
+.la-cloud-sun:hover .la-cloud-sun__ray-r, .la-cloud-sun.la-on .la-cloud-sun__ray-r { animation: la-cloud-sun-ray-r 1.55s both; }
+@keyframes la-cloud-sun-cloud {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  32%, 46% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  86%, 100% { transform: none; }
+  21.29%, 29.03% { transform: translate(5px, -5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  51.61%, 100% { transform: none; }
+}
+@keyframes la-cloud-sun-arc {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  10.97% { opacity: 0; animation-timing-function: steps(1, end); }
+  92.26%, 100% { opacity: 1; }
+}
+@keyframes la-cloud-sun-sun {
+  0%, 30.32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.03%, 76.77% { transform: translate(2.2px, -2.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.97%, 100% { transform: none; }
+}
+@keyframes la-cloud-sun-show-disc {
+  0% { opacity: 0; r: 4px; animation-timing-function: steps(1, end); }
+  25.81%, 30.32% { opacity: 1; r: 4px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.03%, 76.77% { opacity: 1; r: 4.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.97% { opacity: 1; r: 4px; animation-timing-function: steps(1, end); }
+  92.26%, 100% { opacity: 0; r: 4px; }
+}
+@keyframes la-cloud-sun-show-face {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  25.81% { opacity: 1; animation-timing-function: steps(1, end); }
+  77.42%, 100% { opacity: 0; }
+}
+@keyframes la-cloud-sun-show-beam-a {
+  0% { opacity: 0; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  49.03% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.9% { opacity: 1; stroke-dasharray: .7 9; animation-timing-function: steps(1, end); }
+  61.29% { opacity: 1; stroke-dasharray: 0.7 9; animation-timing-function: steps(1, end); }
+  68.39% { opacity: 1; stroke-dasharray: 0.02 9; animation-timing-function: steps(1, end); }
+  75.48%, 100% { opacity: 0; stroke-dasharray: .02 9; }
+}
+@keyframes la-cloud-sun-show-beam-b {
+  0% { opacity: 0; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  51.61% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.48% { opacity: 1; stroke-dasharray: .7 9; animation-timing-function: steps(1, end); }
+  61.29% { opacity: 1; stroke-dasharray: 0.02 9; animation-timing-function: steps(1, end); }
+  68.39% { opacity: 1; stroke-dasharray: 0.7 9; animation-timing-function: steps(1, end); }
+  75.48%, 100% { opacity: 0; stroke-dasharray: .02 9; }
 }
 @keyframes la-cloud-sun-ray-tl {
-  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  12%, 62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  73%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 2.58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  9.68%, 84.52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  92.26%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cloud-sun-ray-t {
-  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  12%, 65% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 2.58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  9.68%, 86.45% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  94.19%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cloud-sun-ray-tr {
-  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  12%, 68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  79%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 2.58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  9.68%, 88.39% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  96.13%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-cloud-sun-ray-r {
-  0%, 3% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  12%, 71% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0%, 2.58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  9.68%, 90.32% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  98.06%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cloud-sun .la-cloud-sun__cloud, .la-cloud-sun .la-cloud-sun__shade, .la-cloud-sun .la-cloud-sun__body, .la-cloud-sun .la-cloud-sun__ray-tl, .la-cloud-sun .la-cloud-sun__ray-t, .la-cloud-sun .la-cloud-sun__ray-tr, .la-cloud-sun .la-cloud-sun__ray-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cloud-sun .la-cloud-sun__cloud, .la-cloud-sun .la-cloud-sun__shade, .la-cloud-sun .la-cloud-sun__arc, .la-cloud-sun .la-cloud-sun__sun, .la-cloud-sun .la-cloud-sun__fx-disc, .la-cloud-sun .la-cloud-sun__fx-face, .la-cloud-sun .la-cloud-sun__fx-beam-a, .la-cloud-sun .la-cloud-sun__fx-beam-b, .la-cloud-sun .la-cloud-sun__ray-tl, .la-cloud-sun .la-cloud-sun__ray-t, .la-cloud-sun .la-cloud-sun__ray-tr, .la-cloud-sun .la-cloud-sun__ray-r { animation: none !important; } }
 `
 
 export function CloudSunIcon({ size = 24, animate, className, ...props }: CloudSunIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const shadeId = `la-cloud-sun-shade-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,18 +108,29 @@ export function CloudSunIcon({ size = 24, animate, className, ...props }: CloudS
     >
       <style>{css}</style>
       <defs>
-        {/* the sun is hidden wherever the cloud, padded by 1.2 units, passes in front of it */}
-        <mask id={shadeId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-          <rect x="-2" y="-2" width="28" height="28" fill="white" />
-          <path className="la-cloud-sun__shade" d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" fill="black" stroke="black" strokeWidth="4.4" />
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={`la-cloud-sun-shade-${uid}`}>
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-cloud-sun__shade" fill="#000" stroke="#000" strokeWidth={4.4} d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" />
         </mask>
       </defs>
       <path className="la-cloud-sun__ray-t" pathLength={1} d="M12 2v2" />
       <path className="la-cloud-sun__ray-tl" pathLength={1} d="m4.93 4.93 1.41 1.41" />
       <path className="la-cloud-sun__ray-r" pathLength={1} d="M20 12h2" />
       <path className="la-cloud-sun__ray-tr" pathLength={1} d="m19.07 4.93-1.41 1.41" />
-      <g className="la-cloud-sun__body" mask={`url(#${shadeId})`}>
-        <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+      <g mask={`url(#la-cloud-sun-shade-${uid})`}>
+        <path className="la-cloud-sun__arc" d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+        <g className="la-cloud-sun__sun">
+          <circle className="la-cloud-sun__fx-disc" cx="12" cy="12" r="4" />
+          <path className="la-cloud-sun__fx-face" strokeWidth={1.7} d="M10.4 11.2v.3M13.9 11.2v.3" />
+          <path className="la-cloud-sun__fx-face" strokeWidth={1.3} d="M10.2 13.3a2.6 2.6 0 0 0 3.9 0" />
+        </g>
+      </g>
+      <g transform="translate(14.2 9.8)" strokeWidth={1.8}>
+        <path className="la-cloud-sun__fx-beam-a" d="M0-7.8V-9" />
+        <path className="la-cloud-sun__fx-beam-b" d="m5.5-5.5.9-.9" />
+        <path className="la-cloud-sun__fx-beam-a" d="M7.8 0H9" />
+        <path className="la-cloud-sun__fx-beam-b" d="m5.5 5.5.9.9" />
+        <path className="la-cloud-sun__fx-beam-b" d="m-5.5-5.5-.9-.9" />
       </g>
       <path className="la-cloud-sun__cloud" d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" />
     </svg>

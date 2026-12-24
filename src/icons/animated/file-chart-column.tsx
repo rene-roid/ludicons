@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface FileChartColumnIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,47 @@ export interface FileChartColumnIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Bar chart race: a big number runs through the chart from left to right, each bar shooting up as the last one falls away,
-// until they stop on today's values.
-// The bars are dashed stand-ins (dash length = value) swapped in while it plays, so their caps stay round.
+// Bar chart race: the bars fatten up and a big number runs through the chart from left to right, each bar shooting up
+// as the last one falls away; then they slim down on today's values. The bars are dashed stand-ins (dash length =
+// value) swapped in while it plays, so their caps stay round.
 const css = `
-.la-file-chart-column__fx-bar-1, .la-file-chart-column__fx-bar-2, .la-file-chart-column__fx-bar-3 { opacity: 0; }
-.la-file-chart-column:hover .la-file-chart-column__real, .la-file-chart-column.la-on .la-file-chart-column__real { animation: la-file-chart-column-off 1.1s both; }
-.la-file-chart-column:hover .la-file-chart-column__fx-bar-1, .la-file-chart-column.la-on .la-file-chart-column__fx-bar-1 { animation: la-file-chart-column-bar-1 1.1s both, la-file-chart-column-on 1.1s both; }
-.la-file-chart-column:hover .la-file-chart-column__fx-bar-2, .la-file-chart-column.la-on .la-file-chart-column__fx-bar-2 { animation: la-file-chart-column-bar-2 1.1s both, la-file-chart-column-on 1.1s both; }
-.la-file-chart-column:hover .la-file-chart-column__fx-bar-3, .la-file-chart-column.la-on .la-file-chart-column__fx-bar-3 { animation: la-file-chart-column-bar-3 1.1s both, la-file-chart-column-on 1.1s both; }
-@keyframes la-file-chart-column-bar-1 {
-  0% { stroke-dasharray: 0.1250 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  22%, 28% { stroke-dasharray: 1.0000 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  50% { stroke-dasharray: 0.3750 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  74%, 100% { stroke-dasharray: 0.1250 2; stroke-dashoffset: 0; }
-}
-@keyframes la-file-chart-column-bar-2 {
-  0% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  22%, 26% { stroke-dasharray: 0.1429 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  46%, 52% { stroke-dasharray: 1.0000 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  72% { stroke-dasharray: 0.2857 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  96%, 100% { stroke-dasharray: 0.8571 2; stroke-dashoffset: 0; }
-}
-@keyframes la-file-chart-column-bar-3 {
-  0% { stroke-dasharray: 0.4615 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  22%, 46% { stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  68%, 74% { stroke-dasharray: 1.0000 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  96%, 100% { stroke-dasharray: 0.4615 2; stroke-dashoffset: 0; }
-}
-@keyframes la-file-chart-column-on {
-  0%, 99.9% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes la-file-chart-column-off {
-  0%, 99.9% { opacity: 0; }
+.la-file-chart-column .la-file-chart-column__fx-show { opacity: 0; }
+.la-file-chart-column:hover .la-file-chart-column__real, .la-file-chart-column.la-on .la-file-chart-column__real { animation: la-file-chart-column-real 1.15s both; }
+.la-file-chart-column:hover .la-file-chart-column__fx-show, .la-file-chart-column.la-on .la-file-chart-column__fx-show { animation: la-file-chart-column-show-show 1.15s both; }
+.la-file-chart-column:hover .la-file-chart-column__fx-show-bar-1, .la-file-chart-column.la-on .la-file-chart-column__fx-show-bar-1 { animation: la-file-chart-column-show-show-bar-1 1.15s both; }
+.la-file-chart-column:hover .la-file-chart-column__fx-show-bar-2, .la-file-chart-column.la-on .la-file-chart-column__fx-show-bar-2 { animation: la-file-chart-column-show-show-bar-2 1.15s both; }
+.la-file-chart-column:hover .la-file-chart-column__fx-show-bar-3, .la-file-chart-column.la-on .la-file-chart-column__fx-show-bar-3 { animation: la-file-chart-column-show-show-bar-3 1.15s both; }
+@keyframes la-file-chart-column-real {
+  0% { opacity: 0; }
+  99.91% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-file-chart-column .la-file-chart-column__real, .la-file-chart-column .la-file-chart-column__fx-bar-1, .la-file-chart-column .la-file-chart-column__fx-bar-2, .la-file-chart-column .la-file-chart-column__fx-bar-3 { animation: none !important; } }
+@keyframes la-file-chart-column-show-show {
+  0% { opacity: 1; }
+  99.91% { opacity: 1; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
+}
+@keyframes la-file-chart-column-show-show-bar-1 {
+  0% { stroke-dasharray: 1 30; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.26%, 25.22% { stroke-dasharray: 10.6 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.22% { stroke-dasharray: 4 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.83% { stroke-dasharray: 1.4 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89.57%, 100% { stroke-dasharray: 1 30; stroke-width: 2px; }
+}
+@keyframes la-file-chart-column-show-show-bar-2 {
+  0% { stroke-dasharray: 6 30; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.26%, 24.35% { stroke-dasharray: 1.4 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  41.74%, 48.7% { stroke-dasharray: 6.6 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.7% { stroke-dasharray: 3 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.43%, 100% { stroke-dasharray: 6 30; stroke-width: 2px; }
+}
+@keyframes la-file-chart-column-show-show-bar-3 {
+  0% { stroke-dasharray: 3 30; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.26%, 41.74% { stroke-dasharray: 0.01 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.35%, 73.91% { stroke-dasharray: 6.6 30; stroke-width: 3.1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.17%, 100% { stroke-dasharray: 3 30; stroke-width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-file-chart-column .la-file-chart-column__real, .la-file-chart-column .la-file-chart-column__fx-show, .la-file-chart-column .la-file-chart-column__fx-show-bar-1, .la-file-chart-column .la-file-chart-column__fx-show-bar-2, .la-file-chart-column .la-file-chart-column__fx-show-bar-3 { animation: none !important; } }
 `
 
 export function FileChartColumnIcon({ size = 24, animate, className, ...props }: FileChartColumnIconProps) {
@@ -66,9 +70,11 @@ export function FileChartColumnIcon({ size = 24, animate, className, ...props }:
       <path className="la-file-chart-column__real" d="M8 18v-1" />
       <path className="la-file-chart-column__real" d="M12 18v-6" />
       <path className="la-file-chart-column__real" d="M16 18v-3" />
-      <path className="la-file-chart-column__fx-bar-1" pathLength={1} d="M8 18V10" />
-      <path className="la-file-chart-column__fx-bar-2" pathLength={1} d="M12 18V11" />
-      <path className="la-file-chart-column__fx-bar-3" pathLength={1} d="M16 18V11.5" />
+      <g className="la-file-chart-column__fx-show">
+        <path className="la-file-chart-column__fx-show-bar-1" d="M7.9 18V7" />
+        <path className="la-file-chart-column__fx-show-bar-2" d="M12 18V11" />
+        <path className="la-file-chart-column__fx-show-bar-3" d="M16.1 18V11" />
+      </g>
     </svg>
   )
 }

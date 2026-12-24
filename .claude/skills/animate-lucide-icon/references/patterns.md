@@ -4,6 +4,10 @@ Every snippet uses `P` for the `la-<name>` prefix. Copy the keyframes into the i
 stay self-contained). These are the exact motions used by the shipped icons, which you can open as
 reference implementations in `src/icons/animated/`.
 
+**The tables below stop at batch 32.** Batches 33 to 44 redesigned most of those older icons, so a story
+listed here may no longer be the one that ships. For what an icon does today, read its file (the comment above the
+CSS tells the story) or its row in `TRACKING.md`. The snippets and the reasons behind them still hold.
+
 **No bouncy endings by default** (see the skill's *Design rules*): after the action, return to rest with
 a smooth ease-out. Spring easings, overshoot-and-settle and shrinking wobble tails are only for things
 whose job is to oscillate (bells ringing, pendulums swinging, a head shaking "no", a plucked string).

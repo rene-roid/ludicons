@@ -6,29 +6,26 @@ export interface TableTennisIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Keepie-uppie: the ball hops up onto the bat and is kept in the air, tock, tock, tock: seen from above, it comes at you
-// and drops back, the bat gives under every tap and a ring runs out across the rubber, which is solid for as long as
-// the ball is in play. Then it drops back to its corner.
+// Keepie-uppie: the rubber goes solid, the ball hops up onto the bat and is kept in the air, tock, tock, tock: seen from above, it comes at you,
+// big, and drops back, small, and the bat gives under every tap. Then it drops back to its corner.
 // The bat is cut where the ball covers it; an __fx edge closes the piece Lucide leaves out for the ball.
 const css = `
 .la-table-tennis .la-table-tennis__ball, .la-table-tennis .la-table-tennis__hole { transform-box: view-box; transform-origin: 18px 18px; }
 .la-table-tennis .la-table-tennis__bat { transform-box: view-box; transform-origin: 12px 12px; }
 .la-table-tennis .la-table-tennis__fx-edge { opacity: 0; }
 .la-table-tennis .la-table-tennis__fx-spread { transform-box: view-box; transform-origin: 12px 10px; transform: scale(0); }
-.la-table-tennis .la-table-tennis__fx-ring { opacity: 0; }
 .la-table-tennis:hover .la-table-tennis__ball, .la-table-tennis.la-on .la-table-tennis__ball { animation: la-table-tennis-ball 1.2s both; }
 .la-table-tennis:hover .la-table-tennis__hole, .la-table-tennis.la-on .la-table-tennis__hole { animation: la-table-tennis-ball 1.2s both; }
 .la-table-tennis:hover .la-table-tennis__bat, .la-table-tennis.la-on .la-table-tennis__bat { animation: la-table-tennis-bat 1.2s both; }
 .la-table-tennis:hover .la-table-tennis__fx-edge, .la-table-tennis.la-on .la-table-tennis__fx-edge { animation: la-table-tennis-fx-edge 1.2s both; }
 .la-table-tennis:hover .la-table-tennis__fx-spread, .la-table-tennis.la-on .la-table-tennis__fx-spread { animation: la-table-tennis-fx-spread 1.2s both; }
-.la-table-tennis:hover .la-table-tennis__fx-ring, .la-table-tennis.la-on .la-table-tennis__fx-ring { animation: la-table-tennis-fx-ring 1.2s both; }
 @keyframes la-table-tennis-ball {
   0% { transform: none; animation-timing-function: ease-out; }
   10.83% { transform: translate(-1px, -6px) scale(1.2); animation-timing-function: ease-in; }
   22.5% { transform: translate(-6px, -8px) scale(.72); animation-timing-function: ease-out; }
-  33.33% { transform: translate(-5.4px, -8px) scale(1.3); animation-timing-function: ease-in; }
+  33.33% { transform: translate(-5.4px, -8px) scale(1.5); animation-timing-function: ease-in; }
   44.17% { transform: translate(-4.6px, -7.6px) scale(.72); animation-timing-function: ease-out; }
-  54.17% { transform: translate(-5px, -7.8px) scale(1.2); animation-timing-function: ease-in; }
+  54.17% { transform: translate(-5px, -7.8px) scale(1.5); animation-timing-function: ease-in; }
   64.17% { transform: translate(-5.6px, -7.8px) scale(.72); animation-timing-function: ease-out; }
   75% { transform: translate(-1.6px, -5px) scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   90%, 100% { transform: none; }
@@ -48,19 +45,11 @@ const css = `
   90.83%, 100% { opacity: 0; }
 }
 @keyframes la-table-tennis-fx-spread {
-  0%, 22.5% { transform: scale(0); animation-timing-function: ease-out; }
-  31.67%, 65.83% { transform: scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80%, 100% { transform: scale(0); }
+  0% { transform: scale(0); animation-timing-function: ease-out; }
+  12%, 72% { transform: scale(1); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  83%, 100% { transform: scale(0); }
 }
-@keyframes la-table-tennis-fx-ring {
-  0%, 23.33% { opacity: 0; r: 3px; animation-timing-function: steps(1, end); }
-  23.42% { opacity: 1; r: 3px; animation-timing-function: ease-out; }
-  41.67% { opacity: 0; r: 11px; animation-timing-function: steps(1, end); }
-  45% { opacity: 1; r: 3px; animation-timing-function: ease-out; }
-  62.5% { opacity: 0; r: 11px; animation-timing-function: steps(1, end); }
-  65%, 100% { opacity: 0; r: 11px; }
-}
-@media (prefers-reduced-motion: reduce) { .la-table-tennis .la-table-tennis__ball, .la-table-tennis .la-table-tennis__hole, .la-table-tennis .la-table-tennis__bat, .la-table-tennis .la-table-tennis__fx-edge, .la-table-tennis .la-table-tennis__fx-spread, .la-table-tennis .la-table-tennis__fx-ring { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-table-tennis .la-table-tennis__ball, .la-table-tennis .la-table-tennis__hole, .la-table-tennis .la-table-tennis__bat, .la-table-tennis .la-table-tennis__fx-edge, .la-table-tennis .la-table-tennis__fx-spread { animation: none !important; } }
 `
 
 export function TableTennisIcon({ size = 24, animate, className, ...props }: TableTennisIconProps) {
@@ -90,7 +79,6 @@ export function TableTennisIcon({ size = 24, animate, className, ...props }: Tab
         </mask>
         <mask id={rubberId} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
           <circle className="la-table-tennis__fx-spread" cx="12" cy="10" r="14" fill="#fff" stroke="none" />
-          <circle className="la-table-tennis__fx-ring" cx="12.6" cy="10.2" r="3" stroke="#000" strokeWidth="1.2" />
         </mask>
       </defs>
       <g mask={`url(#${ballOverId})`}>

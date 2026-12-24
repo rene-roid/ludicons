@@ -24,6 +24,12 @@ personality.** Obvious is good. A clock rings, a door opens, a ball bounces, a t
 something thrown in. The creativity goes into *how* it happens (the anticipation, the overshoot, the
 small reaction or punchline), not into inventing a surprising premise.
 
+**The user's latest feedback raises the bar above the levels described below.** An idea that comes down to "it
+leans / sways / tilts / slides over / nods" is rejected at any level: they called it lazy. They want something custom to
+each piece (headphones play notes, a user tries on a hat, a fingerprint scan opens a padlock). So a Crisp icon
+still needs an event (it lights up solid, turns into something, is stamped, is used), and a small gag is welcome far
+more often than 1 icon in 5, as long as it's obvious at 24px.
+
 ## 1. Read the icon
 
 Open `icons/svg/<name>.svg` and answer:

@@ -7,15 +7,17 @@ export interface WarehouseWavesIconProps extends Omit<SVGProps<SVGSVGElement>, '
 }
 
 // High water: the flood rolls past the warehouse in long waves, and a rubber duck pops up out of the water in front
-// of it, rides up and down on them, dead calm, and is swallowed again.
+// of it, rides up and down on them, dead calm, and is swallowed again. A dash window that travels against the roll keeps
+// the ends of the waves round and in place.
 const css = `
-.la-warehouse-waves .la-warehouse-waves__fx-sea { opacity: 0; }
+.la-warehouse-waves .la-warehouse-waves__fx-sea-a, .la-warehouse-waves .la-warehouse-waves__fx-sea-b { opacity: 0; }
 .la-warehouse-waves .la-warehouse-waves__fx-duck { opacity: 0; }
 .la-warehouse-waves .la-warehouse-waves__fx-duck, .la-warehouse-waves .la-warehouse-waves__fx-gap { transform-box: view-box; transform-origin: 12px 15px; }
 .la-warehouse-waves .la-warehouse-waves__fx-gap { opacity: 0; }
 .la-warehouse-waves:hover .la-warehouse-waves__real-a, .la-warehouse-waves.la-on .la-warehouse-waves__real-a { animation: la-warehouse-waves-real 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__real-b, .la-warehouse-waves.la-on .la-warehouse-waves__real-b { animation: la-warehouse-waves-real 1.4s both; }
-.la-warehouse-waves:hover .la-warehouse-waves__fx-sea, .la-warehouse-waves.la-on .la-warehouse-waves__fx-sea { animation: la-warehouse-waves-sea-show 1.4s both; }
+.la-warehouse-waves:hover .la-warehouse-waves__fx-sea-a, .la-warehouse-waves.la-on .la-warehouse-waves__fx-sea-a { animation: la-warehouse-waves-sea-show 1.4s both, la-warehouse-waves-window-far 1.4s both; }
+.la-warehouse-waves:hover .la-warehouse-waves__fx-sea-b, .la-warehouse-waves.la-on .la-warehouse-waves__fx-sea-b { animation: la-warehouse-waves-sea-show 1.4s both, la-warehouse-waves-window-near 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__near, .la-warehouse-waves.la-on .la-warehouse-waves__near { animation: la-warehouse-waves-roll-near 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__far, .la-warehouse-waves.la-on .la-warehouse-waves__far { animation: la-warehouse-waves-roll-far 1.4s both; }
 .la-warehouse-waves:hover .la-warehouse-waves__fx-duck, .la-warehouse-waves.la-on .la-warehouse-waves__fx-duck { animation: la-warehouse-waves-duck-show 1.4s both, la-warehouse-waves-bob 1.4s both; }
@@ -40,6 +42,14 @@ const css = `
   97.14% { transform: translate(-10px, 0px); animation-timing-function: steps(1, end); }
   99.29%, 100% { transform: none; }
 }
+@keyframes la-warehouse-waves-window-far {
+  0% { stroke-dasharray: 20 100; stroke-dashoffset: -10; animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
+  97.14%, 100% { stroke-dasharray: 20 100; stroke-dashoffset: -20; }
+}
+@keyframes la-warehouse-waves-window-near {
+  0% { stroke-dasharray: 20 100; stroke-dashoffset: -10; animation-timing-function: cubic-bezier(.3, 0, .7, 1); }
+  97.14%, 100% { stroke-dasharray: 20 100; stroke-dashoffset: -30; }
+}
 @keyframes la-warehouse-waves-duck-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   13.57% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -61,7 +71,7 @@ const css = `
   13.57% { opacity: 1; animation-timing-function: steps(1, end); }
   86.43%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-warehouse-waves .la-warehouse-waves__real-a, .la-warehouse-waves .la-warehouse-waves__real-b, .la-warehouse-waves .la-warehouse-waves__fx-sea, .la-warehouse-waves .la-warehouse-waves__near, .la-warehouse-waves .la-warehouse-waves__far, .la-warehouse-waves .la-warehouse-waves__fx-duck, .la-warehouse-waves .la-warehouse-waves__fx-gap { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-warehouse-waves .la-warehouse-waves__real-a, .la-warehouse-waves .la-warehouse-waves__real-b, .la-warehouse-waves .la-warehouse-waves__fx-sea-a, .la-warehouse-waves .la-warehouse-waves__fx-sea-b, .la-warehouse-waves .la-warehouse-waves__near, .la-warehouse-waves .la-warehouse-waves__far, .la-warehouse-waves .la-warehouse-waves__fx-duck, .la-warehouse-waves .la-warehouse-waves__fx-gap { animation: none !important; } }
 `
 
 export function WarehouseWavesIcon({ size = 24, animate, className, ...props }: WarehouseWavesIconProps) {
@@ -88,9 +98,6 @@ export function WarehouseWavesIcon({ size = 24, animate, className, ...props }: 
           {/* the duck floats right in front of the door and covers all of it */}
           <path className="la-warehouse-waves__fx-gap" fill="#000" stroke="none" d="M4.6 12.5V8L7 6.3h10L19.4 8v4.5L17 20H7z" />
         </mask>
-        <clipPath id={`la-warehouse-waves-sea-${uid}`}>
-          <path d="M1 13h22v11H1z" />
-        </clipPath>
         <mask id={`la-warehouse-waves-surf-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
           <path className="la-warehouse-waves__far" fill="#000" stroke="#000" strokeWidth="4" d="M-8 16q2.5 2 5 0t5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0V30H-8z" />
@@ -105,13 +112,11 @@ export function WarehouseWavesIcon({ size = 24, animate, className, ...props }: 
       </g>
       <path className="la-warehouse-waves__real-a" d="M2 16q2.5 2 5 0t5 0 5 0 5 0" />
       <path className="la-warehouse-waves__real-b" d="M2 21q2.5 2 5 0t5 0 5 0 5 0" />
-      <g clipPath={`url(#la-warehouse-waves-sea-${uid})`}>
-        <g className="la-warehouse-waves__far">
-          <path className="la-warehouse-waves__fx-sea" d="M-8 16q2.5 2 5 0t5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0" />
-        </g>
-        <g className="la-warehouse-waves__near">
-          <path className="la-warehouse-waves__fx-sea" d="M-8 21q2.5 2 5 0t5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0" />
-        </g>
+      <g className="la-warehouse-waves__far">
+        <path className="la-warehouse-waves__fx-sea-a" pathLength={45} d="M-8 16q2.5 2 5 0t5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0" />
+      </g>
+      <g className="la-warehouse-waves__near">
+        <path className="la-warehouse-waves__fx-sea-b" pathLength={55} d="M-8 21q2.5 2 5 0t5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0 5 0" />
       </g>
     </svg>
   )

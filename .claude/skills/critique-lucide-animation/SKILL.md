@@ -15,6 +15,10 @@ SKILL.md`): meaningful, expressive, original, readable at 24px, never sliced by 
 starting and ending seamlessly on the static icon. Read its *Design rules* and *Pitfalls* before your
 first critique in a session; that file is the rulebook, this one is the inspection procedure.
 
+**Reject on sight:** a lean, sway, tilt, sideways slide or nod as the whole story (the user's latest feedback,
+above all for people icons), and an icon that no longer matches its siblings after a redesign. `START JUMP` / `END
+DIFFERS` from the audit can be capture noise on a busy machine: it only counts if a rerun repeats it.
+
 ## 1. Pick the targets
 
 - Icons the user named, or
