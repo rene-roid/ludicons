@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SquareIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,25 +6,50 @@ export interface SquareIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Tumbled: the block leans back, tips up onto its corner and topples over a quarter turn, landing flat on its next side with
-// a thud that knocks it down a little before it eases home. While it stands on its corner it shrinks a touch (stroke
-// width compensated) so the corners stay in the frame. After a quarter turn the outline is the same, so it ends at rest.
+// Will it hit the corner? The square is an old TV on standby: a little block drifts across the screen, bounces off
+// one wall, the floor, the other wall, on and on, and then, at last, it goes dead into the corner; the whole
+// screen flashes solid, twice, and goes blank.
 const css = `
-.la-square .la-square__block { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square:hover .la-square__block, .la-square.la-on .la-square__block { animation: la-square-tumble 1s both; }
-@keyframes la-square-tumble {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: ease-in-out; }
-  22% { transform: rotate(-15deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  44% { transform: rotate(40deg) scale(.9); stroke-width: 2.22px; animation-timing-function: cubic-bezier(.4, .3, .9, .7); }
-  60% { transform: translateY(1.6px) rotate(90deg); stroke-width: 2px; animation-timing-function: linear; }
-  67% { transform: translateY(1.6px) rotate(90deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  90% { transform: rotate(90deg); stroke-width: 2px; animation-timing-function: steps(1, end); }
-  99%, 100% { transform: none; stroke-width: 2px; }
+.la-square .la-square__fx-logo { transform-box: view-box; transform-origin: 12px 12px; }
+.la-square .la-square__fx-flash, .la-square .la-square__fx-logo { opacity: 0; }
+.la-square:hover .la-square__screen, .la-square.la-on .la-square__screen { animation: la-square-screen 1.5s both; }
+.la-square:hover .la-square__fx-logo, .la-square.la-on .la-square__fx-logo { animation: la-square-show-logo 1.5s both; }
+.la-square:hover .la-square__fx-flash, .la-square.la-on .la-square__fx-flash { animation: la-square-show-flash 1.5s both; }
+.la-square:hover .la-square__level, .la-square.la-on .la-square__level { animation: la-square-level 1.5s both; }
+@keyframes la-square-screen {
+  0% { transform: none; animation-timing-function: linear; }
+  62% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64.667% { transform: translate(1px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-square .la-square__block { animation: none !important; } }
+@keyframes la-square-show-logo {
+  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
+  0.667% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  6% { opacity: 1; transform: none; animation-timing-function: linear; }
+  17.2% { opacity: 1; transform: translate(5.3px, 3.18px); animation-timing-function: linear; }
+  24.667% { opacity: 1; transform: translate(1.77px, 5.3px); animation-timing-function: linear; }
+  39.6% { opacity: 1; transform: translate(-5.3px, 1.06px); animation-timing-function: linear; }
+  62% { opacity: 1; transform: translate(5.3px, -5.3px); animation-timing-function: steps(1, end); }
+  74.733%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-square-show-flash {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  62% { opacity: 1; animation-timing-function: steps(1, end); }
+  66.667% { opacity: 0; animation-timing-function: steps(1, end); }
+  71.333% { opacity: 1; animation-timing-function: steps(1, end); }
+  92.667%, 100% { opacity: 0; }
+}
+@keyframes la-square-level {
+  0% { transform: none; animation-timing-function: linear; }
+  80.667% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  92.667% { transform: translateY(20px); animation-timing-function: steps(1, end); }
+  95.333%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-square .la-square__screen, .la-square .la-square__fx-logo, .la-square .la-square__fx-flash, .la-square .la-square__level { animation: none !important; } }
 `
 
 export function SquareIcon({ size = 24, animate, className, ...props }: SquareIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -40,7 +65,18 @@ export function SquareIcon({ size = 24, animate, className, ...props }: SquareIc
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-square__block" width="18" height="18" x="3" y="3" rx="2" />
+      <defs>
+        <clipPath id={`la-square-level-${uid}`}>
+          <path className="la-square__level" d="M0 2h24v20H0z" />
+        </clipPath>
+      </defs>
+      <g className="la-square__screen">
+        <g clipPath={`url(#la-square-level-${uid})`}>
+          <rect className="la-square__fx-flash" width="18" height="18" x="3" y="3" rx="2" fill="currentColor" />
+        </g>
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <rect className="la-square__fx-logo" width="5" height="5" x="9.5" y="9.5" rx=".9" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

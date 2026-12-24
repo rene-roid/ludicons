@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface TicketXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,34 +6,58 @@ export interface TicketXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Slapped down on the counter: the ticket is lifted at a tilt and slapped down flat; the X, thrown up off it at a tilt,
-// lands a beat later like a rubber stamp and knocks the ticket down again.
+// Refused: a rubber stamp comes down on the ticket, presses hard, and lifts off again to leave a heavy X, which
+// dries to its normal weight.
 const css = `
-.la-ticket-x .la-ticket-x__ticket { transform-box: view-box; transform-origin: 12px 12px; }
-.la-ticket-x .la-ticket-x__mark { transform-box: view-box; transform-origin: 12px 12px; }
-.la-ticket-x:hover .la-ticket-x__ticket, .la-ticket-x.la-on .la-ticket-x__ticket { animation: la-ticket-x-slap 1s both; }
-.la-ticket-x:hover .la-ticket-x__mark, .la-ticket-x.la-on .la-ticket-x__mark { animation: la-ticket-x-stamp 1s both; }
-.la-ticket-x:hover .la-ticket-x__jolt, .la-ticket-x.la-on .la-ticket-x__jolt { animation: la-ticket-x-jolt 1s both; }
-@keyframes la-ticket-x-slap {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  22%, 30% { transform: translateY(-2px) rotate(-8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  38%, 48% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+.la-ticket-x .la-ticket-x__fx-stamp { opacity: 0; transform-box: view-box; transform-origin: 12px 6px; }
+.la-ticket-x .la-ticket-x__halo { transform: scale(0); transform-box: view-box; transform-origin: 12px 6px; }
+.la-ticket-x:hover .la-ticket-x__ticket, .la-ticket-x.la-on .la-ticket-x__ticket { animation: la-ticket-x-ticket 1.15s both; }
+.la-ticket-x:hover .la-ticket-x__mark, .la-ticket-x.la-on .la-ticket-x__mark { animation: la-ticket-x-mark 1.15s both, la-ticket-x-hide-mark 1.15s steps(1, end) both; }
+.la-ticket-x:hover .la-ticket-x__fx-stamp, .la-ticket-x.la-on .la-ticket-x__fx-stamp { animation: la-ticket-x-stamp 1.15s both, la-ticket-x-show-stamp 1.15s steps(1, end) both; }
+.la-ticket-x:hover .la-ticket-x__halo, .la-ticket-x.la-on .la-ticket-x__halo { animation: la-ticket-x-halo 1.15s both; }
+@keyframes la-ticket-x-ticket {
+  0%, 33.04% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38.26%, 44.35% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.13%, 100% { transform: none; }
+}
+@keyframes la-ticket-x-mark {
+  0%, 37.39% { stroke-width: 2; animation-timing-function: steps(1, end); }
+  37.48%, 66.09% { stroke-width: 2.9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83.48%, 100% { stroke-width: 2; }
+}
+@keyframes la-ticket-x-hide-mark {
+  0% { opacity: 1; }
+  7.83% { opacity: 0; }
+  45.22% { opacity: 1; }
+  100% { opacity: 1; }
 }
 @keyframes la-ticket-x-stamp {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  26%, 40% { transform: translateY(-1px) rotate(-28deg) scale(1.35); stroke-width: 1.6px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50%, 100% { transform: none; stroke-width: 2px; }
+  0%, 9.57% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.13%, 26.09% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34.78%, 43.48% { transform: translateY(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.13%, 63.48% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  73.04%, 100% { transform: scale(.4); }
 }
-@keyframes la-ticket-x-jolt {
-  0%, 49% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
-  53%, 58% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-ticket-x-show-stamp {
+  0% { opacity: 0; }
+  9.57% { opacity: 1; }
+  73.04% { opacity: 0; }
+  100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-ticket-x .la-ticket-x__ticket, .la-ticket-x .la-ticket-x__mark, .la-ticket-x .la-ticket-x__jolt { animation: none !important; } }
+@keyframes la-ticket-x-halo {
+  0%, 9.57% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.13%, 26.09% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34.78%, 43.48% { transform: translateY(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.13%, 63.48% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  73.04%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-ticket-x .la-ticket-x__ticket, .la-ticket-x .la-ticket-x__mark, .la-ticket-x .la-ticket-x__fx-stamp, .la-ticket-x .la-ticket-x__halo { animation: none !important; } }
 `
 
 export function TicketXIcon({ size = 24, animate, className, ...props }: TicketXIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const gapId = `la-ticket-x-gap-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -49,7 +73,13 @@ export function TicketXIcon({ size = 24, animate, className, ...props }: TicketX
       {...props}
     >
       <style>{css}</style>
-      <g className="la-ticket-x__jolt">
+      <defs>
+        <mask id={gapId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="white" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-ticket-x__halo" fill="black" stroke="black" strokeWidth={3} d="M9.7 2.5a2.3 2.3 0 0 1 4.6 0c0 .9-.7 1.3-.7 2.2H16a1.5 1.5 0 0 1 1.5 1.5v1.2h-11V6.2A1.5 1.5 0 0 1 8 4.7h2.4c0-.9-.7-1.3-.7-2.2z" />
+        </mask>
+      </defs>
+      <g mask={`url(#${gapId})`}>
         <g className="la-ticket-x__ticket">
           <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
           <g className="la-ticket-x__mark">
@@ -58,6 +88,7 @@ export function TicketXIcon({ size = 24, animate, className, ...props }: TicketX
           </g>
         </g>
       </g>
+      <path className="la-ticket-x__fx-stamp" fill="currentColor" stroke="none" d="M9.7 2.5a2.3 2.3 0 0 1 4.6 0c0 .9-.7 1.3-.7 2.2H16a1.5 1.5 0 0 1 1.5 1.5v1.2h-11V6.2A1.5 1.5 0 0 1 8 4.7h2.4c0-.9-.7-1.3-.7-2.2z" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SearchXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,54 +6,89 @@ export interface SearchXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Hunting around: the magnifier sweeps to one side and to the other in a loop, swung by its handle, the glass
-// empty; no results: the X is struck across it in two hard strokes and each one knocks the lens back.
+// Not that one either: the magnifier goes over one thing after another; a ball, no, the X is struck through it in
+// white, one stroke, two strokes; a square, no, crossed out as well; and after that there is nothing left, and the
+// X stands alone. The lens takes a knock from each X.
 const css = `
-.la-search-x .la-search-x__swing { transform-box: view-box; transform-origin: 21px 21px; }
-.la-search-x:hover .la-search-x__reach, .la-search-x.la-on .la-search-x__reach { animation: la-search-x-reach 1.15s both; }
-.la-search-x:hover .la-search-x__swing, .la-search-x.la-on .la-search-x__swing { animation: la-search-x-swing 1.15s both; }
-.la-search-x:hover .la-search-x__one, .la-search-x.la-on .la-search-x__one { animation: la-search-x-first 1.15s both; }
-.la-search-x:hover .la-search-x__two, .la-search-x.la-on .la-search-x__two { animation: la-search-x-second 1.15s both; }
-@keyframes la-search-x-reach {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  8% { transform: translate(1.6px, 1.6px); animation-timing-function: ease-in-out; }
-  17% { transform: none; animation-timing-function: ease-out; }
-  28.5% { transform: translate(-1.6px, -1.6px); animation-timing-function: ease-in; }
-  40% { transform: none; animation-timing-function: ease-out; }
-  47% { transform: translate(1.4px, 1.4px); animation-timing-function: ease-in-out; }
-  54% { transform: none; }
-  56% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61% { transform: translate(1.5px, 1.5px); animation-timing-function: ease-in-out; }
-  67% { transform: translate(0.3px, 0.3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  73%, 77% { transform: translate(1.8px, 1.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+.la-search-x .la-search-x__fx-things { opacity: 0; }
+.la-search-x:hover .la-search-x__lens, .la-search-x.la-on .la-search-x__lens { animation: la-search-x-lens 1.28s both; }
+.la-search-x:hover .la-search-x__one, .la-search-x.la-on .la-search-x__one { animation: la-search-x-one 1.28s both; }
+.la-search-x:hover .la-search-x__two, .la-search-x.la-on .la-search-x__two { animation: la-search-x-two 1.28s both; }
+.la-search-x:hover .la-search-x__cross, .la-search-x.la-on .la-search-x__cross { animation: la-search-x-cross 1.28s both; }
+.la-search-x:hover .la-search-x__reel, .la-search-x.la-on .la-search-x__reel { animation: la-search-x-reel 1.28s both; }
+.la-search-x:hover .la-search-x__fx-things, .la-search-x.la-on .la-search-x__fx-things { animation: la-search-x-show-things 1.28s both; }
+.la-search-x:hover .la-search-x__mark, .la-search-x.la-on .la-search-x__mark { animation: la-search-x-mark 1.28s both; }
+@keyframes la-search-x-lens {
+  0% { transform: none; animation-timing-function: linear; }
+  22.656% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25.781% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35.156% { transform: none; animation-timing-function: linear; }
+  54.688% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57.813% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.188% { transform: none; animation-timing-function: linear; }
+  85.156% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  88.281% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.656%, 100% { transform: none; }
 }
-@keyframes la-search-x-swing {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  17% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
-  40% { transform: rotate(12deg); animation-timing-function: ease-in-out; }
-  54%, 100% { transform: none; }
+@keyframes la-search-x-one {
+  0% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: steps(1, end); }
+  10.156% { opacity: 0; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
+  16.406% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  21.094% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: steps(1, end); }
+  42.188% { opacity: 0; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
+  48.438% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  53.125% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: steps(1, end); }
+  74.219% { opacity: 0; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
+  78.906% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  83.594%, 100% { opacity: 1; stroke-dasharray: 1.05 2; }
 }
-@keyframes la-search-x-first {
-  0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  1% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  9% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.9; animation-timing-function: steps(1, end); }
-  9.5% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  52% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  57%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+@keyframes la-search-x-two {
+  0% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: steps(1, end); }
+  10.156% { opacity: 0; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
+  22.266% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  26.953% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: steps(1, end); }
+  42.188% { opacity: 0; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
+  54.297% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  58.984% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: steps(1, end); }
+  74.219% { opacity: 0; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
+  84.766% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  89.453%, 100% { opacity: 1; stroke-dasharray: 1.05 2; }
 }
-@keyframes la-search-x-second {
-  0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  6% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  14% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.9; animation-timing-function: steps(1, end); }
-  14.5% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  63% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+@keyframes la-search-x-cross {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  9.375% { transform: translateY(-16px); animation-timing-function: steps(1, end); }
+  10.938% { transform: none; animation-timing-function: steps(1, end); }
+  33.594% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  42.188% { transform: translateY(-16px); animation-timing-function: steps(1, end); }
+  43.75% { transform: none; animation-timing-function: steps(1, end); }
+  65.625% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  74.219% { transform: translateY(-16px); animation-timing-function: steps(1, end); }
+  75.781%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-search-x .la-search-x__reach, .la-search-x .la-search-x__swing, .la-search-x .la-search-x__one, .la-search-x .la-search-x__two { animation: none !important; } }
+@keyframes la-search-x-reel {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  9.375% { transform: translateY(-16px); animation-timing-function: linear; }
+  33.594% { transform: translateY(-16px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  42.188% { transform: translateY(-32px); animation-timing-function: linear; }
+  65.625% { transform: translateY(-32px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  74.219% { transform: translateY(-48px); animation-timing-function: steps(1, end); }
+  77.344%, 100% { transform: none; }
+}
+@keyframes la-search-x-show-things {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.078% { opacity: 1; animation-timing-function: steps(1, end); }
+  74.219%, 100% { opacity: 0; }
+}
+@keyframes la-search-x-mark {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  9.766% { opacity: 0; animation-timing-function: steps(1, end); }
+  75%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-search-x .la-search-x__lens, .la-search-x .la-search-x__one, .la-search-x .la-search-x__two, .la-search-x .la-search-x__cross, .la-search-x .la-search-x__reel, .la-search-x .la-search-x__fx-things, .la-search-x .la-search-x__mark { animation: none !important; } }
 `
 
 export function SearchXIcon({ size = 24, animate, className, ...props }: SearchXIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,13 +104,37 @@ export function SearchXIcon({ size = 24, animate, className, ...props }: SearchX
       {...props}
     >
       <style>{css}</style>
-      <g className="la-search-x__reach">
-        <g className="la-search-x__swing">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-          <path className="la-search-x__one" pathLength={1} d="m13.5 8.5-5 5" />
-          <path className="la-search-x__two" pathLength={1} d="m8.5 8.5 5 5" />
+      <defs>
+        <clipPath id={`la-search-x-glass-${uid}`}>
+          <circle cx="11" cy="11" r="7" />
+        </clipPath>
+        <mask id={`la-search-x-struck-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g className="la-search-x__cross" stroke="#000" strokeWidth="2.2">
+            <path className="la-search-x__one" pathLength={1} d="m13.5 8.5-5 5" />
+            <path className="la-search-x__two" pathLength={1} d="m8.5 8.5 5 5" />
+          </g>
+        </mask>
+      </defs>
+      <g className="la-search-x__lens">
+        <g clipPath={`url(#la-search-x-glass-${uid})`}>
+          <g mask={`url(#la-search-x-struck-${uid})`}>
+            <g className="la-search-x__reel">
+              <g fill="currentColor">
+                <circle className="la-search-x__fx-things" cx="11" cy="27" r="3.9" />
+                <path className="la-search-x__fx-things" transform="translate(0 32)" d="M7.6 7.6h6.8v6.8H7.6z" />
+              </g>
+            </g>
+          </g>
+          <g className="la-search-x__cross">
+            <g className="la-search-x__mark">
+              <path className="la-search-x__one" pathLength={1} d="m13.5 8.5-5 5" />
+              <path className="la-search-x__two" pathLength={1} d="m8.5 8.5 5 5" />
+            </g>
+          </g>
         </g>
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
       </g>
     </svg>
   )

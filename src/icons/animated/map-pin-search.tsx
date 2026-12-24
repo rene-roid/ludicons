@@ -6,61 +6,94 @@ export interface MapPinSearchIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The pin is plucked off the map, hangs tilted, drops and sticks in the ground by its tip, then stands up straight
-// (shared by map-pin-*). So what is there? The magnifying glass swings up into the head of the pin
-// for a closer look, and through it the dot turns out to be a house; then it goes back to its corner.
-// A mask that rides with the lens takes the dot away under it, and a clip shows the house only through the glass.
+// So what is there? The pin is plucked up, hangs, drops and sticks by its tip, and the hit sends the ink shooting
+// up it until it is solid; the magnifying glass swings up into its head for a closer look, and in the round window
+// it is somebody's house, with the light on; then it goes back to its corner and the ink runs out. The hole in the
+// ink rides with the lens: a halo around it at first, only the glass once it sits in the head.
 const css = `
 .la-map-pin-search .la-map-pin-search__pin { transform-box: view-box; transform-origin: 12px 22px; }
 .la-map-pin-search .la-map-pin-search__lens { transform-box: view-box; transform-origin: 18px 18px; }
-.la-map-pin-search .la-map-pin-search__fx-rest, .la-map-pin-search .la-map-pin-search__fx-house { opacity: 0; }
-.la-map-pin-search:hover .la-map-pin-search__pin, .la-map-pin-search.la-on .la-map-pin-search__pin { animation: la-map-pin-search-drop 1.26s both; }
-.la-map-pin-search:hover .la-map-pin-search__dot, .la-map-pin-search.la-on .la-map-pin-search__dot { animation: la-map-pin-search-lag 1.26s both; }
-.la-map-pin-search:hover .la-map-pin-search__lens, .la-map-pin-search.la-on .la-map-pin-search__lens { animation: la-map-pin-search-fly 1.26s both; }
-.la-map-pin-search:hover .la-map-pin-search__glass, .la-map-pin-search.la-on .la-map-pin-search__glass { animation: la-map-pin-search-weight 1.26s both; }
-.la-map-pin-search:hover .la-map-pin-search__fx-rest, .la-map-pin-search.la-on .la-map-pin-search__fx-rest { animation: la-map-pin-search-heal 1.26s both; }
-.la-map-pin-search:hover .la-map-pin-search__fx-house, .la-map-pin-search.la-on .la-map-pin-search__fx-house { animation: la-map-pin-search-house 1.26s both; }
-@keyframes la-map-pin-search-drop {
+.la-map-pin-search .la-map-pin-search__hole { transform-box: view-box; transform-origin: 18px 18px; }
+.la-map-pin-search .la-map-pin-search__fx-ink, .la-map-pin-search .la-map-pin-search__fx-house { opacity: 0; }
+.la-map-pin-search:hover .la-map-pin-search__pin, .la-map-pin-search.la-on .la-map-pin-search__pin { animation: la-map-pin-search-pin 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__dot, .la-map-pin-search.la-on .la-map-pin-search__dot { animation: la-map-pin-search-dot 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__eye, .la-map-pin-search.la-on .la-map-pin-search__eye { animation: la-map-pin-search-eye 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__level, .la-map-pin-search.la-on .la-map-pin-search__level { animation: la-map-pin-search-level 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__fx-ink, .la-map-pin-search.la-on .la-map-pin-search__fx-ink { animation: la-map-pin-search-show-ink 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__lens, .la-map-pin-search.la-on .la-map-pin-search__lens { animation: la-map-pin-search-lens 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__glass, .la-map-pin-search.la-on .la-map-pin-search__glass { animation: la-map-pin-search-glass 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__hole, .la-map-pin-search.la-on .la-map-pin-search__hole { animation: la-map-pin-search-hole 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__grip, .la-map-pin-search.la-on .la-map-pin-search__grip { animation: la-map-pin-search-grip 1.42s both; }
+.la-map-pin-search:hover .la-map-pin-search__fx-house, .la-map-pin-search.la-on .la-map-pin-search__fx-house { animation: la-map-pin-search-show-house 1.42s both; }
+@keyframes la-map-pin-search-pin {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  19.05% { transform: translateY(-4px) rotate(-10deg) scale(.85); stroke-width: 2.35px; animation-timing-function: ease-in-out; }
-  26.98% { transform: translateY(-4px) rotate(-12deg) scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34.92%, 40.48% { transform: rotate(-13deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  57.14%, 100% { transform: none; stroke-width: 2px; }
+  16.901% { transform: translateY(-4px) rotate(-10deg) scale(.85); stroke-width: 2.35px; animation-timing-function: ease-in-out; }
+  23.944% { transform: translateY(-4px) rotate(-12deg) scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  30.986% { transform: rotate(-13deg); stroke-width: 2px; animation-timing-function: linear; }
+  35.915% { transform: rotate(-13deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  60.563%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-map-pin-search-lag {
-  0%, 26.98% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34.13% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.48% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  65.08%, 100% { transform: none; }
+@keyframes la-map-pin-search-dot {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  31.338% { opacity: 0; animation-timing-function: steps(1, end); }
+  86.62%, 100% { opacity: 1; }
 }
-@keyframes la-map-pin-search-fly {
-  0%, 34.13% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  53.97%, 80.16% { transform: translate(-6px, -8px) rotate(45deg) scale(1.4); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  98.41%, 100% { transform: none; }
+@keyframes la-map-pin-search-eye {
+  0% { transform: none; animation-timing-function: linear; }
+  23.944% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  30.282% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  35.915% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  57.746%, 100% { transform: none; }
 }
-@keyframes la-map-pin-search-weight {
-  0%, 34.13% { stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  53.97%, 80.16% { stroke-width: 1.43px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  98.41%, 100% { stroke-width: 2px; }
+@keyframes la-map-pin-search-level {
+  0% { transform: translateY(24px); animation-timing-function: linear; }
+  30.986% { transform: translateY(24px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.141% { transform: none; animation-timing-function: linear; }
+  80.986% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.07% { transform: translateY(24px); animation-timing-function: steps(1, end); }
+  97.887%, 100% { transform: none; }
 }
-@keyframes la-map-pin-search-heal {
-  0% { opacity: 0; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
-  38.89% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  52.38% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: linear; }
-  82.54% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  92.86% { opacity: 1; stroke-dasharray: .1 2; animation-timing-function: steps(1, end); }
-  92.94%, 100% { opacity: 0; stroke-dasharray: .1 2; }
-}
-@keyframes la-map-pin-search-house {
+@keyframes la-map-pin-search-show-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  38.1% { opacity: 1; animation-timing-function: steps(1, end); }
-  95.24%, 100% { opacity: 0; }
+  30.986% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.07%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-map-pin-search .la-map-pin-search__pin, .la-map-pin-search .la-map-pin-search__dot, .la-map-pin-search .la-map-pin-search__lens, .la-map-pin-search .la-map-pin-search__glass, .la-map-pin-search .la-map-pin-search__fx-rest, .la-map-pin-search .la-map-pin-search__fx-house { animation: none !important; } }
+@keyframes la-map-pin-search-lens {
+  0% { transform: none; animation-timing-function: linear; }
+  33.803% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  47.887% { transform: translate(-6px, -8px) rotate(45deg) scale(2.15); animation-timing-function: linear; }
+  76.056% { transform: translate(-6px, -8px) rotate(45deg) scale(2.15); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  90.845%, 100% { transform: none; }
+}
+@keyframes la-map-pin-search-glass {
+  0% { stroke-width: 2px; animation-timing-function: linear; }
+  33.803% { stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  47.887% { stroke-width: 1px; animation-timing-function: linear; }
+  76.056% { stroke-width: 1px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  90.845%, 100% { stroke-width: 2px; }
+}
+@keyframes la-map-pin-search-hole {
+  0% { transform: none; r: 5.6px; animation-timing-function: linear; }
+  33.803% { transform: none; r: 5.6px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  47.887% { transform: translate(-6px, -8px) rotate(45deg) scale(2.15); r: 2.5px; animation-timing-function: linear; }
+  76.056% { transform: translate(-6px, -8px) rotate(45deg) scale(2.15); r: 2.5px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  90.845%, 100% { transform: none; r: 5.6px; }
+}
+@keyframes la-map-pin-search-grip {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  42.254% { opacity: 0; animation-timing-function: steps(1, end); }
+  79.577%, 100% { opacity: 1; }
+}
+@keyframes la-map-pin-search-show-house {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  39.437% { opacity: 1; animation-timing-function: steps(1, end); }
+  81.69%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-map-pin-search .la-map-pin-search__pin, .la-map-pin-search .la-map-pin-search__dot, .la-map-pin-search .la-map-pin-search__eye, .la-map-pin-search .la-map-pin-search__level, .la-map-pin-search .la-map-pin-search__fx-ink, .la-map-pin-search .la-map-pin-search__lens, .la-map-pin-search .la-map-pin-search__glass, .la-map-pin-search .la-map-pin-search__hole, .la-map-pin-search .la-map-pin-search__grip, .la-map-pin-search .la-map-pin-search__fx-house { animation: none !important; } }
 `
 
 export function MapPinSearchIcon({ size = 24, animate, className, ...props }: MapPinSearchIconProps) {
-  const id = `la-map-pin-search-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -77,27 +110,40 @@ export function MapPinSearchIcon({ size = 24, animate, className, ...props }: Ma
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-away`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <path fill="#fff" stroke="none" d="M-6-6h36v36H-6z" />
-          <circle className="la-map-pin-search__lens" cx="18" cy="18" r="3.4" fill="#000" stroke="none" />
+        <clipPath id={`la-map-pin-search-level-${uid}`}>
+          <path className="la-map-pin-search__level" d="M0-6h24v32H0z" />
+        </clipPath>
+        <mask id={`la-map-pin-search-window-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-map-pin-search__eye" cx="12" cy="10" r="2.2" fill="#000" stroke="none" />
         </mask>
-        <clipPath id={`${id}-glass`}><circle className="la-map-pin-search__lens" cx="18" cy="18" r="2.6" /></clipPath>
+        <mask id={`la-map-pin-search-beside-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-map-pin-search__hole"  cx="18" cy="18" r="5.6" fill="#000" stroke="none" />
+        </mask>
+        <clipPath id={`la-map-pin-search-glass-${uid}`}>
+          <circle className="la-map-pin-search__lens" cx="18" cy="18" r="2.5" />
+        </clipPath>
       </defs>
       <g className="la-map-pin-search__pin">
         <path d="M12.248 21.969a1 1 0 0 1-.849-.17C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0q-.001.63-.112 1.262" />
-        <path className="la-map-pin-search__fx-rest" pathLength={1} d="M19.888 11.262C18.95 15.71 14.29 20.34 12.601 21.799a1 1 0 0 1-.353.17" />
+        <circle className="la-map-pin-search__dot" cx="12" cy="10" r="3" />
       </g>
-      <g mask={`url(#${id}-away)`}>
+      <g mask={`url(#la-map-pin-search-beside-${uid})`}>
         <g className="la-map-pin-search__pin">
-          <circle className="la-map-pin-search__dot" cx="12" cy="10" r="3" />
+          <g mask={`url(#la-map-pin-search-window-${uid})`}>
+            <g clipPath={`url(#la-map-pin-search-level-${uid})`}>
+              <path className="la-map-pin-search__fx-ink" fill="currentColor" d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0z" />
+            </g>
+          </g>
         </g>
       </g>
-      <g clipPath={`url(#${id}-glass)`}>
-        <path className="la-map-pin-search__fx-house" d="M12 7.2 8.8 9.8h.7v2.9h1.7v-1.7h1.6v1.7h1.7V9.8h.7z" fill="currentColor" stroke="none" />
+      <g clipPath={`url(#la-map-pin-search-glass-${uid})`}>
+        <path className="la-map-pin-search__fx-house" fill="currentColor" stroke="none" d="M12 5.9 7.7 9.8h1.2v3.8h2.2v-2.4h1.8v2.4h2.2V9.8h1.2z" />
       </g>
       <g className="la-map-pin-search__lens">
         <g className="la-map-pin-search__glass">
-          <path d="m22 22-1.88-1.88" />
+          <path className="la-map-pin-search__grip" d="m22 22-1.88-1.88" />
           <circle cx="18" cy="18" r="3" />
         </g>
       </g>

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ZodiacAriesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,72 +6,87 @@ export interface ZodiacAriesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// The ram butts: it lowers its head with the horns swept back, holds, slams upwards, and the blow throws the head
-// back as the shock flies off the horns; then it lifts its head again.
-// The left horn and the neck are one path in Lucide, so __fx stand-ins split them: the neck's foot stays planted.
+// The ram: the stem of the sign fills out into a long face under the two curled horns, blinks, draws its head back
+// and butts, hard enough to shake dust out on both sides.
 const css = `
-.la-zodiac-aries .la-zodiac-aries__horn-l { transform-box: view-box; transform-origin: 12px 7.5px; }
-.la-zodiac-aries .la-zodiac-aries__horn-r { transform-box: view-box; transform-origin: 12px 7.5px; }
-.la-zodiac-aries .la-zodiac-aries__fx-horn, .la-zodiac-aries .la-zodiac-aries__fx-neck, .la-zodiac-aries .la-zodiac-aries__fx-shock { opacity: 0; }
-.la-zodiac-aries:hover .la-zodiac-aries__ram, .la-zodiac-aries.la-on .la-zodiac-aries__ram { animation: la-zodiac-aries-hide 1000ms steps(1, end) both; }
-.la-zodiac-aries:hover .la-zodiac-aries__fx-horn, .la-zodiac-aries.la-on .la-zodiac-aries__fx-horn { animation: la-zodiac-aries-show 1000ms steps(1, end) both; }
-.la-zodiac-aries:hover .la-zodiac-aries__head, .la-zodiac-aries.la-on .la-zodiac-aries__head { animation: la-zodiac-aries-head 1000ms linear both; }
-.la-zodiac-aries:hover .la-zodiac-aries__fx-neck, .la-zodiac-aries.la-on .la-zodiac-aries__fx-neck { animation: la-zodiac-aries-neck 1000ms linear both; }
-.la-zodiac-aries:hover .la-zodiac-aries__horn-l, .la-zodiac-aries.la-on .la-zodiac-aries__horn-l { animation: la-zodiac-aries-horn-l 1000ms linear both; }
-.la-zodiac-aries:hover .la-zodiac-aries__horn-r, .la-zodiac-aries.la-on .la-zodiac-aries__horn-r { animation: la-zodiac-aries-horn-r 1000ms linear both; }
-.la-zodiac-aries:hover .la-zodiac-aries__fx-shock, .la-zodiac-aries.la-on .la-zodiac-aries__fx-shock { animation: la-zodiac-aries-shock 1000ms steps(1, end) both; }
-@keyframes la-zodiac-aries-hide {
+.la-zodiac-aries .la-zodiac-aries__head { transform-box: view-box; transform-origin: 12px 22px; }
+.la-zodiac-aries .la-zodiac-aries__right { transform-box: view-box; transform-origin: 12px 7.5px; }
+.la-zodiac-aries .la-zodiac-aries__fx-left { opacity: 0; transform-box: view-box; transform-origin: 12px 7.5px; }
+.la-zodiac-aries .la-zodiac-aries__fx-face { opacity: 0; transform-box: view-box; transform-origin: 12px 9px; }
+.la-zodiac-aries .la-zodiac-aries__eyes { transform-box: view-box; transform-origin: 12px 12.4px; }
+.la-zodiac-aries .la-zodiac-aries__fx-dust { opacity: 0; transform-box: view-box; transform-origin: 12px 16px; }
+.la-zodiac-aries:hover .la-zodiac-aries__real, .la-zodiac-aries.la-on .la-zodiac-aries__real { animation: la-zodiac-aries-hide-real 1.2s steps(1, end) both; }
+.la-zodiac-aries:hover .la-zodiac-aries__head, .la-zodiac-aries.la-on .la-zodiac-aries__head { animation: la-zodiac-aries-head 1.2s both; }
+.la-zodiac-aries:hover .la-zodiac-aries__right, .la-zodiac-aries.la-on .la-zodiac-aries__right { animation: la-zodiac-aries-right 1.2s both; }
+.la-zodiac-aries:hover .la-zodiac-aries__fx-left, .la-zodiac-aries.la-on .la-zodiac-aries__fx-left { animation: la-zodiac-aries-left 1.2s both, la-zodiac-aries-show-left 1.2s steps(1, end) both; }
+.la-zodiac-aries:hover .la-zodiac-aries__fx-face, .la-zodiac-aries.la-on .la-zodiac-aries__fx-face { animation: la-zodiac-aries-face 1.2s both, la-zodiac-aries-show-face 1.2s steps(1, end) both; }
+.la-zodiac-aries:hover .la-zodiac-aries__eyes, .la-zodiac-aries.la-on .la-zodiac-aries__eyes { animation: la-zodiac-aries-eyes 1.2s both; }
+.la-zodiac-aries:hover .la-zodiac-aries__fx-dust, .la-zodiac-aries.la-on .la-zodiac-aries__fx-dust { animation: la-zodiac-aries-dust 1.2s both, la-zodiac-aries-show-dust 1.2s steps(1, end) both; }
+@keyframes la-zodiac-aries-hide-real {
   0% { opacity: 1; }
-  0.5% { opacity: 0; }
-  99%, 100% { opacity: 1; }
-}
-@keyframes la-zodiac-aries-show {
-  0% { opacity: 0; }
-  0.5% { opacity: 1; }
-  99%, 100% { opacity: 0; }
+  7.5% { opacity: 0; }
+  90% { opacity: 1; }
+  100% { opacity: 1; }
 }
 @keyframes la-zodiac-aries-head {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  28% { transform: translateY(5px); animation-timing-function: ease-in-out; }
-  36% { transform: translateY(5.6px); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  45% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  50.5% { transform: translateY(5px); animation-timing-function: linear; }
-  64% { transform: translateY(5.2px); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  96%, 100% { transform: none; }
+  0% { transform: none; }
+  40% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  51.67%, 56.67% { transform: scale(.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64.17%, 100% { transform: none; }
 }
-@keyframes la-zodiac-aries-neck {
-  0.5% { opacity: 1; stroke-dasharray: 13.5 40; animation-timing-function: ease-in-out; }
-  28% { opacity: 1; stroke-dasharray: 8.5 40; animation-timing-function: ease-in-out; }
-  36% { opacity: 1; stroke-dasharray: 7.9 40; animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  45% { opacity: 1; stroke-dasharray: 14.5 40; animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  50.5% { opacity: 1; stroke-dasharray: 8.5 40; animation-timing-function: linear; }
-  64% { opacity: 1; stroke-dasharray: 8.3 40; animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  96%, 98.5% { opacity: 1; stroke-dasharray: 13.5 40; }
-  100% { opacity: 0; stroke-dasharray: 13.5 40; }
+@keyframes la-zodiac-aries-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 80% { transform: rotate(-20deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.33%, 100% { transform: none; }
 }
-@keyframes la-zodiac-aries-horn-l {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  28%, 44% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  50.5% { transform: rotate(12deg); animation-timing-function: ease-in-out; }
-  64% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  96%, 100% { transform: none; }
+@keyframes la-zodiac-aries-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 80% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { transform: rotate(3deg); }
 }
-@keyframes la-zodiac-aries-horn-r {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  28%, 44% { transform: rotate(12deg); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  50.5% { transform: rotate(-12deg); animation-timing-function: ease-in-out; }
-  64% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  96%, 100% { transform: none; }
-}
-@keyframes la-zodiac-aries-shock {
+@keyframes la-zodiac-aries-show-left {
   0% { opacity: 0; }
-  48.5% { opacity: 1; }
-  69%, 100% { opacity: 0; }
+  7.5% { opacity: 1; }
+  90% { opacity: 0; }
+  100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-zodiac-aries .la-zodiac-aries__ram, .la-zodiac-aries .la-zodiac-aries__fx-horn, .la-zodiac-aries .la-zodiac-aries__head, .la-zodiac-aries .la-zodiac-aries__fx-neck, .la-zodiac-aries .la-zodiac-aries__horn-l, .la-zodiac-aries .la-zodiac-aries__horn-r, .la-zodiac-aries .la-zodiac-aries__fx-shock { animation: none !important; } }
+@keyframes la-zodiac-aries-face {
+  0% { transform: scaleX(.25); }
+  7.5% { transform: scaleX(.25); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.67%, 78.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { transform: scaleX(.25); }
+}
+@keyframes la-zodiac-aries-show-face {
+  0% { opacity: 0; }
+  7.5% { opacity: 1; }
+  90% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes la-zodiac-aries-eyes {
+  0%, 30.83% { transform: none; }
+  34.17%, 37.5% { transform: scaleY(.15); }
+  40.83% { transform: none; }
+  78.33% { transform: none; }
+  81.67%, 90.83% { transform: scaleY(0); animation-timing-function: steps(1, end); }
+  90.92%, 100% { transform: none; }
+}
+@keyframes la-zodiac-aries-dust {
+  0%, 64.58% { transform: scale(.8, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  75%, 100% { transform: none; }
+}
+@keyframes la-zodiac-aries-show-dust {
+  0% { opacity: 0; }
+  64.58% { opacity: 1; }
+  80% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-zodiac-aries .la-zodiac-aries__real, .la-zodiac-aries .la-zodiac-aries__head, .la-zodiac-aries .la-zodiac-aries__right, .la-zodiac-aries .la-zodiac-aries__fx-left, .la-zodiac-aries .la-zodiac-aries__fx-face, .la-zodiac-aries .la-zodiac-aries__eyes, .la-zodiac-aries .la-zodiac-aries__fx-dust { animation: none !important; } }
 `
 
 export function ZodiacAriesIcon({ size = 24, animate, className, ...props }: ZodiacAriesIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const eyesId = `la-zodiac-aries-eyes-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -87,17 +102,22 @@ export function ZodiacAriesIcon({ size = 24, animate, className, ...props }: Zod
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={eyesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="white" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-zodiac-aries__eyes" fill="black" stroke="none" d="M8.95 12.4a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0zM12.75 12.4a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0z" />
+          <path fill="black" stroke="none" d="M10.3 19.2a.6 .6 0 1 0 1.2 0a.6 .6 0 1 0 -1.2 0zM12.5 19.2a.6 .6 0 1 0 1.2 0a.6 .6 0 1 0 -1.2 0z" />
+        </mask>
+      </defs>
       <g className="la-zodiac-aries__head">
-        <g className="la-zodiac-aries__horn-r">
-          <path d="M12 7.5a4.5 4.5 0 1 1 5 4.5" />
+        <path className="la-zodiac-aries__right" d="M12 7.5a4.5 4.5 0 1 1 5 4.5" />
+        <path className="la-zodiac-aries__real" d="M7 12a4.5 4.5 0 1 1 5-4.5V21" />
+        <path className="la-zodiac-aries__fx-left" d="M7 12a4.5 4.5 0 1 1 5-4.5" />
+        <g mask={`url(#${eyesId})`}>
+          <path className="la-zodiac-aries__fx-face" fill="currentColor" stroke="none" d="M7.8 10.8C7.6 8.2 9.6 6.9 12 6.9s4.4 1.3 4.2 3.9c-.2 2.6-.9 4.6-1.1 7.2-.2 2.8-1.4 4-3.1 4s-2.9-1.2-3.1-4c-.2-2.6-.9-4.6-1.1-7.2z" />
         </g>
-        <g className="la-zodiac-aries__horn-l">
-          <path className="la-zodiac-aries__fx-horn" d="M7 12a4.5 4.5 0 1 1 5-4.5" />
-        </g>
-        <path className="la-zodiac-aries__fx-neck" d="M12 7.5V24" />
       </g>
-      <path className="la-zodiac-aries__ram" d="M7 12a4.5 4.5 0 1 1 5-4.5V21" />
-      <path className="la-zodiac-aries__fx-shock" d="M12 1.8v3M6 2l1.7 2.5M18 2l-1.7 2.5" />
+      <path className="la-zodiac-aries__fx-dust" d="M5.6 16.2 2.4 15M5.8 19.4 2.8 21M18.4 16.2l3.2-1.2M18.2 19.4l3 1.6" />
     </svg>
   )
 }

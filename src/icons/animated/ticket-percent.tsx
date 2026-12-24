@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface TicketPercentIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,26 +6,64 @@ export interface TicketPercentIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Slapped down on the counter: the ticket is lifted at a tilt and slapped down flat; the percent sign winds back
-// on the way up and is thrown half a turn round as it lands, like a price being dialled down.
+// The price drops: the sign gives way to the discount, which climbs 10, 30, 50 as each number falls into place on
+// the ticket, and the percent sign lands last.
 const css = `
-.la-ticket-percent .la-ticket-percent__ticket { transform-box: view-box; transform-origin: 12px 12px; }
-.la-ticket-percent .la-ticket-percent__sign { transform-box: view-box; transform-origin: 12px 12px; }
-.la-ticket-percent:hover .la-ticket-percent__ticket, .la-ticket-percent.la-on .la-ticket-percent__ticket { animation: la-ticket-percent-slap 1s both; }
-.la-ticket-percent:hover .la-ticket-percent__sign, .la-ticket-percent.la-on .la-ticket-percent__sign { animation: la-ticket-percent-dial 1s both; }
-@keyframes la-ticket-percent-slap {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  22%, 30% { transform: translateY(-2px) rotate(-8deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  38%, 48% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+.la-ticket-percent .la-ticket-percent__fx-ten { opacity: 0; }
+.la-ticket-percent .la-ticket-percent__fx-thirty { opacity: 0; }
+.la-ticket-percent .la-ticket-percent__fx-fifty { opacity: 0; }
+.la-ticket-percent:hover .la-ticket-percent__ticket, .la-ticket-percent.la-on .la-ticket-percent__ticket { animation: la-ticket-percent-ticket 1.15s both; }
+.la-ticket-percent:hover .la-ticket-percent__sign, .la-ticket-percent.la-on .la-ticket-percent__sign { animation: la-ticket-percent-sign 1.15s both, la-ticket-percent-hide-sign 1.15s steps(1, end) both; }
+.la-ticket-percent:hover .la-ticket-percent__fx-ten, .la-ticket-percent.la-on .la-ticket-percent__fx-ten { animation: la-ticket-percent-ten 1.15s both, la-ticket-percent-show-ten 1.15s steps(1, end) both; }
+.la-ticket-percent:hover .la-ticket-percent__fx-thirty, .la-ticket-percent.la-on .la-ticket-percent__fx-thirty { animation: la-ticket-percent-thirty 1.15s both, la-ticket-percent-show-thirty 1.15s steps(1, end) both; }
+.la-ticket-percent:hover .la-ticket-percent__fx-fifty, .la-ticket-percent.la-on .la-ticket-percent__fx-fifty { animation: la-ticket-percent-fifty 1.15s both, la-ticket-percent-show-fifty 1.15s steps(1, end) both; }
+@keyframes la-ticket-percent-ticket {
+  0%, 70.43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  75.65%, 81.74% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.52%, 100% { transform: none; }
 }
-@keyframes la-ticket-percent-dial {
-  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  22%, 32% { transform: rotate(-45deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  60%, 99% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+@keyframes la-ticket-percent-sign {
+  0%, 68.7% { transform: none; animation-timing-function: steps(1, end); }
+  68.78% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  73.91%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-ticket-percent .la-ticket-percent__ticket, .la-ticket-percent .la-ticket-percent__sign { animation: none !important; } }
+@keyframes la-ticket-percent-hide-sign {
+  0% { opacity: 1; }
+  7.83% { opacity: 0; }
+  68.7% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes la-ticket-percent-ten {
+  0%, 7.83% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  15.65%, 100% { transform: none; }
+}
+@keyframes la-ticket-percent-show-ten {
+  0% { opacity: 0; }
+  7.83% { opacity: 1; }
+  26.96% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes la-ticket-percent-thirty {
+  0%, 26.96% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  34.78%, 100% { transform: none; }
+}
+@keyframes la-ticket-percent-show-thirty {
+  0% { opacity: 0; }
+  26.96% { opacity: 1; }
+  46.09% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes la-ticket-percent-fifty {
+  0%, 46.09% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  53.91%, 100% { transform: none; }
+}
+@keyframes la-ticket-percent-show-fifty {
+  0% { opacity: 0; }
+  46.09% { opacity: 1; }
+  68.7% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-ticket-percent .la-ticket-percent__ticket, .la-ticket-percent .la-ticket-percent__sign, .la-ticket-percent .la-ticket-percent__fx-ten, .la-ticket-percent .la-ticket-percent__fx-thirty, .la-ticket-percent .la-ticket-percent__fx-fifty { animation: none !important; } }
 `
 
 export function TicketPercentIcon({ size = 24, animate, className, ...props }: TicketPercentIconProps) {
@@ -51,6 +89,9 @@ export function TicketPercentIcon({ size = 24, animate, className, ...props }: T
           <path d="m15 9-6 6" />
           <path d="M15 15h.01" />
         </g>
+        <path className="la-ticket-percent__fx-ten" strokeWidth={1.6} d="M7.9 9.7 9.7 8.4v7.2M14.9 8.4a1.7 1.7 0 0 1 1.7 1.7v3.8a1.7 1.7 0 0 1-3.4 0v-3.8a1.7 1.7 0 0 1 1.7-1.7z" />
+        <path className="la-ticket-percent__fx-thirty" strokeWidth={1.6} d="M7.2 8.4h3.1L8.7 11a2.3 2.3 0 1 1-1.8 3.6M14.9 8.4a1.7 1.7 0 0 1 1.7 1.7v3.8a1.7 1.7 0 0 1-3.4 0v-3.8a1.7 1.7 0 0 1 1.7-1.7z" />
+        <path className="la-ticket-percent__fx-fifty" strokeWidth={1.6} d="M10.2 8.4H7.5l-.3 3c1.4-.7 3.4-.2 3.4 1.9 0 2.3-2.4 2.8-3.7 1.7M14.9 8.4a1.7 1.7 0 0 1 1.7 1.7v3.8a1.7 1.7 0 0 1-3.4 0v-3.8a1.7 1.7 0 0 1 1.7-1.7z" />
       </g>
     </svg>
   )

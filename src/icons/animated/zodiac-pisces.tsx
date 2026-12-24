@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ZodiacPiscesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,80 +6,37 @@ export interface ZodiacPiscesIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The two fish tug against the cord that ties them: they heave apart twice, bodies bending as the cord holds their
-// middles, then the cord wins and yanks them together; they drift back apart to rest.
-// Each fish is two __fx halves hinged where the cord is tied, so it can bend.
+// The two fish: both curves of the sign swell into fish, one swimming up and one down, still tied together by the
+// cord, and they chase each other round in half a circle.
 const css = `
-.la-zodiac-pisces .la-zodiac-pisces__cord { transform-box: view-box; transform-origin: 12px 12px; }
-.la-zodiac-pisces .la-zodiac-pisces__half-a { transform-box: view-box; transform-origin: 8px 12px; }
-.la-zodiac-pisces .la-zodiac-pisces__half-b { transform-box: view-box; transform-origin: 8px 12px; }
-.la-zodiac-pisces .la-zodiac-pisces__half-c { transform-box: view-box; transform-origin: 16px 12px; }
-.la-zodiac-pisces .la-zodiac-pisces__half-d { transform-box: view-box; transform-origin: 16px 12px; }
-.la-zodiac-pisces .la-zodiac-pisces__fx-half { opacity: 0; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__still, .la-zodiac-pisces.la-on .la-zodiac-pisces__still { animation: la-zodiac-pisces-hide 1100ms steps(1, end) both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__fx-half, .la-zodiac-pisces.la-on .la-zodiac-pisces__fx-half { animation: la-zodiac-pisces-show 1100ms steps(1, end) both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__fish-l, .la-zodiac-pisces.la-on .la-zodiac-pisces__fish-l { animation: la-zodiac-pisces-fish-l 1100ms linear both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__fish-r, .la-zodiac-pisces.la-on .la-zodiac-pisces__fish-r { animation: la-zodiac-pisces-fish-r 1100ms linear both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__half-a, .la-zodiac-pisces.la-on .la-zodiac-pisces__half-a { animation: la-zodiac-pisces-up 1100ms linear both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__half-d, .la-zodiac-pisces.la-on .la-zodiac-pisces__half-d { animation: la-zodiac-pisces-up 1100ms linear both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__half-b, .la-zodiac-pisces.la-on .la-zodiac-pisces__half-b { animation: la-zodiac-pisces-down 1100ms linear both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__half-c, .la-zodiac-pisces.la-on .la-zodiac-pisces__half-c { animation: la-zodiac-pisces-down 1100ms linear both; }
-.la-zodiac-pisces:hover .la-zodiac-pisces__cord, .la-zodiac-pisces.la-on .la-zodiac-pisces__cord { animation: la-zodiac-pisces-cord 1100ms linear both; }
-@keyframes la-zodiac-pisces-hide {
+.la-zodiac-pisces .la-zodiac-pisces__all { transform-box: view-box; transform-origin: 12px 12px; }
+.la-zodiac-pisces .la-zodiac-pisces__fx-fish { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
+.la-zodiac-pisces:hover .la-zodiac-pisces__arcs, .la-zodiac-pisces.la-on .la-zodiac-pisces__arcs { animation: la-zodiac-pisces-hide-arcs 1.2s steps(1, end) both; }
+.la-zodiac-pisces:hover .la-zodiac-pisces__all, .la-zodiac-pisces.la-on .la-zodiac-pisces__all { animation: la-zodiac-pisces-all 1.2s both; }
+.la-zodiac-pisces:hover .la-zodiac-pisces__fx-fish, .la-zodiac-pisces.la-on .la-zodiac-pisces__fx-fish { animation: la-zodiac-pisces-fish 1.2s both, la-zodiac-pisces-show-fish 1.2s steps(1, end) both; }
+@keyframes la-zodiac-pisces-hide-arcs {
   0% { opacity: 1; }
-  0.5% { opacity: 0; }
-  99%, 100% { opacity: 1; }
+  9.17% { opacity: 0; }
+  90.83% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@keyframes la-zodiac-pisces-show {
+@keyframes la-zodiac-pisces-all {
+  0%, 10.83% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
+  80.08%, 100% { transform: none; }
+}
+@keyframes la-zodiac-pisces-fish {
+  0%, 9.17% { transform: scaleX(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.17%, 80% { transform: scale(.9); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  90.83%, 100% { transform: scaleX(.8); }
+}
+@keyframes la-zodiac-pisces-show-fish {
   0% { opacity: 0; }
-  0.5% { opacity: 1; }
-  99%, 100% { opacity: 0; }
+  9.17% { opacity: 1; }
+  90.83% { opacity: 0; }
+  100% { opacity: 0; }
 }
-@keyframes la-zodiac-pisces-fish-l {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3,0,.3,1); }
-  20.91% { transform: translateX(-1.4px); animation-timing-function: ease-in-out; }
-  30% { transform: translateX(-0.4px); animation-timing-function: ease-in-out; }
-  39.09% { transform: translateX(-1.6px); animation-timing-function: linear; }
-  45.45% { transform: translateX(-1.6px); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  56.36% { transform: translateX(2.6px); animation-timing-function: linear; }
-  65.45% { transform: translateX(2.6px); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  94.55%, 100% { transform: none; }
-}
-@keyframes la-zodiac-pisces-fish-r {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3,0,.3,1); }
-  20.91% { transform: translateX(1.4px); animation-timing-function: ease-in-out; }
-  30% { transform: translateX(0.4px); animation-timing-function: ease-in-out; }
-  39.09% { transform: translateX(1.6px); animation-timing-function: linear; }
-  45.45% { transform: translateX(1.6px); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  56.36% { transform: translateX(-2.6px); animation-timing-function: linear; }
-  65.45% { transform: translateX(-2.6px); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  94.55%, 100% { transform: none; }
-}
-@keyframes la-zodiac-pisces-up {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3,0,.3,1); }
-  20.91% { transform: rotate(-11deg); animation-timing-function: ease-in-out; }
-  30% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
-  39.09%, 45.45% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  56.36%, 65.45% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  94.55%, 100% { transform: none; }
-}
-@keyframes la-zodiac-pisces-down {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3,0,.3,1); }
-  20.91% { transform: rotate(11deg); animation-timing-function: ease-in-out; }
-  30% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  39.09%, 45.45% { transform: rotate(13deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  56.36%, 65.45% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  94.55%, 100% { transform: none; }
-}
-@keyframes la-zodiac-pisces-cord {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3,0,.3,1); }
-  20.91% { transform: scaleX(1.17); animation-timing-function: ease-in-out; }
-  30% { transform: scaleX(1.05); animation-timing-function: ease-in-out; }
-  39.09%, 45.45% { transform: scaleX(1.2); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  56.36%, 65.45% { transform: scaleX(.72); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  94.55%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-zodiac-pisces .la-zodiac-pisces__still, .la-zodiac-pisces .la-zodiac-pisces__fx-half, .la-zodiac-pisces .la-zodiac-pisces__fish-l, .la-zodiac-pisces .la-zodiac-pisces__fish-r, .la-zodiac-pisces .la-zodiac-pisces__half-a, .la-zodiac-pisces .la-zodiac-pisces__half-d, .la-zodiac-pisces .la-zodiac-pisces__half-b, .la-zodiac-pisces .la-zodiac-pisces__half-c, .la-zodiac-pisces .la-zodiac-pisces__cord { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-zodiac-pisces .la-zodiac-pisces__arcs, .la-zodiac-pisces .la-zodiac-pisces__all, .la-zodiac-pisces .la-zodiac-pisces__fx-fish { animation: none !important; } }
 `
 
 export function ZodiacPiscesIcon({ size = 24, animate, className, ...props }: ZodiacPiscesIconProps) {
@@ -98,24 +55,13 @@ export function ZodiacPiscesIcon({ size = 24, animate, className, ...props }: Zo
       {...props}
     >
       <style>{css}</style>
-      <path className="la-zodiac-pisces__still" d="M19 21a15 15 0 0 1 0-18" />
-      <path className="la-zodiac-pisces__cord" d="M20 12H4" />
-      <path className="la-zodiac-pisces__still" d="M5 3a15 15 0 0 1 0 18" />
-      <g className="la-zodiac-pisces__fish-l">
-        <g className="la-zodiac-pisces__half-a">
-          <path className="la-zodiac-pisces__fx-half" d="M5 3A15 15 0 0 1 8 12" />
+      <g className="la-zodiac-pisces__all">
+        <g className="la-zodiac-pisces__arcs">
+          <path d="M19 21a15 15 0 0 1 0-18" />
+          <path d="M5 3a15 15 0 0 1 0 18" />
         </g>
-        <g className="la-zodiac-pisces__half-b">
-          <path className="la-zodiac-pisces__fx-half" d="M8 12A15 15 0 0 1 5 21" />
-        </g>
-      </g>
-      <g className="la-zodiac-pisces__fish-r">
-        <g className="la-zodiac-pisces__half-c">
-          <path className="la-zodiac-pisces__fx-half" d="M16 12A15 15 0 0 1 19 3" />
-        </g>
-        <g className="la-zodiac-pisces__half-d">
-          <path className="la-zodiac-pisces__fx-half" d="M19 21A15 15 0 0 1 16 12" />
-        </g>
+        <path d="M20 12H4" />
+        <path className="la-zodiac-pisces__fx-fish" fill="currentColor" stroke="none" fillRule="evenodd" d="M6.3 2.6c3.5 3.4 3.7 9.4.9 13.8l2.4 4.2q-3.3-1.5-6.6 0l2.4-4.2c-2.8-4.4-2.6-10.4.9-13.8zM5.2 7.6a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0zM17.7 21.4c-3.5-3.4-3.7-9.4-.9-13.8L14.4 3.4q3.3 1.5 6.6 0l-2.4 4.2c2.8 4.4 2.6 10.4-.9 13.8zM16.6 16.4a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0z" />
       </g>
     </svg>
   )

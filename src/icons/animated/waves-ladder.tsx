@@ -6,54 +6,50 @@ export interface WavesLadderIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Pool time: a swimmer in goggles comes up out of the water between the rails and climbs the ladder, one rung, then the next,
-// has a look round, and drops back in.
+// Out of the pool: a swimmer comes up between the rails, climbs one step, then another, stands there a moment, and
+// drops back in with a splash on both sides.
 const css = `
-.la-waves-ladder .la-waves-ladder__fx-roll, .la-waves-ladder .la-waves-ladder__fx-swimmer, .la-waves-ladder .la-waves-ladder__fx-gap { opacity: 0; }
-.la-waves-ladder:hover .la-waves-ladder__line, .la-waves-ladder.la-on .la-waves-ladder__line { animation: la-waves-ladder-line 1.3s both; }
-.la-waves-ladder:hover .la-waves-ladder__fx-roll, .la-waves-ladder.la-on .la-waves-ladder__fx-roll { animation: la-waves-ladder-roll 1.3s both; }
-.la-waves-ladder:hover .la-waves-ladder__surf, .la-waves-ladder.la-on .la-waves-ladder__surf { animation: la-waves-ladder-surf 1.3s both; }
-.la-waves-ladder:hover .la-waves-ladder__fx-swimmer, .la-waves-ladder.la-on .la-waves-ladder__fx-swimmer { animation: la-waves-ladder-swimmer 1.3s both; }
-.la-waves-ladder:hover .la-waves-ladder__fx-gap, .la-waves-ladder.la-on .la-waves-ladder__fx-gap { animation: la-waves-ladder-swimmer 1.3s both; }
-@keyframes la-waves-ladder-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  99.2% { opacity: 1; }
+.la-waves-ladder .la-waves-ladder__fx-swimmer { opacity: 0; }
+.la-waves-ladder .la-waves-ladder__fx-splash { opacity: 0; }
+.la-waves-ladder:hover .la-waves-ladder__rungs, .la-waves-ladder.la-on .la-waves-ladder__rungs { animation: la-waves-ladder-hide-rungs 1.25s steps(1, end) both; }
+.la-waves-ladder:hover .la-waves-ladder__fx-swimmer, .la-waves-ladder.la-on .la-waves-ladder__fx-swimmer { animation: la-waves-ladder-swimmer 1.25s both, la-waves-ladder-show-swimmer 1.25s steps(1, end) both; }
+.la-waves-ladder:hover .la-waves-ladder__fx-splash, .la-waves-ladder.la-on .la-waves-ladder__fx-splash { animation: la-waves-ladder-splash 1.25s both, la-waves-ladder-show-splash 1.25s steps(1, end) both; }
+@keyframes la-waves-ladder-hide-rungs {
+  0% { opacity: 1; }
+  10.4% { opacity: 0; }
+  84.8% { opacity: 1; }
   100% { opacity: 1; }
 }
-@keyframes la-waves-ladder-roll {
-  0% { opacity: 0; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  0.8% { opacity: 1; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  2.3% { opacity: 1; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.35, 0, .65, 1); }
-  95.4% { opacity: 1; transform: translateX(-20px); stroke-dasharray: 20 300; stroke-dashoffset: -20; animation-timing-function: steps(1, end); }
-  99.2% { opacity: 0; transform: translateX(-20px); stroke-dasharray: 20 300; stroke-dashoffset: -20; }
-  100% { opacity: 0; transform: translateX(-20px); stroke-dasharray: 20 300; stroke-dashoffset: -20; }
-}
-@keyframes la-waves-ladder-surf {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  2.3% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .65, 1); }
-  95.4% { transform: translateX(-20px); animation-timing-function: steps(1, end); }
-  99.6% { transform: none; }
-  100% { transform: none; }
-}
 @keyframes la-waves-ladder-swimmer {
-  0% { opacity: 0; transform: translate(0px, 13px); animation-timing-function: steps(1, end); }
-  10% { opacity: 1; transform: translate(0px, 13px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.4% { opacity: 1; transform: translate(0px, 6.2px); animation-timing-function: steps(1, end); }
-  33.1% { opacity: 1; transform: translate(0px, 6.2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  43.1% { opacity: 1; transform: translate(0px, 2.8px); animation-timing-function: steps(1, end); }
-  49.2% { opacity: 1; transform: translate(0px, 2.8px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  59.2% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  71.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.8% { opacity: 1; transform: translate(0px, 14px); animation-timing-function: steps(1, end); }
-  83.9% { opacity: 0; transform: translate(0px, 14px); }
-  100% { opacity: 0; transform: translate(0px, 14px); }
+  0%, 8% { transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22.4%, 26.4% { transform: translateY(6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  38.4%, 42.4% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.4%, 62.4% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76.8%, 100% { transform: translateY(13px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-waves-ladder .la-waves-ladder__line, .la-waves-ladder .la-waves-ladder__fx-roll, .la-waves-ladder .la-waves-ladder__surf, .la-waves-ladder .la-waves-ladder__fx-swimmer, .la-waves-ladder .la-waves-ladder__fx-gap { animation: none !important; } }
+@keyframes la-waves-ladder-show-swimmer {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  76.8% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes la-waves-ladder-splash {
+  0%, 74.4% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  84% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  92.8%, 100% { transform: translateY(2.500px); }
+}
+@keyframes la-waves-ladder-show-splash {
+  0% { opacity: 0; }
+  74.4% { opacity: 1; }
+  92.8% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-waves-ladder .la-waves-ladder__rungs, .la-waves-ladder .la-waves-ladder__fx-swimmer, .la-waves-ladder .la-waves-ladder__fx-splash { animation: none !important; } }
 `
 
 export function WavesLadderIcon({ size = 24, animate, className, ...props }: WavesLadderIconProps) {
-  const id = `la-waves-ladder-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const waterId = `la-waves-ladder-water-${uid}`
 
   return (
     <svg
@@ -71,28 +67,21 @@ export function WavesLadderIcon({ size = 24, animate, className, ...props }: Wav
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-sea`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <path className="la-waves-ladder__surf" d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1V40H2z" fill="#000" stroke="#000" strokeWidth={4} />
-        </mask>
-        <mask id={`${id}-front`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <g mask={`url(#${id}-sea)`}>
-            <path className="la-waves-ladder__fx-gap" d="M8 1H16V26H8Z" fill="#000" />
-          </g>
-        </mask>
+        <clipPath id={waterId}>
+          <path d="M0-2h24v17.7H0z" />
+        </clipPath>
       </defs>
       <path d="M19 5a2 2 0 0 0-2 2v11" />
-      <g mask={`url(#${id}-front)`}>
+      <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+      <g className="la-waves-ladder__rungs">
         <path d="M7 13h10" />
         <path d="M7 9h10" />
       </g>
       <path d="M9 5a2 2 0 0 0-2 2v11" />
-      <g mask={`url(#${id}-sea)`}>
-        <path className="la-waves-ladder__fx-swimmer" fill="currentColor" fillRule="evenodd" stroke="none" d="M12 1.2a3.2 3.2 0 0 1 2.3 5.4L13.9 7.3 17.8 6.3V8.5L14.6 9.6 14 14V26H10V14L9.4 9.6 6.2 8.5V6.3L10.1 7.3 9.7 6.6A3.2 3.2 0 0 1 12 1.2ZM9.7 3.7v1.5h4.6V3.7Z" />
+      <g clipPath={`url(#${waterId})`}>
+        <path className="la-waves-ladder__fx-swimmer" fill="currentColor" stroke="none" d="M9.3 5.2a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0zM8.9 26V12a3.1 3.1 0 0 1 6.2 0v14z" />
       </g>
-      <path className="la-waves-ladder__line" d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-      <path className="la-waves-ladder__fx-roll" pathLength={40} d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+      <path className="la-waves-ladder__fx-splash" fill="currentColor" stroke="none" d="M3.4 9.6c1 1.4 1.4 2 1.4 2.7a1.4 1.4 0 0 1-2.8 0c0-.7.4-1.3 1.4-2.7zM20.6 9.6c1 1.4 1.4 2 1.4 2.7a1.4 1.4 0 0 1-2.8 0c0-.7.4-1.3 1.4-2.7zM12 8.2c1.2 1.7 1.7 2.4 1.7 3.2a1.7 1.7 0 0 1-3.4 0c0-.8.5-1.5 1.7-3.2z" />
     </svg>
   )
 }
