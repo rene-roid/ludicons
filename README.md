@@ -7,7 +7,7 @@
 
 <!-- progress:start -->
 <p align="center">
-  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2186%20%2F%202212-ff3b3b?style=flat-square" alt="2186 of 2212 icons animated"></a>
+  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2187%20%2F%202212-ff3b3b?style=flat-square" alt="2187 of 2212 icons animated"></a>
   <img src="https://img.shields.io/badge/lucide-1.96.0-f56565?style=flat-square" alt="Lucide 1.96.0">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
@@ -55,7 +55,7 @@ package to install, no animation library, no runtime dependencies.
 </p>
 
 <!-- next:start -->
-**2,186** of **2,212** icons animated (98.8%). Up next: `big-wave`, `camcorder`, `camcorder-off`, `car-plug`, `car-zap`.
+**2,187** of **2,212** icons animated (98.9%). Up next: `big-wave`, `camcorder`, `camcorder-off`, `car-plug`, `car-zap`.
 <!-- next:end -->
 
 Icons are animated in the same alphabetical order [lucide.dev](https://lucide.dev/icons/) lists them. Every batch,
