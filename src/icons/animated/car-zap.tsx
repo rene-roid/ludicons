@@ -7,13 +7,13 @@ export interface CarZapIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Charged by lightning: the bolt is sucked back up into the sky along its own zigzag, then strikes down into the
-// car, which squats a pixel on its wheels with the hit; charge then pours into the car from the bottom in three gulps
-// (car-plug's charge), until the whole car is solid round the bolt (the wheels' hubs stay clear); it holds, then
-// drains.
+// car, which takes the hit with one stiff, level one-pixel jolt, wheels and all (whole pixels, no easing); charge
+// then pours into the car from the bottom in three gulps (car-plug's charge), until the whole car is solid round the
+// bolt (the wheels' hubs stay clear); it holds, then the level runs back down and out.
 const css = `
 .la-car-zap .la-car-zap__fx-level { opacity: 0; }
 .la-car-zap:hover .la-car-zap__bolt, .la-car-zap.la-on .la-car-zap__bolt { animation: la-car-zap-bolt 1.3s both, la-car-zap-bolt-on 1.3s steps(1, end) both; }
-.la-car-zap:hover .la-car-zap__body, .la-car-zap.la-on .la-car-zap__body { animation: la-car-zap-squat 1.3s both; }
+.la-car-zap:hover .la-car-zap__body, .la-car-zap.la-on .la-car-zap__body { animation: la-car-zap-dip 1.3s steps(1, end) both; }
 .la-car-zap:hover .la-car-zap__fx-level, .la-car-zap.la-on .la-car-zap__fx-level { animation: la-car-zap-charge 1.3s both, la-car-zap-on 1.3s steps(1, end) both; }
 @keyframes la-car-zap-bolt {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -26,23 +26,23 @@ const css = `
   12% { opacity: 0; }
   22%, 100% { opacity: 1; }
 }
-@keyframes la-car-zap-squat {
-  0%, 27% { transform: none; animation-timing-function: steps(1, end); }
-  27.1%, 33% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45%, 100% { transform: none; }
+@keyframes la-car-zap-dip {
+  0% { transform: none; }
+  27.1% { transform: translateY(1px); }
+  36%, 100% { transform: none; }
 }
 @keyframes la-car-zap-on {
   0% { opacity: 0; }
   30%, 96% { opacity: 1; }
-  97%, 100% { opacity: 0; }
+  96.5%, 100% { opacity: 0; }
 }
 @keyframes la-car-zap-charge {
   0%, 30% { transform: translateY(12.5px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
   40%, 43% { transform: translateY(8.3px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
   53%, 56% { transform: translateY(4.7px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
   63% { transform: translateY(1.6px); }
-  63.1%, 80% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  96%, 100% { transform: translateY(12.5px); }
+  63.1%, 77% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .85, .6); }
+  95%, 100% { transform: translateY(12.5px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-car-zap .la-car-zap__bolt, .la-car-zap .la-car-zap__body, .la-car-zap .la-car-zap__fx-level { animation: none !important; } }
 `
@@ -87,9 +87,9 @@ export function CarZapIcon({ size = 24, animate, className, ...props }: CarZapIc
         <path d="M19 17h2a1 1 0 0 0 1-1v-3a2 2 0 0 0-1.5-1.9 97 97 0 0 0-3.739-.927" />
         <path d="M6 7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4a1 1 0 0 0 1 1h2" />
         <path d="M9 17h6" />
+        <circle cx="17" cy="17" r="2" />
+        <circle cx="7" cy="17" r="2" />
       </g>
-      <circle cx="17" cy="17" r="2" />
-      <circle cx="7" cy="17" r="2" />
     </svg>
   )
 }

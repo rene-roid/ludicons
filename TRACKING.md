@@ -2459,10 +2459,10 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 317 | `calendar-day-last` | `calendar-day-last.tsx` | the last day is pressed and the press turns the page up over the rings with its marker; a new marker drops onto the last day of the fresh page | ✅ done |
 | 319 | `calendar-dot` | `calendar-dot.tsx` | a page is turned up over the rings, and as it lands the corner badge floods solid like an unread notification, then clears | ✅ done |
 | 328 | `calendar-rss` | `calendar-rss.tsx` | the feed dot winds back and punches twice; each punch throws a wave out and turns a page up over the rings | ✅ done |
-| 334 | `camcorder` | `camcorder.tsx` | the lens irises down to a pinhole and snaps wide, the record button dips the camera and a solid record light blinks twice | ✅ done |
+| 334 | `camcorder` | `camcorder.tsx` | a cassette pops up out of the slot in the top, hangs and slides back in, and the moment it is home the record light comes on, blinks off and on again while it films | ✅ done |
 | 335 | `camcorder-off` | `camcorder-off.tsx` | the slash retracts and the camcorder heals and starts recording; the slash strikes, the light dies, the camera thuds and the lens shuts | ✅ done |
 | 351 | `car-plug` | `car-plug.tsx` | the plug is pulled down out of the car and shoved home with a click, charge fills the car from the bottom in three gulps, holds, and drains away | ✅ done |
-| 353 | `car-zap` | `car-zap.tsx` | the bolt is drawn up out of the car and strikes back down, the car squats, and charge fills it round the bolt in three gulps, then drains | ✅ done |
+| 353 | `car-zap` | `car-zap.tsx` | the bolt is drawn up out of the car and strikes back down, the car jolts down a rigid pixel, and charge fills it round the bolt in three gulps, holds, then drains away | ✅ done |
 | 469 | `circle-dollar-sign-off` | `circle-dollar-sign-off.tsx` | the slash retracts and the coin's counter rolls through € and £; the slash strikes and stops it dead on the $, and the gold drains out of the cut | ✅ done |
 | 523 | `circle-small-off` | `circle-small-off.tsx` | the slash pulls back and the little circle heals and lights up solid like a breakpoint; the slash strikes back through it and the light goes out along the cut | ✅ done |
 | 530 | `circles-small` | `circles-small.tsx` | the pair winds back and swings half a turn round each other, the ring behind sweeping out in front, and they land in each other's places | ✅ done |

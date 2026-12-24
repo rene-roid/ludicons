@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface CamcorderIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,37 +6,36 @@ export interface CamcorderIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Rolling: the lens irises down to a pinhole, then snaps wide open as it focuses; the record button is hit (the
-// camcorder dips a pixel) and a solid record light blinks on in the body, twice, while it films; the light goes out
-// and the lens eases back.
+// Tape in, roll: a cassette (its two reel holes showing) pops up out of the slot in the top of the body, hangs there a
+// moment and slides back down into it; the moment it is all the way in, the record light comes on in the body and
+// blinks: on, off, on, while it films.
 const css = `
-.la-camcorder .la-camcorder__fx-rec { opacity: 0; }
-.la-camcorder .la-camcorder__lens { transform-box: view-box; transform-origin: 8px 10px; }
-.la-camcorder:hover .la-camcorder__cam, .la-camcorder.la-on .la-camcorder__cam { animation: la-camcorder-dip 1.2s both; }
-.la-camcorder:hover .la-camcorder__lens, .la-camcorder.la-on .la-camcorder__lens { animation: la-camcorder-lens 1.2s both; }
-.la-camcorder:hover .la-camcorder__fx-rec, .la-camcorder.la-on .la-camcorder__fx-rec { animation: la-camcorder-rec 1.2s steps(1, end) both; }
-@keyframes la-camcorder-lens {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  14% { transform: scale(.5); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24%, 74% { transform: scale(1.45); stroke-width: .9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; stroke-width: 2px; }
+.la-camcorder .la-camcorder__fx-tape, .la-camcorder .la-camcorder__fx-rec { opacity: 0; }
+.la-camcorder:hover .la-camcorder__fx-tape, .la-camcorder.la-on .la-camcorder__fx-tape { animation: la-camcorder-tape 1s both, la-camcorder-tape-on 1s steps(1, end) both; }
+.la-camcorder:hover .la-camcorder__fx-rec, .la-camcorder.la-on .la-camcorder__fx-rec { animation: la-camcorder-rec 1s steps(1, end) both; }
+@keyframes la-camcorder-tape {
+  0%, 3% { transform: translateY(6.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13%, 20% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .8, .6); }
+  32%, 100% { transform: translateY(6.2px); }
 }
-@keyframes la-camcorder-dip {
-  0%, 26% { transform: none; animation-timing-function: steps(1, end); }
-  26.1%, 31% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  42%, 100% { transform: none; }
+@keyframes la-camcorder-tape-on {
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  32.5%, 100% { opacity: 0; }
 }
 @keyframes la-camcorder-rec {
   0% { opacity: 0; }
-  27% { opacity: 1; }
-  46% { opacity: 0; }
-  54% { opacity: 1; }
-  74%, 100% { opacity: 0; }
+  32% { opacity: 1; }
+  50% { opacity: 0; }
+  64% { opacity: 1; }
+  82%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-camcorder .la-camcorder__cam, .la-camcorder .la-camcorder__lens, .la-camcorder .la-camcorder__fx-rec { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-camcorder .la-camcorder__fx-tape, .la-camcorder .la-camcorder__fx-rec { animation: none !important; } }
 `
 
 export function CamcorderIcon({ size = 24, animate, className, ...props }: CamcorderIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const slotId = `la-camcorder-slot-${uid}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -52,11 +51,22 @@ export function CamcorderIcon({ size = 24, animate, className, ...props }: Camco
       {...props}
     >
       <style>{css}</style>
-      <g className="la-camcorder__cam">
+      <defs>
+        {/* the tape is hidden behind the body, so it rises out of the slot in its top edge */}
+        <mask id={slotId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7z" fill="#000" stroke="#000" strokeWidth={2} />
+        </mask>
+      </defs>
+      <g>
         <path d="M12 14.472V18a2 2 0 0 1-2 2H5.914a2 2 0 0 1-2-2v-3.606" />
         <path d="M12 16h8a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-6.341" />
-        <circle className="la-camcorder__lens" cx="8" cy="10" r="2" />
+        <circle cx="8" cy="10" r="2" />
         <circle cx="8" cy="10" r="6" />
+        {/* the cassette, with its two reel holes */}
+        <g mask={`url(#${slotId})`}>
+          <path className="la-camcorder__fx-tape" fill="currentColor" stroke="none" fillRule="evenodd" d="M15.9 2h5.5a1 1 0 0 1 1 1v6h-7.5V3a1 1 0 0 1 1-1zM17.05 3.3a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2zM20.25 3.3a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2z" />
+        </g>
         {/* the record light, in the body */}
         <circle className="la-camcorder__fx-rec" cx="17.8" cy="12" r="2" fill="currentColor" stroke="none" />
       </g>
