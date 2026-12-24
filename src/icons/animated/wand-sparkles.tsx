@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface WandSparklesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,76 +6,77 @@ export interface WandSparklesIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The flower trick: the wand draws its sparkles in one after another, and a big flower springs open on the end of it; it is
-// held up for all to see, then bursts, and its petals fly off as the sparkles.
+// A touch of magic: the sparkles are drawn into the tip of the wand as it swings back, the tip lights up, and
+// one flick sends them out to their places as big solid stars, which settle to their thin lines.
 const css = `
-.la-wand-sparkles .la-wand-sparkles__s1 { transform-box: view-box; transform-origin: 5px 8px; }
-.la-wand-sparkles .la-wand-sparkles__s2 { transform-box: view-box; transform-origin: 19px 16px; }
-.la-wand-sparkles .la-wand-sparkles__s3 { transform-box: view-box; transform-origin: 10px 3px; }
-.la-wand-sparkles .la-wand-sparkles__room { transform: scale(0); transform-box: view-box; transform-origin: 17.8px 6.2px; }
-.la-wand-sparkles .la-wand-sparkles__fx-petal { opacity: 0; }
-.la-wand-sparkles .la-wand-sparkles__fx-flower { opacity: 0; transform-box: view-box; transform-origin: 17.8px 6.2px; }
-.la-wand-sparkles:hover .la-wand-sparkles__s1, .la-wand-sparkles.la-on .la-wand-sparkles__s1 { animation: la-wand-sparkles-s1 1.2s both; }
-.la-wand-sparkles:hover .la-wand-sparkles__s2, .la-wand-sparkles.la-on .la-wand-sparkles__s2 { animation: la-wand-sparkles-s2 1.2s both; }
-.la-wand-sparkles:hover .la-wand-sparkles__s3, .la-wand-sparkles.la-on .la-wand-sparkles__s3 { animation: la-wand-sparkles-s3 1.2s both; }
-.la-wand-sparkles:hover .la-wand-sparkles__room, .la-wand-sparkles.la-on .la-wand-sparkles__room { animation: la-wand-sparkles-room 1.2s both; }
-.la-wand-sparkles:hover .la-wand-sparkles__fx-petal, .la-wand-sparkles.la-on .la-wand-sparkles__fx-petal { animation: la-wand-sparkles-petal 1.2s both; }
-.la-wand-sparkles:hover .la-wand-sparkles__fx-flower, .la-wand-sparkles.la-on .la-wand-sparkles__fx-flower { animation: la-wand-sparkles-flower 1.2s both; }
-@keyframes la-wand-sparkles-s1 {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  17.5% { opacity: 1; transform: translate(10.5px, -1.48px) scale(.5); animation-timing-function: steps(1, end); }
-  17.7% { opacity: 0; transform: translate(10.5px, -1.48px) scale(.5); animation-timing-function: steps(1, end); }
-  70.8% { opacity: 1; transform: translate(7.68px, -1.08px) scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  90% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+.la-wand-sparkles .la-wand-sparkles__fx-tip, .la-wand-sparkles .la-wand-sparkles__fx-left, .la-wand-sparkles .la-wand-sparkles__fx-low, .la-wand-sparkles .la-wand-sparkles__fx-top { opacity: 0; }
+.la-wand-sparkles { overflow: visible; }
+.la-wand-sparkles .la-wand-sparkles__wand { transform-box: view-box; transform-origin: 8px 16px; }
+.la-wand-sparkles .la-wand-sparkles__left, .la-wand-sparkles .la-wand-sparkles__fx-left { transform-box: view-box; transform-origin: 5px 8px; }
+.la-wand-sparkles .la-wand-sparkles__low, .la-wand-sparkles .la-wand-sparkles__fx-low { transform-box: view-box; transform-origin: 19px 16px; }
+.la-wand-sparkles .la-wand-sparkles__top, .la-wand-sparkles .la-wand-sparkles__fx-top { transform-box: view-box; transform-origin: 10px 3px; }
+.la-wand-sparkles:hover .la-wand-sparkles__wand, .la-wand-sparkles.la-on .la-wand-sparkles__wand { animation: la-wand-sparkles-flick 1s both; }
+.la-wand-sparkles:hover .la-wand-sparkles__fx-tip, .la-wand-sparkles.la-on .la-wand-sparkles__fx-tip { animation: la-wand-sparkles-tip 1s both; }
+.la-wand-sparkles:hover .la-wand-sparkles__left, .la-wand-sparkles.la-on .la-wand-sparkles__left { animation: la-wand-sparkles-left 1s both; }
+.la-wand-sparkles:hover .la-wand-sparkles__fx-left, .la-wand-sparkles.la-on .la-wand-sparkles__fx-left { animation: la-wand-sparkles-star-left 1s both; }
+.la-wand-sparkles:hover .la-wand-sparkles__low, .la-wand-sparkles.la-on .la-wand-sparkles__low { animation: la-wand-sparkles-low 1s both; }
+.la-wand-sparkles:hover .la-wand-sparkles__fx-low, .la-wand-sparkles.la-on .la-wand-sparkles__fx-low { animation: la-wand-sparkles-star-low 1s both; }
+.la-wand-sparkles:hover .la-wand-sparkles__top, .la-wand-sparkles.la-on .la-wand-sparkles__top { animation: la-wand-sparkles-top 1s both; }
+.la-wand-sparkles:hover .la-wand-sparkles__fx-top, .la-wand-sparkles.la-on .la-wand-sparkles__fx-top { animation: la-wand-sparkles-star-top 1s both; }
+@keyframes la-wand-sparkles-flick {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  22%, 27% { transform: rotate(-13deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  38%, 100% { transform: none; }
 }
-@keyframes la-wand-sparkles-s2 {
-  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  7.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  25% { opacity: 1; transform: translate(-0.98px, -8.04px) scale(.5); animation-timing-function: steps(1, end); }
-  25.2% { opacity: 0; transform: translate(-0.98px, -8.04px) scale(.5); animation-timing-function: steps(1, end); }
-  72.5% { opacity: 1; transform: translate(-0.72px, -5.88px) scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91.7% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes la-wand-sparkles-s3 {
-  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  15% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  32.5% { opacity: 1; transform: translate(6.4px, 2.62px) scale(.5); animation-timing-function: steps(1, end); }
-  32.7% { opacity: 0; transform: translate(6.4px, 2.62px) scale(.5); animation-timing-function: steps(1, end); }
-  74.2% { opacity: 1; transform: translate(4.68px, 1.92px) scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  93.3% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes la-wand-sparkles-room {
-  0% { transform: scale(0); }
-  31.7% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.2% { transform: none; animation-timing-function: steps(1, end); }
-  67.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70.8% { transform: scale(0); }
-  100% { transform: scale(0); }
-}
-@keyframes la-wand-sparkles-petal {
+@keyframes la-wand-sparkles-tip {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.7% { opacity: 1; animation-timing-function: steps(1, end); }
-  71% { opacity: 0; }
-  100% { opacity: 0; }
+  20% { opacity: 1; animation-timing-function: steps(1, end); }
+  51% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  71%, 100% { opacity: 0; }
 }
-@keyframes la-wand-sparkles-flower {
-  0% { opacity: 0; transform: scale(.1) rotate(-90deg); animation-timing-function: steps(1, end); }
-  31.7% { opacity: 1; transform: scale(.1) rotate(-90deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48.3% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  64.2% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70.8% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  71% { opacity: 0; transform: scale(.2); }
-  100% { opacity: 0; transform: scale(.2); }
+@keyframes la-wand-sparkles-left {
+  0% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  21% { transform: translate(12.4px, -6px) scale(.3); opacity: 1; animation-timing-function: steps(1, end); }
+  21.1% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
+  66%, 100% { transform: none; opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-wand-sparkles .la-wand-sparkles__s1, .la-wand-sparkles .la-wand-sparkles__s2, .la-wand-sparkles .la-wand-sparkles__s3, .la-wand-sparkles .la-wand-sparkles__room, .la-wand-sparkles .la-wand-sparkles__fx-petal, .la-wand-sparkles .la-wand-sparkles__fx-flower { animation: none !important; } }
+@keyframes la-wand-sparkles-star-left {
+  0% { transform: translate(15.3px, -4.3px) scale(.45); opacity: 0; animation-timing-function: steps(1, end); }
+  38% { transform: translate(15.3px, -4.3px) scale(.45); opacity: 1; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  58%, 66% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89% { transform: scale(.2); opacity: 1; animation-timing-function: steps(1, end); }
+  89.1%, 100% { transform: scale(.2); opacity: 0; }
+}
+@keyframes la-wand-sparkles-low {
+  0% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  21% { transform: translate(-1.6px, -14px) scale(.3); opacity: 1; animation-timing-function: steps(1, end); }
+  21.1% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
+  70.5%, 100% { transform: none; opacity: 1; }
+}
+@keyframes la-wand-sparkles-star-low {
+  0% { transform: translate(1.3px, -12.3px) scale(.45); opacity: 0; animation-timing-function: steps(1, end); }
+  42.5% { transform: translate(1.3px, -12.3px) scale(.45); opacity: 1; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  62.5%, 70.5% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.5% { transform: scale(.2); opacity: 1; animation-timing-function: steps(1, end); }
+  93.6%, 100% { transform: scale(.2); opacity: 0; }
+}
+@keyframes la-wand-sparkles-top {
+  0% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  21% { transform: translate(7.4px, -1px) scale(.3); opacity: 1; animation-timing-function: steps(1, end); }
+  21.1% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
+  75%, 100% { transform: none; opacity: 1; }
+}
+@keyframes la-wand-sparkles-star-top {
+  0% { transform: translate(10.3px, 0.7px) scale(.45); opacity: 0; animation-timing-function: steps(1, end); }
+  47% { transform: translate(10.3px, 0.7px) scale(.45); opacity: 1; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  67%, 75% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98% { transform: scale(.2); opacity: 1; animation-timing-function: steps(1, end); }
+  98.1%, 100% { transform: scale(.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-wand-sparkles .la-wand-sparkles__wand, .la-wand-sparkles .la-wand-sparkles__fx-tip, .la-wand-sparkles .la-wand-sparkles__left, .la-wand-sparkles .la-wand-sparkles__fx-left, .la-wand-sparkles .la-wand-sparkles__low, .la-wand-sparkles .la-wand-sparkles__fx-low, .la-wand-sparkles .la-wand-sparkles__top, .la-wand-sparkles .la-wand-sparkles__fx-top { animation: none !important; } }
 `
 
 export function WandSparklesIcon({ size = 24, animate, className, ...props }: WandSparklesIconProps) {
-  const id = `la-wand-sparkles-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -91,41 +92,26 @@ export function WandSparklesIcon({ size = 24, animate, className, ...props }: Wa
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-cut`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <circle className="la-wand-sparkles__room" cx="17.8" cy="6.2" r="6.7" fill="#000" />
-        </mask>
-        <mask id={`${id}-eye`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <circle cx="17.8" cy="6.2" r="1.75" fill="#000" />
-        </mask>
-      </defs>
-      <g mask={`url(#${id}-cut)`}>
+      <g className="la-wand-sparkles__wand">
         <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
         <path d="m14 7 3 3" />
+        <path className="la-wand-sparkles__fx-tip" fill="currentColor" stroke="none" d="m14 7 4.64-4.64a1.21 1.21 0 0 1 1.72 0l1.28 1.28a1.2 1.2 0 0 1 0 1.72L17 10z" />
       </g>
-      <g className="la-wand-sparkles__s1">
+      <g className="la-wand-sparkles__left">
         <path d="M5 6v4" />
         <path d="M7 8H3" />
       </g>
-      <g className="la-wand-sparkles__s2">
+      <g className="la-wand-sparkles__low">
         <path d="M19 14v4" />
         <path d="M21 16h-4" />
       </g>
-      <g className="la-wand-sparkles__s3">
+      <g className="la-wand-sparkles__top">
         <path d="M10 2v2" />
         <path d="M11 3H9" />
       </g>
-      <g className="la-wand-sparkles__fx-flower" fill="currentColor" stroke="none">
-        <g mask={`url(#${id}-eye)`}>
-          <circle className="la-wand-sparkles__fx-petal" cx="17.8" cy="3" r="2.25" />
-          <circle className="la-wand-sparkles__fx-petal" cx="20.84" cy="5.21" r="2.25" />
-          <circle className="la-wand-sparkles__fx-petal" cx="19.68" cy="8.79" r="2.25" />
-          <circle className="la-wand-sparkles__fx-petal" cx="15.92" cy="8.79" r="2.25" />
-          <circle className="la-wand-sparkles__fx-petal" cx="14.76" cy="5.21" r="2.25" />
-        </g>
-      </g>
+      <path className="la-wand-sparkles__fx-left" fill="currentColor" stroke="none" d="M5 4.1q0.94 2.96 3.9 3.9q-2.96 0.94 -3.9 3.9q-0.94 -2.96 -3.9 -3.9q2.96 -0.94 3.9 -3.9z" />
+      <path className="la-wand-sparkles__fx-low" fill="currentColor" stroke="none" d="M19 12.1q0.94 2.96 3.9 3.9q-2.96 0.94 -3.9 3.9q-0.94 -2.96 -3.9 -3.9q2.96 -0.94 3.9 -3.9z" />
+      <path className="la-wand-sparkles__fx-top" fill="currentColor" stroke="none" d="M10 0.3q0.65 2.05 2.7 2.7q-2.05 0.65 -2.7 2.7q-0.65 -2.05 -2.7 -2.7q2.05 -0.65 2.7 -2.7z" />
     </svg>
   )
 }

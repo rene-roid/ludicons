@@ -6,36 +6,27 @@ export interface LetterZIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Zzz: it has dozed off. Each breath lets the letter sink a little on its baseline and a small z rises out of the crook
-// under its arm, growing, and drifts away; two snores and it is up again.
+// Written afresh in bold: the far end reels in while the pen is already on its way, along the top, down the
+// slope, along the base; it holds, bold, and slims back to normal weight.
 const css = `
-.la-letter-z .la-letter-z__letter { transform-box: view-box; transform-origin: 12px 20px; }
-.la-letter-z .la-letter-z__fx-a, .la-letter-z .la-letter-z__fx-b { opacity: 0; transform-box: view-box; transform-origin: 19.5px 12px; }
-.la-letter-z:hover .la-letter-z__letter, .la-letter-z.la-on .la-letter-z__letter { animation: la-letter-z-breathe 1.2s both; }
-.la-letter-z:hover .la-letter-z__fx-a, .la-letter-z.la-on .la-letter-z__fx-a { animation: la-letter-z-snore-a 1.2s both; }
-.la-letter-z:hover .la-letter-z__fx-b, .la-letter-z.la-on .la-letter-z__fx-b { animation: la-letter-z-snore-b 1.2s both; }
-@keyframes la-letter-z-breathe {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  22% { transform: scaleY(.9); animation-timing-function: ease-in-out; }
-  42% { transform: none; animation-timing-function: ease-in-out; }
-  64% { transform: scaleY(.9); animation-timing-function: ease-in-out; }
-  90%, 100% { transform: none; }
+.la-letter-z .la-letter-z__fx-ink { opacity: 0; }
+.la-letter-z:hover .la-letter-z__thin, .la-letter-z.la-on .la-letter-z__thin { animation: la-letter-z-thin .91s both; }
+.la-letter-z:hover .la-letter-z__fx-ink, .la-letter-z.la-on .la-letter-z__fx-ink { animation: la-letter-z-ink .91s both; }
+@keyframes la-letter-z-thin {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  16.48% { stroke-dasharray: .52 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@keyframes la-letter-z-snore-a {
-  0%, 6% { opacity: 0; transform: translate(-4px, 3px) scale(.3); animation-timing-function: steps(1, end); }
-  6.1% { opacity: 1; transform: translate(-4px, 3px) scale(.3); animation-timing-function: ease-out; }
-  28% { opacity: 1; transform: none; animation-timing-function: linear; }
-  40% { opacity: 1; transform: translate(.6px, -1.4px); animation-timing-function: ease-in-out; }
-  48%, 100% { opacity: 0; transform: translate(1px, -3px); }
+@keyframes la-letter-z-ink {
+  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  22.78% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .275 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  45.36% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .725 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-letter-z-snore-b {
-  0%, 48% { opacity: 0; transform: translate(-4px, 3px) scale(.3); animation-timing-function: steps(1, end); }
-  48.1% { opacity: 1; transform: translate(-4px, 3px) scale(.3); animation-timing-function: ease-out; }
-  70% { opacity: 1; transform: none; animation-timing-function: linear; }
-  84% { opacity: 1; transform: translate(.6px, -1.4px); animation-timing-function: ease-in-out; }
-  93%, 100% { opacity: 0; transform: translate(1px, -3px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-letter-z .la-letter-z__letter, .la-letter-z .la-letter-z__fx-a, .la-letter-z .la-letter-z__fx-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-z .la-letter-z__thin, .la-letter-z .la-letter-z__fx-ink { animation: none !important; } }
 `
 
 export function LetterZIcon({ size = 24, animate, className, ...props }: LetterZIconProps) {
@@ -54,9 +45,8 @@ export function LetterZIcon({ size = 24, animate, className, ...props }: LetterZ
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-z__letter" d="M6 4h11.5a.5.5 0 0 1 .387.817L6.114 19.183a.5.5 0 0 0 .387.817H18" />
-      <path className="la-letter-z__fx-a" strokeWidth={1.6} d="M17.2 9.2h4.6l-4.6 5.6h4.6" />
-      <path className="la-letter-z__fx-b" strokeWidth={1.6} d="M17.2 9.2h4.6l-4.6 5.6h4.6" />
+      <path className="la-letter-z__thin" pathLength={1} d="M6 4h11.5a.5.5 0 0 1 .387.817L6.114 19.183a.5.5 0 0 0 .387.817H18" />
+      <path className="la-letter-z__fx-ink" pathLength={1} d="M6 4h11.5a.5.5 0 0 1 .387.817L6.114 19.183a.5.5 0 0 0 .387.817H18" />
     </svg>
   )
 }

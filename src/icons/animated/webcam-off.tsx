@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface WebcamOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,79 +6,65 @@ export interface WebcamOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Not on camera: the slash pulls out and the webcam heals, its lens opens and the cat gets into the picture like on
-// webcam; then the slash strikes across it, the cat is startled off and the lens shuts.
+// Camera off: the slash pulls back into its corner and the webcam heals, its lens opens wide and solid with a
+// white record light, as in webcam; then the slash strikes through it and it goes out at once.
 const css = `
-.la-webcam-off .la-webcam-off__lens { transform-box: view-box; transform-origin: 12px 10px; }
-.la-webcam-off .la-webcam-off__fx-cat-peek { transform-box: view-box; transform-origin: 0 0; }
-.la-webcam-off .la-webcam-off__fx-cat { opacity: 0; }
-.la-webcam-off .la-webcam-off__fx-shut { opacity: 0; }
-.la-webcam-off .la-webcam-off__fx-whole { opacity: 0; }
-.la-webcam-off:hover .la-webcam-off__lens, .la-webcam-off.la-on .la-webcam-off__lens { animation: la-webcam-off-zoom 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__fx-cat-peek, .la-webcam-off.la-on .la-webcam-off__fx-cat-peek { animation: la-webcam-off-peek 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__fx-cat, .la-webcam-off.la-on .la-webcam-off__fx-cat { animation: la-webcam-off-cat-show 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__fx-cat-eyes, .la-webcam-off.la-on .la-webcam-off__fx-cat-eyes { animation: la-webcam-off-cat-eyes-hide 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__fx-shut, .la-webcam-off.la-on .la-webcam-off__fx-shut { animation: la-webcam-off-shut-show 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__slash, .la-webcam-off.la-on .la-webcam-off__slash { animation: la-webcam-off-slash 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__halo, .la-webcam-off.la-on .la-webcam-off__halo { animation: la-webcam-off-slash 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__jolt, .la-webcam-off.la-on .la-webcam-off__jolt { animation: la-webcam-off-jolt 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__parts, .la-webcam-off.la-on .la-webcam-off__parts { animation: la-webcam-off-parts-hide 1.12s both; }
-.la-webcam-off:hover .la-webcam-off__fx-whole, .la-webcam-off.la-on .la-webcam-off__fx-whole { animation: la-webcam-off-whole-show 1.12s both; }
-@keyframes la-webcam-off-zoom {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: linear; }
-  8.93% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19.64% { transform: scale(2.6); stroke-width: .77px; animation-timing-function: linear; }
-  82.14% { transform: scale(2.6); stroke-width: .77px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.64%, 100% { transform: none; stroke-width: 2px; }
-}
-@keyframes la-webcam-off-peek {
-  0% { transform: translate(12px, 23px) rotate(0deg); animation-timing-function: linear; }
-  18.75% { transform: translate(12px, 23px) rotate(0deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.46% { transform: translate(12px, 15.8px) rotate(0deg); animation-timing-function: linear; }
-  37.5% { transform: translate(12px, 15.8px) rotate(0deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  47.32% { transform: translate(12px, 11px) rotate(0deg); animation-timing-function: linear; }
-  76.79% { transform: translate(12px, 11px) rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.93%, 100% { transform: translate(12px, 23px) rotate(0deg); }
-}
-@keyframes la-webcam-off-cat-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  17.86% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.93%, 100% { opacity: 0; }
-}
-@keyframes la-webcam-off-cat-eyes-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  54.46% { opacity: 0; animation-timing-function: steps(1, end); }
-  60.71%, 100% { opacity: 1; }
-}
-@keyframes la-webcam-off-shut-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  54.46% { opacity: 1; animation-timing-function: steps(1, end); }
-  60.71%, 100% { opacity: 0; }
+.la-webcam-off .la-webcam-off__fx-lens { opacity: 0; transform-box: view-box; transform-origin: 12px 10px; }
+.la-webcam-off .la-webcam-off__fx-top, .la-webcam-off .la-webcam-off__fx-side { opacity: 0; }
+.la-webcam-off:hover .la-webcam-off__webcam, .la-webcam-off.la-on .la-webcam-off__webcam { animation: la-webcam-off-thud 1s both; }
+.la-webcam-off:hover .la-webcam-off__slash, .la-webcam-off.la-on .la-webcam-off__slash { animation: la-webcam-off-slash 1s both; }
+.la-webcam-off:hover .la-webcam-off__iris, .la-webcam-off.la-on .la-webcam-off__iris { animation: la-webcam-off-iris 1s both; }
+.la-webcam-off:hover .la-webcam-off__fx-side, .la-webcam-off.la-on .la-webcam-off__fx-side { animation: la-webcam-off-side 1s both; }
+.la-webcam-off:hover .la-webcam-off__fx-top, .la-webcam-off.la-on .la-webcam-off__fx-top { animation: la-webcam-off-top 1s both; }
+.la-webcam-off:hover .la-webcam-off__fx-lens, .la-webcam-off.la-on .la-webcam-off__fx-lens { animation: la-webcam-off-lens 1s both; }
+.la-webcam-off:hover .la-webcam-off__light, .la-webcam-off.la-on .la-webcam-off__light { animation: la-webcam-off-light 1s both; }
+.la-webcam-off:hover .la-webcam-off__cut, .la-webcam-off.la-on .la-webcam-off__cut { animation: la-webcam-off-cut 1s both; }
+@keyframes la-webcam-off-thud {
+  0% { transform: none; animation-timing-function: linear; }
+  63% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85%, 100% { transform: none; }
 }
 @keyframes la-webcam-off-slash {
-  0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  10.71% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  10.8% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  65.18% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70.98%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  15% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  15.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  54% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-webcam-off-jolt {
-  0% { transform: none; animation-timing-function: linear; }
-  70.54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  91.52%, 100% { transform: none; }
-}
-@keyframes la-webcam-off-parts-hide {
+@keyframes la-webcam-off-iris {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.09% { opacity: 0; animation-timing-function: steps(1, end); }
-  98.21%, 100% { opacity: 1; }
+  12% { opacity: 0; animation-timing-function: steps(1, end); }
+  77%, 100% { opacity: 1; }
 }
-@keyframes la-webcam-off-whole-show {
+@keyframes la-webcam-off-side {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.09% { opacity: 1; animation-timing-function: steps(1, end); }
-  98.21%, 100% { opacity: 0; }
+  6.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  61.5%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-webcam-off .la-webcam-off__lens, .la-webcam-off .la-webcam-off__fx-cat-peek, .la-webcam-off .la-webcam-off__fx-cat, .la-webcam-off .la-webcam-off__fx-cat-eyes, .la-webcam-off .la-webcam-off__fx-shut, .la-webcam-off .la-webcam-off__slash, .la-webcam-off .la-webcam-off__halo, .la-webcam-off .la-webcam-off__jolt, .la-webcam-off .la-webcam-off__parts, .la-webcam-off .la-webcam-off__fx-whole { animation: none !important; } }
+@keyframes la-webcam-off-top {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  13% { opacity: 1; animation-timing-function: steps(1, end); }
+  56.5%, 100% { opacity: 0; }
+}
+@keyframes la-webcam-off-lens {
+  0% { opacity: 0; transform: none; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  12% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  29%, 66% { opacity: 1; transform: scale(1.5); stroke-width: 1.34px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77%, 100% { opacity: 0; transform: none; stroke-width: 2px; }
+}
+@keyframes la-webcam-off-light {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  42% { opacity: 0; animation-timing-function: steps(1, end); }
+  50%, 100% { opacity: 1; }
+}
+@keyframes la-webcam-off-cut {
+  0% { opacity: 0; stroke-width: 6px; animation-timing-function: steps(1, end); }
+  59% { opacity: 1; stroke-width: 6px; animation-timing-function: linear; }
+  66% { opacity: 1; stroke-width: 6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77%, 100% { opacity: 1; stroke-width: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-webcam-off .la-webcam-off__webcam, .la-webcam-off .la-webcam-off__slash, .la-webcam-off .la-webcam-off__iris, .la-webcam-off .la-webcam-off__fx-side, .la-webcam-off .la-webcam-off__fx-top, .la-webcam-off .la-webcam-off__fx-lens, .la-webcam-off .la-webcam-off__light, .la-webcam-off .la-webcam-off__cut { animation: none !important; } }
 `
 
 export function WebcamOffIcon({ size = 24, animate, className, ...props }: WebcamOffIconProps) {
@@ -99,41 +85,25 @@ export function WebcamOffIcon({ size = 24, animate, className, ...props }: Webca
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-webcam-off-glass-${uid}`}>
-          <circle cx="12" cy="10" r="7.3" />
-        </clipPath>
-        <mask id={`la-webcam-off-face-${uid}`} maskUnits="userSpaceOnUse" x="-8" y="-8" width="16" height="20">
-          <path fill="#fff" stroke="none" d="M-8-8H8v20H-8z" />
-          <path className="la-webcam-off__fx-cat-eyes" stroke="#000" strokeWidth={1.9} d="M-2.2-1v.7M2.2-1v.7" />
-          <path className="la-webcam-off__fx-shut" stroke="#000" strokeWidth={1.1} d="M-3.2-.9q1 1 2 0M1.2-.9q1 1 2 0" />
-          <path stroke="#000" strokeWidth={1.1} d="M-1.2 1.6Q-.5 2.3 0 1.5.5 2.3 1.2 1.6" />
-        </mask>
-        <mask id={`la-webcam-off-cut-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <path className="la-webcam-off__halo" pathLength={1} stroke="#000" strokeWidth={3.2} strokeLinecap="butt" d="M2.4.4 24 22" />
+        <mask id={`la-webcam-off-lit-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-webcam-off__light" cx="12" cy="10" r="1.9" fill="#000" stroke="none" />
+          <path className="la-webcam-off__cut" stroke="#000" strokeWidth={6} d="m0 0 24 24" />
         </mask>
       </defs>
-      <g className="la-webcam-off__jolt">
+      <g className="la-webcam-off__webcam">
         <path d="M12 22v-4" />
-        <path d="M7 22h10" />
-        <g className="la-webcam-off__parts">
+        <g className="la-webcam-off__iris">
           <path d="M12.754 7.096a3 3 0 0 1 2.15 2.15" />
           <path d="M12.863 12.873a3 3 0 0 1-3.736-3.735" />
-          <path d="M16.566 16.57A8 8 0 0 1 5.43 5.433" />
-          <path d="M8.478 2.817a8 8 0 0 1 10.705 10.705" />
         </g>
-        <g mask={`url(#la-webcam-off-cut-${uid})`}>
-          <g className="la-webcam-off__fx-whole">
-            <circle className="la-webcam-off__fx-whole-rim" cx="12" cy="10" r="8" />
-            <circle className="la-webcam-off__lens la-webcam-off__fx-whole-lens" cx="12" cy="10" r="3" />
-          </g>
-          <g clipPath={`url(#la-webcam-off-glass-${uid})`}>
-            <g className="la-webcam-off__fx-cat">
-              <g className="la-webcam-off__fx-cat-peek">
-                <path className="la-webcam-off__fx-cat-head" mask={`url(#la-webcam-off-face-${uid})`} fill="currentColor" strokeWidth={.8} d="M-4.7-5.4-2.4-3.9Q0-4.5 2.4-3.9L4.7-5.4Q5.3-2 5-.1 4.7 2.2 3 3.4 5 5.5 5 9H-5Q-5 5.5-3 3.4-4.7 2.2-5-.1-5.3-2-4.7-5.4z" />
-              </g>
-            </g>
-          </g>
+        <path d="M16.566 16.57A8 8 0 0 1 5.43 5.433" />
+        <path d="M7 22h10" />
+        <path d="M8.478 2.817a8 8 0 0 1 10.705 10.705" />
+        <path className="la-webcam-off__fx-top" d="M5.43 5.433a8 8 0 0 1 3.048-2.616" />
+        <path className="la-webcam-off__fx-side" d="M19.183 13.522a8 8 0 0 1-2.617 3.048" />
+        <g mask={`url(#la-webcam-off-lit-${uid})`}>
+          <circle className="la-webcam-off__fx-lens" cx="12" cy="10" r="3" fill="currentColor" />
         </g>
         <path className="la-webcam-off__slash" pathLength={1} d="m2 2 20 20" />
       </g>

@@ -6,72 +6,36 @@ export interface UserLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Locked in: the padlock springs open, swells up and claps shut over the whole person, who ducks down behind
-// it and peers out through the shackle, left and right; then it lets go, shrinks back into its corner and snaps shut.
+// Account locked: the shackle lifts and swings open, slams shut, and on the click the padlock and the person fill up
+// solid; then the ink drains away again.
 const css = `
-.la-user-lock .la-user-lock__fx-eyes { opacity: 0; }
-.la-user-lock .la-user-lock__lock { transform-box: view-box; transform-origin: 21px 21px; }
-.la-user-lock .la-user-lock__person { transform-box: view-box; transform-origin: 10px 7px; }
-.la-user-lock .la-user-lock__fx-big { opacity: 0; transform-box: view-box; transform-origin: 21px 21px; }
-.la-user-lock:hover .la-user-lock__shackle, .la-user-lock.la-on .la-user-lock__shackle { animation: la-user-lock-shackle 1.25s both; }
-.la-user-lock:hover .la-user-lock__lock, .la-user-lock.la-on .la-user-lock__lock { animation: la-user-lock-lock 1.25s both; }
-.la-user-lock:hover .la-user-lock__fx-big, .la-user-lock.la-on .la-user-lock__fx-big { animation: la-user-lock-big 1.25s both; }
-.la-user-lock:hover .la-user-lock__fx-eyes, .la-user-lock.la-on .la-user-lock__fx-eyes { animation: la-user-lock-peer 1.25s both; }
-.la-user-lock:hover .la-user-lock__person, .la-user-lock.la-on .la-user-lock__person { animation: la-user-lock-duck 1.25s both; }
-.la-user-lock:hover .la-user-lock__body, .la-user-lock.la-on .la-user-lock__body { animation: la-user-lock-body 1.25s steps(1, end) both; }
+.la-user-lock .la-user-lock__shackle { transform-box: view-box; transform-origin: 19px 16px; }
+.la-user-lock .la-user-lock__fx-solid { opacity: 0; }
+.la-user-lock .la-user-lock__fx-solid-level { transform: translateY(22px); }
+.la-user-lock:hover .la-user-lock__shackle, .la-user-lock.la-on .la-user-lock__shackle { animation: la-user-lock-shackle .95s both; }
+.la-user-lock:hover .la-user-lock__fx-solid, .la-user-lock.la-on .la-user-lock__fx-solid { animation: la-user-lock-fx-solid .95s steps(1, end) both; }
+.la-user-lock:hover .la-user-lock__fx-solid-level, .la-user-lock.la-on .la-user-lock__fx-solid-level { animation: la-user-lock-fx-solid-level .95s both; }
 @keyframes la-user-lock-shackle {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.4% { transform: translateY(-2.5px); }
-  80.8% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.2% { transform: none; }
-  100% { transform: none; }
+  17.89%, 24.21% { transform: translateY(-1.5px) rotate(38deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34.74%, 100% { transform: none; }
 }
-@keyframes la-user-lock-lock {
-  0% { opacity: 1; transform: none; }
-  10.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  19.2% { opacity: 1; transform: scale(1.5); }
-  19.28% { opacity: 0; transform: scale(1.5); }
-  68.72% { opacity: 0; transform: scale(1.5); }
-  68.8% { opacity: 1; transform: scale(1.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+@keyframes la-user-lock-fx-solid {
+  0% { opacity: 0; }
+  34.74% { opacity: 1; }
+  94.74% { opacity: 0; }
 }
-@keyframes la-user-lock-big {
-  0% { opacity: 0; transform: scale(.75); }
-  19.12% { opacity: 0; transform: scale(.75); }
-  19.2% { opacity: 1; transform: scale(.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.6% { opacity: 1; transform: none; }
-  63.2% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.8% { opacity: 1; transform: scale(.75); }
-  68.88% { opacity: 0; transform: scale(.75); }
-  100% { opacity: 0; transform: scale(.75); }
+@keyframes la-user-lock-fx-solid-level {
+  0%, 34.74% { transform: translateY(22px); animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  52.63%, 71.58% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.74%, 100% { transform: translateY(22px); }
 }
-@keyframes la-user-lock-duck {
-  0%, 12% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  24% { opacity: 1; transform: translate(2px, 9.5px) scale(.8); animation-timing-function: steps(1, start); }
-  24.08%, 65.52% { opacity: 0; transform: translate(2px, 9.5px) scale(.8); animation-timing-function: steps(1, end); }
-  65.6% { opacity: 1; transform: translate(2px, 9.5px) scale(.8); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  81.6%, 100% { opacity: 1; transform: none; }
-}
-@keyframes la-user-lock-peer {
-  0%, 29.6% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  35.2%, 37.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.6%, 47.2% { opacity: 1; transform: translateX(-1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  51.2%, 57.6% { opacity: 1; transform: translateX(1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.4%, 100% { opacity: 1; transform: translate(1.6px, 7px); }
-}
-@keyframes la-user-lock-body {
-  0% { opacity: 1; }
-  21.6% { opacity: 0; }
-  68% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-user-lock .la-user-lock__fx-eyes, .la-user-lock .la-user-lock__shackle, .la-user-lock .la-user-lock__lock, .la-user-lock .la-user-lock__fx-big, .la-user-lock .la-user-lock__person, .la-user-lock .la-user-lock__body { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-lock .la-user-lock__shackle, .la-user-lock .la-user-lock__fx-solid, .la-user-lock .la-user-lock__fx-solid-level { animation: none !important; } }
 `
 
 export function UserLockIcon({ size = 24, animate, className, ...props }: UserLockIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const overId = `la-user-lock-over-${uid}`
+  const levelId = `la-user-lock-level-${uid}`
 
   return (
     <svg
@@ -89,22 +53,18 @@ export function UserLockIcon({ size = 24, animate, className, ...props }: UserLo
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={overId}>
-          <rect x="0" y="0" width="24" height="11.5" />
+        <clipPath id={levelId}>
+          <rect className="la-user-lock__fx-solid-level" x="0" y="1" width="24" height="22" />
         </clipPath>
       </defs>
-      <path className="la-user-lock__body" d="M9.5 15H7a4 4 0 0 0-4 4v2" />
-      <circle className="la-user-lock__person" cx="10" cy="7" r="4" />
-      <g className="la-user-lock__lock">
-        <path className="la-user-lock__shackle" d="M19 16v-2a2 2 0 0 0-4 0v2" />
-        <rect x="13" y="16" width="8" height="5" rx=".899" />
-      </g>
-      <g className="la-user-lock__fx-big">
-        <path className="la-user-lock__fx-big-shackle" d="M5.5 12V8.5a6.5 6.5 0 0 1 13 0V12" />
-        <g clipPath={`url(#${overId})`}>
-          <path className="la-user-lock__fx-eyes" strokeWidth={2.2} d="M10 7.7v.8M14 7.7v.8" />
-        </g>
-        <path className="la-user-lock__fx-big-case" fill="currentColor" fillRule="evenodd" stroke="none" d="M4 11h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM12 13.5a1.8 1.8 0 0 0-1 3.3V19a1 1 0 0 0 2 0v-2.2a1.8 1.8 0 0 0-1-3.3z" />
+      <path className="la-user-lock__shackle" d="M19 16v-2a2 2 0 0 0-4 0v2" />
+      <path d="M9.5 15H7a4 4 0 0 0-4 4v2" />
+      <circle cx="10" cy="7" r="4" />
+      <rect x="13" y="16" width="8" height="5" rx=".899" />
+      <g className="la-user-lock__fx-solid" clipPath={`url(#${levelId})`} fill="currentColor">
+        <path className="la-user-lock__fx-solid-body" d="M9.5 15H7a4 4 0 0 0-4 4v2h6.5z" />
+        <circle className="la-user-lock__fx-solid-head" cx="10" cy="7" r="4" />
+        <rect className="la-user-lock__fx-solid-lock" x="13" y="16" width="8" height="5" rx=".899" />
       </g>
     </svg>
   )

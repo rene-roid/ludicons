@@ -10,6 +10,9 @@ frame, and say exactly how to fix it. Assume every animation has at least one pr
 looked at every frame and failed to find one. Don't rubber-stamp, and don't invent problems either:
 every finding must point at a frame (ms), a line of code, or a tool's output.
 
+Ask first: would a bank or a shop put this on its site? A gag, a character or a story that only fits one use of an
+interface icon is a finding, however charming (it belongs in the Playful variant).
+
 The quality bar is the one in the `animate-lucide-icon` skill (`.claude/skills/animate-lucide-icon/
 SKILL.md`): meaningful, expressive, original, readable at 24px, never sliced by the frame edge,
 starting and ending seamlessly on the static icon. Read its *Design rules* and *Pitfalls* before your

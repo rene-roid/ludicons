@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface FolderSymlinkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,68 +6,51 @@ export interface FolderSymlinkIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// A symlink is a wormhole: a black hole opens in the folder, the arrow is drawn back and dives head first into it, line and all, and
-// the hole swallows the lot and swells until the whole folder is solid: now you are in the real one, and the arrow comes out on the
-// other side, white on black. Then the folder empties through the hole again.
-// The shaft is part of the folder's outline, so a stand-in outline and a shaft of its own take over while it travels.
+// A link to the real one: the arrow draws back along its bend, shoots forward again and hits its target, a small
+// solid folder that lights up at its tip; then the target goes out.
 const css = `
-.la-folder-symlink .la-folder-symlink__fx-shell, .la-folder-symlink .la-folder-symlink__fx-shaft, .la-folder-symlink .la-folder-symlink__fx-new { opacity: 0; }
-.la-folder-symlink .la-folder-symlink__fx-hole { transform-box: view-box; transform-origin: 17px 13px; transform: scale(0); }
-.la-folder-symlink:hover .la-folder-symlink__line, .la-folder-symlink.la-on .la-folder-symlink__line { animation: la-folder-symlink-line 1.3s both; }
-.la-folder-symlink:hover .la-folder-symlink__head, .la-folder-symlink.la-on .la-folder-symlink__head { animation: la-folder-symlink-head 1.3s both; }
-.la-folder-symlink:hover .la-folder-symlink__fx-shell, .la-folder-symlink.la-on .la-folder-symlink__fx-shell { animation: la-folder-symlink-shell 1.3s both; }
-.la-folder-symlink:hover .la-folder-symlink__fx-shaft, .la-folder-symlink.la-on .la-folder-symlink__fx-shaft { animation: la-folder-symlink-shaft 1.3s both; }
-.la-folder-symlink:hover .la-folder-symlink__fx-hole, .la-folder-symlink.la-on .la-folder-symlink__fx-hole { animation: la-folder-symlink-hole 1.3s both; }
-.la-folder-symlink:hover .la-folder-symlink__fx-new, .la-folder-symlink.la-on .la-folder-symlink__fx-new { animation: la-folder-symlink-new 1.3s both; }
-@keyframes la-folder-symlink-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8.46% { opacity: 0; animation-timing-function: steps(1, end); }
-  75.38%, 100% { opacity: 1; }
+.la-folder-symlink__fx-target { transform-box: view-box; transform-origin: 14px 13px; }
+.la-folder-symlink__fx-shaft, .la-folder-symlink__fx-target { opacity: 0; }
+.la-folder-symlink:hover .la-folder-symlink__outline, .la-folder-symlink.la-on .la-folder-symlink__outline { animation: la-folder-symlink-outline .95s both; }
+.la-folder-symlink:hover .la-folder-symlink__all, .la-folder-symlink.la-on .la-folder-symlink__all { animation: la-folder-symlink-all .95s both; }
+.la-folder-symlink:hover .la-folder-symlink__head, .la-folder-symlink.la-on .la-folder-symlink__head { animation: la-folder-symlink-head .95s both; }
+.la-folder-symlink:hover .la-folder-symlink__fx-shaft, .la-folder-symlink.la-on .la-folder-symlink__fx-shaft { animation: la-folder-symlink-fx-shaft-show .95s steps(1, end) both; }
+.la-folder-symlink:hover .la-folder-symlink__fx-target, .la-folder-symlink.la-on .la-folder-symlink__fx-target { animation: la-folder-symlink-fx-target .95s both, la-folder-symlink-fx-target-show .95s steps(1, end) both; }
+@keyframes la-folder-symlink-outline {
+  0% { stroke-dasharray: 74 90; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  21.053%, 26.316% { stroke-dasharray: 69.3 90; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37.895%, 100% { stroke-dasharray: 74 90; }
+}
+@keyframes la-folder-symlink-all {
+  0%, 36.316% { transform: none; animation-timing-function: steps(1, end); }
+  37.895%, 42.105% { transform: translateX(1px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  63.158%, 100% { transform: none; }
 }
 @keyframes la-folder-symlink-head {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.38% { opacity: 1; transform: translateX(-3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29.23% { opacity: 1; transform: translateX(9px); animation-timing-function: steps(1, end); }
-  29.31% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  75.38%, 100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  21.053%, 26.316% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37.895% { transform: translateX(1.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58.947%, 100% { transform: none; }
 }
-@keyframes la-folder-symlink-shell {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  8.46% { opacity: 1; animation-timing-function: steps(1, end); }
-  75.38%, 100% { opacity: 0; }
+@keyframes la-folder-symlink-fx-shaft-show {
+  0% { opacity: 0; }
+  26.316% { opacity: 1; }
+  58.947%, 100% { opacity: 0; }
 }
-@keyframes la-folder-symlink-shaft {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  8.46% { opacity: 1; transform: translateX(-1.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.38% { opacity: 1; transform: translateX(-3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29.23% { opacity: 1; transform: translateX(9px); animation-timing-function: linear; }
-  36.15% { opacity: 1; transform: translateX(17px); animation-timing-function: steps(1, end); }
-  36.23%, 100% { opacity: 0; transform: none; }
+@keyframes la-folder-symlink-fx-target {
+  0%, 36.316% { transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  47.368%, 77.895% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  90.526%, 100% { transform: scale(.2); }
 }
-@keyframes la-folder-symlink-hole {
-  0%, 4.62% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16.15%, 33.08% { transform: scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.46% { transform: scale(.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50%, 75.38% { transform: scale(7); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90%, 100% { transform: scale(0); }
+@keyframes la-folder-symlink-fx-target-show {
+  0% { opacity: 0; }
+  36.316% { opacity: 1; }
+  90.526%, 100% { opacity: 0; }
 }
-@keyframes la-folder-symlink-new {
-  0% { opacity: 0; transform: translateX(-13px); animation-timing-function: steps(1, end); }
-  46.15% { opacity: 1; transform: translateX(-13px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63.08%, 90.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  90.85%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-folder-symlink .la-folder-symlink__line, .la-folder-symlink .la-folder-symlink__head, .la-folder-symlink .la-folder-symlink__fx-shell, .la-folder-symlink .la-folder-symlink__fx-shaft, .la-folder-symlink .la-folder-symlink__fx-hole, .la-folder-symlink .la-folder-symlink__fx-new { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-folder-symlink .la-folder-symlink__outline, .la-folder-symlink .la-folder-symlink__all, .la-folder-symlink .la-folder-symlink__head, .la-folder-symlink .la-folder-symlink__fx-shaft, .la-folder-symlink .la-folder-symlink__fx-target { animation: none !important; } }
 `
 
 export function FolderSymlinkIcon({ size = 24, animate, className, ...props }: FolderSymlinkIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const folderId = `la-folder-symlink-folder-${uid}`
-  const innerId = `la-folder-symlink-inner-${uid}`
-  const mouthId = `la-folder-symlink-mouth-${uid}`
-  const dryId = `la-folder-symlink-dry-${uid}`
-  const arrowId = `la-folder-symlink-arrow-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -83,39 +66,13 @@ export function FolderSymlinkIcon({ size = 24, animate, className, ...props }: F
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={folderId}>
-          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z" />
-        </clipPath>
-        <clipPath id={innerId}>
-          <path d="M3 8h10v10H3z" />
-        </clipPath>
-        <clipPath id={mouthId}>
-          <path d="M3 8h14.4v10H3z" />
-        </clipPath>
-        <mask id={dryId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g clipPath={`url(#${innerId})`}>
-            <ellipse className="la-folder-symlink__fx-hole" cx="17" cy="13" rx="2.6" ry="4.4" fill="black" stroke="none" />
-          </g>
-        </mask>
-        <mask id={arrowId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <path className="la-folder-symlink__fx-new" stroke="black" d="M4 13h7M8 16l3-3-3-3" />
-        </mask>
-      </defs>
-      <g mask={`url(#${dryId})`}>
-        <path className="la-folder-symlink__line" d="M2 9.35V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7" />
-        <g clipPath={`url(#${mouthId})`}>
-          <path className="la-folder-symlink__head" d="m8 16 3-3-3-3" />
-          <path className="la-folder-symlink__fx-shaft" d="M4 13h7" />
+      <g className="la-folder-symlink__all">
+        <path className="la-folder-symlink__outline" d="M2 9.35V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7" />
+        <g className="la-folder-symlink__head">
+          <path className="la-folder-symlink__fx-shaft" d="M11 13H7" />
+          <path d="m8 16 3-3-3-3" />
         </g>
-      </g>
-      <path className="la-folder-symlink__fx-shell" d="M4 13a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.67-.9l-.81-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v4.35" />
-      <g clipPath={`url(#${folderId})`}>
-        <g mask={`url(#${arrowId})`}>
-          <ellipse className="la-folder-symlink__fx-hole" cx="17" cy="13" rx="2.6" ry="4.4" fill="currentColor" stroke="none" />
-        </g>
+        <path className="la-folder-symlink__fx-target" d="M14.5 10h2l1 1.1h2.1V16h-5.1z" fill="currentColor" strokeWidth="1" />
       </g>
     </svg>
   )

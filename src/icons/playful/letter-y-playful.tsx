@@ -14,24 +14,17 @@ const css = `
 .la-letter-y-playful .la-letter-y-playful__fx-foot { opacity: 0; }
 .la-letter-y-playful .la-letter-y-playful__fx-drink { opacity: 0; }
 .la-letter-y-playful .la-letter-y-playful__fx-olive { opacity: 0; }
-.la-letter-y-playful:hover .la-letter-y-playful__arms, .la-letter-y-playful.la-on .la-letter-y-playful__arms { animation: la-letter-y-playful-glass 1.25s both; }
-.la-letter-y-playful:hover .la-letter-y-playful__stem, .la-letter-y-playful.la-on .la-letter-y-playful__stem { animation: la-letter-y-playful-stem 1.25s both; }
+.la-letter-y-playful .la-letter-y-playful__fx-glass { opacity: 0; }
+.la-letter-y-playful .la-letter-y-playful__fx-glass-l, .la-letter-y-playful .la-letter-y-playful__fx-glass-r { transform-box: view-box; transform-origin: 12px 12px; }
 .la-letter-y-playful:hover .la-letter-y-playful__fx-foot, .la-letter-y-playful.la-on .la-letter-y-playful__fx-foot { animation: la-letter-y-playful-foot 1.25s both; }
 .la-letter-y-playful:hover .la-letter-y-playful__level, .la-letter-y-playful.la-on .la-letter-y-playful__level { animation: la-letter-y-playful-pour 1.25s both; }
 .la-letter-y-playful:hover .la-letter-y-playful__fx-drink, .la-letter-y-playful.la-on .la-letter-y-playful__fx-drink { animation: la-letter-y-playful-drink-show 1.25s both; }
 .la-letter-y-playful:hover .la-letter-y-playful__fx-olive, .la-letter-y-playful.la-on .la-letter-y-playful__fx-olive { animation: la-letter-y-playful-olive 1.25s both; }
-@keyframes la-letter-y-playful-glass {
-  0% { d: path("m6 4 6 8 6-8"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16% { d: path("m2.8 5 9.2 9 9.2-9"); animation-timing-function: linear; }
-  80.8% { d: path("m2.8 5 9.2 9 9.2-9"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.6%, 100% { d: path("m6 4 6 8 6-8"); }
-}
-@keyframes la-letter-y-playful-stem {
-  0% { d: path("M12 12v8"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16% { d: path("M12 14v7"); animation-timing-function: linear; }
-  80.8% { d: path("M12 14v7"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.6%, 100% { d: path("M12 12v8"); }
-}
+.la-letter-y-playful:hover .la-letter-y-playful__arms, .la-letter-y-playful.la-on .la-letter-y-playful__arms { animation: la-letter-y-playful-arms 1.25s steps(1, end) both; }
+.la-letter-y-playful:hover .la-letter-y-playful__fx-glass, .la-letter-y-playful.la-on .la-letter-y-playful__fx-glass { animation: la-letter-y-playful-glass 1.25s steps(1, end) both; }
+.la-letter-y-playful:hover .la-letter-y-playful__stem, .la-letter-y-playful.la-on .la-letter-y-playful__stem { animation: la-letter-y-playful-stem 1.25s both; }
+.la-letter-y-playful:hover .la-letter-y-playful__fx-glass-l, .la-letter-y-playful.la-on .la-letter-y-playful__fx-glass-l { animation: la-letter-y-playful-left 1.25s both; }
+.la-letter-y-playful:hover .la-letter-y-playful__fx-glass-r, .la-letter-y-playful.la-on .la-letter-y-playful__fx-glass-r { animation: la-letter-y-playful-right 1.25s both; }
 @keyframes la-letter-y-playful-foot {
   0% { opacity: 0; transform: scaleX(0.1); animation-timing-function: steps(1, end); }
   8.8% { opacity: 1; transform: scaleX(0.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -61,7 +54,32 @@ const css = `
   73.6% { opacity: 1; transform: translate(5px, -10px); animation-timing-function: steps(1, end); }
   73.68%, 100% { opacity: 0; transform: translate(5px, -10px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-y-playful .la-letter-y-playful__arms, .la-letter-y-playful .la-letter-y-playful__stem, .la-letter-y-playful .la-letter-y-playful__fx-foot, .la-letter-y-playful .la-letter-y-playful__level, .la-letter-y-playful .la-letter-y-playful__fx-drink, .la-letter-y-playful .la-letter-y-playful__fx-olive { animation: none !important; } }
+@keyframes la-letter-y-playful-arms {
+  0% { opacity: 1; }
+  .8% { opacity: 0; }
+  97.6%, 100% { opacity: 1; }
+}
+@keyframes la-letter-y-playful-glass {
+  0% { opacity: 0; }
+  .8% { opacity: 1; }
+  97.6%, 100% { opacity: 0; }
+}
+@keyframes la-letter-y-playful-stem {
+  0% { transform: none; stroke-dasharray: 8.1 20; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16%, 80.8% { transform: translateY(2px); stroke-dasharray: 7 20; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.6%, 100% { transform: none; stroke-dasharray: 8.1 20; }
+}
+@keyframes la-letter-y-playful-left {
+  0% { transform: none; stroke-dasharray: 10 30; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16%, 80.8% { transform: translateY(2px) rotate(-8.8deg); stroke-dasharray: 12.87 30; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.6%, 100% { transform: none; stroke-dasharray: 10 30; }
+}
+@keyframes la-letter-y-playful-right {
+  0% { transform: none; stroke-dasharray: 10 30; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16%, 80.8% { transform: translateY(2px) rotate(8.8deg); stroke-dasharray: 12.87 30; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.6%, 100% { transform: none; stroke-dasharray: 10 30; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-y-playful .la-letter-y-playful__fx-foot, .la-letter-y-playful .la-letter-y-playful__level, .la-letter-y-playful .la-letter-y-playful__fx-drink, .la-letter-y-playful .la-letter-y-playful__fx-olive, .la-letter-y-playful .la-letter-y-playful__arms, .la-letter-y-playful .la-letter-y-playful__fx-glass, .la-letter-y-playful .la-letter-y-playful__stem, .la-letter-y-playful .la-letter-y-playful__fx-glass-l, .la-letter-y-playful .la-letter-y-playful__fx-glass-r { animation: none !important; } }
 `
 
 export function LetterYPlayfulIcon({ size = 24, animate, className, ...props }: LetterYPlayfulIconProps) {
@@ -95,6 +113,10 @@ export function LetterYPlayfulIcon({ size = 24, animate, className, ...props }: 
       </defs>
       <path className="la-letter-y-playful__stem" d="M12 12v8" />
       <path className="la-letter-y-playful__arms" d="m6 4 6 8 6-8" />
+      <g className="la-letter-y-playful__fx-glass">
+        <path className="la-letter-y-playful__fx-glass-l" d="M12 12 3 0" />
+        <path className="la-letter-y-playful__fx-glass-r" d="m12 12 9-12" />
+      </g>
       <path className="la-letter-y-playful__fx-foot" d="M7.5 21h9" />
       <path className="la-letter-y-playful__fx-olive" strokeWidth={1.5} d="M15.7 4.5 18.5 1.7" />
       <g clipPath={`url(#la-letter-y-playful-bowl-${uid})`}>

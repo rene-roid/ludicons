@@ -12,6 +12,7 @@ export interface PanelBottomPlayfulIconProps extends Omit<SVGProps<SVGSVGElement
 const css = `
 .la-panel-bottom-playful .la-panel-bottom-playful__fx-side, .la-panel-bottom-playful .la-panel-bottom-playful__fx-type, .la-panel-bottom-playful .la-panel-bottom-playful__fx-eye, .la-panel-bottom-playful .la-panel-bottom-playful__fx-wink, .la-panel-bottom-playful .la-panel-bottom-playful__fx-smile { opacity: 0; }
 .la-panel-bottom-playful .la-panel-bottom-playful__fx-eyes { opacity: 0; transform-box: view-box; transform-origin: 12px 8px; }
+.la-panel-bottom-playful .la-panel-bottom-playful__fx-side { transform-box: view-box; transform-origin: 3px 18px; }
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-side, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-side { animation: la-panel-bottom-playful-side 1.4s both; }
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-type, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-type { animation: la-panel-bottom-playful-type 1.4s both; }
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__knock, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__knock { animation: la-panel-bottom-playful-knock 1.4s both; }
@@ -20,11 +21,11 @@ const css = `
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-wink, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-wink { animation: la-panel-bottom-playful-wink 1.4s both; }
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-smile, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-smile { animation: la-panel-bottom-playful-smile 1.4s both; }
 @keyframes la-panel-bottom-playful-side {
-  0% { opacity: 0; d: path('M3 21 3 15 3.2 15 3.2 21z'); animation-timing-function: steps(1, end); }
-  2.14% { opacity: 1; d: path('M3 21 3 15 3.2 15 3.2 21z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.57%, 85.71% { opacity: 1; d: path('M3 21 3 15 21 15 21 21z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95% { opacity: 1; d: path('M3 21 3 15 3.2 15 3.2 21z'); animation-timing-function: steps(1, end); }
-  95.07%, 100% { opacity: 0; d: path('M3 21 3 15 3.2 15 3.2 21z'); }
+  0% { opacity: 0; transform: scaleX(.01); animation-timing-function: steps(1, end); }
+  2.14% { opacity: 1; transform: scaleX(.01); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.57%, 85.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  95% { opacity: 1; transform: scaleX(.01); animation-timing-function: steps(1, end); }
+  95.07%, 100% { opacity: 0; transform: scaleX(.01); }
 }
 @keyframes la-panel-bottom-playful-type {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }

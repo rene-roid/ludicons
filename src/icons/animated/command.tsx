@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CommandIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,96 +6,59 @@ export interface CommandIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Copy, paste: the symbol shrinks onto its key on the keyboard and the shortcut is typed, command, C, V, each key
-// thumped down into its socket; then the key is gone and the symbol grows back.
+// The command runs: a gap races along the single line of the symbol, once round all its four loops, and each
+// loop it has been through lights up solid; when all four are lit they hold for a beat, then go out together.
 const css = `
-.la-command .la-command__fx-key, .la-command .la-command__fx-base, .la-command .la-command__fx-g-cmd, .la-command .la-command__fx-g-c, .la-command .la-command__fx-g-v { opacity: 0; }
-.la-command .la-command__symbol { transform-box: view-box; transform-origin: 12px 12px; }
-.la-command:hover .la-command__symbol, .la-command.la-on .la-command__symbol { animation: la-command-symbol 1.15s both; }
-.la-command:hover .la-command__face, .la-command.la-on .la-command__face { animation: la-command-face 1.15s both; }
-.la-command:hover .la-command__shade, .la-command.la-on .la-command__shade { animation: la-command-shade 1.15s both; }
-.la-command:hover .la-command__fx-key, .la-command.la-on .la-command__fx-key { animation: la-command-fx-key 1.15s both; }
-.la-command:hover .la-command__fx-base, .la-command.la-on .la-command__fx-base { animation: la-command-fx-base 1.15s both; }
-.la-command:hover .la-command__fx-g-cmd, .la-command.la-on .la-command__fx-g-cmd { animation: la-command-fx-g-cmd 1.15s both; }
-.la-command:hover .la-command__fx-g-c, .la-command.la-on .la-command__fx-g-c { animation: la-command-fx-g-c 1.15s both; }
-.la-command:hover .la-command__fx-g-v, .la-command.la-on .la-command__fx-g-v { animation: la-command-fx-g-v 1.15s both; }
-@keyframes la-command-symbol {
-  0% { opacity: 1; stroke-width: 2; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  9.57% { opacity: 1; stroke-width: 2.7; transform: translateY(-2.5px) scale(.64); animation-timing-function: steps(1, end); }
-  9.65% { opacity: 0; stroke-width: 2.7; transform: translateY(-2.5px) scale(.64); animation-timing-function: steps(1, end); }
-  83.48% { opacity: 1; stroke-width: 2.7; transform: translateY(-2.5px) scale(.64); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  96.52% { opacity: 1; stroke-width: 2; transform: none; }
-  100% { opacity: 1; stroke-width: 2; transform: none; }
+.la-command .la-command__fx-one, .la-command .la-command__fx-two, .la-command .la-command__fx-three { opacity: 0; }
+.la-command .la-command__fx-one { transform-origin: 18px 18px; }
+.la-command .la-command__fx-two { transform-origin: 6px 18px; }
+.la-command .la-command__fx-three { transform-origin: 6px 6px; }
+.la-command .la-command__fx-four { transform-origin: 18px 6px; }
+.la-command .la-command__fx-one, .la-command .la-command__fx-two, .la-command .la-command__fx-three, .la-command .la-command__fx-four { opacity: 0; transform-box: view-box; }
+.la-command:hover .la-command__line, .la-command.la-on .la-command__line { animation: la-command-line 0.96s both; }
+.la-command:hover .la-command__fx-one, .la-command.la-on .la-command__fx-one { animation: la-command-one 0.96s both; }
+.la-command:hover .la-command__fx-two, .la-command.la-on .la-command__fx-two { animation: la-command-two 0.96s both; }
+.la-command:hover .la-command__fx-three, .la-command.la-on .la-command__fx-three { animation: la-command-three 0.96s both; }
+.la-command:hover .la-command__fx-four, .la-command.la-on .la-command__fx-four { animation: la-command-four 0.96s both; }
+@keyframes la-command-line {
+  0% { stroke-dasharray: 1.05 0; stroke-dashoffset: 0; animation-timing-function: linear; }
+  8.33% { stroke-dasharray: 0.93 0.07; stroke-dashoffset: -0.07; animation-timing-function: linear; }
+  58.33% { stroke-dasharray: 0.93 0.07; stroke-dashoffset: -1.001; animation-timing-function: linear; }
+  66.67% { stroke-dasharray: 1.05 0; stroke-dashoffset: -1.001; animation-timing-function: steps(1, end); }
+  67.19%, 100% { stroke-dasharray: 1.05 0; stroke-dashoffset: 0; }
 }
-@keyframes la-command-face {
-  0% { transform: translateY(0); animation-timing-function: steps(1, end); }
-  9.57% { transform: translateY(0); animation-timing-function: linear; }
-  14.78% { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  19.13% { transform: translateY(2.4px); animation-timing-function: linear; }
-  25.22% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.43% { transform: translateY(0); animation-timing-function: linear; }
-  36.52% { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.87% { transform: translateY(2.4px); animation-timing-function: linear; }
-  47.83% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.04% { transform: translateY(0); animation-timing-function: linear; }
-  59.13% { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63.48% { transform: translateY(2.4px); animation-timing-function: linear; }
-  71.3% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77.39% { transform: translateY(0); }
-  100% { transform: translateY(0); }
+@keyframes la-command-one {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  20.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  79.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  91.67% { opacity: 1; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  92.19%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-command-shade {
-  0% { transform: translateY(0); animation-timing-function: steps(1, end); }
-  9.57% { transform: translateY(0); animation-timing-function: linear; }
-  14.78% { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  19.13% { transform: translateY(2.4px); animation-timing-function: linear; }
-  25.22% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.43% { transform: translateY(0); animation-timing-function: linear; }
-  36.52% { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.87% { transform: translateY(2.4px); animation-timing-function: linear; }
-  47.83% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.04% { transform: translateY(0); animation-timing-function: linear; }
-  59.13% { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63.48% { transform: translateY(2.4px); animation-timing-function: linear; }
-  71.3% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77.39% { transform: translateY(0); }
-  100% { transform: translateY(0); }
+@keyframes la-command-two {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  33.33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  79.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  91.67% { opacity: 1; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  92.19%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-command-fx-key {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9.57% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.48% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-command-three {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  45.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  79.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  91.67% { opacity: 1; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  92.19%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-command-fx-base {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9.57% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.48% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-command-four {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  66.67% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  79.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  91.67% { opacity: 1; transform: scale(0.3); animation-timing-function: steps(1, end); }
+  92.19%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-command-fx-g-cmd {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  31.3% { opacity: 0; animation-timing-function: steps(1, end); }
-  77.39% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@keyframes la-command-fx-g-c {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.3% { opacity: 1; animation-timing-function: steps(1, end); }
-  53.91% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@keyframes la-command-fx-g-v {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  53.91% { opacity: 1; animation-timing-function: steps(1, end); }
-  77.39% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-command .la-command__symbol, .la-command .la-command__face, .la-command .la-command__shade, .la-command .la-command__fx-key, .la-command .la-command__fx-base, .la-command .la-command__fx-g-cmd, .la-command .la-command__fx-g-c, .la-command .la-command__fx-g-v { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-command .la-command__line, .la-command .la-command__fx-one, .la-command .la-command__fx-two, .la-command .la-command__fx-three, .la-command .la-command__fx-four { animation: none !important; } }
 `
 
 export function CommandIcon({ size = 24, animate, className, ...props }: CommandIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -111,27 +74,13 @@ export function CommandIcon({ size = 24, animate, className, ...props }: Command
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-command-glyph-${uid}`} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect x="-4" y="-4" width="32" height="32" fill="#fff" stroke="none" />
-          <path className="la-command__fx-g-cmd" transform="translate(4.32 1.82) scale(.64)" strokeWidth={2.6} d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" stroke="#000" />
-          <path className="la-command__fx-g-c" d="M15.5 6.3a4.7 4.7 0 1 0 0 6.4" stroke="#000" strokeWidth={2.2} />
-          <path className="la-command__fx-g-v" d="m7.8 5.2 4.2 8.6 4.2-8.6" stroke="#000" strokeWidth={2.2} />
-        </mask>
-        <mask id={`la-command-socket-${uid}`} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <rect x="-4" y="-4" width="32" height="32" fill="#fff" stroke="none" />
-          <rect className="la-command__shade" x="-.5" y="-2" width="25" height="21.3" rx="4" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <path className="la-command__symbol" d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
-      <g mask={`url(#la-command-socket-${uid})`}>
-        <path className="la-command__fx-base" d="M2 14v5a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-5" />
+      <g fill="currentColor" stroke="none">
+        <path className="la-command__fx-one" d="M15 15h3a3 3 0 1 1-3 3z" />
+        <path className="la-command__fx-two" d="M9 15v3a3 3 0 1 1-3-3z" />
+        <path className="la-command__fx-three" d="M9 9H6a3 3 0 1 1 3-3z" />
+        <path className="la-command__fx-four" d="M15 9V6a3 3 0 1 1 3 3z" />
       </g>
-      <g className="la-command__face">
-        <g mask={`url(#la-command-glyph-${uid})`}>
-          <rect className="la-command__fx-key" x="1" y="1" width="22" height="17" rx="3.4" fill="currentColor" stroke="none" />
-        </g>
-      </g>
+      <path className="la-command__line" pathLength={1} d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
     </svg>
   )
 }

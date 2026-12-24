@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface RefreshCcwIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,57 +6,34 @@ export interface RefreshCcwIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Turning back time: there is an apple in the middle, and, chomp, chomp, a bite is gone on the right and another on the left and only the core is left; the
-// arrows wind back, whirl once right round backwards, and one after the other the bites are back in it: a whole apple again. Then it is gone.
-// The arrows draw in a little while they whirl; the bites are cut out with a mask.
+// Reload: the arrows wind back and gather their tails in, then whirl once round anticlockwise, the tails
+// streaming out behind until the ring is whole again.
 const css = `
 .la-refresh-ccw .la-refresh-ccw__fit, .la-refresh-ccw .la-refresh-ccw__spin { transform-box: view-box; transform-origin: 12px 12px; }
-.la-refresh-ccw .la-refresh-ccw__fx-apple { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-refresh-ccw .la-refresh-ccw__fx-bite-1, .la-refresh-ccw .la-refresh-ccw__fx-bite-2 { opacity: 0; }
-.la-refresh-ccw:hover .la-refresh-ccw__fit, .la-refresh-ccw.la-on .la-refresh-ccw__fit { animation: la-refresh-ccw-fit 1.55s both; }
-.la-refresh-ccw:hover .la-refresh-ccw__spin, .la-refresh-ccw.la-on .la-refresh-ccw__spin { animation: la-refresh-ccw-spin 1.55s both; }
-.la-refresh-ccw:hover .la-refresh-ccw__fx-apple, .la-refresh-ccw.la-on .la-refresh-ccw__fx-apple { animation: la-refresh-ccw-apple 1.55s both; }
-.la-refresh-ccw:hover .la-refresh-ccw__fx-bite-1, .la-refresh-ccw.la-on .la-refresh-ccw__fx-bite-1 { animation: la-refresh-ccw-bite-1 1.55s both; }
-.la-refresh-ccw:hover .la-refresh-ccw__fx-bite-2, .la-refresh-ccw.la-on .la-refresh-ccw__fx-bite-2 { animation: la-refresh-ccw-bite-2 1.55s both; }
+.la-refresh-ccw:hover .la-refresh-ccw__fit, .la-refresh-ccw.la-on .la-refresh-ccw__fit { animation: la-refresh-ccw-fit 0.94s both; }
+.la-refresh-ccw:hover .la-refresh-ccw__spin, .la-refresh-ccw.la-on .la-refresh-ccw__spin { animation: la-refresh-ccw-spin 0.94s both; }
+.la-refresh-ccw:hover .la-refresh-ccw__trail, .la-refresh-ccw.la-on .la-refresh-ccw__trail { animation: la-refresh-ccw-trail 0.94s both; }
 @keyframes la-refresh-ccw-fit {
-  0%, 21.94% { transform: none; animation-timing-function: ease-in-out; }
-  38.71%, 60.65% { transform: scale(.86); animation-timing-function: ease-in-out; }
-  72.9%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.28%, 68.09% { transform: scale(.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.62%, 100% { transform: none; }
 }
 @keyframes la-refresh-ccw-spin {
-  0%, 21.94% { transform: none; animation-timing-function: ease-in-out; }
-  38.71% { transform: rotate(35deg); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
-  75.48% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  75.55%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.47% { transform: rotate(40deg); animation-timing-function: cubic-bezier(.45, 0, .15, 1); }
+  93.62% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  94.68%, 100% { transform: none; }
 }
-@keyframes la-refresh-ccw-apple {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  2.58% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.61%, 19.29% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  19.35% { opacity: 1; transform: translateX(-1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.81% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  30.32% { opacity: 1; transform: translateX(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.77%, 85.81% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  93.55% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  93.61%, 100% { opacity: 0; transform: none; }
+@keyframes la-refresh-ccw-trail {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.47% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.5; animation-timing-function: linear; }
+  42.55% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.49%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-refresh-ccw-bite-1 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  19.35% { opacity: 1; animation-timing-function: steps(1, end); }
-  65.16%, 100% { opacity: 0; }
-}
-@keyframes la-refresh-ccw-bite-2 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  30.32% { opacity: 1; animation-timing-function: steps(1, end); }
-  55.48%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-refresh-ccw .la-refresh-ccw__fit, .la-refresh-ccw .la-refresh-ccw__spin, .la-refresh-ccw .la-refresh-ccw__fx-apple, .la-refresh-ccw .la-refresh-ccw__fx-bite-1, .la-refresh-ccw .la-refresh-ccw__fx-bite-2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-refresh-ccw .la-refresh-ccw__fit, .la-refresh-ccw .la-refresh-ccw__spin, .la-refresh-ccw .la-refresh-ccw__trail { animation: none !important; } }
 `
 
 export function RefreshCcwIcon({ size = 24, animate, className, ...props }: RefreshCcwIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const appleId = `la-refresh-ccw-apple-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -72,27 +49,12 @@ export function RefreshCcwIcon({ size = 24, animate, className, ...props }: Refr
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={appleId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g fill="black" stroke="none">
-            <path className="la-refresh-ccw__fx-bite-1" d="M17 9.8a1.7 1.7 0 0 0-2.9 1.7 1.7 1.7 0 0 0 0 2.7 1.7 1.7 0 0 0 2.9 1.7z" />
-            <path className="la-refresh-ccw__fx-bite-2" d="M7 9.8a1.7 1.7 0 0 1 2.9 1.7 1.7 1.7 0 0 1 0 2.7 1.7 1.7 0 0 1-2.9 1.7z" />
-          </g>
-        </mask>
-      </defs>
       <g className="la-refresh-ccw__fit">
         <g className="la-refresh-ccw__spin">
-          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path className="la-refresh-ccw__trail" pathLength={1} d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
           <path d="M3 3v5h5" />
-          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+          <path className="la-refresh-ccw__trail" pathLength={1} d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
           <path d="M16 16h5v5" />
-        </g>
-      </g>
-      <g mask={`url(#${appleId})`}>
-        <g className="la-refresh-ccw__fx-apple">
-          <path className="la-refresh-ccw__fx-apple-a" fill="currentColor" stroke="none" d="M12 10.3c-1-.8-2.1-.9-3-.5-1.5.7-1.7 2.4-1.2 3.8.6 1.7 1.5 2.9 2.7 2.9.6 0 .9-.3 1.5-.3s.9.3 1.5.3c1.2 0 2.1-1.2 2.7-2.9.5-1.4.3-3.1-1.2-3.8-.9-.4-2-.3-3 .5z" />
-          <path className="la-refresh-ccw__fx-apple-b" strokeWidth={1.3} d="M12.1 9.2q0-1.2.9-1.8" />
         </g>
       </g>
     </svg>

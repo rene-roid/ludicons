@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface MonitorStopIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,45 +6,35 @@ export interface MonitorStopIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// One-armed bandit: the square is pulled up and the reel spins down across the screen, a circle, a triangle, a
-// heart, and then it stops dead on the square again with a clunk that knocks the monitor down a pixel, and the
-// square lights up.
+// Stopped dead, as in circle-stop: the square winds back and spins up in the middle of the screen, halts at
+// once, dead square and solid, and holds; then it opens from its middle again.
 const css = `
-.la-monitor-stop .la-monitor-stop__fx-lit { opacity: 0; transform-box: view-box; transform-origin: 12px -46px; }
-.la-monitor-stop .la-monitor-stop__fx-reel { opacity: 0; }
-.la-monitor-stop:hover .la-monitor-stop__reel, .la-monitor-stop.la-on .la-monitor-stop__reel { animation: la-monitor-stop-spin 1.25s both; }
-.la-monitor-stop:hover .la-monitor-stop__set, .la-monitor-stop.la-on .la-monitor-stop__set { animation: la-monitor-stop-knock 1.25s both; }
-.la-monitor-stop:hover .la-monitor-stop__fx-lit, .la-monitor-stop.la-on .la-monitor-stop__fx-lit { animation: la-monitor-stop-light 1.25s both; }
-.la-monitor-stop:hover .la-monitor-stop__fx-reel, .la-monitor-stop.la-on .la-monitor-stop__fx-reel { animation: la-monitor-stop-reel-show 1.25s both; }
+.la-monitor-stop .la-monitor-stop__stop, .la-monitor-stop .la-monitor-stop__fx-ink, .la-monitor-stop .la-monitor-stop__hole { transform-box: view-box; transform-origin: 12px 10px; }
+.la-monitor-stop .la-monitor-stop__fx-ink { opacity: 0; }
+.la-monitor-stop .la-monitor-stop__hole { transform: scale(0); }
+.la-monitor-stop:hover .la-monitor-stop__stop, .la-monitor-stop.la-on .la-monitor-stop__stop { animation: la-monitor-stop-spin 1s both; }
+.la-monitor-stop:hover .la-monitor-stop__fx-ink, .la-monitor-stop.la-on .la-monitor-stop__fx-ink { animation: la-monitor-stop-ink 1s both; }
+.la-monitor-stop:hover .la-monitor-stop__hole, .la-monitor-stop.la-on .la-monitor-stop__hole { animation: la-monitor-stop-clear 1s both; }
 @keyframes la-monitor-stop-spin {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  8.8% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.6, 0, .7, .7); }
-  21.6% { transform: translate(0px, 14px); animation-timing-function: linear; }
-  24% { transform: translate(0px, 14.6px); animation-timing-function: cubic-bezier(.45, .1, .5, .95); }
-  34.4% { transform: translate(0px, 28px); animation-timing-function: linear; }
-  38.4% { transform: translate(0px, 28.6px); animation-timing-function: cubic-bezier(.45, .1, .5, .95); }
-  48.8% { transform: translate(0px, 42px); animation-timing-function: linear; }
-  52.8% { transform: translate(0px, 42.6px); animation-timing-function: cubic-bezier(.5, .1, .9, .8); }
-  63.2% { transform: translate(0px, 56px); animation-timing-function: steps(1, end); }
-  96%, 100% { transform: none; }
+  13% { transform: rotate(-18deg) scale(.92); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  50% { transform: rotate(360deg) scale(.92); animation-timing-function: steps(1, end); }
+  50.1% { transform: scale(1.2); animation-timing-function: linear; }
+  72% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { transform: none; }
 }
-@keyframes la-monitor-stop-knock {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  63.2% { transform: translate(0px, 1px); animation-timing-function: steps(1, end); }
-  70.4%, 100% { transform: none; }
-}
-@keyframes la-monitor-stop-light {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  63.2% { opacity: 1; transform: none; animation-timing-function: linear; }
-  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.6%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-monitor-stop-reel-show {
+@keyframes la-monitor-stop-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; animation-timing-function: steps(1, end); }
-  96%, 100% { opacity: 0; }
+  50% { opacity: 1; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-monitor-stop .la-monitor-stop__reel, .la-monitor-stop .la-monitor-stop__set, .la-monitor-stop .la-monitor-stop__fx-lit, .la-monitor-stop .la-monitor-stop__fx-reel { animation: none !important; } }
+@keyframes la-monitor-stop-clear {
+  0% { transform: scale(0); animation-timing-function: linear; }
+  77% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  99.9% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-monitor-stop .la-monitor-stop__stop, .la-monitor-stop .la-monitor-stop__fx-ink, .la-monitor-stop .la-monitor-stop__hole { animation: none !important; } }
 `
 
 export function MonitorStopIcon({ size = 24, animate, className, ...props }: MonitorStopIconProps) {
@@ -65,26 +55,19 @@ export function MonitorStopIcon({ size = 24, animate, className, ...props }: Mon
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-monitor-stop-screen-${uid}`}>
-          <path d="M3 3h18v14H3z" />
-        </clipPath>
+        <mask id={`la-monitor-stop-ink-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-monitor-stop__hole" fill="#000" stroke="none" d="M9 7h6v6H9z" />
+        </mask>
       </defs>
-      <g className="la-monitor-stop__set">
-        <path d="M12 17v4" />
-        <path d="M8 21h8" />
-        <g clipPath={`url(#la-monitor-stop-screen-${uid})`}>
-          <g className="la-monitor-stop__reel">
-            <rect x="9" y="7" width="6" height="6" rx="1" />
-            <g>
-              <circle className="la-monitor-stop__fx-reel" cx="12" cy="-4" r="3.3" />
-              <path className="la-monitor-stop__fx-reel" d="M9.6-20.8a.7.7 0 0 1 1-.6l5 2.8a.7.7 0 0 1 0 1.2l-5 2.8a.7.7 0 0 1-1-.6z" />
-              <path className="la-monitor-stop__fx-reel" fill="currentColor" d="M12-28.8C10.4-30 8.7-31.3 8.7-33A1.8 1.8 0 0 1 12-34 1.8 1.8 0 0 1 15.3-33C15.3-31.3 13.6-30 12-28.8z" />
-              <rect className="la-monitor-stop__fx-lit" x="9" y="-49" width="6" height="6" rx="1" fill="currentColor" stroke="none" />
-              <rect className="la-monitor-stop__fx-reel" x="9" y="-49" width="6" height="6" rx="1" />
-            </g>
-          </g>
+      <path d="M12 17v4" />
+      <path d="M8 21h8" />
+      <rect x="2" y="3" width="20" height="14" rx="2" />
+      <g className="la-monitor-stop__stop">
+        <rect x="9" y="7" width="6" height="6" rx="1" />
+        <g mask={`url(#la-monitor-stop-ink-${uid})`}>
+          <path className="la-monitor-stop__fx-ink" fill="currentColor" stroke="none" d="M9 7h6v6H9z" />
         </g>
-        <rect x="2" y="3" width="20" height="14" rx="2" />
       </g>
     </svg>
   )

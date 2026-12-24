@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface SunMediumIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,115 +6,91 @@ export interface SunMediumIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Good morning: the sun swells up into a round face, fast asleep; it gives a big yawn, opens its eyes, and with a smile
-// its rays spring open from the top down both sides.
+// Brightness set to the middle: the rays draw into the disc, which swells up solid; then the light comes up in
+// two steps, first the four straight rays, then the four between them, and the disc opens again.
 const css = `
-.la-sun-medium .la-sun-medium__fx-ray-0, .la-sun-medium .la-sun-medium__fx-ray-1, .la-sun-medium .la-sun-medium__fx-ray-2, .la-sun-medium .la-sun-medium__fx-ray-3, .la-sun-medium .la-sun-medium__fx-ray-4, .la-sun-medium .la-sun-medium__fx-shut, .la-sun-medium .la-sun-medium__fx-eyes, .la-sun-medium .la-sun-medium__fx-smile, .la-sun-medium .la-sun-medium__fx-yawn { opacity: 0; }
-.la-sun-medium .la-sun-medium__fx-yawn { transform-box: view-box; transform-origin: 12px 15px; }
-.la-sun-medium:hover .la-sun-medium__rays, .la-sun-medium.la-on .la-sun-medium__rays { animation: la-sun-medium-rays 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__disc, .la-sun-medium.la-on .la-sun-medium__disc { animation: la-sun-medium-disc 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-ray-0, .la-sun-medium.la-on .la-sun-medium__fx-ray-0 { animation: la-sun-medium-ray-0 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-ray-1, .la-sun-medium.la-on .la-sun-medium__fx-ray-1 { animation: la-sun-medium-ray-1 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-ray-2, .la-sun-medium.la-on .la-sun-medium__fx-ray-2 { animation: la-sun-medium-ray-2 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-ray-3, .la-sun-medium.la-on .la-sun-medium__fx-ray-3 { animation: la-sun-medium-ray-3 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-ray-4, .la-sun-medium.la-on .la-sun-medium__fx-ray-4 { animation: la-sun-medium-ray-4 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-shut, .la-sun-medium.la-on .la-sun-medium__fx-shut { animation: la-sun-medium-shut 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-eyes, .la-sun-medium.la-on .la-sun-medium__fx-eyes { animation: la-sun-medium-eyes 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-smile, .la-sun-medium.la-on .la-sun-medium__fx-smile { animation: la-sun-medium-eyes 1.2s both; }
-.la-sun-medium:hover .la-sun-medium__fx-yawn, .la-sun-medium.la-on .la-sun-medium__fx-yawn { animation: la-sun-medium-yawn 1.2s both; }
-@keyframes la-sun-medium-rays {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 0; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 1; }
-  100% { opacity: 1; }
+.la-sun-medium .la-sun-medium__disc, .la-sun-medium .la-sun-medium__fx-ink, .la-sun-medium .la-sun-medium__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-sun-medium .la-sun-medium__fx-ink, .la-sun-medium .la-sun-medium__hole { transform: scale(0); }
+.la-sun-medium:hover .la-sun-medium__disc, .la-sun-medium.la-on .la-sun-medium__disc { animation: la-sun-medium-swell .96s both; }
+.la-sun-medium:hover .la-sun-medium__fx-ink, .la-sun-medium.la-on .la-sun-medium__fx-ink { animation: la-sun-medium-light .96s both; }
+.la-sun-medium:hover .la-sun-medium__hole, .la-sun-medium.la-on .la-sun-medium__hole { animation: la-sun-medium-clear .96s both; }
+.la-sun-medium:hover .la-sun-medium__n, .la-sun-medium.la-on .la-sun-medium__n { animation: la-sun-medium-n .96s both; }
+.la-sun-medium:hover .la-sun-medium__ne, .la-sun-medium.la-on .la-sun-medium__ne { animation: la-sun-medium-ne .96s both; }
+.la-sun-medium:hover .la-sun-medium__e, .la-sun-medium.la-on .la-sun-medium__e { animation: la-sun-medium-e .96s both; }
+.la-sun-medium:hover .la-sun-medium__se, .la-sun-medium.la-on .la-sun-medium__se { animation: la-sun-medium-se .96s both; }
+.la-sun-medium:hover .la-sun-medium__s, .la-sun-medium.la-on .la-sun-medium__s { animation: la-sun-medium-s .96s both; }
+.la-sun-medium:hover .la-sun-medium__sw, .la-sun-medium.la-on .la-sun-medium__sw { animation: la-sun-medium-sw .96s both; }
+.la-sun-medium:hover .la-sun-medium__w, .la-sun-medium.la-on .la-sun-medium__w { animation: la-sun-medium-w .96s both; }
+.la-sun-medium:hover .la-sun-medium__nw, .la-sun-medium.la-on .la-sun-medium__nw { animation: la-sun-medium-nw .96s both; }
+@keyframes la-sun-medium-swell {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 27.08% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72.92%, 100% { transform: none; }
 }
-@keyframes la-sun-medium-disc {
-  0% { r: 4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.8% { r: 6.4px; animation-timing-function: steps(1, end); }
-  80% { r: 6.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.2% { r: 4px; }
-  100% { r: 4px; }
+@keyframes la-sun-medium-light {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.58% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: scale(0); }
 }
-@keyframes la-sun-medium-ray-0 {
-  0% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.8% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: steps(1, end); }
-  46.7% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.3% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  78.3% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.2% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
-  100% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
+@keyframes la-sun-medium-clear {
+  0% { transform: scale(0); animation-timing-function: linear; }
+  70.83% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  99.9% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-sun-medium-ray-1 {
-  0% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.8% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.7% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  78.3% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.2% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
-  100% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
+@keyframes la-sun-medium-n {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(0, 5.5px); animation-timing-function: linear; }
+  31.25% { transform: translate(0, 5.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.96%, 100% { transform: none; }
 }
-@keyframes la-sun-medium-ray-2 {
-  0% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.8% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: steps(1, end); }
-  53.3% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  78.3% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.2% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
-  100% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
+@keyframes la-sun-medium-ne {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(-3.89px, 3.89px); animation-timing-function: linear; }
+  53.13% { transform: translate(-3.89px, 3.89px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70.83%, 100% { transform: none; }
 }
-@keyframes la-sun-medium-ray-3 {
-  0% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.8% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: steps(1, end); }
-  56.7% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63.3% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  78.3% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.2% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
-  100% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
+@keyframes la-sun-medium-e {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(-5.5px, 0); animation-timing-function: linear; }
+  31.25% { transform: translate(-5.5px, 0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.96%, 100% { transform: none; }
 }
-@keyframes la-sun-medium-ray-4 {
-  0% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.8% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: steps(1, end); }
-  60% { opacity: 1; stroke-dasharray: 0.3 60; stroke-dashoffset: -0.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.7% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  78.3% { opacity: 1; stroke-dasharray: 1.6 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.2% { opacity: 1; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
-  100% { opacity: 0; stroke-dasharray: 1.05 60; stroke-dashoffset: -2; }
+@keyframes la-sun-medium-se {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(-3.89px, -3.89px); animation-timing-function: linear; }
+  53.13% { transform: translate(-3.89px, -3.89px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70.83%, 100% { transform: none; }
 }
-@keyframes la-sun-medium-shut {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  12.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  46.7% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-sun-medium-s {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(0, -5.5px); animation-timing-function: linear; }
+  31.25% { transform: translate(0, -5.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.96%, 100% { transform: none; }
 }
-@keyframes la-sun-medium-eyes {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  46.7% { opacity: 1; animation-timing-function: steps(1, end); }
-  82.5% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-sun-medium-sw {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(3.89px, -3.89px); animation-timing-function: linear; }
+  53.13% { transform: translate(3.89px, -3.89px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70.83%, 100% { transform: none; }
 }
-@keyframes la-sun-medium-yawn {
-  0% { opacity: 0; transform: scale(0.45); animation-timing-function: steps(1, end); }
-  12.5% { opacity: 1; transform: scale(0.45); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  26.7% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  40.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  46.5% { opacity: 1; transform: scale(0.5); animation-timing-function: steps(1, end); }
-  46.7% { opacity: 0; transform: scale(0.5); }
-  100% { opacity: 0; transform: scale(0.5); }
+@keyframes la-sun-medium-w {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(5.5px, 0); animation-timing-function: linear; }
+  31.25% { transform: translate(5.5px, 0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.96%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-sun-medium .la-sun-medium__rays, .la-sun-medium .la-sun-medium__disc, .la-sun-medium .la-sun-medium__fx-ray-0, .la-sun-medium .la-sun-medium__fx-ray-1, .la-sun-medium .la-sun-medium__fx-ray-2, .la-sun-medium .la-sun-medium__fx-ray-3, .la-sun-medium .la-sun-medium__fx-ray-4, .la-sun-medium .la-sun-medium__fx-shut, .la-sun-medium .la-sun-medium__fx-eyes, .la-sun-medium .la-sun-medium__fx-smile, .la-sun-medium .la-sun-medium__fx-yawn { animation: none !important; } }
+@keyframes la-sun-medium-nw {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.71% { transform: translate(3.89px, 3.89px); animation-timing-function: linear; }
+  53.13% { transform: translate(3.89px, 3.89px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  70.83%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-sun-medium .la-sun-medium__disc, .la-sun-medium .la-sun-medium__fx-ink, .la-sun-medium .la-sun-medium__hole, .la-sun-medium .la-sun-medium__n, .la-sun-medium .la-sun-medium__ne, .la-sun-medium .la-sun-medium__e, .la-sun-medium .la-sun-medium__se, .la-sun-medium .la-sun-medium__s, .la-sun-medium .la-sun-medium__sw, .la-sun-medium .la-sun-medium__w, .la-sun-medium .la-sun-medium__nw { animation: none !important; } }
 `
 
 export function SunMediumIcon({ size = 24, animate, className, ...props }: SunMediumIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -130,29 +106,26 @@ export function SunMediumIcon({ size = 24, animate, className, ...props }: SunMe
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-sun-medium__disc" cx="12" cy="12" r="4" />
-      <path className="la-sun-medium__fx-shut" strokeWidth={1.7} d="M8.3 10.6q1.2 1.2 2.4 0M13.3 10.6q1.2 1.2 2.4 0" />
-      <ellipse className="la-sun-medium__fx-yawn" cx="12" cy="14.7" rx="1.7" ry="2" fill="currentColor" stroke="none" />
-      <path className="la-sun-medium__fx-eyes" strokeWidth={2.2} d="M9.7 10.3v.6M14.3 10.3v.6" />
-      <path className="la-sun-medium__fx-smile" strokeWidth={1.7} d="M9 14a3.6 3.6 0 0 0 6 0" />
-      <g className="la-sun-medium__rays">
-        <path d="M12 3v1" />
-        <path d="M12 20v1" />
-        <path d="M3 12h1" />
-        <path d="M20 12h1" />
-        <path d="m18.364 5.636-.707.707" />
-        <path d="m6.343 17.657-.707.707" />
-        <path d="m5.636 5.636.707.707" />
-        <path d="m17.657 17.657.707.707" />
+      <defs>
+        <mask id={`la-sun-medium-ink-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-sun-medium__hole" cx="12" cy="12" r="4" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <path className="la-sun-medium__n" d="M12 3v1" />
+      <path className="la-sun-medium__ne" d="m18.364 5.636-.707.707" />
+      <path className="la-sun-medium__e" d="M20 12h1" />
+      <path className="la-sun-medium__se" d="m17.657 17.657.707.707" />
+      <path className="la-sun-medium__s" d="M12 20v1" />
+      <path className="la-sun-medium__sw" d="m6.343 17.657-.707.707" />
+      <path className="la-sun-medium__w" d="M3 12h1" />
+      <path className="la-sun-medium__nw" d="m5.636 5.636.707.707" />
+      <g className="la-sun-medium__disc">
+        <circle cx="12" cy="12" r="4" />
+        <g mask={`url(#la-sun-medium-ink-${uid})`}>
+          <circle className="la-sun-medium__fx-ink" cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+        </g>
       </g>
-      <path className="la-sun-medium__fx-ray-0" pathLength={5} d="M12 1v5" />
-      <g transform="rotate(45 12 12)"><path className="la-sun-medium__fx-ray-1" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(90 12 12)"><path className="la-sun-medium__fx-ray-2" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(135 12 12)"><path className="la-sun-medium__fx-ray-3" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(180 12 12)"><path className="la-sun-medium__fx-ray-4" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(225 12 12)"><path className="la-sun-medium__fx-ray-3" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(270 12 12)"><path className="la-sun-medium__fx-ray-2" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(315 12 12)"><path className="la-sun-medium__fx-ray-1" pathLength={5} d="M12 1v5" /></g>
     </svg>
   )
 }

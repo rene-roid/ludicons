@@ -6,86 +6,57 @@ export interface ChartColumnBigIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Linked pistons: a heavy ball drops onto the first column and presses it right down, which pushes the other one
-// up; it is thrown over to the tall one, presses that down so the first comes up, and is thrown down off the end
-// while both even out again.
+// New figures come in: both columns drop to the axis, loading up with ink on the way, and shoot up again solid,
+// the short one first and the tall one past it; then the ink runs out of them through the top.
 const css = `
-.la-chart-column-big .la-chart-column-big__fx-cols, .la-chart-column-big .la-chart-column-big__fx-ball { opacity: 0; }
-.la-chart-column-big .la-chart-column-big__fx-ball-dot { transform-box: fill-box; transform-origin: center; }
-.la-chart-column-big:hover .la-chart-column-big__real, .la-chart-column-big.la-on .la-chart-column-big__real { animation: la-chart-column-big-real 1.24s both; }
-.la-chart-column-big:hover .la-chart-column-big__fx-cols, .la-chart-column-big.la-on .la-chart-column-big__fx-cols { animation: la-chart-column-big-cols 1.24s both; }
-.la-chart-column-big:hover .la-chart-column-big__top-a, .la-chart-column-big.la-on .la-chart-column-big__top-a { animation: la-chart-column-big-top-a 1.24s both; }
-.la-chart-column-big:hover .la-chart-column-big__top-b, .la-chart-column-big.la-on .la-chart-column-big__top-b { animation: la-chart-column-big-top-b 1.24s both; }
-.la-chart-column-big:hover .la-chart-column-big__fx-ball, .la-chart-column-big.la-on .la-chart-column-big__fx-ball { animation: la-chart-column-big-ball 1.24s both; }
-.la-chart-column-big:hover .la-chart-column-big__fx-ball-x, .la-chart-column-big.la-on .la-chart-column-big__fx-ball-x { animation: la-chart-column-big-ball-x 1.24s both; }
-.la-chart-column-big:hover .la-chart-column-big__fx-ball-y, .la-chart-column-big.la-on .la-chart-column-big__fx-ball-y { animation: la-chart-column-big-ball-y 1.24s both; }
-.la-chart-column-big:hover .la-chart-column-big__fx-ball-dot, .la-chart-column-big.la-on .la-chart-column-big__fx-ball-dot { animation: la-chart-column-big-ball-dot 1.24s both; }
+.la-chart-column-big .la-chart-column-big__fx-bars, .la-chart-column-big .la-chart-column-big__fx-ink-a, .la-chart-column-big .la-chart-column-big__fx-ink-b { opacity: 0; }
+.la-chart-column-big:hover .la-chart-column-big__real, .la-chart-column-big.la-on .la-chart-column-big__real { animation: la-chart-column-big-real 1s both; }
+.la-chart-column-big:hover .la-chart-column-big__fx-bars, .la-chart-column-big.la-on .la-chart-column-big__fx-bars { animation: la-chart-column-big-bars 1s both; }
+.la-chart-column-big:hover .la-chart-column-big__top-a, .la-chart-column-big.la-on .la-chart-column-big__top-a { animation: la-chart-column-big-top-a 1s both; }
+.la-chart-column-big:hover .la-chart-column-big__fx-ink-a, .la-chart-column-big.la-on .la-chart-column-big__fx-ink-a { animation: la-chart-column-big-ink-a 1s both; }
+.la-chart-column-big:hover .la-chart-column-big__top-b, .la-chart-column-big.la-on .la-chart-column-big__top-b { animation: la-chart-column-big-top-b 1s both; }
+.la-chart-column-big:hover .la-chart-column-big__fx-ink-b, .la-chart-column-big.la-on .la-chart-column-big__fx-ink-b { animation: la-chart-column-big-ink-b 1s both; }
 @keyframes la-chart-column-big-real {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.61% { opacity: 0; animation-timing-function: steps(1, end); }
-  85.48%, 100% { opacity: 1; }
+  2.5% { opacity: 0; animation-timing-function: steps(1, end); }
+  97%, 100% { opacity: 1; }
 }
-@keyframes la-chart-column-big-cols {
+@keyframes la-chart-column-big-bars {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  1.61% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.48%, 100% { opacity: 0; }
+  2.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  97%, 100% { opacity: 0; }
 }
 @keyframes la-chart-column-big-top-a {
-  0%, 4.84% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, 1); }
-  13.71% { transform: translateY(1.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.77%, 26.61% { transform: translateY(4.2px); animation-timing-function: cubic-bezier(.5, 0, .8, .8); }
-  32.26% { transform: translateY(0.6px); animation-timing-function: cubic-bezier(.2, .6, .5, 1); }
-  45.16% { transform: translateY(-0.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.23%, 58.06% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  77.42%, 100% { transform: none; }
+  0%, 3% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  23%, 27% { transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48%, 100% { transform: none; }
+}
+@keyframes la-chart-column-big-ink-a {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  3% { opacity: 1; transform: translateY(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24%, 68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84% { opacity: 1; transform: translateY(-9px); animation-timing-function: steps(1, end); }
+  84.5%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-chart-column-big-top-b {
-  0%, 4.84% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, 1); }
-  13.71% { transform: translateY(-0.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.77%, 26.61% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  45.16% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.23%, 58.06% { transform: translateY(5.4px); animation-timing-function: cubic-bezier(.5, 0, .8, .8); }
-  63.71%, 70.97% { transform: translateY(1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.87%, 100% { transform: none; }
+  0%, 3% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  23%, 39% { transform: translateY(10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63%, 100% { transform: none; }
 }
-@keyframes la-chart-column-big-ball {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  2.42% { opacity: 1; animation-timing-function: steps(1, end); }
-  95.16%, 100% { opacity: 0; }
+@keyframes la-chart-column-big-ink-b {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  3% { opacity: 1; transform: translateY(12px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93% { opacity: 1; transform: translateY(-12px); animation-timing-function: steps(1, end); }
+  93.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-chart-column-big-ball-x {
-  0%, 32.26% { transform: translateX(9px); animation-timing-function: linear; }
-  45.16%, 63.71% { transform: translateX(17px); animation-timing-function: cubic-bezier(.3, .4, .6, 1); }
-  71.77% { transform: translateX(21.9px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
-}
-@keyframes la-chart-column-big-ball-y {
-  0%, 4.03% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  13.71% { transform: translateY(6.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.77%, 26.61% { transform: translateY(9.3px); animation-timing-function: cubic-bezier(.5, 0, .8, .8); }
-  32.26% { transform: translateY(5.7px); animation-timing-function: cubic-bezier(.2, .5, .45, 1); }
-  38.71% { transform: translateY(2.1px); animation-timing-function: cubic-bezier(.55, 0, .8, .5); }
-  45.16% { transform: translateY(3.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.23%, 58.06% { transform: translateY(7.5px); animation-timing-function: cubic-bezier(.5, 0, .8, .8); }
-  63.71% { transform: translateY(3.7px); animation-timing-function: cubic-bezier(.2, .5, .45, 1); }
-  68.15% { transform: translateY(2.1px); animation-timing-function: cubic-bezier(.55, 0, .8, .5); }
-  83.87% { transform: translateY(18.1px); animation-timing-function: cubic-bezier(.2, .5, .45, 1); }
-  87.9% { transform: translateY(16.9px); animation-timing-function: cubic-bezier(.55, 0, .8, .5); }
-  91.94% { transform: translateY(18.1px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
-}
-@keyframes la-chart-column-big-ball-dot {
-  0%, 2.42% { transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  8.06%, 89.52% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95.16% { transform: scale(.2); animation-timing-function: steps(1, end); }
-  95.32%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-chart-column-big .la-chart-column-big__real, .la-chart-column-big .la-chart-column-big__fx-cols, .la-chart-column-big .la-chart-column-big__top-a, .la-chart-column-big .la-chart-column-big__top-b, .la-chart-column-big .la-chart-column-big__fx-ball, .la-chart-column-big .la-chart-column-big__fx-ball-x, .la-chart-column-big .la-chart-column-big__fx-ball-y, .la-chart-column-big .la-chart-column-big__fx-ball-dot { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-chart-column-big .la-chart-column-big__real, .la-chart-column-big .la-chart-column-big__fx-bars, .la-chart-column-big .la-chart-column-big__top-a, .la-chart-column-big .la-chart-column-big__fx-ink-a, .la-chart-column-big .la-chart-column-big__top-b, .la-chart-column-big .la-chart-column-big__fx-ink-b { animation: none !important; } }
 `
 
 export function ChartColumnBigIcon({ size = 24, animate, className, ...props }: ChartColumnBigIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const floorId = `la-chart-column-big-floor-${uid}`
+  const laneId = `la-chart-column-big-lane-${uid}`
+  const wellId = `la-chart-column-big-well-${uid}`
 
   return (
     <svg
@@ -103,8 +74,11 @@ export function ChartColumnBigIcon({ size = 24, animate, className, ...props }: 
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={floorId}>
-          <path d="M4 0h18v16.5H4z" />
+        <clipPath id={laneId}>
+          <path d="M0 0h24v16H0z" />
+        </clipPath>
+        <clipPath id={wellId}>
+          <path d="M7 8h4v32H7zM15 5h4v35h-4z" />
         </clipPath>
       </defs>
       <path d="M3 3v16a2 2 0 0 0 2 2h16" />
@@ -112,18 +86,21 @@ export function ChartColumnBigIcon({ size = 24, animate, className, ...props }: 
         <rect x="15" y="5" width="4" height="12" rx="1" />
         <rect x="7" y="8" width="4" height="9" rx="1" />
       </g>
-      <g className="la-chart-column-big__fx-cols">
-        <g clipPath={`url(#${floorId})`}>
-          <path className="la-chart-column-big__fx-cols-in la-chart-column-big__top-a" d="M7 24V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V24" />
-          <path className="la-chart-column-big__fx-cols-in la-chart-column-big__top-b" d="M15 24V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V24" />
-        </g>
-        <path className="la-chart-column-big__fx-cols-in" d="M7 16a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1" />
-        <path className="la-chart-column-big__fx-cols-in" d="M15 16a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1" />
-      </g>
-      <g className="la-chart-column-big__fx-ball">
-        <g className="la-chart-column-big__fx-ball-x">
-          <g className="la-chart-column-big__fx-ball-y">
-            <circle className="la-chart-column-big__fx-ball-dot" cx="0" cy="0" r="1.9" fill="currentColor" stroke="none" />
+      <g className="la-chart-column-big__fx-bars">
+        <path className="la-chart-column-big__fx-bars-in" d="M7 16a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1" />
+        <path className="la-chart-column-big__fx-bars-in" d="M15 16a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1" />
+        <g clipPath={`url(#${laneId})`}>
+          <g className="la-chart-column-big__top-a">
+            <path className="la-chart-column-big__fx-bars-in" d="M7 40V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v40" />
+            <g clipPath={`url(#${wellId})`}>
+              <path className="la-chart-column-big__fx-ink-a" fill="currentColor" stroke="none" d="M7 8h4v9H7z" />
+            </g>
+          </g>
+          <g className="la-chart-column-big__top-b">
+            <path className="la-chart-column-big__fx-bars-in" d="M15 40V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v40" />
+            <g clipPath={`url(#${wellId})`}>
+              <path className="la-chart-column-big__fx-ink-b" fill="currentColor" stroke="none" d="M15 5h4v12h-4z" />
+            </g>
           </g>
         </g>
       </g>

@@ -6,66 +6,50 @@ export interface NotebookIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Snap: the elastic band that keeps the notebook shut is pulled far out to the left like a bowstring and let go; it
-// slaps back on the cover, which jumps solid with the blow while the band hums to a stop.
+// Snap: the elastic band that keeps the notebook shut is pulled out to the left like a bowstring and let go; it slaps back onto
+// the cover, thick for a moment, and the notebook jumps with the blow. The bent band is an arc of a circle that gets smaller the
+// further it is pulled.
 const css = `
-.la-notebook { overflow: visible; }
-.la-notebook__fx-ink, .la-notebook__fx-slap { opacity: 0; }
-.la-notebook:hover .la-notebook__dip, .la-notebook.la-on .la-notebook__dip { animation: la-notebook-dip 1.15s both; }
-.la-notebook:hover .la-notebook__band, .la-notebook.la-on .la-notebook__band { animation: la-notebook-band 1.15s both; }
-.la-notebook:hover .la-notebook__real, .la-notebook.la-on .la-notebook__real { animation: la-notebook-real 1.15s both; }
-.la-notebook:hover .la-notebook__fx-ink, .la-notebook.la-on .la-notebook__fx-ink { animation: la-notebook-ink 1.15s both; }
-.la-notebook:hover .la-notebook__dry, .la-notebook.la-on .la-notebook__dry { animation: la-notebook-dry 1.15s both; }
-.la-notebook:hover .la-notebook__fx-slap, .la-notebook.la-on .la-notebook__fx-slap { animation: la-notebook-slap 1.15s both; }
-@keyframes la-notebook-dip {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  44% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  54% { transform: none; }
-  100% { transform: none; }
-}
+.la-notebook .la-notebook__fx-bow { opacity: 0; }
+.la-notebook:hover .la-notebook__band, .la-notebook.la-on .la-notebook__band { animation: la-notebook-band 0.9s both; }
+.la-notebook:hover .la-notebook__fx-bow, .la-notebook.la-on .la-notebook__fx-bow { animation: la-notebook-bow 0.9s both; }
+.la-notebook:hover .la-notebook__fx-bow-arc, .la-notebook.la-on .la-notebook__fx-bow-arc { animation: la-notebook-bow-arc 0.9s both; }
+.la-notebook:hover .la-notebook__book, .la-notebook.la-on .la-notebook__book { animation: la-notebook-book 0.9s both; }
 @keyframes la-notebook-band {
-  0% { d: path("M16 2Q16 12 16 22"); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  30% { d: path("M16 2Q0 12 16 22"); }
-  40% { d: path("M16 2Q-1 12 16 22"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { d: path("M16 2Q20.5 12 16 22"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { d: path("M16 2Q12.5 12 16 22"); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  56% { d: path("M16 2Q18.6 12 16 22"); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  62% { d: path("M16 2Q14.6 12 16 22"); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  68% { d: path("M16 2Q16.8 12 16 22"); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  75% { d: path("M16 2Q16 12 16 22"); }
-  100% { d: path("M16 2Q16 12 16 22"); }
+  0% { opacity: 1; stroke-width: 2; animation-timing-function: steps(1, end); }
+  3.333% { opacity: 0; stroke-width: 2; animation-timing-function: steps(1, end); }
+  47.778% { opacity: 1; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.444%, 100% { opacity: 1; stroke-width: 2; }
 }
-@keyframes la-notebook-real {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  44% { opacity: 0; animation-timing-function: steps(1, end); }
-  82% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+@keyframes la-notebook-bow {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  3.333% { opacity: 1; animation-timing-function: steps(1, end); }
+  47.778%, 100% { opacity: 0; }
 }
-@keyframes la-notebook-ink {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  44% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  94% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-notebook-bow-arc {
+  0%, 3.333% { r: 100.3px; cx: 115.8px; animation-timing-function: linear; }
+  8.889% { r: 28.7px; cx: 42.9px; animation-timing-function: linear; }
+  14.444% { r: 15.7px; cx: 28.1px; animation-timing-function: linear; }
+  20% { r: 12.5px; cx: 23.5px; animation-timing-function: linear; }
+  27.778% { r: 11.2px; cx: 21px; animation-timing-function: linear; }
+  36.667% { r: 10.9px; cx: 20.3px; animation-timing-function: linear; }
+  40% { r: 13.4px; cx: 24.9px; animation-timing-function: linear; }
+  42.778% { r: 26px; cx: 40px; animation-timing-function: linear; }
+  45% { r: 83.6px; cx: 99px; animation-timing-function: linear; }
+  47.778%, 100% { r: 100.3px; cx: 115.8px; }
 }
-@keyframes la-notebook-dry {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94% { transform: translateY(24px); animation-timing-function: steps(1, end); }
-  95%, 100% { transform: none; }
+@keyframes la-notebook-book {
+  0%, 47.222% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  53.333% { transform: translateX(1.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82.222%, 100% { transform: none; }
 }
-@keyframes la-notebook-slap {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .7; animation-timing-function: steps(1, end); }
-  44% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .7; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.96; animation-timing-function: steps(1, end); }
-  64.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.96; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.96; }
-}
-@media (prefers-reduced-motion: reduce) { .la-notebook .la-notebook__dip, .la-notebook .la-notebook__band, .la-notebook .la-notebook__real, .la-notebook .la-notebook__fx-ink, .la-notebook .la-notebook__dry, .la-notebook .la-notebook__fx-slap { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-notebook .la-notebook__band, .la-notebook .la-notebook__fx-bow, .la-notebook .la-notebook__fx-bow-arc, .la-notebook .la-notebook__book { animation: none !important; } }
 `
 
 export function NotebookIcon({ size = 24, animate, className, ...props }: NotebookIconProps) {
-  const id = `la-notebook-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const coverId = `la-notebook-cover-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -82,30 +66,21 @@ export function NotebookIcon({ size = 24, animate, className, ...props }: Notebo
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-cut`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
-          <rect x="-12" y="-24" width="48" height="60" fill="#fff" stroke="none" />
-          <path className="la-notebook__band" d="M16 2v20" stroke="#000" strokeWidth={2.4} />
-          <path d="M2 6h4M2 10h4M2 14h4M2 18h4" stroke="#000" strokeWidth={5} />
-          <path d="M2 6h4M2 10h4M2 14h4M2 18h4" stroke="#fff" />
-        </mask>
-        <clipPath id={`${id}-level`}><rect className="la-notebook__dry" x="0" y="0" width="24" height="24" /></clipPath>
+        <clipPath id={coverId}>
+          <rect width="12" height="20" x="6" y="2" />
+        </clipPath>
       </defs>
-      <g className="la-notebook__dip">
+      <g className="la-notebook__book">
         <path d="M2 6h4" />
         <path d="M2 10h4" />
         <path d="M2 14h4" />
         <path d="M2 18h4" />
         <rect width="16" height="20" x="4" y="2" rx="2" />
-        <g className="la-notebook__real"><path className="la-notebook__band" d="M16 2v20" /></g>
-        <g mask={`url(#${id}-cut)`}>
-          <g clipPath={`url(#${id}-level)`}>
-            <rect className="la-notebook__fx-ink" width="16" height="20" x="4" y="2" rx="2" fill="currentColor" stroke="none" />
-          </g>
-        </g>
+        <path className="la-notebook__band" d="M16 2v20" />
       </g>
-      <path className="la-notebook__fx-slap" pathLength={1} d="M22.8 12h3" />
-      <path className="la-notebook__fx-slap" pathLength={1} d="m22.8 7 2.6-1.5" />
-      <path className="la-notebook__fx-slap" pathLength={1} d="m22.8 17 2.6 1.5" />
+      <g className="la-notebook__fx-bow" clipPath={`url(#${coverId})`}>
+        <circle className="la-notebook__fx-bow-arc" cx="116" cy="12" r="100" />
+      </g>
     </svg>
   )
 }

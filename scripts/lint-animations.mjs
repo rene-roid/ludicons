@@ -71,6 +71,9 @@ for (const path of files) {
     for (const n of names) if (!keyframes.has(n)) errs.push(`animation uses undefined keyframes ${n}`)
   }
 
+  // Safari parses the CSS `d` property and ignores it, so a path morph never happens there
+  for (const [k, body] of keyframes) if (/[{;]\s*d\s*:/.test(body)) errs.push(`keyframes ${k} animate "d", which Safari ignores: use transforms, dash offsets, clips or masks`)
+
   const used = new Set([...css.matchAll(new RegExp(`${P}-[\\w-]+`, 'g'))].map((m) => m[0]).filter((k) => !css.includes(`@keyframes ${k} {`) || css.split(k).length > 2))
   for (const k of keyframes.keys()) if (!used.has(k)) warns.push(`keyframes ${k} are never used`)
 

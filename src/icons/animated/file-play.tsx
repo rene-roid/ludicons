@@ -6,91 +6,29 @@ export interface FilePlayIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Press play: the triangle is pressed in, solid, and the film starts: a little man on the page does his jumping jacks, up, up, up,
-// with his arms and legs flung wide; then the film is over and there is the play button again.
-// The fold makes way for the film.
+// Playing: the play button is pressed and turns solid, and a progress bar runs across the foot of the page to its end; then the bar
+// runs out and the button opens up again.
 const css = `
-.la-file-play__play { transform-box: view-box; transform-origin: 11.4px 14px; }
-.la-file-play__fx-film-arm-l, .la-file-play__fx-film-arm-r { transform-box: view-box; transform-origin: 10.9px 13.6px; }
-.la-file-play__fx-film-leg-l, .la-file-play__fx-film-leg-r { transform-box: view-box; transform-origin: 10.9px 16.2px; }
-.la-file-play__fx-film { opacity: 0; }
-.la-file-play:hover .la-file-play__fold, .la-file-play.la-on .la-file-play__fold { animation: la-file-play-cut 1.2s both; }
-.la-file-play:hover .la-file-play__play, .la-file-play.la-on .la-file-play__play { animation: la-file-play-press 1.2s both, la-file-play-cut 1.2s both; }
-.la-file-play:hover .la-file-play__face, .la-file-play.la-on .la-file-play__face { animation: la-file-play-ink 1.2s both; }
-.la-file-play:hover .la-file-play__fx-film, .la-file-play.la-on .la-file-play__fx-film { animation: la-file-play-film 1.2s both; }
-.la-file-play:hover .la-file-play__fx-film-jump, .la-file-play.la-on .la-file-play__fx-film-jump { animation: la-file-play-jump 1.2s both; }
-.la-file-play:hover .la-file-play__fx-film-arm-l, .la-file-play.la-on .la-file-play__fx-film-arm-l { animation: la-file-play-arm-l 1.2s both; }
-.la-file-play:hover .la-file-play__fx-film-arm-r, .la-file-play.la-on .la-file-play__fx-film-arm-r { animation: la-file-play-arm-r 1.2s both; }
-.la-file-play:hover .la-file-play__fx-film-leg-l, .la-file-play.la-on .la-file-play__fx-film-leg-l { animation: la-file-play-leg-l 1.2s both; }
-.la-file-play:hover .la-file-play__fx-film-leg-r, .la-file-play.la-on .la-file-play__fx-film-leg-r { animation: la-file-play-leg-r 1.2s both; }
-@keyframes la-file-play-press {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8% { transform: scale(.82); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15%, 86% { transform: scale(1.12); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  98%, 100% { transform: none; }
+.la-file-play__play { transform-box: view-box; transform-origin: 11.500px 14px; }
+.la-file-play__fx-bar { opacity: 0; }
+.la-file-play:hover .la-file-play__play, .la-file-play.la-on .la-file-play__play { animation: la-file-play-play 1s both; }
+.la-file-play:hover .la-file-play__fx-bar, .la-file-play.la-on .la-file-play__fx-bar { animation: la-file-play-bar 1s both; }
+@keyframes la-file-play-play {
+  0% { transform: none; fill: transparent; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  11% { transform: scale(.72); fill: transparent; animation-timing-function: steps(1, end); }
+  11.1% { transform: scale(.72); fill: currentColor; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26%, 76% { transform: translateY(-2.5px); fill: currentColor; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92% { transform: none; fill: currentColor; animation-timing-function: steps(1, end); }
+  92.1%, 100% { transform: none; fill: transparent; }
 }
-@keyframes la-file-play-cut {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  15% { opacity: 0; animation-timing-function: steps(1, end); }
-  86% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+@keyframes la-file-play-bar {
+  0%, 23% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  23.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.4, .2, .6, .9); }
+  64%, 72% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  86% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  86.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; }
 }
-@keyframes la-file-play-ink {
-  0%, 7% { fill: transparent; animation-timing-function: steps(1, end); }
-  7.1%, 90% { fill: currentColor; animation-timing-function: linear; }
-  97%, 100% { fill: transparent; }
-}
-@keyframes la-file-play-film {
-  0%, 14.9% { opacity: 0; }
-  15%, 86% { opacity: 1; }
-  86.1%, 100% { opacity: 0; }
-}
-@keyframes la-file-play-jump {
-  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28%, 30% { transform: translateY(-.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40%, 41% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51%, 53% { transform: translateY(-.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63%, 64% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 77% { transform: translateY(-.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  86%, 100% { transform: none; }
-}
-@keyframes la-file-play-arm-l {
-  0%, 18% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28%, 30% { transform: rotate(122deg); animation-timing-function: ease-in-out; }
-  40%, 41% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51%, 53% { transform: rotate(122deg); animation-timing-function: ease-in-out; }
-  63%, 64% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 77% { transform: rotate(122deg); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: rotate(30deg); }
-}
-@keyframes la-file-play-arm-r {
-  0%, 18% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28%, 30% { transform: rotate(-122deg); animation-timing-function: ease-in-out; }
-  40%, 41% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51%, 53% { transform: rotate(-122deg); animation-timing-function: ease-in-out; }
-  63%, 64% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 77% { transform: rotate(-122deg); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: rotate(-30deg); }
-}
-@keyframes la-file-play-leg-l {
-  0%, 18% { transform: rotate(15deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28%, 30% { transform: rotate(40deg); animation-timing-function: ease-in-out; }
-  40%, 41% { transform: rotate(15deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51%, 53% { transform: rotate(40deg); animation-timing-function: ease-in-out; }
-  63%, 64% { transform: rotate(15deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 77% { transform: rotate(40deg); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: rotate(15deg); }
-}
-@keyframes la-file-play-leg-r {
-  0%, 18% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28%, 30% { transform: rotate(-40deg); animation-timing-function: ease-in-out; }
-  40%, 41% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51%, 53% { transform: rotate(-40deg); animation-timing-function: ease-in-out; }
-  63%, 64% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 77% { transform: rotate(-40deg); animation-timing-function: ease-in-out; }
-  86%, 100% { transform: rotate(-15deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-file-play .la-file-play__fold, .la-file-play .la-file-play__play, .la-file-play .la-file-play__face, .la-file-play .la-file-play__fx-film, .la-file-play .la-file-play__fx-film-jump, .la-file-play .la-file-play__fx-film-arm-l, .la-file-play .la-file-play__fx-film-arm-r, .la-file-play .la-file-play__fx-film-leg-l, .la-file-play .la-file-play__fx-film-leg-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-play .la-file-play__play, .la-file-play .la-file-play__fx-bar { animation: none !important; } }
 `
 
 export function FilePlayIcon({ size = 24, animate, className, ...props }: FilePlayIconProps) {
@@ -110,20 +48,9 @@ export function FilePlayIcon({ size = 24, animate, className, ...props }: FilePl
     >
       <style>{css}</style>
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-      <path className="la-file-play__fold" d="M14 2v5a1 1 0 0 0 1 1h5" />
-      <g className="la-file-play__play">
-        <path className="la-file-play__face" d="M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z" />
-      </g>
-      <g className="la-file-play__fx-film" transform="translate(-2.17 -5.76) scale(1.3)" strokeWidth={1.55}>
-        <g className="la-file-play__fx-film-jump">
-          <circle className="la-file-play__fx-film-head" cx="10.9" cy="10.4" r="1.9" fill="currentColor" stroke="none" />
-          <path className="la-file-play__fx-film-body" d="M10.9 13.4v2.8" />
-          <path className="la-file-play__fx-film-arm-l" d="M10.9 13.6v4" />
-          <path className="la-file-play__fx-film-arm-r" d="M10.9 13.6v4" />
-          <path className="la-file-play__fx-film-leg-l" d="M10.9 16.2v3.8" />
-          <path className="la-file-play__fx-film-leg-r" d="M10.9 16.2v3.8" />
-        </g>
-      </g>
+      <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+      <path className="la-file-play__play" d="M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z" />
+      <path className="la-file-play__fx-bar" pathLength={1} d="M8 18h8" />
     </svg>
   )
 }

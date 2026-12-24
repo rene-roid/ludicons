@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ToggleRightIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,63 +6,39 @@ export interface ToggleRightIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Day mode: the knob is flicked over to the left, clicks solid and bursts into a shining sun, and a cloud drifts in
-// beside it. Then the sun folds up and the knob slides home (pair of toggle-left).
+// Switched off and on again: the knob slides across to the left, then flicks back to the right and the track
+// fills solid behind it, the knob white on it; it holds, then the ink runs on out of the track.
 const css = `
-.la-toggle-right .la-toggle-right__fx-sun { opacity: 0; }
-.la-toggle-right .la-toggle-right__fx-sun-core, .la-toggle-right .la-toggle-right__fx-sun-rays { transform-box: view-box; transform-origin: 9px 12px; }
-.la-toggle-right .la-toggle-right__fx-cloud { opacity: 0; }
-.la-toggle-right .la-toggle-right__fx-cloud { transform-box: view-box; transform-origin: 17px 14px; }
-.la-toggle-right:hover .la-toggle-right__knob, .la-toggle-right.la-on .la-toggle-right__knob { animation: la-toggle-right-flick 1.15s both; }
-.la-toggle-right:hover .la-toggle-right__rim, .la-toggle-right.la-on .la-toggle-right__rim { animation: la-toggle-right-rim-hide 1.15s both; }
-.la-toggle-right:hover .la-toggle-right__fx-sun, .la-toggle-right.la-on .la-toggle-right__fx-sun { animation: la-toggle-right-sun-show 1.15s both; }
-.la-toggle-right:hover .la-toggle-right__fx-sun-core, .la-toggle-right.la-on .la-toggle-right__fx-sun-core { animation: la-toggle-right-core 1.15s both; }
-.la-toggle-right:hover .la-toggle-right__fx-sun-rays, .la-toggle-right.la-on .la-toggle-right__fx-sun-rays { animation: la-toggle-right-rays 1.15s both; }
-.la-toggle-right:hover .la-toggle-right__fx-cloud, .la-toggle-right.la-on .la-toggle-right__fx-cloud { animation: la-toggle-right-cloud 1.15s both; }
-@keyframes la-toggle-right-flick {
-  0% { transform: none; animation-timing-function: linear; }
-  2.61% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  24.35% { transform: translate(-6px, 0px); animation-timing-function: linear; }
-  72.17% { transform: translate(-6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.78%, 100% { transform: none; }
+.la-toggle-right .la-toggle-right__fx-ink { opacity: 0; }
+.la-toggle-right:hover .la-toggle-right__knob, .la-toggle-right.la-on .la-toggle-right__knob { animation: la-toggle-right-knob 0.98s both; }
+.la-toggle-right:hover .la-toggle-right__level, .la-toggle-right.la-on .la-toggle-right__level { animation: la-toggle-right-level 0.98s both; }
+.la-toggle-right:hover .la-toggle-right__fx-ink, .la-toggle-right.la-on .la-toggle-right__fx-ink { animation: la-toggle-right-show 0.98s both; }
+@keyframes la-toggle-right-knob {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.49%, 32.65% { transform: translateX(-6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.1%, 100% { transform: none; }
 }
-@keyframes la-toggle-right-rim-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  24.35% { opacity: 0; animation-timing-function: steps(1, end); }
-  72.17%, 100% { opacity: 1; }
+@keyframes la-toggle-right-level {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  32.65% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.1%, 75.51% { transform: translateX(25px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92% { transform: translateX(51px); animation-timing-function: steps(1, end); }
+  96.94%, 100% { transform: none; }
 }
-@keyframes la-toggle-right-sun-show {
+@keyframes la-toggle-right-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  24.35% { opacity: 1; animation-timing-function: steps(1, end); }
-  72.17%, 100% { opacity: 0; }
+  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.96%, 100% { opacity: 0; }
 }
-@keyframes la-toggle-right-core {
-  0% { transform: scale(1.7); animation-timing-function: linear; }
-  24.35% { transform: scale(1.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.78% { transform: none; animation-timing-function: linear; }
-  64.35% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72%, 100% { transform: scale(1.7); }
-}
-@keyframes la-toggle-right-rays {
-  0% { opacity: 0; transform: scale(.55); animation-timing-function: steps(1, end); }
-  27.83% { opacity: 1; transform: scale(.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { opacity: 1; transform: none; animation-timing-function: linear; }
-  61.74% { opacity: 1; transform: rotate(45deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  67.83% { opacity: 1; transform: rotate(45deg) scale(.55); animation-timing-function: steps(1, end); }
-  67.91%, 100% { opacity: 0; transform: scale(.55); }
-}
-@keyframes la-toggle-right-cloud {
-  0% { opacity: 0; transform: translateX(2px) scale(.5); animation-timing-function: steps(1, end); }
-  34.78% { opacity: 1; transform: translateX(2px) scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48.7% { opacity: 1; transform: none; animation-timing-function: linear; }
-  63.48% { opacity: 1; transform: translateX(-.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71.83% { opacity: 1; transform: translateX(1px) scale(.3); animation-timing-function: steps(1, end); }
-  72%, 100% { opacity: 0; transform: translateX(1px) scale(.3); }
-}
-@media (prefers-reduced-motion: reduce) { .la-toggle-right .la-toggle-right__knob, .la-toggle-right .la-toggle-right__rim, .la-toggle-right .la-toggle-right__fx-sun, .la-toggle-right .la-toggle-right__fx-sun-core, .la-toggle-right .la-toggle-right__fx-sun-rays, .la-toggle-right .la-toggle-right__fx-cloud { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-toggle-right .la-toggle-right__knob, .la-toggle-right .la-toggle-right__level, .la-toggle-right .la-toggle-right__fx-ink { animation: none !important; } }
 `
 
 export function ToggleRightIcon({ size = 24, animate, className, ...props }: ToggleRightIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const onId = `la-toggle-right-on-${uid}`
+  const offId = `la-toggle-right-off-${uid}`
+  const cutId = `la-toggle-right-cut-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,14 +54,24 @@ export function ToggleRightIcon({ size = 24, animate, className, ...props }: Tog
       {...props}
     >
       <style>{css}</style>
-      <g className="la-toggle-right__rim">
+      <defs>
+        <clipPath id={onId}>
+          <path className="la-toggle-right__level" d="M-26 0h26v24h-26z" />
+        </clipPath>
+        <clipPath id={offId}>
+          <path className="la-toggle-right__level" d="M0 0h52v24H0zM-78 0h52v24h-52z" />
+        </clipPath>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={cutId}>
+          <rect width="20" height="14" x="2" y="5" rx="7" fill="#fff" stroke="#fff" />
+          <circle className="la-toggle-right__knob" cx="15" cy="12" r="4" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <g clipPath={`url(#${offId})`}>
         <circle className="la-toggle-right__knob" cx="15" cy="12" r="3" />
       </g>
-      <g className="la-toggle-right__fx-sun">
-        <circle className="la-toggle-right__fx-sun-core" fill="currentColor" stroke="none" cx="9" cy="12" r="2.3" />
-        <path className="la-toggle-right__fx-sun-rays" strokeWidth={1.4} d="M12.6 12L13.2 12M11.55 14.55L11.97 14.97M9 15.6L9 16.2M6.45 14.55L6.03 14.97M5.4 12L4.8 12M6.45 9.45L6.03 9.03M9 8.4L9 7.8M11.55 9.45L11.97 9.03" />
+      <g clipPath={`url(#${onId})`}>
+        <path className="la-toggle-right__fx-ink" fill="currentColor" stroke="none" mask={`url(#${cutId})`} d="M0 0h24v24H0z" />
       </g>
-      <path className="la-toggle-right__fx-cloud" fill="currentColor" stroke="none" d="M15.8 15.3a1.2 1.2 0 0 1-.1-2.4 1.75 1.75 0 0 1 3.2-.4 1.45 1.45 0 0 1-.2 2.8z" />
       <rect width="20" height="14" x="2" y="5" rx="7" />
     </svg>
   )

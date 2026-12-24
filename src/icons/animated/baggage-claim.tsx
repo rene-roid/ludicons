@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface BaggageClaimIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,70 +6,26 @@ export interface BaggageClaimIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// At the carousel: the suitcase is whisked off the trolley and the wrong things are dumped on it, first somebody's present,
-// then somebody's cat, each one weighing the trolley down, until at last the right suitcase lands: that's mine!
+// Loaded up: the suitcase is heaved high off the trolley and set down hard on it, and the whole trolley gives
+// under the weight. The case leaves the frame at the top on purpose.
 const css = `
-.la-baggage-claim .la-baggage-claim__fx-gift, .la-baggage-claim .la-baggage-claim__fx-cat, .la-baggage-claim .la-baggage-claim__fx-hooray { opacity: 0; }
-.la-baggage-claim:hover .la-baggage-claim__frame, .la-baggage-claim.la-on .la-baggage-claim__frame { animation: la-baggage-claim-frame 1.3s both; }
-.la-baggage-claim:hover .la-baggage-claim__case, .la-baggage-claim.la-on .la-baggage-claim__case { animation: la-baggage-claim-case 1.3s both; }
-.la-baggage-claim:hover .la-baggage-claim__fx-gift, .la-baggage-claim.la-on .la-baggage-claim__fx-gift { animation: la-baggage-claim-gift 1.3s both; }
-.la-baggage-claim:hover .la-baggage-claim__fx-cat, .la-baggage-claim.la-on .la-baggage-claim__fx-cat { animation: la-baggage-claim-cat 1.3s both; }
-.la-baggage-claim:hover .la-baggage-claim__fx-hooray, .la-baggage-claim.la-on .la-baggage-claim__fx-hooray { animation: la-baggage-claim-hooray 1.3s both; }
-@keyframes la-baggage-claim-frame {
-  0% { transform: none; animation-timing-function: linear; }
-  16% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.5% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  25% { transform: none; animation-timing-function: linear; }
-  44% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.5% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53% { transform: none; animation-timing-function: linear; }
-  72% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.5% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  81% { transform: none; animation-timing-function: linear; }
-  100% { transform: none; }
+.la-baggage-claim .la-baggage-claim, .la-baggage-claim { overflow: visible; }
+.la-baggage-claim:hover .la-baggage-claim__load, .la-baggage-claim.la-on .la-baggage-claim__load { animation: la-baggage-claim-load 0.85s both; }
+.la-baggage-claim:hover .la-baggage-claim__case, .la-baggage-claim.la-on .la-baggage-claim__case { animation: la-baggage-claim-case 0.85s both; }
+@keyframes la-baggage-claim-load {
+  0%, 51.76% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.71%, 100% { transform: none; }
 }
 @keyframes la-baggage-claim-case {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  8% { opacity: 1; transform: translateY(-.9px); animation-timing-function: steps(1, end); }
-  11% { opacity: 0; transform: translateY(-.9px); animation-timing-function: steps(1, end); }
-  67% { opacity: 1; transform: translateY(-.9px); animation-timing-function: cubic-bezier(.5, 0, 1, .8); }
-  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.5% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  81% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+  0%, 2.35% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.76%, 38.82% { transform: translate(0px, -7.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  52.94%, 100% { transform: none; }
 }
-@keyframes la-baggage-claim-gift {
-  0% { opacity: 0; transform: translateY(-1.2px); animation-timing-function: steps(1, end); }
-  11% { opacity: 1; transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.5, 0, 1, .8); }
-  16% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.5% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  25% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  39% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-baggage-claim-cat {
-  0% { opacity: 0; transform: translateY(-1.2px); animation-timing-function: steps(1, end); }
-  39% { opacity: 1; transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.5, 0, 1, .8); }
-  44% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.5% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  67% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-baggage-claim-hooray {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
-  72% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
-  86% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
-  91% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.9; animation-timing-function: steps(1, end); }
-  91.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.9; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.9; }
-}
-@media (prefers-reduced-motion: reduce) { .la-baggage-claim .la-baggage-claim__frame, .la-baggage-claim .la-baggage-claim__case, .la-baggage-claim .la-baggage-claim__fx-gift, .la-baggage-claim .la-baggage-claim__fx-cat, .la-baggage-claim .la-baggage-claim__fx-hooray { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-baggage-claim .la-baggage-claim__load, .la-baggage-claim .la-baggage-claim__case { animation: none !important; } }
 `
 
 export function BaggageClaimIcon({ size = 24, animate, className, ...props }: BaggageClaimIconProps) {
-  const id = `la-baggage-claim-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -85,38 +41,15 @@ export function BaggageClaimIcon({ size = 24, animate, className, ...props }: Ba
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-gift`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path stroke="#000" strokeWidth={1.6} strokeLinecap="butt" d="M14.5 6.6v9M8 10.2h13" />
-        </mask>
-        <mask id={`${id}-cat`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path stroke="#000" strokeWidth={1.5} d="M12.6 6.9v.5M15.4 6.9v.5" />
-        </mask>
-      </defs>
-      <g className="la-baggage-claim__frame">
+      <g className="la-baggage-claim__load">
         <path d="M22 18H6a2 2 0 0 1-2-2V7a2 2 0 0 0-2-2" />
-      </g>
-      <g className="la-baggage-claim__case">
-        <path d="M17 14V4a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v10" />
-        <rect width="13" height="8" x="8" y="6" rx="1" />
-      </g>
-      {/* the wrong luggage: a present with a bow, and a cat */}
-      <g className="la-baggage-claim__fx-gift">
-        <path className="la-baggage-claim__fx-gift-bow" strokeWidth={1.7} d="M14.5 6c-.6-3-4.2-3.9-4.2-1.9C10.3 5.6 12.5 6 14.5 6s4.2-.4 4.2-1.900c0-2-3.6-1.1-4.2 1.9" />
-        <g mask={`url(#${id}-gift)`}>
-          <path className="la-baggage-claim__fx-gift-box" fill="currentColor" strokeWidth={1.5} d="M9 6.900h11v7.500H9z" />
+        <g className="la-baggage-claim__case">
+          <path d="M17 14V4a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v10" />
+          <rect width="13" height="8" x="8" y="6" rx="1" />
         </g>
+        <circle cx="18" cy="20" r="2" />
+        <circle cx="9" cy="20" r="2" />
       </g>
-      <g className="la-baggage-claim__fx-cat" mask={`url(#${id}-cat)`}>
-        <path className="la-baggage-claim__fx-cat-body" fill="currentColor" strokeWidth={1.2} d="M10.6 3v4.600c0 1 .5 1.7 1.1 2.1-1 1-1.5 2.6-1.5 5h7.600c0-2.4-.5-4-1.5-5 .6-.4 1.1-1.1 1.1-2.100V3l-1.9 1.600h-3z" />
-        <path className="la-baggage-claim__fx-cat-tail" d="M17.8 14.300c3 .2 3.8-1.4 3.2-3.1-.4-1.2-.2-2 .6-2.5" />
-      </g>
-      <circle cx="18" cy="20" r="2" />
-      <circle cx="9" cy="20" r="2" />
-      <path className="la-baggage-claim__fx-hooray" pathLength={1} d="M9.5 3 8.3 1.5" />
-      <path className="la-baggage-claim__fx-hooray" pathLength={1} d="M19.5 3l1.2-1.5" />
     </svg>
   )
 }

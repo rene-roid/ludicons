@@ -13,17 +13,18 @@ const css = `
 .la-panel-top-playful .la-panel-top-playful__fx-side, .la-panel-top-playful .la-panel-top-playful__fx-type { opacity: 0; }
 .la-panel-top-playful .la-panel-top-playful__fx-cat { opacity: 0; transform-box: view-box; transform-origin: 12px 19px; }
 .la-panel-top-playful .la-panel-top-playful__eyes { transform-box: view-box; transform-origin: 12px 15px; }
+.la-panel-top-playful .la-panel-top-playful__fx-side { transform-box: view-box; transform-origin: 3px 6px; }
 .la-panel-top-playful:hover .la-panel-top-playful__fx-side, .la-panel-top-playful.la-on .la-panel-top-playful__fx-side { animation: la-panel-top-playful-side 1.4s both; }
 .la-panel-top-playful:hover .la-panel-top-playful__fx-type, .la-panel-top-playful.la-on .la-panel-top-playful__fx-type { animation: la-panel-top-playful-type 1.4s both; }
 .la-panel-top-playful:hover .la-panel-top-playful__knock, .la-panel-top-playful.la-on .la-panel-top-playful__knock { animation: la-panel-top-playful-knock 1.4s both; }
 .la-panel-top-playful:hover .la-panel-top-playful__fx-cat, .la-panel-top-playful.la-on .la-panel-top-playful__fx-cat { animation: la-panel-top-playful-cat 1.4s both; }
 .la-panel-top-playful:hover .la-panel-top-playful__eyes, .la-panel-top-playful.la-on .la-panel-top-playful__eyes { animation: la-panel-top-playful-eyes 1.4s both; }
 @keyframes la-panel-top-playful-side {
-  0% { opacity: 0; d: path('M3 3 3 9 3.2 9 3.2 3z'); animation-timing-function: steps(1, end); }
-  2.14% { opacity: 1; d: path('M3 3 3 9 3.2 9 3.2 3z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.57%, 85.71% { opacity: 1; d: path('M3 3 3 9 21 9 21 3z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95% { opacity: 1; d: path('M3 3 3 9 3.2 9 3.2 3z'); animation-timing-function: steps(1, end); }
-  95.07%, 100% { opacity: 0; d: path('M3 3 3 9 3.2 9 3.2 3z'); }
+  0% { opacity: 0; transform: scaleX(.01); animation-timing-function: steps(1, end); }
+  2.14% { opacity: 1; transform: scaleX(.01); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.57%, 85.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  95% { opacity: 1; transform: scaleX(.01); animation-timing-function: steps(1, end); }
+  95.07%, 100% { opacity: 0; transform: scaleX(.01); }
 }
 @keyframes la-panel-top-playful-type {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }

@@ -11,6 +11,9 @@ export interface ViewPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 const css = `
 .la-view-playful .la-view-playful__fx-dawn { opacity: 0; }
 .la-view-playful .la-view-playful__fx-dawn-rays { transform-box: view-box; transform-origin: 12px 14.6px; }
+.la-view-playful .la-view-playful__fx-half { opacity: 0; }
+.la-view-playful .la-view-playful__fx-near { opacity: 0; }
+.la-view-playful .la-view-playful__fx-shut { opacity: 0; }
 .la-view-playful:hover .la-view-playful__lids, .la-view-playful.la-on .la-view-playful__lids { animation: la-view-playful-blink 1.25s both; }
 .la-view-playful:hover .la-view-playful__eye, .la-view-playful.la-on .la-view-playful__eye { animation: la-view-playful-sink 1.25s both; }
 .la-view-playful:hover .la-view-playful__pupil, .la-view-playful.la-on .la-view-playful__pupil { animation: la-view-playful-pupil-hide 1.25s both; }
@@ -18,11 +21,13 @@ const css = `
 .la-view-playful:hover .la-view-playful__fx-dawn-sun, .la-view-playful.la-on .la-view-playful__fx-dawn-sun { animation: la-view-playful-rise 1.25s both; }
 .la-view-playful:hover .la-view-playful__fx-dawn-rays, .la-view-playful.la-on .la-view-playful__fx-dawn-rays { animation: la-view-playful-rays 1.25s both; }
 .la-view-playful:hover .la-view-playful__fx-dawn-sea, .la-view-playful.la-on .la-view-playful__fx-dawn-sea { animation: la-view-playful-sea 1.25s both; }
+.la-view-playful:hover .la-view-playful__fx-half, .la-view-playful.la-on .la-view-playful__fx-half { animation: la-view-playful-half 1.25s both; }
+.la-view-playful:hover .la-view-playful__fx-near, .la-view-playful.la-on .la-view-playful__fx-near { animation: la-view-playful-near 1.25s both; }
+.la-view-playful:hover .la-view-playful__fx-shut, .la-view-playful.la-on .la-view-playful__fx-shut { animation: la-view-playful-shut 1.25s both; }
 @keyframes la-view-playful-blink {
-  0% { d: path("M18.94 12.33C19.02 12.12 19.02 11.88 18.94 11.67C17.79 8.85 15.05 7 12 7C8.95 7 6.21 8.85 5.06 11.67C4.98 11.88 4.98 12.12 5.06 12.33C6.21 15.15 8.95 17 12 17C15.05 17 17.79 15.15 18.94 12.33"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.2% { d: path("M18.94 12C19.02 12 19.02 12 18.94 12C17.79 12 15.05 12 12 12C8.95 12 6.21 12 5.06 12C4.98 12 4.98 12 5.06 12C6.21 12 8.95 12 12 12C15.05 12 17.79 12 18.94 12"); animation-timing-function: linear; }
-  80.8% { d: path("M18.94 12C19.02 12 19.02 12 18.94 12C17.79 12 15.05 12 12 12C8.95 12 6.21 12 5.06 12C4.98 12 4.98 12 5.06 12C6.21 12 8.95 12 12 12C15.05 12 17.79 12 18.94 12"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96%, 100% { d: path("M18.94 12.33C19.02 12.12 19.02 11.88 18.94 11.67C17.79 8.85 15.05 7 12 7C8.95 7 6.21 8.85 5.06 11.67C4.98 11.88 4.98 12.12 5.06 12.33C6.21 15.15 8.95 17 12 17C15.05 17 17.79 15.15 18.94 12.33"); }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  4.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  92%, 100% { opacity: 1; }
 }
 @keyframes la-view-playful-sink {
   0% { transform: none; animation-timing-function: linear; }
@@ -62,7 +67,26 @@ const css = `
   64% { opacity: 1; transform: translate(1.5px, 0px); animation-timing-function: steps(1, end); }
   64.08%, 100% { opacity: 0; transform: translate(1.5px, 0px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-view-playful .la-view-playful__lids, .la-view-playful .la-view-playful__eye, .la-view-playful .la-view-playful__pupil, .la-view-playful .la-view-playful__fx-dawn, .la-view-playful .la-view-playful__fx-dawn-sun, .la-view-playful .la-view-playful__fx-dawn-rays, .la-view-playful .la-view-playful__fx-dawn-sea { animation: none !important; } }
+@keyframes la-view-playful-half {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.8% { opacity: 1; animation-timing-function: steps(1, end); }
+  8.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  88% { opacity: 1; animation-timing-function: steps(1, end); }
+  92%, 100% { opacity: 0; }
+}
+@keyframes la-view-playful-near {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  8.8% { opacity: 1; animation-timing-function: steps(1, end); }
+  12.8% { opacity: 0; animation-timing-function: steps(1, end); }
+  84% { opacity: 1; animation-timing-function: steps(1, end); }
+  88%, 100% { opacity: 0; }
+}
+@keyframes la-view-playful-shut {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  12.8% { opacity: 1; animation-timing-function: steps(1, end); }
+  84%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-view-playful .la-view-playful__lids, .la-view-playful .la-view-playful__eye, .la-view-playful .la-view-playful__pupil, .la-view-playful .la-view-playful__fx-dawn, .la-view-playful .la-view-playful__fx-dawn-sun, .la-view-playful .la-view-playful__fx-dawn-rays, .la-view-playful .la-view-playful__fx-dawn-sea, .la-view-playful .la-view-playful__fx-half, .la-view-playful .la-view-playful__fx-near, .la-view-playful .la-view-playful__fx-shut { animation: none !important; } }
 `
 
 export function ViewPlayfulIcon({ size = 24, animate, className, ...props }: ViewPlayfulIconProps) {
@@ -99,6 +123,9 @@ export function ViewPlayfulIcon({ size = 24, animate, className, ...props }: Vie
       <g className="la-view-playful__eye">
         <circle className="la-view-playful__pupil" cx="12" cy="12" r="1" />
         <path className="la-view-playful__lids" d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+        <path className="la-view-playful__fx-half" d="M18.94 12.2C19.02 12.07 19.02 11.93 18.94 11.8C17.79 10.11 15.05 9 12 9C8.95 9 6.21 10.11 5.06 11.8C4.98 11.93 4.98 12.07 5.06 12.2C6.21 13.89 8.95 15 12 15C15.05 15 17.79 13.89 18.94 12.2Z" />
+        <path className="la-view-playful__fx-near" d="M18.94 12.08C19.02 12.03 19.02 11.97 18.94 11.92C17.79 11.21 15.05 10.75 12 10.75C8.95 10.75 6.21 11.21 5.06 11.92C4.98 11.97 4.98 12.03 5.06 12.08C6.21 12.79 8.95 13.25 12 13.25C15.05 13.25 17.79 12.79 18.94 12.08Z" />
+        <path className="la-view-playful__fx-shut" d="M5.1 12h13.8" />
       </g>
     </svg>
   )

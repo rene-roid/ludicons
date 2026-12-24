@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface Heading1IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -7,35 +6,39 @@ export interface Heading1IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Picking a heading level: the number clicks round like a counter from 1 to 2 to 3, and at each click the H steps
-// down to a smaller heading size; then the counter runs back to 1 and the H returns to its own size with it.
+// Plain text made a level 1 heading: the H sinks to body size with a line of text running on behind it, then
+// the text is pulled in and the H stands up at its own size, bold, and the 1 is written in beside it.
 const css = `
-.la-heading-1__h { transform-box: view-box; transform-origin: 12px 18px; }
-.la-heading-1__fx-level { opacity: 0; }
-.la-heading-1:hover .la-heading-1__h, .la-heading-1.la-on .la-heading-1__h { animation: la-heading-1-resize 1.1s both; }
-.la-heading-1:hover .la-heading-1__reel, .la-heading-1.la-on .la-heading-1__reel { animation: la-heading-1-roll 1.1s both; }
-.la-heading-1:hover .la-heading-1__fx-level, .la-heading-1.la-on .la-heading-1__fx-level { animation: la-heading-1-show 1.1s both; }
-@keyframes la-heading-1-resize {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  17%, 27% { transform: scale(0.82); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  44%, 62% { transform: scale(0.64); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  88%, 100% { transform: none; }
+.la-heading-1 .la-heading-1__fx-text { opacity: 0; }
+.la-heading-1 .la-heading-1__h { transform-box: view-box; transform-origin: 4px 18px; }
+.la-heading-1:hover .la-heading-1__h, .la-heading-1.la-on .la-heading-1__h { animation: la-heading-1-h 1s both; }
+.la-heading-1:hover .la-heading-1__fx-text, .la-heading-1.la-on .la-heading-1__fx-text { animation: la-heading-1-text 1s both; }
+.la-heading-1:hover .la-heading-1__number, .la-heading-1.la-on .la-heading-1__number { animation: la-heading-1-number 1s both; }
+@keyframes la-heading-1-h {
+  0% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  18%, 30% { transform: scale(.5); stroke-width: 3.6; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  44%, 78% { transform: translateX(-1.44px) scale(1.18); stroke-width: 3.22; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { transform: none; stroke-width: 2; }
 }
-@keyframes la-heading-1-roll {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  17%, 27% { transform: translateY(-12px); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  44%, 62% { transform: translateY(-24px); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-heading-1-text {
+  0% { opacity: 0; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  12% { opacity: 1; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22%, 25% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  31% { opacity: 1; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  31.4%, 100% { opacity: 0; stroke-dasharray: .001 2; stroke-dashoffset: 0; }
 }
-@keyframes la-heading-1-show {
-  0%, 90% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-heading-1-number {
+  0% { opacity: 1; stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  11% { opacity: 1; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  11.4% { opacity: 0; stroke-width: 2.8; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  40% { opacity: 1; stroke-width: 2.6; stroke-dasharray: .15 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60%, 78% { opacity: 1; stroke-width: 2.6; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { opacity: 1; stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-heading-1 .la-heading-1__h, .la-heading-1 .la-heading-1__reel, .la-heading-1 .la-heading-1__fx-level { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-heading-1 .la-heading-1__h, .la-heading-1 .la-heading-1__fx-text, .la-heading-1 .la-heading-1__number { animation: none !important; } }
 `
 
 export function Heading1Icon({ size = 24, animate, className, ...props }: Heading1IconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -51,34 +54,13 @@ export function Heading1Icon({ size = 24, animate, className, ...props }: Headin
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <linearGradient id={`${id}-fade`} gradientUnits="userSpaceOnUse" x1="0" y1="7" x2="0" y2="21">
-          <stop offset="0" stopColor="#000" />
-          <stop offset=".13" stopColor="#fff" />
-          <stop offset=".87" stopColor="#fff" />
-          <stop offset="1" stopColor="#000" />
-        </linearGradient>
-        <mask id={`${id}-window`} maskUnits="userSpaceOnUse" x="13" y="0" width="11" height="24">
-          <rect x="13" y="0" width="11" height="24" fill={`url(#${id}-fade)`} stroke="none" />
-        </mask>
-      </defs>
       <g className="la-heading-1__h">
         <path d="M4 12h8" />
         <path d="M4 18V6" />
         <path d="M12 18V6" />
       </g>
-      <g mask={`url(#${id}-window)`}>
-        <g className="la-heading-1__reel">
-          <path d="m17 12 3-2v8" />
-          <g className="la-heading-1__fx-level" transform="translate(0 12)">
-            <path className="la-heading-1__fx-level-digit" d="M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1" />
-          </g>
-          <g className="la-heading-1__fx-level" transform="translate(0 24)">
-            <path className="la-heading-1__fx-level-digit" d="M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2" />
-            <path className="la-heading-1__fx-level-digit" d="M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2" />
-          </g>
-        </g>
-      </g>
+      <path className="la-heading-1__fx-text" pathLength={1} d="M12 15h9" />
+      <path className="la-heading-1__number" pathLength={1} d="m17 12 3-2v8" />
     </svg>
   )
 }

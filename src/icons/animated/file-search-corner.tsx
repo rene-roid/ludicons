@@ -6,62 +6,39 @@ export interface FileSearchCornerIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// The detective, as in file-search: the magnifying glass comes up out of the corner, and there is the eye behind it, huge: it
-// opens, reads the page from left to right, blinks, and the glass goes back.
-// The fold makes way for it; the hole in the page behind the glass is a mask that rides with it.
+// Searching the file: the magnifying glass leaves its corner, sweeps over the page from the top to the bottom, and back in its
+// place it lights up solid: found. While it is away the page closes up behind it (the __fx-heal line).
 const css = `
-.la-file-search-corner__lens { transform-box: view-box; transform-origin: 16px 17px; }
-.la-file-search-corner__fx-look-pupil { transform-box: view-box; transform-origin: 11.2px 12.2px; }
-.la-file-search-corner__fx-hole, .la-file-search-corner__fx-look { opacity: 0; }
-.la-file-search-corner:hover .la-file-search-corner__fold, .la-file-search-corner.la-on .la-file-search-corner__fold { animation: la-file-search-corner-fold 1.25s both; }
-.la-file-search-corner:hover .la-file-search-corner__lens, .la-file-search-corner.la-on .la-file-search-corner__lens { animation: la-file-search-corner-fly 1.25s both; }
-.la-file-search-corner:hover .la-file-search-corner__glass, .la-file-search-corner.la-on .la-file-search-corner__glass { animation: la-file-search-corner-thin 1.25s both; }
-.la-file-search-corner:hover .la-file-search-corner__fx-hole, .la-file-search-corner.la-on .la-file-search-corner__fx-hole { animation: la-file-search-corner-thick 1.25s both; }
-.la-file-search-corner:hover .la-file-search-corner__fx-look, .la-file-search-corner.la-on .la-file-search-corner__fx-look { animation: la-file-search-corner-open 1.25s both; }
-.la-file-search-corner:hover .la-file-search-corner__fx-look-pupil, .la-file-search-corner.la-on .la-file-search-corner__fx-look-pupil { animation: la-file-search-corner-blink 1.25s both; }
-@keyframes la-file-search-corner-fold {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  11% { opacity: 0; animation-timing-function: steps(1, end); }
-  86% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+.la-file-search-corner__lens, .la-file-search-corner__fx-solid { transform-box: view-box; transform-origin: 16px 17px; }
+.la-file-search-corner__fx-solid, .la-file-search-corner__fx-heal { opacity: 0; }
+.la-file-search-corner:hover .la-file-search-corner__lens, .la-file-search-corner.la-on .la-file-search-corner__lens { animation: la-file-search-corner-lens 1s both; }
+.la-file-search-corner:hover .la-file-search-corner__fx-solid, .la-file-search-corner.la-on .la-file-search-corner__fx-solid { animation: la-file-search-corner-solid 1s both; }
+.la-file-search-corner:hover .la-file-search-corner__fx-heal, .la-file-search-corner.la-on .la-file-search-corner__fx-heal { animation: la-file-search-corner-heal 1s both; }
+@keyframes la-file-search-corner-lens {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  23% { transform: translate(-6.8px, -9.2px) scale(1.05); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  44% { transform: translate(-6.8px, -2.4px) scale(1.05); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  63%, 100% { transform: none; }
 }
-@keyframes la-file-search-corner-fly {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  20%, 76% { transform: translate(-4.8px, -4.8px) scale(1.8); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  97%, 100% { transform: none; }
+@keyframes la-file-search-corner-solid {
+  0%, 63% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  63.1% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  73%, 85% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: scale(.3); }
 }
-@keyframes la-file-search-corner-thin {
-  0% { stroke-width: 2; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  20%, 76% { stroke-width: 1.11; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  97%, 100% { stroke-width: 2; }
+@keyframes la-file-search-corner-heal {
+  0%, 5.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  6% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 37% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  54.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }
 }
-@keyframes la-file-search-corner-thick {
-  0% { stroke-width: 2; opacity: 0; animation-timing-function: steps(1, end); }
-  2% { stroke-width: 2; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  20%, 76% { stroke-width: 2.44; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  95% { stroke-width: 2; opacity: 1; animation-timing-function: steps(1, end); }
-  95.1%, 100% { stroke-width: 2; opacity: 0; }
-}
-@keyframes la-file-search-corner-open {
-  0%, 19.9% { opacity: 0; transform: none; }
-  20%, 27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  35%, 42% { opacity: 1; transform: translateX(-1.9px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  51%, 59% { opacity: 1; transform: translateX(1.9px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  66%, 77% { opacity: 1; transform: none; }
-  77.1%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-file-search-corner-blink {
-  0%, 20% { transform: scale(1.1, .32); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27%, 64% { transform: none; animation-timing-function: ease-in-out; }
-  67% { transform: scale(1.1, .32); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71%, 73% { transform: none; animation-timing-function: ease-in-out; }
-  77%, 100% { transform: scale(1.1, .32); }
-}
-@media (prefers-reduced-motion: reduce) { .la-file-search-corner .la-file-search-corner__fold, .la-file-search-corner .la-file-search-corner__lens, .la-file-search-corner .la-file-search-corner__glass, .la-file-search-corner .la-file-search-corner__fx-hole, .la-file-search-corner .la-file-search-corner__fx-look, .la-file-search-corner .la-file-search-corner__fx-look-pupil { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-search-corner .la-file-search-corner__lens, .la-file-search-corner .la-file-search-corner__fx-solid, .la-file-search-corner .la-file-search-corner__fx-heal { animation: none !important; } }
 `
 
 export function FileSearchCornerIcon({ size = 24, animate, className, ...props }: FileSearchCornerIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,28 +55,23 @@ export function FileSearchCornerIcon({ size = 24, animate, className, ...props }
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-file-search-corner-clear-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <g className="la-file-search-corner__lens" fill="#000" stroke="#000">
-          <path className="la-file-search-corner__fx-hole" d="m21 22-2.88-2.88" />
-          <circle className="la-file-search-corner__fx-hole" cx="16" cy="17" r="3" />
+        <mask id={`la-file-search-corner-clear-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g className="la-file-search-corner__lens" fill="#000" stroke="#000" strokeWidth={4.6}>
+            <circle cx="16" cy="17" r="3" />
+            <path d="m21 22-2.88-2.88" />
           </g>
         </mask>
       </defs>
-      <g mask={`url(#la-file-search-corner-clear-${id})`}>
+      <g mask={`url(#la-file-search-corner-clear-${uid})`}>
         <path d="M11.1 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.589 3.588A2.4 2.4 0 0 1 20 8v3.25" />
-        <path className="la-file-search-corner__fold" d="M14 2v5a1 1 0 0 0 1 1h5" />
-      </g>
-      <g className="la-file-search-corner__fx-look">
-        <g className="la-file-search-corner__fx-look-pupil">
-          <path className="la-file-search-corner__fx-look-iris" d="M8.9 12.2a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0M11.2 11.3a.8 .8 0 1 1 1.6 0a.8 .8 0 1 1-1.6 0" fill="currentColor" fillRule="evenodd" stroke="none" />
-        </g>
+        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+        <path className="la-file-search-corner__fx-heal" pathLength={1} d="M20 11.25V20a2 2 0 0 1-2 2H11.1" />
       </g>
       <g className="la-file-search-corner__lens">
-        <g className="la-file-search-corner__glass">
-          <path d="m21 22-2.88-2.88" />
-          <circle cx="16" cy="17" r="3" />
-        </g>
+        <circle className="la-file-search-corner__fx-solid" cx="16" cy="17" r="3" fill="currentColor" />
+        <circle cx="16" cy="17" r="3" />
+        <path d="m21 22-2.88-2.88" />
       </g>
     </svg>
   )

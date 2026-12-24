@@ -14,6 +14,12 @@ const css = `
 .la-pilcrow-playful .la-pilcrow-playful__fx-ink { transform: scale(0); transform-box: view-box; transform-origin: 12px 8.5px; }
 .la-pilcrow-playful .la-pilcrow-playful__fx-eye { transform: scale(0); transform-box: view-box; transform-origin: 9px 7.6px; }
 .la-pilcrow-playful .la-pilcrow-playful__fx-beak { opacity: 0; transform-box: view-box; transform-origin: 5.6px 8.6px; }
+.la-pilcrow-playful .la-pilcrow-playful__fx-legs-a { transform-box: view-box; transform-origin: 13px 13px; }
+.la-pilcrow-playful .la-pilcrow-playful__fx-legs-a2 { transform-box: view-box; transform-origin: 13.8px 16.5px; }
+.la-pilcrow-playful .la-pilcrow-playful__fx-legs-a3 { transform-box: view-box; transform-origin: 13px 20px; }
+.la-pilcrow-playful .la-pilcrow-playful__fx-legs-b { transform-box: view-box; transform-origin: 17px 13px; }
+.la-pilcrow-playful .la-pilcrow-playful__fx-legs-b2 { transform-box: view-box; transform-origin: 17.8px 16.5px; }
+.la-pilcrow-playful .la-pilcrow-playful__fx-legs-b3 { transform-box: view-box; transform-origin: 17px 20px; }
 .la-pilcrow-playful:hover .la-pilcrow-playful__stems, .la-pilcrow-playful.la-on .la-pilcrow-playful__stems { animation: la-pilcrow-playful-stems 1.45s both; }
 .la-pilcrow-playful:hover .la-pilcrow-playful__fx-legs, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-legs { animation: la-pilcrow-playful-legs 1.45s both; }
 .la-pilcrow-playful:hover .la-pilcrow-playful__fx-legs-a, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-legs-a { animation: la-pilcrow-playful-legs-a 1.45s linear both; }
@@ -22,6 +28,10 @@ const css = `
 .la-pilcrow-playful:hover .la-pilcrow-playful__fx-ink, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-ink { animation: la-pilcrow-playful-ink 1.45s both; }
 .la-pilcrow-playful:hover .la-pilcrow-playful__fx-eye, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-eye { animation: la-pilcrow-playful-eye 1.45s both; }
 .la-pilcrow-playful:hover .la-pilcrow-playful__fx-beak, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-beak { animation: la-pilcrow-playful-beak 1.45s both; }
+.la-pilcrow-playful:hover .la-pilcrow-playful__fx-legs-a2, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-legs-a2 { animation: la-pilcrow-playful-legs-a2 1.45s linear both; }
+.la-pilcrow-playful:hover .la-pilcrow-playful__fx-legs-a3, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-legs-a3 { animation: la-pilcrow-playful-legs-a3 1.45s linear both; }
+.la-pilcrow-playful:hover .la-pilcrow-playful__fx-legs-b2, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-legs-b2 { animation: la-pilcrow-playful-legs-b2 1.45s linear both; }
+.la-pilcrow-playful:hover .la-pilcrow-playful__fx-legs-b3, .la-pilcrow-playful.la-on .la-pilcrow-playful__fx-legs-b3 { animation: la-pilcrow-playful-legs-b3 1.45s linear both; }
 @keyframes la-pilcrow-playful-stems {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   8.28% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -33,45 +43,39 @@ const css = `
   88.97%, 100% { opacity: 0; }
 }
 @keyframes la-pilcrow-playful-legs-a {
-  0%, 13.79% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 13 20'); }
-  16.55% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.6 20'); }
-  24.83% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.3 20'); }
-  27.59% { opacity: 1; d: path('M13 13L14.5 16.3 13.6 19.8 11.9 19.8'); }
-  30.34% { opacity: 1; d: path('M13 13L15.7 15.4 15.2 19 13.5 19'); }
-  34.48% { opacity: 1; d: path('M13 13L16.4 14.3 13.9 16.9 12.2 16.9'); }
-  37.24% { opacity: 1; d: path('M13 13L15.3 15.8 12.3 17.8 10.6 17.8'); }
-  40% { opacity: 1; d: path('M13 13L12.9 16.6 10.6 19.4 8.9 19.4'); }
-  45.52% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.3 20'); }
-  51.03% { opacity: 1; d: path('M13 13L15.8 15.3 15.5 18.8 13.8 18.8'); }
-  55.17% { opacity: 1; d: path('M13 13L16.4 14.3 13.9 16.9 12.2 16.9'); }
-  56.55% { opacity: 1; d: path('M13 13L16.1 14.9 13.2 17 11.5 17'); }
-  60.69% { opacity: 1; d: path('M13 13L12.9 16.6 10.6 19.4 8.9 19.4'); }
-  66.21% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.3 20'); }
-  71.72% { opacity: 1; d: path('M13 13L15.8 15.3 15.5 18.8 13.8 18.8'); }
-  75.86% { opacity: 1; d: path('M13 13L16.4 14.3 13.9 16.9 12.2 16.9'); }
-  80% { opacity: 1; d: path('M13 13L14.3 16.4 12.3 19.4 10.7 19.4'); }
-  82.76% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 12.8 20'); }
-  84.14%, 100% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 13 20'); }
+  0%, 24.83% { opacity: 1; transform: none; }
+  27.59% { opacity: 1; transform: rotate(-12deg); }
+  30.34% { opacity: 1; transform: rotate(-35deg); }
+  34.48% { opacity: 1; transform: rotate(-56deg); }
+  37.24% { opacity: 1; transform: rotate(-27deg); }
+  40% { opacity: 1; transform: rotate(14deg); }
+  45.52% { opacity: 1; transform: none; }
+  51.03% { opacity: 1; transform: rotate(-38deg); }
+  55.17% { opacity: 1; transform: rotate(-56deg); }
+  56.55% { opacity: 1; transform: rotate(-46deg); }
+  60.69% { opacity: 1; transform: rotate(14deg); }
+  66.21% { opacity: 1; transform: none; }
+  71.72% { opacity: 1; transform: rotate(-38deg); }
+  75.86% { opacity: 1; transform: rotate(-56deg); }
+  80% { opacity: 1; transform: rotate(-8deg); }
+  82.76%, 100% { opacity: 1; transform: none; }
 }
 @keyframes la-pilcrow-playful-legs-b {
-  0%, 13.79% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 17 20'); }
-  17.93% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 15.4 20'); }
-  24.83% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 15.3 20'); }
-  26.21% { opacity: 1; d: path('M17 13L18.6 16.2 16.9 19.4 15.2 19.4'); }
-  27.59% { opacity: 1; d: path('M17 13L18.6 16.2 16.5 19.2 14.8 19.2'); }
-  30.34% { opacity: 1; d: path('M17 13L16.7 16.6 14.8 19.7 13.1 19.7'); }
-  35.86% { opacity: 1; d: path('M17 13L18.2 16.4 17.3 19.9 15.6 19.9'); }
-  40% { opacity: 1; d: path('M17 13L19.6 15.5 19.4 19.1 17.7 19.1'); }
-  45.52% { opacity: 1; d: path('M17 13L20.4 14.3 17.6 16.6 15.9 16.6'); }
-  48.28% { opacity: 1; d: path('M17 13L18.8 16.1 15.9 18.2 14.2 18.2'); }
-  51.03% { opacity: 1; d: path('M17 13L16.5 16.6 14.6 19.6 12.9 19.6'); }
-  56.55% { opacity: 1; d: path('M17 13L18.2 16.4 17.3 19.9 15.6 19.9'); }
-  60.69% { opacity: 1; d: path('M17 13L19.6 15.5 19.4 19.1 17.7 19.1'); }
-  66.21% { opacity: 1; d: path('M17 13L20.4 14.3 17.6 16.6 15.9 16.6'); }
-  68.97% { opacity: 1; d: path('M17 13L18.8 16.1 15.9 18.2 14.2 18.2'); }
-  71.72% { opacity: 1; d: path('M17 13L16.5 16.6 14.6 19.6 12.9 19.6'); }
-  78.62% { opacity: 1; d: path('M17 13L18.6 16.2 17.7 19.7 16 19.7'); }
-  84.14%, 100% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 17 20'); }
+  0%, 24.83% { opacity: 1; transform: none; }
+  26.21%, 27.59% { opacity: 1; transform: rotate(-14deg); }
+  30.34% { opacity: 1; transform: rotate(18deg); }
+  35.86% { opacity: 1; transform: rotate(-7deg); }
+  40% { opacity: 1; transform: rotate(-33deg); }
+  45.52% { opacity: 1; transform: rotate(-56deg); }
+  48.28% { opacity: 1; transform: rotate(-17deg); }
+  51.03% { opacity: 1; transform: rotate(21deg); }
+  56.55% { opacity: 1; transform: rotate(-7deg); }
+  60.69% { opacity: 1; transform: rotate(-33deg); }
+  66.21% { opacity: 1; transform: rotate(-56deg); }
+  68.97% { opacity: 1; transform: rotate(-17deg); }
+  71.72% { opacity: 1; transform: rotate(21deg); }
+  78.62% { opacity: 1; transform: rotate(-14deg); }
+  84.14%, 100% { opacity: 1; transform: none; }
 }
 @keyframes la-pilcrow-playful-bird {
   0%, 24.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -107,7 +111,83 @@ const css = `
   82.76% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
   82.83%, 100% { opacity: 0; transform: scale(.2); }
 }
-@media (prefers-reduced-motion: reduce) { .la-pilcrow-playful .la-pilcrow-playful__stems, .la-pilcrow-playful .la-pilcrow-playful__fx-legs, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-a, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-b, .la-pilcrow-playful .la-pilcrow-playful__bird, .la-pilcrow-playful .la-pilcrow-playful__fx-ink, .la-pilcrow-playful .la-pilcrow-playful__fx-eye, .la-pilcrow-playful .la-pilcrow-playful__fx-beak { animation: none !important; } }
+@keyframes la-pilcrow-playful-legs-a2 {
+  0%, 24.83% { transform: none; }
+  27.59% { transform: rotate(13deg); }
+  30.34% { transform: rotate(31deg); }
+  34.48% { transform: rotate(87deg); }
+  37.24% { transform: rotate(70deg); }
+  40% { transform: rotate(12deg); }
+  45.52% { transform: none; }
+  51.03% { transform: rotate(30deg); }
+  55.17%, 56.55% { transform: rotate(87deg); }
+  60.69% { transform: rotate(12deg); }
+  66.21% { transform: none; }
+  71.72% { transform: rotate(30deg); }
+  75.86% { transform: rotate(87deg); }
+  80% { transform: rotate(29deg); }
+  82.76%, 100% { transform: none; }
+}
+@keyframes la-pilcrow-playful-legs-a3 {
+  0%, 13.79% { transform: none; stroke-dasharray: 0.1 9; }
+  16.55% { transform: none; stroke-dasharray: 1.4 9; }
+  24.83% { transform: none; stroke-dasharray: 1.7 9; }
+  27.59% { transform: rotate(-1deg); stroke-dasharray: 1.7 9; }
+  30.34% { transform: rotate(4deg); stroke-dasharray: 1.7 9; }
+  34.48% { transform: rotate(-31deg); stroke-dasharray: 1.7 9; }
+  37.24% { transform: rotate(-43deg); stroke-dasharray: 1.7 9; }
+  40% { transform: rotate(-26deg); stroke-dasharray: 1.7 9; }
+  45.52% { transform: none; stroke-dasharray: 1.7 9; }
+  51.03% { transform: rotate(8deg); stroke-dasharray: 1.7 9; }
+  55.17% { transform: rotate(-31deg); stroke-dasharray: 1.7 9; }
+  56.55% { transform: rotate(-41deg); stroke-dasharray: 1.7 9; }
+  60.69% { transform: rotate(-26deg); stroke-dasharray: 1.7 9; }
+  66.21% { transform: none; stroke-dasharray: 1.7 9; }
+  71.72% { transform: rotate(8deg); stroke-dasharray: 1.7 9; }
+  75.86% { transform: rotate(-31deg); stroke-dasharray: 1.7 9; }
+  80% { transform: rotate(-21deg); stroke-dasharray: 1.6 9; }
+  82.76% { transform: none; stroke-dasharray: 0.2 9; }
+  84.14%, 100% { transform: none; stroke-dasharray: 0.1 9; }
+}
+@keyframes la-pilcrow-playful-legs-b2 {
+  0%, 24.83% { transform: none; }
+  26.21% { transform: rotate(29deg); }
+  27.59% { transform: rotate(36deg); }
+  30.34% { transform: rotate(1deg); }
+  35.86% { transform: rotate(8deg); }
+  40% { transform: rotate(24deg); }
+  45.52% { transform: rotate(94deg); }
+  48.28% { transform: rotate(58deg); }
+  51.03% { transform: rotate(-1deg); }
+  56.55% { transform: rotate(8deg); }
+  60.69% { transform: rotate(24deg); }
+  66.21% { transform: rotate(94deg); }
+  68.97% { transform: rotate(58deg); }
+  71.72% { transform: rotate(-1deg); }
+  78.62% { transform: rotate(15deg); }
+  84.14%, 100% { transform: none; }
+}
+@keyframes la-pilcrow-playful-legs-b3 {
+  0%, 13.79% { transform: none; stroke-dasharray: 0.1 9; }
+  17.93% { transform: none; stroke-dasharray: 1.6 9; }
+  24.83% { transform: none; stroke-dasharray: 1.7 9; }
+  26.21% { transform: rotate(-15deg); stroke-dasharray: 1.7 9; }
+  27.59% { transform: rotate(-22deg); stroke-dasharray: 1.7 9; }
+  30.34% { transform: rotate(-19deg); stroke-dasharray: 1.7 9; }
+  35.86% { transform: rotate(-1deg); stroke-dasharray: 1.7 9; }
+  40% { transform: rotate(9deg); stroke-dasharray: 1.7 9; }
+  45.52% { transform: rotate(-38deg); stroke-dasharray: 1.7 9; }
+  48.28% { transform: rotate(-41deg); stroke-dasharray: 1.7 9; }
+  51.03% { transform: rotate(-20deg); stroke-dasharray: 1.7 9; }
+  56.55% { transform: rotate(-1deg); stroke-dasharray: 1.7 9; }
+  60.69% { transform: rotate(9deg); stroke-dasharray: 1.7 9; }
+  66.21% { transform: rotate(-38deg); stroke-dasharray: 1.7 9; }
+  68.97% { transform: rotate(-41deg); stroke-dasharray: 1.7 9; }
+  71.72% { transform: rotate(-20deg); stroke-dasharray: 1.7 9; }
+  78.62% { transform: rotate(-1deg); stroke-dasharray: 1.7 9; }
+  84.14%, 100% { transform: none; stroke-dasharray: 0.1 9; }
+}
+@media (prefers-reduced-motion: reduce) { .la-pilcrow-playful .la-pilcrow-playful__stems, .la-pilcrow-playful .la-pilcrow-playful__fx-legs, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-a, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-b, .la-pilcrow-playful .la-pilcrow-playful__bird, .la-pilcrow-playful .la-pilcrow-playful__fx-ink, .la-pilcrow-playful .la-pilcrow-playful__fx-eye, .la-pilcrow-playful .la-pilcrow-playful__fx-beak, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-a2, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-a3, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-b2, .la-pilcrow-playful .la-pilcrow-playful__fx-legs-b3 { animation: none !important; } }
 `
 
 export function PilcrowPlayfulIcon({ size = 24, animate, className, ...props }: PilcrowPlayfulIconProps) {
@@ -153,8 +233,20 @@ export function PilcrowPlayfulIcon({ size = 24, animate, className, ...props }: 
         <path d="M17 4v16" />
       </g>
       <g className="la-pilcrow-playful__fx-legs">
-        <path className="la-pilcrow-playful__fx-legs-a" d="M13 13L13.8 16.5 13 20 13 20" />
-        <path className="la-pilcrow-playful__fx-legs-b" d="M17 13L17.8 16.5 17 20 17 20" />
+        <g className="la-pilcrow-playful__fx-legs-a">
+          <path className="la-pilcrow-playful__fx-legs-s" d="M13 13L13.8 16.5" />
+          <g className="la-pilcrow-playful__fx-legs-a2">
+            <path className="la-pilcrow-playful__fx-legs-s" d="M13.8 16.5L13 20" />
+            <path className="la-pilcrow-playful__fx-legs-a3" d="M13 20h-1.7" />
+          </g>
+        </g>
+        <g className="la-pilcrow-playful__fx-legs-b">
+          <path className="la-pilcrow-playful__fx-legs-s" d="M17 13L17.8 16.5" />
+          <g className="la-pilcrow-playful__fx-legs-b2">
+            <path className="la-pilcrow-playful__fx-legs-s" d="M17.8 16.5L17 20" />
+            <path className="la-pilcrow-playful__fx-legs-b3" d="M17 20h-1.7" />
+          </g>
+        </g>
       </g>
     </svg>
   )

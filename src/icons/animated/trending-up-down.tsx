@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface TrendingUpDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,107 +6,50 @@ export interface TrendingUpDownIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Anybody's guess: the rocket from trending-up comes along the line, and where it forks it splits in two: one blasts off
-// up and away, the other nose-dives into the bottom corner, boom.
+// Both arrows draw back to the fork, bold ink runs along the line from the left, and where the line forks it
+// drives one arrow into the top corner and then the other into the bottom one.
 const css = `
-.la-trending-up-down { overflow: visible; }
-.la-trending-up-down .la-trending-up-down__fx-rocket, .la-trending-up-down .la-trending-up-down__fx-second, .la-trending-up-down .la-trending-up-down__fx-boom { opacity: 0; }
-.la-trending-up-down .la-trending-up-down__fx-rocket-size, .la-trending-up-down .la-trending-up-down__fx-second-size { transform-box: view-box; transform-origin: 0px 0px; }
-.la-trending-up-down .la-trending-up-down__fx-rocket-in { offset-path: path("M2 14l5.1-5.1q.9-.9 1.8 0l2.2 2.2q.9.9 1.8 0L21 3L32.3-8.3"); }
-.la-trending-up-down .la-trending-up-down__fx-second-in { offset-path: path("M12 12l9 9"); }
-.la-trending-up-down .la-trending-up-down__fx-boom-in { transform-box: view-box; transform-origin: 18.4px 18.4px; }
-.la-trending-up-down:hover .la-trending-up-down__line, .la-trending-up-down.la-on .la-trending-up-down__line { animation: la-trending-up-down-line 1.15s both; }
-.la-trending-up-down:hover .la-trending-up-down__branch-in, .la-trending-up-down.la-on .la-trending-up-down__branch-in { animation: la-trending-up-down-branch-in 1.15s steps(1, end) both; }
-.la-trending-up-down:hover .la-trending-up-down__branch, .la-trending-up-down.la-on .la-trending-up-down__branch { animation: la-trending-up-down-branch 1.15s both; }
-.la-trending-up-down:hover .la-trending-up-down__head-up, .la-trending-up-down.la-on .la-trending-up-down__head-up { animation: la-trending-up-down-head-up 1.15s steps(1, end) both; }
-.la-trending-up-down:hover .la-trending-up-down__head-down, .la-trending-up-down.la-on .la-trending-up-down__head-down { animation: la-trending-up-down-head-down 1.15s steps(1, end) both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-rocket, .la-trending-up-down.la-on .la-trending-up-down__fx-rocket { animation: la-trending-up-down-fx-rocket 1.15s steps(1, end) both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-rocket-in, .la-trending-up-down.la-on .la-trending-up-down__fx-rocket-in { animation: la-trending-up-down-fx-rocket-in 1.15s both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-rocket-size, .la-trending-up-down.la-on .la-trending-up-down__fx-rocket-size { animation: la-trending-up-down-fx-rocket-size 1.15s both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-second, .la-trending-up-down.la-on .la-trending-up-down__fx-second { animation: la-trending-up-down-fx-second 1.15s steps(1, end) both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-second-in, .la-trending-up-down.la-on .la-trending-up-down__fx-second-in { animation: la-trending-up-down-fx-second-in 1.15s both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-second-size, .la-trending-up-down.la-on .la-trending-up-down__fx-second-size { animation: la-trending-up-down-fx-second-size 1.15s both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-boom, .la-trending-up-down.la-on .la-trending-up-down__fx-boom { animation: la-trending-up-down-fx-boom 1.15s steps(1, end) both; }
-.la-trending-up-down:hover .la-trending-up-down__fx-boom-in, .la-trending-up-down.la-on .la-trending-up-down__fx-boom-in { animation: la-trending-up-down-fx-boom-in 1.15s both; }
+.la-trending-up-down .la-trending-up-down__fx-ink { opacity: 0; }
+.la-trending-up-down:hover .la-trending-up-down__line, .la-trending-up-down.la-on .la-trending-up-down__line { animation: la-trending-up-down-line 0.9s both; }
+.la-trending-up-down:hover .la-trending-up-down__fx-ink, .la-trending-up-down.la-on .la-trending-up-down__fx-ink { animation: la-trending-up-down-ink 0.9s both; }
+.la-trending-up-down:hover .la-trending-up-down__head, .la-trending-up-down.la-on .la-trending-up-down__head { animation: la-trending-up-down-head 0.9s both; }
+.la-trending-up-down:hover .la-trending-up-down__fork, .la-trending-up-down.la-on .la-trending-up-down__fork { animation: la-trending-up-down-fork 0.9s both; }
+.la-trending-up-down:hover .la-trending-up-down__head-down, .la-trending-up-down.la-on .la-trending-up-down__head-down { animation: la-trending-up-down-head-down 0.9s both; }
 @keyframes la-trending-up-down-line {
-  0% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  10.43% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.933036; animation-timing-function: steps(1, end); }
-  16.52% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.933036; animation-timing-function: cubic-bezier(.4, 0, .8, .8); }
-  37.39% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.562872; animation-timing-function: cubic-bezier(.4, .2, .8, .8); }
-  62.61% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.141369; animation-timing-function: linear; }
-  66.09% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  66.17%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  21.11%, 51.11% { stroke-dasharray: 1.1 3; stroke-dashoffset: -0.132; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  68.89%, 100% { stroke-dasharray: 1.1 3; stroke-dashoffset: 0; }
 }
-@keyframes la-trending-up-down-branch-in {
-  0% { opacity: 1; }
-  5.22% { opacity: 0; }
-  50.43%, 100% { opacity: 1; }
+@keyframes la-trending-up-down-ink {
+  0% { opacity: 0; stroke-width: 3.4px; stroke-dasharray: 1.1 3; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
+  12.22% { opacity: 1; stroke-width: 3px; stroke-dasharray: 1.1 3; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.5, .1, .6, .8); }
+  51.11% { opacity: 1; stroke-width: 3px; stroke-dasharray: 1.1 3; stroke-dashoffset: -0.132; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  68.89% { opacity: 1; stroke-width: 3px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  81.11% { opacity: 1; stroke-width: 3px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  97.89%, 100% { opacity: 0; stroke-width: 2px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; }
 }
-@keyframes la-trending-up-down-branch {
-  0% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5.22% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.7; animation-timing-function: steps(1, end); }
-  45.22% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.6, .3, .9, .8); }
-  62.61% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.3; animation-timing-function: linear; }
-  66.09% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  66.17%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+@keyframes la-trending-up-down-head {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  21.11%, 42.11% { transform: translate(-2.5px, 2.5px); stroke-width: 2px; animation-timing-function: linear; }
+  51.11% { transform: translate(-2.5px, 2.5px); stroke-width: 3px; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  68.89%, 81.11% { transform: none; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-trending-up-down-head-up {
-  0% { opacity: 1; }
-  2.61% { opacity: 0; }
-  62.61%, 100% { opacity: 1; }
+@keyframes la-trending-up-down-fork {
+  0% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  21.11%, 54.44% { stroke-dasharray: 0.595 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  72.22%, 82.22% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; }
 }
 @keyframes la-trending-up-down-head-down {
-  0% { opacity: 1; }
-  2.61% { opacity: 0; }
-  76.52%, 100% { opacity: 1; }
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  21.11%, 45.44% { transform: translate(-2.5px, -2.5px); stroke-width: 2px; animation-timing-function: linear; }
+  54.44% { transform: translate(-2.5px, -2.5px); stroke-width: 3px; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  72.22%, 82.22% { transform: none; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-trending-up-down-fx-rocket {
-  0% { opacity: 0; }
-  7.83% { opacity: 1; }
-  75.65%, 100% { opacity: 0; }
-}
-@keyframes la-trending-up-down-fx-rocket-in {
-  0% { offset-distance: 9.795%; animation-timing-function: steps(1, end); }
-  16.52% { offset-distance: 9.795%; animation-timing-function: cubic-bezier(.4, 0, .8, .8); }
-  37.39% { offset-distance: 33%; animation-timing-function: cubic-bezier(.4, .2, .8, .8); }
-  62.61% { offset-distance: 59.19%; animation-timing-function: cubic-bezier(.3, .3, .7, 1); }
-  75.65%, 100% { offset-distance: 88.34%; }
-}
-@keyframes la-trending-up-down-fx-rocket-size {
-  0% { transform: scale(.4); animation-timing-function: steps(1, end); }
-  7.83% { transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.65% { transform: scale(.9); animation-timing-function: steps(1, end); }
-  62.61% { transform: scale(.9); animation-timing-function: linear; }
-  75.65%, 100% { transform: scale(.35); }
-}
-@keyframes la-trending-up-down-fx-second {
-  0% { opacity: 0; }
-  37.39% { opacity: 1; }
-  62.61%, 100% { opacity: 0; }
-}
-@keyframes la-trending-up-down-fx-second-in {
-  0% { offset-distance: 3.928%; animation-timing-function: steps(1, end); }
-  37.39% { offset-distance: 3.928%; animation-timing-function: cubic-bezier(.4, .2, .8, .8); }
-  62.61%, 100% { offset-distance: 86.41%; }
-}
-@keyframes la-trending-up-down-fx-second-size {
-  0% { transform: scale(.5); animation-timing-function: steps(1, end); }
-  37.39% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45.22%, 100% { transform: scale(.9); }
-}
-@keyframes la-trending-up-down-fx-boom {
-  0% { opacity: 0; }
-  62.61% { opacity: 1; }
-  81.74%, 100% { opacity: 0; }
-}
-@keyframes la-trending-up-down-fx-boom-in {
-  0% { transform: scale(.5); animation-timing-function: steps(1, end); }
-  62.61% { transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.57% { transform: none; animation-timing-function: steps(1, end); }
-  75.65% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  81.74%, 100% { transform: scale(.35); }
-}
-@media (prefers-reduced-motion: reduce) { .la-trending-up-down .la-trending-up-down__line, .la-trending-up-down .la-trending-up-down__branch-in, .la-trending-up-down .la-trending-up-down__branch, .la-trending-up-down .la-trending-up-down__head-up, .la-trending-up-down .la-trending-up-down__head-down, .la-trending-up-down .la-trending-up-down__fx-rocket, .la-trending-up-down .la-trending-up-down__fx-rocket-in, .la-trending-up-down .la-trending-up-down__fx-rocket-size, .la-trending-up-down .la-trending-up-down__fx-second, .la-trending-up-down .la-trending-up-down__fx-second-in, .la-trending-up-down .la-trending-up-down__fx-second-size, .la-trending-up-down .la-trending-up-down__fx-boom, .la-trending-up-down .la-trending-up-down__fx-boom-in { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-trending-up-down .la-trending-up-down__line, .la-trending-up-down .la-trending-up-down__fx-ink, .la-trending-up-down .la-trending-up-down__head, .la-trending-up-down .la-trending-up-down__fork, .la-trending-up-down .la-trending-up-down__head-down { animation: none !important; } }
 `
 
 export function TrendingUpDownIcon({ size = 24, animate, className, ...props }: TrendingUpDownIconProps) {
@@ -125,25 +68,11 @@ export function TrendingUpDownIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <g className="la-trending-up-down__branch-in">
-        <path className="la-trending-up-down__branch" pathLength={1} d="M14.828 14.828 21 21" />
-      </g>
+      <path className="la-trending-up-down__fork" pathLength={1} d="M14.828 14.828 21 21" />
       <path className="la-trending-up-down__head-down" d="M21 16v5h-5" />
       <path className="la-trending-up-down__line" pathLength={1} d="m21 3-9 9-4-4-6 6" />
-      <path className="la-trending-up-down__head-up" d="M21 8V3h-5" />
-      <g className="la-trending-up-down__fx-rocket" fill="currentColor" stroke="none">
-        <g className="la-trending-up-down__fx-rocket-in">
-          <path className="la-trending-up-down__fx-rocket-size" fillRule="evenodd" d="M4.4 0C3-2 1-2.4-1.6-2.3L-3.6-3.7V3.7L-1.6 2.3C1 2.4 3 2 4.4 0zM1.7 0a.9.9 0 1 0-1.8 0 .9.9 0 0 0 1.8 0z" />
-        </g>
-      </g>
-      <g className="la-trending-up-down__fx-second" fill="currentColor" stroke="none">
-        <g className="la-trending-up-down__fx-second-in">
-          <path className="la-trending-up-down__fx-second-size" fillRule="evenodd" d="M4.4 0C3-2 1-2.4-1.6-2.3L-3.6-3.7V3.7L-1.6 2.3C1 2.4 3 2 4.4 0zM1.7 0a.9.9 0 1 0-1.8 0 .9.9 0 0 0 1.8 0z" />
-        </g>
-      </g>
-      <g className="la-trending-up-down__fx-boom" fill="currentColor" stroke="none">
-        <path className="la-trending-up-down__fx-boom-in" d="M18.20 12.80 L19.39 15.34 L22.02 14.38 L21.06 17.01 L23.60 18.20 L21.06 19.39 L22.02 22.02 L19.39 21.06 L18.20 23.60 L17.01 21.06 L14.38 22.02 L15.34 19.39 L12.80 18.20 L15.34 17.01 L14.38 14.38 L17.01 15.34z" />
-      </g>
+      <path className="la-trending-up-down__fx-ink" pathLength={1} d="m21 3-9 9-4-4-6 6" />
+      <path className="la-trending-up-down__head" d="M21 8V3h-5" />
     </svg>
   )
 }

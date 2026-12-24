@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface RefreshCwOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,78 +6,49 @@ export interface RefreshCwOffIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Too late: the slash pulls out, the ring heals and a flower stands in the middle and wilts, like in refresh-cw; the arrows wind back and start to turn,
-// but half way round the slash strikes down, stops them dead and does away with the flower.
-// Half a turn of the healed ring looks the same as rest, so the angle is dropped in the very step in which the cuts open again.
+// Refresh cut off: the slash pulls out, the ring heals, the arrows wind back and start their lap, but half way
+// round the slash strikes down and stops them dead. Half a turn of the healed ring looks the same as rest, so
+// the angle is dropped in the very step in which the cuts open again.
 const css = `
-.la-refresh-cw-off .la-refresh-cw-off__fx-heal, .la-refresh-cw-off .la-refresh-cw-off__fx-stem { opacity: 0; }
+.la-refresh-cw-off .la-refresh-cw-off__fx-heal { opacity: 0; }
 .la-refresh-cw-off .la-refresh-cw-off__fit, .la-refresh-cw-off .la-refresh-cw-off__spin { transform-box: view-box; transform-origin: 12px 12px; }
-.la-refresh-cw-off .la-refresh-cw-off__fx-bloom { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
-.la-refresh-cw-off .la-refresh-cw-off__fx-leaf { opacity: 0; transform-box: view-box; transform-origin: 12px 15.4px; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__knock, .la-refresh-cw-off.la-on .la-refresh-cw-off__knock { animation: la-refresh-cw-off-knock 1.09s both; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__fx-heal, .la-refresh-cw-off.la-on .la-refresh-cw-off__fx-heal { animation: la-refresh-cw-off-heal 1.09s both; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__fit, .la-refresh-cw-off.la-on .la-refresh-cw-off__fit { animation: la-refresh-cw-off-fit 1.09s both; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__spin, .la-refresh-cw-off.la-on .la-refresh-cw-off__spin { animation: la-refresh-cw-off-spin 1.09s both; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__fx-stem, .la-refresh-cw-off.la-on .la-refresh-cw-off__fx-stem { animation: la-refresh-cw-off-stem 1.09s both; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__fx-bloom, .la-refresh-cw-off.la-on .la-refresh-cw-off__fx-bloom { animation: la-refresh-cw-off-bloom 1.09s both; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__fx-leaf, .la-refresh-cw-off.la-on .la-refresh-cw-off__fx-leaf { animation: la-refresh-cw-off-leaf 1.09s both; }
-.la-refresh-cw-off:hover .la-refresh-cw-off__slash, .la-refresh-cw-off.la-on .la-refresh-cw-off__slash { animation: la-refresh-cw-off-slash 1.09s both; }
+.la-refresh-cw-off:hover .la-refresh-cw-off__knock, .la-refresh-cw-off.la-on .la-refresh-cw-off__knock { animation: la-refresh-cw-off-knock 0.92s both; }
+.la-refresh-cw-off:hover .la-refresh-cw-off__fx-heal, .la-refresh-cw-off.la-on .la-refresh-cw-off__fx-heal { animation: la-refresh-cw-off-heal 0.92s both; }
+.la-refresh-cw-off:hover .la-refresh-cw-off__fit, .la-refresh-cw-off.la-on .la-refresh-cw-off__fit { animation: la-refresh-cw-off-fit 0.92s both; }
+.la-refresh-cw-off:hover .la-refresh-cw-off__spin, .la-refresh-cw-off.la-on .la-refresh-cw-off__spin { animation: la-refresh-cw-off-spin 0.92s both; }
+.la-refresh-cw-off:hover .la-refresh-cw-off__slash, .la-refresh-cw-off.la-on .la-refresh-cw-off__slash { animation: la-refresh-cw-off-slash 0.92s both; }
 @keyframes la-refresh-cw-off-knock {
-  0%, 68.72% { transform: none; animation-timing-function: steps(1, end); }
-  68.81% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.24%, 100% { transform: none; }
+  0%, 68.48% { transform: none; animation-timing-function: steps(1, end); }
+  68.59% { transform: translate(1.2px, 1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  89.13%, 100% { transform: none; }
 }
 @keyframes la-refresh-cw-off-heal {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  8.26% { opacity: 1; animation-timing-function: steps(1, end); }
-  68.81%, 100% { opacity: 0; }
+  9.78% { opacity: 1; animation-timing-function: steps(1, end); }
+  68.59%, 100% { opacity: 0; }
 }
 @keyframes la-refresh-cw-off-fit {
-  0%, 22.02% { transform: none; animation-timing-function: ease-in-out; }
-  36.7%, 54.13% { transform: scale(.86); animation-timing-function: ease-in-out; }
-  68.81%, 100% { transform: none; }
+  0%, 9.78% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.35%, 64.13% { transform: scale(.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.59%, 100% { transform: none; }
 }
 @keyframes la-refresh-cw-off-spin {
-  0%, 22.02% { transform: none; animation-timing-function: ease-in-out; }
-  36.7% { transform: rotate(-35deg); animation-timing-function: cubic-bezier(.5, 0, .6, .9); }
-  68.81% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  68.9%, 100% { transform: none; }
-}
-@keyframes la-refresh-cw-off-stem {
-  0% { opacity: 0; d: path('M12 15.6C12 14.2 12 12.6 12 11'); animation-timing-function: steps(1, end); }
-  10.09%, 23.85% { opacity: 1; d: path('M12 15.6C12 14.2 12 12.6 12 11'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.28%, 68.72% { opacity: 1; d: path('M12 15.6C11.6 12 12.4 8.8 14.4 12.2'); animation-timing-function: steps(1, end); }
-  68.81%, 100% { opacity: 0; d: path('M12 15.6C12 14.2 12 12.6 12 11'); }
-}
-@keyframes la-refresh-cw-off-bloom {
-  0% { opacity: 0; transform: translate(12px, 15px) scale(0.2) rotate(0deg); animation-timing-function: steps(1, end); }
-  10.09% { opacity: 1; transform: translate(12px, 15px) scale(0.2) rotate(0deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.94%, 23.85% { opacity: 1; transform: translate(12px, 10.2px) scale(1) rotate(0deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.28%, 68.72% { opacity: 1; transform: translate(14.4px, 12.3px) scale(0.6) rotate(150deg); animation-timing-function: steps(1, end); }
-  68.81%, 100% { opacity: 0; transform: translate(12px, 15px) scale(0.2) rotate(0deg); }
-}
-@keyframes la-refresh-cw-off-leaf {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  10.09% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.94%, 23.85% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.28%, 59.54% { opacity: 1; transform: rotate(50deg) scale(.7); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.72% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  68.81%, 100% { opacity: 0; transform: scale(.2); }
+  0%, 9.78% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.35% { transform: rotate(-40deg); animation-timing-function: cubic-bezier(.5, 0, .6, .9); }
+  68.48% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
+  68.59%, 100% { transform: none; }
 }
 @keyframes la-refresh-cw-off-slash {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11.93% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
-  12.02% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
-  58.72% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  68.81%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  14.13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  14.24% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  57.61% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  68.59%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-refresh-cw-off .la-refresh-cw-off__knock, .la-refresh-cw-off .la-refresh-cw-off__fx-heal, .la-refresh-cw-off .la-refresh-cw-off__fit, .la-refresh-cw-off .la-refresh-cw-off__spin, .la-refresh-cw-off .la-refresh-cw-off__fx-stem, .la-refresh-cw-off .la-refresh-cw-off__fx-bloom, .la-refresh-cw-off .la-refresh-cw-off__fx-leaf, .la-refresh-cw-off .la-refresh-cw-off__slash { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-refresh-cw-off .la-refresh-cw-off__knock, .la-refresh-cw-off .la-refresh-cw-off__fx-heal, .la-refresh-cw-off .la-refresh-cw-off__fit, .la-refresh-cw-off .la-refresh-cw-off__spin, .la-refresh-cw-off .la-refresh-cw-off__slash { animation: none !important; } }
 `
 
 export function RefreshCwOffIcon({ size = 24, animate, className, ...props }: RefreshCwOffIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const flowerId = `la-refresh-cw-off-flower-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -93,12 +64,6 @@ export function RefreshCwOffIcon({ size = 24, animate, className, ...props }: Re
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={flowerId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <circle className="la-refresh-cw-off__fx-bloom" r=".8" fill="black" stroke="none" />
-        </mask>
-      </defs>
       <g className="la-refresh-cw-off__knock">
         <g className="la-refresh-cw-off__fit">
           <g className="la-refresh-cw-off__spin">
@@ -111,11 +76,6 @@ export function RefreshCwOffIcon({ size = 24, animate, className, ...props }: Re
             <path className="la-refresh-cw-off__fx-heal" d="M5.64 5.64A9 9 0 0 1 9.13 3.47M18.36 18.36A9 9 0 0 0 20.53 14.87" />
           </g>
         </g>
-        <g mask={`url(#${flowerId})`}>
-        <path className="la-refresh-cw-off__fx-stem" strokeWidth={1.5} d="M12 15.6C12 14.2 12 12.6 12 11" />
-        <path className="la-refresh-cw-off__fx-leaf" fill="currentColor" stroke="none" d="M12 15.4c0-1.5 1.1-2.4 2.9-2.4 0 1.7-1.2 2.5-2.9 2.4z" />
-        <path className="la-refresh-cw-off__fx-bloom" fill="currentColor" stroke="none" d="M1.25 -1.50a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0zM2.68 -0.46a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0zM2.13 1.21a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0zM0.37 1.21a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0zM-0.18 -0.46a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0z" />
-      </g>
         <path className="la-refresh-cw-off__slash" pathLength={1} d="M22 22 2 2" />
       </g>
     </svg>

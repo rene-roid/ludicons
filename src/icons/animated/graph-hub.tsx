@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface GraphHubIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,87 +6,67 @@ export interface GraphHubIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Everything goes through the hub: the left node calls in, and the hub wakes up and looks its way; the call climbs the line
-// to it, it takes it, glances down at the other two and passes it on to both of them at once, and they light up.
-// The eyes are cut out of the lit hub by a mask.
+// The hub connects its nodes: the three lines are reeled up into it and it loads up solid, then they shoot down
+// one after another and each node lights up solid as its line plugs in; they hold for a beat and all go out
+// together.
 const css = `
-.la-graph-hub .la-graph-hub__fx-in { offset-path: path('M4 19V11A4 4 0 0 1 8 7'); offset-rotate: 0deg; }
-.la-graph-hub .la-graph-hub__fx-down { offset-path: path('M12 11V19'); offset-rotate: 0deg; }
-.la-graph-hub .la-graph-hub__fx-right { offset-path: path('M16 7A4 4 0 0 1 20 11V19'); offset-rotate: 0deg; }
-.la-graph-hub .la-graph-hub__fx-in, .la-graph-hub .la-graph-hub__fx-down, .la-graph-hub .la-graph-hub__fx-right, .la-graph-hub .la-graph-hub__fx-hub { opacity: 0; }
-.la-graph-hub:hover .la-graph-hub__hub, .la-graph-hub.la-on .la-graph-hub__hub { animation: la-graph-hub-gone 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__caller, .la-graph-hub.la-on .la-graph-hub__caller { animation: la-graph-hub-call 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__node-b, .la-graph-hub.la-on .la-graph-hub__node-b { animation: la-graph-hub-light-b 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__node-c, .la-graph-hub.la-on .la-graph-hub__node-c { animation: la-graph-hub-light-c 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__fx-in, .la-graph-hub.la-on .la-graph-hub__fx-in { animation: la-graph-hub-in 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__fx-down, .la-graph-hub.la-on .la-graph-hub__fx-down { animation: la-graph-hub-down 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__fx-right, .la-graph-hub.la-on .la-graph-hub__fx-right { animation: la-graph-hub-right 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__fx-hub, .la-graph-hub.la-on .la-graph-hub__fx-hub { animation: la-graph-hub-hub 1.2s both; }
-.la-graph-hub:hover .la-graph-hub__eyes, .la-graph-hub.la-on .la-graph-hub__eyes { animation: la-graph-hub-look 1.2s both; }
-@keyframes la-graph-hub-gone {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  12.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  81.67%, 100% { opacity: 1; }
+.la-graph-hub .la-graph-hub__fx-hub, .la-graph-hub .la-graph-hub__fx-n1, .la-graph-hub .la-graph-hub__fx-n2, .la-graph-hub .la-graph-hub__fx-n3 { opacity: 0; }
+.la-graph-hub .la-graph-hub__fx-hub { transform-box: view-box; transform-origin: 12px 7px; }
+.la-graph-hub .la-graph-hub__fx-n1, .la-graph-hub .la-graph-hub__fx-n2, .la-graph-hub .la-graph-hub__fx-n3 { transform-box: fill-box; transform-origin: center; }
+.la-graph-hub:hover .la-graph-hub__l1, .la-graph-hub.la-on .la-graph-hub__l1 { animation: la-graph-hub-l1 0.96s both; }
+.la-graph-hub:hover .la-graph-hub__l2, .la-graph-hub.la-on .la-graph-hub__l2 { animation: la-graph-hub-l2 0.96s both; }
+.la-graph-hub:hover .la-graph-hub__l3, .la-graph-hub.la-on .la-graph-hub__l3 { animation: la-graph-hub-l3 0.96s both; }
+.la-graph-hub:hover .la-graph-hub__fx-hub, .la-graph-hub.la-on .la-graph-hub__fx-hub { animation: la-graph-hub-hub 0.96s both; }
+.la-graph-hub:hover .la-graph-hub__fx-n1, .la-graph-hub.la-on .la-graph-hub__fx-n1 { animation: la-graph-hub-n1 0.96s both; }
+.la-graph-hub:hover .la-graph-hub__fx-n2, .la-graph-hub.la-on .la-graph-hub__fx-n2 { animation: la-graph-hub-n2 0.96s both; }
+.la-graph-hub:hover .la-graph-hub__fx-n3, .la-graph-hub.la-on .la-graph-hub__fx-n3 { animation: la-graph-hub-n3 0.96s both; }
+@keyframes la-graph-hub-l1 {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 27.08% { stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  41.67%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-graph-hub-call {
-  0% { fill: none; r: 2px; animation-timing-function: steps(1, end); }
-  .83% { fill: currentColor; r: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  7.5% { fill: currentColor; r: 2.7px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.83% { fill: currentColor; r: 2px; animation-timing-function: steps(1, end); }
-  27.5%, 100% { fill: none; r: 2px; }
+@keyframes la-graph-hub-l2 {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 34.38% { stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  46.88%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-graph-hub-light-b {
-  0% { fill: none; r: 2px; animation-timing-function: steps(1, end); }
-  63.33% { fill: currentColor; r: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70% { fill: currentColor; r: 2.7px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78.33% { fill: currentColor; r: 2px; animation-timing-function: steps(1, end); }
-  90.83%, 100% { fill: none; r: 2px; }
-}
-@keyframes la-graph-hub-light-c {
-  0% { fill: none; r: 2px; animation-timing-function: steps(1, end); }
-  66.67% { fill: currentColor; r: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  73.33% { fill: currentColor; r: 2.7px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  81.67% { fill: currentColor; r: 2px; animation-timing-function: steps(1, end); }
-  94.17%, 100% { fill: none; r: 2px; }
-}
-@keyframes la-graph-hub-in {
-  0% { opacity: 0; offset-distance: 0%; animation-timing-function: steps(1, end); }
-  15% { opacity: 1; offset-distance: 0%; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  35.83% { opacity: 1; offset-distance: 80%; animation-timing-function: steps(1, end); }
-  37.5%, 100% { opacity: 0; offset-distance: 80%; }
-}
-@keyframes la-graph-hub-down {
-  0% { opacity: 0; offset-distance: 25%; animation-timing-function: steps(1, end); }
-  53.33% { opacity: 1; offset-distance: 25%; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  64.17% { opacity: 1; offset-distance: 100%; animation-timing-function: steps(1, end); }
-  65.83%, 100% { opacity: 0; offset-distance: 100%; }
-}
-@keyframes la-graph-hub-right {
-  0% { opacity: 0; offset-distance: 18%; animation-timing-function: steps(1, end); }
-  51.67% { opacity: 1; offset-distance: 18%; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  67.5% { opacity: 1; offset-distance: 100%; animation-timing-function: steps(1, end); }
-  69.17%, 100% { opacity: 0; offset-distance: 100%; }
+@keyframes la-graph-hub-l3 {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 41.67% { stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  56.25%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-graph-hub-hub {
-  0% { opacity: 0; r: 4.5px; animation-timing-function: steps(1, end); }
-  9.17% { opacity: 1; r: 4.5px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.83% { opacity: 1; r: 5px; animation-timing-function: linear; }
-  35.83% { opacity: 1; r: 5px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41.67% { opacity: 1; r: 5.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  51.67% { opacity: 1; r: 5px; animation-timing-function: steps(1, end); }
-  81.67%, 100% { opacity: 0; r: 5px; }
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  9.38% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.88%, 77.08% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.79% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  94.9%, 100% { opacity: 0; transform: scale(0); }
 }
-@keyframes la-graph-hub-look {
-  0%, 9.17% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.83%, 36.67% { transform: translate(-1px, .6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45%, 68.33% { transform: translate(1px, 1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  77.5%, 100% { transform: translate(0, 0); }
+@keyframes la-graph-hub-n1 {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  36.46% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.96%, 77.08% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.79% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  94.9%, 100% { opacity: 0; transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-graph-hub .la-graph-hub__hub, .la-graph-hub .la-graph-hub__caller, .la-graph-hub .la-graph-hub__node-b, .la-graph-hub .la-graph-hub__node-c, .la-graph-hub .la-graph-hub__fx-in, .la-graph-hub .la-graph-hub__fx-down, .la-graph-hub .la-graph-hub__fx-right, .la-graph-hub .la-graph-hub__fx-hub, .la-graph-hub .la-graph-hub__eyes { animation: none !important; } }
+@keyframes la-graph-hub-n2 {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  42.71% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.21%, 77.08% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.79% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  94.9%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes la-graph-hub-n3 {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  51.04% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63.54%, 77.08% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.79% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  94.9%, 100% { opacity: 0; transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-graph-hub .la-graph-hub__l1, .la-graph-hub .la-graph-hub__l2, .la-graph-hub .la-graph-hub__l3, .la-graph-hub .la-graph-hub__fx-hub, .la-graph-hub .la-graph-hub__fx-n1, .la-graph-hub .la-graph-hub__fx-n2, .la-graph-hub .la-graph-hub__fx-n3 { animation: none !important; } }
 `
 
 export function GraphHubIcon({ size = 24, animate, className, ...props }: GraphHubIconProps) {
-  const id = `la-graph-hub-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -102,30 +82,17 @@ export function GraphHubIcon({ size = 24, animate, className, ...props }: GraphH
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-eyes`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <path fill="#fff" stroke="none" d="M-6-6h36v36H-6z" />
-          <g className="la-graph-hub__eyes" stroke="#000" strokeWidth={1.5}>
-            <path d="M10.8 5.9v1.2" />
-            <path d="M13.2 5.9v1.2" />
-          </g>
-        </mask>
-      </defs>
-      <circle className="la-graph-hub__hub" cx="12" cy="7" r="4" />
-      <circle className="la-graph-hub__caller" cx="4" cy="19" r="2" />
-      <circle className="la-graph-hub__node-b" cx="12" cy="19" r="2" />
-      <circle className="la-graph-hub__node-c" cx="20" cy="19" r="2" />
-      <path d="M8 7a4 4 0 0 0-4 4v6" />
-      <path d="M12 11v6" />
-      <path d="M16 7a4 4 0 0 1 4 4v6" />
-      <g fill="currentColor" stroke="none">
-        <circle className="la-graph-hub__fx-in" r="2.6" />
-        <circle className="la-graph-hub__fx-down" r="2.6" />
-        <circle className="la-graph-hub__fx-right" r="2.6" />
-      </g>
-      <g mask={`url(#${id}-eyes)`}>
-        <circle className="la-graph-hub__fx-hub" cx="12" cy="7" r="5" fill="currentColor" stroke="none" />
-      </g>
+      <circle cx="12" cy="7" r="4" />
+      <circle cx="4" cy="19" r="2" />
+      <circle cx="12" cy="19" r="2" />
+      <circle cx="20" cy="19" r="2" />
+      <path className="la-graph-hub__l1" pathLength={1} d="M8 7a4 4 0 0 0-4 4v6" />
+      <path className="la-graph-hub__l2" pathLength={1} d="M12 11v6" />
+      <path className="la-graph-hub__l3" pathLength={1} d="M16 7a4 4 0 0 1 4 4v6" />
+      <circle className="la-graph-hub__fx-hub" cx="12" cy="7" r="4" fill="currentColor" stroke="none" />
+      <circle className="la-graph-hub__fx-n1" cx="4" cy="19" r="2" fill="currentColor" stroke="none" />
+      <circle className="la-graph-hub__fx-n2" cx="12" cy="19" r="2" fill="currentColor" stroke="none" />
+      <circle className="la-graph-hub__fx-n3" cx="20" cy="19" r="2" fill="currentColor" stroke="none" />
     </svg>
   )
 }

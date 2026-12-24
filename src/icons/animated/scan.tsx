@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ScanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,36 @@ export interface ScanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Caught it: a butterfly flutters up into the viewfinder and off into one corner, the frame snaps after it, it flutters away to the other, the frame after
-// it, until it settles in the middle; the brackets lock on, flash, and there is the picture, a white butterfly on black. Then it is gone.
-// The wings beat from the body, each half closing towards it; the picture is the same butterfly, cut out of a solid square.
+// Scanned: the four brackets spread, a bold laser line sweeps down between them and back up to the middle, and
+// there the brackets snap in and lock on as the line closes; then they open out again.
 const css = `
-.la-scan .la-scan__frame { transform-box: view-box; transform-origin: 12px 12px; }
-.la-scan .la-scan__fx-fly { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
-.la-scan .la-scan__fx-pic { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-scan .la-scan__fx-fly-w { transform-box: view-box; transform-origin: 0px 0px; opacity: 0; }
-.la-scan:hover .la-scan__frame, .la-scan.la-on .la-scan__frame { animation: la-scan-frame 1.65s both; }
-.la-scan:hover .la-scan__fx-fly, .la-scan.la-on .la-scan__fx-fly { animation: la-scan-fly 1.65s both; }
-.la-scan:hover .la-scan__fx-pic, .la-scan.la-on .la-scan__fx-pic { animation: la-scan-pic 1.65s both; }
-.la-scan:hover .la-scan__fx-fly-w, .la-scan.la-on .la-scan__fx-fly-w { animation: la-scan-fly-w 0.16s 0.06s 7 both; }
-@keyframes la-scan-frame {
+.la-scan .la-scan__fx-laser { opacity: 0; }
+.la-scan .la-scan__tl { --x: -1; --y: -1; }
+.la-scan .la-scan__tr { --x: 1; --y: -1; }
+.la-scan .la-scan__br { --x: 1; --y: 1; }
+.la-scan .la-scan__bl { --x: -1; --y: 1; }
+.la-scan:hover .la-scan__corner, .la-scan.la-on .la-scan__corner { animation: la-scan-corner 0.96s both; }
+.la-scan:hover .la-scan__fx-laser, .la-scan.la-on .la-scan__fx-laser { animation: la-scan-laser 0.96s both; }
+@keyframes la-scan-corner {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  7.88%, 18.18% { transform: scale(1.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30.3% { transform: translate(3.4px, -3.3px) scale(0.66); }
-  40% { transform: translate(3.2px, -3.3px) scale(0.66); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55.15% { transform: translate(-3.4px, 3.2px) scale(0.66); }
-  61.21% { transform: translate(-3.3px, 3.2px) scale(0.66); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  70.91% { transform: scale(.78); }
-  72.12% { transform: scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78.18%, 87.88% { transform: scale(.78); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.79%, 100% { transform: none; }
+  13.54%, 56.25% { transform: translate(calc(var(--x) * 1.1px), calc(var(--y) * 1.1px)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62.5%, 76.04% { transform: translate(calc(var(--x) * -3px), calc(var(--y) * -3px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.88%, 100% { transform: none; }
 }
-@keyframes la-scan-fly {
-  0% { opacity: 0; transform: translate(12px, 13px) scale(.2); animation-timing-function: steps(1, end); }
-  3.64% { opacity: 1; transform: translate(12px, 13px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  12.12% { opacity: 1; transform: translate(12px, 12px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  26.06% { opacity: 1; transform: translate(16.4px, 8px) rotate(18deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  37.58% { opacity: 1; transform: translate(15.2px, 9.4px) rotate(8deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.3% { opacity: 1; transform: translate(7.6px, 15.4px) rotate(-20deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  58.18% { opacity: 1; transform: translate(9px, 14.6px) rotate(-8deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  68.48%, 72.12% { opacity: 1; transform: translate(12px, 12px); animation-timing-function: steps(1, end); }
-  72.18%, 100% { opacity: 0; transform: none; }
+@keyframes la-scan-laser {
+  0% { opacity: 0; stroke-dasharray: .1 20; stroke-dashoffset: -7; transform: translate(0px, -5.5px); animation-timing-function: steps(1, end); }
+  6.25% { opacity: 1; stroke-dasharray: .1 20; stroke-dashoffset: -7; transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  15.63% { opacity: 1; stroke-dasharray: 14.7 20; stroke-dashoffset: 0; transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  38.54% { opacity: 1; stroke-dasharray: 14.7 20; stroke-dashoffset: 0; transform: translate(0px, 5.5px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  58.33% { opacity: 1; stroke-dasharray: 14.7 20; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76.04% { opacity: 1; stroke-dasharray: 4 20; stroke-dashoffset: -5; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.54% { opacity: 1; stroke-dasharray: .1 20; stroke-dashoffset: -7; transform: none; animation-timing-function: steps(1, end); }
+  89.58%, 100% { opacity: 0; stroke-dasharray: .1 20; stroke-dashoffset: -7; transform: none; }
 }
-@keyframes la-scan-pic {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  72.12%, 87.88% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95.15% { opacity: 1; transform: scale(.15); animation-timing-function: steps(1, end); }
-  95.21%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-scan-fly-w {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50% { opacity: 1; transform: scaleX(.4); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-scan .la-scan__frame, .la-scan .la-scan__fx-fly, .la-scan .la-scan__fx-pic, .la-scan .la-scan__fx-fly-w { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-scan .la-scan__corner, .la-scan .la-scan__fx-laser { animation: none !important; } }
 `
 
 export function ScanIcon({ size = 24, animate, className, ...props }: ScanIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const pictureId = `la-scan-picture-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,30 +51,11 @@ export function ScanIcon({ size = 24, animate, className, ...props }: ScanIconPr
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={pictureId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g transform="translate(12 12)" fill="black" stroke="none">
-            <path d="M0 .9C.6-1.6 2-3.3 3.5-3.2 4.9-3.1 4.7-.9 3.3 0 4.3.7 4 3 2.6 3 1.4 3 .5 2 0 .9z" />
-            <path d="M0 .9C-.6-1.6-2-3.3-3.5-3.2-4.9-3.1-4.7-.9-3.3 0-4.3.7-4 3-2.6 3-1.4 3-.5 2 0 .9z" />
-            <path stroke="black" strokeWidth={1.1} d="M0-1.4V3M0-1.2-.9-3.4M0-1.2.9-3.4" />
-          </g>
-        </mask>
-      </defs>
-      <g className="la-scan__frame">
-        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-      </g>
-      <g className="la-scan__fx-fly" fill="currentColor" stroke="none">
-        <path className="la-scan__fx-fly-w" d="M0 .9C.6-1.6 2-3.3 3.5-3.2 4.9-3.1 4.7-.9 3.3 0 4.3.7 4 3 2.6 3 1.4 3 .5 2 0 .9z" />
-        <path className="la-scan__fx-fly-w" d="M0 .9C-.6-1.6-2-3.3-3.5-3.2-4.9-3.1-4.7-.9-3.3 0-4.3.7-4 3-2.6 3-1.4 3-.5 2 0 .9z" />
-        <path className="la-scan__fx-fly-b" stroke="currentColor" strokeWidth={1.1} d="M0-1.4V3M0-1.2-.9-3.4M0-1.2.9-3.4" />
-      </g>
-      <g mask={`url(#${pictureId})`}>
-        <rect className="la-scan__fx-pic" x="6.6" y="6.6" width="10.8" height="10.8" rx="1.2" fill="currentColor" stroke="none" />
-      </g>
+      <path className="la-scan__corner la-scan__tl" d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path className="la-scan__corner la-scan__tr" d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path className="la-scan__corner la-scan__br" d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path className="la-scan__corner la-scan__bl" d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <path className="la-scan__fx-laser" d="M5 12h14" />
     </svg>
   )
 }

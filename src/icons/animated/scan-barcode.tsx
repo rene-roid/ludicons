@@ -6,64 +6,51 @@ export interface ScanBarcodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Whose stripes are these? The brackets spread, the laser runs down the bars, and behind it they turn out to be on a
-// zebra; the brackets snap in, it swishes its tail and tosses its head, and the laser runs back up and leaves only
-// the bars.
+// Scanned: the brackets spread, a laser line runs down the bars and leaves them thick and bold behind it, the
+// brackets snap in: read. Then the bars go back to size and the brackets open out.
 const css = `
-.la-scan-barcode .la-scan-barcode__frame { transform-box: view-box; transform-origin: 12px 12px; }
-.la-scan-barcode .la-scan-barcode__fx-laser, .la-scan-barcode .la-scan-barcode__fx-zebra { opacity: 0; }
-.la-scan-barcode .la-scan-barcode__head { transform-box: view-box; transform-origin: 13.5px 10.5px; }
-.la-scan-barcode .la-scan-barcode__tail { transform-box: view-box; transform-origin: 5.8px 10.6px; }
-.la-scan-barcode:hover .la-scan-barcode__frame, .la-scan-barcode.la-on .la-scan-barcode__frame { animation: la-scan-barcode-frame 1.6s both; }
-.la-scan-barcode:hover .la-scan-barcode__laser, .la-scan-barcode.la-on .la-scan-barcode__laser { animation: la-scan-barcode-laser 1.6s both; }
-.la-scan-barcode:hover .la-scan-barcode__fx-laser, .la-scan-barcode.la-on .la-scan-barcode__fx-laser { animation: la-scan-barcode-show-laser 1.6s both; }
-.la-scan-barcode:hover .la-scan-barcode__fx-zebra, .la-scan-barcode.la-on .la-scan-barcode__fx-zebra { animation: la-scan-barcode-show-zebra 1.6s both; }
-.la-scan-barcode:hover .la-scan-barcode__head, .la-scan-barcode.la-on .la-scan-barcode__head { animation: la-scan-barcode-head 1.6s both; }
-.la-scan-barcode:hover .la-scan-barcode__tail, .la-scan-barcode.la-on .la-scan-barcode__tail { animation: la-scan-barcode-tail 1.6s both; }
-@keyframes la-scan-barcode-frame {
+.la-scan-barcode .la-scan-barcode__fx-laser, .la-scan-barcode .la-scan-barcode__fx-ink { opacity: 0; }
+.la-scan-barcode .la-scan-barcode__tl { --x: -1; --y: -1; }
+.la-scan-barcode .la-scan-barcode__tr { --x: 1; --y: -1; }
+.la-scan-barcode .la-scan-barcode__br { --x: 1; --y: 1; }
+.la-scan-barcode .la-scan-barcode__bl { --x: -1; --y: 1; }
+.la-scan-barcode:hover .la-scan-barcode__corner, .la-scan-barcode.la-on .la-scan-barcode__corner { animation: la-scan-barcode-corner 1s both; }
+.la-scan-barcode:hover .la-scan-barcode__fx-laser, .la-scan-barcode.la-on .la-scan-barcode__fx-laser { animation: la-scan-barcode-laser 1s both; }
+.la-scan-barcode:hover .la-scan-barcode__level, .la-scan-barcode.la-on .la-scan-barcode__level { animation: la-scan-barcode-level 1s both; }
+.la-scan-barcode:hover .la-scan-barcode__fx-ink, .la-scan-barcode.la-on .la-scan-barcode__fx-ink { animation: la-scan-barcode-ink 1s both; }
+@keyframes la-scan-barcode-corner {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10%, 35.63% { transform: scale(1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  38.75% { transform: scale(1.02); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45%, 89.38% { transform: scale(1.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.75%, 100% { transform: none; }
+  13%, 48% { transform: translate(calc(var(--x) * 1.1px), calc(var(--y) * 1.1px)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  54%, 69% { transform: translate(calc(var(--x) * -0.9px), calc(var(--y) * -0.9px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89%, 100% { transform: none; }
 }
 @keyframes la-scan-barcode-laser {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  10.63%, 11.25% { transform: translate(0px, 3.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35%, 67.5% { transform: translate(0px, 20.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.38% { transform: translate(0px, 3.8px); animation-timing-function: steps(1, end); }
-  90%, 100% { transform: none; }
+  0% { opacity: 0; transform: translate(0px, -0.5px); animation-timing-function: steps(1, end); }
+  11% { opacity: 1; transform: translate(0px, -0.5px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  48% { opacity: 1; transform: translate(0px, 12.5px); animation-timing-function: steps(1, end); }
+  48.5% { opacity: 0; transform: translate(0px, 12.5px); }
+  100% { opacity: 0; transform: translate(0px, 12.5px); }
 }
-@keyframes la-scan-barcode-show-laser {
+@keyframes la-scan-barcode-level {
+  0% { transform: translate(0px, -20px); animation-timing-function: steps(1, end); }
+  11% { transform: translate(0px, -18.5px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  48%, 69% { transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { transform: translate(0px, 19px); animation-timing-function: steps(1, end); }
+  90.5%, 100% { transform: none; }
+}
+@keyframes la-scan-barcode-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  11.25% { opacity: 1; animation-timing-function: steps(1, end); }
-  35.63% { opacity: 0; animation-timing-function: steps(1, end); }
-  67.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  89.38%, 100% { opacity: 0; }
+  11% { opacity: 1; animation-timing-function: steps(1, end); }
+  90%, 100% { opacity: 0; }
 }
-@keyframes la-scan-barcode-show-zebra {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  11.25% { opacity: 1; animation-timing-function: steps(1, end); }
-  89.38%, 100% { opacity: 0; }
-}
-@keyframes la-scan-barcode-head {
-  0%, 41.25% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  47.5% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53.75% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60%, 100% { transform: none; }
-}
-@keyframes la-scan-barcode-tail {
-  0%, 41.25% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  47.5% { transform: rotate(34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53.75% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  59.38% { transform: rotate(34deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  65.63%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-scan-barcode .la-scan-barcode__frame, .la-scan-barcode .la-scan-barcode__laser, .la-scan-barcode .la-scan-barcode__fx-laser, .la-scan-barcode .la-scan-barcode__fx-zebra, .la-scan-barcode .la-scan-barcode__head, .la-scan-barcode .la-scan-barcode__tail { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-scan-barcode .la-scan-barcode__corner, .la-scan-barcode .la-scan-barcode__fx-laser, .la-scan-barcode .la-scan-barcode__level, .la-scan-barcode .la-scan-barcode__fx-ink { animation: none !important; } }
 `
 
 export function ScanBarcodeIcon({ size = 24, animate, className, ...props }: ScanBarcodeIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const slitId = `la-scan-barcode-slit-${uid}`
+  const doneId = `la-scan-barcode-done-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -80,58 +67,27 @@ export function ScanBarcodeIcon({ size = 24, animate, className, ...props }: Sca
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-scan-barcode-below-${uid}`}>
-          <path className="la-scan-barcode__laser" d="M0 0h24v24H0z" />
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={slitId}>
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-scan-barcode__fx-laser" stroke="#000" strokeWidth={5} d="M4 6h16" />
+        </mask>
+        <clipPath id={doneId}>
+          <path className="la-scan-barcode__level" d="M0 0h24v24H0z" />
         </clipPath>
-        <clipPath id={`la-scan-barcode-above-${uid}`}>
-          <path className="la-scan-barcode__laser" d="M0-24h24v24H0z" />
-        </clipPath>
-        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={`la-scan-barcode-slit-${uid}`}>
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <g className="la-scan-barcode__laser">
-            <path className="la-scan-barcode__fx-laser" stroke="#000" strokeWidth={3.8} d="M2 0h20" />
-          </g>
-        </mask>
-        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={`la-scan-barcode-stripes-${uid}`}>
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path stroke="#000" strokeWidth={1.3} d="m7.8 8.6-.3 4.2M10.1 8.6 10 12.8M12.4 8.6v4.2" />
-        </mask>
-        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={`la-scan-barcode-face-${uid}`}>
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path stroke="#000" strokeWidth={1.1} d="m12.9 7.6 3 1.9" />
-          <circle cx="16.3" cy="7.3" r=".55" fill="#000" stroke="none" />
-        </mask>
       </defs>
-      <g className="la-scan-barcode__frame">
-        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-      </g>
-      <g mask={`url(#la-scan-barcode-slit-${uid})`}>
-        <g clipPath={`url(#la-scan-barcode-below-${uid})`}>
-          <path d="M8 7v10" />
-          <path d="M12 7v10" />
-          <path d="M17 7v10" />
-        </g>
-        <g clipPath={`url(#la-scan-barcode-above-${uid})`}>
-          <g mask={`url(#la-scan-barcode-stripes-${uid})`}>
-            <path className="la-scan-barcode__fx-zebra" fill="currentColor" stroke="none" d="M5 11.8c0-1.4.9-2.3 2.3-2.3h7v4.9H6c-.7-.7-1-1.6-1-2.6z" />
-          </g>
-          <path className="la-scan-barcode__fx-zebra" strokeWidth={1.5} d="M6.2 13.5v4.6M8.6 13.8v4.3M11.6 13.8v4.3M13.9 13v5.1" />
-          <g className="la-scan-barcode__tail">
-            <path className="la-scan-barcode__fx-zebra" strokeWidth={1.2} d="M5.8 10.6C4.7 11 4.4 12 4.3 13.6" />
-          </g>
-          <g className="la-scan-barcode__head">
-            <g mask={`url(#la-scan-barcode-face-${uid})`}>
-              <path className="la-scan-barcode__fx-zebra" fill="currentColor" stroke="none" d="M11.2 10c1.1-1.5 2-3 2.8-4.4l.6-1.4 1.1 1.3c1.6.4 3 1.7 4 3 .7 1-.2 2.2-1.4 1.9l-2.2-.5c-.5 1.2-.9 2.4-1.8 3.4z" />
-            </g>
-          </g>
+      <path className="la-scan-barcode__corner la-scan-barcode__tl" d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path className="la-scan-barcode__corner la-scan-barcode__tr" d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path className="la-scan-barcode__corner la-scan-barcode__br" d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path className="la-scan-barcode__corner la-scan-barcode__bl" d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <g mask={`url(#${slitId})`}>
+        <path d="M8 7v10" />
+        <path d="M12 7v10" />
+        <path d="M17 7v10" />
+        <g clipPath={`url(#${doneId})`}>
+          <path className="la-scan-barcode__fx-ink" strokeWidth={3} strokeLinecap="butt" d="M8 6v12M12 6v12M17 6v12" />
         </g>
       </g>
-      <g className="la-scan-barcode__laser">
-        <path className="la-scan-barcode__fx-laser" strokeWidth={1.4} d="M4.8 0h14.4" />
-      </g>
+      <path className="la-scan-barcode__fx-laser" d="M4 6h16" />
     </svg>
   )
 }

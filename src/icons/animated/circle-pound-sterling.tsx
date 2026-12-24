@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CirclePoundSterlingIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,48 @@ export interface CirclePoundSterlingIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// What is it worth today? The coin is an exchange counter: the pound sign rolls away and a strip of solid gold comes
-// down with the other currencies struck into it, one after another, until it stops on this one, white on gold:
-// ka-ching. It shines for a moment, then the counter rolls on and the coin is plain again. The coin (the ring) gives
-// a pixel as the counter stops.
+// Struck like a coin: the bars are pulled out and the hook runs off and is written again right behind itself in
+// one bold sweep, the base and then the bar strike across it, and the rim of the coin takes the blow and stands
+// out thick with it before both settle.
 const css = `
-.la-circle-pound-sterling .la-circle-pound-sterling__fx-more { opacity: 0; }
-.la-circle-pound-sterling:hover .la-circle-pound-sterling__reel, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__reel { animation: la-circle-pound-sterling-roll 1.2s both; }
-.la-circle-pound-sterling:hover .la-circle-pound-sterling__coin, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__coin { animation: la-circle-pound-sterling-stop 1.2s both; }
-.la-circle-pound-sterling:hover .la-circle-pound-sterling__fx-more, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__fx-more { animation: la-circle-pound-sterling-more-show 1.2s both; }
-@keyframes la-circle-pound-sterling-roll {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  5.83% { transform: translate(0px, -1.2px); animation-timing-function: cubic-bezier(.45, .05, .3, 1); }
-  51.67% { transform: translate(0px, 51px); animation-timing-function: linear; }
-  69.17% { transform: translate(0px, 51px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  92.5% { transform: translate(0px, 68px); animation-timing-function: steps(1, end); }
-  92.92%, 100% { transform: none; }
+.la-circle-pound-sterling:hover .la-circle-pound-sterling__sign, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__sign { animation: la-circle-pound-sterling-weight 0.95s both; }
+.la-circle-pound-sterling:hover .la-circle-pound-sterling__rim, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__rim { animation: la-circle-pound-sterling-rim 0.95s both; }
+.la-circle-pound-sterling:hover .la-circle-pound-sterling__hook, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__hook { animation: la-circle-pound-sterling-hook 0.95s both; }
+.la-circle-pound-sterling:hover .la-circle-pound-sterling__base, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__base { animation: la-circle-pound-sterling-base 0.95s both; }
+.la-circle-pound-sterling:hover .la-circle-pound-sterling__bar, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__bar { animation: la-circle-pound-sterling-bar 0.95s both; }
+@keyframes la-circle-pound-sterling-weight {
+  0%, 21.05% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26.32%, 77.89% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.89%, 100% { stroke-width: 2px; }
 }
-@keyframes la-circle-pound-sterling-stop {
-  0% { transform: none; animation-timing-function: linear; }
-  43.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.17% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.33%, 100% { transform: none; }
+@keyframes la-circle-pound-sterling-rim {
+  0%, 63.16% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  69.47%, 77.89% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.89%, 100% { stroke-width: 2px; }
 }
-@keyframes la-circle-pound-sterling-more-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.42% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.92%, 100% { opacity: 0; }
+@keyframes la-circle-pound-sterling-hook {
+  0%, 4.21% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  47.37% { stroke-dasharray: 1.05 .5; stroke-dashoffset: -1.55; animation-timing-function: steps(1, end); }
+  47.89%, 100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-pound-sterling .la-circle-pound-sterling__reel, .la-circle-pound-sterling .la-circle-pound-sterling__coin, .la-circle-pound-sterling .la-circle-pound-sterling__fx-more { animation: none !important; } }
+@keyframes la-circle-pound-sterling-base {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  12.63% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  12.74% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  43.16% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  53.68%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes la-circle-pound-sterling-bar {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  12.63% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  12.74% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  53.68% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  64.21%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-pound-sterling .la-circle-pound-sterling__sign, .la-circle-pound-sterling .la-circle-pound-sterling__rim, .la-circle-pound-sterling .la-circle-pound-sterling__hook, .la-circle-pound-sterling .la-circle-pound-sterling__base, .la-circle-pound-sterling .la-circle-pound-sterling__bar { animation: none !important; } }
 `
 
 export function CirclePoundSterlingIcon({ size = 24, animate, className, ...props }: CirclePoundSterlingIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,32 +63,11 @@ export function CirclePoundSterlingIcon({ size = 24, animate, className, ...prop
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={`la-circle-pound-sterling-coin-${uid}`}>
-          <circle cx="12" cy="12" r="10" />
-        </clipPath>
-        <mask id={`la-circle-pound-sterling-struck-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-60" width="48" height="100">
-          <path fill="#fff" stroke="none" d="M-12 -60h48v100h-48z" />
-          <g stroke="#000">
-            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6" transform="translate(0 -17)" />
-            <path d="M15 9.4a4 4 0 1 0 0 5.2M7 12h5" transform="translate(0 -34)" />
-            <path d="M10 16V9.5a1 1 0 0 1 5 0M8 12h4M8 16h7" transform="translate(0 -51)" />
-          </g>
-        </mask>
-      </defs>
-      <g className="la-circle-pound-sterling__coin">
-        <g clipPath={`url(#la-circle-pound-sterling-coin-${uid})`}>
-          <g className="la-circle-pound-sterling__reel">
-            <path d="M10 16V9.5a1 1 0 0 1 5 0" />
-            <path d="M8 12h4" />
-            <path d="M8 16h7" />
-            <g className="la-circle-pound-sterling__fx-more">
-              <path className="la-circle-pound-sterling__fx-more-gold" mask={`url(#la-circle-pound-sterling-struck-${uid})`} fill="currentColor" stroke="none" d="M0 -47.5h24v51H0z" />
-              <path className="la-circle-pound-sterling__fx-more-last" d="M10 16V9.5a1 1 0 0 1 5 0M8 12h4M8 16h7" transform="translate(0 -68)" />
-            </g>
-          </g>
-        </g>
-        <circle cx="12" cy="12" r="10" />
+      <circle className="la-circle-pound-sterling__rim" cx="12" cy="12" r="10" />
+      <g className="la-circle-pound-sterling__sign">
+        <path className="la-circle-pound-sterling__hook" pathLength={1} d="M10 16V9.5a1 1 0 0 1 5 0" />
+        <path className="la-circle-pound-sterling__bar" pathLength={1} d="M8 12h4" />
+        <path className="la-circle-pound-sterling__base" pathLength={1} d="M8 16h7" />
       </g>
     </svg>
   )

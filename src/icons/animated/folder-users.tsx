@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface FolderUsersIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,52 +6,41 @@ export interface FolderUsersIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Hide and seek: the friend slips away behind the first person and hides in the folder; they look for them on the left while the friend peeks out on the right, and look right while the friend is over on the left.
+// Shared: the second person steps back behind the first and out again to join them, the first one turns solid, and
+// from the pair the ink spreads over the whole folder; then it runs back to them.
 const css = `
-.la-folder-users { overflow: visible; }
-.la-folder-users__fx-right, .la-folder-users__fx-left, .la-folder-users__fx-eyes { opacity: 0; }
-.la-folder-users:hover .la-folder-users__friend, .la-folder-users.la-on .la-folder-users__friend { animation: la-folder-users-hide 1.2s both; }
-.la-folder-users:hover .la-folder-users__fx-eyes, .la-folder-users.la-on .la-folder-users__fx-eyes { animation: la-folder-users-seek 1.2s both; }
-.la-folder-users:hover .la-folder-users__fx-right, .la-folder-users.la-on .la-folder-users__fx-right { animation: la-folder-users-right 1.2s both; }
-.la-folder-users:hover .la-folder-users__fx-left, .la-folder-users.la-on .la-folder-users__fx-left { animation: la-folder-users-left 1.2s both; }
-@keyframes la-folder-users-hide {
-  0% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  12% { transform: translateX(-7px); opacity: 1; animation-timing-function: steps(1, end); }
-  13% { transform: translateX(-7px); opacity: 0; animation-timing-function: steps(1, end); }
-  78% { transform: translateX(-7px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94%, 100% { transform: none; opacity: 1; }
+.la-folder-users__spread { transform-box: view-box; transform-origin: 15px 17px; }
+.la-folder-users__fx-ink, .la-folder-users__fx-solid { opacity: 0; }
+.la-folder-users:hover .la-folder-users__second, .la-folder-users.la-on .la-folder-users__second { animation: la-folder-users-second 1s both; }
+.la-folder-users:hover .la-folder-users__fx-solid, .la-folder-users.la-on .la-folder-users__fx-solid { animation: la-folder-users-fx-solid-show 1s steps(1, end) both; }
+.la-folder-users:hover .la-folder-users__fx-ink, .la-folder-users.la-on .la-folder-users__fx-ink { animation: la-folder-users-fx-ink-show 1s steps(1, end) both; }
+.la-folder-users:hover .la-folder-users__spread, .la-folder-users.la-on .la-folder-users__spread { animation: la-folder-users-spread 1s both; }
+@keyframes la-folder-users-second {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  16%, 18% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
+  31%, 100% { transform: none; }
 }
-@keyframes la-folder-users-seek {
-  0% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
-  13% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  20%, 42% { transform: translateX(-.5px); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  50%, 74% { transform: translateX(.5px); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  82% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
-  94%, 100% { transform: none; opacity: 0; }
+@keyframes la-folder-users-fx-solid-show {
+  0% { opacity: 0; }
+  27% { opacity: 1; }
+  90%, 100% { opacity: 0; }
 }
-@keyframes la-folder-users-right {
-  0% { transform: translateY(9px); opacity: 0; animation-timing-function: steps(1, end); }
-  17% { transform: translateY(9px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26%, 38% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: translateY(9px); opacity: 1; animation-timing-function: steps(1, end); }
-  45.1%, 100% { transform: translateY(9px); opacity: 0; }
+@keyframes la-folder-users-fx-ink-show {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  90%, 100% { opacity: 0; }
 }
-@keyframes la-folder-users-left {
-  0% { transform: translateY(9px); opacity: 0; animation-timing-function: steps(1, end); }
-  47% { transform: translateY(9px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56%, 68% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  75% { transform: translateY(9px); opacity: 1; animation-timing-function: steps(1, end); }
-  75.1%, 100% { transform: translateY(9px); opacity: 0; }
+@keyframes la-folder-users-spread {
+  0%, 30% { transform: scale(.24); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  52%, 70% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  90% { transform: scale(.24); animation-timing-function: steps(1, end); }
+  90.1%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-folder-users .la-folder-users__friend, .la-folder-users .la-folder-users__fx-eyes, .la-folder-users .la-folder-users__fx-right, .la-folder-users .la-folder-users__fx-left { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-folder-users .la-folder-users__second, .la-folder-users .la-folder-users__fx-solid, .la-folder-users .la-folder-users__fx-ink, .la-folder-users .la-folder-users__spread { animation: none !important; } }
 `
 
 export function FolderUsersIcon({ size = 24, animate, className, ...props }: FolderUsersIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const slotId = `la-folder-users-slot-${uid}`
-  const tabId = `la-folder-users-tab-${uid}`
-  const frontId = `la-folder-users-front-${uid}`
-
+  const id = `la-folder-users-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,37 +57,32 @@ export function FolderUsersIcon({ size = 24, animate, className, ...props }: Fol
     >
       <style>{css}</style>
       <defs>
-        <mask id={slotId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="19.7" fill="white" />
+        <clipPath id={`${id}-inside`}><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.67-.9l-.81-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></clipPath>
+        <mask id={`${id}-around`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path d="M13 12a3 3 0 0 1 0 6 4 4 0 0 1 4 4H9a4 4 0 0 1 4-4 3 3 0 0 1 0-6" fill="#000" stroke="#000" strokeWidth="5" />
+          <path d="M22 22a4 4 0 0 0-1.76-3.314 1 1 0 0 1-.14-1.543 3 3 0 0 0-.6-4.741h-6v9z" fill="#000" stroke="#000" strokeWidth="5" />
         </mask>
-        <mask id={tabId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="16.7" fill="white" />
-        </mask>
-        <mask id={frontId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <path d="M13 15v.01" stroke="black" strokeWidth={10.6} />
-          <path d="M17 24v-2a4 4 0 0 0-8 0v2z" fill="black" stroke="black" strokeWidth={4.4} />
+        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path d="M13 12a3 3 0 0 1 0 6 4 4 0 0 1 4 4H9a4 4 0 0 1 4-4 3 3 0 0 1 0-6" fill="#000" stroke="#000" strokeWidth="4" />
         </mask>
       </defs>
-      <g mask={`url(#${slotId})`}>
-          <g className="la-folder-users__fx-right">
-            <circle className="la-folder-users__fx-right-head" cx="16.2" cy="2.6" r="3.5" />
-            <path className="la-folder-users__fx-right-eyes" strokeWidth={1.7} d="M15.05 2.9v.01M17.35 2.9v.01" />
+      <g clipPath={`url(#${id}-inside)`}>
+        <g mask={`url(#${id}-around)`}>
+          <g className="la-folder-users__spread">
+            <circle className="la-folder-users__fx-ink" cx="15" cy="17" r="21" fill="currentColor" stroke="none" />
           </g>
         </g>
-        <g mask={`url(#${tabId})`}>
-          <g className="la-folder-users__fx-left">
-            <circle className="la-folder-users__fx-left-head" cx="6" cy="-0.4" r="3.5" />
-            <path className="la-folder-users__fx-left-eyes" strokeWidth={1.7} d="M4.85 -0.10000000000000003v.01M7.15 -0.10000000000000003v.01" />
-          </g>
-        </g>
-        <path d="M5.254 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.255" />
-        <g mask={`url(#${frontId})`}>
-          <path className="la-folder-users__friend" d="M22 22a4 4 0 0 0-1.76-3.314 1 1 0 0 1-.14-1.543 3 3 0 0 0-.6-4.741" />
-        </g>
-        <path d="M17 22a4 4 0 0 0-8 0" />
-        <circle cx="13" cy="15" r="3" />
-        <path className="la-folder-users__fx-eyes" strokeWidth={1.4} d="M12.05 15v.01M13.95 15v.01" />
+      </g>
+      <path d="M5.254 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.255" />
+      <g mask={`url(#${id}-behind)`}>
+        <path className="la-folder-users__second" d="M22 22a4 4 0 0 0-1.76-3.314 1 1 0 0 1-.14-1.543 3 3 0 0 0-.6-4.741" />
+      </g>
+      <circle cx="13" cy="15" r="3" />
+      <path d="M17 22a4 4 0 0 0-8 0" />
+      <circle className="la-folder-users__fx-solid" cx="13" cy="15" r="3" fill="currentColor" />
+      <path className="la-folder-users__fx-solid" d="M17 22a4 4 0 0 0-8 0z" fill="currentColor" />
     </svg>
   )
 }

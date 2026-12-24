@@ -8,51 +8,37 @@ export interface FlagTriangleLeftPlayfulIconProps extends Omit<SVGProps<SVGSVGEl
 
 // The perfect putt: the green spreads out around the pin, the ball comes rolling up slower and slower, stops on the
 // lip of the hole, thinks about it, and drops in, and the pennant flaps for joy. Shared by the flags: the wind gets
-// up and real waves run out along the cloth from the pole (a stand-in whose path ripples; the pole stands still).
+// up and real waves run out along the cloth from the pole (a stand-in cut into strips that ride up and down, edge to
+// edge; the pole stands still).
 const css = `
 .la-flag-triangle-left-playful { overflow: visible; }
-.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth { opacity: 0; }
 .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-ball { opacity: 0; }
 .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-far { opacity: 0; transform-box: view-box; transform-origin: 11px 22px; }
 .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-near { opacity: 0; transform-box: view-box; transform-origin: 21px 22px; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-1 { transform-box: view-box; transform-origin: 18px 0; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-2 { transform-box: view-box; transform-origin: 16.4px 0; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-3 { transform-box: view-box; transform-origin: 14.6px 0; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-4 { transform-box: view-box; transform-origin: 12.7px 0; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-5 { transform-box: view-box; transform-origin: 10.8px 0; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-6 { transform-box: view-box; transform-origin: 8.9px 0; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-7 { transform-box: view-box; transform-origin: 7px 0; }
+.la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth { opacity: 0; }
 .la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__cloth, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__cloth { animation: la-flag-triangle-left-playful-swap 1.35s steps(1, end) both; }
-.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth { animation: la-flag-triangle-left-playful-wave 1.35s both; }
 .la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-ball, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-ball { animation: la-flag-triangle-left-playful-ball 1.35s both; }
 .la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-far, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-far { animation: la-flag-triangle-left-playful-grow 1.35s both; }
 .la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-near, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-near { animation: la-flag-triangle-left-playful-grow 1.35s both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth-1, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth-1 { animation: la-flag-triangle-left-playful-wave-1 1.35s linear both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth-2, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth-2 { animation: la-flag-triangle-left-playful-wave-2 1.35s linear both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth-3, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth-3 { animation: la-flag-triangle-left-playful-wave-3 1.35s linear both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth-4, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth-4 { animation: la-flag-triangle-left-playful-wave-4 1.35s linear both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth-5, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth-5 { animation: la-flag-triangle-left-playful-wave-5 1.35s linear both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth-6, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth-6 { animation: la-flag-triangle-left-playful-wave-6 1.35s linear both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth-7, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth-7 { animation: la-flag-triangle-left-playful-wave-7 1.35s linear both; }
+.la-flag-triangle-left-playful:hover .la-flag-triangle-left-playful__fx-cloth, .la-flag-triangle-left-playful.la-on .la-flag-triangle-left-playful__fx-cloth { animation: la-flag-triangle-left-playful-show 1.35s steps(1, end) both; }
 @keyframes la-flag-triangle-left-playful-swap {
   0% { opacity: 1; }
   1.48% { opacity: 0; }
   95.63% { opacity: 1; }
-}
-@keyframes la-flag-triangle-left-playful-wave {
-  0% { opacity: 0; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.97 17.08 1.96 16.83 2.09C15.57 2.72 14.3 3.35 13.04 3.99C11.77 4.62 10.51 5.25 9.24 5.88C7.98 6.52 6.71 7.15 5.45 7.78C5.17 7.91 5 8.19 5 8.5C5 8.81 5.17 9.09 5.45 9.22C6.84 9.92 8.24 10.62 9.63 11.31C11.03 12.01 12.42 12.71 13.82 13.41C15.21 14.1 16.61 14.8 18 15.5"); animation-timing-function: steps(1, end); }
-  1.48% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.97 17.08 1.96 16.83 2.09C15.57 2.72 14.3 3.35 13.04 3.99C11.77 4.62 10.51 5.25 9.24 5.88C7.98 6.52 6.71 7.15 5.45 7.78C5.17 7.91 5 8.19 5 8.5C5 8.81 5.17 9.09 5.45 9.22C6.84 9.92 8.24 10.62 9.63 11.31C11.03 12.01 12.42 12.71 13.82 13.41C15.21 14.1 16.61 14.8 18 15.5"); animation-timing-function: linear; }
-  5.56% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.11C17.38 1.96 17.08 1.95 16.83 2.08C15.57 2.72 14.3 3.4 13.04 4.1C11.77 4.8 10.51 5.44 9.24 6C7.98 6.51 6.71 7.01 5.45 7.54C5.17 7.66 5 7.93 5 8.24C5 8.54 5.17 8.83 5.45 8.98C6.84 9.8 8.24 10.64 9.63 11.46C11.03 12.2 12.42 12.86 13.82 13.48C15.21 14.11 16.61 14.79 18 15.5"); animation-timing-function: linear; }
-  9.63% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.1C17.38 1.95 17.08 1.92 16.83 2.03C15.57 2.58 14.3 3.21 13.04 3.98C11.77 4.89 10.51 5.82 9.24 6.62C7.98 7.18 6.71 7.54 5.45 7.76C5.17 7.8 5 8.01 5 8.32C5 8.63 5.17 8.97 5.45 9.2C6.84 10.35 8.24 11.31 9.63 12.02C11.03 12.47 12.42 12.83 13.82 13.29C15.21 13.95 16.61 14.73 18 15.5"); animation-timing-function: linear; }
-  13.7% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.11C17.38 1.96 17.08 1.94 16.83 2.05C15.57 2.51 14.3 2.9 13.04 3.4C11.77 4.17 10.51 5.25 9.24 6.47C7.98 7.59 6.71 8.44 5.45 8.94C5.17 9 5 9.22 5 9.52C5 9.83 5.17 10.17 5.45 10.38C6.84 11.21 8.24 11.61 9.63 11.72C11.03 11.79 12.42 12.15 13.82 12.88C15.21 13.82 16.61 14.74 18 15.5"); animation-timing-function: linear; }
-  17.78% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.27 17.62 2.13C17.38 2 17.08 2 16.83 2.14C15.57 2.73 14.3 3.12 13.04 3.36C11.77 3.66 10.51 4.25 9.24 5.25C7.98 6.53 6.71 7.87 5.45 9.07C5.17 9.29 5 9.62 5 9.93C5 10.23 5.17 10.47 5.45 10.51C6.84 10.57 8.24 10.48 9.63 10.52C11.03 10.98 12.42 11.89 13.82 13.03C15.21 14.06 16.61 14.86 18 15.5"); animation-timing-function: linear; }
-  21.85% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.27 17.62 2.14C17.38 2.01 17.08 2.03 16.83 2.19C15.57 2.96 14.3 3.61 13.04 4C11.77 4.15 10.51 4.26 9.24 4.61C7.98 5.36 6.71 6.46 5.45 7.81C5.17 8.12 5 8.51 5 8.81C5 9.12 5.17 9.29 5.45 9.25C6.84 9.17 8.24 9.4 9.63 10.08C11.03 11.22 12.42 12.51 13.82 13.6C15.21 14.37 16.61 14.93 18 15.5"); animation-timing-function: linear; }
-  25.93% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.98 17.08 1.99 16.83 2.14C15.57 2.96 14.3 3.85 13.04 4.63C11.77 5.11 10.51 5.25 9.24 5.24C7.98 5.34 6.71 5.74 5.45 6.52C5.17 6.74 5 7.08 5 7.39C5 7.69 5.17 7.91 5.45 7.96C6.84 8.51 8.24 9.53 9.63 10.87C11.03 12.25 12.42 13.32 13.82 13.98C15.21 14.41 16.61 14.87 18 15.5"); animation-timing-function: linear; }
-  30% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.25 17.62 2.1C17.38 1.94 17.08 1.92 16.83 2.04C15.57 2.71 14.3 3.59 13.04 4.62C11.77 5.58 10.51 6.25 9.24 6.52C7.98 6.5 6.71 6.42 5.45 6.49C5.17 6.53 5 6.77 5 7.07C5 7.38 5.17 7.71 5.45 7.93C6.84 9.26 8.24 10.75 9.63 12.1C11.03 13.04 12.42 13.52 13.82 13.79C15.21 14.14 16.61 14.75 18 15.5"); animation-timing-function: linear; }
-  34.07% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.25 17.62 2.09C17.38 1.93 17.08 1.89 16.83 1.99C15.57 2.48 14.3 3.1 13.04 3.98C11.77 5.09 10.51 6.25 9.24 7.16C7.98 7.67 6.71 7.83 5.45 7.75C5.17 7.71 5 7.88 5 8.19C5 8.49 5.17 8.88 5.45 9.19C6.84 10.67 8.24 11.83 9.63 12.55C11.03 12.81 12.42 12.91 13.82 13.21C15.21 13.84 16.61 14.68 18 15.5"); animation-timing-function: linear; }
-  38.15% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.11C17.38 1.96 17.08 1.93 16.83 2.04C15.57 2.49 14.3 2.86 13.04 3.35C11.77 4.13 10.51 5.25 9.24 6.53C7.98 7.69 6.71 8.56 5.45 9.04C5.17 9.09 5 9.31 5 9.61C5 9.92 5.17 10.26 5.45 10.48C6.84 11.32 8.24 11.7 9.63 11.76C11.03 11.77 12.42 12.1 13.82 12.83C15.21 13.8 16.61 14.73 18 15.5"); animation-timing-function: linear; }
-  42.22% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.27 17.62 2.13C17.38 2 17.08 2 16.83 2.14C15.57 2.73 14.3 3.12 13.04 3.36C11.77 3.66 10.51 4.25 9.24 5.25C7.98 6.53 6.71 7.87 5.45 9.07C5.17 9.29 5 9.62 5 9.93C5 10.23 5.17 10.47 5.45 10.51C6.84 10.57 8.24 10.48 9.63 10.52C11.03 10.98 12.42 11.89 13.82 13.03C15.21 14.06 16.61 14.86 18 15.5"); animation-timing-function: linear; }
-  46.3% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.27 17.62 2.14C17.38 2.01 17.08 2.03 16.83 2.19C15.57 2.96 14.3 3.61 13.04 4C11.77 4.15 10.51 4.26 9.24 4.61C7.98 5.36 6.71 6.46 5.45 7.81C5.17 8.12 5 8.51 5 8.81C5 9.12 5.17 9.29 5.45 9.25C6.84 9.17 8.24 9.4 9.63 10.08C11.03 11.22 12.42 12.51 13.82 13.6C15.21 14.37 16.61 14.93 18 15.5"); animation-timing-function: linear; }
-  50.37% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.98 17.08 1.99 16.83 2.14C15.57 2.96 14.3 3.85 13.04 4.63C11.77 5.11 10.51 5.25 9.24 5.24C7.98 5.34 6.71 5.74 5.45 6.52C5.17 6.74 5 7.08 5 7.39C5 7.69 5.17 7.91 5.45 7.96C6.84 8.51 8.24 9.53 9.63 10.87C11.03 12.25 12.42 13.32 13.82 13.98C15.21 14.41 16.61 14.87 18 15.5"); animation-timing-function: linear; }
-  54.44% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.25 17.62 2.1C17.38 1.94 17.08 1.92 16.83 2.04C15.57 2.71 14.3 3.59 13.04 4.62C11.77 5.58 10.51 6.25 9.24 6.52C7.98 6.5 6.71 6.42 5.45 6.49C5.17 6.53 5 6.77 5 7.07C5 7.38 5.17 7.71 5.45 7.93C6.84 9.26 8.24 10.75 9.63 12.1C11.03 13.04 12.42 13.52 13.82 13.79C15.21 14.14 16.61 14.75 18 15.5"); animation-timing-function: linear; }
-  58.52% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.25 17.62 2.09C17.38 1.93 17.08 1.89 16.83 1.99C15.57 2.48 14.3 3.1 13.04 3.98C11.77 5.09 10.51 6.25 9.24 7.16C7.98 7.67 6.71 7.83 5.45 7.75C5.17 7.71 5 7.88 5 8.19C5 8.49 5.17 8.88 5.45 9.19C6.84 10.67 8.24 11.83 9.63 12.55C11.03 12.81 12.42 12.91 13.82 13.21C15.21 13.84 16.61 14.68 18 15.5"); animation-timing-function: linear; }
-  62.59% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.11C17.38 1.96 17.08 1.93 16.83 2.04C15.57 2.48 14.3 2.84 13.04 3.32C11.77 4.11 10.51 5.25 9.24 6.55C7.98 7.74 6.71 8.62 5.45 9.1C5.17 9.14 5 9.36 5 9.66C5 9.97 5.17 10.31 5.45 10.54C6.84 11.38 8.24 11.74 9.63 11.78C11.03 11.76 12.42 12.07 13.82 12.81C15.21 13.78 16.61 14.73 18 15.5"); animation-timing-function: linear; }
-  66.67% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.27 17.62 2.14C17.38 2.01 17.08 2.02 16.83 2.17C15.57 2.73 14.3 3.01 13.04 3.08C11.77 3.23 10.51 3.8 9.24 4.96C7.98 6.53 6.71 8.19 5.45 9.65C5.17 9.91 5 10.26 5 10.56C5 10.87 5.17 11.08 5.45 11.09C6.84 10.86 8.24 10.42 9.63 10.17C11.03 10.52 12.42 11.53 13.82 12.86C15.21 14.05 16.61 14.88 18 15.5"); animation-timing-function: linear; }
-  70.74% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.27 17.62 2.15C17.38 2.03 17.08 2.06 16.83 2.23C15.57 3.08 14.3 3.73 13.04 4C11.77 3.93 10.51 3.8 9.24 4.02C7.98 4.82 6.71 6.14 5.45 7.83C5.17 8.21 5 8.65 5 8.96C5 9.26 5.17 9.38 5.45 9.27C6.84 8.82 8.24 8.84 9.63 9.51C11.03 10.85 12.42 12.41 13.82 13.69C15.21 14.49 16.61 14.99 18 15.5"); animation-timing-function: linear; }
-  74.81% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.99 17.08 2 16.83 2.15C15.57 3.04 14.3 4.03 13.04 4.86C11.77 5.28 10.51 5.26 9.24 5.01C7.98 4.93 6.71 5.24 5.45 6.07C5.17 6.32 5 6.68 5 6.99C5 7.3 5.17 7.49 5.45 7.51C6.84 8.02 8.24 9.15 9.63 10.71C11.03 12.33 12.42 13.54 13.82 14.19C15.21 14.52 16.61 14.9 18 15.5"); animation-timing-function: linear; }
-  78.89% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.25 17.62 2.09C17.38 1.94 17.08 1.91 16.83 2.03C15.57 2.71 14.3 3.62 13.04 4.7C11.77 5.7 10.51 6.38 9.24 6.6C7.98 6.5 6.71 6.33 5.45 6.32C5.17 6.36 5 6.58 5 6.89C5 7.2 5.17 7.53 5.45 7.76C6.84 9.18 8.24 10.77 9.63 12.2C11.03 13.17 12.42 13.63 13.82 13.83C15.21 14.15 16.61 14.74 18 15.5"); animation-timing-function: linear; }
-  82.96% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.1C17.38 1.94 17.08 1.91 16.83 2.02C15.57 2.54 14.3 3.16 13.04 3.98C11.77 4.98 10.51 6 9.24 6.85C7.98 7.39 6.71 7.67 5.45 7.76C5.17 7.76 5 7.96 5 8.26C5 8.57 5.17 8.93 5.45 9.2C6.84 10.48 8.24 11.53 9.63 12.24C11.03 12.61 12.42 12.86 13.82 13.26C15.21 13.9 16.61 14.71 18 15.5"); animation-timing-function: linear; }
-  87.04% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.11C17.38 1.97 17.08 1.95 16.83 2.07C15.57 2.63 14.3 3.15 13.04 3.72C11.77 4.42 10.51 5.25 9.24 6.15C7.98 7 6.71 7.73 5.45 8.3C5.17 8.4 5 8.65 5 8.96C5 9.27 5.17 9.57 5.45 9.74C6.84 10.5 8.24 11.06 9.63 11.5C11.03 11.91 12.42 12.46 13.82 13.17C15.21 13.98 16.61 14.77 18 15.5"); animation-timing-function: linear; }
-  91.11% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.97 17.08 1.97 16.83 2.1C15.57 2.72 14.3 3.32 13.04 3.9C11.77 4.49 10.51 5.12 9.24 5.8C7.98 6.52 6.71 7.25 5.45 7.95C5.17 8.1 5 8.39 5 8.69C5 9 5.17 9.27 5.45 9.39C6.84 10.01 8.24 10.6 9.63 11.21C11.03 11.87 12.42 12.6 13.82 13.36C15.21 14.1 16.61 14.81 18 15.5"); animation-timing-function: linear; }
-  95.19% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.97 17.08 1.96 16.83 2.09C15.57 2.72 14.3 3.35 13.04 3.99C11.77 4.62 10.51 5.25 9.24 5.88C7.98 6.51 6.71 7.15 5.45 7.78C5.17 7.91 5 8.19 5 8.5C5 8.81 5.17 9.09 5.45 9.22C6.84 9.92 8.24 10.61 9.63 11.31C11.03 12.01 12.42 12.71 13.82 13.41C15.21 14.1 16.61 14.8 18 15.5"); animation-timing-function: linear; }
-  95.56% { opacity: 1; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.97 17.08 1.96 16.83 2.09C15.57 2.72 14.3 3.35 13.04 3.99C11.77 4.62 10.51 5.25 9.24 5.88C7.98 6.52 6.71 7.15 5.45 7.78C5.17 7.91 5 8.19 5 8.5C5 8.81 5.17 9.09 5.45 9.22C6.84 9.92 8.24 10.62 9.63 11.31C11.03 12.01 12.42 12.71 13.82 13.41C15.21 14.1 16.61 14.8 18 15.5"); animation-timing-function: steps(1, end); }
-  95.63%, 100% { opacity: 0; d: path("M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.97 17.08 1.96 16.83 2.09C15.57 2.72 14.3 3.35 13.04 3.99C11.77 4.62 10.51 5.25 9.24 5.88C7.98 6.52 6.71 7.15 5.45 7.78C5.17 7.91 5 8.19 5 8.5C5 8.81 5.17 9.09 5.45 9.22C6.84 9.92 8.24 10.62 9.63 11.31C11.03 12.01 12.42 12.71 13.82 13.41C15.21 14.1 16.61 14.8 18 15.5"); }
 }
 @keyframes la-flag-triangle-left-playful-ball {
   0% { opacity: 0; transform: translate(-20.7px, 0px); animation-timing-function: steps(1, end); }
@@ -70,7 +56,201 @@ const css = `
   88.15% { opacity: 1; transform: scaleX(.2); animation-timing-function: steps(1, end); }
   88.22%, 100% { opacity: 0; transform: scaleX(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-flag-triangle-left-playful .la-flag-triangle-left-playful__cloth, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-ball, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-far, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-near { animation: none !important; } }
+@keyframes la-flag-triangle-left-playful-wave-1 {
+  0%, 1.48% { transform: none; }
+  5.56% { transform: skewY(0.2deg); }
+  9.63% { transform: skewY(3deg); }
+  13.7% { transform: skewY(3.6deg); }
+  17.78% { transform: skewY(-1deg); }
+  21.85% { transform: skewY(-5.1deg); }
+  25.93% { transform: skewY(-4.2deg); }
+  30% { transform: skewY(1deg); }
+  34.07% { transform: skewY(5.1deg); }
+  38.15% { transform: skewY(4.1deg); }
+  42.22% { transform: skewY(-1deg); }
+  46.3% { transform: skewY(-5.1deg); }
+  50.37% { transform: skewY(-4.2deg); }
+  54.44% { transform: skewY(1deg); }
+  58.52% { transform: skewY(5.1deg); }
+  62.59% { transform: skewY(4.2deg); }
+  66.67% { transform: skewY(-1.6deg); }
+  70.74% { transform: skewY(-7.4deg); }
+  74.81% { transform: skewY(-5.4deg); }
+  78.89% { transform: skewY(1.2deg); }
+  82.96% { transform: skewY(3.7deg); }
+  87.04% { transform: skewY(1.6deg); }
+  91.11% { transform: skewY(-0.2deg); }
+  95.19% { transform: none; }
+  95.56%, 100% { transform: none; }
+}
+@keyframes la-flag-triangle-left-playful-wave-2 {
+  0%, 1.48% { transform: none; }
+  5.56% { transform: skewY(-1.5deg); }
+  9.63% { transform: translateY(-0.08px) skewY(0.8deg); }
+  13.7% { transform: translateY(-0.1px) skewY(8.8deg); }
+  17.78% { transform: translateY(0.03px) skewY(7.9deg); }
+  21.85% { transform: translateY(0.14px) skewY(-1.6deg); }
+  25.93% { transform: translateY(0.12px) skewY(-9.5deg); }
+  30% { transform: translateY(-0.03px) skewY(-8deg); }
+  34.07% { transform: translateY(-0.14px) skewY(1.4deg); }
+  38.15% { transform: translateY(-0.11px) skewY(9.4deg); }
+  42.22% { transform: translateY(0.03px) skewY(7.9deg); }
+  46.3% { transform: translateY(0.14px) skewY(-1.6deg); }
+  50.37% { transform: translateY(0.12px) skewY(-9.5deg); }
+  54.44% { transform: translateY(-0.03px) skewY(-8deg); }
+  58.52% { transform: translateY(-0.14px) skewY(1.4deg); }
+  62.59% { transform: translateY(-0.12px) skewY(9.8deg); }
+  66.67% { transform: translateY(0.05px) skewY(11.5deg); }
+  70.74% { transform: translateY(0.21px) skewY(-2.4deg); }
+  74.81% { transform: translateY(0.15px) skewY(-13deg); }
+  78.89% { transform: translateY(-0.03px) skewY(-9.1deg); }
+  82.96% { transform: translateY(-0.1px) skewY(1.2deg); }
+  87.04% { transform: translateY(-0.05px) skewY(3.9deg); }
+  91.11% { transform: skewY(1.2deg); }
+  95.19% { transform: none; }
+  95.56%, 100% { transform: none; }
+}
+@keyframes la-flag-triangle-left-playful-wave-3 {
+  0%, 1.48% { transform: none; }
+  5.56% { transform: translateY(0.04px) skewY(-2.5deg); }
+  9.63% { transform: translateY(-0.11px) skewY(-5.2deg); }
+  13.7% { transform: translateY(-0.38px) skewY(5deg); }
+  17.78% { transform: translateY(-0.22px) skewY(14.5deg); }
+  21.85% { transform: translateY(0.19px) skewY(9.3deg); }
+  25.93% { transform: translateY(0.42px) skewY(-5.2deg); }
+  30% { transform: translateY(0.22px) skewY(-14.4deg); }
+  34.07% { transform: translateY(-0.19px) skewY(-9.2deg); }
+  38.15% { transform: translateY(-0.41px) skewY(5.4deg); }
+  42.22% { transform: translateY(-0.22px) skewY(14.5deg); }
+  46.3% { transform: translateY(0.19px) skewY(9.3deg); }
+  50.37% { transform: translateY(0.42px) skewY(-5.2deg); }
+  54.44% { transform: translateY(0.22px) skewY(-14.4deg); }
+  58.52% { transform: translateY(-0.19px) skewY(-9.2deg); }
+  62.59% { transform: translateY(-0.43px) skewY(5.7deg); }
+  66.67% { transform: translateY(-0.32px) skewY(20.4deg); }
+  70.74% { transform: translateY(0.28px) skewY(13.6deg); }
+  74.81% { transform: translateY(0.57px) skewY(-7.1deg); }
+  78.89% { transform: translateY(0.25px) skewY(-16.1deg); }
+  82.96% { transform: translateY(-0.14px) skewY(-6.9deg); }
+  87.04% { transform: translateY(-0.17px) skewY(2.4deg); }
+  91.11% { transform: translateY(-0.03px) skewY(2.1deg); }
+  95.19% { transform: none; }
+  95.56%, 100% { transform: none; }
+}
+@keyframes la-flag-triangle-left-playful-wave-4 {
+  0%, 1.48% { transform: none; }
+  5.56% { transform: translateY(0.13px) skewY(-1.2deg); }
+  9.63% { transform: translateY(0.07px) skewY(-12.2deg); }
+  13.7% { transform: translateY(-0.55px) skewY(-14.5deg); }
+  17.78% { transform: translateY(-0.71px) skewY(5.3deg); }
+  21.85% { transform: translateY(-0.12px) skewY(20.3deg); }
+  25.93% { transform: translateY(0.59px) skewY(15.7deg); }
+  30% { transform: translateY(0.71px) skewY(-5.3deg); }
+  34.07% { transform: translateY(0.12px) skewY(-20.5deg); }
+  38.15% { transform: translateY(-0.59px) skewY(-15.7deg); }
+  42.22% { transform: translateY(-0.71px) skewY(5.3deg); }
+  46.3% { transform: translateY(-0.12px) skewY(20.3deg); }
+  50.37% { transform: translateY(0.59px) skewY(15.7deg); }
+  54.44% { transform: translateY(0.71px) skewY(-5.3deg); }
+  58.52% { transform: translateY(0.12px) skewY(-20.5deg); }
+  62.59% { transform: translateY(-0.62px) skewY(-16.4deg); }
+  66.67% { transform: translateY(-1.03px) skewY(7.7deg); }
+  70.74% { transform: translateY(-0.18px) skewY(28.4deg); }
+  74.81% { transform: translateY(0.8px) skewY(20.8deg); }
+  78.89% { transform: translateY(0.8px) skewY(-6deg); }
+  82.96% { transform: translateY(0.09px) skewY(-15.8deg); }
+  87.04% { transform: translateY(-0.25px) skewY(-6.8deg); }
+  91.11% { transform: translateY(-0.1px) skewY(0.5deg); }
+  95.19% { transform: none; }
+  95.56%, 100% { transform: none; }
+}
+@keyframes la-flag-triangle-left-playful-wave-5 {
+  0%, 1.48% { transform: none; }
+  5.56% { transform: translateY(0.17px) skewY(2.5deg); }
+  9.63% { transform: translateY(0.48px) skewY(-7.2deg); }
+  13.7% { transform: translateY(-0.05px) skewY(-22deg); }
+  17.78% { transform: translateY(-0.89px) skewY(-12.8deg); }
+  21.85% { transform: translateY(-0.82px) skewY(12.1deg); }
+  25.93% { transform: translateY(0.06px) skewY(23.8deg); }
+  30% { transform: translateY(0.89px) skewY(12.7deg); }
+  34.07% { transform: translateY(0.83px) skewY(-12.1deg); }
+  38.15% { transform: translateY(-0.06px) skewY(-23.9deg); }
+  42.22% { transform: translateY(-0.89px) skewY(-12.8deg); }
+  46.3% { transform: translateY(-0.82px) skewY(12.1deg); }
+  50.37% { transform: translateY(0.06px) skewY(23.8deg); }
+  54.44% { transform: translateY(0.89px) skewY(12.7deg); }
+  58.52% { transform: translateY(0.83px) skewY(-12.1deg); }
+  62.59% { transform: translateY(-0.06px) skewY(-24.7deg); }
+  66.67% { transform: translateY(-1.29px) skewY(-18deg); }
+  70.74% { transform: translateY(-1.21px) skewY(17.5deg); }
+  74.81% { transform: translateY(0.08px) skewY(30.9deg); }
+  78.89% { transform: translateY(1px) skewY(14.3deg); }
+  82.96% { transform: translateY(0.63px) skewY(-9.3deg); }
+  87.04% { transform: translateY(-0.02px) skewY(-10.3deg); }
+  91.11% { transform: translateY(-0.12px) skewY(-1.8deg); }
+  95.19% { transform: skewY(0.1deg); }
+  95.56%, 100% { transform: none; }
+}
+@keyframes la-flag-triangle-left-playful-wave-6 {
+  0%, 1.48% { transform: none; }
+  5.56% { transform: translateY(0.08px) skewY(5.7deg); }
+  9.63% { transform: translateY(0.71px) skewY(9.1deg); }
+  13.7% { transform: translateY(0.71px) skewY(-13deg); }
+  17.78% { transform: translateY(-0.46px) skewY(-27.5deg); }
+  21.85% { transform: translateY(-1.23px) skewY(-15.1deg); }
+  25.93% { transform: translateY(-0.78px) skewY(14.2deg); }
+  30% { transform: translateY(0.46px) skewY(27.8deg); }
+  34.07% { transform: translateY(1.24px) skewY(15.4deg); }
+  38.15% { transform: translateY(0.78px) skewY(-14deg); }
+  42.22% { transform: translateY(-0.46px) skewY(-27.5deg); }
+  46.3% { transform: translateY(-1.23px) skewY(-15.1deg); }
+  50.37% { transform: translateY(-0.78px) skewY(14.2deg); }
+  54.44% { transform: translateY(0.46px) skewY(27.8deg); }
+  58.52% { transform: translateY(1.24px) skewY(15.4deg); }
+  62.59% { transform: translateY(0.81px) skewY(-14.7deg); }
+  66.67% { transform: translateY(-0.67px) skewY(-37.1deg); }
+  70.74% { transform: translateY(-1.8px) skewY(-21.5deg); }
+  74.81% { transform: translateY(-1.05px) skewY(18.8deg); }
+  78.89% { transform: translateY(0.52px) skewY(30.7deg); }
+  82.96% { transform: translateY(0.94px) skewY(11.7deg); }
+  87.04% { transform: translateY(0.32px) skewY(-5.8deg); }
+  91.11% { transform: translateY(-0.06px) skewY(-3.9deg); }
+  95.19% { transform: none; }
+  95.56%, 100% { transform: none; }
+}
+@keyframes la-flag-triangle-left-playful-wave-7 {
+  0%, 1.48% { transform: none; }
+  5.56% { transform: translateY(-0.1px) skewY(4.5deg); }
+  9.63% { transform: translateY(0.41px) skewY(16.4deg); }
+  13.7% { transform: translateY(1.15px) skewY(3.7deg); }
+  17.78% { transform: translateY(0.53px) skewY(-24.1deg); }
+  21.85% { transform: translateY(-0.72px) skewY(-27.3deg); }
+  25.93% { transform: translateY(-1.26px) skewY(-4.2deg); }
+  30% { transform: translateY(-0.54px) skewY(24deg); }
+  34.07% { transform: translateY(0.71px) skewY(27.1deg); }
+  38.15% { transform: translateY(1.26px) skewY(4.2deg); }
+  42.22% { transform: translateY(0.53px) skewY(-24.1deg); }
+  46.3% { transform: translateY(-0.72px) skewY(-27.3deg); }
+  50.37% { transform: translateY(-1.26px) skewY(-4.2deg); }
+  54.44% { transform: translateY(-0.54px) skewY(24deg); }
+  58.52% { transform: translateY(0.71px) skewY(27.1deg); }
+  62.59% { transform: translateY(1.31px) skewY(4.3deg); }
+  66.67% { transform: translateY(0.77px) skewY(-32.8deg); }
+  70.74% { transform: translateY(-1.05px) skewY(-37.1deg); }
+  74.81% { transform: translateY(-1.7px) skewY(-5.5deg); }
+  78.89% { transform: translateY(-0.61px) skewY(26.6deg); }
+  82.96% { transform: translateY(0.54px) skewY(21.4deg); }
+  87.04% { transform: translateY(0.52px) skewY(1.6deg); }
+  91.11% { transform: translateY(0.07px) skewY(-3.4deg); }
+  95.19% { transform: skewY(-0.1deg); }
+  95.56%, 100% { transform: none; }
+}
+@keyframes la-flag-triangle-left-playful-show {
+  0% { opacity: 0; }
+  1.48% { opacity: 1; }
+  95.63%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-flag-triangle-left-playful .la-flag-triangle-left-playful__cloth, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-ball, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-far, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-near, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-1, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-2, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-3, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-4, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-5, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-6, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth-7, .la-flag-triangle-left-playful .la-flag-triangle-left-playful__fx-cloth { animation: none !important; } }
 `
 
 export function FlagTriangleLeftPlayfulIcon({ size = 24, animate, className, ...props }: FlagTriangleLeftPlayfulIconProps) {
@@ -98,7 +278,18 @@ export function FlagTriangleLeftPlayfulIcon({ size = 24, animate, className, ...
         </clipPath>
       </defs>
       <path className="la-flag-triangle-left-playful__cloth" d="M18 22V2.8a.8.8 0 0 0-1.17-.71L5.45 7.78a.8.8 0 0 0 0 1.44L18 15.5" />
-      <path className="la-flag-triangle-left-playful__fx-cloth" d="M18 22C18 15.6 18 9.2 18 2.8C18 2.52 17.85 2.26 17.62 2.12C17.38 1.97 17.08 1.96 16.83 2.09C15.57 2.72 14.3 3.35 13.04 3.99C11.77 4.62 10.51 5.25 9.24 5.88C7.98 6.52 6.71 7.15 5.45 7.78C5.17 7.91 5 8.19 5 8.5C5 8.81 5.17 9.09 5.45 9.22C6.84 9.92 8.24 10.62 9.63 11.31C11.03 12.01 12.42 12.71 13.82 13.41C15.21 14.1 16.61 14.8 18 15.5" />
+      <g className="la-flag-triangle-left-playful__fx-cloth">
+        <path className="la-flag-triangle-left-playful__fx-cloth-pole" d="M18 22V2.8" />
+        <g fill="currentColor" stroke="none">
+          <path className="la-flag-triangle-left-playful__fx-cloth-1" d="M17 2.8L17.03 2.9L17.1 2.97L17.29 2.98L16.2 3.52L16.2 1.29L16.66 1.08L17.11 1L17.65 1.06L18.08 1.23L18.44 1.5L18.77 1.92L18.94 2.34L19 2.8ZM16.2 13.48L18.45 14.61L17.55 16.39L16.2 15.71Z" />
+          <path className="la-flag-triangle-left-playful__fx-cloth-2" d="M16.4 3.42L14.4 4.42L14.4 2.19L16.4 1.19ZM14.4 12.58L16.4 13.58L16.4 15.82L14.4 14.82Z" />
+          <path className="la-flag-triangle-left-playful__fx-cloth-3" d="M14.6 4.32L12.5 5.37L12.5 3.14L14.6 2.09ZM12.5 11.63L14.6 12.68L14.6 14.91L12.5 13.87Z" />
+          <path className="la-flag-triangle-left-playful__fx-cloth-4" d="M12.7 5.28L10.6 6.32L10.6 4.09L12.7 3.04ZM10.6 10.68L12.7 11.73L12.7 13.97L10.6 12.91Z" />
+          <path className="la-flag-triangle-left-playful__fx-cloth-5" d="M10.8 6.22L8.7 7.27L8.7 5.03L10.8 3.99ZM8.7 9.73L10.8 10.78L10.8 13.01L8.7 11.96Z" />
+          <path className="la-flag-triangle-left-playful__fx-cloth-6" d="M8.9 7.17L6.8 8.22L6.8 5.99L8.9 4.93ZM6.8 8.78L8.9 9.83L8.9 12.06L6.8 11.02Z" />
+          <path className="la-flag-triangle-left-playful__fx-cloth-7" d="M7 8.12L5.87 8.69L5.96 8.61L6 8.5L5.96 8.39L5.87 8.31L7 8.88L7 11.12L4.95 10.09L4.6 9.84L4.37 9.59L4.15 9.23L4.03 8.83L4 8.5L4.05 8.08L4.15 7.77L4.37 7.41L4.6 7.16L4.95 6.91L7 5.89Z" />
+        </g>
+      </g>
       <path className="la-flag-triangle-left-playful__fx-far" d="M10.4 22H1" />
       <path className="la-flag-triangle-left-playful__fx-near" d="M21.2 22H23" />
       <g clipPath={`url(#${turfId})`}>

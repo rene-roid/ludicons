@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface SquarePaddingTopIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,70 +6,30 @@ export interface SquarePaddingTopIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Personal space: the top padding is let go flat against its wall and the content, a big soft block with two eyes, comes up and
-// fills the whole box; then the padding drives back in and shoves it down, squinting, off the wall, and it ducks out again.
-// Shared by square-padding-*: the block is a stand-in, its eyes are holes in a mask, and every edge keeps the same gap to its bar.
+// Padding: solid content grows towards the bar and pushes it flat against the wall and fills the box; the bar drives back to its mark, pressing the content in with it,
+// so the space is kept, and the content draws away.
+// Bar and content edge move on the same keys, always the same gap apart.
 const css = `
-.la-square-padding-top .la-square-padding-top__fx-body { opacity: 0; }
-.la-square-padding-top .la-square-padding-top__squeeze { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square-padding-top .la-square-padding-top__eye-l { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square-padding-top .la-square-padding-top__eye-r { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square-padding-top .la-square-padding-top__lid { transform-box: fill-box; transform-origin: center; }
-.la-square-padding-top:hover .la-square-padding-top__top, .la-square-padding-top.la-on .la-square-padding-top__top { animation: la-square-padding-top-top 1.2s both; }
-.la-square-padding-top:hover .la-square-padding-top__fx-body, .la-square-padding-top.la-on .la-square-padding-top__fx-body { animation: la-square-padding-top-show 1.2s both; }
-.la-square-padding-top:hover .la-square-padding-top__rise, .la-square-padding-top.la-on .la-square-padding-top__rise { animation: la-square-padding-top-rise 1.2s both; }
-.la-square-padding-top:hover .la-square-padding-top__squeeze, .la-square-padding-top.la-on .la-square-padding-top__squeeze { animation: la-square-padding-top-squeeze 1.2s both; }
-.la-square-padding-top:hover .la-square-padding-top__eye-l, .la-square-padding-top.la-on .la-square-padding-top__eye-l { animation: la-square-padding-top-eye-l 1.2s both; }
-.la-square-padding-top:hover .la-square-padding-top__eye-r, .la-square-padding-top.la-on .la-square-padding-top__eye-r { animation: la-square-padding-top-eye-r 1.2s both; }
-.la-square-padding-top:hover .la-square-padding-top__lid, .la-square-padding-top.la-on .la-square-padding-top__lid { animation: la-square-padding-top-blink 1.2s both; }
+.la-square-padding-top .la-square-padding-top__fx-content { transform-box: view-box; transform-origin: 12px 18.5px; opacity: 0; }
+.la-square-padding-top:hover .la-square-padding-top__fx-content, .la-square-padding-top.la-on .la-square-padding-top__fx-content { animation: la-square-padding-top-content 1s both; }
+.la-square-padding-top:hover .la-square-padding-top__top, .la-square-padding-top.la-on .la-square-padding-top__top { animation: la-square-padding-top-top 1s both; }
+@keyframes la-square-padding-top-content {
+  0% { opacity: 1; transform: scale(1, 0); animation-timing-function: linear; }
+  14% { opacity: 1; transform: scale(1, 0.6923); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 44% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64%, 80% { opacity: 1; transform: scale(1, 0.6923); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  94% { opacity: 1; transform: scale(1, 0); animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; transform: scale(1, 0); }
+}
 @keyframes la-square-padding-top-top {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  7% { transform: translate(0px, -1.2px); animation-timing-function: steps(1, end); }
-  8%, 42% { transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 59% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  70%, 100% { transform: none; }
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 44% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64%, 100% { transform: none; }
 }
-@keyframes la-square-padding-top-squeeze {
-  0%, 42% { transform: translate(0px, 0px) scale(1, 1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 59% { transform: translate(0px, 3px) scale(1, 0.538); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  70%, 97% { transform: translate(0px, 2px) scale(1, 0.692); animation-timing-function: steps(1, end); }
-  98%, 100% { transform: none; }
-}
-@keyframes la-square-padding-top-eye-l {
-  0%, 42% { transform: translate(-2.6px, -2px) scale(1, 1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 59% { transform: translate(-2.6px, 2.44px) scale(1, 1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  70%, 97% { transform: translate(-2.6px, 1.28px) scale(1, 1); animation-timing-function: steps(1, end); }
-  98%, 100% { transform: none; }
-}
-@keyframes la-square-padding-top-eye-r {
-  0%, 42% { transform: translate(2.6px, -2px) scale(1, 1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 59% { transform: translate(2.6px, 2.44px) scale(1, 1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  70%, 97% { transform: translate(2.6px, 1.28px) scale(1, 1); animation-timing-function: steps(1, end); }
-  98%, 100% { transform: none; }
-}
-@keyframes la-square-padding-top-rise {
-  0%, 9% { transform: translateY(14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26%, 80% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
-  93%, 97% { transform: translateY(11px); animation-timing-function: steps(1, end); }
-  98%, 100% { transform: none; }
-}
-@keyframes la-square-padding-top-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9% { opacity: 1; animation-timing-function: steps(1, end); }
-  94%, 100% { opacity: 0; }
-}
-@keyframes la-square-padding-top-blink {
-  0%, 30% { transform: none; animation-timing-function: steps(1, end); }
-  31% { transform: scaleY(.15); animation-timing-function: steps(1, end); }
-  36%, 51% { transform: none; animation-timing-function: steps(1, end); }
-  52%, 62% { transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  63%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-padding-top .la-square-padding-top__top, .la-square-padding-top .la-square-padding-top__fx-body, .la-square-padding-top .la-square-padding-top__rise, .la-square-padding-top .la-square-padding-top__squeeze, .la-square-padding-top .la-square-padding-top__eye-l, .la-square-padding-top .la-square-padding-top__eye-r, .la-square-padding-top .la-square-padding-top__lid { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-padding-top .la-square-padding-top__fx-content, .la-square-padding-top .la-square-padding-top__top { animation: none !important; } }
 `
 
 export function SquarePaddingTopIcon({ size = 24, animate, className, ...props }: SquarePaddingTopIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -85,31 +45,9 @@ export function SquarePaddingTopIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-square-padding-top-floor-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="0" y="-20" width="24" height="38.5" fill="#fff" stroke="none" />
-        </mask>
-        <mask id={`la-square-padding-top-eyes-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="40">
-          <rect width="24" height="40" fill="#fff" stroke="none" />
-          <g className="la-square-padding-top__eye-l">
-            <rect className="la-square-padding-top__lid" x="10.9" y="10.3" width="2.2" height="3.4" rx="1.1" fill="#000" stroke="none" />
-          </g>
-          <g className="la-square-padding-top__eye-r">
-            <rect className="la-square-padding-top__lid" x="10.9" y="10.3" width="2.2" height="3.4" rx="1.1" fill="#000" stroke="none" />
-          </g>
-        </mask>
-      </defs>
-      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <rect className="la-square-padding-top__fx-content" x="5.5" y="5.5" width="13" height="13" rx=".5" fill="currentColor" stroke="none" />
       <path className="la-square-padding-top__top" d="M8 7h8" />
-      <g mask={`url(#la-square-padding-top-floor-${uid})`}>
-        <g className="la-square-padding-top__rise">
-          <g mask={`url(#la-square-padding-top-eyes-${uid})`}>
-            <g className="la-square-padding-top__squeeze">
-              <rect className="la-square-padding-top__fx-body" x="5.5" y="5.5" width="13" height="13" rx="2" fill="currentColor" stroke="none" />
-            </g>
-          </g>
-        </g>
-      </g>
     </svg>
   )
 }

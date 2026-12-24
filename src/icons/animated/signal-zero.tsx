@@ -6,52 +6,60 @@ export interface SignalZeroIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// No service: the lone dot thumps twice, searching, and finds it: the bars climb one after another right up to full
-// strength (all of them __fx), it holds for a moment, and they are lost again down to nothing but the dot.
+// No signal: the search runs along the baseline, a dot hopping up in every place where a bar should be, and
+// none of them grows; they go out again from the far end and the first dot swells once, alone.
 const css = `
-.la-signal-zero .la-signal-zero__fx-bar-1, .la-signal-zero .la-signal-zero__fx-bar-2, .la-signal-zero .la-signal-zero__fx-bar-3, .la-signal-zero .la-signal-zero__fx-bar-4 { opacity: 0; }
-.la-signal-zero .la-signal-zero__dot { transform-box: view-box; transform-origin: 2px 20px; }
-.la-signal-zero:hover .la-signal-zero__dot, .la-signal-zero.la-on .la-signal-zero__dot { animation: la-signal-zero-search 1.1s both; }
-.la-signal-zero:hover .la-signal-zero__fx-bar-1, .la-signal-zero.la-on .la-signal-zero__fx-bar-1 { animation: la-signal-zero-bar-1 1.1s both; }
-.la-signal-zero:hover .la-signal-zero__fx-bar-2, .la-signal-zero.la-on .la-signal-zero__fx-bar-2 { animation: la-signal-zero-bar-2 1.1s both; }
-.la-signal-zero:hover .la-signal-zero__fx-bar-3, .la-signal-zero.la-on .la-signal-zero__fx-bar-3 { animation: la-signal-zero-bar-3 1.1s both; }
-.la-signal-zero:hover .la-signal-zero__fx-bar-4, .la-signal-zero.la-on .la-signal-zero__fx-bar-4 { animation: la-signal-zero-bar-4 1.1s both; }
-@keyframes la-signal-zero-search {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  5% { transform: scale(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  10% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16% { transform: scale(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  24%, 100% { transform: none; }
+.la-signal-zero .la-signal-zero__fx-one, .la-signal-zero .la-signal-zero__fx-two, .la-signal-zero .la-signal-zero__fx-three, .la-signal-zero .la-signal-zero__fx-four { opacity: 0; }
+.la-signal-zero:hover .la-signal-zero__dot, .la-signal-zero.la-on .la-signal-zero__dot { animation: la-signal-zero-alone 1s both; }
+.la-signal-zero:hover .la-signal-zero__fx-one, .la-signal-zero.la-on .la-signal-zero__fx-one { animation: la-signal-zero-one 1s both; }
+.la-signal-zero:hover .la-signal-zero__fx-two, .la-signal-zero.la-on .la-signal-zero__fx-two { animation: la-signal-zero-two 1s both; }
+.la-signal-zero:hover .la-signal-zero__fx-three, .la-signal-zero.la-on .la-signal-zero__fx-three { animation: la-signal-zero-three 1s both; }
+.la-signal-zero:hover .la-signal-zero__fx-four, .la-signal-zero.la-on .la-signal-zero__fx-four { animation: la-signal-zero-four 1s both; }
+@keyframes la-signal-zero-alone {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  9% { transform: translateY(-4px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  19% { transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  72% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  80%, 83% { transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-signal-zero-bar-1 {
-  0%, 23.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  24% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37%, 88% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  95.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
+@keyframes la-signal-zero-one {
+  0% { opacity: 0; transform: translateY(0px); stroke-width: 1px; animation-timing-function: steps(1, end); }
+  8% { opacity: 1; transform: none; stroke-width: 1px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  18% { opacity: 1; transform: translateY(-4px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  28% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  69% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  77% { opacity: 1; transform: none; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  77.1%, 100% { opacity: 0; transform: none; stroke-width: 0px; }
 }
-@keyframes la-signal-zero-bar-2 {
-  0%, 31.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  32% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45%, 82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  90.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
+@keyframes la-signal-zero-two {
+  0% { opacity: 0; transform: translateY(0px); stroke-width: 1px; animation-timing-function: steps(1, end); }
+  16% { opacity: 1; transform: none; stroke-width: 1px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  26% { opacity: 1; transform: translateY(-4px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  36% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  64% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72% { opacity: 1; transform: none; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  72.1%, 100% { opacity: 0; transform: none; stroke-width: 0px; }
 }
-@keyframes la-signal-zero-bar-3 {
-  0%, 39.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53%, 77% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  85.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
+@keyframes la-signal-zero-three {
+  0% { opacity: 0; transform: translateY(0px); stroke-width: 1px; animation-timing-function: steps(1, end); }
+  24% { opacity: 1; transform: none; stroke-width: 1px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  34% { opacity: 1; transform: translateY(-4px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  44% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  59% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  67% { opacity: 1; transform: none; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  67.1%, 100% { opacity: 0; transform: none; stroke-width: 0px; }
 }
-@keyframes la-signal-zero-bar-4 {
-  0%, 47.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; }
-  48% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61%, 72% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; }
-  80.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; }
+@keyframes la-signal-zero-four {
+  0% { opacity: 0; transform: translateY(0px); stroke-width: 1px; animation-timing-function: steps(1, end); }
+  32% { opacity: 1; transform: none; stroke-width: 1px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  42% { opacity: 1; transform: translateY(-4px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  52% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  54% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  62% { opacity: 1; transform: none; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  62.1%, 100% { opacity: 0; transform: none; stroke-width: 0px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-signal-zero .la-signal-zero__dot, .la-signal-zero .la-signal-zero__fx-bar-1, .la-signal-zero .la-signal-zero__fx-bar-2, .la-signal-zero .la-signal-zero__fx-bar-3, .la-signal-zero .la-signal-zero__fx-bar-4 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-signal-zero .la-signal-zero__dot, .la-signal-zero .la-signal-zero__fx-one, .la-signal-zero .la-signal-zero__fx-two, .la-signal-zero .la-signal-zero__fx-three, .la-signal-zero .la-signal-zero__fx-four { animation: none !important; } }
 `
 
 export function SignalZeroIcon({ size = 24, animate, className, ...props }: SignalZeroIconProps) {
@@ -71,10 +79,10 @@ export function SignalZeroIcon({ size = 24, animate, className, ...props }: Sign
     >
       <style>{css}</style>
       <path className="la-signal-zero__dot" d="M2 20h.01" />
-      <path className="la-signal-zero__fx-bar-1" pathLength={1} d="M7 20v-4" />
-      <path className="la-signal-zero__fx-bar-2" pathLength={1} d="M12 20v-8" />
-      <path className="la-signal-zero__fx-bar-3" pathLength={1} d="M17 20V8" />
-      <path className="la-signal-zero__fx-bar-4" pathLength={1} d="M22 4v16" />
+      <path className="la-signal-zero__fx-one" d="M7 20h.01" />
+      <path className="la-signal-zero__fx-two" d="M12 20h.01" />
+      <path className="la-signal-zero__fx-three" d="M17 20h.01" />
+      <path className="la-signal-zero__fx-four" d="M22 20h.01" />
     </svg>
   )
 }

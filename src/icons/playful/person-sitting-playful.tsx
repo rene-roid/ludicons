@@ -11,14 +11,31 @@ export interface PersonSittingPlayfulIconProps extends Omit<SVGProps<SVGSVGEleme
 // Rod, line and arm are drawn from one set of computed poses, so they never come apart. The water is below the frame.
 const css = `
 .la-person-sitting-playful .la-person-sitting-playful__person { transform-box: view-box; transform-origin: 10px 18px; }
-.la-person-sitting-playful .la-person-sitting-playful__fx-tackle, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-rod, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-line, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-arm { opacity: 0; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-rod, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-line { opacity: 0; }
 .la-person-sitting-playful .la-person-sitting-playful__fx-fish { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-arm { transform-box: view-box; transform-origin: 10px 8.6px; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-arm2 { transform-box: view-box; transform-origin: 13px 9.1px; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-line { transform-box: view-box; transform-origin: 14.6px 10.6px; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-rod { transform-box: view-box; transform-origin: 13.2px 12px; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-hold { opacity: 0; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-out { opacity: 0; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent { opacity: 0; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent-1 { transform-box: view-box; transform-origin: 13.2px 12px; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent-2 { transform-box: view-box; transform-origin: 15.9px 9.69px; }
+.la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent-3 { transform-box: view-box; transform-origin: 18.6px 7.39px; }
 .la-person-sitting-playful:hover .la-person-sitting-playful__person, .la-person-sitting-playful.la-on .la-person-sitting-playful__person { animation: la-person-sitting-playful-person 1.5s both; }
 .la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle { animation: la-person-sitting-playful-tackle 1.5s both; }
 .la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-rod, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-rod { animation: la-person-sitting-playful-tackle-rod 1.5s linear both; }
 .la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-line, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-line { animation: la-person-sitting-playful-tackle-line 1.5s linear both; }
 .la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-arm, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-arm { animation: la-person-sitting-playful-tackle-arm 1.5s linear both; }
 .la-person-sitting-playful:hover .la-person-sitting-playful__fx-fish, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-fish { animation: la-person-sitting-playful-fish 1.5s both; }
+.la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-arm2, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-arm2 { animation: la-person-sitting-playful-tackle-arm2 1.5s linear both; }
+.la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-hold, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-hold { animation: la-person-sitting-playful-tackle-hold 1.5s linear both; }
+.la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-out, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-out { animation: la-person-sitting-playful-tackle-out 1.5s both; }
+.la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-bent, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-bent { animation: la-person-sitting-playful-tackle-bent 1.5s both; }
+.la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-bent-1, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-bent-1 { animation: la-person-sitting-playful-tackle-bent-1 1.5s linear both; }
+.la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-bent-2, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-bent-2 { animation: la-person-sitting-playful-tackle-bent-2 1.5s linear both; }
+.la-person-sitting-playful:hover .la-person-sitting-playful__fx-tackle-bent-3, .la-person-sitting-playful.la-on .la-person-sitting-playful__fx-tackle-bent-3 { animation: la-person-sitting-playful-tackle-bent-3 1.5s linear both; }
 @keyframes la-person-sitting-playful-person {
   0%, 29.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   42.67% { transform: rotate(3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -31,73 +48,67 @@ const css = `
   89.67%, 100% { opacity: 0; }
 }
 @keyframes la-person-sitting-playful-tackle-rod {
-  0%, 4% { opacity: 1; d: path('M13.2 12Q13.9 11.3 14.6 10.6'); }
-  5.33% { opacity: 1; d: path('M13.2 12Q15.5 10 17.7 8'); }
-  6.67% { opacity: 1; d: path('M13.2 12Q16.4 9.2 19.6 6.5'); }
-  8% { opacity: 1; d: path('M13.2 12Q16.9 8.9 20.5 5.7'); }
-  10.67% { opacity: 1; d: path('M13.2 12Q17.2 8.6 21.2 5.2'); }
-  29.33% { opacity: 1; d: path('M13.2 12Q17.4 8.3 21.4 5'); }
-  30.67% { opacity: 1; d: path('M13.2 12Q17.7 8.5 21 6.4'); }
-  32.67% { opacity: 1; d: path('M13.2 12Q17.9 8.1 21 6.6'); }
-  34.67% { opacity: 1; d: path('M13.2 12Q17.6 8.3 21.3 5.4'); }
-  36.67% { opacity: 1; d: path('M13.2 12Q17.4 8.3 21.4 5'); }
-  37.33% { opacity: 1; d: path('M13.2 12Q17.4 8.9 21.1 6.3'); }
-  38.67% { opacity: 1; d: path('M13.2 12Q17.9 8.3 21 6.9'); }
-  41.33% { opacity: 1; d: path('M13.2 12Q18.1 8 21 7.3'); }
-  42.67% { opacity: 1; d: path('M12.8 11.1Q17.7 7.4 21 7.4'); }
-  44% { opacity: 1; d: path('M12.6 10.7Q17.6 6.2 20.4 4.8'); }
-  45.33% { opacity: 1; d: path('M12.5 10.5Q17.5 5.7 20 3.5'); }
-  48% { opacity: 1; d: path('M12.4 10.4Q17.3 5.4 19.8 2.7'); }
-  52% { opacity: 1; d: path('M12.4 10.4Q17.3 5.4 19.8 2.6'); }
-  56% { opacity: 1; d: path('M12.4 10.4Q16.9 6 20 3.2'); }
-  78.67% { opacity: 1; d: path('M12.4 10.4Q16.9 6.1 20 3.2'); }
-  80% { opacity: 1; d: path('M12.4 10.5Q16.5 6.6 19.7 3.6'); }
-  81.33% { opacity: 1; d: path('M12.6 10.8Q15.6 8 18.5 5.3'); }
-  82.67% { opacity: 1; d: path('M12.9 11.4Q14.8 9.6 16.7 7.7'); }
-  84% { opacity: 1; d: path('M13.1 11.7Q14.3 10.5 15.6 9.2'); }
-  85.33% { opacity: 1; d: path('M13.1 11.9Q14.1 10.9 15 10'); }
-  88%, 100% { opacity: 1; d: path('M13.2 12Q13.9 11.3 14.6 10.6'); }
+  0%, 4% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 2 30; }
+  5.33% { opacity: 1; transform: rotate(-1deg); stroke-dasharray: 6 30; }
+  6.67% { opacity: 1; transform: none; stroke-dasharray: 8.4 30; }
+  8% { opacity: 1; transform: none; stroke-dasharray: 9.6 30; }
+  10.67% { opacity: 1; transform: none; stroke-dasharray: 10.7 30; }
+  78.67% { opacity: 1; transform: rotate(-3deg); stroke-dasharray: 10.7 30; }
+  80% { opacity: 1; transform: rotate(-3deg); stroke-dasharray: 10 30; }
+  81.33% { opacity: 1; transform: rotate(-2deg); stroke-dasharray: 8.1 30; }
+  82.67% { opacity: 1; transform: rotate(-4deg); stroke-dasharray: 5.3 30; }
+  84% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 3.5 30; }
+  85.33% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 2.7 30; }
+  88%, 100% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 2 30; }
 }
 @keyframes la-person-sitting-playful-tackle-line {
-  0%, 4% { opacity: 1; d: path('M14.6 10.6L14.6 11.6'); }
-  5.33% { opacity: 1; d: path('M17.7 8L17.7 10.4'); }
-  6.67% { opacity: 1; d: path('M19.6 6.5L19.6 9.7'); }
-  8% { opacity: 1; d: path('M20.5 5.7L20.5 9.3'); }
-  10.67% { opacity: 1; d: path('M21.2 5.2L21.2 9.1'); }
-  15.33% { opacity: 1; d: path('M21.4 5L21.4 9'); }
-  16% { opacity: 1; d: path('M21.4 5L21.4 9.1'); }
-  17.33% { opacity: 1; d: path('M21.4 5L21.4 10.5'); }
-  18.67% { opacity: 1; d: path('M21.4 5L21.4 13.6'); }
-  20% { opacity: 1; d: path('M21.4 5L21.4 15.6'); }
-  21.33% { opacity: 1; d: path('M21.4 5L21.4 16.5'); }
-  24%, 29.33% { opacity: 1; d: path('M21.4 5L21.4 17'); }
-  30.67% { opacity: 1; d: path('M21 6.4L21.4 18.3'); }
-  32.67% { opacity: 1; d: path('M21 6.6L21.4 18.4'); }
-  34.67% { opacity: 1; d: path('M21.3 5.4L21.4 17.3'); }
-  36.67% { opacity: 1; d: path('M21.4 5L21.4 17'); }
-  37.33% { opacity: 1; d: path('M21.1 6.3L21.4 18.2'); }
-  38.67% { opacity: 1; d: path('M21 6.9L21.4 18.8'); }
-  42.67% { opacity: 1; d: path('M21 7.4L21.4 18.8'); }
-  44% { opacity: 1; d: path('M20.4 4.8L20.6 13'); }
-  45.33% { opacity: 1; d: path('M20 3.5L20.1 9.9'); }
-  46.67% { opacity: 1; d: path('M19.9 3L20 8.5'); }
-  48% { opacity: 1; d: path('M19.8 2.7L19.9 7.9'); }
-  52% { opacity: 1; d: path('M19.8 2.6L19.8 7.4'); }
-  57.33%, 78.67% { opacity: 1; d: path('M20 3.2L20 8.2'); }
-  80% { opacity: 1; d: path('M19.7 3.6L19.9 8.2'); }
-  81.33% { opacity: 1; d: path('M18.5 5.3L19.8 8.3'); }
-  82.67% { opacity: 1; d: path('M16.7 7.7L19.5 8.5'); }
-  84% { opacity: 1; d: path('M15.6 9.2L19.1 8.8'); }
-  85.33% { opacity: 1; d: path('M15 10L18.4 9.2'); }
-  88% { opacity: 1; d: path('M14.6 10.6L16.3 10.5'); }
-  88.67%, 100% { opacity: 1; d: path('M14.6 10.6L14.6 11.6'); }
+  0%, 4% { opacity: 1; transform: none; stroke-dasharray: 1 30; }
+  5.33% { opacity: 1; transform: translate(3.1px, -2.6px); stroke-dasharray: 2.4 30; }
+  6.67% { opacity: 1; transform: translate(5px, -4.1px); stroke-dasharray: 3.2 30; }
+  8% { opacity: 1; transform: translate(5.9px, -4.9px); stroke-dasharray: 3.6 30; }
+  10.67% { opacity: 1; transform: translate(6.7px, -5.5px) rotate(2deg); stroke-dasharray: 4 30; }
+  16% { opacity: 1; transform: translate(6.7px, -5.5px) rotate(-1deg); stroke-dasharray: 4 30; }
+  17.33% { opacity: 1; transform: translate(6.7px, -5.5px) rotate(-1deg); stroke-dasharray: 5.4 30; }
+  18.67% { opacity: 1; transform: translate(6.7px, -5.5px) rotate(-1deg); stroke-dasharray: 8.5 30; }
+  20% { opacity: 1; transform: translate(6.7px, -5.5px) rotate(-1deg); stroke-dasharray: 10.5 30; }
+  21.33% { opacity: 1; transform: translate(6.7px, -5.5px); stroke-dasharray: 11.4 30; }
+  24%, 29.33% { opacity: 1; transform: translate(6.7px, -5.5px); stroke-dasharray: 11.9 30; }
+  30.67% { opacity: 1; transform: translate(7.3px, -4.8px) rotate(2deg); stroke-dasharray: 12.5 30; }
+  32.67% { opacity: 1; transform: translate(7.4px, -4.6px) rotate(3deg); stroke-dasharray: 12.4 30; }
+  34.67% { opacity: 1; transform: translate(6.9px, -5.3px); stroke-dasharray: 12 30; }
+  36.67% { opacity: 1; transform: translate(6.7px, -5.5px); stroke-dasharray: 11.9 30; }
+  37.33% { opacity: 1; transform: translate(7.2px, -4.8px) rotate(2deg); stroke-dasharray: 12.4 30; }
+  38.67% { opacity: 1; transform: translate(7.6px, -4.3px) rotate(3deg); stroke-dasharray: 12.6 30; }
+  42.67% { opacity: 1; transform: translate(7.9px, -3.5px) rotate(5deg); stroke-dasharray: 11.8 30; }
+  44% { opacity: 1; transform: translate(6.6px, -6.2px) rotate(4deg); stroke-dasharray: 8.6 30; }
+  45.33% { opacity: 1; transform: translate(5.7px, -7.3px) rotate(2deg); stroke-dasharray: 6.7 30; }
+  46.67% { opacity: 1; transform: translate(5.4px, -7.6px); stroke-dasharray: 5.5 30; }
+  48% { opacity: 1; transform: translate(5.2px, -7.9px) rotate(-1deg); stroke-dasharray: 5.2 30; }
+  52% { opacity: 1; transform: translate(5.1px, -7.9px) rotate(-1deg); stroke-dasharray: 4.7 30; }
+  56% { opacity: 1; transform: translate(5.5px, -7.5px) rotate(2deg); stroke-dasharray: 4.9 30; }
+  57.33% { opacity: 1; transform: translate(5.5px, -7.5px) rotate(2deg); stroke-dasharray: 5.1 30; }
+  78.67% { opacity: 1; transform: translate(5.5px, -7.5px) rotate(1deg); stroke-dasharray: 5.1 30; }
+  80% { opacity: 1; transform: translate(5.1px, -7px) rotate(-2deg); stroke-dasharray: 4.6 30; }
+  81.33% { opacity: 1; transform: translate(3.9px, -5.3px) rotate(-23deg); stroke-dasharray: 3.3 30; }
+  82.67% { opacity: 1; transform: translate(2.1px, -2.9px) rotate(-74deg); stroke-dasharray: 2.9 30; }
+  84% { opacity: 1; transform: translate(1px, -1.4px) rotate(-97deg); stroke-dasharray: 3.5 30; }
+  85.33% { opacity: 1; transform: translate(0.4px, -0.6px) rotate(-103deg); stroke-dasharray: 3.5 30; }
+  88% { opacity: 1; transform: rotate(-93deg); stroke-dasharray: 1.7 30; }
+  88.67%, 100% { opacity: 1; transform: none; stroke-dasharray: 1 30; }
 }
 @keyframes la-person-sitting-playful-tackle-arm {
-  0%, 41.33% { opacity: 1; d: path('M10 8.6L11.8 8.9Q13 9.1 13.1 10.3L13.2 12'); }
-  44% { opacity: 1; d: path('M10 8.6L11.7 8.1Q12.9 7.8 12.8 9L12.6 10.7'); }
-  50.67%, 78.67% { opacity: 1; d: path('M10 8.6L11.7 8Q12.8 7.5 12.6 8.7L12.4 10.4'); }
-  85.33% { opacity: 1; d: path('M10 8.6L11.8 8.8Q13 9 13 10.2L13.1 11.9'); }
-  100% { opacity: 1; d: path('M10 8.6L11.8 8.9Q13 9.1 13.1 10.3L13.2 12'); }
+  0%, 41.33% { transform: none; }
+  44% { transform: rotate(-25deg); }
+  50.67%, 78.67% { transform: rotate(-31deg); }
+  85.33% { transform: rotate(-2deg); }
+  100% { transform: none; }
+}
+@keyframes la-person-sitting-playful-tackle-arm2 {
+  0%, 41.33% { transform: none; }
+  44% { transform: rotate(35deg); }
+  50.67%, 78.67% { transform: rotate(43deg); }
+  85.33% { transform: rotate(4deg); }
+  100% { transform: none; }
 }
 @keyframes la-person-sitting-playful-fish {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
@@ -112,7 +123,74 @@ const css = `
   88.67% { opacity: 1; transform: translate(20.4px, 20px) scale(.2); animation-timing-function: steps(1, end); }
   88.73%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-person-sitting-playful .la-person-sitting-playful__person, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-rod, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-line, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-arm, .la-person-sitting-playful .la-person-sitting-playful__fx-fish { animation: none !important; } }
+@keyframes la-person-sitting-playful-tackle-hold {
+  0%, 41.33% { opacity: 1; transform: none; }
+  42.67% { opacity: 1; transform: translate(-0.4px, -0.9px); }
+  44% { opacity: 1; transform: translate(-0.6px, -1.3px); }
+  45.33% { opacity: 1; transform: translate(-0.7px, -1.5px); }
+  48%, 78.67% { opacity: 1; transform: translate(-0.8px, -1.6px); }
+  80% { opacity: 1; transform: translate(-0.8px, -1.5px); }
+  81.33% { opacity: 1; transform: translate(-0.6px, -1.2px); }
+  82.67% { opacity: 1; transform: translate(-0.3px, -0.6px); }
+  84% { opacity: 1; transform: translate(-0.1px, -0.3px); }
+  85.33% { opacity: 1; transform: translate(-0.1px, -0.1px); }
+  88.67%, 100% { opacity: 1; transform: none; }
+}
+@keyframes la-person-sitting-playful-tackle-out {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  10.67% { opacity: 0; animation-timing-function: steps(1, end); }
+  78.67%, 100% { opacity: 1; }
+}
+@keyframes la-person-sitting-playful-tackle-bent {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  10.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  78.67%, 100% { opacity: 0; }
+}
+@keyframes la-person-sitting-playful-tackle-bent-1 {
+  0% { transform: none; }
+  29.33% { transform: rotate(-1deg); }
+  30.67% { transform: rotate(3deg); }
+  36.67% { transform: rotate(-1deg); }
+  37.33% { transform: rotate(4deg); }
+  41.33% { transform: rotate(3deg); }
+  42.67% { transform: rotate(7deg); }
+  44% { transform: none; }
+  45.33% { transform: rotate(-3deg); }
+  48%, 52% { transform: rotate(-5deg); }
+  57.33% { transform: rotate(-4deg); }
+  100% { transform: rotate(-3deg); }
+}
+@keyframes la-person-sitting-playful-tackle-bent-2 {
+  0% { transform: none; }
+  29.33% { transform: rotate(1deg); }
+  32.67% { transform: rotate(4deg); }
+  34.67% { transform: rotate(1deg); }
+  37.33% { transform: none; }
+  38.67% { transform: rotate(4deg); }
+  41.33% { transform: rotate(6deg); }
+  42.67% { transform: rotate(9deg); }
+  44% { transform: rotate(4deg); }
+  45.33% { transform: rotate(1deg); }
+  52% { transform: rotate(-1deg); }
+  57.33% { transform: rotate(1deg); }
+  100% { transform: none; }
+}
+@keyframes la-person-sitting-playful-tackle-bent-3 {
+  0% { transform: none; }
+  29.33% { transform: rotate(1deg); }
+  32.67% { transform: rotate(5deg); }
+  34.67% { transform: rotate(1deg); }
+  37.33% { transform: none; }
+  38.67% { transform: rotate(5deg); }
+  41.33% { transform: rotate(10deg); }
+  42.67% { transform: rotate(14deg); }
+  44% { transform: rotate(6deg); }
+  45.33% { transform: rotate(1deg); }
+  52% { transform: rotate(-1deg); }
+  57.33% { transform: rotate(1deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-person-sitting-playful .la-person-sitting-playful__person, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-rod, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-line, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-arm, .la-person-sitting-playful .la-person-sitting-playful__fx-fish, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-arm2, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-hold, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-out, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent-1, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent-2, .la-person-sitting-playful .la-person-sitting-playful__fx-tackle-bent-3 { animation: none !important; } }
 `
 
 export function PersonSittingPlayfulIcon({ size = 24, animate, className, ...props }: PersonSittingPlayfulIconProps) {
@@ -137,9 +215,25 @@ export function PersonSittingPlayfulIcon({ size = 24, animate, className, ...pro
         <circle cx="10" cy="4" r="1" fill="currentColor" />
       </g>
       <g className="la-person-sitting-playful__fx-tackle">
-        <path className="la-person-sitting-playful__fx-tackle-arm" strokeWidth={1.8} d="M10 8.6L11.8 8.9Q13 9.1 13.1 10.3L13.2 12" />
-        <path className="la-person-sitting-playful__fx-tackle-rod" strokeWidth={1.4} d="M13.2 12Q13.9 11.3 14.6 10.6" />
-        <path className="la-person-sitting-playful__fx-tackle-line" strokeWidth={1} d="M14.6 10.6L14.6 11.6" />
+        <g className="la-person-sitting-playful__fx-tackle-arm" strokeWidth={1.8}>
+          <path className="la-person-sitting-playful__fx-tackle-s" d="M10 8.6L13 9.1" />
+          <path className="la-person-sitting-playful__fx-tackle-arm2" d="M13 9.1L13.2 12" />
+        </g>
+        <g className="la-person-sitting-playful__fx-tackle-hold" strokeWidth={1.4}>
+          <g className="la-person-sitting-playful__fx-tackle-out">
+            <path className="la-person-sitting-playful__fx-tackle-rod" d="M13.2 12 21.3 5.08" />
+          </g>
+          <g className="la-person-sitting-playful__fx-tackle-bent">
+            <g className="la-person-sitting-playful__fx-tackle-bent-1">
+              <path className="la-person-sitting-playful__fx-tackle-s" d="M13.2 12 15.9 9.69" />
+              <g className="la-person-sitting-playful__fx-tackle-bent-2">
+                <path className="la-person-sitting-playful__fx-tackle-s" d="M15.9 9.69 18.6 7.39" />
+                <path className="la-person-sitting-playful__fx-tackle-bent-3" d="M18.6 7.39 21.3 5.08" />
+              </g>
+            </g>
+          </g>
+        </g>
+        <path className="la-person-sitting-playful__fx-tackle-line" strokeWidth={1} d="M14.6 10.6v12.6" />
       </g>
       <path className="la-person-sitting-playful__fx-fish" fill="currentColor" stroke="none" d="M0 .3c1.7 1 2.2 2.9 1.5 4.7C1.2 5.9.7 6.5.4 6.9L1.9 8.9c.3.4 0 .8-.5.7L0 9.2l-1.4.4c-.5.1-.8-.3-.5-.7L-.4 6.9C-.7 6.5-1.2 5.9-1.5 5-2.2 3.2-1.7 1.3 0 .3z" />
     </svg>

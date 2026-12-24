@@ -6,49 +6,25 @@ export interface TriangleDashedIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// The Bermuda Triangle: a plane flies in over the dashed line, its compass goes wild, and it spirals away to nothing while the
-// line on the map runs round it. The line is a stand-in outline whose dashes march a third of the way round (as square-dashed),
-// so both handoffs are exact.
+// Draft to final and back: the dashes run round the outline and stretch until they join into one whole triangle; it holds, and breaks up into dashes again, still running, that glide to a stop in place.
+// One stand-in outline carries the same dashes; its gaps close and open. Its corners are short straight steps, because Chrome mismeasures
+// small arcs under a dash and the dashes would land beside their places.
 const css = `
-.la-triangle-dashed { overflow: visible; }
-.la-triangle-dashed .la-triangle-dashed__fx-ants, .la-triangle-dashed .la-triangle-dashed__fx-plane { opacity: 0; }
-.la-triangle-dashed .la-triangle-dashed__fx-plane { transform-box: view-box; transform-origin: 0 0; }
-.la-triangle-dashed:hover .la-triangle-dashed__dashes, .la-triangle-dashed.la-on .la-triangle-dashed__dashes { animation: la-triangle-dashed-hide 1.3s both; }
-.la-triangle-dashed:hover .la-triangle-dashed__fx-ants, .la-triangle-dashed.la-on .la-triangle-dashed__fx-ants { animation: la-triangle-dashed-show 1.3s both, la-triangle-dashed-march 1.3s both; }
-.la-triangle-dashed:hover .la-triangle-dashed__fly, .la-triangle-dashed.la-on .la-triangle-dashed__fly { animation: la-triangle-dashed-course 1.3s both; }
-.la-triangle-dashed:hover .la-triangle-dashed__fx-plane, .la-triangle-dashed.la-on .la-triangle-dashed__fx-plane { animation: la-triangle-dashed-plane-on 1.3s both, la-triangle-dashed-lost 1.3s both; }
-@keyframes la-triangle-dashed-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1% { opacity: 0; animation-timing-function: steps(1, end); }
-  97% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-triangle-dashed-show {
+.la-triangle-dashed .la-triangle-dashed__fx-line { opacity: 0; }
+.la-triangle-dashed:hover .la-triangle-dashed__dashes, .la-triangle-dashed.la-on .la-triangle-dashed__dashes { animation: la-triangle-dashed-dashes 1s both; }
+.la-triangle-dashed:hover .la-triangle-dashed__fx-line, .la-triangle-dashed.la-on .la-triangle-dashed__fx-line { animation: la-triangle-dashed-line 1s both; }
+@keyframes la-triangle-dashed-dashes {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  1% { opacity: 1; animation-timing-function: steps(1, end); }
-  97% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  99.9%, 100% { opacity: 1; }
 }
-@keyframes la-triangle-dashed-march {
-  0%, 14% { stroke-dasharray: 4.62 4.1 2 4 2 3.99 4.03 3.97 2 4 2 3.99 4 4.01 2 4 2 4.09; stroke-dashoffset: .22; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  92%, 100% { stroke-dasharray: 4 4.01 2 4 2 4.09 4.62 4.1 2 4 2 3.99 4.03 3.97 2 4 2 3.99; stroke-dashoffset: 20.32; }
+@keyframes la-triangle-dashed-line {
+  0% { opacity: 1; stroke-dashoffset: 0; stroke-dasharray: 4.63 4.082 2 3.999 2 4.015 3.996 3.989 2 4 2 3.976 4.024 3.987 2 3.994 2 4.108; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45% { opacity: 1; stroke-dashoffset: -12; stroke-dasharray: 8.712 0 5.999 0 6.015 0 7.985 0 6 0 5.976 0 8.011 0 5.994 0 6.108 0; animation-timing-function: steps(1, end); }
+  50% { opacity: 1; stroke-dashoffset: 12; stroke-dasharray: 8.712 0 5.999 0 6.015 0 7.985 0 6 0 5.976 0 8.011 0 5.994 0 6.108 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { opacity: 1; stroke-dashoffset: 0; stroke-dasharray: 4.63 4.082 2 3.999 2 4.015 3.996 3.989 2 4 2 3.976 4.024 3.987 2 3.994 2 4.108; animation-timing-function: steps(1, end); }
+  99.9%, 100% { opacity: 0; stroke-dashoffset: 0; stroke-dasharray: 4.63 4.082 2 3.999 2 4.015 3.996 3.989 2 4 2 3.976 4.024 3.987 2 3.994 2 4.108; }
 }
-@keyframes la-triangle-dashed-course {
-  0%, 3% { transform: translate(12px, 30px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  42% { transform: translate(12px, 14px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
-}
-@keyframes la-triangle-dashed-plane-on {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  3% { opacity: 1; animation-timing-function: steps(1, end); }
-  78% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@keyframes la-triangle-dashed-lost {
-  0%, 36% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  78%, 100% { transform: rotate(600deg) scale(.12); }
-}
-@media (prefers-reduced-motion: reduce) { .la-triangle-dashed .la-triangle-dashed__dashes, .la-triangle-dashed .la-triangle-dashed__fx-ants, .la-triangle-dashed .la-triangle-dashed__fly, .la-triangle-dashed .la-triangle-dashed__fx-plane { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-triangle-dashed .la-triangle-dashed__dashes, .la-triangle-dashed .la-triangle-dashed__fx-line { animation: none !important; } }
 `
 
 export function TriangleDashedIcon({ size = 24, animate, className, ...props }: TriangleDashedIconProps) {
@@ -78,8 +54,7 @@ export function TriangleDashedIcon({ size = 24, animate, className, ...props }: 
         <path d="M8 21h2" />
         <path d="m8.102 7.743-1 1.732" />
       </g>
-      <path className="la-triangle-dashed__fx-ants" d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-      <g className="la-triangle-dashed__fly"><path className="la-triangle-dashed__fx-plane" d="M0-4.4c.8 0 1.2.8 1.2 1.6v1.5l3.7 2.5v1.5L1.2 1.6V3l1.3 1v1.2L0 4.5l-2.5.7V4l1.3-1V1.6l-3.7 1.1V1.2l3.7-2.5v-1.5c0-.8.4-1.6 1.2-1.6z" fill="currentColor" stroke="none" /></g>
+      <path className="la-triangle-dashed__fx-line" d="M10.17 4.193L10.436 3.753L10.805 3.396L11.253 3.144L11.750 3.015L12.264 3.017L12.760 3.150L13.207 3.404L13.573 3.764L13.836 4.206l2.038 3.537 1 1.732 1.975 3.477 1 1.732 1.975 3.496L21.961 18.602L22.001 19.044L21.943 19.484L21.789 19.901L21.547 20.273L21.229 20.583L20.851 20.815L20.430 20.958L19.989 21.004L16 21H4.024L3.579 20.955L3.156 20.813L2.774 20.580L2.454 20.268L2.211 19.893L2.057 19.473L2.001 19.030L2.044 18.585L2.185 18.161l1.951-3.477 1-1.732 1.966-3.477 1-1.732z" />
     </svg>
   )
 }

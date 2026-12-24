@@ -9,6 +9,7 @@
 //
 //   bun run critique-sheet archive,armchair
 //   SIZE=96 OUT=/tmp/x.png bun run critique-sheet archive   # OUT avoids clobbering a shared sheet
+//   SAFARI=1 bun run critique-sheet archive   # drops animations of the CSS `d` property, which Safari ignores
 import { renderToString } from 'react-dom/server'
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -75,7 +76,8 @@ for (const f of files) {
       </td>
     </>,
   )
-  rows += `<tr data-name="${name}"><th>${name}<br><small class="dur"></small></th>${html}</tr>`
+  const shown = process.env.SAFARI ? html.replace(/\bd:\s*path\([^)]*\);?/g, '') : html
+  rows += `<tr data-name="${name}"><th>${name}<br><small class="dur"></small></th>${shown}</tr>`
 }
 
 const page = await (await chromium.launch({ executablePath: findChrome() })).newPage()

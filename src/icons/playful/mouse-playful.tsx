@@ -34,9 +34,9 @@ const css = `
   90.44%, 100% { opacity: 0; transform: scale(.3); }
 }
 @keyframes la-mouse-playful-wheel {
-  0%, 4.44% { d: path('M12 6L12 10'); stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  17.04%, 80.74% { d: path('M12 14.4L12 15'); stroke-width: 2.8; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.56%, 100% { d: path('M12 6L12 10'); stroke-width: 2; }
+  0%, 4.44% { transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  17.04%, 80.74% { transform: translateY(8.4px); stroke-dasharray: .6 9; stroke-width: 2.8; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.56%, 100% { transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; }
 }
 @keyframes la-mouse-playful-nose {
   0%, 22.22% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }

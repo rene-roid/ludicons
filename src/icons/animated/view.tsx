@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ViewIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,67 +6,65 @@ export interface ViewIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// What a view: the eye shuts, its closed lid sinks and is the horizon, and between the brackets a big sun comes up
-// over the sea with its rays out; it goes down again, the horizon rises and the eye opens.
+// Comes into view: the eye shuts to a line and the frame closes in on it from above and below; then the eye opens wide with a big
+// solid iris, and the frame springs open with it. The lids move through three drawn poses, so the line keeps its weight.
 const css = `
-.la-view .la-view__fx-dawn { opacity: 0; }
-.la-view .la-view__fx-dawn-rays { transform-box: view-box; transform-origin: 12px 14.6px; }
-.la-view:hover .la-view__lids, .la-view.la-on .la-view__lids { animation: la-view-blink 1.25s both; }
-.la-view:hover .la-view__eye, .la-view.la-on .la-view__eye { animation: la-view-sink 1.25s both; }
-.la-view:hover .la-view__pupil, .la-view.la-on .la-view__pupil { animation: la-view-pupil-hide 1.25s both; }
-.la-view:hover .la-view__fx-dawn, .la-view.la-on .la-view__fx-dawn { animation: la-view-dawn-show 1.25s both; }
-.la-view:hover .la-view__fx-dawn-sun, .la-view.la-on .la-view__fx-dawn-sun { animation: la-view-rise 1.25s both; }
-.la-view:hover .la-view__fx-dawn-rays, .la-view.la-on .la-view__fx-dawn-rays { animation: la-view-rays 1.25s both; }
-.la-view:hover .la-view__fx-dawn-sea, .la-view.la-on .la-view__fx-dawn-sea { animation: la-view-sea 1.25s both; }
-@keyframes la-view-blink {
-  0% { d: path("M18.94 12.33C19.02 12.12 19.02 11.88 18.94 11.67C17.79 8.85 15.05 7 12 7C8.95 7 6.21 8.85 5.06 11.67C4.98 11.88 4.98 12.12 5.06 12.33C6.21 15.15 8.95 17 12 17C15.05 17 17.79 15.15 18.94 12.33"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.2% { d: path("M18.94 12C19.02 12 19.02 12 18.94 12C17.79 12 15.05 12 12 12C8.95 12 6.21 12 5.06 12C4.98 12 4.98 12 5.06 12C6.21 12 8.95 12 12 12C15.05 12 17.79 12 18.94 12"); animation-timing-function: linear; }
-  80.8% { d: path("M18.94 12C19.02 12 19.02 12 18.94 12C17.79 12 15.05 12 12 12C8.95 12 6.21 12 5.06 12C4.98 12 4.98 12 5.06 12C6.21 12 8.95 12 12 12C15.05 12 17.79 12 18.94 12"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96%, 100% { d: path("M18.94 12.33C19.02 12.12 19.02 11.88 18.94 11.67C17.79 8.85 15.05 7 12 7C8.95 7 6.21 8.85 5.06 11.67C4.98 11.88 4.98 12.12 5.06 12.33C6.21 15.15 8.95 17 12 17C15.05 17 17.79 15.15 18.94 12.33"); }
-}
-@keyframes la-view-sink {
-  0% { transform: none; animation-timing-function: linear; }
-  15.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  25.6% { transform: translate(0px, 2.6px); animation-timing-function: linear; }
-  70.4% { transform: translate(0px, 2.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.8%, 100% { transform: none; }
-}
-@keyframes la-view-pupil-hide {
+.la-view .la-view__fx-half, .la-view .la-view__fx-near, .la-view .la-view__fx-shut { opacity: 0; }
+.la-view .la-view__pupil { transform-box: view-box; transform-origin: 12px 12px; }
+.la-view:hover .la-view__lids, .la-view.la-on .la-view__lids { animation: la-view-lids 0.96s both; }
+.la-view:hover .la-view__fx-half, .la-view.la-on .la-view__fx-half { animation: la-view-half 0.96s both; }
+.la-view:hover .la-view__fx-near, .la-view.la-on .la-view__fx-near { animation: la-view-near 0.96s both; }
+.la-view:hover .la-view__fx-shut, .la-view.la-on .la-view__fx-shut { animation: la-view-shut 0.96s both; }
+.la-view:hover .la-view__pupil, .la-view.la-on .la-view__pupil { animation: la-view-pupil 0.96s both; }
+.la-view:hover .la-view__top, .la-view.la-on .la-view__top { animation: la-view-top 0.96s both; }
+.la-view:hover .la-view__bottom, .la-view.la-on .la-view__bottom { animation: la-view-bottom 0.96s both; }
+@keyframes la-view-lids {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  88%, 100% { opacity: 1; }
+  6.25% { opacity: 0; animation-timing-function: steps(1, end); }
+  44.27%, 100% { opacity: 1; }
 }
-@keyframes la-view-dawn-show {
+@keyframes la-view-half {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  23.2% { opacity: 1; animation-timing-function: steps(1, end); }
-  72%, 100% { opacity: 0; }
+  6.25% { opacity: 1; animation-timing-function: steps(1, end); }
+  10.94% { opacity: 0; animation-timing-function: steps(1, end); }
+  41.15% { opacity: 1; animation-timing-function: steps(1, end); }
+  44.27%, 100% { opacity: 0; }
 }
-@keyframes la-view-rise {
-  0% { transform: translate(0px, 5.5px); animation-timing-function: linear; }
-  23.2% { transform: translate(0px, 5.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { transform: none; animation-timing-function: linear; }
-  60.8% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72%, 100% { transform: translate(0px, 5.5px); }
+@keyframes la-view-near {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  10.94% { opacity: 1; animation-timing-function: steps(1, end); }
+  15.63% { opacity: 0; animation-timing-function: steps(1, end); }
+  38.02% { opacity: 1; animation-timing-function: steps(1, end); }
+  41.15%, 100% { opacity: 0; }
 }
-@keyframes la-view-rays {
-  0% { opacity: 0; transform: scale(0.8); animation-timing-function: steps(1, end); }
-  34.4% { opacity: 1; transform: scale(0.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44.8% { opacity: 1; transform: none; animation-timing-function: linear; }
-  59.2% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64.8% { opacity: 1; transform: scale(0.8); animation-timing-function: steps(1, end); }
-  64.88%, 100% { opacity: 0; transform: scale(0.8); }
+@keyframes la-view-shut {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  15.63% { opacity: 1; animation-timing-function: steps(1, end); }
+  38.02%, 100% { opacity: 0; }
 }
-@keyframes la-view-sea {
-  0% { opacity: 0; transform: translate(-1.5px, 0px); animation-timing-function: steps(1, end); }
-  30.4% { opacity: 1; transform: translate(-1.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64% { opacity: 1; transform: translate(1.5px, 0px); animation-timing-function: steps(1, end); }
-  64.08%, 100% { opacity: 0; transform: translate(1.5px, 0px); }
+@keyframes la-view-pupil {
+  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  11.46% { opacity: 0; transform: scale(.8); animation-timing-function: steps(1, end); }
+  41.15% { opacity: 1; transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56.25%, 72.92% { opacity: 1; transform: scale(1.5); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.67%, 100% { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-view .la-view__lids, .la-view .la-view__eye, .la-view .la-view__pupil, .la-view .la-view__fx-dawn, .la-view .la-view__fx-dawn-sun, .la-view .la-view__fx-dawn-rays, .la-view .la-view__fx-dawn-sea { animation: none !important; } }
+@keyframes la-view-top {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 37.5% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.17%, 72.92% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.67%, 100% { transform: none; }
+}
+@keyframes la-view-bottom {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 37.5% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54.17%, 72.92% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.67%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-view .la-view__lids, .la-view .la-view__fx-half, .la-view .la-view__fx-near, .la-view .la-view__fx-shut, .la-view .la-view__pupil, .la-view .la-view__top, .la-view .la-view__bottom { animation: none !important; } }
 `
 
 export function ViewIcon({ size = 24, animate, className, ...props }: ViewIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -82,24 +80,13 @@ export function ViewIcon({ size = 24, animate, className, ...props }: ViewIconPr
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={`la-view-sky-${uid}`}>
-          <path d="M0 0h24v14.6H0z" />
-        </clipPath>
-      </defs>
-      <path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2" />
-      <path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2" />
-      <g className="la-view__fx-dawn">
-        <g clipPath={`url(#la-view-sky-${uid})`}>
-          <circle className="la-view__fx-dawn-sun" cx="12" cy="14.6" r="3.7" fill="currentColor" stroke="none" />
-        </g>
-        <path className="la-view__fx-dawn-rays" strokeWidth={1.8} d="M12 9L12 7.4M15.96 10.64L17.09 9.51M8.04 10.64L6.91 9.51" />
-        <path className="la-view__fx-dawn-sea" strokeWidth={1.8} d="M9.5 17.6h5" />
-      </g>
-      <g className="la-view__eye">
-        <circle className="la-view__pupil" cx="12" cy="12" r="1" />
-        <path className="la-view__lids" d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
-      </g>
+      <path className="la-view__bottom" d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2" />
+      <path className="la-view__top" d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2" />
+      <circle className="la-view__pupil" cx="12" cy="12" r="1" />
+      <path className="la-view__lids" d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+      <path className="la-view__fx-half" d="M18.94 12.2C19.02 12.07 19.02 11.93 18.94 11.8C17.79 10.11 15.05 9 12 9C8.95 9 6.21 10.11 5.06 11.8C4.98 11.93 4.98 12.07 5.06 12.2C6.21 13.89 8.95 15 12 15C15.05 15 17.79 13.89 18.94 12.2Z" />
+      <path className="la-view__fx-near" d="M18.94 12.08C19.02 12.03 19.02 11.97 18.94 11.92C17.79 11.21 15.05 10.75 12 10.75C8.95 10.75 6.21 11.21 5.06 11.92C4.98 11.97 4.98 12.03 5.06 12.08C6.21 12.79 8.95 13.25 12 13.25C15.05 13.25 17.79 12.79 18.94 12.08Z" />
+      <path className="la-view__fx-shut" d="M5.1 12h13.8" />
     </svg>
   )
 }

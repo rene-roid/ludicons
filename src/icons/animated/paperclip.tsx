@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface PaperclipIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,51 +6,21 @@ export interface PaperclipIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// It looks like you are writing a letter: the paperclip stands up to attention and opens a pair of big round eyes, looks
-// left, looks right, blinks at you, and lies down to be a paperclip again.
+// Bent into shape: the wire is unwound from its outer end down to its inner loop, and is bent again, bold,
+// in two hard pulls, one for each loop that was undone; then it settles to its normal weight.
 const css = `
-.la-paperclip .la-paperclip__clip { transform-box: view-box; transform-origin: 11.6px 11.8px; }
-.la-paperclip .la-paperclip__gap, .la-paperclip .la-paperclip__fx-eye { transform: scale(0); }
-.la-paperclip .la-paperclip__gap, .la-paperclip .la-paperclip__fx-eye, .la-paperclip .la-paperclip__fx-eye-ball { transform-box: fill-box; transform-origin: center; }
-.la-paperclip:hover .la-paperclip__clip, .la-paperclip.la-on .la-paperclip__clip { animation: la-paperclip-clip 1.2s both; }
-.la-paperclip:hover .la-paperclip__gap, .la-paperclip.la-on .la-paperclip__gap, .la-paperclip:hover .la-paperclip__fx-eye, .la-paperclip.la-on .la-paperclip__fx-eye { animation: la-paperclip-gap 1.2s both; }
-.la-paperclip:hover .la-paperclip__fx-eye-look, .la-paperclip.la-on .la-paperclip__fx-eye-look { animation: la-paperclip-fx-eye-look 1.2s both; }
-.la-paperclip:hover .la-paperclip__fx-eye-ball, .la-paperclip.la-on .la-paperclip__fx-eye-ball { animation: la-paperclip-fx-eye-ball 1.2s both; }
-@keyframes la-paperclip-clip {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.17% { transform: rotate(-45deg) scale(.87); animation-timing-function: steps(1, end); }
-  84.17% { transform: rotate(-45deg) scale(.87); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.5%, 100% { transform: none; }
+.la-paperclip:hover .la-paperclip__wire, .la-paperclip.la-on .la-paperclip__wire { animation: la-paperclip-wire 0.85s both; }
+@keyframes la-paperclip-wire {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  27% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0.6; stroke-width: 2.6px; animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  46%, 49% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0.33; stroke-width: 2.8px; animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  70%, 80% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.89%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; stroke-width: 2px; }
 }
-@keyframes la-paperclip-gap {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  12.5% { transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.67% { transform: none; animation-timing-function: steps(1, end); }
-  83.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.33% { transform: scale(.3); animation-timing-function: steps(1, end); }
-  88.42%, 100% { transform: scale(0); }
-}
-@keyframes la-paperclip-fx-eye-look {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  24.17% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29.17% { transform: translate(-1.05px, .4px); animation-timing-function: steps(1, end); }
-  41.67% { transform: translate(-1.05px, .4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  47.5% { transform: translate(1.05px, .4px); animation-timing-function: steps(1, end); }
-  60% { transform: translate(1.05px, .4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  65%, 100% { transform: none; }
-}
-@keyframes la-paperclip-fx-eye-ball {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  67.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70.83% { transform: scaleY(.32); animation-timing-function: steps(1, end); }
-  75.83% { transform: scaleY(.32); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80.83%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-paperclip .la-paperclip__clip, .la-paperclip .la-paperclip__gap, .la-paperclip .la-paperclip__fx-eye, .la-paperclip .la-paperclip__fx-eye-look, .la-paperclip .la-paperclip__fx-eye-ball { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-paperclip .la-paperclip__wire { animation: none !important; } }
 `
 
 export function PaperclipIcon({ size = 24, animate, className, ...props }: PaperclipIconProps) {
-  const id = `la-paperclip-${useId().replace(/\W/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,28 +36,7 @@ export function PaperclipIcon({ size = 24, animate, className, ...props }: Paper
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-eyes`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <circle className="la-paperclip__gap" cx="8.4" cy="7.7" r="4.6" fill="#000" stroke="none" />
-          <circle className="la-paperclip__gap" cx="15.6" cy="7.7" r="4.6" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <g mask={`url(#${id}-eyes)`}>
-        <path className="la-paperclip__clip" d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" />
-      </g>
-      <g className="la-paperclip__fx-eye">
-        <g className="la-paperclip__fx-eye-ball">
-          <circle className="la-paperclip__fx-eye-ball-art" cx="8.4" cy="7.7" r="3" strokeWidth={1.5} />
-          <circle className="la-paperclip__fx-eye-look" cx="8.4" cy="7.7" r="1.25" fill="currentColor" stroke="none" />
-        </g>
-      </g>
-      <g className="la-paperclip__fx-eye">
-        <g className="la-paperclip__fx-eye-ball">
-          <circle className="la-paperclip__fx-eye-ball-art" cx="15.6" cy="7.7" r="3" strokeWidth={1.5} />
-          <circle className="la-paperclip__fx-eye-look" cx="15.6" cy="7.7" r="1.25" fill="currentColor" stroke="none" />
-        </g>
-      </g>
+      <path className="la-paperclip__wire" pathLength={1} d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" />
     </svg>
   )
 }

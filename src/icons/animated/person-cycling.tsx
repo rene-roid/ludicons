@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface PersonCyclingIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,86 +6,112 @@ export interface PersonCyclingIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Phone home: the rider pedals off, pulls up the front wheel, and the bike lifts off the ground and away, smaller and smaller, until it is flying right across
-// the face of a huge solid moon, a white rider on black, still pedalling; then the moon goes down and the bike comes back in to land.
-// Rider and moon are each masked by the other, so the one is always white where it crosses the other. The foot goes round a small crank and the
-// knee is computed from it.
+// Cycling: the rider pedals two full turns, the spokes flashing round in the wheels and the wind streaming past behind, and coasts to a stop.
+// Lucide joins the leg with the body, so while it pedals they are swapped for exact stand-ins split at the hip and the knee; the
+// foot goes round a crank.
 const css = `
-.la-person-cycling .la-person-cycling__fx-limb { opacity: 0; }
-.la-person-cycling .la-person-cycling__ride { transform-box: view-box; transform-origin: 12px 12.5px; }
-.la-person-cycling .la-person-cycling__spin-f { transform-box: view-box; transform-origin: 18.5px 17.5px; }
-.la-person-cycling .la-person-cycling__spin-b { transform-box: view-box; transform-origin: 5.5px 17.5px; }
-.la-person-cycling .la-person-cycling__fx-moon { transform: scale(0); transform-box: view-box; transform-origin: 12px 12px; }
-.la-person-cycling:hover .la-person-cycling__fx-limb, .la-person-cycling.la-on .la-person-cycling__fx-limb { animation: la-person-cycling-limb 1.65s both; }
-.la-person-cycling:hover .la-person-cycling__joined, .la-person-cycling.la-on .la-person-cycling__joined { animation: la-person-cycling-joined 1.65s both; }
-.la-person-cycling:hover .la-person-cycling__ride, .la-person-cycling.la-on .la-person-cycling__ride { animation: la-person-cycling-ride 1.65s both; }
-.la-person-cycling:hover .la-person-cycling__leg, .la-person-cycling.la-on .la-person-cycling__leg { animation: la-person-cycling-leg 1.65s linear both; }
-.la-person-cycling:hover .la-person-cycling__spin-f, .la-person-cycling.la-on .la-person-cycling__spin-f, .la-person-cycling:hover .la-person-cycling__spin-b, .la-person-cycling.la-on .la-person-cycling__spin-b { animation: la-person-cycling-spin-f 1.65s both; }
-.la-person-cycling:hover .la-person-cycling__fx-moon, .la-person-cycling.la-on .la-person-cycling__fx-moon { animation: la-person-cycling-moon 1.65s both; }
-@keyframes la-person-cycling-limb {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.06% { opacity: 1; animation-timing-function: steps(1, end); }
-  99.88%, 100% { opacity: 0; }
+.la-person-cycling .la-person-cycling__fx-limb, .la-person-cycling .la-person-cycling__fx-wind-a, .la-person-cycling .la-person-cycling__fx-wind-b, .la-person-cycling .la-person-cycling__fx-wind-c { opacity: 0; }
+.la-person-cycling .la-person-cycling__fx-back { transform-box: view-box; transform-origin: 5.5px 17.5px; transform: scale(0); }
+.la-person-cycling .la-person-cycling__fx-front { transform-box: view-box; transform-origin: 18.5px 17.5px; transform: scale(0); }
+.la-person-cycling .la-person-cycling__thigh { transform-box: view-box; transform-origin: 9.408px 11.408px; }
+.la-person-cycling .la-person-cycling__shin { transform-box: view-box; transform-origin: 11.848px 14.063px; }
+.la-person-cycling:hover .la-person-cycling__joined, .la-person-cycling.la-on .la-person-cycling__joined { animation: la-person-cycling-joined 1s both; }
+.la-person-cycling:hover .la-person-cycling__fx-limb, .la-person-cycling.la-on .la-person-cycling__fx-limb { animation: la-person-cycling-fx-limb 1s both; }
+.la-person-cycling:hover .la-person-cycling__thigh, .la-person-cycling.la-on .la-person-cycling__thigh { animation: la-person-cycling-thigh 1s linear both; }
+.la-person-cycling:hover .la-person-cycling__shin, .la-person-cycling.la-on .la-person-cycling__shin { animation: la-person-cycling-shin 1s linear both; }
+.la-person-cycling:hover .la-person-cycling__fx-wind-a, .la-person-cycling.la-on .la-person-cycling__fx-wind-a { animation: la-person-cycling-fx-wind-a 1s both; }
+.la-person-cycling:hover .la-person-cycling__fx-wind-b, .la-person-cycling.la-on .la-person-cycling__fx-wind-b { animation: la-person-cycling-fx-wind-b 1s both; }
+.la-person-cycling:hover .la-person-cycling__fx-wind-c, .la-person-cycling.la-on .la-person-cycling__fx-wind-c { animation: la-person-cycling-fx-wind-c 1s both; }
+.la-person-cycling:hover .la-person-cycling__fx-back, .la-person-cycling.la-on .la-person-cycling__fx-back { animation: la-person-cycling-spokes 1s both; }
+.la-person-cycling:hover .la-person-cycling__fx-front, .la-person-cycling.la-on .la-person-cycling__fx-front { animation: la-person-cycling-spokes 1s both; }
+@keyframes la-person-cycling-spokes {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  9% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.4, .2, .6, .85); }
+  88% { transform: rotate(700deg); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  98%, 100% { transform: rotate(720deg) scale(0); }
 }
 @keyframes la-person-cycling-joined {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.06% { opacity: 0; animation-timing-function: steps(1, end); }
-  99.88%, 100% { opacity: 1; }
+  .1% { opacity: 0; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 1; }
 }
-@keyframes la-person-cycling-ride {
-  0%, 13.94% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24.24% { transform: translate(0px, 0px) scale(1) rotate(-16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  33.94% { transform: translate(-1.5px, -1px) scale(0.8) rotate(-22deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  43.64% { transform: translate(-1.6px, 0.1px) scale(0.66) rotate(-10deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  67.88% { transform: translate(1.4px, -0.7px) scale(0.66) rotate(-6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86.06% { transform: translate(0px, 0px) scale(1) rotate(7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.91%, 100% { transform: none; }
+@keyframes la-person-cycling-fx-limb {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  .1% { opacity: 1; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 0; }
 }
-@keyframes la-person-cycling-leg {
-  0% { d: path('M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5'); }
-  6.06% { d: path('M9.3 11.3L11 12.9Q11.9 13.8 11.8 15.1L11.5 17.4'); }
-  10.91% { d: path('M9.3 11.3L11.4 12.4Q12.5 13.1 11.8 14.1L10.5 16.1'); }
-  14.55% { d: path('M9.3 11.3L11.6 11.7Q12.9 11.9 12.2 13L11 14.9'); }
-  18.18% { d: path('M9.3 11.3L11.6 11.1Q12.9 11 12.6 12.3L12.1 14.5'); }
-  20.61% { d: path('M9.3 11.3L11.6 11.2Q12.9 11.2 12.9 12.5L12.9 14.8'); }
-  24.24% { d: path('M9.3 11.3L11.6 11.9Q12.8 12.3 13.1 13.6L13.5 15.8'); }
-  30.3% { d: path('M9.3 11.3L11 13Q11.9 13.9 12.1 15.2L12.4 17.4'); }
-  33.94% { d: path('M9.3 11.3L11 12.9Q12 13.8 11.7 15L11.2 17.3'); }
-  37.58% { d: path('M9.3 11.3L11.3 12.6Q12.4 13.2 11.7 14.3L10.5 16.3'); }
-  41.21% { d: path('M9.3 11.3L11.6 11.9Q12.9 12.2 12.1 13.2L10.8 15.1'); }
-  44.85% { d: path('M9.3 11.3L11.6 11.2Q12.9 11.1 12.5 12.3L11.8 14.5'); }
-  48.48% { d: path('M9.3 11.3L11.6 11.3Q12.9 11.3 13 12.6L13 14.9'); }
-  52.12% { d: path('M9.3 11.3L11.5 12.1Q12.8 12.5 13 13.7L13.5 16'); }
-  55.76% { d: path('M9.3 11.3L11.1 12.8Q12.2 13.6 12.5 14.9L13 17.1'); }
-  59.39% { d: path('M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L11.9 17.5'); }
-  65.45% { d: path('M9.3 11.3L11.4 12.5Q12.5 13.1 11.8 14.2L10.5 16.1'); }
-  69.09% { d: path('M9.3 11.3L11.6 11.8Q12.9 12 12.2 13.1L10.9 15'); }
-  72.73% { d: path('M9.3 11.3L11.6 11.1Q12.9 11 12.6 12.3L12 14.5'); }
-  76.36% { d: path('M9.3 11.3L11.6 11.4Q12.9 11.4 13 12.7L13.1 15'); }
-  80% { d: path('M9.3 11.3L11.5 12.2Q12.7 12.6 13 13.9L13.5 16.2'); }
-  82.42% { d: path('M9.3 11.3L11.3 12.6Q12.4 13.3 12.7 14.6L13.3 16.8'); }
-  87.27% { d: path('M9.3 11.3L11.1 12.9Q12.1 13.7 12.3 15L12.8 17.2'); }
-  94.55%, 100% { d: path('M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5'); }
-}
-@keyframes la-person-cycling-spin-f {
-  0% { transform: rotate(-1620deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  9.09% { transform: rotate(-1560deg); animation-timing-function: linear; }
-  81.82% { transform: rotate(-320deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+@keyframes la-person-cycling-thigh {
+  0% { transform: rotate(39.1deg); }
+  4.2% { transform: rotate(41.6deg); }
+  12.5% { transform: rotate(62.4deg); }
+  16.7% { transform: rotate(77.4deg); }
+  20.8% { transform: rotate(84.2deg); }
+  25% { transform: rotate(73.5deg); }
+  33.3% { transform: rotate(37.5deg); }
+  41.7% { transform: rotate(23.4deg); }
+  45.8% { transform: rotate(24.8deg); }
+  50% { transform: rotate(39.1deg); }
+  58.3% { transform: rotate(76.3deg); }
+  62.5% { transform: rotate(84.3deg); }
+  66.7% { transform: rotate(75deg); }
+  70.8% { transform: rotate(54.3deg); }
+  75% { transform: rotate(38.5deg); }
+  83.3% { transform: rotate(23.7deg); }
+  87.5% { transform: rotate(23.7deg); }
+  95.8% { transform: rotate(36.6deg); }
   100% { transform: none; }
 }
-@keyframes la-person-cycling-moon {
-  0%, 24.24% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41.21%, 68.48% { transform: scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.03%, 100% { transform: scale(0); }
+@keyframes la-person-cycling-shin {
+  0% { transform: rotate(-80.1deg); }
+  4.2% { transform: rotate(-82.9deg); }
+  8.3% { transform: rotate(-92.2deg); }
+  12.5% { transform: rotate(-109.2deg); }
+  20.8% { transform: rotate(-155.1deg); }
+  25% { transform: rotate(-165.8deg); }
+  29.2% { transform: rotate(-158.1deg); }
+  41.7% { transform: rotate(-85.8deg); }
+  45.8% { transform: rotate(-69.8deg); }
+  50% { transform: rotate(-80.1deg); }
+  62.5% { transform: rotate(-153.6deg); }
+  66.7% { transform: rotate(-165.5deg); }
+  70.8% { transform: rotate(-159.3deg); }
+  79.2% { transform: rotate(-113.6deg); }
+  83.3% { transform: rotate(-87.7deg); }
+  87.5% { transform: rotate(-71deg); }
+  95.8% { transform: rotate(-77.5deg); }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-person-cycling .la-person-cycling__fx-limb, .la-person-cycling .la-person-cycling__joined, .la-person-cycling .la-person-cycling__ride, .la-person-cycling .la-person-cycling__leg, .la-person-cycling .la-person-cycling__spin-f, .la-person-cycling .la-person-cycling__spin-b, .la-person-cycling .la-person-cycling__fx-moon { animation: none !important; } }
+@keyframes la-person-cycling-fx-wind-a {
+  0% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: steps(1, end); }
+  12% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: linear; }
+  32% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.5; animation-timing-function: steps(1, end); }
+  32.1% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: steps(1, end); }
+  48% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: linear; }
+  68% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.5; animation-timing-function: steps(1, end); }
+  68.1%, 100% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; }
+}
+@keyframes la-person-cycling-fx-wind-b {
+  0% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: steps(1, end); }
+  23% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: linear; }
+  43% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.5; animation-timing-function: steps(1, end); }
+  43.1% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: steps(1, end); }
+  59% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: linear; }
+  79% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.5; animation-timing-function: steps(1, end); }
+  79.1%, 100% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; }
+}
+@keyframes la-person-cycling-fx-wind-c {
+  0% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: linear; }
+  53% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.5; animation-timing-function: steps(1, end); }
+  53.1% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: steps(1, end); }
+  70% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; animation-timing-function: linear; }
+  90% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.5; animation-timing-function: steps(1, end); }
+  90.1%, 100% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) { .la-person-cycling .la-person-cycling__fx-back, .la-person-cycling .la-person-cycling__fx-front, .la-person-cycling .la-person-cycling__joined, .la-person-cycling .la-person-cycling__fx-limb, .la-person-cycling .la-person-cycling__thigh, .la-person-cycling .la-person-cycling__shin, .la-person-cycling .la-person-cycling__fx-wind-a, .la-person-cycling .la-person-cycling__fx-wind-b, .la-person-cycling .la-person-cycling__fx-wind-c { animation: none !important; } }
 `
 
 export function PersonCyclingIcon({ size = 24, animate, className, ...props }: PersonCyclingIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const skyId = `la-person-cycling-sky-${uid}`
-  const acrossId = `la-person-cycling-across-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -101,47 +127,22 @@ export function PersonCyclingIcon({ size = 24, animate, className, ...props }: P
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={skyId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <circle className="la-person-cycling__fx-moon" cx="12" cy="12" r="11" fill="black" stroke="none" />
-        </mask>
-        <mask id={acrossId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g fill="black" stroke="none">
-            <circle cx="5.3" cy="7" r="1.5" />
-            <circle cx="9" cy="3.9" r=".9" />
-          </g>
-          <g className="la-person-cycling__ride" stroke="black" strokeWidth={2.3}>
-            <path d="M9.408 11.408a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
-            <path className="la-person-cycling__leg" d="M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5" />
-            <circle cx="16" cy="5" r="1" fill="black" />
-            <circle cx="18.5" cy="17.5" r="3.5" />
-            <circle cx="5.5" cy="17.5" r="3.5" />
-          </g>
-        </mask>
-      </defs>
-      <g mask={`url(#${skyId})`}>
-        <g className="la-person-cycling__ride">
-          <g className="la-person-cycling__joined">
-            <path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
-          </g>
-          <circle cx="16" cy="5" r="1" fill="currentColor" />
-          <circle cx="18.5" cy="17.5" r="3.5" />
-          <circle cx="5.5" cy="17.5" r="3.5" />
-          <g className="la-person-cycling__fx-limb">
-            <path className="la-person-cycling__fx-limb-s" d="M9.408 11.408a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
-            <path className="la-person-cycling__fx-limb-s la-person-cycling__leg" d="M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5" />
-            <g strokeWidth={1.1}>
-              <path className="la-person-cycling__fx-limb-s la-person-cycling__spin-f" d="M18.5 15.7v3.6" />
-              <path className="la-person-cycling__fx-limb-s la-person-cycling__spin-b" d="M5.5 15.7v3.6" />
-            </g>
-          </g>
+      <path className="la-person-cycling__joined" d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
+      <circle cx="16" cy="5" r="1" fill="currentColor" />
+      <circle cx="18.5" cy="17.5" r="3.5" />
+      <circle cx="5.5" cy="17.5" r="3.5" />
+      <g className="la-person-cycling__fx-limb">
+        <path className="la-person-cycling__fx-limb-s" d="M9.408 11.408a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
+        <g className="la-person-cycling__thigh">
+          <path className="la-person-cycling__fx-limb-s" d="M9.408 11.408L11.414 13.414A2 2 0 0 1 11.848 14.063" />
+          <path className="la-person-cycling__fx-limb-s la-person-cycling__shin" d="M12 17.5V14.828A2 2 0 0 0 11.848 14.063" />
         </g>
       </g>
-      <g mask={`url(#${acrossId})`}>
-        <circle className="la-person-cycling__fx-moon" cx="12" cy="12" r="11" fill="currentColor" stroke="none" />
-      </g>
+      <path className="la-person-cycling__fx-wind-a" d="M10 6H3" pathLength={1} />
+      <path className="la-person-cycling__fx-wind-b" d="M10 2H1.5" pathLength={1} />
+      <path className="la-person-cycling__fx-wind-c" d="M6.5 10H1.5" pathLength={1} />
+      <path className="la-person-cycling__fx-back" strokeWidth={1.7} strokeLinecap="butt" d="M5.5 14.5v6" />
+      <path className="la-person-cycling__fx-front" strokeWidth={1.7} strokeLinecap="butt" d="M18.5 14.5v6" />
     </svg>
   )
 }

@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface UsersRoundIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,51 +6,51 @@ export interface UsersRoundIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Boo: the second person slips behind the first, who looks right and left to see where they went; then they burst
-// out from hiding and the first one shoots up out of their shoulders, wide-eyed with fright, before settling down
-// again.
+// The team is active: the front person ducks down until just the top of the head shows and comes back up filling
+// solid, head first and the shoulders just behind; the second does the same a beat later, behind them. They stay lit
+// together, then the ink drains back to the outlines.
 const css = `
-.la-users-round .la-users-round__fx-fright, .la-users-round .la-users-round__fx-eyes { opacity: 0; }
-.la-users-round .la-users-round__fx-eyes { transform-box: fill-box; transform-origin: center; }
-.la-users-round:hover .la-users-round__friend, .la-users-round.la-on .la-users-round__friend { animation: la-users-round-hide 1.2s both; }
-.la-users-round:hover .la-users-round__head, .la-users-round.la-on .la-users-round__head { animation: la-users-round-jump 1.2s both; }
-.la-users-round:hover .la-users-round__fx-eyes, .la-users-round.la-on .la-users-round__fx-eyes { animation: la-users-round-look 1.2s both; }
-.la-users-round:hover .la-users-round__body, .la-users-round.la-on .la-users-round__body { animation: la-users-round-start 1.2s both; }
-.la-users-round:hover .la-users-round__fx-fright, .la-users-round.la-on .la-users-round__fx-fright { animation: la-users-round-fright 1.2s both; }
-@keyframes la-users-round-hide {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  14%, 40% { transform: translateX(-6.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  74%, 100% { transform: none; }
+.la-users-round .la-users-round__fx-solid { opacity: 0; }
+.la-users-round .la-users-round__fx-solid-level { transform: translateY(22px); }
+.la-users-round:hover .la-users-round__head, .la-users-round.la-on .la-users-round__head { animation: la-users-round-head .95s both; }
+.la-users-round:hover .la-users-round__shoulders, .la-users-round.la-on .la-users-round__shoulders { animation: la-users-round-shoulders .95s both; }
+.la-users-round:hover .la-users-round__second, .la-users-round.la-on .la-users-round__second { animation: la-users-round-second .95s both; }
+.la-users-round:hover .la-users-round__fx-solid, .la-users-round.la-on .la-users-round__fx-solid { animation: la-users-round-fx-solid .95s steps(1, end) both; }
+.la-users-round:hover .la-users-round__fx-solid-level, .la-users-round.la-on .la-users-round__fx-solid-level { animation: la-users-round-fx-solid-level .95s both; }
+@keyframes la-users-round-head {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  17.89%, 21.05% { transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  49.47%, 100% { transform: none; }
 }
-@keyframes la-users-round-jump {
-  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 68% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84%, 100% { transform: none; }
+@keyframes la-users-round-shoulders {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  17.89%, 26.32% { transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  58.95%, 100% { transform: none; }
 }
-@keyframes la-users-round-look {
-  0%, 14% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  14.1%, 22% { opacity: 1; transform: translateX(1.2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  30%, 38% { opacity: 1; transform: translateX(-1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 66% { opacity: 1; transform: scale(1.25); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  74%, 84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  84.1%, 100% { opacity: 0; transform: none; }
+@keyframes la-users-round-second {
+  0%, 8.42% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  27.37%, 31.58% { transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  64.21%, 100% { transform: none; }
 }
-@keyframes la-users-round-start {
-  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84%, 100% { transform: none; }
+@keyframes la-users-round-fx-solid {
+  0% { opacity: 0; }
+  15.79% { opacity: 1; }
+  91.58% { opacity: 0; }
 }
-@keyframes la-users-round-fright {
-  0%, 44% { opacity: 0; animation-timing-function: steps(1, end); }
-  44.1%, 68% { opacity: 1; animation-timing-function: steps(1, end); }
-  68.1%, 100% { opacity: 0; }
+@keyframes la-users-round-fx-solid-level {
+  0%, 15.79% { transform: translateY(22px); animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  58.95%, 72.63% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  91.58%, 100% { transform: translateY(22px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-users-round .la-users-round__friend, .la-users-round .la-users-round__head, .la-users-round .la-users-round__fx-eyes, .la-users-round .la-users-round__body, .la-users-round .la-users-round__fx-fright { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-users-round .la-users-round__head, .la-users-round .la-users-round__shoulders, .la-users-round .la-users-round__second, .la-users-round .la-users-round__fx-solid, .la-users-round .la-users-round__fx-solid-level { animation: none !important; } }
 `
 
 export function UsersRoundIcon({ size = 24, animate, className, ...props }: UsersRoundIconProps) {
-  const id = `la-users-round-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const floorId = `la-users-round-floor-${uid}`
+  const levelId = `la-users-round-level-${uid}`
+  const behindId = `la-users-round-behind-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,21 +67,40 @@ export function UsersRoundIcon({ size = 24, animate, className, ...props }: User
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <clipPath id={floorId}>
+          <rect x="0" y="0" width="24" height="22" />
+        </clipPath>
+        <clipPath id={levelId}>
+          <rect className="la-users-round__fx-solid-level" x="0" y="0" width="24" height="24" />
+        </clipPath>
+        <mask id={behindId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
-          <circle cx="10" cy="8" r="6.6" fill="#000" stroke="none" />
-          <path d="M18 21a8 8 0 0 0-16 0v2h16z" fill="#000" stroke="#000" strokeWidth={3} />
+          <g fill="#000" stroke="#000" strokeWidth={3.6}>
+            <path className="la-users-round__shoulders" d="M18 21a8 8 0 0 0-16 0z" />
+            <circle className="la-users-round__head" cx="10" cy="8" r="5" />
+          </g>
         </mask>
       </defs>
-      <path className="la-users-round__body" d="M18 21a8 8 0 0 0-16 0" />
-      <g className="la-users-round__head">
-        <circle cx="10" cy="8" r="5" />
-        <path className="la-users-round__fx-eyes" strokeWidth={1.9} d="M8.3 7.7v.01M11.7 7.7v.01" />
-      </g>
-      <path className="la-users-round__fx-fright" d="M2.6 9.4H1.6M3.4 5.2l-1.2-.7" />
-      <g mask={`url(#${id}-behind)`}>
-        <g className="la-users-round__friend">
-          <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+      <g clipPath={`url(#${floorId})`}>
+        <path className="la-users-round__shoulders" d="M18 21a8 8 0 0 0-16 0" />
+        <circle className="la-users-round__head" cx="10" cy="8" r="5" />
+        <g mask={`url(#${behindId})`}>
+          <g className="la-users-round__second">
+            <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+          </g>
+        </g>
+        <g className="la-users-round__fx-solid" clipPath={`url(#${levelId})`} fill="currentColor">
+          <g className="la-users-round__shoulders">
+            <path className="la-users-round__fx-solid-body" d="M18 21a8 8 0 0 0-16 0z" />
+          </g>
+          <g className="la-users-round__head">
+            <circle className="la-users-round__fx-solid-head" cx="10" cy="8" r="5" />
+          </g>
+          <g mask={`url(#${behindId})`}>
+            <g className="la-users-round__second">
+              <path className="la-users-round__fx-solid-second" d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3A8.7 8.7 0 0 1 18 12c1.6 1.7 3 4.6 3 8z" />
+            </g>
+          </g>
         </g>
       </g>
     </svg>

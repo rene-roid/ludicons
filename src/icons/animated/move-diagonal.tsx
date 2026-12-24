@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface MoveDiagonalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,80 +6,44 @@ export interface MoveDiagonalIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Which way? Both: the two arrows curl up into a little fellow in the middle, who looks one way, then the other,
-// cannot choose, and splits in two; each half dashes to its own end, laying the shaft behind it, and turns into the
-// head there.
+// Resize handle: the two arrowheads are pulled in close together and turn solid, then
+// shoot apart to opposite corners, stretching the line between them, and open out again.
 const css = `
-.la-move-diagonal .la-move-diagonal__fx-run-ne, .la-move-diagonal .la-move-diagonal__fx-run-sw, .la-move-diagonal .la-move-diagonal__fx-ball { opacity: 0; }
-.la-move-diagonal .la-move-diagonal__ne { transform-box: view-box; transform-origin: 19px 5px; }
-.la-move-diagonal .la-move-diagonal__sw { transform-box: view-box; transform-origin: 5px 19px; }
-.la-move-diagonal .la-move-diagonal__fx-ball { transform-box: view-box; transform-origin: 12px 12px; }
-.la-move-diagonal .la-move-diagonal__fx-run-ne { transform-box: view-box; transform-origin: 12px 12px; }
-.la-move-diagonal .la-move-diagonal__fx-run-sw { transform-box: view-box; transform-origin: 12px 12px; }
-.la-move-diagonal:hover .la-move-diagonal__ne, .la-move-diagonal.la-on .la-move-diagonal__ne { animation: la-move-diagonal-ne 1s both; }
-.la-move-diagonal:hover .la-move-diagonal__sw, .la-move-diagonal.la-on .la-move-diagonal__sw { animation: la-move-diagonal-sw 1s both; }
-.la-move-diagonal:hover .la-move-diagonal__shaft, .la-move-diagonal.la-on .la-move-diagonal__shaft { animation: la-move-diagonal-shaft 1s both; }
-.la-move-diagonal:hover .la-move-diagonal__fx-ball, .la-move-diagonal.la-on .la-move-diagonal__fx-ball { animation: la-move-diagonal-ball 1s both; }
-.la-move-diagonal:hover .la-move-diagonal__gaze, .la-move-diagonal.la-on .la-move-diagonal__gaze { animation: la-move-diagonal-gaze 1s both; }
-.la-move-diagonal:hover .la-move-diagonal__fx-run-ne, .la-move-diagonal.la-on .la-move-diagonal__fx-run-ne { animation: la-move-diagonal-run-ne 1s both; }
-.la-move-diagonal:hover .la-move-diagonal__fx-run-sw, .la-move-diagonal.la-on .la-move-diagonal__fx-run-sw { animation: la-move-diagonal-run-sw 1s both; }
-@keyframes la-move-diagonal-ne {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  19% { opacity: 1; transform: translate(-5.87px, 5.87px) scale(.4); animation-timing-function: steps(1, end); }
-  19.5% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94%, 100% { opacity: 1; transform: none; }
+.la-move-diagonal .la-move-diagonal__fx-ink-a, .la-move-diagonal .la-move-diagonal__fx-ink-b { opacity: 0; }
+.la-move-diagonal .la-move-diagonal__fx-ink-a { transform-box: view-box; transform-origin: 5px 19px; }
+.la-move-diagonal .la-move-diagonal__fx-ink-b { transform-box: view-box; transform-origin: 19px 5px; }
+.la-move-diagonal:hover .la-move-diagonal__head-a, .la-move-diagonal.la-on .la-move-diagonal__head-a { animation: la-move-diagonal-head-a 0.72s both; }
+.la-move-diagonal:hover .la-move-diagonal__head-b, .la-move-diagonal.la-on .la-move-diagonal__head-b { animation: la-move-diagonal-head-b 0.72s both; }
+.la-move-diagonal:hover .la-move-diagonal__shaft, .la-move-diagonal.la-on .la-move-diagonal__shaft { animation: la-move-diagonal-shaft 0.72s both; }
+.la-move-diagonal:hover .la-move-diagonal__fx-ink-a, .la-move-diagonal.la-on .la-move-diagonal__fx-ink-a { animation: la-move-diagonal-ink 0.72s both; }
+.la-move-diagonal:hover .la-move-diagonal__fx-ink-b, .la-move-diagonal.la-on .la-move-diagonal__fx-ink-b { animation: la-move-diagonal-ink 0.72s both; }
+@keyframes la-move-diagonal-head-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { transform: translate(2.5px, -2.5px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89%, 100% { transform: none; }
 }
-@keyframes la-move-diagonal-sw {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  19% { opacity: 1; transform: translate(5.87px, -5.87px) scale(.4); animation-timing-function: steps(1, end); }
-  19.5% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94%, 100% { opacity: 1; transform: none; }
+@keyframes la-move-diagonal-head-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { transform: translate(-2.5px, 2.5px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89%, 100% { transform: none; }
 }
 @keyframes la-move-diagonal-shaft {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  19% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
-  19.5% { opacity: 0; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.49; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  81% { opacity: 1; stroke-dasharray: 0.37 2; stroke-dashoffset: -0.32; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 0.999 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { stroke-dasharray: 0.642 2; stroke-dashoffset: -0.178; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89% { stroke-dasharray: 0.999 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  64.58%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-move-diagonal-ball {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  9% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23%, 53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  62% { opacity: 1; transform: scale(.85); animation-timing-function: steps(1, end); }
-  62.5%, 100% { opacity: 0; transform: none; }
+@keyframes la-move-diagonal-ink {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  6.94% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.83% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  96.53%, 100% { opacity: 0; transform: scale(0); }
 }
-@keyframes la-move-diagonal-gaze {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  20.5%, 27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  32.5%, 42.5% { opacity: 1; transform: translate(1.13px, -1.06px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  48%, 56% { opacity: 1; transform: translate(-1.13px, 1.06px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  61%, 100% { opacity: 1; transform: none; }
-}
-@keyframes la-move-diagonal-run-ne {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  81% { opacity: 1; transform: translate(4.38px, -4.38px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89% { opacity: 1; transform: translate(7px, -7px) scale(.35); animation-timing-function: steps(1, end); }
-  89.5%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-move-diagonal-run-sw {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  81% { opacity: 1; transform: translate(-4.38px, 4.38px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89% { opacity: 1; transform: translate(-7px, 7px) scale(.35); animation-timing-function: steps(1, end); }
-  89.5%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-move-diagonal .la-move-diagonal__ne, .la-move-diagonal .la-move-diagonal__sw, .la-move-diagonal .la-move-diagonal__shaft, .la-move-diagonal .la-move-diagonal__fx-ball, .la-move-diagonal .la-move-diagonal__gaze, .la-move-diagonal .la-move-diagonal__fx-run-ne, .la-move-diagonal .la-move-diagonal__fx-run-sw { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-move-diagonal .la-move-diagonal__head-a, .la-move-diagonal .la-move-diagonal__head-b, .la-move-diagonal .la-move-diagonal__shaft, .la-move-diagonal .la-move-diagonal__fx-ink-a, .la-move-diagonal .la-move-diagonal__fx-ink-b { animation: none !important; } }
 `
 
 export function MoveDiagonalIcon({ size = 24, animate, className, ...props }: MoveDiagonalIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const eyesId = `la-move-diagonal-eyes-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -95,19 +59,14 @@ export function MoveDiagonalIcon({ size = 24, animate, className, ...props }: Mo
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={eyesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-move-diagonal__gaze" fill="#000" stroke="none" d="M10.25 10.25a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5zM13.75 10.25a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5z" />
-        </mask>
-      </defs>
       <path className="la-move-diagonal__shaft" pathLength={1} d="M19 5 5 19" />
-      <path className="la-move-diagonal__ne" d="M13 5h6v6" />
-      <path className="la-move-diagonal__sw" d="M11 19H5v-6" />
-      <path className="la-move-diagonal__fx-run-ne" fill="currentColor" stroke="none" fillRule="evenodd" d="M8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0 -7 0zM11.55 10.07a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44zM14 10.07a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44z" />
-      <path className="la-move-diagonal__fx-run-sw" fill="currentColor" stroke="none" fillRule="evenodd" d="M8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0 -7 0zM10 11.49a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44zM12.45 11.49a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44z" />
-      <g className="la-move-diagonal__fx-ball">
-        <circle className="la-move-diagonal__fx-ball-in" cx="12" cy="12" r="5.2" fill="currentColor" stroke="none" mask={`url(#${eyesId})`} />
+      <g className="la-move-diagonal__head-a">
+        <path className="la-move-diagonal__fx-ink-a" fill="currentColor" stroke="none" d="M11 19H5v-6l.4-.4 6 6z" />
+        <path d="M11 19H5v-6" />
+      </g>
+      <g className="la-move-diagonal__head-b">
+        <path className="la-move-diagonal__fx-ink-b" fill="currentColor" stroke="none" d="M13 5h6v6l-.4.4-6-6z" />
+        <path d="M13 5h6v6" />
       </g>
     </svg>
   )

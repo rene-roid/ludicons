@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ChevronUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,28 @@ export interface ChevronUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// It opens what it points at (shared by the four single chevrons): the chevron steps back out of the way and the lines
-// of a menu climb out from behind it one after another; the open menu stays up for a moment, then it is folded away
-// again and the chevron comes home.
+// The chevron draws back, then shoots up with a long shaft streaming out behind it, a full arrow for a moment;
+// the shaft is reeled in after it and the chevron comes back to its place.
 const css = `
-.la-chevron-up .la-chevron-up__fx-item { opacity: 0; }
-.la-chevron-up:hover .la-chevron-up__chevron, .la-chevron-up.la-on .la-chevron-up__chevron { animation: la-chevron-up-step 1.05s both; }
-.la-chevron-up:hover .la-chevron-up__fx-item-1, .la-chevron-up.la-on .la-chevron-up__fx-item-1 { animation: la-chevron-up-item-1 1.05s both; }
-.la-chevron-up:hover .la-chevron-up__fx-item-2, .la-chevron-up.la-on .la-chevron-up__fx-item-2 { animation: la-chevron-up-item-2 1.05s both; }
-.la-chevron-up:hover .la-chevron-up__fx-item-3, .la-chevron-up.la-on .la-chevron-up__fx-item-3 { animation: la-chevron-up-item-3 1.05s both; }
-@keyframes la-chevron-up-step {
+.la-chevron-up .la-chevron-up__fx-shaft { opacity: 0; }
+.la-chevron-up:hover .la-chevron-up__go, .la-chevron-up.la-on .la-chevron-up__go { animation: la-chevron-up-go 0.9s both; }
+.la-chevron-up:hover .la-chevron-up__fx-shaft, .la-chevron-up.la-on .la-chevron-up__fx-shaft { animation: la-chevron-up-shaft 0.9s both; }
+@keyframes la-chevron-up-go {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20%, 75.24% { transform: translate(0px, 5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.24%, 100% { transform: none; }
+  16.67% { transform: translate(0px, 2.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34.44% { transform: translate(0px, -4.6px); animation-timing-function: linear; }
+  62.22% { transform: translate(0px, -4.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.56%, 100% { transform: none; }
 }
-@keyframes la-chevron-up-item-1 {
-  0% { opacity: 0; transform: translate(0px, 1px); animation-timing-function: steps(1, end); }
-  16.19% { opacity: 1; transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.48%, 64.76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76.19% { opacity: 1; transform: translate(0px, 1px); animation-timing-function: steps(1, end); }
-  76.29%, 100% { opacity: 0; transform: translate(0px, 1px); }
+@keyframes la-chevron-up-shaft {
+  0% { opacity: 0; stroke-dasharray: .02 2; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; stroke-dasharray: .02 2; stroke-dashoffset: -.98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42.22% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  53.33% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { opacity: 1; stroke-dasharray: .02 2; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  71.11%, 100% { opacity: 0; stroke-dasharray: .02 2; stroke-dashoffset: -.98; }
 }
-@keyframes la-chevron-up-item-2 {
-  0% { opacity: 0; transform: translate(0px, 4px); animation-timing-function: steps(1, end); }
-  23.81% { opacity: 1; transform: translate(0px, 4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.1%, 57.62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  69.05% { opacity: 1; transform: translate(0px, 4px); animation-timing-function: steps(1, end); }
-  69.14%, 100% { opacity: 0; transform: translate(0px, 4px); }
-}
-@keyframes la-chevron-up-item-3 {
-  0% { opacity: 0; transform: translate(0px, 4px); animation-timing-function: steps(1, end); }
-  31.43% { opacity: 1; transform: translate(0px, 4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45.71%, 50.48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61.9% { opacity: 1; transform: translate(0px, 4px); animation-timing-function: steps(1, end); }
-  62%, 100% { opacity: 0; transform: translate(0px, 4px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-chevron-up .la-chevron-up__chevron, .la-chevron-up .la-chevron-up__fx-item-1, .la-chevron-up .la-chevron-up__fx-item-2, .la-chevron-up .la-chevron-up__fx-item-3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-chevron-up .la-chevron-up__go, .la-chevron-up .la-chevron-up__fx-shaft { animation: none !important; } }
 `
 
 export function ChevronUpIcon({ size = 24, animate, className, ...props }: ChevronUpIconProps) {
@@ -60,10 +46,10 @@ export function ChevronUpIcon({ size = 24, animate, className, ...props }: Chevr
       {...props}
     >
       <style>{css}</style>
-      <path className="la-chevron-up__chevron" d="m18 15-6-6-6 6" />
-      <path className="la-chevron-up__fx-item la-chevron-up__fx-item-1" d="M6 11h12" />
-      <path className="la-chevron-up__fx-item la-chevron-up__fx-item-2" d="M6 7h12" />
-      <path className="la-chevron-up__fx-item la-chevron-up__fx-item-3" d="M6 3h12" />
+      <g className="la-chevron-up__go">
+        <path className="la-chevron-up__fx-shaft" pathLength={1} d="M12 24L12 9" />
+        <path d="m18 15-6-6-6 6" />
+      </g>
     </svg>
   )
 }

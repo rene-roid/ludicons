@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface LassoIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,83 +6,25 @@ export interface LassoIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Yee-haw: a bull pops up in the middle of the loop, the rope is pulled tight round its neck, its eyes go wide and it
-// snorts steam out of both nostrils, then it ducks down through the rope and gets away as the loop springs open.
+// Freehand selection: the loop is pulled in to the knot, then swept round again in one stroke; as it closes it
+// turns into the marching dashes of a selection, which run round it for a beat before they join up into the
+// loop again.
 const css = `
-.la-lasso .la-lasso__fx-bull, .la-lasso .la-lasso__fx-puff-l, .la-lasso .la-lasso__fx-puff-r, .la-lasso .la-lasso__fx-neck, .la-lasso .la-lasso__fx-cut { opacity: 0; }
-.la-lasso .la-lasso__fx-bull-eyes { transform-box: view-box; transform-origin: 12px 7.4px; }
-.la-lasso .la-lasso__fx-puff-l { transform-box: view-box; transform-origin: 9.4px 13px; }
-.la-lasso .la-lasso__fx-puff-r { transform-box: view-box; transform-origin: 14.6px 13px; }
-.la-lasso:hover .la-lasso__rope, .la-lasso.la-on .la-lasso__rope { animation: la-lasso-cinch 1.25s both; }
-.la-lasso:hover .la-lasso__fx-bull, .la-lasso.la-on .la-lasso__fx-bull { animation: la-lasso-bull 1.25s both; }
-.la-lasso:hover .la-lasso__fx-bull-eyes, .la-lasso.la-on .la-lasso__fx-bull-eyes { animation: la-lasso-eyes 1.25s both; }
-.la-lasso:hover .la-lasso__fx-puff-l, .la-lasso.la-on .la-lasso__fx-puff-l { animation: la-lasso-puffl 1.25s both; }
-.la-lasso:hover .la-lasso__fx-puff-r, .la-lasso.la-on .la-lasso__fx-puff-r { animation: la-lasso-puffr 1.25s both; }
-.la-lasso:hover .la-lasso__fx-neck, .la-lasso.la-on .la-lasso__fx-neck { animation: la-lasso-held 1.25s steps(1, end) both; }
-.la-lasso:hover .la-lasso__fx-cut, .la-lasso.la-on .la-lasso__fx-cut { animation: la-lasso-held 1.25s steps(1, end) both; }
-.la-lasso:hover .la-lasso__fx-bull-pupils, .la-lasso.la-on .la-lasso__fx-bull-pupils { animation: la-lasso-stare 1.25s steps(1, end) both; }
-@keyframes la-lasso-cinch {
-  0% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); animation-timing-function: linear; }
-  21.6% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  30.4% { d: path("M6.4 14.6a5.7 2.7 0 1 1 .1 1.4"); animation-timing-function: linear; }
-  72% { d: path("M6.4 14.6a5.7 2.7 0 1 1 .1 1.4"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86.4% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); animation-timing-function: linear; }
-  100% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); }
+.la-lasso:hover .la-lasso__loop, .la-lasso.la-on .la-lasso__loop { animation: la-lasso-loop 0.98s both; }
+@keyframes la-lasso-loop {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.41%, 22.45% { stroke-dasharray: .13 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  53.06% { stroke-dasharray: .999 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  53.16% { stroke-dasharray: .125 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61.22% { stroke-dasharray: .037 .088; stroke-dashoffset: -.06; animation-timing-function: linear; }
+  85.71% { stroke-dasharray: .037 .088; stroke-dashoffset: -.3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.94% { stroke-dasharray: .125 0; stroke-dashoffset: -.375; animation-timing-function: steps(1, end); }
+  97.04%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-lasso-bull {
-  0% { opacity: 0; transform: translateY(16px); animation-timing-function: steps(1, end); }
-  4% { opacity: 1; transform: translateY(16px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.4% { opacity: 1; transform: none; animation-timing-function: linear; }
-  29.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.4% { opacity: 1; transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  43.2% { opacity: 1; transform: none; animation-timing-function: linear; }
-  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80.8% { opacity: 1; transform: translateY(17px); animation-timing-function: steps(1, end); }
-  80.88% { opacity: 0; transform: translateY(17px); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translateY(16px); }
-}
-@keyframes la-lasso-eyes {
-  0% { transform: scale(1, .75); animation-timing-function: linear; }
-  28.8% { transform: scale(1, .75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  35.2% { transform: scale(1.6); animation-timing-function: linear; }
-  100% { transform: scale(1.6); }
-}
-@keyframes la-lasso-puffl {
-  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  44.8% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.2% { opacity: 1; transform: translate(-2px, .6px); animation-timing-function: linear; }
-  59.2% { opacity: 1; transform: translate(-2.6px, .8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  65.6% { opacity: 0; transform: translate(-3.8px, 1px) scale(.7); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.4); }
-}
-@keyframes la-lasso-puffr {
-  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  44.8% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.2% { opacity: 1; transform: translate(2px, .6px); animation-timing-function: linear; }
-  59.2% { opacity: 1; transform: translate(2.6px, .8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  65.6% { opacity: 0; transform: translate(3.8px, 1px) scale(.7); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.4); }
-}
-@keyframes la-lasso-held {
-  0% { opacity: 0; }
-  27.2% { opacity: 1; }
-  74.4% { opacity: 0; }
-}
-@keyframes la-lasso-stare {
-  0% { opacity: 0; }
-  30.4% { opacity: 1; }
-  80.8% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-lasso .la-lasso__rope, .la-lasso .la-lasso__fx-bull, .la-lasso .la-lasso__fx-bull-eyes, .la-lasso .la-lasso__fx-puff-l, .la-lasso .la-lasso__fx-puff-r, .la-lasso .la-lasso__fx-neck, .la-lasso .la-lasso__fx-cut, .la-lasso .la-lasso__fx-bull-pupils { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-lasso .la-lasso__loop { animation: none !important; } }
 `
 
 export function LassoIcon({ size = 24, animate, className, ...props }: LassoIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const ringId = `la-lasso-ring-${uid}`
-  const chinId = `la-lasso-chin-${uid}`
-  const wrapId = `la-lasso-wrap-${uid}`
-  const faceId = `la-lasso-face-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -98,40 +40,7 @@ export function LassoIcon({ size = 24, animate, className, ...props }: LassoIcon
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={ringId}>
-          <path d="M2-2h20v12a9.2 7 0 0 1-20 0z" />
-        </clipPath>
-        <mask id={chinId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-          <rect x="-2" y="-2" width="28" height="28" fill="white" stroke="none" />
-          <path className="la-lasso__fx-cut" fill="black" stroke="none" d="M8 9h8v6h-8z" />
-        </mask>
-        <mask id={wrapId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-          <rect x="-2" y="-2" width="28" height="28" fill="white" stroke="none" />
-          <path fill="black" stroke="black" strokeWidth={1.800} d="M8.6 4.2h6.8c.6 0 1 .4 1 1v1.6l2.4.3c.2 1.4-1 2.4-2.6 2.2l-.6 1.3.2 2.2a2.2 2.2 0 0 1-2.2 2.2h-3.2a2.2 2.2 0 0 1-2.2-2.2l.2-2.2-.6-1.3C6.200 9.500 5 8.500 5.200 7.100l2.400-.3V5.200c0-.6.4-1 1-1z" />
-          <path stroke="black" strokeWidth={3.800} d="M5 15.300c1.500 3.600 12.700 3.600 14.200 0" />
-        </mask>
-        <mask id={faceId} maskUnits="userSpaceOnUse" x="0" y="-4" width="24" height="44">
-          <rect y="-4" width="24" height="44" fill="white" stroke="none" />
-          <path className="la-lasso__fx-bull-eyes" fill="black" stroke="none" d="M9.4 7.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM13 7.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0z" />
-          <path fill="black" stroke="none" d="M10.3 12.6a0.6 0.6 0 1 0 1.2 0a0.6 0.6 0 1 0 -1.2 0zM12.5 12.6a0.6 0.6 0 1 0 1.2 0a0.6 0.6 0 1 0 -1.2 0z" />
-        </mask>
-      </defs>
-      <g clipPath={`url(#${ringId})`}>
-        <g className="la-lasso__fx-bull">
-          <g mask={`url(#${faceId})`}>
-            <path className="la-lasso__fx-bull-horns" d="M9 5.6C6.6 5.8 5.4 4.8 5.6 2.6M15 5.6c2.4.2 3.6-.8 3.4-3" />
-            <path className="la-lasso__fx-bull-head" fill="currentColor" stroke="none" d="M8.6 4.2h6.8c.6 0 1 .4 1 1v1.6l2.4.3c.2 1.4-1 2.4-2.6 2.2l-.6 1.3.2 2.2a2.2 2.2 0 0 1-2.2 2.2h-3.2a2.2 2.2 0 0 1-2.2-2.2l.2-2.2-.6-1.3C6.2 9.5 5 8.5 5.2 7.1l2.4-.3V5.2c0-.6.4-1 1-1z" />
-          </g>
-          <path className="la-lasso__fx-bull-pupils" fill="currentColor" stroke="none" d="M9.5 7.4a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM13.1 7.4a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0z" />
-        </g>
-      </g>
-      <path className="la-lasso__fx-puff-l" d="M8 11.4q-1.6-.5-2.4.9" />
-      <path className="la-lasso__fx-puff-r" d="M16 11.4q1.6-.5 2.4.9" />
-      <path className="la-lasso__fx-neck" fill="currentColor" stroke="none" mask={`url(#${wrapId})`} d="M8.2 11h7.6v12h-7.6z" />
-      <g mask={`url(#${chinId})`}>
-        <path className="la-lasso__rope" d="M3.704 14.467a10 8 0 1 1 3.115 2.375" />
-      </g>
+      <path className="la-lasso__loop" pathLength={1} d="M3.704 14.467a10 8 0 1 1 3.115 2.375" />
       <path d="M7 22a5 5 0 0 1-2-3.994" />
       <circle cx="5" cy="16" r="2" />
     </svg>

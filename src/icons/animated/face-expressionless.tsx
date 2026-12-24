@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface FaceExpressionlessIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,68 +6,31 @@ export interface FaceExpressionlessIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// Deal with it: without moving a muscle it lets a pair of pixel sunglasses come down in jerky steps from above and settle
-// over its eyes; light runs over the lenses and one corner flashes. Then they go back up and it still has not blinked.
+// Not a word: the eyes open wide and round, look to one side and then to the other while the mouth is pressed
+// together; then the lids drop, everything goes flat and level in three bold strokes, and it stays that way.
 const css = `
-.la-face-expressionless { overflow: visible; }
-.la-face-expressionless .la-face-expressionless__fx-shades, .la-face-expressionless .la-face-expressionless__fx-behind { opacity: 0; }
-.la-face-expressionless .la-face-expressionless__fx-flash { transform: scale(0); transform-box: view-box; transform-origin: 21.4px 2.8px; }
-.la-face-expressionless:hover .la-face-expressionless__eyes, .la-face-expressionless.la-on .la-face-expressionless__eyes { animation: la-face-expressionless-eyes 1.25s steps(1, end) both; }
-.la-face-expressionless:hover .la-face-expressionless__fx-shades, .la-face-expressionless.la-on .la-face-expressionless__fx-shades { animation: la-face-expressionless-fx-shades 1.25s steps(1, end) both; }
-.la-face-expressionless:hover .la-face-expressionless__fx-behind, .la-face-expressionless.la-on .la-face-expressionless__fx-behind { animation: la-face-expressionless-fx-behind 1.25s steps(1, end) both; }
-.la-face-expressionless:hover .la-face-expressionless__fx-shades-in, .la-face-expressionless.la-on .la-face-expressionless__fx-shades-in { animation: la-face-expressionless-fx-shades-in 1.25s steps(1, end) both; }
-.la-face-expressionless:hover .la-face-expressionless__fx-shades-shine, .la-face-expressionless.la-on .la-face-expressionless__fx-shades-shine { animation: la-face-expressionless-fx-shades-shine 1.25s both; }
-.la-face-expressionless:hover .la-face-expressionless__fx-flash, .la-face-expressionless.la-on .la-face-expressionless__fx-flash { animation: la-face-expressionless-fx-flash 1.25s both; }
+.la-face-expressionless .la-face-expressionless__mouth { transform-box: view-box; transform-origin: 12px 16px; }
+.la-face-expressionless .la-face-expressionless__eyes { transform-box: view-box; transform-origin: 12px 10px; }
+.la-face-expressionless:hover .la-face-expressionless__eyes, .la-face-expressionless.la-on .la-face-expressionless__eyes { animation: la-face-expressionless-eyes 0.98s both; }
+.la-face-expressionless:hover .la-face-expressionless__mouth, .la-face-expressionless.la-on .la-face-expressionless__mouth { animation: la-face-expressionless-mouth 0.98s both; }
 @keyframes la-face-expressionless-eyes {
-  0% { opacity: 1; }
-  44.8% { opacity: 0; }
-  78.4%, 100% { opacity: 1; }
+  0% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; transform: translate(0px, 0px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  12.24%, 15.31% { stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; stroke-width: 3.9px; transform: translate(0px, -1px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23.47%, 33.67% { stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; stroke-width: 3.9px; transform: translate(-2px, -1px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42.86%, 53.06% { stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; stroke-width: 3.9px; transform: translate(2px, -1px) scaleX(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  60.2%, 77.55% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2.7px; transform: translate(0px, 0.6px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; transform: translate(0px, 0px) scaleX(1); }
 }
-@keyframes la-face-expressionless-fx-shades {
-  0% { opacity: 0; }
-  9.6% { opacity: 1; }
-  88.4%, 100% { opacity: 0; }
+@keyframes la-face-expressionless-mouth {
+  0% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; transform: translate(0px, 0px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.29%, 54.08% { stroke-dasharray: 0.3 3; stroke-dashoffset: -0.35; stroke-width: 2.6px; transform: translate(0px, 0px) scaleX(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61.22%, 77.55% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2.7px; transform: translate(0px, 0px) scaleX(1.22); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; transform: translate(0px, 0px) scaleX(1); }
 }
-@keyframes la-face-expressionless-fx-behind {
-  0% { opacity: 0; }
-  9.6% { opacity: 1; }
-  44.8% { opacity: 0; }
-  78.4% { opacity: 1; }
-  88.4%, 100% { opacity: 0; }
-}
-@keyframes la-face-expressionless-fx-shades-in {
-  0% { transform: translateY(-12px); }
-  9.6% { transform: translateY(-12.00px); }
-  14.56% { transform: translateY(-10.29px); }
-  19.6% { transform: translateY(-8.57px); }
-  24.64% { transform: translateY(-6.86px); }
-  29.68% { transform: translateY(-5.14px); }
-  34.72% { transform: translateY(-3.43px); }
-  39.76% { transform: translateY(-1.71px); }
-  44.8% { transform: none; }
-  78.4% { transform: translateY(-2.40px); }
-  80.8% { transform: translateY(-4.80px); }
-  83.2% { transform: translateY(-7.20px); }
-  85.6% { transform: translateY(-9.60px); }
-  88%, 100% { transform: translateY(-12.00px); }
-}
-@keyframes la-face-expressionless-fx-shades-shine {
-  0% { transform: translateX(-9px); animation-timing-function: steps(1, end); }
-  49.6% { transform: translateX(-9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  68.8%, 100% { transform: translateX(22px); }
-}
-@keyframes la-face-expressionless-fx-flash {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  60% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68% { transform: none; animation-timing-function: steps(1, end); }
-  72.8% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80%, 100% { transform: scale(0) rotate(45deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-face-expressionless .la-face-expressionless__eyes, .la-face-expressionless .la-face-expressionless__fx-shades, .la-face-expressionless .la-face-expressionless__fx-behind, .la-face-expressionless .la-face-expressionless__fx-shades-in, .la-face-expressionless .la-face-expressionless__fx-shades-shine, .la-face-expressionless .la-face-expressionless__fx-flash { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-face-expressionless .la-face-expressionless__eyes, .la-face-expressionless .la-face-expressionless__mouth { animation: none !important; } }
 `
 
 export function FaceExpressionlessIcon({ size = 24, animate, className, ...props }: FaceExpressionlessIconProps) {
-  const id = `la-face-expressionless-${useId().replace(/\W/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -83,26 +46,12 @@ export function FaceExpressionlessIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-shine`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <g className="la-face-expressionless__fx-shades"><g className="la-face-expressionless__fx-shades-shine"><path stroke="#000" strokeWidth={1.3} strokeLinecap="butt" d="m5 13.5 5-7M7.6 13.5l5-7" /></g></g>
-        </mask>
-        <mask id={`${id}-rim`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <g className="la-face-expressionless__fx-behind"><g className="la-face-expressionless__fx-shades-in"><path fill="#000" stroke="#000" strokeWidth={2.4} d="M3.7 7.3h16.6v2.1h-1.1v1.6h-1.2v1.6h-3.8v-1.6h-1.2V9.6h-2V11H9.8v1.6H6V11H4.8V9.4H3.7z" /></g></g>
-        </mask>
-      </defs>
-      <g className="la-face-expressionless__eyes">
-        <path d="M14 10h2" />
-        <path d="M8 10h2" />
+      <g>
+        <path className="la-face-expressionless__eyes" pathLength={1} d="M14 10h2" />
+        <path className="la-face-expressionless__eyes" pathLength={1} d="M8 10h2" />
       </g>
-      <path d="M8 16h8" />
-      <circle mask={`url(#${id}-rim)`} cx="12" cy="12" r="10" />
-      <g className="la-face-expressionless__fx-shades">
-        <g mask={`url(#${id}-shine)`}><path className="la-face-expressionless__fx-shades-in" fill="currentColor" stroke="none" d="M3.7 7.3h16.6v2.1h-1.1v1.6h-1.2v1.6h-3.8v-1.6h-1.2V9.6h-2V11H9.8v1.6H6V11H4.8V9.4H3.7z" /></g>
-      </g>
-      <path className="la-face-expressionless__fx-flash" fill="currentColor" stroke="none" d="M21.4-.6q.4 3 3.4 3.4-3 .4-3.4 3.4-.4-3-3.4-3.4 3-.4 3.4-3.4z" />
+      <path className="la-face-expressionless__mouth" pathLength={1} d="M8 16h8" />
+      <circle cx="12" cy="12" r="10" />
     </svg>
   )
 }

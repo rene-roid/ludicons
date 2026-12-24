@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface MoveDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,53 +6,36 @@ export interface MoveDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Off you go: the arrow curls up at its tail into a little fellow with two eyes, who looks down, ducks and dashes
-// there, laying the shaft behind him; at the end of it he turns into the arrowhead.
+// Moved: the arrowhead is pulled all the way back to the tail, loading up solid, then shoots down to the bottom
+// with the shaft stretching out behind it, and opens out again where it lands.
 const css = `
-.la-move-down .la-move-down__fx-ball { opacity: 0; }
-.la-move-down .la-move-down__head { transform-box: view-box; transform-origin: 12px 22px; }
-.la-move-down .la-move-down__fx-ball { transform-box: view-box; transform-origin: 12px 5.8px; }
-.la-move-down:hover .la-move-down__head, .la-move-down.la-on .la-move-down__head { animation: la-move-down-head 0.92s both; }
-.la-move-down:hover .la-move-down__shaft, .la-move-down.la-on .la-move-down__shaft { animation: la-move-down-shaft 0.92s both; }
-.la-move-down:hover .la-move-down__fx-ball, .la-move-down.la-on .la-move-down__fx-ball { animation: la-move-down-ball 0.92s both; }
-.la-move-down:hover .la-move-down__gaze, .la-move-down.la-on .la-move-down__gaze { animation: la-move-down-gaze 0.92s both; }
+.la-move-down .la-move-down__fx-ink { opacity: 0; }
+.la-move-down .la-move-down__fx-ink { transform-box: view-box; transform-origin: 12px 22px; }
+.la-move-down:hover .la-move-down__head, .la-move-down.la-on .la-move-down__head { animation: la-move-down-head 0.72s both; }
+.la-move-down:hover .la-move-down__shaft, .la-move-down.la-on .la-move-down__shaft { animation: la-move-down-shaft 0.72s both; }
+.la-move-down:hover .la-move-down__fx-ink, .la-move-down.la-on .la-move-down__fx-ink { animation: la-move-down-ink 0.72s both; }
 @keyframes la-move-down-head {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  20.65% { opacity: 1; transform: translate(0px, -14.6px) scale(.4); animation-timing-function: steps(1, end); }
-  21.2% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  77.17% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92.39%, 100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { transform: translate(0px, -14px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89%, 100% { transform: none; }
 }
 @keyframes la-move-down-shaft {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  20.65% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  21.2% { opacity: 0; stroke-dasharray: 0.02 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  59.78% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  78.26% { opacity: 1; stroke-dasharray: 0.59 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89.13%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: .999 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { stroke-dasharray: 0.3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89% { stroke-dasharray: .999 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  64.58%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-move-down-ball {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  9.78% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25%, 45.65% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55.43% { opacity: 1; transform: translate(0px, -0.5px) scale(.9); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  78.26% { opacity: 1; transform: translate(0px, 11.3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.96% { opacity: 1; transform: translate(0px, 16.2px) scale(.3); animation-timing-function: steps(1, end); }
-  87.5%, 100% { opacity: 0; transform: none; }
+@keyframes la-move-down-ink {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  6.94% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.83% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  96.53%, 100% { opacity: 0; transform: scale(0); }
 }
-@keyframes la-move-down-gaze {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  22.28%, 33.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  39.67%, 86.96% { opacity: 1; transform: translate(0px, 1.5px); animation-timing-function: steps(1, end); }
-  87.5%, 100% { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-move-down .la-move-down__head, .la-move-down .la-move-down__shaft, .la-move-down .la-move-down__fx-ball, .la-move-down .la-move-down__gaze { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-move-down .la-move-down__head, .la-move-down .la-move-down__shaft, .la-move-down .la-move-down__fx-ink { animation: none !important; } }
 `
 
 export function MoveDownIcon({ size = 24, animate, className, ...props }: MoveDownIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const eyesId = `la-move-down-eyes-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,16 +51,10 @@ export function MoveDownIcon({ size = 24, animate, className, ...props }: MoveDo
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={eyesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-move-down__gaze" fill="#000" stroke="none" d="M10.25 4.05a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5zM13.75 4.05a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5z" />
-        </mask>
-      </defs>
       <path className="la-move-down__shaft" pathLength={1} d="M12 2v20" />
-      <path className="la-move-down__head" d="m8 18 4 4 4-4" />
-      <g className="la-move-down__fx-ball">
-        <circle className="la-move-down__fx-ball-in" cx="12" cy="5.8" r="4.7" fill="currentColor" stroke="none" mask={`url(#${eyesId})`} />
+      <g className="la-move-down__head">
+        <path className="la-move-down__fx-ink" fill="currentColor" stroke="none" d="M8 18l4 4 4-4v-.4H8z" />
+        <path d="m8 18 4 4 4-4" />
       </g>
     </svg>
   )

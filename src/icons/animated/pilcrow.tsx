@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface PilcrowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,115 +6,39 @@ export interface PilcrowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A funny bird: the mark fills up with ink, an eye opens in it and a beak pops out of the front, the two stems are its long thin legs; it blinks, runs like
-// mad, stops, and is a pilcrow again.
-// The legs are stand-ins with knees, computed so the feet stay on the ground line.
+// The paragraph mark set in type: its stems reel up and its bowl fills with ink, solid as printers cut it, then
+// the two stems strike down bold, one and two, and the ink runs back out.
 const css = `
-.la-pilcrow .la-pilcrow__fx-legs, .la-pilcrow .la-pilcrow__fx-legs-a, .la-pilcrow .la-pilcrow__fx-legs-b { opacity: 0; }
-.la-pilcrow .la-pilcrow__fx-ink { transform: scale(0); transform-box: view-box; transform-origin: 12px 8.5px; }
-.la-pilcrow .la-pilcrow__fx-eye { transform: scale(0); transform-box: view-box; transform-origin: 9px 7.6px; }
-.la-pilcrow .la-pilcrow__fx-beak { opacity: 0; transform-box: view-box; transform-origin: 5.6px 8.6px; }
-.la-pilcrow:hover .la-pilcrow__stems, .la-pilcrow.la-on .la-pilcrow__stems { animation: la-pilcrow-stems 1.45s both; }
-.la-pilcrow:hover .la-pilcrow__fx-legs, .la-pilcrow.la-on .la-pilcrow__fx-legs { animation: la-pilcrow-legs 1.45s both; }
-.la-pilcrow:hover .la-pilcrow__fx-legs-a, .la-pilcrow.la-on .la-pilcrow__fx-legs-a { animation: la-pilcrow-legs-a 1.45s linear both; }
-.la-pilcrow:hover .la-pilcrow__fx-legs-b, .la-pilcrow.la-on .la-pilcrow__fx-legs-b { animation: la-pilcrow-legs-b 1.45s linear both; }
-.la-pilcrow:hover .la-pilcrow__bird, .la-pilcrow.la-on .la-pilcrow__bird { animation: la-pilcrow-bird 1.45s both; }
-.la-pilcrow:hover .la-pilcrow__fx-ink, .la-pilcrow.la-on .la-pilcrow__fx-ink { animation: la-pilcrow-ink 1.45s both; }
-.la-pilcrow:hover .la-pilcrow__fx-eye, .la-pilcrow.la-on .la-pilcrow__fx-eye { animation: la-pilcrow-eye 1.45s both; }
-.la-pilcrow:hover .la-pilcrow__fx-beak, .la-pilcrow.la-on .la-pilcrow__fx-beak { animation: la-pilcrow-beak 1.45s both; }
-@keyframes la-pilcrow-stems {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8.28% { opacity: 0; animation-timing-function: steps(1, end); }
-  88.97%, 100% { opacity: 1; }
-}
-@keyframes la-pilcrow-legs {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  8.28% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.97%, 100% { opacity: 0; }
-}
-@keyframes la-pilcrow-legs-a {
-  0%, 13.79% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 13 20'); }
-  16.55% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.6 20'); }
-  24.83% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.3 20'); }
-  27.59% { opacity: 1; d: path('M13 13L14.5 16.3 13.6 19.8 11.9 19.8'); }
-  30.34% { opacity: 1; d: path('M13 13L15.7 15.4 15.2 19 13.5 19'); }
-  34.48% { opacity: 1; d: path('M13 13L16.4 14.3 13.9 16.9 12.2 16.9'); }
-  37.24% { opacity: 1; d: path('M13 13L15.3 15.8 12.3 17.8 10.6 17.8'); }
-  40% { opacity: 1; d: path('M13 13L12.9 16.6 10.6 19.4 8.9 19.4'); }
-  45.52% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.3 20'); }
-  51.03% { opacity: 1; d: path('M13 13L15.8 15.3 15.5 18.8 13.8 18.8'); }
-  55.17% { opacity: 1; d: path('M13 13L16.4 14.3 13.9 16.9 12.2 16.9'); }
-  56.55% { opacity: 1; d: path('M13 13L16.1 14.9 13.2 17 11.5 17'); }
-  60.69% { opacity: 1; d: path('M13 13L12.9 16.6 10.6 19.4 8.9 19.4'); }
-  66.21% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 11.3 20'); }
-  71.72% { opacity: 1; d: path('M13 13L15.8 15.3 15.5 18.8 13.8 18.8'); }
-  75.86% { opacity: 1; d: path('M13 13L16.4 14.3 13.9 16.9 12.2 16.9'); }
-  80% { opacity: 1; d: path('M13 13L14.3 16.4 12.3 19.4 10.7 19.4'); }
-  82.76% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 12.8 20'); }
-  84.14%, 100% { opacity: 1; d: path('M13 13L13.8 16.5 13 20 13 20'); }
-}
-@keyframes la-pilcrow-legs-b {
-  0%, 13.79% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 17 20'); }
-  17.93% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 15.4 20'); }
-  24.83% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 15.3 20'); }
-  26.21% { opacity: 1; d: path('M17 13L18.6 16.2 16.9 19.4 15.2 19.4'); }
-  27.59% { opacity: 1; d: path('M17 13L18.6 16.2 16.5 19.2 14.8 19.2'); }
-  30.34% { opacity: 1; d: path('M17 13L16.7 16.6 14.8 19.7 13.1 19.7'); }
-  35.86% { opacity: 1; d: path('M17 13L18.2 16.4 17.3 19.9 15.6 19.9'); }
-  40% { opacity: 1; d: path('M17 13L19.6 15.5 19.4 19.1 17.7 19.1'); }
-  45.52% { opacity: 1; d: path('M17 13L20.4 14.3 17.6 16.6 15.9 16.6'); }
-  48.28% { opacity: 1; d: path('M17 13L18.8 16.1 15.9 18.2 14.2 18.2'); }
-  51.03% { opacity: 1; d: path('M17 13L16.5 16.6 14.6 19.6 12.9 19.6'); }
-  56.55% { opacity: 1; d: path('M17 13L18.2 16.4 17.3 19.9 15.6 19.9'); }
-  60.69% { opacity: 1; d: path('M17 13L19.6 15.5 19.4 19.1 17.7 19.1'); }
-  66.21% { opacity: 1; d: path('M17 13L20.4 14.3 17.6 16.6 15.9 16.6'); }
-  68.97% { opacity: 1; d: path('M17 13L18.8 16.1 15.9 18.2 14.2 18.2'); }
-  71.72% { opacity: 1; d: path('M17 13L16.5 16.6 14.6 19.6 12.9 19.6'); }
-  78.62% { opacity: 1; d: path('M17 13L18.6 16.2 17.7 19.7 16 19.7'); }
-  84.14%, 100% { opacity: 1; d: path('M17 13L17.8 16.5 17 20 17 20'); }
-}
-@keyframes la-pilcrow-bird {
-  0%, 24.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  35.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.34% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45.52% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50.69% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  55.86% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.03% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66.21% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71.38% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76.55%, 100% { transform: none; }
-}
+.la-pilcrow .la-pilcrow__fx-ink { opacity: 0; }
+.la-pilcrow .la-pilcrow__fx-ink { transform-box: view-box; transform-origin: 13px 8.5px; }
+.la-pilcrow:hover .la-pilcrow__fx-ink, .la-pilcrow.la-on .la-pilcrow__fx-ink { animation: la-pilcrow-ink 1s both; }
+.la-pilcrow:hover .la-pilcrow__stem1, .la-pilcrow.la-on .la-pilcrow__stem1 { animation: la-pilcrow-stem1 1s both; }
+.la-pilcrow:hover .la-pilcrow__stem2, .la-pilcrow.la-on .la-pilcrow__stem2 { animation: la-pilcrow-stem2 1s both; }
 @keyframes la-pilcrow-ink {
-  0%, 0.69% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.79%, 81.38% { transform: scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  92.41%, 100% { transform: scale(0); }
+  0% { opacity: 0; transform: scaleX(.1); animation-timing-function: steps(1, end); }
+  6% { opacity: 1; transform: scaleX(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24%, 74% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  92% { opacity: 1; transform: scaleX(.1); animation-timing-function: steps(1, end); }
+  92.4%, 100% { opacity: 0; transform: scaleX(.1); }
 }
-@keyframes la-pilcrow-eye {
-  0%, 11.72% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.31% { transform: scale(1); animation-timing-function: steps(1, end); }
-  22.76% { transform: scaleY(.12); animation-timing-function: steps(1, end); }
-  27.59% { transform: none; animation-timing-function: steps(1, end); }
-  69.66% { transform: scaleY(.12); animation-timing-function: steps(1, end); }
-  75.17% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.76%, 100% { transform: scale(0); }
+@keyframes la-pilcrow-stem1 {
+  0% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  16% { stroke-width: 2; stroke-dasharray: .56 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  24% { stroke-width: 2.8; stroke-dasharray: .56 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36%, 76% { stroke-width: 2.8; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-pilcrow-beak {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  13.79% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.38%, 75.86% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.76% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  82.83%, 100% { opacity: 0; transform: scale(.2); }
+@keyframes la-pilcrow-stem2 {
+  0% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  16% { stroke-width: 2; stroke-dasharray: .28 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  36% { stroke-width: 2.8; stroke-dasharray: .28 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48%, 76% { stroke-width: 2.8; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-pilcrow .la-pilcrow__stems, .la-pilcrow .la-pilcrow__fx-legs, .la-pilcrow .la-pilcrow__fx-legs-a, .la-pilcrow .la-pilcrow__fx-legs-b, .la-pilcrow .la-pilcrow__bird, .la-pilcrow .la-pilcrow__fx-ink, .la-pilcrow .la-pilcrow__fx-eye, .la-pilcrow .la-pilcrow__fx-beak { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-pilcrow .la-pilcrow__fx-ink, .la-pilcrow .la-pilcrow__stem1, .la-pilcrow .la-pilcrow__stem2 { animation: none !important; } }
 `
 
 export function PilcrowIcon({ size = 24, animate, className, ...props }: PilcrowIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const bodyId = `la-pilcrow-body-${uid}`
-  const faceId = `la-pilcrow-face-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -130,32 +54,10 @@ export function PilcrowIcon({ size = 24, animate, className, ...props }: Pilcrow
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={bodyId}>
-          <path d="M18 3H9.5a5.5 5.5 0 0 0 0 11H18z" />
-        </clipPath>
-        <mask id={faceId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <circle className="la-pilcrow__fx-eye" cx="9" cy="7.6" r="1.4" fill="black" stroke="none" />
-        </mask>
-      </defs>
-      <g className="la-pilcrow__bird">
-        <g clipPath={`url(#${bodyId})`}>
-          <g mask={`url(#${faceId})`}>
-            <circle className="la-pilcrow__fx-ink" cx="12" cy="8.5" r="8.5" fill="currentColor" stroke="none" />
-          </g>
-        </g>
-        <path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13" />
-        <path className="la-pilcrow__fx-beak" fill="currentColor" stroke="none" d="M5.9 6.2 1.9 8.3a.5.5 0 0 0 0 .9L5.9 10.9z" />
-      </g>
-      <g className="la-pilcrow__stems">
-        <path d="M13 4v16" />
-        <path d="M17 4v16" />
-      </g>
-      <g className="la-pilcrow__fx-legs">
-        <path className="la-pilcrow__fx-legs-a" d="M13 13L13.8 16.5 13 20 13 20" />
-        <path className="la-pilcrow__fx-legs-b" d="M17 13L17.8 16.5 17 20 17 20" />
-      </g>
+      <path className="la-pilcrow__fx-ink" fill="currentColor" stroke="none" d="M13 4H9.5a4.5 4.5 0 0 0 0 9H13z" />
+      <path className="la-pilcrow__stem1" pathLength={1} d="M13 4v16" />
+      <path className="la-pilcrow__stem2" pathLength={1} d="M17 4v16" />
+      <path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13" />
     </svg>
   )
 }

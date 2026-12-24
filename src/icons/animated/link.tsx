@@ -6,80 +6,48 @@ export interface LinkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Hooked up and tested: the two links are pulled off their pin, then slammed together over a thicker one with a clank
-// that throws sparks to both sides, and the chain takes two hard pulls and holds.
+// Linked: the two halves draw apart, then slam together round the pin into one closed link; the pin goes thick and solid and
+// sparks fly from the two joints; it holds, and they ease apart again (shared by link-*).
 const css = `
-.la-link { overflow: visible; }
-.la-link .la-link__fx-clank { opacity: 0; }
-.la-link:hover .la-link__up, .la-link.la-on .la-link__up { animation: la-link-up 1.2s both; }
-.la-link:hover .la-link__low, .la-link.la-on .la-link__low { animation: la-link-low 1.2s both; }
-.la-link:hover .la-link__bar, .la-link.la-on .la-link__bar { animation: la-link-bar 1.2s steps(1, end) both; }
-.la-link:hover .la-link__bar-in, .la-link.la-on .la-link__bar-in { animation: la-link-bar-in 1.2s both; }
-.la-link:hover .la-link__fx-clank, .la-link.la-on .la-link__fx-clank { animation: la-link-fx-clank 1.2s steps(1, end) both; }
-.la-link:hover .la-link__fx-clank-a, .la-link.la-on .la-link__fx-clank-a { animation: la-link-fx-clank-a 1.2s both; }
-.la-link:hover .la-link__fx-clank-b, .la-link.la-on .la-link__fx-clank-b { animation: la-link-fx-clank-b 1.2s both; }
-@keyframes la-link-up {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.83% { transform: translate(2.3px, -2.3px); animation-timing-function: steps(1, end); }
-  19.17% { transform: translate(2.3px, -2.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28.33% { transform: translate(-1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  35.83% { transform: none; animation-timing-function: steps(1, end); }
-  43.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49.17% { transform: translate(1.6px, -1.6px); animation-timing-function: steps(1, end); }
-  58.33% { transform: translate(1.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64.17% { transform: translate(0.3px, -0.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70% { transform: translate(1.8px, -1.8px); animation-timing-function: steps(1, end); }
-  80.83% { transform: translate(1.8px, -1.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.83%, 100% { transform: none; }
+.la-link .la-link__fx-pin, .la-link .la-link__fx-spark { opacity: 0; }
+.la-link:hover .la-link__near, .la-link.la-on .la-link__near { animation: la-link-near 0.88s both; }
+.la-link:hover .la-link__far, .la-link.la-on .la-link__far { animation: la-link-far 0.88s both; }
+.la-link:hover .la-link__pin, .la-link.la-on .la-link__pin { animation: la-link-pin 0.88s both; }
+.la-link:hover .la-link__fx-pin, .la-link.la-on .la-link__fx-pin { animation: la-link-pin-2 0.88s both; }
+.la-link:hover .la-link__fx-spark, .la-link.la-on .la-link__fx-spark { animation: la-link-spark 0.88s both; }
+@keyframes la-link-near {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.045%, 21.591% { transform: translate(1.6px, -1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  35.227%, 63.636% { transform: translate(-2.5px, 2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.318%, 100% { transform: none; }
 }
-@keyframes la-link-low {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.83% { transform: translate(-2.3px, 2.3px); animation-timing-function: steps(1, end); }
-  19.17% { transform: translate(-2.3px, 2.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28.33% { transform: translate(1px, -1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  35.83% { transform: none; animation-timing-function: steps(1, end); }
-  43.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49.17% { transform: translate(-1.6px, 1.6px); animation-timing-function: steps(1, end); }
-  58.33% { transform: translate(-1.6px, 1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64.17% { transform: translate(-0.3px, 0.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70% { transform: translate(-1.8px, 1.8px); animation-timing-function: steps(1, end); }
-  80.83% { transform: translate(-1.8px, 1.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.83%, 100% { transform: none; }
+@keyframes la-link-far {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.045%, 21.591% { transform: translate(-1.6px, 1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  35.227%, 63.636% { transform: translate(2.5px, -2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.318%, 100% { transform: none; }
 }
-@keyframes la-link-bar {
-  0% { opacity: 1; }
-  5% { opacity: 0; }
-  25%, 100% { opacity: 1; }
+@keyframes la-link-pin {
+  0% { opacity: 1; stroke-width: 2; animation-timing-function: steps(1, end); }
+  35.227% { opacity: 0; stroke-width: 2; animation-timing-function: steps(1, end); }
+  72.727% { opacity: 1; stroke-width: 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.318%, 100% { opacity: 1; stroke-width: 2; }
 }
-@keyframes la-link-bar-in {
-  0% { d: path("M9 15L15 9"); stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5% { d: path("M10.8 13.2L13.2 10.8"); stroke-width: 2px; animation-timing-function: steps(1, end); }
-  25% { d: path("M11 13L13 11"); stroke-width: 3.8px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.5% { d: path("M9 15L15 9"); stroke-width: 3.8px; animation-timing-function: steps(1, end); }
-  43.33% { d: path("M9 15L15 9"); stroke-width: 3.8px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49.17% { d: path("M7.6 16.4L16.4 7.6"); stroke-width: 3.4px; animation-timing-function: steps(1, end); }
-  58.33% { d: path("M7.6 16.4L16.4 7.6"); stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64.17% { d: path("M8.8 15.2L15.2 8.8"); stroke-width: 3.8px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70% { d: path("M7.4 16.6L16.6 7.4"); stroke-width: 3.4px; animation-timing-function: steps(1, end); }
-  80.83% { d: path("M7.4 16.6L16.6 7.4"); stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.83%, 100% { d: path("M9 15L15 9"); stroke-width: 2px; }
+@keyframes la-link-pin-2 {
+  0% { opacity: 0; stroke-width: 2; animation-timing-function: steps(1, end); }
+  35.227% { opacity: 1; stroke-width: 4.4; animation-timing-function: linear; }
+  63.636% { opacity: 1; stroke-width: 4.4; animation-timing-function: linear; }
+  72.727% { opacity: 1; stroke-width: 3.4; animation-timing-function: steps(1, end); }
+  72.841%, 100% { opacity: 0; stroke-width: 2; }
 }
-@keyframes la-link-fx-clank {
-  0% { opacity: 0; }
-  28.33% { opacity: 1; }
-  40.83%, 100% { opacity: 0; }
+@keyframes la-link-spark {
+  0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
+  35.227% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .7; animation-timing-function: ease-out; }
+  44.318% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  56.818% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
+  56.932%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -.9; }
 }
-@keyframes la-link-fx-clank-a {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  28.33% { transform: translate(1.6px, 1.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40%, 100% { transform: translate(-1px, -1px); }
-}
-@keyframes la-link-fx-clank-b {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  28.33% { transform: translate(-1.6px, -1.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40%, 100% { transform: translate(1px, 1px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-link .la-link__up, .la-link .la-link__low, .la-link .la-link__bar, .la-link .la-link__bar-in, .la-link .la-link__fx-clank, .la-link .la-link__fx-clank-a, .la-link .la-link__fx-clank-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-link .la-link__near, .la-link .la-link__far, .la-link .la-link__pin, .la-link .la-link__fx-pin, .la-link .la-link__fx-spark { animation: none !important; } }
 `
 
 export function LinkIcon({ size = 24, animate, className, ...props }: LinkIconProps) {
@@ -98,19 +66,16 @@ export function LinkIcon({ size = 24, animate, className, ...props }: LinkIconPr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-link__up">
-        <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
-      </g>
-      <g className="la-link__low">
-        <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
-      </g>
-      <g className="la-link__bar">
-        <path className="la-link__bar-in" d="m9 15 6-6" />
-      </g>
-      <g className="la-link__fx-clank">
-        <path className="la-link__fx-clank-a" d="M6 6 3.6 3.6M7.6 3.8 7 2M3.8 7.6 2 7" />
-        <path className="la-link__fx-clank-b" d="m18 18 2.4 2.4M16.4 20.2l.6 1.8M20.2 16.4l1.8.6" />
-      </g>
+      <path className="la-link__near" d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+      <path className="la-link__far" d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+      <path className="la-link__pin" d="m9 15 6-6" />
+      <path className="la-link__fx-pin" d="M9.9 14.1l4.2-4.2" />
+      <path className="la-link__fx-spark" pathLength={1} d="M5.9 5.9 3.9 3.9" />
+      <path className="la-link__fx-spark" pathLength={1} d="M8.5 3.3 7.6 1.6" />
+      <path className="la-link__fx-spark" pathLength={1} d="M3.3 8.5 1.6 7.6" />
+      <path className="la-link__fx-spark" pathLength={1} d="M18.1 18.1l2 2" />
+      <path className="la-link__fx-spark" pathLength={1} d="M15.5 20.7l.9 1.7" />
+      <path className="la-link__fx-spark" pathLength={1} d="M20.7 15.5l1.7.9" />
     </svg>
   )
 }

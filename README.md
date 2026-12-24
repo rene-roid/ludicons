@@ -7,7 +7,7 @@
 
 <!-- progress:start -->
 <p align="center">
-  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2193%20%2F%202212-ff3b3b?style=flat-square" alt="2193 of 2212 icons animated"></a>
+  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2212%20%2F%202212-ff3b3b?style=flat-square" alt="2212 of 2212 icons animated"></a>
   <img src="https://img.shields.io/badge/lucide-1.96.0-f56565?style=flat-square" alt="Lucide 1.96.0">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
@@ -32,16 +32,19 @@
 <br>
 
 **Ludicons** gives every one of [Lucide](https://lucide.dev/icons/)'s 2,000+ icons its own hover animation.
-Each one is a little cartoon with a setup, a punchline and a reaction: the alarm clock rattles and its hands
-spin, the anvil gets hammered and throws sparks, the armchair squashes when someone flops into it.
+Hover it and it plays once, in about a second: the menu folds into an X and opens again, the toggle flicks on, the
+alarm clock rattles while its hands spin.
 
 Every icon ships as **one self-contained `.tsx` file**. Copy it into your project and you're done: no
 package to install, no animation library, no runtime dependencies.
 
-- 🎬 **Expressive, not generic.** No pulses or nudges. Each animation is built for what the object does.
+- 🎬 **Expressive, not generic.** No pulses or nudges. Each animation is built for what the icon means on a page.
+- 🍔 **A playful side.** Hundreds of icons also have a jokier **Playful** variant: the menu that turns into a hamburger,
+  the kitten in the zoom lens. Pick it in the icon's panel, or add `-playful` to the name with the shadcn CLI.
 - 📋 **Copy, paste, ship.** One file per icon with its own scoped CSS. Nothing else to install.
 - 📐 **Pixel-exact Lucide.** The resting icon is Lucide's exact geometry, checked by `bun run check`.
 - 🔁 **Seamless.** Each animation leaves from and lands back on the static icon, with no snap at either end.
+- 🧭 **Works in Safari too.** No animation relies on CSS that only Chrome and Firefox support.
 - ♿ **Respects `prefers-reduced-motion`.** Animations switch off for people who asked for less motion.
 - 🎨 **Drop-in API.** Same props as a Lucide icon: `size`, `color`, `strokeWidth`, `className`, and any SVG attribute.
 
@@ -55,7 +58,7 @@ package to install, no animation library, no runtime dependencies.
 </p>
 
 <!-- next:start -->
-**2,193** of **2,212** icons animated (99.1%). Up next: `calendar-rss`, `circle-dollar-sign-off`, `folder-box`, `image-exclamation-point`, `laptop-minimal-off`.
+**2,212** of **2,212** icons animated (100.0%). Up next: .
 <!-- next:end -->
 
 Icons are animated in the same alphabetical order [lucide.dev](https://lucide.dev/icons/) lists them. Every batch,
@@ -69,7 +72,8 @@ with a one-line description of each animation, is logged in [TRACKING.md](TRACKI
      on hover without React. Hovering a card shows one-click buttons for the TSX and the shadcn command.
    - **With the shadcn CLI**: every icon is a registry item at `/r/<name>.json` on the gallery site, so
      `npx shadcn@latest add "<gallery-url>/r/alarm-clock.json"` adds it to `components/ui`.
-   - **From the repo**: take the file from [`src/icons/animated/`](src/icons/animated) and drop it into your project.
+   - **From the repo**: take the file from [`src/icons/animated/`](src/icons/animated) and drop it into your project. Playful variants
+     are in [`src/icons/playful/`](src/icons/playful).
 2. Use it like any Lucide icon:
 
 ```tsx
@@ -128,9 +132,10 @@ clashing.
 
 ## 🖼️ The gallery
 
-The repo includes a website to browse every icon: a grid of all 2,177 Lucide icons with a sidebar to
-show **All / Animated / To do** and to narrow down by Lucide's categories, biggest first. Ctrl/⌘+F jumps
-to the search box. Animated cards get a rainbow border and play on hover.
+The repo includes a website to browse every icon: a grid of all 2,212 Lucide icons with a sidebar to
+show **All / Animated** (and **To do** when Lucide adds new ones) and to narrow down by Lucide's categories, biggest first. Ctrl/⌘+F jumps
+to the search box. Animated cards get a rainbow border and play once per hover. An icon's panel has a replay button and, where there is one, its
+Playful variant.
 
 ```bash
 bun install

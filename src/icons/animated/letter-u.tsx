@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LetterUIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,63 +6,28 @@ export interface LetterUIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// U is for UFO: the U pops into a flying saucer, its beam comes on, and a small u on the ground under it is lifted
-// off its feet, up the beam and into the ship; then the beam goes out and the saucer is a U again.
+// Written afresh in bold: the far end reels in while the pen is already on its way, down one side, round the
+// bowl and up the other; it holds, bold, and slims back to normal weight.
 const css = `
-.la-letter-u .la-letter-u__letter { transform-box: view-box; transform-origin: 12px 12px; }
-.la-letter-u .la-letter-u__fx-ufo { transform-box: view-box; transform-origin: 12px 12px; }
-.la-letter-u .la-letter-u__fx-ufo { opacity: 0; }
-.la-letter-u .la-letter-u__fx-beam { opacity: 0; }
-.la-letter-u .la-letter-u__fx-small { transform-box: view-box; transform-origin: 12px 14px; }
-.la-letter-u .la-letter-u__fx-small { opacity: 0; }
-.la-letter-u:hover .la-letter-u__letter, .la-letter-u.la-on .la-letter-u__letter { animation: la-letter-u-letter 1.3s both; }
-.la-letter-u:hover .la-letter-u__fx-ufo, .la-letter-u.la-on .la-letter-u__fx-ufo { animation: la-letter-u-thing 1.3s both; }
-.la-letter-u:hover .la-letter-u__fx-beam, .la-letter-u.la-on .la-letter-u__fx-beam { animation: la-letter-u-beam 1.3s both; }
-.la-letter-u:hover .la-letter-u__fx-small, .la-letter-u.la-on .la-letter-u__fx-small { animation: la-letter-u-lifted 1.3s both; }
-.la-letter-u:hover .la-letter-u__ship, .la-letter-u.la-on .la-letter-u__ship { animation: la-letter-u-hover 1.3s both; }
-@keyframes la-letter-u-letter {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  4.62% { opacity: 1; transform: scale(0.6); animation-timing-function: steps(1, end); }
-  4.69% { opacity: 0; transform: scale(0.6); animation-timing-function: steps(1, end); }
-  86.15% { opacity: 1; transform: scale(0.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  96.15%, 100% { opacity: 1; transform: none; }
+.la-letter-u .la-letter-u__fx-ink { opacity: 0; }
+.la-letter-u:hover .la-letter-u__thin, .la-letter-u.la-on .la-letter-u__thin { animation: la-letter-u-thin .91s both; }
+.la-letter-u:hover .la-letter-u__fx-ink, .la-letter-u.la-on .la-letter-u__fx-ink { animation: la-letter-u-ink .91s both; }
+@keyframes la-letter-u-thin {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  16.48% { stroke-dasharray: .58 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@keyframes la-letter-u-thing {
-  0% { opacity: 0; transform: scale(0.6); animation-timing-function: steps(1, end); }
-  4.62% { opacity: 1; transform: scale(0.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.62% { opacity: 1; transform: none; animation-timing-function: linear; }
-  82.31% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  86.15% { opacity: 1; transform: scale(0.6); animation-timing-function: steps(1, end); }
-  86.23%, 100% { opacity: 0; transform: scale(0.6); }
+@keyframes la-letter-u-ink {
+  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-letter-u-beam {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
-  19.23% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.46% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
-  69.23% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  75.38% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
-  75.46%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; }
-}
-@keyframes la-letter-u-lifted {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  15.38% { opacity: 1; transform: none; animation-timing-function: linear; }
-  35.38% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  66.15% { opacity: 1; transform: translate(0px, -9.5px) scale(.5); animation-timing-function: steps(1, end); }
-  66.23%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-letter-u-hover {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30.77% { transform: translate(0px, 0.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53.85% { transform: translate(0px, -0.5px); animation-timing-function: linear; }
-  65.38% { transform: translate(0px, -0.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-letter-u .la-letter-u__letter, .la-letter-u .la-letter-u__fx-ufo, .la-letter-u .la-letter-u__fx-beam, .la-letter-u .la-letter-u__fx-small, .la-letter-u .la-letter-u__ship { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-u .la-letter-u__thin, .la-letter-u .la-letter-u__fx-ink { animation: none !important; } }
 `
 
 export function LetterUIcon({ size = 24, animate, className, ...props }: LetterUIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,30 +43,8 @@ export function LetterUIcon({ size = 24, animate, className, ...props }: LetterU
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-letter-u-ports-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
-          <g fill="#000" stroke="none">
-            <circle cx="6.5" cy="9.2" r="1.1" />
-            <circle cx="12" cy="9.8" r="1.1" />
-            <circle cx="17.5" cy="9.2" r="1.1" />
-          </g>
-        </mask>
-        <clipPath id={`la-letter-u-below-${uid}`}>
-          <path d="M0 13h24v11H0z" />
-        </clipPath>
-      </defs>
-      <path className="la-letter-u__letter" d="M6 4v10a6 6 0 0 0 12 0V4" />
-      <g className="la-letter-u__fx-ufo">
-        <g className="la-letter-u__ship">
-          <path className="la-letter-u__fx-ufo-bit" mask={`url(#la-letter-u-ports-${uid})`} fill="currentColor" stroke="none" d="M12 1.5c3 0 5.2 2 5.5 4.6C21 6.8 23 7.9 23 9.2 23 11 18.2 12.5 12 12.5S1 11 1 9.2C1 7.9 3 6.8 6.5 6.1 6.8 3.5 9 1.5 12 1.5z" />
-        </g>
-      </g>
-      <g clipPath={`url(#la-letter-u-below-${uid})`}>
-        <path className="la-letter-u__fx-small" d="M9.5 15.5v3a2.5 2.5 0 0 0 5 0v-3" />
-      </g>
-      <path className="la-letter-u__fx-beam" pathLength={1} strokeWidth={1.6} d="M5.7 14.5 3 22.5" />
-      <path className="la-letter-u__fx-beam" pathLength={1} strokeWidth={1.6} d="M18.3 14.5 21 22.5" />
+      <path className="la-letter-u__thin" pathLength={1} d="M6 4v10a6 6 0 0 0 12 0V4" />
+      <path className="la-letter-u__fx-ink" pathLength={1} d="M6 4v10a6 6 0 0 0 12 0V4" />
     </svg>
   )
 }

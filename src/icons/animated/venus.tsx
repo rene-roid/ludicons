@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface VenusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,58 +6,36 @@ export interface VenusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Jumps for joy: a face wakes up in the ring and the cross is its body and feet. It crouches down on them and leaps
-// off the ground, twice, beaming with joy each time (base of the gender signs, as mars: ring = head, mark = limbs).
+// The sign is drawn again in one bold stroke: ink runs from the foot of its cross up the stem and once round
+// the ring, and the bar of the cross, which was pulled out, strikes through.
 const css = `
-.la-venus .la-venus__fx-face { opacity: 0; }
-.la-venus .la-venus__fx-face-happy { opacity: 0; }
-.la-venus:hover .la-venus__body, .la-venus.la-on .la-venus__body { animation: la-venus-crouch 1.15s both; }
-.la-venus:hover .la-venus__feet, .la-venus.la-on .la-venus__feet { animation: la-venus-leap 1.15s both; }
-.la-venus:hover .la-venus__fx-face, .la-venus.la-on .la-venus__fx-face { animation: la-venus-face-show 1.15s both; }
-.la-venus:hover .la-venus__fx-face-open, .la-venus.la-on .la-venus__fx-face-open { animation: la-venus-look 1.15s both; }
-.la-venus:hover .la-venus__fx-face-happy, .la-venus.la-on .la-venus__fx-face-happy { animation: la-venus-beam 1.15s both; }
-@keyframes la-venus-crouch {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  13.91% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.22% { transform: translate(0px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.26% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: translate(0px, -1.6px); animation-timing-function: linear; }
-  73.91% { transform: translate(0px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.57%, 100% { transform: none; }
+.la-venus .la-venus__fx-ink { opacity: 0; }
+.la-venus:hover .la-venus__fx-ink, .la-venus.la-on .la-venus__fx-ink { animation: la-venus-ink 0.9s both; }
+.la-venus:hover .la-venus__bar, .la-venus.la-on .la-venus__bar { animation: la-venus-bar 0.9s both, la-venus-weight 0.9s both; }
+@keyframes la-venus-ink {
+  0% { opacity: 0; stroke-width: 3.4px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  10% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  58.89% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  81.11% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  97.89%, 100% { opacity: 0; stroke-width: 2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; }
 }
-@keyframes la-venus-leap {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  13.91% { transform: translate(0px, 0.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.22% { transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.26% { transform: translate(0px, 0.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: translate(0px, -3px); animation-timing-function: linear; }
-  73.91% { transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.57%, 100% { transform: none; }
+@keyframes la-venus-bar {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  10% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  10.11% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  60% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  72.22%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-venus-face-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  6.09% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.48%, 100% { opacity: 0; }
+@keyframes la-venus-weight {
+  0%, 55.56% { stroke-width: 2px; animation-timing-function: steps(1, end); }
+  55.67%, 81.11% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { stroke-width: 2px; }
 }
-@keyframes la-venus-look {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  17.39% { opacity: 0; animation-timing-function: steps(1, end); }
-  34.78% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.48% { opacity: 0; animation-timing-function: steps(1, end); }
-  77.39%, 100% { opacity: 1; }
-}
-@keyframes la-venus-beam {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  17.39% { opacity: 1; animation-timing-function: steps(1, end); }
-  34.78% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.48% { opacity: 1; animation-timing-function: steps(1, end); }
-  77.39%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-venus .la-venus__body, .la-venus .la-venus__feet, .la-venus .la-venus__fx-face, .la-venus .la-venus__fx-face-open, .la-venus .la-venus__fx-face-happy { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-venus .la-venus__fx-ink, .la-venus .la-venus__bar { animation: none !important; } }
 `
 
 export function VenusIcon({ size = 24, animate, className, ...props }: VenusIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -73,26 +51,10 @@ export function VenusIcon({ size = 24, animate, className, ...props }: VenusIcon
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-venus-cut-${uid}`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <path fill="#fff" stroke="none" d="M-6-6h36v36h-36z" />
-          <circle className="la-venus__body" cx="12" cy="9" r="6" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <g mask={`url(#la-venus-cut-${uid})`}>
-        <g className="la-venus__feet">
-          <path d="M12 15v7" />
-          <path d="M9 19h6" />
-        </g>
-      </g>
-      <g className="la-venus__body">
-        <circle cx="12" cy="9" r="6" />
-        <g className="la-venus__fx-face">
-          <path className="la-venus__fx-face-open" d="M10 8h.01M14 8h.01" />
-          <path className="la-venus__fx-face-happy" strokeWidth={1.6} d="M8.6 8.4q1-2 2 0M13.4 8.4q1-2 2 0" />
-          <path className="la-venus__fx-face-smile" strokeWidth={1.6} d="M9.7 10.7q2.3 2.4 4.6 0" />
-        </g>
-      </g>
+      <path d="M12 15v7" />
+      <path className="la-venus__bar" pathLength={1} d="M9 19h6" />
+      <circle cx="12" cy="9" r="6" />
+      <path className="la-venus__fx-ink" pathLength={1} d="M12 22v-7a6 6 0 0 1 0-12 6 6 0 0 1 0 12" />
     </svg>
   )
 }

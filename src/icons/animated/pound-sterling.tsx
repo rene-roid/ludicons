@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface PoundSterlingIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,54 +6,33 @@ export interface PoundSterlingIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// The coronation: a big royal crown, arches, orb and cross, is lowered onto the head of the pound sign, which gives a little under
-// the weight of it, and it shines twice in all directions. Then the crown is put away until the next King.
+// The sign is written: the bar is pulled out and the stroke runs off, and right behind itself is written again
+// in one bold sweep, along the base, up the stem and round the hook, and the bar strikes across it.
 const css = `
-.la-pound-sterling { overflow: visible; }
-.la-pound-sterling .la-pound-sterling__sign { transform-box: view-box; transform-origin: 12px 22px; }
-.la-pound-sterling .la-pound-sterling__fx-crown, .la-pound-sterling .la-pound-sterling__fx-rays { opacity: 0; }
-.la-pound-sterling .la-pound-sterling__fx-rays { transform-box: view-box; transform-origin: 12px 5px; }
-.la-pound-sterling:hover .la-pound-sterling__sign, .la-pound-sterling.la-on .la-pound-sterling__sign { animation: la-pound-sterling-sign 1.3s both; }
-.la-pound-sterling:hover .la-pound-sterling__fx-crown, .la-pound-sterling.la-on .la-pound-sterling__fx-crown { animation: la-pound-sterling-fx-crown 1.3s steps(1, end) both; }
-.la-pound-sterling:hover .la-pound-sterling__fx-crown-in, .la-pound-sterling.la-on .la-pound-sterling__fx-crown-in { animation: la-pound-sterling-fx-crown-in 1.3s both; }
-.la-pound-sterling:hover .la-pound-sterling__fx-rays, .la-pound-sterling.la-on .la-pound-sterling__fx-rays { animation: la-pound-sterling-fx-rays 1.3s both; }
-@keyframes la-pound-sterling-sign {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  11.54% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: steps(1, end); }
-  26.15% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.23% { transform: translateY(1.2px) scale(.62); stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.15% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: steps(1, end); }
-  76.92% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.15%, 100% { transform: none; stroke-width: 2px; }
+.la-pound-sterling:hover .la-pound-sterling__sign, .la-pound-sterling.la-on .la-pound-sterling__sign { animation: la-pound-sterling-weight 0.9s both; }
+.la-pound-sterling:hover .la-pound-sterling__pound, .la-pound-sterling.la-on .la-pound-sterling__pound { animation: la-pound-sterling-pound 0.9s both; }
+.la-pound-sterling:hover .la-pound-sterling__bar, .la-pound-sterling.la-on .la-pound-sterling__bar { animation: la-pound-sterling-bar 0.9s both; }
+@keyframes la-pound-sterling-weight {
+  0%, 24.44% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 81.11% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { stroke-width: 2px; }
 }
-@keyframes la-pound-sterling-fx-crown {
-  0% { opacity: 0; }
-  11.54% { opacity: 1; }
-  79.23%, 100% { opacity: 0; }
+@keyframes la-pound-sterling-pound {
+  0%, 5.56% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  57.78% { stroke-dasharray: 1.05 .5; stroke-dashoffset: -1.55; animation-timing-function: steps(1, end); }
+  58.33%, 100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; }
 }
-@keyframes la-pound-sterling-fx-crown-in {
-  0% { transform: translateY(-15px); animation-timing-function: steps(1, end); }
-  11.54% { transform: translateY(-15px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  26.15% { transform: translateY(-.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.23% { transform: translateY(.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.15% { transform: translateY(-.7px); animation-timing-function: steps(1, end); }
-  69.23% { transform: translateY(-.7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79.23%, 100% { transform: translateY(-15px); }
+@keyframes la-pound-sterling-bar {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  14.44% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  14.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  55.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  68.89%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-pound-sterling-fx-rays {
-  0% { opacity: 0; transform: scale(.75); animation-timing-function: steps(1, end); }
-  30.77% { opacity: 1; transform: scale(.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.23% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  45.38% { opacity: 0; transform: scale(.75); animation-timing-function: steps(1, end); }
-  50% { opacity: 1; transform: scale(.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.46% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  64.62%, 100% { opacity: 0; transform: scale(.75); }
-}
-@media (prefers-reduced-motion: reduce) { .la-pound-sterling .la-pound-sterling__sign, .la-pound-sterling .la-pound-sterling__fx-crown, .la-pound-sterling .la-pound-sterling__fx-crown-in, .la-pound-sterling .la-pound-sterling__fx-rays { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-pound-sterling .la-pound-sterling__sign, .la-pound-sterling .la-pound-sterling__pound, .la-pound-sterling .la-pound-sterling__bar { animation: none !important; } }
 `
 
 export function PoundSterlingIcon({ size = 24, animate, className, ...props }: PoundSterlingIconProps) {
-  const id = `la-pound-sterling-${useId().replace(/\W/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,23 +48,10 @@ export function PoundSterlingIcon({ size = 24, animate, className, ...props }: P
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-gems`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <path stroke="#000" strokeWidth={1.1} d="M12 4.4v3.2M8.6 3.6q-1 1.8.2 4M15.4 3.6q1 1.8-.2 4" />
-        </mask>
-      </defs>
       <g className="la-pound-sterling__sign">
-        <path d="M17 18a2 2 0 0 1-2 2H5a3 3 0 0 0 3-3V8a4 4 0 0 1 8 0" />
-        <path d="M6 12h7" />
+        <path className="la-pound-sterling__pound" pathLength={1} d="M17 18a2 2 0 0 1-2 2H5a3 3 0 0 0 3-3V8a4 4 0 0 1 8 0" />
+        <path className="la-pound-sterling__bar" pathLength={1} d="M6 12h7" />
       </g>
-      <g className="la-pound-sterling__fx-crown">
-        <g className="la-pound-sterling__fx-crown-in">
-          <path className="la-pound-sterling__fx-crown-in-art" mask={`url(#${id}-gems)`} fill="currentColor" stroke="none" d="M6.4 6.9C3.2 3.6 4.7.1 8 .1c1.7 0 3.1.8 4 2 .9-1.2 2.3-2 4-2 3.3 0 4.8 3.5 1.6 6.8zM6.2 7.9h11.6v2.2H6.2z" />
-          <path className="la-pound-sterling__fx-crown-in-art" strokeWidth={1.5} d="M12-3.6V.6M10.3-2h3.4" />
-        </g>
-      </g>
-      <path className="la-pound-sterling__fx-rays" d="M1.4 5.4h-3M2.6-.6.4-2.4M22.6 5.4h3M21.4-.6l2.2-1.8" />
     </svg>
   )
 }

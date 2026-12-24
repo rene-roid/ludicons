@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface MonitorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,53 +6,32 @@ export interface MonitorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The screensaver everybody has stared at: the screen goes black and the logo drifts across it, bounces off the floor, the ceiling and
-// the wall, and then it lands dead in the corner. Yes! The picture flashes three times in triumph, and the screen is switched back on.
-// The logo is cut out of the black screen with a mask; the flash turns the picture to its negative.
+// Switched on: a line of light shoots across the middle of the screen and opens up until it is lit from edge to
+// edge, a gleam runs over the glass, and the picture closes to a line and goes out.
 const css = `
-.la-monitor .la-monitor__fx-off { opacity: 0; transform-box: view-box; transform-origin: 12px 10px; }
-.la-monitor .la-monitor__fx-logo { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-monitor .la-monitor__fx-neg { opacity: 0; }
-.la-monitor:hover .la-monitor__fx-off, .la-monitor.la-on .la-monitor__fx-off { animation: la-monitor-off 1.45s both; }
-.la-monitor:hover .la-monitor__fx-logo, .la-monitor.la-on .la-monitor__fx-logo { animation: la-monitor-logo 1.45s both; }
-.la-monitor:hover .la-monitor__knock, .la-monitor.la-on .la-monitor__knock { animation: la-monitor-knock 1.45s both; }
-.la-monitor:hover .la-monitor__fx-neg, .la-monitor.la-on .la-monitor__fx-neg { animation: la-monitor-neg 1.45s both; }
-@keyframes la-monitor-off {
-  0% { opacity: 0; transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  2.76% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.34%, 89.66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  96.55% { opacity: 1; transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  96.62%, 100% { opacity: 0; transform: scaleY(.1); }
+.la-monitor .la-monitor__fx-lit { opacity: 0; transform-box: view-box; transform-origin: 12px 10px; }
+.la-monitor .la-monitor__fx-gleam { opacity: 0; }
+.la-monitor:hover .la-monitor__fx-lit, .la-monitor.la-on .la-monitor__fx-lit { animation: la-monitor-lit .95s both; }
+.la-monitor:hover .la-monitor__fx-gleam, .la-monitor.la-on .la-monitor__fx-gleam { animation: la-monitor-gleam .95s both; }
+@keyframes la-monitor-lit {
+  0% { opacity: 0; transform: scale(.1, .12); animation-timing-function: steps(1, end); }
+  1.05% { opacity: 1; transform: scale(.1, .12); animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  13.68% { opacity: 1; transform: scale(1, .12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  28.42%, 71.58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  84.21% { opacity: 1; transform: scale(1, .12); animation-timing-function: cubic-bezier(.5, 0, .8, .8); }
+  95.79% { opacity: 1; transform: scale(.08, .12); animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; transform: scale(.08, .12); }
 }
-@keyframes la-monitor-logo {
-  0%, 11.72% { opacity: 1; transform: translate(12px, 10px); animation-timing-function: linear; }
-  21.72% { opacity: 1; transform: translate(17.8px, 14.1px); animation-timing-function: linear; }
-  35.86% { opacity: 1; transform: translate(12px, 5.9px); animation-timing-function: linear; }
-  45.86% { opacity: 1; transform: translate(6.2px, 10px); animation-timing-function: linear; }
-  55.72% { opacity: 1; transform: translate(11.9px, 14.1px); animation-timing-function: linear; }
-  69.79%, 100% { opacity: 1; transform: translate(17.8px, 5.9px); }
+@keyframes la-monitor-gleam {
+  0% { opacity: 1; transform: translateX(-19px); animation-timing-function: linear; }
+  30.53% { opacity: 1; transform: translateX(-19px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  69.47%, 100% { opacity: 1; transform: translateX(19px); }
 }
-@keyframes la-monitor-knock {
-  0%, 69.72% { transform: none; animation-timing-function: steps(1, end); }
-  69.79% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80.14%, 100% { transform: none; }
-}
-@keyframes la-monitor-neg {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  69.79% { opacity: 1; animation-timing-function: steps(1, end); }
-  75.31% { opacity: 0; animation-timing-function: steps(1, end); }
-  80.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  86.34% { opacity: 0; animation-timing-function: steps(1, end); }
-  91.86% { opacity: 1; animation-timing-function: steps(1, end); }
-  97.38%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-monitor .la-monitor__fx-off, .la-monitor .la-monitor__fx-logo, .la-monitor .la-monitor__knock, .la-monitor .la-monitor__fx-neg { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-monitor .la-monitor__fx-lit, .la-monitor .la-monitor__fx-gleam { animation: none !important; } }
 `
 
 export function MonitorIcon({ size = 24, animate, className, ...props }: MonitorIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const saverId = `la-monitor-saver-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,23 +48,17 @@ export function MonitorIcon({ size = 24, animate, className, ...props }: Monitor
     >
       <style>{css}</style>
       <defs>
-        <mask id={saverId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <ellipse className="la-monitor__fx-logo" rx="2.8" ry="1.9" fill="black" stroke="none" />
-          <g className="la-monitor__fx-neg">
-            <rect x="3.6" y="4.6" width="16.8" height="10.8" rx="1" fill="black" stroke="none" />
-            <ellipse cx="17.8" cy="5.9" rx="2.8" ry="1.9" fill="white" stroke="none" />
-          </g>
+        <mask id={`la-monitor-glass-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-monitor__fx-gleam" stroke="#000" strokeLinecap="butt" strokeWidth={3} d="m8.5 17 7-14" />
         </mask>
       </defs>
-      <g className="la-monitor__knock">
-        <g mask={`url(#${saverId})`}>
-          <rect className="la-monitor__fx-off" x="2" y="3" width="20" height="14" rx="2" fill="currentColor" stroke="none" />
-        </g>
-        <rect width="20" height="14" x="2" y="3" rx="2" />
-        <line x1="8" x2="16" y1="21" y2="21" />
-        <line x1="12" x2="12" y1="17" y2="21" />
+      <g mask={`url(#la-monitor-glass-${uid})`}>
+        <path className="la-monitor__fx-lit" fill="currentColor" stroke="none" d="M2 4h20v12H2z" />
       </g>
+      <rect width="20" height="14" x="2" y="3" rx="2" />
+      <line x1="8" x2="16" y1="21" y2="21" />
+      <line x1="12" x2="12" y1="17" y2="21" />
     </svg>
   )
 }

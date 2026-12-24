@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface RectangleHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -7,50 +6,33 @@ export interface RectangleHorizontalIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// The old DVD screensaver: a little logo drifts across the screen, bouncing off its sides, and this time it lands exactly in
-// the corner: the whole screen flashes in celebration.
+// Wide format: the two short sides slide in until it is a square, hold, and shoot back out to full width.
+// Two halves stand in for the rectangle; their long edges overlap, so the outline stays closed at every width.
 const css = `
-.la-rectangle-horizontal .la-rectangle-horizontal__fx-logo, .la-rectangle-horizontal .la-rectangle-horizontal__fx-flash { opacity: 0; }
-.la-rectangle-horizontal .la-rectangle-horizontal__fx-logo { transform-box: view-box; transform-origin: 0 0; }
-.la-rectangle-horizontal:hover .la-rectangle-horizontal__logo, .la-rectangle-horizontal.la-on .la-rectangle-horizontal__logo { animation: la-rectangle-horizontal-bounce 1.3s both; }
-.la-rectangle-horizontal:hover .la-rectangle-horizontal__fx-logo, .la-rectangle-horizontal.la-on .la-rectangle-horizontal__fx-logo { animation: la-rectangle-horizontal-logo-on 1.3s both, la-rectangle-horizontal-pop 1.3s both; }
-.la-rectangle-horizontal:hover .la-rectangle-horizontal__fx-flash, .la-rectangle-horizontal.la-on .la-rectangle-horizontal__fx-flash { animation: la-rectangle-horizontal-flash 1.3s both; }
-@keyframes la-rectangle-horizontal-bounce {
-  0%, 5% { transform: translate(14px, 12px); animation-timing-function: linear; }
-  15.6% { transform: translate(9.7px, 7.7px); animation-timing-function: linear; }
-  26% { transform: translate(5.5px, 11.9px); animation-timing-function: linear; }
-  36.8% { transform: translate(9.9px, 16.3px); animation-timing-function: linear; }
-  58% { transform: translate(18.5px, 7.7px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
-}
-@keyframes la-rectangle-horizontal-logo-on {
+.la-rectangle-horizontal .la-rectangle-horizontal__fx-a, .la-rectangle-horizontal .la-rectangle-horizontal__fx-b { opacity: 0; }
+.la-rectangle-horizontal:hover .la-rectangle-horizontal__whole, .la-rectangle-horizontal.la-on .la-rectangle-horizontal__whole { animation: la-rectangle-horizontal-whole 0.75s both; }
+.la-rectangle-horizontal:hover .la-rectangle-horizontal__fx-a, .la-rectangle-horizontal.la-on .la-rectangle-horizontal__fx-a { animation: la-rectangle-horizontal-a 0.75s both; }
+.la-rectangle-horizontal:hover .la-rectangle-horizontal__fx-b, .la-rectangle-horizontal.la-on .la-rectangle-horizontal__fx-b { animation: la-rectangle-horizontal-b 0.75s both; }
+@keyframes la-rectangle-horizontal-whole {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  1% { opacity: 1; animation-timing-function: steps(1, end); }
-  58% { opacity: 0; animation-timing-function: steps(1, end); }
-  66% { opacity: 1; animation-timing-function: steps(1, end); }
-  73% { opacity: 0; animation-timing-function: steps(1, end); }
-  83% { opacity: 1; animation-timing-function: steps(1, end); }
-  95% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  99.9%, 100% { opacity: 1; }
 }
-@keyframes la-rectangle-horizontal-pop {
-  0%, 1% { transform: scale(.4); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  6%, 86% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95%, 100% { transform: scale(.3); }
+@keyframes la-rectangle-horizontal-a {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38%, 52% { opacity: 1; transform: translateX(3.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  99.9%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-rectangle-horizontal-flash {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  58% { opacity: 1; animation-timing-function: steps(1, end); }
-  66% { opacity: 0; animation-timing-function: steps(1, end); }
-  73% { opacity: 1; animation-timing-function: steps(1, end); }
-  83% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-rectangle-horizontal-b {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38%, 52% { opacity: 1; transform: translateX(-3.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  99.9%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-rectangle-horizontal .la-rectangle-horizontal__logo, .la-rectangle-horizontal .la-rectangle-horizontal__fx-logo, .la-rectangle-horizontal .la-rectangle-horizontal__fx-flash { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-rectangle-horizontal .la-rectangle-horizontal__whole, .la-rectangle-horizontal .la-rectangle-horizontal__fx-a, .la-rectangle-horizontal .la-rectangle-horizontal__fx-b { animation: none !important; } }
 `
 
 export function RectangleHorizontalIcon({ size = 24, animate, className, ...props }: RectangleHorizontalIconProps) {
-  const id = `la-rectangle-horizontal-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,15 +48,9 @@ export function RectangleHorizontalIcon({ size = 24, animate, className, ...prop
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-corner`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <rect x="16" y="6" width="5" height="3.4" rx="1.2" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <rect x="2" y="5" width="20" height="14" rx="2" />
-      <path className="la-rectangle-horizontal__fx-flash" d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="currentColor" mask={`url(#${id}-corner)`} />
-      <g className="la-rectangle-horizontal__logo"><rect className="la-rectangle-horizontal__fx-logo" x="-2.5" y="-1.7" width="5" height="3.4" rx="1.2" fill="currentColor" stroke="none" /></g>
+      <rect className="la-rectangle-horizontal__whole" x="2" y="5" width="20" height="14" rx="2" />
+      <path className="la-rectangle-horizontal__fx-a" d="M12 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8" />
+      <path className="la-rectangle-horizontal__fx-b" d="M12 5h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface LetterSIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,64 +6,28 @@ export interface LetterSIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// S is for snake: the letter grows a head with an eye, draws it back along its own curves as an egg turns up in front
-// of it, then strikes and swallows it whole; and the lump travels all the way down the S, round both bends, to the tip
-// of the tail. Then it is a letter again.
+// Written afresh in bold: the far end reels in while the pen is already on its way, through both bends in one
+// sweep; it holds, bold, and slims back to normal weight.
 const css = `
-.la-letter-s .la-letter-s__fx-snake, .la-letter-s .la-letter-s__fx-head, .la-letter-s .la-letter-s__fx-egg, .la-letter-s .la-letter-s__fx-lump { opacity: 0; }
-.la-letter-s .la-letter-s__fx-head { transform-box: view-box; transform-origin: 17px 4px; }
-.la-letter-s .la-letter-s__fx-egg { transform-box: fill-box; transform-origin: center; }
-.la-letter-s:hover .la-letter-s__letter, .la-letter-s.la-on .la-letter-s__letter { animation: la-letter-s-letter 1.25s both; }
-.la-letter-s:hover .la-letter-s__fx-snake, .la-letter-s.la-on .la-letter-s__fx-snake { animation: la-letter-s-show-snake 1.25s both; }
-.la-letter-s:hover .la-letter-s__strike, .la-letter-s.la-on .la-letter-s__strike { animation: la-letter-s-strike 1.25s both; }
-.la-letter-s:hover .la-letter-s__fx-head, .la-letter-s.la-on .la-letter-s__fx-head { animation: la-letter-s-show-head 1.25s both; }
-.la-letter-s:hover .la-letter-s__fx-egg, .la-letter-s.la-on .la-letter-s__fx-egg { animation: la-letter-s-show-egg 1.25s both; }
-.la-letter-s:hover .la-letter-s__fx-lump, .la-letter-s.la-on .la-letter-s__fx-lump { animation: la-letter-s-show-lump 1.25s both; }
-@keyframes la-letter-s-letter {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.6% { opacity: 0; animation-timing-function: steps(1, end); }
-  99.2%, 100% { opacity: 1; }
+.la-letter-s .la-letter-s__fx-ink { opacity: 0; }
+.la-letter-s:hover .la-letter-s__thin, .la-letter-s.la-on .la-letter-s__thin { animation: la-letter-s-thin .91s both; }
+.la-letter-s:hover .la-letter-s__fx-ink, .la-letter-s.la-on .la-letter-s__fx-ink { animation: la-letter-s-ink .91s both; }
+@keyframes la-letter-s-thin {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  16.48% { stroke-dasharray: .58 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@keyframes la-letter-s-show-snake {
-  0% { opacity: 0; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; animation-timing-function: steps(1, end); }
-  1.6% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.2% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.8%, 25.6% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -10.6; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  32%, 72% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -3.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88% { opacity: 1; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; animation-timing-function: steps(1, end); }
-  99.2%, 100% { opacity: 0; stroke-dasharray: 44.13 70; stroke-dashoffset: -5; }
+@keyframes la-letter-s-ink {
+  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-letter-s-strike {
-  0%, 7.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.8%, 25.6% { transform: translateX(-5.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  32%, 72% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88%, 100% { transform: none; }
-}
-@keyframes la-letter-s-show-head {
-  0% { opacity: 0; transform: scale(.35); animation-timing-function: steps(1, end); }
-  1.6% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  12%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
-  99.2%, 100% { opacity: 0; transform: scale(.35); }
-}
-@keyframes la-letter-s-show-egg {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  11.2% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.2% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  30.8%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-letter-s-show-lump {
-  0% { opacity: 0; stroke-width: 6px; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  32.8% { opacity: 1; stroke-width: 6px; stroke-dashoffset: -.05; animation-timing-function: linear; }
-  76.8% { opacity: 1; stroke-width: 6px; stroke-dashoffset: -.86; animation-timing-function: linear; }
-  86.4% { opacity: 1; stroke-width: 2px; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
-  86.48%, 100% { opacity: 0; stroke-width: 2px; stroke-dashoffset: -.99; }
-}
-@media (prefers-reduced-motion: reduce) { .la-letter-s .la-letter-s__letter, .la-letter-s .la-letter-s__fx-snake, .la-letter-s .la-letter-s__strike, .la-letter-s .la-letter-s__fx-head, .la-letter-s .la-letter-s__fx-egg, .la-letter-s .la-letter-s__fx-lump { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-s .la-letter-s__thin, .la-letter-s .la-letter-s__fx-ink { animation: none !important; } }
 `
 
 export function LetterSIcon({ size = 24, animate, className, ...props }: LetterSIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -79,19 +43,8 @@ export function LetterSIcon({ size = 24, animate, className, ...props }: LetterS
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36" id={`la-letter-s-eye-${uid}`}>
-          <path fill="#fff" stroke="none" d="M-6-6h36v36H-6z" />
-          <circle cx="17.8" cy="3.2" r=".9" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <path className="la-letter-s__letter" d="M17 4h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H6" />
-      <path className="la-letter-s__fx-snake" d="M22 4H10a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H3" />
-      <path className="la-letter-s__fx-lump" pathLength={1} strokeDasharray=".001 2" d="M17 4h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H6" />
-      <path className="la-letter-s__fx-egg" fill="currentColor" stroke="none" d="M18.6 4c0-1.3 1.2-2.1 2.3-2.1s2.1.9 2.1 2.1-1 2.1-2.1 2.1-2.3-.8-2.3-2.1z" />
-      <g className="la-letter-s__strike">
-        <g mask={`url(#la-letter-s-eye-${uid})`}><path className="la-letter-s__fx-head" fill="currentColor" stroke="none" d="M13.4 4c0-1.7 1.9-2.7 4-2.7s3.7 1.2 3.7 2.7-1.6 2.7-3.7 2.7-4-1-4-2.7z" /></g>
-      </g>
+      <path className="la-letter-s__thin" pathLength={1} d="M17 4h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H6" />
+      <path className="la-letter-s__fx-ink" pathLength={1} d="M17 4h-7a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H6" />
     </svg>
   )
 }

@@ -6,77 +6,63 @@ export interface NotebookTextIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Top marks: the lines are read and run off the cover, an A is written across it in two strokes with a bar through
-// it, and a plus is slapped on beside it, knocking the notebook; then it is wiped for the next lines.
+// Notes are taken: the page is wiped and a text cursor waits at the top, then three bold lines are written one after
+// another and the cursor stands at the end of the last; the text dries to its normal weight.
 const css = `
-.la-notebook-text__fx-a, .la-notebook-text__fx-bar, .la-notebook-text__fx-plus { opacity: 0; }
-.la-notebook-text__fx-plus { transform-box: view-box; transform-origin: 16px 8px; }
-.la-notebook-text:hover .la-notebook-text__dip, .la-notebook-text.la-on .la-notebook-text__dip { animation: la-notebook-text-dip 1.2s both; }
-.la-notebook-text:hover .la-notebook-text__line1, .la-notebook-text.la-on .la-notebook-text__line1 { animation: la-notebook-text-line1 1.2s both; }
-.la-notebook-text:hover .la-notebook-text__line2, .la-notebook-text.la-on .la-notebook-text__line2 { animation: la-notebook-text-line2 1.2s both; }
-.la-notebook-text:hover .la-notebook-text__line3, .la-notebook-text.la-on .la-notebook-text__line3 { animation: la-notebook-text-line3 1.2s both; }
-.la-notebook-text:hover .la-notebook-text__fx-a, .la-notebook-text.la-on .la-notebook-text__fx-a { animation: la-notebook-text-a 1.2s both; }
-.la-notebook-text:hover .la-notebook-text__fx-bar, .la-notebook-text.la-on .la-notebook-text__fx-bar { animation: la-notebook-text-bar 1.2s both; }
-.la-notebook-text:hover .la-notebook-text__fx-plus, .la-notebook-text.la-on .la-notebook-text__fx-plus { animation: la-notebook-text-plus 1.2s both; }
-@keyframes la-notebook-text-dip {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  48% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55% { transform: none; animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+.la-notebook-text__fx-cursor { opacity: 0; }
+.la-notebook-text:hover .la-notebook-text__line-1, .la-notebook-text.la-on .la-notebook-text__line-1 { animation: la-notebook-text-line-1 .95s both, la-notebook-text-line-1-hide .95s steps(1, end) both; }
+.la-notebook-text:hover .la-notebook-text__line-2, .la-notebook-text.la-on .la-notebook-text__line-2 { animation: la-notebook-text-line-2 .95s both, la-notebook-text-line-2-hide .95s steps(1, end) both; }
+.la-notebook-text:hover .la-notebook-text__line-3, .la-notebook-text.la-on .la-notebook-text__line-3 { animation: la-notebook-text-line-3 .95s both, la-notebook-text-line-3-hide .95s steps(1, end) both; }
+.la-notebook-text:hover .la-notebook-text__fx-cursor, .la-notebook-text.la-on .la-notebook-text__fx-cursor { animation: la-notebook-text-fx-cursor .95s both, la-notebook-text-fx-cursor-show .95s steps(1, end) both; }
+@keyframes la-notebook-text-line-1 {
+  0%, 0% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  8.421% { stroke-dasharray: .1 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  22.105% { stroke-dasharray: .15 3; stroke-dashoffset: 0; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  35.789%, 75.789% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 3px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94.737%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; }
 }
-@keyframes la-notebook-text-line1 {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  9.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  74% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-notebook-text-line-1-hide {
+  0% { opacity: 1; }
+  8.421% { opacity: 0; }
+  22.105%, 100% { opacity: 1; }
 }
-@keyframes la-notebook-text-line2 {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  13.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  79% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-notebook-text-line-2 {
+  0%, 1.579% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  11.579% { stroke-dasharray: .1 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  34.737% { stroke-dasharray: .15 3; stroke-dashoffset: 0; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  50.526%, 75.789% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 3px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94.737%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; }
 }
-@keyframes la-notebook-text-line3 {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  8% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  17.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  84% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-notebook-text-line-2-hide {
+  0% { opacity: 1; }
+  11.579% { opacity: 0; }
+  34.737%, 100% { opacity: 1; }
 }
-@keyframes la-notebook-text-a {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  16% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  68% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; animation-timing-function: steps(1, end); }
-  76.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; }
+@keyframes la-notebook-text-line-3 {
+  0%, 3.158% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  14.737% { stroke-dasharray: .1 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  49.474% { stroke-dasharray: .15 3; stroke-dashoffset: 0; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  62.105%, 75.789% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 3px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94.737%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2px; }
 }
-@keyframes la-notebook-text-bar {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  39% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  68% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  74% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; animation-timing-function: steps(1, end); }
-  74.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; }
+@keyframes la-notebook-text-line-3-hide {
+  0% { opacity: 1; }
+  14.737% { opacity: 0; }
+  49.474%, 100% { opacity: 1; }
 }
-@keyframes la-notebook-text-plus {
-  0% { opacity: 0; transform: translate(1px, -3px) rotate(-20deg); animation-timing-function: steps(1, end); }
-  41% { opacity: 1; transform: translate(1px, -3px) rotate(-20deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  70% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-notebook-text-fx-cursor {
+  0%, 42.105% { transform: none; animation-timing-function: steps(1, end); }
+  42.211%, 84.211% { transform: translate(7.8px, 8.2px); animation-timing-function: steps(1, end); }
+  84.316%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-notebook-text .la-notebook-text__dip, .la-notebook-text .la-notebook-text__line1, .la-notebook-text .la-notebook-text__line2, .la-notebook-text .la-notebook-text__line3, .la-notebook-text .la-notebook-text__fx-a, .la-notebook-text .la-notebook-text__fx-bar, .la-notebook-text .la-notebook-text__fx-plus { animation: none !important; } }
+@keyframes la-notebook-text-fx-cursor-show {
+  0% { opacity: 0; }
+  9.474% { opacity: 1; }
+  23.158% { opacity: 0; }
+  62.105% { opacity: 1; }
+  83.158%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-notebook-text .la-notebook-text__line-1, .la-notebook-text .la-notebook-text__line-2, .la-notebook-text .la-notebook-text__line-3, .la-notebook-text .la-notebook-text__fx-cursor { animation: none !important; } }
 `
 
 export function NotebookTextIcon({ size = 24, animate, className, ...props }: NotebookTextIconProps) {
@@ -95,19 +81,15 @@ export function NotebookTextIcon({ size = 24, animate, className, ...props }: No
       {...props}
     >
       <style>{css}</style>
-      <g className="la-notebook-text__dip">
-        <path d="M2 6h4" />
-        <path d="M2 10h4" />
-        <path d="M2 14h4" />
-        <path d="M2 18h4" />
-        <rect width="16" height="20" x="4" y="2" rx="2" />
-        <path className="la-notebook-text__line1" pathLength={1} d="M9.5 8h5" />
-        <path className="la-notebook-text__line2" pathLength={1} d="M9.5 12H16" />
-        <path className="la-notebook-text__line3" pathLength={1} d="M9.5 16H14" />
-        <path className="la-notebook-text__fx-a" pathLength={1} strokeWidth={2.2} d="M9 17.4 11.6 9l2.6 8.4" />
-        <path className="la-notebook-text__fx-bar" pathLength={1} d="M10 14.6h3.2" />
-        <path className="la-notebook-text__fx-plus" d="M16 6.2v3.6M14.2 8h3.6" />
-      </g>
+      <path d="M2 6h4" />
+      <path d="M2 10h4" />
+      <path d="M2 14h4" />
+      <path d="M2 18h4" />
+      <rect width="16" height="20" x="4" y="2" rx="2" />
+      <path className="la-notebook-text__line-1" pathLength={1} d="M9.5 8h5" />
+      <path className="la-notebook-text__line-2" pathLength={1} d="M9.5 12H16" />
+      <path className="la-notebook-text__line-3" pathLength={1} d="M9.5 16H14" />
+      <path className="la-notebook-text__fx-cursor" d="M9.5 6.8v2.4" />
     </svg>
   )
 }

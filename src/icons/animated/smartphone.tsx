@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SmartphoneIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,47 @@ export interface SmartphoneIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Just one more post: the feed comes up on the screen and is flicked on, a holiday picture, a happy face, and on the third
-// one a big heart is tapped onto it; then the phone is put away.
+// Swiped awake: the home mark widens into a handle and is swiped up the screen, uncovering four app tiles behind it; then it
+// comes back down over them to the home mark.
 const css = `
-.la-smartphone .la-smartphone__fx-feed { opacity: 0; }
-.la-smartphone .la-smartphone__fx-heart { transform-box: view-box; transform-origin: 12px 9.8px; transform: scale(0); }
-.la-smartphone:hover .la-smartphone__fx-feed, .la-smartphone.la-on .la-smartphone__fx-feed { animation: la-smartphone-fx-feed 1.2s steps(1, end) both; }
-.la-smartphone:hover .la-smartphone__feed, .la-smartphone.la-on .la-smartphone__feed { animation: la-smartphone-feed 1.2s both; }
-.la-smartphone:hover .la-smartphone__fx-heart, .la-smartphone.la-on .la-smartphone__fx-heart { animation: la-smartphone-fx-heart 1.2s both; }
-@keyframes la-smartphone-fx-feed {
-  0% { opacity: 0; }
-  2.5% { opacity: 1; }
-  94.17%, 100% { opacity: 0; }
+.la-smartphone .la-smartphone__fx-tiles, .la-smartphone .la-smartphone__fx-handle { opacity: 0; }
+.la-smartphone .la-smartphone__fx-handle { transform-box: view-box; transform-origin: 12px 18px; }
+.la-smartphone:hover .la-smartphone__home, .la-smartphone.la-on .la-smartphone__home { animation: la-smartphone-home 1s both; }
+.la-smartphone:hover .la-smartphone__fx-handle, .la-smartphone.la-on .la-smartphone__fx-handle { animation: la-smartphone-fx-handle 1s both; }
+.la-smartphone:hover .la-smartphone__fx-tiles, .la-smartphone.la-on .la-smartphone__fx-tiles { animation: la-smartphone-fx-tiles 1s both; }
+.la-smartphone:hover .la-smartphone__cover, .la-smartphone.la-on .la-smartphone__cover { animation: la-smartphone-cover 1s both; }
+@keyframes la-smartphone-home {
+  0% { transform: none; animation-timing-function: linear; }
+  7% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36% { transform: translateY(-12.5px); animation-timing-function: linear; }
+  64% { transform: translateY(-12.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93% { transform: none; animation-timing-function: steps(1, end); }
+  93.1%, 100% { transform: none; }
 }
-@keyframes la-smartphone-feed {
-  0% { transform: translateY(13.5px); animation-timing-function: steps(1, end); }
-  2.5% { transform: translateY(13.5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  15.83% { transform: translateY(0px); animation-timing-function: steps(1, end); }
-  27.5% { transform: translateY(0px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  42.5% { transform: translateY(-9.9px); animation-timing-function: steps(1, end); }
-  53.33% { transform: translateY(-9.9px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  67.5% { transform: translateY(-19.8px); animation-timing-function: steps(1, end); }
-  85% { transform: translateY(-19.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  94.17% { transform: translateY(-31.3px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+@keyframes la-smartphone-fx-handle {
+  0% { opacity: 1; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14% { opacity: 1; transform: none; animation-timing-function: linear; }
+  82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { opacity: 1; transform: scaleX(0); animation-timing-function: steps(1, end); }
+  96.1%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-smartphone-fx-heart {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  67.5% { transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75% { transform: scale(1.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.83% { transform: none; animation-timing-function: steps(1, end); }
-  94.25%, 100% { transform: scale(0); }
+@keyframes la-smartphone-fx-tiles {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  93%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-smartphone .la-smartphone__fx-feed, .la-smartphone .la-smartphone__feed, .la-smartphone .la-smartphone__fx-heart { animation: none !important; } }
+@keyframes la-smartphone-cover {
+  0% { transform: translateY(12.5px); animation-timing-function: linear; }
+  7% { transform: translateY(12.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36% { transform: none; animation-timing-function: linear; }
+  64% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93% { transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  93.1%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-smartphone .la-smartphone__home, .la-smartphone .la-smartphone__fx-handle, .la-smartphone .la-smartphone__fx-tiles, .la-smartphone .la-smartphone__cover { animation: none !important; } }
 `
 
 export function SmartphoneIcon({ size = 24, animate, className, ...props }: SmartphoneIconProps) {
-  const id = `la-smartphone-${useId().replace(/\W/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -59,29 +63,18 @@ export function SmartphoneIcon({ size = 24, animate, className, ...props }: Smar
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`${id}-screen`}>
-          <path d="M6 3h12v13H6z" />
+        <clipPath id={`la-smartphone-shown-${uid}`}>
+          <path className="la-smartphone__cover" d="M7 7.3h10v13H7z" />
         </clipPath>
-        <mask id={`${id}-posts`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="60">
-          <path fill="#fff" stroke="none" d="M-12-12h48v60h-48z" />
-          <g fill="#000" stroke="none">
-            <path d="m6.8 13 3-4.2 2 2.6 1.4-1.6 2.6 3.2zM14.4 6.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z" />
-            <path stroke="#000" strokeWidth={1.7} fill="none" d="M9.9 17.5v.6M14.1 17.5v.6M8.8 20.7q3.2 2.8 6.4 0" />
-          </g>
-        </mask>
-        <mask id={`${id}-like`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <path className="la-smartphone__fx-heart" fill="#000" stroke="none" d="M12 12.8C10.7 11.9 8 10.1 8 7.9A2.1 2.1 0 0 1 12 7.4A2.1 2.1 0 0 1 16 7.9C16 10.1 13.3 11.9 12 12.8z" />
-        </mask>
       </defs>
-      <g className="la-smartphone__fx-feed" clipPath={`url(#${id}-screen)`} fill="currentColor" stroke="none">
-        <g className="la-smartphone__feed">
-          <path className="la-smartphone__fx-feed-art" mask={`url(#${id}-posts)`} d="M6 5.5h12v8.6H6zM6 15.4h12v8.6H6z" />
-          <g transform="translate(0 19.8)"><path className="la-smartphone__fx-feed-art" mask={`url(#${id}-like)`} d="M6 5.5h12v8.6H6z" /></g>
-        </g>
+      <g clipPath={`url(#la-smartphone-shown-${uid})`}>
+        <path className="la-smartphone__fx-tiles" fill="currentColor" stroke="none" d="M8.8 8.5h1.8a.8 .8 0 0 1 .8 .8v1.8a.8 .8 0 0 1-.8 .8h-1.8a.8 .8 0 0 1-.8-.8v-1.8a.8 .8 0 0 1 .8-.8zM8.8 13.1h1.8a.8 .8 0 0 1 .8 .8v1.8a.8 .8 0 0 1-.8 .8h-1.8a.8 .8 0 0 1-.8-.8v-1.8a.8 .8 0 0 1 .8-.8zM13.4 8.5h1.8a.8 .8 0 0 1 .8 .8v1.8a.8 .8 0 0 1-.8 .8h-1.8a.8 .8 0 0 1-.8-.8v-1.8a.8 .8 0 0 1 .8-.8zM13.4 13.1h1.8a.8 .8 0 0 1 .8 .8v1.8a.8 .8 0 0 1-.8 .8h-1.8a.8 .8 0 0 1-.8-.8v-1.8a.8 .8 0 0 1 .8-.8z" />
+      </g>
+      <g className="la-smartphone__home">
+        <path d="M12 18h.01" />
+        <path className="la-smartphone__fx-handle" d="M10.2 18h3.6" />
       </g>
       <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
-      <path d="M12 18h.01" />
     </svg>
   )
 }

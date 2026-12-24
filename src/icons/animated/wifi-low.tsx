@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface WifiLowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,83 +6,45 @@ export interface WifiLowIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// So close: the wave is drawn back into the dot, a solid fan of signal shoots out to full range as in wifi and white
-// rings leave three waves standing, and then the two far ones (__fx) are lost, one after the other.
+// Weak signal: the wave is drawn into the dot, which swells and pushes it out again thick, but the two waves
+// beyond it only show as dots where they are missing, and go out again, the far one first.
 const css = `
-.la-wifi-low .la-wifi-low__dot { transform-box: view-box; }
-.la-wifi-low .la-wifi-low__fx-big, .la-wifi-low .la-wifi-low__fx-mid, .la-wifi-low .la-wifi-low__small { transform-box: view-box; transform-origin: 12px 20px; }
-.la-wifi-low .la-wifi-low__fx-big { opacity: 0; }
-.la-wifi-low .la-wifi-low__fx-mid { opacity: 0; }
-.la-wifi-low .la-wifi-low__dot { transform-box: view-box; transform-origin: 12px 20px; }
-.la-wifi-low .la-wifi-low__fx-fan { transform-box: view-box; transform-origin: 12px 20px; }
-.la-wifi-low .la-wifi-low__fx-fan { opacity: 0; }
-.la-wifi-low .la-wifi-low__fx-ring-3, .la-wifi-low .la-wifi-low__fx-ring-2, .la-wifi-low .la-wifi-low__fx-ring-1 { transform-box: view-box; transform-origin: 12px 20px; }
-.la-wifi-low .la-wifi-low__fx-ring-3, .la-wifi-low .la-wifi-low__fx-ring-2, .la-wifi-low .la-wifi-low__fx-ring-1 { transform: scale(0); }
-.la-wifi-low:hover .la-wifi-low__fx-big, .la-wifi-low.la-on .la-wifi-low__fx-big { animation: la-wifi-low-big 1.25s both; }
-.la-wifi-low:hover .la-wifi-low__fx-mid, .la-wifi-low.la-on .la-wifi-low__fx-mid { animation: la-wifi-low-mid 1.25s both; }
-.la-wifi-low:hover .la-wifi-low__small, .la-wifi-low.la-on .la-wifi-low__small { animation: la-wifi-low-small 1.25s both; }
-.la-wifi-low:hover .la-wifi-low__dot, .la-wifi-low.la-on .la-wifi-low__dot { animation: la-wifi-low-thump 1.25s both; }
-.la-wifi-low:hover .la-wifi-low__fx-fan, .la-wifi-low.la-on .la-wifi-low__fx-fan { animation: la-wifi-low-fan 1.25s both; }
-.la-wifi-low:hover .la-wifi-low__fx-ring-3, .la-wifi-low.la-on .la-wifi-low__fx-ring-3 { animation: la-wifi-low-ring-3 1.25s both; }
-.la-wifi-low:hover .la-wifi-low__fx-ring-2, .la-wifi-low.la-on .la-wifi-low__fx-ring-2 { animation: la-wifi-low-ring-2 1.25s both; }
-.la-wifi-low:hover .la-wifi-low__fx-ring-1, .la-wifi-low.la-on .la-wifi-low__fx-ring-1 { animation: la-wifi-low-ring-1 1.25s both; }
-@keyframes la-wifi-low-big {
-  0% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  69.6% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 0.98 2; stroke-dashoffset: -0.01; animation-timing-function: linear; }
-  76.8% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 0.98 2; stroke-dashoffset: -0.01; animation-timing-function: linear; }
-  82.8% { opacity: 1; transform: scale(1.1); stroke-width: 1.818; stroke-dasharray: 0.52 2; stroke-dashoffset: -0.24; animation-timing-function: linear; }
-  88.8%, 100% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+.la-wifi-low .la-wifi-low__fx-mid, .la-wifi-low .la-wifi-low__fx-far { opacity: 0; }
+.la-wifi-low .la-wifi-low__wave { transform-box: view-box; transform-origin: 12px 20px; }
+.la-wifi-low:hover .la-wifi-low__wave, .la-wifi-low.la-on .la-wifi-low__wave { animation: la-wifi-low-wave .95s both; }
+.la-wifi-low:hover .la-wifi-low__dot, .la-wifi-low.la-on .la-wifi-low__dot { animation: la-wifi-low-dot .95s both; }
+.la-wifi-low:hover .la-wifi-low__fx-mid, .la-wifi-low.la-on .la-wifi-low__fx-mid { animation: la-wifi-low-mid .95s both; }
+.la-wifi-low:hover .la-wifi-low__fx-far, .la-wifi-low.la-on .la-wifi-low__fx-far { animation: la-wifi-low-far .95s both; }
+@keyframes la-wifi-low-wave {
+  0% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  15.79% { opacity: 1; transform: scale(.3); stroke-width: 4px; animation-timing-function: steps(1, end); }
+  15.89% { opacity: 0; transform: scale(.3); stroke-width: 4px; animation-timing-function: steps(1, end); }
+  21.05% { opacity: 1; transform: scale(.5); stroke-width: 6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  35.79%, 72.63% { opacity: 1; transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.63%, 100% { opacity: 1; transform: none; stroke-width: 2px; }
+}
+@keyframes la-wifi-low-dot {
+  0% { stroke-width: 2px; animation-timing-function: linear; }
+  7.37% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.84%, 21.05% { stroke-width: 5.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35.79% { stroke-width: 2.6px; animation-timing-function: linear; }
+  72.63% { stroke-width: 2.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.63%, 100% { stroke-width: 2px; }
 }
 @keyframes la-wifi-low-mid {
-  0% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  69.6% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 0.98 2; stroke-dashoffset: -0.01; animation-timing-function: linear; }
-  83.6% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 0.98 2; stroke-dashoffset: -0.01; animation-timing-function: linear; }
-  89.6% { opacity: 1; transform: scale(1.15); stroke-width: 1.739; stroke-dasharray: 0.52 2; stroke-dashoffset: -0.24; animation-timing-function: linear; }
-  95.6%, 100% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+  0% { opacity: 0; stroke-dasharray: .01 .99; animation-timing-function: steps(1, end); }
+  36.84% { opacity: 1; stroke-dasharray: .01 .99; animation-timing-function: steps(1, end); }
+  77.89%, 100% { opacity: 0; stroke-dasharray: .01 .99; }
 }
-@keyframes la-wifi-low-small {
-  0% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  2.93% { opacity: 1; transform: scale(0.917); stroke-width: 2.181; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  5.87% { opacity: 1; transform: scale(0.711); stroke-width: 2.814; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  8.8% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  69.6% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  69.68%, 100% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+@keyframes la-wifi-low-far {
+  0% { opacity: 0; stroke-dasharray: .01 .99; animation-timing-function: steps(1, end); }
+  46.32% { opacity: 1; stroke-dasharray: .01 .99; animation-timing-function: steps(1, end); }
+  68.42%, 100% { opacity: 0; stroke-dasharray: .01 .99; }
 }
-@keyframes la-wifi-low-thump {
-  0% { transform: none; animation-timing-function: linear; }
-  3.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { transform: scale(2.1); animation-timing-function: linear; }
-  22.4% { transform: scale(2.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  37.6% { transform: scale(1.3); animation-timing-function: linear; }
-  48% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64%, 100% { transform: none; }
-}
-@keyframes la-wifi-low-fan {
-  0% { opacity: 0; transform: scale(0.08); animation-timing-function: steps(1, end); }
-  20.8% { opacity: 1; transform: scale(0.08); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.8% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  69.6%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-wifi-low-ring-3 {
-  0% { transform: scale(0); animation-timing-function: linear; }
-  43.2% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
-  58.4%, 100% { transform: none; }
-}
-@keyframes la-wifi-low-ring-2 {
-  0% { transform: scale(0); animation-timing-function: linear; }
-  48.8% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
-  62.4%, 100% { transform: none; }
-}
-@keyframes la-wifi-low-ring-1 {
-  0% { transform: scale(0); animation-timing-function: linear; }
-  54.4% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
-  66.4%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-wifi-low .la-wifi-low__fx-big, .la-wifi-low .la-wifi-low__fx-mid, .la-wifi-low .la-wifi-low__small, .la-wifi-low .la-wifi-low__dot, .la-wifi-low .la-wifi-low__fx-fan, .la-wifi-low .la-wifi-low__fx-ring-3, .la-wifi-low .la-wifi-low__fx-ring-2, .la-wifi-low .la-wifi-low__fx-ring-1 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-wifi-low .la-wifi-low__wave, .la-wifi-low .la-wifi-low__dot, .la-wifi-low .la-wifi-low__fx-mid, .la-wifi-low .la-wifi-low__fx-far { animation: none !important; } }
 `
 
 export function WifiLowIcon({ size = 24, animate, className, ...props }: WifiLowIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -98,23 +60,10 @@ export function WifiLowIcon({ size = 24, animate, className, ...props }: WifiLow
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-wifi-low-ripple-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
-          <g stroke="#000" strokeWidth={3}>
-            <circle className="la-wifi-low__fx-ring-3" cx="12" cy="20" r="12.5" />
-            <circle className="la-wifi-low__fx-ring-2" cx="12" cy="20" r="7.5" />
-            <circle className="la-wifi-low__fx-ring-1" cx="12" cy="20" r="2.5" />
-          </g>
-        </mask>
-      </defs>
-      <g mask={`url(#la-wifi-low-ripple-${uid})`}>
-        <path className="la-wifi-low__fx-fan" fill="currentColor" d="M12 20 2 8.82a15 15 0 0 1 20 0z" />
-      </g>
-      <path className="la-wifi-low__fx-big" pathLength={1} d="M2 8.82a15 15 0 0 1 20 0" />
-      <path className="la-wifi-low__fx-mid" pathLength={1} d="M5 12.859a10 10 0 0 1 14 0" />
-      <path className="la-wifi-low__small" pathLength={1} d="M8.5 16.429a5 5 0 0 1 7 0" />
       <path className="la-wifi-low__dot" d="M12 20h.01" />
+      <path className="la-wifi-low__wave" d="M8.5 16.429a5 5 0 0 1 7 0" />
+      <path className="la-wifi-low__fx-mid" pathLength={4.01} d="M5 12.859a10 10 0 0 1 14 0" />
+      <path className="la-wifi-low__fx-far" pathLength={6.01} d="M2 8.82a15 15 0 0 1 20 0" />
     </svg>
   )
 }

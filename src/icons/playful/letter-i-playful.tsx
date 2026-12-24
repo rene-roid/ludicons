@@ -15,19 +15,13 @@ const css = `
 .la-letter-i-playful .la-letter-i-playful__fx-arm-l { transform-box: view-box; transform-origin: 12px 10px; }
 .la-letter-i-playful .la-letter-i-playful__fx-arm-r { transform-box: view-box; transform-origin: 12px 10px; }
 .la-letter-i-playful .la-letter-i-playful__fx-leg-l, .la-letter-i-playful .la-letter-i-playful__fx-leg-r, .la-letter-i-playful .la-letter-i-playful__fx-arm-l, .la-letter-i-playful .la-letter-i-playful__fx-arm-r { opacity: 0; }
-.la-letter-i-playful:hover .la-letter-i-playful__letter, .la-letter-i-playful.la-on .la-letter-i-playful__letter { animation: la-letter-i-playful-trunk 1.25s both; }
 .la-letter-i-playful:hover .la-letter-i-playful__fx-head, .la-letter-i-playful.la-on .la-letter-i-playful__fx-head { animation: la-letter-i-playful-head 1.25s both; }
 .la-letter-i-playful:hover .la-letter-i-playful__fx-leg-l, .la-letter-i-playful.la-on .la-letter-i-playful__fx-leg-l { animation: la-letter-i-playful-leg-l-show 1.25s both, la-letter-i-playful-leg-l 1.25s both; }
 .la-letter-i-playful:hover .la-letter-i-playful__fx-leg-r, .la-letter-i-playful.la-on .la-letter-i-playful__fx-leg-r { animation: la-letter-i-playful-leg-l-show 1.25s both, la-letter-i-playful-leg-r 1.25s both; }
 .la-letter-i-playful:hover .la-letter-i-playful__fx-arm-l, .la-letter-i-playful.la-on .la-letter-i-playful__fx-arm-l { animation: la-letter-i-playful-leg-l-show 1.25s both, la-letter-i-playful-arm-l 1.25s both; }
 .la-letter-i-playful:hover .la-letter-i-playful__fx-arm-r, .la-letter-i-playful.la-on .la-letter-i-playful__fx-arm-r { animation: la-letter-i-playful-leg-l-show 1.25s both, la-letter-i-playful-arm-r 1.25s both; }
 .la-letter-i-playful:hover .la-letter-i-playful__me, .la-letter-i-playful.la-on .la-letter-i-playful__me { animation: la-letter-i-playful-hop 1.25s both; }
-@keyframes la-letter-i-playful-trunk {
-  0% { d: path("M12 20V4"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  13.6% { d: path("M12 15V9.4"); animation-timing-function: linear; }
-  80% { d: path("M12 15V9.4"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.2%, 100% { d: path("M12 20V4"); }
-}
+.la-letter-i-playful:hover .la-letter-i-playful__letter, .la-letter-i-playful.la-on .la-letter-i-playful__letter { animation: la-letter-i-playful-trunk 1.25s both; }
 @keyframes la-letter-i-playful-head {
   0% { opacity: 0; transform: scale(0.2); animation-timing-function: steps(1, end); }
   7.2% { opacity: 1; transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -93,7 +87,12 @@ const css = `
   55.2% { transform: translate(0px, -1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   62.4%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-i-playful .la-letter-i-playful__letter, .la-letter-i-playful .la-letter-i-playful__fx-head, .la-letter-i-playful .la-letter-i-playful__fx-leg-l, .la-letter-i-playful .la-letter-i-playful__fx-leg-r, .la-letter-i-playful .la-letter-i-playful__fx-arm-l, .la-letter-i-playful .la-letter-i-playful__fx-arm-r, .la-letter-i-playful .la-letter-i-playful__me { animation: none !important; } }
+@keyframes la-letter-i-playful-trunk {
+  0% { stroke-dasharray: 16.1 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13.6%, 80% { stroke-dasharray: 5.6 40; stroke-dashoffset: -5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.2%, 100% { stroke-dasharray: 16.1 40; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-i-playful .la-letter-i-playful__fx-head, .la-letter-i-playful .la-letter-i-playful__fx-leg-l, .la-letter-i-playful .la-letter-i-playful__fx-leg-r, .la-letter-i-playful .la-letter-i-playful__fx-arm-l, .la-letter-i-playful .la-letter-i-playful__fx-arm-r, .la-letter-i-playful .la-letter-i-playful__me, .la-letter-i-playful .la-letter-i-playful__letter { animation: none !important; } }
 `
 
 export function LetterIPlayfulIcon({ size = 24, animate, className, ...props }: LetterIPlayfulIconProps) {

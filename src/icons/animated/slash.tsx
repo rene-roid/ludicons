@@ -6,43 +6,18 @@ export interface SlashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Fruit slicer: the slash is drawn back up into its corner like a sword, a ball is tossed up into the middle, and the
-// slash comes down through it corner to corner. The two halves part along the cut and fly off.
+// One stroke: the slash is drawn back up into its top corner, then struck down corner to corner in one bold stroke, which
+// holds for a beat and thins back to the line.
 const css = `
-.la-slash .la-slash__fx-ball { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-slash .la-slash__fx-half-a { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-slash .la-slash__fx-half-b { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-slash:hover .la-slash__blade, .la-slash.la-on .la-slash__blade { animation: la-slash-strike 1.1s both; }
-.la-slash:hover .la-slash__fx-ball, .la-slash.la-on .la-slash__fx-ball { animation: la-slash-toss 1.1s both; }
-.la-slash:hover .la-slash__fx-half-a, .la-slash.la-on .la-slash__fx-half-a { animation: la-slash-half-a 1.1s both; }
-.la-slash:hover .la-slash__fx-half-b, .la-slash.la-on .la-slash__fx-half-b { animation: la-slash-half-b 1.1s both; }
+.la-slash:hover .la-slash__slash, .la-slash.la-on .la-slash__slash { animation: la-slash-strike 0.8s both; }
 @keyframes la-slash-strike {
-  0% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  22% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .8; animation-timing-function: ease-out; }
-  46% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .88; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  55%, 100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  0% { stroke-width: 2px; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27% { stroke-width: 2px; stroke-dasharray: .3 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  34% { stroke-width: 4px; stroke-dasharray: .3 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  53%, 71% { stroke-width: 4px; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  100% { stroke-width: 2px; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-slash-toss {
-  0%, 12% { opacity: 0; transform: translate(0, 9px) scale(.2); animation-timing-function: steps(1, start); }
-  13% { opacity: 1; transform: translate(0, 9px) scale(.2); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  42%, 51% { opacity: 1; transform: none; animation-timing-function: steps(1, start); }
-  51.5%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-slash-half-a {
-  0%, 51% { opacity: 0; transform: none; animation-timing-function: steps(1, start); }
-  51.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 70% { opacity: 1; transform: translate(-3px, -3px); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  90% { opacity: 1; transform: translate(-7.5px, -7.5px) scale(.1); animation-timing-function: steps(1, start); }
-  91%, 100% { opacity: 0; transform: translate(-7.5px, -7.5px) scale(.1); }
-}
-@keyframes la-slash-half-b {
-  0%, 51% { opacity: 0; transform: none; animation-timing-function: steps(1, start); }
-  51.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60%, 70% { opacity: 1; transform: translate(3px, 3px); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  90% { opacity: 1; transform: translate(7.5px, 7.5px) scale(.1); animation-timing-function: steps(1, start); }
-  91%, 100% { opacity: 0; transform: translate(7.5px, 7.5px) scale(.1); }
-}
-@media (prefers-reduced-motion: reduce) { .la-slash .la-slash__blade, .la-slash .la-slash__fx-ball, .la-slash .la-slash__fx-half-a, .la-slash .la-slash__fx-half-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-slash .la-slash__slash { animation: none !important; } }
 `
 
 export function SlashIcon({ size = 24, animate, className, ...props }: SlashIconProps) {
@@ -61,10 +36,7 @@ export function SlashIcon({ size = 24, animate, className, ...props }: SlashIcon
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-slash__fx-ball" fill="currentColor" stroke="none" cx="12" cy="12" r="5" />
-      <path className="la-slash__fx-half-a" fill="currentColor" stroke="none" d="M15.54 8.46A5 5 0 0 0 8.46 15.54Z" />
-      <path className="la-slash__fx-half-b" fill="currentColor" stroke="none" d="M15.54 8.46A5 5 0 0 1 8.46 15.54Z" />
-      <path className="la-slash__blade" pathLength={1} d="M22 2 2 22" />
+      <path className="la-slash__slash" pathLength={1} d="M22 2 2 22" />
     </svg>
   )
 }

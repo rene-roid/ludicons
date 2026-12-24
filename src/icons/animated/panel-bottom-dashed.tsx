@@ -6,73 +6,33 @@ export interface PanelBottomDashedIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Cut along the dotted line: a pair of scissors comes in and snips its way along the dashes, three bites, right through to the other edge,
-// and the panel comes off, a loose strip in solid black, and falls away to the side; then it is slipped back in and the line is dashed again.
-// Two stand-in pieces take over from the frame once it is cut. Scissors and strip leave the frame on purpose.
+// A hidden panel: the dashes of the divider run along the line while the panel slides shut against its wall,
+// and they run on as it slides back out to its place.
 const css = `
-.la-panel-bottom-dashed { overflow: visible; }
-.la-panel-bottom-dashed .la-panel-bottom-dashed__fx-rest, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-strip-ink { opacity: 0; }
-.la-panel-bottom-dashed .la-panel-bottom-dashed__fx-strip { opacity: 0; transform-box: view-box; transform-origin: 6px 18px; }
-.la-panel-bottom-dashed .la-panel-bottom-dashed__fx-scissors { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
-.la-panel-bottom-dashed .la-panel-bottom-dashed__fx-scissors-a, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-scissors-b { transform-box: view-box; transform-origin: 0px 0px; opacity: 0; }
-.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__whole, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__whole { animation: la-panel-bottom-dashed-whole 1.3s both; }
-.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__fx-rest, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__fx-rest { animation: la-panel-bottom-dashed-rest 1.3s both; }
-.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__fx-strip, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__fx-strip { animation: la-panel-bottom-dashed-strip 1.3s both; }
-.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__fx-strip-ink, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__fx-strip-ink { animation: la-panel-bottom-dashed-strip-ink 1.3s both; }
-.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__fx-scissors, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__fx-scissors { animation: la-panel-bottom-dashed-scissors 1.3s both; }
-.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__fx-scissors-a, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__fx-scissors-a { animation: la-panel-bottom-dashed-scissors-a 1.3s both; }
-.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__fx-scissors-b, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__fx-scissors-b { animation: la-panel-bottom-dashed-scissors-b 1.3s both; }
-@keyframes la-panel-bottom-dashed-whole {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.08% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.31%, 100% { opacity: 1; }
+.la-panel-bottom-dashed .la-panel-bottom-dashed__fx-run { opacity: 0; }
+.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__slide, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__slide { animation: la-panel-bottom-dashed-slide 0.86s both; }
+.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__dashes, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__dashes { animation: la-panel-bottom-dashed-dashes 0.86s both; }
+.la-panel-bottom-dashed:hover .la-panel-bottom-dashed__fx-run, .la-panel-bottom-dashed.la-on .la-panel-bottom-dashed__fx-run { animation: la-panel-bottom-dashed-run 0.86s both; }
+@keyframes la-panel-bottom-dashed-slide {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.4%, 40.7% { transform: translate(0px, 6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76.74%, 100% { transform: none; }
 }
-@keyframes la-panel-bottom-dashed-rest {
+@keyframes la-panel-bottom-dashed-dashes {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.08% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.31%, 100% { opacity: 0; }
+  97.67%, 100% { opacity: 1; }
 }
-@keyframes la-panel-bottom-dashed-strip {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  43.08% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.46%, 73.85% { opacity: 1; transform: translate(-.6px, 3.4px) rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  91.54% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  92.31%, 100% { opacity: 0; transform: none; }
+@keyframes la-panel-bottom-dashed-run {
+  0% { opacity: 1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, .2, .4, 1); }
+  97.67% { opacity: 1; stroke-dashoffset: -25; animation-timing-function: steps(1, end); }
+  97.79%, 100% { opacity: 0; stroke-dashoffset: -25; }
 }
-@keyframes la-panel-bottom-dashed-strip-ink {
-  0% { opacity: 1; fill: currentColor; animation-timing-function: steps(1, end); }
-  84.62%, 100% { opacity: 1; fill: transparent; }
-}
-@keyframes la-panel-bottom-dashed-scissors {
-  0% { opacity: 0; transform: translate(-4.76px, 15px) rotate(-90deg); animation-timing-function: steps(1, end); }
-  3.08% { opacity: 1; transform: translate(-4.76px, 15px) rotate(-90deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  10% { opacity: 1; transform: translate(-2.6px, 15px) rotate(-90deg); animation-timing-function: linear; }
-  43.08% { opacity: 1; transform: translate(15.4px, 15px) rotate(-90deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { opacity: 1; transform: translate(17.56px, 15px) rotate(-90deg); animation-timing-function: steps(1, end); }
-  50.08%, 100% { opacity: 0; transform: translate(17.56px, 15px) rotate(-90deg); }
-}
-@keyframes la-panel-bottom-dashed-scissors-a {
-  0%, 10% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.06% { opacity: 1; transform: rotate(3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.03% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27.09% { opacity: 1; transform: rotate(3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.05% { opacity: 1; transform: rotate(26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  38.12%, 100% { opacity: 1; transform: rotate(3deg); }
-}
-@keyframes la-panel-bottom-dashed-scissors-b {
-  0%, 10% { opacity: 1; transform: rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.06% { opacity: 1; transform: rotate(-3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.03% { opacity: 1; transform: rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27.09% { opacity: 1; transform: rotate(-3deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.05% { opacity: 1; transform: rotate(-26deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  38.12%, 100% { opacity: 1; transform: rotate(-3deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-panel-bottom-dashed .la-panel-bottom-dashed__whole, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-rest, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-strip, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-strip-ink, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-scissors, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-scissors-a, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-scissors-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-panel-bottom-dashed .la-panel-bottom-dashed__slide, .la-panel-bottom-dashed .la-panel-bottom-dashed__dashes, .la-panel-bottom-dashed .la-panel-bottom-dashed__fx-run { animation: none !important; } }
 `
 
 export function PanelBottomDashedIcon({ size = 24, animate, className, ...props }: PanelBottomDashedIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const haloId = `la-panel-bottom-dashed-halo-${uid}`
+  const wallId = `la-panel-bottom-dashed-wall-${uid}`
 
   return (
     <svg
@@ -90,41 +50,20 @@ export function PanelBottomDashedIcon({ size = 24, animate, className, ...props 
     >
       <style>{css}</style>
       <defs>
-        <mask id={haloId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <rect x="-6" y="-6" width="36" height="36" fill="white" stroke="none" />
-          <g className="la-panel-bottom-dashed__fx-scissors" stroke="black" strokeWidth={4}>
-            <g className="la-panel-bottom-dashed__fx-scissors-a">
-              <path className="la-panel-bottom-dashed__fx-scissors-part" d="M0 5.4V0L1.1-2.6" />
-              <circle className="la-panel-bottom-dashed__fx-scissors-part" cx="2" cy="-4.2" r="1.7" />
-            </g>
-            <g className="la-panel-bottom-dashed__fx-scissors-b">
-              <path className="la-panel-bottom-dashed__fx-scissors-part" d="M0 5.4V0L-1.1-2.6" />
-              <circle className="la-panel-bottom-dashed__fx-scissors-part" cx="-2" cy="-4.2" r="1.7" />
-            </g>
-          </g>
-        </mask>
+        <clipPath id={wallId}>
+          <rect width="20" height="20" x="2" y="2" rx="3" />
+        </clipPath>
       </defs>
-      <g mask={`url(#${haloId})`}>
-        <g className="la-panel-bottom-dashed__whole">
-          <rect width="18" height="18" x="3" y="3" rx="2" />
-          <path d="M14 15h1" />
-          <path d="M19 15h2" />
-          <path d="M3 15h2" />
-          <path d="M9 15h1" />
-        </g>
-        <path className="la-panel-bottom-dashed__fx-rest" d="M3 15V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z" />
-        <g className="la-panel-bottom-dashed__fx-strip">
-          <path className="la-panel-bottom-dashed__fx-strip-ink" d="M3 15h18v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        </g>
-      </g>
-      <g className="la-panel-bottom-dashed__fx-scissors" strokeWidth={1.7}>
-        <g className="la-panel-bottom-dashed__fx-scissors-a">
-          <path className="la-panel-bottom-dashed__fx-scissors-part" d="M0 5.4V0L1.1-2.6" />
-          <circle className="la-panel-bottom-dashed__fx-scissors-part" cx="2" cy="-4.2" r="1.7" />
-        </g>
-        <g className="la-panel-bottom-dashed__fx-scissors-b">
-          <path className="la-panel-bottom-dashed__fx-scissors-part" d="M0 5.4V0L-1.1-2.6" />
-          <circle className="la-panel-bottom-dashed__fx-scissors-part" cx="-2" cy="-4.2" r="1.7" />
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <g clipPath={`url(#${wallId})`}>
+        <g className="la-panel-bottom-dashed__slide">
+          <g className="la-panel-bottom-dashed__dashes">
+            <path d="M14 15h1" />
+            <path d="M19 15h2" />
+            <path d="M3 15h2" />
+            <path d="M9 15h1" />
+          </g>
+          <path className="la-panel-bottom-dashed__fx-run" strokeDasharray="1 4" d="M4 15h17" />
         </g>
       </g>
     </svg>

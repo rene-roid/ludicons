@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface UsersIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,51 +6,51 @@ export interface UsersIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Boo: the second person slips behind the first, who looks right and left to see where they went; then they burst
-// out from hiding and the first one shoots up out of their shoulders, wide-eyed with fright, before settling down
-// again.
+// The team is active: the front person ducks down until just the top of the head shows and comes back up filling
+// solid, head first and the shoulders just behind; the second does the same a beat later, behind them. They stay lit
+// together, then the ink drains back to the outlines.
 const css = `
-.la-users .la-users__fx-fright, .la-users .la-users__fx-eyes { opacity: 0; }
-.la-users .la-users__fx-eyes { transform-box: fill-box; transform-origin: center; }
-.la-users:hover .la-users__friend, .la-users.la-on .la-users__friend { animation: la-users-hide 1.2s both; }
-.la-users:hover .la-users__head, .la-users.la-on .la-users__head { animation: la-users-jump 1.2s both; }
-.la-users:hover .la-users__fx-eyes, .la-users.la-on .la-users__fx-eyes { animation: la-users-look 1.2s both; }
-.la-users:hover .la-users__body, .la-users.la-on .la-users__body { animation: la-users-start 1.2s both; }
-.la-users:hover .la-users__fx-fright, .la-users.la-on .la-users__fx-fright { animation: la-users-fright 1.2s both; }
-@keyframes la-users-hide {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  14%, 40% { transform: translateX(-6.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  74%, 100% { transform: none; }
+.la-users .la-users__fx-solid { opacity: 0; }
+.la-users .la-users__fx-solid-level { transform: translateY(22px); }
+.la-users:hover .la-users__head, .la-users.la-on .la-users__head { animation: la-users-head .95s both; }
+.la-users:hover .la-users__shoulders, .la-users.la-on .la-users__shoulders { animation: la-users-shoulders .95s both; }
+.la-users:hover .la-users__second, .la-users.la-on .la-users__second { animation: la-users-second .95s both; }
+.la-users:hover .la-users__fx-solid, .la-users.la-on .la-users__fx-solid { animation: la-users-fx-solid .95s steps(1, end) both; }
+.la-users:hover .la-users__fx-solid-level, .la-users.la-on .la-users__fx-solid-level { animation: la-users-fx-solid-level .95s both; }
+@keyframes la-users-head {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  17.89%, 21.05% { transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  49.47%, 100% { transform: none; }
 }
-@keyframes la-users-jump {
-  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 68% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84%, 100% { transform: none; }
+@keyframes la-users-shoulders {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  17.89%, 26.32% { transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  58.95%, 100% { transform: none; }
 }
-@keyframes la-users-look {
-  0%, 14% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  14.1%, 22% { opacity: 1; transform: translateX(0.8px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  30%, 38% { opacity: 1; transform: translateX(-0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 66% { opacity: 1; transform: scale(1.25); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  74%, 84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  84.1%, 100% { opacity: 0; transform: none; }
+@keyframes la-users-second {
+  0%, 8.42% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  27.37%, 31.58% { transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  64.21%, 100% { transform: none; }
 }
-@keyframes la-users-start {
-  0%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84%, 100% { transform: none; }
+@keyframes la-users-fx-solid {
+  0% { opacity: 0; }
+  15.79% { opacity: 1; }
+  91.58% { opacity: 0; }
 }
-@keyframes la-users-fright {
-  0%, 44% { opacity: 0; animation-timing-function: steps(1, end); }
-  44.1%, 68% { opacity: 1; animation-timing-function: steps(1, end); }
-  68.1%, 100% { opacity: 0; }
+@keyframes la-users-fx-solid-level {
+  0%, 15.79% { transform: translateY(22px); animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  58.95%, 72.63% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  91.58%, 100% { transform: translateY(22px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-users .la-users__friend, .la-users .la-users__head, .la-users .la-users__fx-eyes, .la-users .la-users__body, .la-users .la-users__fx-fright { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-users .la-users__head, .la-users .la-users__shoulders, .la-users .la-users__second, .la-users .la-users__fx-solid, .la-users .la-users__fx-solid-level { animation: none !important; } }
 `
 
 export function UsersIcon({ size = 24, animate, className, ...props }: UsersIconProps) {
-  const id = `la-users-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const floorId = `la-users-floor-${uid}`
+  const levelId = `la-users-level-${uid}`
+  const behindId = `la-users-behind-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,22 +67,41 @@ export function UsersIcon({ size = 24, animate, className, ...props }: UsersIcon
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <clipPath id={floorId}>
+          <rect x="0" y="0" width="24" height="22" />
+        </clipPath>
+        <clipPath id={levelId}>
+          <rect className="la-users__fx-solid-level" x="0" y="0" width="24" height="24" />
+        </clipPath>
+        <mask id={behindId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
-          <circle cx="9" cy="7" r="5.8" fill="#000" stroke="none" />
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v5h14z" fill="#000" stroke="#000" strokeWidth={3.6} />
+          <g fill="#000" stroke="#000" strokeWidth={3.6}>
+            <path className="la-users__shoulders" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2z" />
+            <circle className="la-users__head" cx="9" cy="7" r="4" />
+          </g>
         </mask>
       </defs>
-      <path className="la-users__body" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <g className="la-users__head">
-        <circle cx="9" cy="7" r="4" />
-        <path className="la-users__fx-eyes" strokeWidth={1.6} d="M7.8 6.8v.01M10.2 6.8v.01" />
-      </g>
-      <path className="la-users__fx-fright" d="M2.2 8.4H1.2M3 4.4l-1.2-.7" />
-      <g mask={`url(#${id}-behind)`}>
-        <g className="la-users__friend">
-          <path d="M16 3.128a4 4 0 0 1 0 7.744" />
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <g clipPath={`url(#${floorId})`}>
+        <path className="la-users__shoulders" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle className="la-users__head" cx="9" cy="7" r="4" />
+        <g mask={`url(#${behindId})`}>
+          <g className="la-users__second">
+            <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          </g>
+        </g>
+        <g className="la-users__fx-solid" clipPath={`url(#${levelId})`} fill="currentColor">
+          <g className="la-users__shoulders">
+            <path className="la-users__fx-solid-body" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2z" />
+          </g>
+          <g className="la-users__head">
+            <circle className="la-users__fx-solid-head" cx="9" cy="7" r="4" />
+          </g>
+          <g mask={`url(#${behindId})`}>
+            <g className="la-users__second">
+              <path className="la-users__fx-solid-second" d="M16 3.128a4 4 0 0 1 0 7.744A8 8 0 0 0 16 3.128zM22 21v-2a4 4 0 0 0-3-3.87Q20 17 20 21z" />
+            </g>
+          </g>
         </g>
       </g>
     </svg>

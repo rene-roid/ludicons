@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BookIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,47 +6,35 @@ export interface BookIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). A
-// bookworm lives in it: it pops up from the pages, looks one way, turns to look the other, and ducks back down.
+// The title is set on the cover: three lines of text shoot out of the spine one after the other, stop in place across the
+// cover, hold long enough to be seen, and are drawn back into the spine.
 const css = `
-.la-book .la-book__fx-worm { opacity: 0; }
-.la-book:hover .la-book__dip, .la-book.la-on .la-book__dip { animation: la-book-dip 1.2s both; }
-.la-book:hover .la-book__fx-worm, .la-book.la-on .la-book__fx-worm { animation: la-book-worm 1.2s both; }
-.la-book:hover .la-book__fx-worm-r, .la-book.la-on .la-book__fx-worm-r { animation: la-book-worm-r 1.2s both; }
-.la-book:hover .la-book__fx-worm-l, .la-book.la-on .la-book__fx-worm-l { animation: la-book-worm-l 1.2s both; }
-@keyframes la-book-dip {
-  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  8.75% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.83%, 84.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  87.92% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { transform: none; }
+.la-book__fx-line-1, .la-book__fx-line-2, .la-book__fx-line-3 { opacity: 0; }
+.la-book:hover .la-book__fx-line-1, .la-book.la-on .la-book__fx-line-1 { animation: la-book-line-1 .95s both; }
+.la-book:hover .la-book__fx-line-2, .la-book.la-on .la-book__fx-line-2 { animation: la-book-line-2 .95s both; }
+.la-book:hover .la-book__fx-line-3, .la-book.la-on .la-book__fx-line-3 { animation: la-book-line-3 .95s both; }
+@keyframes la-book-line-1 {
+  0% { opacity: 1; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, .5, .2, 1); }
+  29.47%, 54.74% { opacity: 1; stroke-dasharray: 8 40; stroke-dashoffset: -4; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  73.68% { opacity: 1; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  73.79%, 100% { opacity: 0; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; }
 }
-@keyframes la-book-worm {
-  0% { opacity: 0; transform: translateY(13px); animation-timing-function: steps(1, end); }
-  5% { opacity: 1; transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20.83%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90% { opacity: 1; transform: translateY(13px); animation-timing-function: steps(1, end); }
-  90.42%, 100% { opacity: 0; transform: translateY(13px); }
+@keyframes la-book-line-2 {
+  0%, 9.47% { opacity: 1; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, .5, .2, 1); }
+  38.95%, 64.21% { opacity: 1; stroke-dasharray: 5 40; stroke-dashoffset: -4; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  83.16% { opacity: 1; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  83.26%, 100% { opacity: 0; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; }
 }
-@keyframes la-book-worm-r {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.33% { opacity: 0; animation-timing-function: steps(1, end); }
-  91.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-book-line-3 {
+  0%, 18.95% { opacity: 1; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, .5, .2, 1); }
+  48.42%, 73.68% { opacity: 1; stroke-dasharray: 8 40; stroke-dashoffset: -4; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  92.63% { opacity: 1; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  92.74%, 100% { opacity: 0; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; }
 }
-@keyframes la-book-worm-l {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  91.67%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-book .la-book__dip, .la-book .la-book__fx-worm, .la-book .la-book__fx-worm-r, .la-book .la-book__fx-worm-l { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book .la-book__fx-line-1, .la-book .la-book__fx-line-2, .la-book .la-book__fx-line-3 { animation: none !important; } }
 `
 
 export function BookIcon({ size = 24, animate, className, ...props }: BookIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const pageId = `la-book-page-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -62,20 +50,10 @@ export function BookIcon({ size = 24, animate, className, ...props }: BookIconPr
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={pageId}>
-          <path d="M4.5 2.5h15V17h-15z" />
-        </clipPath>
-      </defs>
-      <g className="la-book__dip">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <g clipPath={`url(#${pageId})`}>
-          <g className="la-book__fx-worm">
-            <path className="la-book__fx-worm-r" fill="currentColor" stroke="none" fillRule="evenodd" d="M7.8 24V8.6A4.4 4.4 0 0 1 12.2 4.2h1.7a3 3 0 0 1 0 6h-.6a1 1 0 0 0-1 1V24zM12.7 6.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0" />
-            <path className="la-book__fx-worm-l" fill="currentColor" stroke="none" fillRule="evenodd" d="M16.2 24V8.6A4.4 4.4 0 0 0 11.8 4.2h-1.7a3 3 0 0 0 0 6h.6a1 1 0 0 1 1 1V24zM11.3 6.9a1.15 1.15 0 1 1-2.3 0a1.15 1.15 0 1 1 2.3 0" />
-          </g>
-        </g>
-      </g>
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+      <path className="la-book__fx-line-1" d="M4 6h14" />
+      <path className="la-book__fx-line-2" d="M4 9.5h14" />
+      <path className="la-book__fx-line-3" d="M4 13h14" />
     </svg>
   )
 }

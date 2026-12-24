@@ -1,4 +1,3 @@
-import { useId } from 'react'
 import type { SVGProps } from 'react'
 
 export interface CircleQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
@@ -7,49 +6,36 @@ export interface CircleQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// A-ha!: the hook of the question mark is reeled into its own foot and shoots up straight as an exclamation mark, and the
-// whole circle lights up solid with the answer; then the light goes out and the doubt curls back up.
+// Asking: the hook of the question mark reels down into its dot, which swells with it, and springs back out in
+// one sweep, bigger, before it settles in the circle.
 const css = `
-.la-circle-question-mark .la-circle-question-mark__fx-stem, .la-circle-question-mark .la-circle-question-mark__fx-lit { opacity: 0; }
-.la-circle-question-mark:hover .la-circle-question-mark__hook, .la-circle-question-mark.la-on .la-circle-question-mark__hook { animation: la-circle-question-mark-reel 1.2s both; }
-.la-circle-question-mark:hover .la-circle-question-mark__fx-stem, .la-circle-question-mark.la-on .la-circle-question-mark__fx-stem { animation: la-circle-question-mark-stem-on 1.2s both, la-circle-question-mark-shoot 1.2s both; }
-.la-circle-question-mark:hover .la-circle-question-mark__mark, .la-circle-question-mark.la-on .la-circle-question-mark__mark { animation: la-circle-question-mark-blank 1.2s both; }
-.la-circle-question-mark:hover .la-circle-question-mark__fx-lit, .la-circle-question-mark.la-on .la-circle-question-mark__fx-lit { animation: la-circle-question-mark-lit 1.2s both; }
-@keyframes la-circle-question-mark-reel {
-  0%, 5% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23% { stroke-dasharray: 1.05 3; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
-  69% { stroke-dasharray: 1.05 3; stroke-dashoffset: -1.02; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  92%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
+.la-circle-question-mark .la-circle-question-mark__mark { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle-question-mark:hover .la-circle-question-mark__mark, .la-circle-question-mark.la-on .la-circle-question-mark__mark { animation: la-circle-question-mark-mark .85s both; }
+.la-circle-question-mark:hover .la-circle-question-mark__hook, .la-circle-question-mark.la-on .la-circle-question-mark__hook { animation: la-circle-question-mark-hook .85s both; }
+.la-circle-question-mark:hover .la-circle-question-mark__dot, .la-circle-question-mark.la-on .la-circle-question-mark__dot { animation: la-circle-question-mark-dot .85s both; }
+@keyframes la-circle-question-mark-mark {
+  0% { transform: none; animation-timing-function: linear; }
+  28.24% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.41%, 68.24% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.47%, 100% { transform: none; }
 }
-@keyframes la-circle-question-mark-stem-on {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  17% { opacity: 1; animation-timing-function: steps(1, end); }
-  70% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-circle-question-mark-hook {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  23.53% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  23.65% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  28.24% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  58.82%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-circle-question-mark-shoot {
-  0%, 17% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  29%, 62% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 1.05; }
+@keyframes la-circle-question-mark-dot {
+  0% { stroke-width: 2px; transform: none; animation-timing-function: linear; }
+  10.59% { stroke-width: 2px; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.71%, 27.06% { stroke-width: 5px; transform: translateY(-4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45.88%, 100% { stroke-width: 2px; transform: none; }
 }
-@keyframes la-circle-question-mark-blank {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  30% { opacity: 0; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-circle-question-mark-lit {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  30% { opacity: 1; animation-timing-function: steps(1, end); }
-  62% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-circle-question-mark .la-circle-question-mark__hook, .la-circle-question-mark .la-circle-question-mark__fx-stem, .la-circle-question-mark .la-circle-question-mark__mark, .la-circle-question-mark .la-circle-question-mark__fx-lit { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-question-mark .la-circle-question-mark__mark, .la-circle-question-mark .la-circle-question-mark__hook, .la-circle-question-mark .la-circle-question-mark__dot { animation: none !important; } }
 `
 
 export function CircleQuestionMarkIcon({ size = 24, animate, className, ...props }: CircleQuestionMarkIconProps) {
-  const id = `la-circle-question-mark-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -65,18 +51,10 @@ export function CircleQuestionMarkIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-answer`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path d="M12 13V6.5M12 17h.01" stroke="#000" strokeWidth={2.4} />
-        </mask>
-      </defs>
       <circle cx="12" cy="12" r="10" />
-      <path className="la-circle-question-mark__fx-lit" d="M1 12a11 11 0 1 0 22 0a11 11 0 1 0-22 0z" fill="currentColor" stroke="none" mask={`url(#${id}-answer)`} />
       <g className="la-circle-question-mark__mark">
         <path className="la-circle-question-mark__hook" pathLength={1} d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
-        <path className="la-circle-question-mark__fx-stem" pathLength={1} d="M12 13V6.5" />
-        <path d="M12 17h.01" />
+        <path className="la-circle-question-mark__dot" d="M12 17h.01" />
       </g>
     </svg>
   )

@@ -6,75 +6,96 @@ export interface GemIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Will you? The stone is set on a ring: it draws in small, a gold band runs round under it, and there it is, an
-// engagement ring, glittering on both sides; then it is a loose stone again.
+// Light runs through the stone: it catches the facets along the top one after another, turns round at the
+// corner and comes back through the lower ones, until the whole gem stands solid with its edges in white; then
+// it goes out the way it came.
 const css = `
-.la-gem .la-gem__gem { transform-box: view-box; transform-origin: 12px 3px; }
-.la-gem .la-gem__fx-ring { opacity: 0; }
-.la-gem .la-gem__fx-solid { opacity: 0; }
-.la-gem .la-gem__fx-star-1 { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-gem .la-gem__fx-star-2 { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-gem:hover .la-gem__gem, .la-gem.la-on .la-gem__gem { animation: la-gem-set 1.25s both; }
-.la-gem:hover .la-gem__lines, .la-gem.la-on .la-gem__lines { animation: la-gem-lines 1.25s steps(1, end) both; }
-.la-gem:hover .la-gem__fx-solid, .la-gem.la-on .la-gem__fx-solid { animation: la-gem-solid 1.25s steps(1, end) both; }
-.la-gem:hover .la-gem__fx-ring, .la-gem.la-on .la-gem__fx-ring { animation: la-gem-ring 1.25s both; }
-.la-gem:hover .la-gem__fx-star-1, .la-gem.la-on .la-gem__fx-star-1 { animation: la-gem-s1 1.25s both; }
-.la-gem:hover .la-gem__fx-star-2, .la-gem.la-on .la-gem__fx-star-2 { animation: la-gem-s2 1.25s both; }
-@keyframes la-gem-set {
-  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17.6% { transform: translateY(-1.6px) scale(.47); animation-timing-function: linear; }
-  26.4% { transform: translateY(-1.6px) scale(.47); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29.6% { transform: translateY(-.8px) scale(.47); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36% { transform: translateY(-1.6px) scale(.47); animation-timing-function: linear; }
-  76.8% { transform: translateY(-1.6px) scale(.47); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.2% { transform: translateY(0) scale(1); animation-timing-function: linear; }
-  100% { transform: translateY(0) scale(1); }
+.la-gem .la-gem__fx-cut-t, .la-gem .la-gem__fx-cut-u, .la-gem .la-gem__fx-cut-v, .la-gem .la-gem__fx-cut-w, .la-gem .la-gem__fx-cut-x, .la-gem .la-gem__fx-cut-y, .la-gem .la-gem__fx-cut-z, .la-gem .la-gem__fx-a, .la-gem .la-gem__fx-b, .la-gem .la-gem__fx-c, .la-gem .la-gem__fx-d, .la-gem .la-gem__fx-e, .la-gem .la-gem__fx-f { opacity: 0; }
+.la-gem:hover .la-gem__fx-a, .la-gem.la-on .la-gem__fx-a { animation: la-gem-a 1s both; }
+.la-gem:hover .la-gem__fx-b, .la-gem.la-on .la-gem__fx-b { animation: la-gem-b 1s both; }
+.la-gem:hover .la-gem__fx-c, .la-gem.la-on .la-gem__fx-c { animation: la-gem-c 1s both; }
+.la-gem:hover .la-gem__fx-d, .la-gem.la-on .la-gem__fx-d { animation: la-gem-d 1s both; }
+.la-gem:hover .la-gem__fx-e, .la-gem.la-on .la-gem__fx-e { animation: la-gem-e 1s both; }
+.la-gem:hover .la-gem__fx-f, .la-gem.la-on .la-gem__fx-f { animation: la-gem-f 1s both; }
+.la-gem:hover .la-gem__fx-cut-t, .la-gem.la-on .la-gem__fx-cut-t { animation: la-gem-t 1s both; }
+.la-gem:hover .la-gem__fx-cut-u, .la-gem.la-on .la-gem__fx-cut-u { animation: la-gem-u 1s both; }
+.la-gem:hover .la-gem__fx-cut-v, .la-gem.la-on .la-gem__fx-cut-v { animation: la-gem-v 1s both; }
+.la-gem:hover .la-gem__fx-cut-w, .la-gem.la-on .la-gem__fx-cut-w { animation: la-gem-w 1s both; }
+.la-gem:hover .la-gem__fx-cut-x, .la-gem.la-on .la-gem__fx-cut-x { animation: la-gem-x 1s both; }
+.la-gem:hover .la-gem__fx-cut-y, .la-gem.la-on .la-gem__fx-cut-y { animation: la-gem-y 1s both; }
+.la-gem:hover .la-gem__fx-cut-z, .la-gem.la-on .la-gem__fx-cut-z { animation: la-gem-z 1s both; }
+@keyframes la-gem-a {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6% { opacity: 1; animation-timing-function: steps(1, end); }
+  62%, 100% { opacity: 0; }
 }
-@keyframes la-gem-solid {
-  0% { opacity: 0; }
-  13.6% { opacity: 1; }
-  80.8% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-gem-b {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  12.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  68%, 100% { opacity: 0; }
 }
-@keyframes la-gem-lines {
-  0% { opacity: 1; }
-  13.6% { opacity: 0; }
-  80.8% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-gem-c {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  19% { opacity: 1; animation-timing-function: steps(1, end); }
+  74%, 100% { opacity: 0; }
 }
-@keyframes la-gem-ring {
-  0% { opacity: 0; stroke-dasharray: .02 1.6; animation-timing-function: steps(1, end); }
-  12.8% { opacity: 1; stroke-dasharray: .02 1.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  28.8% { opacity: 1; stroke-dasharray: 1.05 1.6; animation-timing-function: linear; }
-  70.4% { opacity: 1; stroke-dasharray: 1.05 1.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  81.6% { opacity: 1; stroke-dasharray: .02 1.6; animation-timing-function: steps(1, end); }
-  81.68% { opacity: 0; stroke-dasharray: .02 1.6; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-dasharray: .02 1.6; }
+@keyframes la-gem-d {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  26.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 0; }
 }
-@keyframes la-gem-s1 {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  34.4% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.2% { opacity: 1; transform: none; animation-timing-function: linear; }
-  50.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  57.6% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  57.68% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.2); }
+@keyframes la-gem-e {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; animation-timing-function: steps(1, end); }
+  86%, 100% { opacity: 0; }
 }
-@keyframes la-gem-s2 {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  47.2% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { opacity: 1; transform: none; animation-timing-function: linear; }
-  63.2% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70.4% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  70.48% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.2); }
+@keyframes la-gem-f {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  39.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  92%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-gem .la-gem__gem, .la-gem .la-gem__lines, .la-gem .la-gem__fx-solid, .la-gem .la-gem__fx-ring, .la-gem .la-gem__fx-star-1, .la-gem .la-gem__fx-star-2 { animation: none !important; } }
+@keyframes la-gem-t {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  12.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  62%, 100% { opacity: 0; }
+}
+@keyframes la-gem-u {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  19% { opacity: 1; animation-timing-function: steps(1, end); }
+  68%, 100% { opacity: 0; }
+}
+@keyframes la-gem-v {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  26.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  74%, 100% { opacity: 0; }
+}
+@keyframes la-gem-w {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; animation-timing-function: steps(1, end); }
+  80%, 100% { opacity: 0; }
+}
+@keyframes la-gem-x {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; animation-timing-function: steps(1, end); }
+  68%, 100% { opacity: 0; }
+}
+@keyframes la-gem-y {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  39.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  86%, 100% { opacity: 0; }
+}
+@keyframes la-gem-z {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  39.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  62%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-gem .la-gem__fx-a, .la-gem .la-gem__fx-b, .la-gem .la-gem__fx-c, .la-gem .la-gem__fx-d, .la-gem .la-gem__fx-e, .la-gem .la-gem__fx-f, .la-gem .la-gem__fx-cut-t, .la-gem .la-gem__fx-cut-u, .la-gem .la-gem__fx-cut-v, .la-gem .la-gem__fx-cut-w, .la-gem .la-gem__fx-cut-x, .la-gem .la-gem__fx-cut-y, .la-gem .la-gem__fx-cut-z { animation: none !important; } }
 `
 
 export function GemIcon({ size = 24, animate, className, ...props }: GemIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const cutId = `la-gem-cut-${uid}`
+  const stoneId = `la-gem-stone-${uid}`
+  const edgesId = `la-gem-edges-${uid}`
 
   return (
     <svg
@@ -92,24 +113,33 @@ export function GemIcon({ size = 24, animate, className, ...props }: GemIconProp
     >
       <style>{css}</style>
       <defs>
-        <mask id={cutId} maskUnits="userSpaceOnUse" x="-12" y="-14" width="48" height="50">
-          <rect x="-12" y="-14" width="48" height="50" fill="white" stroke="none" />
-          <path stroke="black" strokeWidth={2.2} d="M2 9.4h20M8.2 9.4 12 21M15.8 9.4 12 21" />
+        <clipPath id={stoneId}>
+          <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
+        </clipPath>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={edgesId}>
+          <path d="M-12-12h48v48h-48z" fill="#fff" stroke="none" />
+          <path className="la-gem__fx-cut-t" d="M10.5 3 8 9" stroke="#000" strokeWidth={1.6} />
+          <path className="la-gem__fx-cut-u" d="m13.5 3 2.5 6" stroke="#000" strokeWidth={1.6} />
+          <path className="la-gem__fx-cut-v" d="M16 9h6" stroke="#000" strokeWidth={1.6} />
+          <path className="la-gem__fx-cut-w" d="m16 9-4 13" stroke="#000" strokeWidth={1.6} />
+          <path className="la-gem__fx-cut-x" d="M8 9h8" stroke="#000" strokeWidth={1.6} />
+          <path className="la-gem__fx-cut-y" d="m8 9 4 13" stroke="#000" strokeWidth={1.6} />
+          <path className="la-gem__fx-cut-z" d="M2 9h6" stroke="#000" strokeWidth={1.6} />
         </mask>
       </defs>
-      <path className="la-gem__fx-ring" pathLength={1} d="M12 11.6a5.4 5.4 0 0 1 0 10.8a5.4 5.4 0 0 1 0-10.8" />
-      <g className="la-gem__gem">
-        <g className="la-gem__lines">
-          <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
-          <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
-          <path d="M2 9h20" />
-        </g>
-        <g mask={`url(#${cutId})`}>
-          <path className="la-gem__fx-solid" fill="currentColor" d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
+      <g mask={`url(#${edgesId})`}>
+        <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
+        <path d="M2 9h20" />
+        <g clipPath={`url(#${stoneId})`} fill="currentColor" stroke="none">
+          <path className="la-gem__fx-a" d="M0 9V0h11.75L8 9z" />
+          <path className="la-gem__fx-b" d="M8 9l3.75-9h.5L16 9z" />
+          <path className="la-gem__fx-c" d="M16 9l-3.75-9H24v9z" />
+          <path className="la-gem__fx-d" d="M16 9h8v15H12v-2z" />
+          <path className="la-gem__fx-e" d="M8 9h8l-4 13z" />
+          <path className="la-gem__fx-f" d="M0 9h8l4 13v2H0z" />
         </g>
       </g>
-      <path className="la-gem__fx-star-1" fill="currentColor" stroke="none" d="M20 1.2Q20.7 3.7 23.2 4.4Q20.7 5.1 20 7.6Q19.3 5.1 16.8 4.4Q19.3 3.7 20 1.2z" />
-      <path className="la-gem__fx-star-2" fill="currentColor" stroke="none" d="M4 2.4Q4.7 4.9 7.2 5.6Q4.7 6.3 4 8.8Q3.3 6.3 0.8 5.6Q3.3 4.9 4 2.4z" />
+      <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
     </svg>
   )
 }

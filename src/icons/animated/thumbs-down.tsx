@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface ThumbsDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,108 +6,64 @@ export interface ThumbsDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Heartbreaker: the thumb folds up onto the fist while a heart appears below it, then it is jabbed down, the hand
-// goes solid, and the heart cracks in two and falls apart.
+// Not helpful: the thumb folds up onto the fist, then is jabbed down hard, and with it ink runs down through
+// the whole hand to the tip of the thumb: voted. It holds, then the ink runs out the same way.
 const css = `
 .la-thumbs-down .la-thumbs-down__hand { transform-box: view-box; transform-origin: 12px 8px; }
-.la-thumbs-down .la-thumbs-down__fx-fist { opacity: 0; }
-.la-thumbs-down .la-thumbs-down__thumb { transform-box: view-box; transform-origin: 16px 14px; }
-.la-thumbs-down .la-thumbs-down__fx-thumb { opacity: 0; }
-.la-thumbs-down .la-thumbs-down__fx-solid { opacity: 0; }
-.la-thumbs-down .la-thumbs-down__fx-heart { opacity: 0; transform-box: view-box; transform-origin: 4px 19.4px; }
-.la-thumbs-down .la-thumbs-down__fx-left { opacity: 0; transform-box: view-box; transform-origin: 4px 22.2px; }
-.la-thumbs-down .la-thumbs-down__fx-right { opacity: 0; transform-box: view-box; transform-origin: 4px 22.2px; }
-.la-thumbs-down:hover .la-thumbs-down__hand, .la-thumbs-down.la-on .la-thumbs-down__hand { animation: la-thumbs-down-hand 1.15s both; }
-.la-thumbs-down:hover .la-thumbs-down__real, .la-thumbs-down.la-on .la-thumbs-down__real { animation: la-thumbs-down-hide-real 1.15s steps(1, end) both; }
-.la-thumbs-down:hover .la-thumbs-down__cuff, .la-thumbs-down.la-on .la-thumbs-down__cuff { animation: la-thumbs-down-hide-cuff 1.15s steps(1, end) both; }
-.la-thumbs-down:hover .la-thumbs-down__fx-fist, .la-thumbs-down.la-on .la-thumbs-down__fx-fist { animation: la-thumbs-down-show-fist 1.15s steps(1, end) both; }
-.la-thumbs-down:hover .la-thumbs-down__thumb, .la-thumbs-down.la-on .la-thumbs-down__thumb { animation: la-thumbs-down-thumb 1.15s both; }
-.la-thumbs-down:hover .la-thumbs-down__fx-thumb, .la-thumbs-down.la-on .la-thumbs-down__fx-thumb { animation: la-thumbs-down-show-thumb 1.15s steps(1, end) both; }
-.la-thumbs-down:hover .la-thumbs-down__fx-solid, .la-thumbs-down.la-on .la-thumbs-down__fx-solid { animation: la-thumbs-down-show-solid 1.15s steps(1, end) both; }
-.la-thumbs-down:hover .la-thumbs-down__fx-heart, .la-thumbs-down.la-on .la-thumbs-down__fx-heart { animation: la-thumbs-down-heart 1.15s both, la-thumbs-down-show-heart 1.15s steps(1, end) both; }
-.la-thumbs-down:hover .la-thumbs-down__fx-left, .la-thumbs-down.la-on .la-thumbs-down__fx-left { animation: la-thumbs-down-left 1.15s both, la-thumbs-down-show-left 1.15s steps(1, end) both; }
-.la-thumbs-down:hover .la-thumbs-down__fx-right, .la-thumbs-down.la-on .la-thumbs-down__fx-right { animation: la-thumbs-down-right 1.15s both, la-thumbs-down-show-right 1.15s steps(1, end) both; }
+.la-thumbs-down .la-thumbs-down__fx-thumb { opacity: 0; transform-box: view-box; transform-origin: 16px 14px; }
+.la-thumbs-down .la-thumbs-down__fx-fist, .la-thumbs-down .la-thumbs-down__fx-solid { opacity: 0; }
+.la-thumbs-down:hover .la-thumbs-down__hand, .la-thumbs-down.la-on .la-thumbs-down__hand { animation: la-thumbs-down-hand 1s both; }
+.la-thumbs-down:hover .la-thumbs-down__real, .la-thumbs-down.la-on .la-thumbs-down__real { animation: la-thumbs-down-real 1s both; }
+.la-thumbs-down:hover .la-thumbs-down__cuff, .la-thumbs-down.la-on .la-thumbs-down__cuff { animation: la-thumbs-down-cuff 1s both; }
+.la-thumbs-down:hover .la-thumbs-down__fx-fist, .la-thumbs-down.la-on .la-thumbs-down__fx-fist { animation: la-thumbs-down-fist 1s both; }
+.la-thumbs-down:hover .la-thumbs-down__fx-thumb, .la-thumbs-down.la-on .la-thumbs-down__fx-thumb { animation: la-thumbs-down-thumb 1s both; }
+.la-thumbs-down:hover .la-thumbs-down__fx-solid, .la-thumbs-down.la-on .la-thumbs-down__fx-solid { animation: la-thumbs-down-solid 1s both; }
+.la-thumbs-down:hover .la-thumbs-down__level, .la-thumbs-down.la-on .la-thumbs-down__level { animation: la-thumbs-down-level 1s both; }
 @keyframes la-thumbs-down-hand {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.26%, 25.22% { transform: translateY(-0.8px) rotate(3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  32.17%, 69.57% { transform: translateY(0.4px) rotate(-3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88.7%, 100% { transform: none; }
+  20%, 28% { transform: translateY(-.8px) rotate(3deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  35%, 66% { transform: translateY(.4px) rotate(-3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
-@keyframes la-thumbs-down-hide-real {
-  0% { opacity: 1; }
-  .43% { opacity: 0; }
-  32.17% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-thumbs-down-real {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  3% { opacity: 0; animation-timing-function: steps(1, end); }
+  35%, 100% { opacity: 1; }
 }
-@keyframes la-thumbs-down-hide-cuff {
-  0% { opacity: 1; }
-  32.17% { opacity: 0; }
-  78.26% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-thumbs-down-cuff {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  37% { opacity: 0; animation-timing-function: steps(1, end); }
+  72%, 100% { opacity: 1; }
 }
-@keyframes la-thumbs-down-show-fist {
-  0% { opacity: 0; }
-  .43% { opacity: 1; }
-  32.17% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-thumbs-down-fist {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  3% { opacity: 1; animation-timing-function: steps(1, end); }
+  35%, 100% { opacity: 0; }
 }
 @keyframes la-thumbs-down-thumb {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.26%, 26.09% { transform: rotate(33deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  32.17%, 100% { transform: none; }
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  3% { opacity: 1; transform: rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 28.5% { opacity: 1; transform: rotate(33deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  35%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-thumbs-down-show-thumb {
-  0% { opacity: 0; }
-  .43% { opacity: 1; }
-  32.17% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-thumbs-down-solid {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  29% { opacity: 1; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; }
 }
-@keyframes la-thumbs-down-show-solid {
-  0% { opacity: 0; }
-  32.17% { opacity: 1; }
-  78.26% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-thumbs-down-level {
+  0% { transform: translateY(-24px); animation-timing-function: linear; }
+  30% { transform: translateY(-24px); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
+  43%, 66% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { transform: translateY(24px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-thumbs-down-heart {
-  0%, 7.83% { transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 100% { transform: none; }
-}
-@keyframes la-thumbs-down-show-heart {
-  0% { opacity: 0; }
-  7.83% { opacity: 1; }
-  32.17% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@keyframes la-thumbs-down-left {
-  0%, 32.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.48%, 66.09% { transform: translate(-.5px, .2px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.61%, 100% { transform: translate(-.6px, 1px) rotate(-30deg) scale(.2); }
-}
-@keyframes la-thumbs-down-show-left {
-  0% { opacity: 0; }
-  32.17% { opacity: 1; }
-  82.61% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@keyframes la-thumbs-down-right {
-  0%, 32.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.48%, 66.09% { transform: translate(.6px, .2px) rotate(5deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.61%, 100% { transform: translate(.6px, 1px) rotate(30deg) scale(.2); }
-}
-@keyframes la-thumbs-down-show-right {
-  0% { opacity: 0; }
-  32.17% { opacity: 1; }
-  82.61% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-thumbs-down .la-thumbs-down__hand, .la-thumbs-down .la-thumbs-down__real, .la-thumbs-down .la-thumbs-down__cuff, .la-thumbs-down .la-thumbs-down__fx-fist, .la-thumbs-down .la-thumbs-down__thumb, .la-thumbs-down .la-thumbs-down__fx-thumb, .la-thumbs-down .la-thumbs-down__fx-solid, .la-thumbs-down .la-thumbs-down__fx-heart, .la-thumbs-down .la-thumbs-down__fx-left, .la-thumbs-down .la-thumbs-down__fx-right { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-thumbs-down .la-thumbs-down__hand, .la-thumbs-down .la-thumbs-down__real, .la-thumbs-down .la-thumbs-down__cuff, .la-thumbs-down .la-thumbs-down__fx-fist, .la-thumbs-down .la-thumbs-down__fx-thumb, .la-thumbs-down .la-thumbs-down__fx-solid, .la-thumbs-down .la-thumbs-down__level { animation: none !important; } }
 `
 
 export function ThumbsDownIcon({ size = 24, animate, className, ...props }: ThumbsDownIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const foldId = `la-thumbs-down-fold-${uid}`
-  const cuffgapId = `la-thumbs-down-cuffgap-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -124,30 +80,28 @@ export function ThumbsDownIcon({ size = 24, animate, className, ...props }: Thum
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={foldId}>
+        <clipPath id={`la-thumbs-down-fold-${uid}`}>
           <path d="M-2 14h28v12H-2z" />
         </clipPath>
-        <mask id={cuffgapId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="white" stroke="none" d="M0 0h24v24H0z" />
-          <path stroke="black" strokeWidth={1.6} strokeLinecap="butt" d="M17 0v16" />
+        <clipPath id={`la-thumbs-down-run-${uid}`}>
+          <path className="la-thumbs-down__level" d="M0 0h24v24H0z" />
+        </clipPath>
+        <mask id={`la-thumbs-down-gap-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path stroke="#000" strokeWidth={1.6} strokeLinecap="butt" d="M17 16V0" />
         </mask>
       </defs>
       <g className="la-thumbs-down__hand">
         <path className="la-thumbs-down__real" d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88" />
         <path className="la-thumbs-down__cuff" d="M17 14V2" />
-        <path className="la-thumbs-down__fx-fist" transform="rotate(180 12 12)" d="M6.76 10H19.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" />
-        <g clipPath={`url(#${foldId})`}>
-          <g className="la-thumbs-down__thumb">
-            <path className="la-thumbs-down__fx-thumb" transform="rotate(180 12 12)" d="M6.76 10a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88L14 10" />
-          </g>
+        <path className="la-thumbs-down__fx-fist" d="M17.24 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2z" />
+        <g clipPath={`url(#la-thumbs-down-fold-${uid})`}>
+          <path className="la-thumbs-down__fx-thumb" d="M17.24 14a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88L10 14" />
         </g>
-        <g mask={`url(#${cuffgapId})`}>
-          <path className="la-thumbs-down__fx-solid" transform="rotate(180 12 12)" fill="currentColor" d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88" />
+        <g clipPath={`url(#la-thumbs-down-run-${uid})`}>
+          <path className="la-thumbs-down__fx-solid" mask={`url(#la-thumbs-down-gap-${uid})`} fill="currentColor" d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88" />
         </g>
       </g>
-      <path className="la-thumbs-down__fx-heart" fill="currentColor" stroke="none" d="M4.2 23 1.2 19.8a2.05 2.05 0 0 1 3-2.9 2.05 2.05 0 0 1 3 2.9z" />
-      <path className="la-thumbs-down__fx-left" fill="currentColor" stroke="none" d="M4.2 23 1.2 19.8a2.05 2.05 0 0 1 3-2.9L3.3 18.7l1.7 1.3z" />
-      <path className="la-thumbs-down__fx-right" fill="currentColor" stroke="none" d="M4.2 23 5 20 3.3 18.7l.9-1.8a2.05 2.05 0 0 1 3 2.9z" />
     </svg>
   )
 }

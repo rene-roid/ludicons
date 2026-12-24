@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ChevronRightIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,28 @@ export interface ChevronRightIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// It opens what it points at (shared by the four single chevrons): the chevron steps back out of the way and the lines
-// of a menu shoot out one after another the way it points; the open menu stays up for a moment, then it is folded away
-// again and the chevron comes home.
+// The chevron draws back, then shoots to the right with a long shaft streaming out behind it, a full arrow for
+// a moment; the shaft is reeled in after it and the chevron comes back to its place.
 const css = `
-.la-chevron-right .la-chevron-right__fx-item { opacity: 0; }
-.la-chevron-right:hover .la-chevron-right__chevron, .la-chevron-right.la-on .la-chevron-right__chevron { animation: la-chevron-right-step 1.05s both; }
-.la-chevron-right:hover .la-chevron-right__fx-item-1, .la-chevron-right.la-on .la-chevron-right__fx-item-1 { animation: la-chevron-right-item-1 1.05s both; }
-.la-chevron-right:hover .la-chevron-right__fx-item-2, .la-chevron-right.la-on .la-chevron-right__fx-item-2 { animation: la-chevron-right-item-2 1.05s both; }
-.la-chevron-right:hover .la-chevron-right__fx-item-3, .la-chevron-right.la-on .la-chevron-right__fx-item-3 { animation: la-chevron-right-item-3 1.05s both; }
-@keyframes la-chevron-right-step {
+.la-chevron-right .la-chevron-right__fx-shaft { opacity: 0; }
+.la-chevron-right:hover .la-chevron-right__go, .la-chevron-right.la-on .la-chevron-right__go { animation: la-chevron-right-go 0.9s both; }
+.la-chevron-right:hover .la-chevron-right__fx-shaft, .la-chevron-right.la-on .la-chevron-right__fx-shaft { animation: la-chevron-right-shaft 0.9s both; }
+@keyframes la-chevron-right-go {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20%, 75.24% { transform: translate(-5.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.24%, 100% { transform: none; }
+  16.67% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  34.44% { transform: translate(4.6px, 0px); animation-timing-function: linear; }
+  62.22% { transform: translate(4.6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.56%, 100% { transform: none; }
 }
-@keyframes la-chevron-right-item-1 {
-  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
-  12.38% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.43%, 63.81% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76.19% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
-  76.29%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; }
+@keyframes la-chevron-right-shaft {
+  0% { opacity: 0; stroke-dasharray: .02 2; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; stroke-dasharray: .02 2; stroke-dashoffset: -.98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42.22% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  53.33% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { opacity: 1; stroke-dasharray: .02 2; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  71.11%, 100% { opacity: 0; stroke-dasharray: .02 2; stroke-dashoffset: -.98; }
 }
-@keyframes la-chevron-right-item-2 {
-  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
-  20% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.05%, 58.1% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70.48% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
-  70.57%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; }
-}
-@keyframes la-chevron-right-item-3 {
-  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
-  27.62% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.67%, 52.38% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64.76% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
-  64.86%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .98; }
-}
-@media (prefers-reduced-motion: reduce) { .la-chevron-right .la-chevron-right__chevron, .la-chevron-right .la-chevron-right__fx-item-1, .la-chevron-right .la-chevron-right__fx-item-2, .la-chevron-right .la-chevron-right__fx-item-3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-chevron-right .la-chevron-right__go, .la-chevron-right .la-chevron-right__fx-shaft { animation: none !important; } }
 `
 
 export function ChevronRightIcon({ size = 24, animate, className, ...props }: ChevronRightIconProps) {
@@ -60,10 +46,10 @@ export function ChevronRightIcon({ size = 24, animate, className, ...props }: Ch
       {...props}
     >
       <style>{css}</style>
-      <path className="la-chevron-right__chevron" d="m9 18 6-6-6-6" />
-      <path className="la-chevron-right__fx-item la-chevron-right__fx-item-1" pathLength={1} d="M13.5 6h8" />
-      <path className="la-chevron-right__fx-item la-chevron-right__fx-item-2" pathLength={1} d="M14.5 12h7" />
-      <path className="la-chevron-right__fx-item la-chevron-right__fx-item-3" pathLength={1} d="M13.5 18h8" />
+      <g className="la-chevron-right__go">
+        <path className="la-chevron-right__fx-shaft" pathLength={1} d="M0 12L15 12" />
+        <path d="m9 18 6-6-6-6" />
+      </g>
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface PenToolIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,44 @@ export interface PenToolIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Drawing a real vector curve: the nib clicks down one anchor point, pulls a straight line out to a second one, then takes
-// the line by its middle and draws it up into a perfect arch; the curve runs off and the pen swings back to its place.
+// Drawing a path: the pen sets an anchor point, swings over to the other side drawing the curve with its nib, and sets the second anchor;
+// the path holds for a beat and runs off as the pen swings back into its place.
 const css = `
-.la-pen-tool .la-pen-tool__pen { transform-box: view-box; transform-origin: 2px 2px; }
-.la-pen-tool .la-pen-tool__fx-curve { opacity: 0; }
-.la-pen-tool .la-pen-tool__fx-a, .la-pen-tool .la-pen-tool__fx-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-pen-tool:hover .la-pen-tool__pen, .la-pen-tool.la-on .la-pen-tool__pen { animation: la-pen-tool-pen 1.2s both; }
-.la-pen-tool:hover .la-pen-tool__fx-a, .la-pen-tool.la-on .la-pen-tool__fx-a { animation: la-pen-tool-a 1.2s both; }
-.la-pen-tool:hover .la-pen-tool__fx-b, .la-pen-tool.la-on .la-pen-tool__fx-b { animation: la-pen-tool-b 1.2s both; }
-.la-pen-tool:hover .la-pen-tool__fx-curve, .la-pen-tool.la-on .la-pen-tool__fx-curve { animation: la-pen-tool-curve 1.2s both; }
+.la-pen-tool .la-pen-tool__fx-curve, .la-pen-tool .la-pen-tool__fx-from, .la-pen-tool .la-pen-tool__fx-to { opacity: 0; }
+.la-pen-tool .la-pen-tool__pen { transform-box: view-box; transform-origin: 12px 12px; }
+.la-pen-tool .la-pen-tool__fx-from, .la-pen-tool .la-pen-tool__fx-to { transform-box: fill-box; transform-origin: center; }
+.la-pen-tool:hover .la-pen-tool__pen, .la-pen-tool.la-on .la-pen-tool__pen { animation: la-pen-tool-pen 1.06s both; }
+.la-pen-tool:hover .la-pen-tool__fx-from, .la-pen-tool.la-on .la-pen-tool__fx-from { animation: la-pen-tool-from 1.06s both; }
+.la-pen-tool:hover .la-pen-tool__fx-to, .la-pen-tool.la-on .la-pen-tool__fx-to { animation: la-pen-tool-to 1.06s both; }
+.la-pen-tool:hover .la-pen-tool__fx-curve, .la-pen-tool.la-on .la-pen-tool__fx-curve { animation: la-pen-tool-curve 1.06s both; }
 @keyframes la-pen-tool-pen {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  12.5% { transform: translate(1.4px, 7.4px) rotate(22deg) scale(0.5); stroke-width: 4px; animation-timing-function: steps(1, end); }
-  15.8% { transform: translate(1.4px, 7.4px) rotate(22deg) scale(0.5); stroke-width: 4px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  28.3% { transform: translate(18.6px, 7.4px) rotate(68deg) scale(0.5); stroke-width: 4px; animation-timing-function: steps(1, end); }
-  32.1% { transform: translate(18.6px, 7.4px) rotate(68deg) scale(0.5); stroke-width: 4px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40% { transform: translate(10px, 8.8px) rotate(45deg) scale(0.5); stroke-width: 4px; animation-timing-function: steps(1, end); }
-  43.3% { transform: translate(10px, 8.8px) rotate(45deg) scale(0.5); stroke-width: 4px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  58.3% { transform: translate(10px, 2.6px) rotate(45deg) scale(0.5); stroke-width: 4px; animation-timing-function: steps(1, end); }
-  70% { transform: translate(10px, 2.6px) rotate(45deg) scale(0.5); stroke-width: 4px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  92.5% { transform: none; stroke-width: 2px; }
-  100% { transform: none; stroke-width: 2px; }
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.92%, 21.7% { transform: translateY(2.4px) rotate(-7deg) scale(0.7); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  52.83%, 65.09% { transform: translateY(2.4px) rotate(97deg) scale(0.7); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94.34%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-pen-tool-a {
-  0% { opacity: 0; transform: scale(.5); animation-timing-function: steps(1, end); }
-  12.5% { opacity: 1; transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.3% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  73.3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
-  80.4% { opacity: 0; transform: scale(.4); }
-  100% { opacity: 0; transform: scale(.4); }
+@keyframes la-pen-tool-from {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  16.98% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25.47%, 66.04% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  73.58% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  74.06%, 100% { opacity: 0; transform: scale(.3); }
 }
-@keyframes la-pen-tool-b {
-  0% { opacity: 0; transform: scale(.5); animation-timing-function: steps(1, end); }
-  28.7% { opacity: 1; transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  73.3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
-  80.4% { opacity: 0; transform: scale(.4); }
-  100% { opacity: 0; transform: scale(.4); }
+@keyframes la-pen-tool-to {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  49.06% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57.55%, 74.53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  82.08% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  82.55%, 100% { opacity: 0; transform: scale(.3); }
 }
 @keyframes la-pen-tool-curve {
-  0% { opacity: 0; d: path("M3.4 9.4C3.4 9.4 20.6 9.4 20.6 9.4"); stroke-dasharray: .02 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  15.8% { opacity: 1; d: path("M3.4 9.4C3.4 9.4 20.6 9.4 20.6 9.4"); stroke-dasharray: .02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  28.3% { opacity: 1; d: path("M3.4 9.4C3.4 9.4 20.6 9.4 20.6 9.4"); stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  43.3% { opacity: 1; d: path("M3.4 9.4C3.4 9.4 20.6 9.4 20.6 9.4"); stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  58.3% { opacity: 1; d: path("M3.4 9.4C3.4 1.13 20.6 1.13 20.6 9.4"); stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  70% { opacity: 1; d: path("M3.4 9.4C3.4 1.13 20.6 1.13 20.6 9.4"); stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80% { opacity: 1; d: path("M3.4 9.4C3.4 1.13 20.6 1.13 20.6 9.4"); stroke-dasharray: 1.05 3; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
-  80.4% { opacity: 0; d: path("M3.4 9.4C3.4 1.13 20.6 1.13 20.6 9.4"); stroke-dasharray: 1.05 3; stroke-dashoffset: -1.1; }
-  100% { opacity: 0; d: path("M3.4 9.4C3.4 1.13 20.6 1.13 20.6 9.4"); stroke-dasharray: 1.05 3; stroke-dashoffset: -1.1; }
+  0% { opacity: 0; stroke-dasharray: 1.02 3; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  21.7% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  52.83%, 65.09% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  81.13% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  81.32%, 100% { opacity: 0; stroke-dasharray: 1.02 3; stroke-dashoffset: -.98; }
 }
-@media (prefers-reduced-motion: reduce) { .la-pen-tool .la-pen-tool__pen, .la-pen-tool .la-pen-tool__fx-a, .la-pen-tool .la-pen-tool__fx-b, .la-pen-tool .la-pen-tool__fx-curve { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-pen-tool .la-pen-tool__pen, .la-pen-tool .la-pen-tool__fx-from, .la-pen-tool .la-pen-tool__fx-to, .la-pen-tool .la-pen-tool__fx-curve { animation: none !important; } }
 `
 
 export function PenToolIcon({ size = 24, animate, className, ...props }: PenToolIconProps) {
@@ -77,15 +62,15 @@ export function PenToolIcon({ size = 24, animate, className, ...props }: PenTool
       {...props}
     >
       <style>{css}</style>
-      <path className="la-pen-tool__fx-curve" pathLength={1} d="M3.4 9.4C3.4 9.4 20.6 9.4 20.6 9.4" />
-      <rect className="la-pen-tool__fx-a" x="2.2" y="8.2" width="2.4" height="2.4" fill="currentColor" />
-      <rect className="la-pen-tool__fx-b" x="19.4" y="8.2" width="2.4" height="2.4" fill="currentColor" />
       <g className="la-pen-tool__pen">
         <path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18" />
         <path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z" />
         <path d="m3 3 6.586 6.586" />
         <circle cx="11" cy="11" r="2" />
       </g>
+      <path className="la-pen-tool__fx-curve" pathLength={1} d="M4.22 8.32A9.87 9.87 0 0 1 19.78 8.32" />
+      <rect className="la-pen-tool__fx-from" x="2.32" y="6.42" width="3.8" height="3.8" rx=".6" fill="currentColor" stroke="none" />
+      <rect className="la-pen-tool__fx-to" x="17.88" y="6.42" width="3.8" height="3.8" rx=".6" fill="currentColor" stroke="none" />
     </svg>
   )
 }

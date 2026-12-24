@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface FolderPenIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,69 +6,57 @@ export interface FolderPenIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Doodling on the folder: the pen dots one eye, dots the other, sweeps a big smile under them and goes back to its corner; the face winks, and is rubbed out again.
+// Renamed: the pen is lifted onto the folder, writes a bold name across its front in one stroke and goes back to its
+// corner, and the name runs out after it.
 const css = `
-.la-folder-pen { overflow: visible; }
-.la-folder-pen__pen, .la-folder-pen__clear { transform-box: view-box; transform-origin: 2.4px 19.6px; }
-.la-folder-pen__fx-heal, .la-folder-pen__fx-one, .la-folder-pen__fx-two, .la-folder-pen__fx-smile, .la-folder-pen__fx-wink { opacity: 0; }
-.la-folder-pen:hover .la-folder-pen__pen, .la-folder-pen.la-on .la-folder-pen__pen { animation: la-folder-pen-draw 1.2s both; }
-.la-folder-pen:hover .la-folder-pen__clear, .la-folder-pen.la-on .la-folder-pen__clear { animation: la-folder-pen-draw 1.2s both; }
-.la-folder-pen:hover .la-folder-pen__fx-heal, .la-folder-pen.la-on .la-folder-pen__fx-heal { animation: la-folder-pen-heal 1.2s both; }
-.la-folder-pen:hover .la-folder-pen__fx-one, .la-folder-pen.la-on .la-folder-pen__fx-one { animation: la-folder-pen-one 1.2s steps(1, end) both; }
-.la-folder-pen:hover .la-folder-pen__fx-two, .la-folder-pen.la-on .la-folder-pen__fx-two { animation: la-folder-pen-two 1.2s steps(1, end) both; }
-.la-folder-pen:hover .la-folder-pen__fx-wink, .la-folder-pen.la-on .la-folder-pen__fx-wink { animation: la-folder-pen-wink 1.2s steps(1, end) both; }
-.la-folder-pen:hover .la-folder-pen__fx-smile, .la-folder-pen.la-on .la-folder-pen__fx-smile { animation: la-folder-pen-smile 1.2s both; }
-@keyframes la-folder-pen-draw {
+.la-folder-pen__pen, .la-folder-pen__fx-around { transform-box: view-box; transform-origin: 2.2px 19.8px; }
+.la-folder-pen__fx-around, .la-folder-pen__fx-corner, .la-folder-pen__fx-name { opacity: 0; }
+.la-folder-pen:hover .la-folder-pen__pen, .la-folder-pen.la-on .la-folder-pen__pen { animation: la-folder-pen-pen 1s both; }
+.la-folder-pen:hover .la-folder-pen__fx-around, .la-folder-pen.la-on .la-folder-pen__fx-around { animation: la-folder-pen-fx-around 1s both, la-folder-pen-fx-around-show 1s steps(1, end) both; }
+.la-folder-pen:hover .la-folder-pen__fx-corner, .la-folder-pen.la-on .la-folder-pen__fx-corner { animation: la-folder-pen-fx-corner 1s both, la-folder-pen-fx-corner-show 1s steps(1, end) both; }
+.la-folder-pen:hover .la-folder-pen__fx-name, .la-folder-pen.la-on .la-folder-pen__fx-name { animation: la-folder-pen-fx-name 1s both, la-folder-pen-fx-name-show 1s steps(1, end) both; }
+@keyframes la-folder-pen-pen {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  20% { transform: translate(4.3px, -4.6px) rotate(-26deg) scale(.8); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  50%, 56% { transform: translate(13.4px, -4.6px) rotate(-26deg) scale(.8); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  84%, 100% { transform: none; stroke-width: 2px; }
+}
+@keyframes la-folder-pen-fx-around {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  15% { transform: translate(12.6px, -11.4px) rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  18%, 20% { transform: translate(12.6px, -9.8px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  25% { transform: translate(14.6px, -11.8px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  30%, 32% { transform: translate(16.6px, -9.8px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  39%, 41% { transform: translate(12.2px, -6.4px) rotate(-24deg); animation-timing-function: ease-in; }
-  45% { transform: translate(13px, -4.8px) rotate(-24deg); animation-timing-function: linear; }
-  48% { transform: translate(14.6px, -4.1px) rotate(-24deg); animation-timing-function: linear; }
-  51% { transform: translate(16.2px, -4.8px) rotate(-24deg); animation-timing-function: ease-out; }
-  55%, 58% { transform: translate(17px, -6.4px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  76%, 100% { transform: none; }
+  20% { transform: translate(4.3px, -4.6px) rotate(-26deg) scale(.8); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  50%, 56% { transform: translate(13.4px, -4.6px) rotate(-26deg) scale(.8); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  84%, 100% { transform: none; }
 }
-@keyframes la-folder-pen-heal {
-  0% { opacity: 0; stroke-dasharray: 0 60; animation-timing-function: steps(1, end); }
-  3% { opacity: 1; stroke-dasharray: 0 60; animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
-  16%, 64% { opacity: 1; stroke-dasharray: 16.6 60; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  74% { opacity: 1; stroke-dasharray: 0 60; animation-timing-function: steps(1, end); }
-  74.1%, 100% { opacity: 0; stroke-dasharray: 0 60; }
-}
-@keyframes la-folder-pen-one {
+@keyframes la-folder-pen-fx-around-show {
   0% { opacity: 0; }
-  18% { opacity: 1; }
-  94%, 100% { opacity: 0; }
+  .1% { opacity: 1; }
+  84%, 100% { opacity: 0; }
 }
-@keyframes la-folder-pen-two {
+@keyframes la-folder-pen-fx-corner {
+  0%, 6% { stroke-dasharray: .01 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  21%, 64% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  84%, 100% { stroke-dasharray: .01 3; stroke-dashoffset: 0; }
+}
+@keyframes la-folder-pen-fx-corner-show {
   0% { opacity: 0; }
-  30% { opacity: 1; }
-  79% { opacity: 0; }
-  87% { opacity: 1; }
-  94%, 100% { opacity: 0; }
+  6% { opacity: 1; }
+  84%, 100% { opacity: 0; }
 }
-@keyframes la-folder-pen-wink {
+@keyframes la-folder-pen-fx-name {
+  0%, 20% { stroke-dasharray: .02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  50%, 70% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  90%, 100% { stroke-dasharray: .08 3; stroke-dashoffset: -.97; }
+}
+@keyframes la-folder-pen-fx-name-show {
   0% { opacity: 0; }
-  79% { opacity: 1; }
-  87%, 100% { opacity: 0; }
+  20% { opacity: 1; }
+  90%, 100% { opacity: 0; }
 }
-@keyframes la-folder-pen-smile {
-  0% { opacity: 0; stroke-dasharray: 0 20; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  41% { opacity: 1; stroke-dasharray: 0 20; stroke-dashoffset: 0; animation-timing-function: linear; }
-  55%, 88% { opacity: 1; stroke-dasharray: 7 20; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  96% { opacity: 1; stroke-dasharray: 7 20; stroke-dashoffset: -6.8; animation-timing-function: steps(1, end); }
-  96.1%, 100% { opacity: 0; stroke-dasharray: 7 20; stroke-dashoffset: -6.8; }
-}
-@media (prefers-reduced-motion: reduce) { .la-folder-pen .la-folder-pen__pen, .la-folder-pen .la-folder-pen__clear, .la-folder-pen .la-folder-pen__fx-heal, .la-folder-pen .la-folder-pen__fx-one, .la-folder-pen .la-folder-pen__fx-two, .la-folder-pen .la-folder-pen__fx-wink, .la-folder-pen .la-folder-pen__fx-smile { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-folder-pen .la-folder-pen__pen, .la-folder-pen .la-folder-pen__fx-around, .la-folder-pen .la-folder-pen__fx-corner, .la-folder-pen .la-folder-pen__fx-name { animation: none !important; } }
 `
 
 export function FolderPenIcon({ size = 24, animate, className, ...props }: FolderPenIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const clearId = `la-folder-pen-clear-${uid}`
-
+  const id = `la-folder-pen-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -85,19 +73,14 @@ export function FolderPenIcon({ size = 24, animate, className, ...props }: Folde
     >
       <style>{css}</style>
       <defs>
-        <mask id={clearId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <path className="la-folder-pen__clear" d="M11.378 13.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" fill="black" stroke="black" strokeWidth={4.4} />
+        <mask id={`${id}-front`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path className="la-folder-pen__fx-around" d="M11.378 13.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" fill="#000" stroke="#000" strokeWidth="4.8" />
         </mask>
       </defs>
-      <g mask={`url(#${clearId})`}>
-        <path className="la-folder-pen__fx-heal" d="M2 11.5V18a2 2 0 0 0 2 2h6.5" />
-        <path className="la-folder-pen__fx-one" d="M15 10.6v.01" strokeWidth={2.4} />
-        <path className="la-folder-pen__fx-two" d="M19 10.6v.01" strokeWidth={2.4} />
-        <path className="la-folder-pen__fx-wink" d="M18.2 10.6h1.6" />
-        <path className="la-folder-pen__fx-smile" d="M14.6 14c.5 1.5 1.4 2.3 2.4 2.3s1.9-.8 2.4-2.3" />
-      </g>
-      <g>
+      <g mask={`url(#${id}-front)`}>
+        <path className="la-folder-pen__fx-corner" pathLength={1} d="M2 11.5V18a2 2 0 0 0 2 2h6.5" />
+        <path className="la-folder-pen__fx-name" pathLength={1} d="M6.5 15.2h9.1" strokeWidth="2.8" />
         <path d="M2 11.5V5a2 2 0 0 1 2-2h3.9c.7 0 1.3.3 1.7.9l.8 1.2c.4.6 1 .9 1.7.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9.5" />
       </g>
       <path className="la-folder-pen__pen" d="M11.378 13.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />

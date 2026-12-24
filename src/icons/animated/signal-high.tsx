@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface SignalHighIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,48 @@ export interface SignalHighIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Almost full: the signal drops out, then climbs bar after bar right up to full strength (the last bar is __fx),
-// holds it for a moment, and loses the last bar again.
+// Good signal: the three bars drop to the baseline and shoot up again thick, one after another, but at the end
+// only a dot comes up where the last bar is missing; the dot goes out again.
 const css = `
-.la-signal-high .la-signal-high__fx-bar-4 { opacity: 0; }
-.la-signal-high:hover .la-signal-high__bar-1, .la-signal-high.la-on .la-signal-high__bar-1 { animation: la-signal-high-bar-1 1.1s both; }
-.la-signal-high:hover .la-signal-high__bar-2, .la-signal-high.la-on .la-signal-high__bar-2 { animation: la-signal-high-bar-2 1.1s both; }
-.la-signal-high:hover .la-signal-high__bar-3, .la-signal-high.la-on .la-signal-high__bar-3 { animation: la-signal-high-bar-3 1.1s both; }
-.la-signal-high:hover .la-signal-high__fx-bar-4, .la-signal-high.la-on .la-signal-high__fx-bar-4 { animation: la-signal-high-bar-4 1.1s both; }
-@keyframes la-signal-high-bar-1 {
-  0%, 8% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  16.1%, 23.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  24% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+.la-signal-high .la-signal-high__fx-four { opacity: 0; }
+.la-signal-high:hover .la-signal-high__one, .la-signal-high.la-on .la-signal-high__one { animation: la-signal-high-one 0.98s both; }
+.la-signal-high:hover .la-signal-high__two, .la-signal-high.la-on .la-signal-high__two { animation: la-signal-high-two 0.98s both; }
+.la-signal-high:hover .la-signal-high__three, .la-signal-high.la-on .la-signal-high__three { animation: la-signal-high-three 0.98s both; }
+.la-signal-high:hover .la-signal-high__fx-four, .la-signal-high.la-on .la-signal-high__fx-four { animation: la-signal-high-four 0.98s both; }
+@keyframes la-signal-high-one {
+  0% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  13.27% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  13.37% { opacity: 0; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  16.33% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.63%, 70.41% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.88%, 100% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-signal-high-bar-2 {
-  0%, 4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  12% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  12.1%, 31.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  32% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-signal-high-two {
+  0% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  13.27% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  13.37% { opacity: 0; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  25% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.82%, 70.41% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.88%, 100% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-signal-high-bar-3 {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  8.1%, 39.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; }
-  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-signal-high-three {
+  0% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  13.27% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  13.37% { opacity: 0; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  33.67% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  50%, 70.41% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.88%, 100% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-signal-high-bar-4 {
-  0%, 47.9% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; }
-  48% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61%, 76% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; }
-  85.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; }
+@keyframes la-signal-high-four {
+  0% { opacity: 0; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  48.98% { opacity: 1; stroke-width: 0px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  58.16% { opacity: 1; stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.37% { opacity: 1; stroke-width: 2px; animation-timing-function: linear; }
+  75.51% { opacity: 1; stroke-width: 2px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  84.69% { opacity: 1; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  84.8%, 100% { opacity: 0; stroke-width: 0px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-signal-high .la-signal-high__bar-1, .la-signal-high .la-signal-high__bar-2, .la-signal-high .la-signal-high__bar-3, .la-signal-high .la-signal-high__fx-bar-4 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-signal-high .la-signal-high__one, .la-signal-high .la-signal-high__two, .la-signal-high .la-signal-high__three, .la-signal-high .la-signal-high__fx-four { animation: none !important; } }
 `
 
 export function SignalHighIcon({ size = 24, animate, className, ...props }: SignalHighIconProps) {
@@ -62,10 +67,10 @@ export function SignalHighIcon({ size = 24, animate, className, ...props }: Sign
     >
       <style>{css}</style>
       <path d="M2 20h.01" />
-      <path className="la-signal-high__bar-1" pathLength={1} d="M7 20v-4" />
-      <path className="la-signal-high__bar-2" pathLength={1} d="M12 20v-8" />
-      <path className="la-signal-high__bar-3" pathLength={1} d="M17 20V8" />
-      <path className="la-signal-high__fx-bar-4" pathLength={1} d="M22 4v16" />
+      <path className="la-signal-high__one" pathLength={1} d="M7 20v-4" />
+      <path className="la-signal-high__two" pathLength={1} d="M12 20v-8" />
+      <path className="la-signal-high__three" pathLength={1} d="M17 20V8" />
+      <path className="la-signal-high__fx-four" d="M22 20h.01" />
     </svg>
   )
 }

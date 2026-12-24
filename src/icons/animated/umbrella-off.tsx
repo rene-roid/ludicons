@@ -6,99 +6,74 @@ export interface UmbrellaOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Out of order: the slash is pulled out, the canopy heals and goes up dark and taut against the rain, which bounces off it; then
-// the slash strikes right through it, the rain is cut off dead, and it is knocked back into its broken self.
+// Not today: the slash is pulled out and the umbrella, whole again, folds down tight against its shaft; it is
+// snapped open, and just as its ribs run down the canopy the slash strikes through it and breaks it. The
+// folding is shared with umbrella.
 const css = `
-.la-umbrella-off .la-umbrella-off__fx-canopy, .la-umbrella-off .la-umbrella-off__fx-rain-a, .la-umbrella-off .la-umbrella-off__fx-rain-b, .la-umbrella-off .la-umbrella-off__fx-splash-1, .la-umbrella-off .la-umbrella-off__fx-splash-2, .la-umbrella-off .la-umbrella-off__fx-splash-3, .la-umbrella-off .la-umbrella-off__fx-splash-4 { opacity: 0; }
-.la-umbrella-off:hover .la-umbrella-off__jolt, .la-umbrella-off.la-on .la-umbrella-off__jolt { animation: la-umbrella-off-jolt 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__slash, .la-umbrella-off.la-on .la-umbrella-off__slash { animation: la-umbrella-off-slash 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__cut, .la-umbrella-off.la-on .la-umbrella-off__cut { animation: la-umbrella-off-cut 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__fx-canopy, .la-umbrella-off.la-on .la-umbrella-off__fx-canopy { animation: la-umbrella-off-canopy 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__fx-rain-a, .la-umbrella-off.la-on .la-umbrella-off__fx-rain-a { animation: la-umbrella-off-rain-a 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__fx-rain-b, .la-umbrella-off.la-on .la-umbrella-off__fx-rain-b { animation: la-umbrella-off-rain-b 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__fx-splash-1, .la-umbrella-off.la-on .la-umbrella-off__fx-splash-1 { animation: la-umbrella-off-splash-1 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__fx-splash-2, .la-umbrella-off.la-on .la-umbrella-off__fx-splash-2 { animation: la-umbrella-off-splash-2 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__fx-splash-3, .la-umbrella-off.la-on .la-umbrella-off__fx-splash-3 { animation: la-umbrella-off-splash-3 1.15s both; }
-.la-umbrella-off:hover .la-umbrella-off__fx-splash-4, .la-umbrella-off.la-on .la-umbrella-off__fx-splash-4 { animation: la-umbrella-off-splash-4 1.15s both; }
-@keyframes la-umbrella-off-jolt {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  64.3% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70.4% { transform: translate(1.1px, 1.1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86.1% { transform: none; }
-  100% { transform: none; }
+.la-umbrella-off .la-umbrella-off__fx-whole, .la-umbrella-off .la-umbrella-off__fx-rib, .la-umbrella-off .la-umbrella-off__fx-half, .la-umbrella-off .la-umbrella-off__fx-near, .la-umbrella-off .la-umbrella-off__fx-shut { opacity: 0; }
+.la-umbrella-off:hover .la-umbrella-off__real, .la-umbrella-off.la-on .la-umbrella-off__real { animation: la-umbrella-off-real 0.92s both; }
+.la-umbrella-off:hover .la-umbrella-off__fx-whole, .la-umbrella-off.la-on .la-umbrella-off__fx-whole { animation: la-umbrella-off-whole 0.92s both; }
+.la-umbrella-off:hover .la-umbrella-off__fx-half, .la-umbrella-off.la-on .la-umbrella-off__fx-half { animation: la-umbrella-off-half 0.92s both; }
+.la-umbrella-off:hover .la-umbrella-off__fx-near, .la-umbrella-off.la-on .la-umbrella-off__fx-near { animation: la-umbrella-off-near 0.92s both; }
+.la-umbrella-off:hover .la-umbrella-off__fx-shut, .la-umbrella-off.la-on .la-umbrella-off__fx-shut { animation: la-umbrella-off-shut 0.92s both; }
+.la-umbrella-off:hover .la-umbrella-off__fx-rib, .la-umbrella-off.la-on .la-umbrella-off__fx-rib { animation: la-umbrella-off-rib 0.92s both; }
+.la-umbrella-off:hover .la-umbrella-off__slash, .la-umbrella-off.la-on .la-umbrella-off__slash { animation: la-umbrella-off-slash 0.92s both; }
+.la-umbrella-off:hover .la-umbrella-off__all, .la-umbrella-off.la-on .la-umbrella-off__all { animation: la-umbrella-off-knock 0.92s both; }
+@keyframes la-umbrella-off-real {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  11.96% { opacity: 0; animation-timing-function: steps(1, end); }
+  69.57%, 100% { opacity: 1; animation-timing-function: steps(1, end); }
+}
+@keyframes la-umbrella-off-whole {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  11.96% { opacity: 1; animation-timing-function: steps(1, end); }
+  17.93% { opacity: 0; animation-timing-function: steps(1, end); }
+  44.02% { opacity: 1; animation-timing-function: steps(1, end); }
+  69.57%, 100% { opacity: 0; animation-timing-function: steps(1, end); }
+}
+@keyframes la-umbrella-off-half {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  17.93% { opacity: 1; animation-timing-function: steps(1, end); }
+  22.28% { opacity: 0; animation-timing-function: steps(1, end); }
+  40.22% { opacity: 1; animation-timing-function: steps(1, end); }
+  44.02%, 100% { opacity: 0; animation-timing-function: steps(1, end); }
+}
+@keyframes la-umbrella-off-near {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  22.28% { opacity: 1; animation-timing-function: steps(1, end); }
+  26.63% { opacity: 0; animation-timing-function: steps(1, end); }
+  36.41% { opacity: 1; animation-timing-function: steps(1, end); }
+  40.22%, 100% { opacity: 0; animation-timing-function: steps(1, end); }
+}
+@keyframes la-umbrella-off-shut {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  26.63% { opacity: 1; animation-timing-function: steps(1, end); }
+  36.41%, 100% { opacity: 0; animation-timing-function: steps(1, end); }
+}
+@keyframes la-umbrella-off-rib {
+  0% { opacity: 0; stroke-dasharray: 0.1 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  44.02% { opacity: 1; stroke-dasharray: 0.1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  60.87% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  66.3%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-umbrella-off-slash {
-  0% { opacity: 1;stroke-dasharray: 1.05 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  12.2% { opacity: 1;stroke-dasharray: 0.02 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  12.3% { opacity: 0;stroke-dasharray: 0.02 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  62.6% { opacity: 1;stroke-dasharray: 0.02 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.7% { opacity: 1;stroke-dasharray: 1.05 60; stroke-dashoffset: 0; }
-  100% { opacity: 1;stroke-dasharray: 1.05 60; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  14.13% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  14.24% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  58.7% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  70.65%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-umbrella-off-cut {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8.7% { opacity: 0; animation-timing-function: steps(1, end); }
-  65.7% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-umbrella-off-knock {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  69.57% { transform: translate(0.8px, 0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.48%, 100% { transform: none; }
 }
-@keyframes la-umbrella-off-canopy {
-  0% { opacity: 0; fill-opacity: 0; animation-timing-function: steps(1, end); }
-  8.7% { opacity: 1; fill-opacity: 0; animation-timing-function: steps(1, end); }
-  16.5% { opacity: 1; fill-opacity: 1; animation-timing-function: steps(1, end); }
-  65.7% { opacity: 0; fill-opacity: 0; }
-  100% { opacity: 0; fill-opacity: 0; }
-}
-@keyframes la-umbrella-off-rain-a {
-  0% { opacity: 0; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: 43.5; animation-timing-function: steps(1, end); }
-  13.9% { opacity: 1; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: 43.5; animation-timing-function: linear; }
-  65.6% { opacity: 1; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: -5.5; animation-timing-function: steps(1, end); }
-  65.7% { opacity: 0; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: -5.5; }
-  100% { opacity: 0; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: -5.5; }
-}
-@keyframes la-umbrella-off-rain-b {
-  0% { opacity: 0; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: 47.5; animation-timing-function: steps(1, end); }
-  13.9% { opacity: 1; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: 47.5; animation-timing-function: linear; }
-  65.6% { opacity: 1; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: -1.5; animation-timing-function: steps(1, end); }
-  65.7% { opacity: 0; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: -1.5; }
-  100% { opacity: 0; stroke-dasharray: 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 5.4 2.6 300; stroke-dashoffset: -1.5; }
-}
-@keyframes la-umbrella-off-splash-1 {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  28.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  37.4% { opacity: 1; transform: translate(-1.68px, -2.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45.1% { opacity: 1; transform: translate(-2.4px, 0.4px); animation-timing-function: steps(1, end); }
-  45.2% { opacity: 0; transform: translate(-2.4px, 0.4px); }
-  100% { opacity: 0; transform: translate(-2.4px, 0.4px); }
-}
-@keyframes la-umbrella-off-splash-2 {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  34.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  43.5% { opacity: 1; transform: translate(1.68px, -2.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51.2% { opacity: 1; transform: translate(2.4px, 0.4px); animation-timing-function: steps(1, end); }
-  51.3% { opacity: 0; transform: translate(2.4px, 0.4px); }
-  100% { opacity: 0; transform: translate(2.4px, 0.4px); }
-}
-@keyframes la-umbrella-off-splash-3 {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  41.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  50.4% { opacity: 1; transform: translate(-1.54px, -1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  58.2% { opacity: 1; transform: translate(-2.2px, 1.4px); animation-timing-function: steps(1, end); }
-  58.3% { opacity: 0; transform: translate(-2.2px, 1.4px); }
-  100% { opacity: 0; transform: translate(-2.2px, 1.4px); }
-}
-@keyframes la-umbrella-off-splash-4 {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  46.1% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  54.8% { opacity: 1; transform: translate(1.54px, -1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.5% { opacity: 1; transform: translate(2.2px, 1.4px); animation-timing-function: steps(1, end); }
-  62.6% { opacity: 0; transform: translate(2.2px, 1.4px); }
-  100% { opacity: 0; transform: translate(2.2px, 1.4px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-umbrella-off .la-umbrella-off__jolt, .la-umbrella-off .la-umbrella-off__slash, .la-umbrella-off .la-umbrella-off__cut, .la-umbrella-off .la-umbrella-off__fx-canopy, .la-umbrella-off .la-umbrella-off__fx-rain-a, .la-umbrella-off .la-umbrella-off__fx-rain-b, .la-umbrella-off .la-umbrella-off__fx-splash-1, .la-umbrella-off .la-umbrella-off__fx-splash-2, .la-umbrella-off .la-umbrella-off__fx-splash-3, .la-umbrella-off .la-umbrella-off__fx-splash-4 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-umbrella-off .la-umbrella-off__real, .la-umbrella-off .la-umbrella-off__fx-whole, .la-umbrella-off .la-umbrella-off__fx-half, .la-umbrella-off .la-umbrella-off__fx-near, .la-umbrella-off .la-umbrella-off__fx-shut, .la-umbrella-off .la-umbrella-off__fx-rib, .la-umbrella-off .la-umbrella-off__slash, .la-umbrella-off .la-umbrella-off__all { animation: none !important; } }
 `
 
 export function UmbrellaOffIcon({ size = 24, animate, className, ...props }: UmbrellaOffIconProps) {
-  const id = `la-umbrella-off-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const cutId = `la-umbrella-off-cut-${uid}`
 
   return (
     <svg
@@ -116,36 +91,26 @@ export function UmbrellaOffIcon({ size = 24, animate, className, ...props }: Umb
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-rain`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <path d="M0 11.5h24V24H0z" fill="#000" />
-          <path d="M20.992 13C21.654 13 22.142 12.363 21.962 11.726C20.794 7.179 16.695 3.998 12 3.998C7.305 3.998 3.206 7.179 2.038 11.726C1.858 12.363 2.346 13 3.008 13Z" fill="#000" stroke="#000" strokeWidth={4.6} />
-        </mask>
-        <mask id={`${id}-ribs`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <path d="M12 4C9.6 6.5 8.4 9.5 8.3 14M12 4C14.4 6.5 15.6 9.5 15.7 14" stroke="#000" strokeWidth={1.3} />
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={cutId}>
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path className="la-umbrella-off__slash" pathLength={1} stroke="#000" strokeWidth={5} d="m2 2 20 20" />
         </mask>
       </defs>
-      <g className="la-umbrella-off__jolt">
-        <g mask={`url(#${id}-rain)`}>
-          <path className="la-umbrella-off__fx-rain-a" d="M3.2 1.8V22.2" />
-          <path className="la-umbrella-off__fx-rain-b" d="M8 1.8V22.2" />
-          <path className="la-umbrella-off__fx-rain-b" d="M16 1.8V22.2" />
-          <path className="la-umbrella-off__fx-rain-a" d="M20.8 1.8V22.2" />
-        </g>
+      <g className="la-umbrella-off__all">
         <path d="M12 13v7a2 2 0 0 0 4 0" />
         <path d="M12 2v2" />
-        <g className="la-umbrella-off__cut">
+        <g className="la-umbrella-off__real">
           <path d="M18.656 13h2.336a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-12.07-7.51" />
           <path d="M5.961 5.957a10.28 10.28 0 0 0-3.922 5.769A1 1 0 0 0 3 13h10" />
         </g>
-        <g mask={`url(#${id}-ribs)`}>
-          <path className="la-umbrella-off__fx-canopy" fill="currentColor" fillOpacity={0} d="M20.992 13C21.654 13 22.142 12.363 21.962 11.726C20.794 7.179 16.695 3.998 12 3.998C7.305 3.998 3.206 7.179 2.038 11.726C1.858 12.363 2.346 13 3.008 13Z" />
+        <g mask={`url(#${cutId})`}>
+          <path className="la-umbrella-off__fx-whole" d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" />
+          <path className="la-umbrella-off__fx-rib" pathLength={1} d="M10.2 6.6C9 8.3 8.4 10.3 8.3 12.6" />
+          <path className="la-umbrella-off__fx-rib" pathLength={1} d="M13.8 6.6C15 8.3 15.6 10.3 15.7 12.6" />
         </g>
-        <circle className="la-umbrella-off__fx-splash-1" cx="4" cy="5.7" r="1.1" fill="currentColor" stroke="none" />
-        <circle className="la-umbrella-off__fx-splash-2" cx="20" cy="5.7" r="1.1" fill="currentColor" stroke="none" />
-        <circle className="la-umbrella-off__fx-splash-3" cx="8" cy="2.9" r="1.1" fill="currentColor" stroke="none" />
-        <circle className="la-umbrella-off__fx-splash-4" cx="16" cy="2.9" r="1.1" fill="currentColor" stroke="none" />
+        <path className="la-umbrella-off__fx-half" d="M17.75 14.04C18.31 14.04 18.72 13.42 18.54 12.8C17.71 8.71 15.06 5.2 12 4C8.95 5.2 6.29 8.71 5.46 12.8C5.28 13.42 5.69 14.04 6.25 14.04Z" />
+        <path className="la-umbrella-off__fx-near" d="M14.68 15.03C15.14 15.03 15.48 14.42 15.28 13.81C14.79 10.16 13.5 6.34 12 4C10.5 6.34 9.21 10.16 8.72 13.81C8.52 14.42 8.86 15.03 9.32 15.03Z" />
+        <path className="la-umbrella-off__fx-shut" fill="currentColor" d="M12.9 15.6C13.3 15.6 13.6 15 13.4 14.4C13.1 11 12.6 7 12 4C11.4 7 10.9 11 10.6 14.4C10.4 15 10.7 15.6 11.1 15.6Z" />
         <path className="la-umbrella-off__slash" pathLength={1} d="m2 2 20 20" />
       </g>
     </svg>

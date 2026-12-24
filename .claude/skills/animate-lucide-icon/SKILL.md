@@ -15,9 +15,26 @@ setup, a punchline and a reaction, that makes someone smile and could only belon
 correct but timid or generic animation (a nudge, a pulse, a fade, a slide) is a failure, even if it
 passes every check. The user has rejected both "samey slides" and "too subtle" batches.
 
+## The newest rule: it has to fit a real web page
+
+The icons are for websites: you hover one, it plays one small animation, once, and that's it. This overrides anything below
+that asks for a joke. The user on the hamburger that `menu` used to become: "funny, but it may not fit"; on the toggle that
+became night mode: "lovely, but it doesn't apply to every situation".
+
+- The default in `src/icons/animated/` says what the icon **does in an interface**, in all its common uses, and never shows
+  the opposite meaning at any frame (a minus is never a plus, a weak signal never shows full).
+- No characters, faces, animals, food, costumes or surprise objects on interface icons. Icons whose subject is an object or
+  an animal can still have fun (the inchworm on the ruler is a favourite).
+- .6 to 1.0s, at most three beats, recognisable throughout, still bold: professional is not timid.
+- A good joke isn't thrown away: it goes in `src/icons/playful/<name>-playful.tsx` (class `la-<name>-playful`, component
+  `<Name>PlayfulIcon`), and the icon's panel on the site offers it as "Playful".
+- Never animate the CSS `d` property: Safari ignores it. `bun run lint-anim` fails on it, and
+  `SAFARI=1 bun run critique-sheet x` shows what would be left.
+- Models: menu, toggle-left, zoom-in, user, cog, refresh-cw, chevron-down, mail, shopping-cart.
+
 ## Where the set stands, and the bar it set
 
-All 2177 icons are animated (December 2026). The work now is improving them, and animating what a new Lucide
+All 2212 icons of Lucide 1.96.0 are animated (December 2026). The work now is improving them, and animating what a new Lucide
 release brings (`bun run sync-icons`, then `bun run status`). No icon is dropped: if an ambitious idea fails after
 about three rounds, ship the simplest crisp motion that reads.
 

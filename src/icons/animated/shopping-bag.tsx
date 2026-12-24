@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ShoppingBagIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,62 +6,47 @@ export interface ShoppingBagIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// The shopping goes in: the top of the bag opens, an orange and then a loaf of bread drop in from above, each landing
-// with a thump, the loaf sticking out for a moment before it slips down and the bag closes over it.
+// Into the bag: a parcel drops in through the open top, the bag gives under its weight and fills up solid from
+// the bottom, its handle white, stands there full for a beat, and the ink sinks out of it.
 const css = `
+.la-shopping-bag .la-shopping-bag__fx-cut, .la-shopping-bag .la-shopping-bag__fx-parcel, .la-shopping-bag .la-shopping-bag__fx-full { opacity: 0; }
 .la-shopping-bag { overflow: visible; }
-.la-shopping-bag .la-shopping-bag__fx-front, .la-shopping-bag .la-shopping-bag__fx-top, .la-shopping-bag .la-shopping-bag__fx-orange, .la-shopping-bag .la-shopping-bag__fx-loaf { opacity: 0; }
-.la-shopping-bag .la-shopping-bag__fx-top { transform-box: view-box; transform-origin: 12px 6.03px; }
-.la-shopping-bag:hover .la-shopping-bag__bag, .la-shopping-bag.la-on .la-shopping-bag__bag { animation: la-shopping-bag-thump 1.2s both; }
-.la-shopping-bag:hover .la-shopping-bag__body, .la-shopping-bag.la-on .la-shopping-bag__body { animation: la-shopping-bag-hide 1.2s both; }
-.la-shopping-bag:hover .la-shopping-bag__fx-front, .la-shopping-bag.la-on .la-shopping-bag__fx-front { animation: la-shopping-bag-show 1.2s both; }
-.la-shopping-bag:hover .la-shopping-bag__fx-top, .la-shopping-bag.la-on .la-shopping-bag__fx-top { animation: la-shopping-bag-open 1.2s both; }
-.la-shopping-bag:hover .la-shopping-bag__fx-orange, .la-shopping-bag.la-on .la-shopping-bag__fx-orange { animation: la-shopping-bag-orange 1.2s both; }
-.la-shopping-bag:hover .la-shopping-bag__fx-loaf, .la-shopping-bag.la-on .la-shopping-bag__fx-loaf { animation: la-shopping-bag-loaf 1.2s both; }
-@keyframes la-shopping-bag-thump {
-  0%, 28% { transform: none; animation-timing-function: ease-out; }
-  32% { transform: translateY(1px); animation-timing-function: ease-in-out; }
-  42%, 50% { transform: none; animation-timing-function: ease-out; }
-  54% { transform: translateY(1px); animation-timing-function: ease-in-out; }
-  66%, 100% { transform: none; }
+.la-shopping-bag:hover .la-shopping-bag__bag, .la-shopping-bag.la-on .la-shopping-bag__bag { animation: la-shopping-bag-dip 0.95s both; }
+.la-shopping-bag:hover .la-shopping-bag__fx-parcel, .la-shopping-bag.la-on .la-shopping-bag__fx-parcel { animation: la-shopping-bag-parcel 0.95s both; }
+.la-shopping-bag:hover .la-shopping-bag__fx-cut, .la-shopping-bag.la-on .la-shopping-bag__fx-cut { animation: la-shopping-bag-full 0.95s both, la-shopping-bag-up 0.95s both; }
+.la-shopping-bag:hover .la-shopping-bag__fx-full, .la-shopping-bag.la-on .la-shopping-bag__fx-full { animation: la-shopping-bag-full 0.95s both; }
+.la-shopping-bag:hover .la-shopping-bag__fx-full-up, .la-shopping-bag.la-on .la-shopping-bag__fx-full-up { animation: la-shopping-bag-up 0.95s both; }
+@keyframes la-shopping-bag-dip {
+  0%, 34.74% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39.47% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  52.63%, 100% { transform: none; }
 }
-@keyframes la-shopping-bag-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  3% { opacity: 0; animation-timing-function: steps(1, end); }
-  98%, 100% { opacity: 1; }
+@keyframes la-shopping-bag-parcel {
+  0% { transform: translateY(-12.5px); opacity: 0; animation-timing-function: steps(1, end); }
+  4.21% { transform: translateY(-12.5px); opacity: 1; animation-timing-function: cubic-bezier(.45, .1, .9, .7); }
+  34.74% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
+  37.89%, 100% { transform: none; opacity: 0; }
 }
-@keyframes la-shopping-bag-show {
+@keyframes la-shopping-bag-full {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  3% { opacity: 1; animation-timing-function: steps(1, end); }
-  98%, 100% { opacity: 0; }
+  34.21% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.26%, 100% { opacity: 0; }
 }
-@keyframes la-shopping-bag-open {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12% { opacity: 1; transform: scaleY(.15); animation-timing-function: steps(1, end); }
-  12.1% { opacity: 0; transform: scaleY(.15); animation-timing-function: steps(1, end); }
-  84% { opacity: 1; transform: scaleY(.15); animation-timing-function: ease-out; }
-  95% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  98%, 100% { opacity: 0; transform: none; }
+@keyframes la-shopping-bag-up {
+  0%, 34.74% { transform: translate(0px, 17px); animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  52.63%, 74.74% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  94.74%, 100% { transform: translate(0px, 17px); }
 }
-@keyframes la-shopping-bag-orange {
-  0%, 7% { opacity: 0; transform: translateY(-7px); animation-timing-function: ease-out; }
-  12% { opacity: 1; transform: translateY(-6.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  30% { opacity: 1; transform: translateY(6px); animation-timing-function: steps(1, end); }
-  31%, 100% { opacity: 0; transform: translateY(6px); }
-}
-@keyframes la-shopping-bag-loaf {
-  0%, 28% { opacity: 0; transform: translate(3.2px, -11px); animation-timing-function: ease-out; }
-  33% { opacity: 1; transform: translate(3px, -10.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51%, 68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83% { opacity: 1; transform: translate(-2.6px, 9px); animation-timing-function: steps(1, end); }
-  83.1%, 100% { opacity: 0; transform: translate(-2.6px, 9px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-shopping-bag .la-shopping-bag__bag, .la-shopping-bag .la-shopping-bag__body, .la-shopping-bag .la-shopping-bag__fx-front, .la-shopping-bag .la-shopping-bag__fx-top, .la-shopping-bag .la-shopping-bag__fx-orange, .la-shopping-bag .la-shopping-bag__fx-loaf { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-shopping-bag .la-shopping-bag__bag, .la-shopping-bag .la-shopping-bag__fx-parcel, .la-shopping-bag .la-shopping-bag__fx-cut, .la-shopping-bag .la-shopping-bag__fx-full, .la-shopping-bag .la-shopping-bag__fx-full-up { animation: none !important; } }
 `
 
 export function ShoppingBagIcon({ size = 24, animate, className, ...props }: ShoppingBagIconProps) {
-  const id = `la-shopping-bag-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const overId = `la-shopping-bag-over-${uid}`
+  const levelId = `la-shopping-bag-level-${uid}`
+  const cutId = `la-shopping-bag-cut-${uid}`
+  const aboveId = `la-shopping-bag-above-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,25 +63,31 @@ export function ShoppingBagIcon({ size = 24, animate, className, ...props }: Sho
     >
       <style>{css}</style>
       <defs>
-        {/* the shopping disappears behind the front of the bag */}
-        <clipPath id={`${id}-mouth`}>
-          <path d="M-6-24h36V5.6H-6z" />
+        <clipPath id={overId}>
+          <path d="M0-20h24V6H0z" />
         </clipPath>
-        <mask id={`${id}-cuts`} maskUnits="userSpaceOnUse" x="8" y="-6" width="16" height="24">
-          <rect x="8" y="-6" width="16" height="24" fill="#fff" stroke="none" />
-          <path stroke="#000" strokeWidth={1} d="m14.9 1 2.6-1.4M14.1 3.8l2.6-1.4" />
+        <clipPath id={levelId}>
+          <path className="la-shopping-bag__fx-full-up" d="M0 6h24v17H0z" />
+        </clipPath>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={cutId}>
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path d="M16 10a4 4 0 0 1-8 0" stroke="#000" />
+        </mask>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={aboveId}>
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path className="la-shopping-bag__fx-cut" d="M0 6h24v17H0z" fill="#000" stroke="none" />
         </mask>
       </defs>
-      <g clipPath={`url(#${id}-mouth)`}>
-        <circle className="la-shopping-bag__fx-orange" cx="8" cy="3" r="2.6" fill="currentColor" stroke="none" />
-        <path className="la-shopping-bag__fx-loaf" mask={`url(#${id}-cuts)`} strokeWidth={5} d="m13.6 10 3-10.4" />
-      </g>
       <g className="la-shopping-bag__bag">
-        <path d="M16 10a4 4 0 0 1-8 0" />
+        <path mask={`url(#${aboveId})`} d="M16 10a4 4 0 0 1-8 0" />
         <path d="M3.103 6.034h17.794" />
-        <path className="la-shopping-bag__body" d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
-        <path className="la-shopping-bag__fx-front" d="M3.103 6.034A2 2 0 0 0 3 6.667V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.103-.633" />
-        <path className="la-shopping-bag__fx-top" d="M3.103 6.034A2 2 0 0 1 3.4 5.467l2-2.667A2 2 0 0 1 7 2h10a2 2 0 0 1 1.6.8l2 2.667a2 2 0 0 1 .297.567" />
+        <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" />
+        <g clipPath={`url(#${overId})`}>
+          <rect className="la-shopping-bag__fx-parcel" x="8" y="6.5" width="8" height="7.5" rx=".8" fill="currentColor" stroke="none" />
+        </g>
+        <g className="la-shopping-bag__fx-full" clipPath={`url(#${levelId})`}>
+          <path className="la-shopping-bag__fx-full-in" mask={`url(#${cutId})`} fill="currentColor" stroke="none" d="M3 6h18v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </g>
       </g>
     </svg>
   )

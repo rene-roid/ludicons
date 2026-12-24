@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SignpostBigIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,51 +6,29 @@ export interface SignpostBigIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Which way? The left arm swells into a big solid arrow, this way, no, the right one, that way, and then both at
-// once, which is what it says.
+// Put up for the way you are looking for: both arms draw back behind the post, then the left one shoots out, and then the right one.
+// Each arm is clipped at the middle of its post.
 const css = `
-.la-signpost-big .la-signpost-big__fx-lit-l, .la-signpost-big .la-signpost-big__fx-lit-r { opacity: 0; }
-.la-signpost-big:hover .la-signpost-big__fx-lit-l, .la-signpost-big.la-on .la-signpost-big__fx-lit-l { animation: la-signpost-big-lit-l 1.15s both; }
-.la-signpost-big:hover .la-signpost-big__arm-l, .la-signpost-big.la-on .la-signpost-big__arm-l { animation: la-signpost-big-arm-l 1.15s both; }
-.la-signpost-big:hover .la-signpost-big__fx-lit-r, .la-signpost-big.la-on .la-signpost-big__fx-lit-r { animation: la-signpost-big-lit-r 1.15s both; }
-.la-signpost-big:hover .la-signpost-big__arm-r, .la-signpost-big.la-on .la-signpost-big__arm-r { animation: la-signpost-big-arm-r 1.15s both; }
-@keyframes la-signpost-big-lit-l {
-  0% { opacity: 0; d: path("M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z"); animation-timing-function: steps(1, end); }
-  5.22% { opacity: 1; d: path("M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.13% { opacity: 1; d: path("M10 8.6L7 8.6L7 11.8L2 7L7 2.2L7 5.4L10 5.4Z"); animation-timing-function: linear; }
-  35.65% { opacity: 1; d: path("M10 8.6L7 8.6L7 11.8L2 7L7 2.2L7 5.4L10 5.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45.21% { opacity: 1; d: path("M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z"); animation-timing-function: steps(1, end); }
-  45.22% { opacity: 0; d: path("M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z"); animation-timing-function: steps(1, end); }
-  64.35% { opacity: 1; d: path("M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67.83% { opacity: 1; d: path("M10 8.6L7 8.6L7 11.8L2 7L7 2.2L7 5.4L10 5.4Z"); animation-timing-function: linear; }
-  80.87% { opacity: 1; d: path("M10 8.6L7 8.6L7 11.8L2 7L7 2.2L7 5.4L10 5.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.77% { opacity: 1; d: path("M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z"); animation-timing-function: steps(1, end); }
-  94.78%, 100% { opacity: 0; d: path("M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z"); }
+.la-signpost-big:hover .la-signpost-big__left, .la-signpost-big.la-on .la-signpost-big__left { animation: la-signpost-big-left 0.74s both; }
+.la-signpost-big:hover .la-signpost-big__right, .la-signpost-big.la-on .la-signpost-big__right { animation: la-signpost-big-right 0.74s both; }
+@keyframes la-signpost-big-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  21.62%, 32.43% { transform: translateX(9px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  59.46%, 100% { transform: none; }
 }
-@keyframes la-signpost-big-arm-l {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  5.22% { opacity: 0; animation-timing-function: steps(1, end); }
-  45.22% { opacity: 1; animation-timing-function: steps(1, end); }
-  64.35% { opacity: 0; animation-timing-function: steps(1, end); }
-  94.78%, 100% { opacity: 1; }
+@keyframes la-signpost-big-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  21.62%, 54.05% { transform: translateX(-9px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  81.08%, 100% { transform: none; }
 }
-@keyframes la-signpost-big-lit-r {
-  0% { opacity: 0; d: path("M14 5L17 5L20 5L22 7L20 9L17 9L14 9Z"); animation-timing-function: steps(1, end); }
-  35.65% { opacity: 1; d: path("M14 5L17 5L20 5L22 7L20 9L17 9L14 9Z"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.96% { opacity: 1; d: path("M14 5.4L17 5.4L17 2.2L22 7L17 11.8L17 8.6L14 8.6Z"); animation-timing-function: linear; }
-  80.87% { opacity: 1; d: path("M14 5.4L17 5.4L17 2.2L22 7L17 11.8L17 8.6L14 8.6Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.77% { opacity: 1; d: path("M14 5L17 5L20 5L22 7L20 9L17 9L14 9Z"); animation-timing-function: steps(1, end); }
-  94.78%, 100% { opacity: 0; d: path("M14 5L17 5L20 5L22 7L20 9L17 9L14 9Z"); }
-}
-@keyframes la-signpost-big-arm-r {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  35.65% { opacity: 0; animation-timing-function: steps(1, end); }
-  94.78%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-signpost-big .la-signpost-big__fx-lit-l, .la-signpost-big .la-signpost-big__arm-l, .la-signpost-big .la-signpost-big__fx-lit-r, .la-signpost-big .la-signpost-big__arm-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-signpost-big .la-signpost-big__left, .la-signpost-big .la-signpost-big__right { animation: none !important; } }
 `
 
 export function SignpostBigIcon({ size = 24, animate, className, ...props }: SignpostBigIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const westId = `la-signpost-big-west-${uid}`
+  const eastId = `la-signpost-big-east-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,10 +44,20 @@ export function SignpostBigIcon({ size = 24, animate, className, ...props }: Sig
       {...props}
     >
       <style>{css}</style>
-      <path className="la-signpost-big__fx-lit-l" fill="currentColor" d="M10 9L7 9L4 9L2 7L4 5L7 5L10 5Z" />
-      <path className="la-signpost-big__fx-lit-r" fill="currentColor" d="M14 5L17 5L20 5L22 7L20 9L17 9L14 9Z" />
-      <path className="la-signpost-big__arm-l" d="M10 9H4L2 7l2-2h6" />
-      <path className="la-signpost-big__arm-r" d="M14 5h6l2 2-2 2h-6" />
+      <defs>
+        <clipPath id={westId}>
+          <path d="M0 0h10v24H0z" />
+        </clipPath>
+        <clipPath id={eastId}>
+          <path d="M14 0h10v24H14z" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${westId})`}>
+        <path className="la-signpost-big__left" d="M10 9H4L2 7l2-2h6" />
+      </g>
+      <g clipPath={`url(#${eastId})`}>
+        <path className="la-signpost-big__right" d="M14 5h6l2 2-2 2h-6" />
+      </g>
       <path d="M10 22V4a2 2 0 1 1 4 0v18" />
       <path d="M8 22h8" />
     </svg>

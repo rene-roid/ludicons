@@ -6,91 +6,45 @@ export interface StickyNoteCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Flipbook: someone has doodled on the corner of the pad. A thumb riffles the pages, the folded corner springing flat
-// and up again with every one, and the little stick figure watches the tick get flicked onto the note, then jumps for
-// joy with its arms in the air; the last page is blank.
+// Done: the tick is drawn back to its short stroke while two lines are written on the note, then it is flicked out
+// with force, the note dips under it, and the lines run out.
 const css = `
-.la-sticky-note-check .la-sticky-note-check__fx-flat { opacity: 0; }
-.la-sticky-note-check .la-sticky-note-check__fx-stand { opacity: 0; }
-.la-sticky-note-check .la-sticky-note-check__fx-crouch { opacity: 0; }
-.la-sticky-note-check .la-sticky-note-check__fx-jump { opacity: 0; }
-.la-sticky-note-check .la-sticky-note-check__fx-cheer { opacity: 0; }
-.la-sticky-note-check:hover .la-sticky-note-check__note, .la-sticky-note-check.la-on .la-sticky-note-check__note { animation: la-sticky-note-check-folded 1.2s step-end both; }
-.la-sticky-note-check:hover .la-sticky-note-check__fx-flat, .la-sticky-note-check.la-on .la-sticky-note-check__fx-flat { animation: la-sticky-note-check-flat 1.2s step-end both; }
-.la-sticky-note-check:hover .la-sticky-note-check__fx-stand, .la-sticky-note-check.la-on .la-sticky-note-check__fx-stand { animation: la-sticky-note-check-stand 1.2s step-end both; }
-.la-sticky-note-check:hover .la-sticky-note-check__fx-crouch, .la-sticky-note-check.la-on .la-sticky-note-check__fx-crouch { animation: la-sticky-note-check-crouch 1.2s step-end both; }
-.la-sticky-note-check:hover .la-sticky-note-check__fx-jump, .la-sticky-note-check.la-on .la-sticky-note-check__fx-jump { animation: la-sticky-note-check-jump 1.2s step-end both; }
-.la-sticky-note-check:hover .la-sticky-note-check__fx-cheer, .la-sticky-note-check.la-on .la-sticky-note-check__fx-cheer { animation: la-sticky-note-check-cheer 1.2s step-end both; }
-.la-sticky-note-check:hover .la-sticky-note-check__symbol, .la-sticky-note-check.la-on .la-sticky-note-check__symbol { animation: la-sticky-note-check-symbol 1.2s both; }
-@keyframes la-sticky-note-check-folded {
-  0% { opacity: 1; }
-  5% { opacity: 0; }
-  9.58% { opacity: 1; }
-  15.83% { opacity: 0; }
-  20.42% { opacity: 1; }
-  26.67% { opacity: 0; }
-  31.25% { opacity: 1; }
-  37.5% { opacity: 0; }
-  42.08% { opacity: 1; }
-  48.33% { opacity: 0; }
-  52.92% { opacity: 1; }
-  59.17% { opacity: 0; }
-  63.75% { opacity: 1; }
-  70% { opacity: 0; }
-  74.58% { opacity: 1; }
-  80.83% { opacity: 0; }
-  85.42%, 100% { opacity: 1; }
+.la-sticky-note-check__fx-line-1, .la-sticky-note-check__fx-line-2 { opacity: 0; }
+.la-sticky-note-check:hover .la-sticky-note-check__note, .la-sticky-note-check.la-on .la-sticky-note-check__note { animation: la-sticky-note-check-note .95s both; }
+.la-sticky-note-check:hover .la-sticky-note-check__tick, .la-sticky-note-check.la-on .la-sticky-note-check__tick { animation: la-sticky-note-check-tick .95s both; }
+.la-sticky-note-check:hover .la-sticky-note-check__fx-line-1, .la-sticky-note-check.la-on .la-sticky-note-check__fx-line-1 { animation: la-sticky-note-check-fx-line-1 .95s both, la-sticky-note-check-fx-line-1-show .95s steps(1, end) both; }
+.la-sticky-note-check:hover .la-sticky-note-check__fx-line-2, .la-sticky-note-check.la-on .la-sticky-note-check__fx-line-2 { animation: la-sticky-note-check-fx-line-2 .95s both, la-sticky-note-check-fx-line-2-show .95s steps(1, end) both; }
+@keyframes la-sticky-note-check-note {
+  0%, 47.368% { transform: none; animation-timing-function: steps(1, end); }
+  47.474%, 53.684% { transform: translateY(1px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  70.526%, 100% { transform: none; }
 }
-@keyframes la-sticky-note-check-flat {
+@keyframes la-sticky-note-check-tick {
+  0% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  15.789%, 40% { stroke-dasharray: .3 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  47.368%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
+}
+@keyframes la-sticky-note-check-fx-line-1 {
+  0%, 10.526% { stroke-dasharray: .15 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  24.211%, 67.368% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  84.211%, 100% { stroke-dasharray: .2 3; stroke-dashoffset: -.85; }
+}
+@keyframes la-sticky-note-check-fx-line-1-show {
   0% { opacity: 0; }
-  5% { opacity: 1; }
-  9.58% { opacity: 0; }
-  15.83% { opacity: 1; }
-  20.42% { opacity: 0; }
-  26.67% { opacity: 1; }
-  31.25% { opacity: 0; }
-  37.5% { opacity: 1; }
-  42.08% { opacity: 0; }
-  48.33% { opacity: 1; }
-  52.92% { opacity: 0; }
-  59.17% { opacity: 1; }
-  63.75% { opacity: 0; }
-  70% { opacity: 1; }
-  74.58% { opacity: 0; }
-  80.83% { opacity: 1; }
-  85.42%, 100% { opacity: 0; }
+  10.526% { opacity: 1; }
+  84.211%, 100% { opacity: 0; }
 }
-@keyframes la-sticky-note-check-stand {
+@keyframes la-sticky-note-check-fx-line-2 {
+  0%, 21.053% { stroke-dasharray: .15 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  34.737%, 74.737% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  91.579%, 100% { stroke-dasharray: .2 3; stroke-dashoffset: -.85; }
+}
+@keyframes la-sticky-note-check-fx-line-2-show {
   0% { opacity: 0; }
-  5% { opacity: 1; }
-  15.83%, 100% { opacity: 0; }
+  21.053% { opacity: 1; }
+  91.579%, 100% { opacity: 0; }
 }
-@keyframes la-sticky-note-check-crouch {
-  0% { opacity: 0; }
-  15.83% { opacity: 1; }
-  26.67% { opacity: 0; }
-  37.5% { opacity: 1; }
-  48.33%, 100% { opacity: 0; }
-}
-@keyframes la-sticky-note-check-jump {
-  0% { opacity: 0; }
-  26.67% { opacity: 1; }
-  37.5% { opacity: 0; }
-  48.33% { opacity: 1; }
-  59.17%, 100% { opacity: 0; }
-}
-@keyframes la-sticky-note-check-cheer {
-  0% { opacity: 0; }
-  59.17% { opacity: 1; }
-  80.83%, 100% { opacity: 0; }
-}
-@keyframes la-sticky-note-check-symbol {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.17% { stroke-dasharray: .58 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
-  20.83% { stroke-dasharray: .58 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27.5%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-sticky-note-check .la-sticky-note-check__note, .la-sticky-note-check .la-sticky-note-check__fx-flat, .la-sticky-note-check .la-sticky-note-check__fx-stand, .la-sticky-note-check .la-sticky-note-check__fx-crouch, .la-sticky-note-check .la-sticky-note-check__fx-jump, .la-sticky-note-check .la-sticky-note-check__fx-cheer, .la-sticky-note-check .la-sticky-note-check__symbol { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sticky-note-check .la-sticky-note-check__note, .la-sticky-note-check .la-sticky-note-check__tick, .la-sticky-note-check .la-sticky-note-check__fx-line-1, .la-sticky-note-check .la-sticky-note-check__fx-line-2 { animation: none !important; } }
 `
 
 export function StickyNoteCheckIcon({ size = 24, animate, className, ...props }: StickyNoteCheckIconProps) {
@@ -112,15 +66,10 @@ export function StickyNoteCheckIcon({ size = 24, animate, className, ...props }:
       <g className="la-sticky-note-check__note">
         <path d="M21 13V9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6.5" />
         <path d="M15 3v5a1 1 0 0 0 1 1h5" />
+        <path className="la-sticky-note-check__fx-line-1" pathLength={1} d="M7.5 12.5H14" />
+        <path className="la-sticky-note-check__fx-line-2" pathLength={1} d="M7.5 16.5h3.5" />
       </g>
-      <path className="la-sticky-note-check__fx-flat" d="M21 13V9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6.5" />
-      <g strokeWidth={1.6}>
-        <path className="la-sticky-note-check__fx-stand" d="M8.7 8.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 11V14.4M7.2 13.7L9.5 11.4L11.8 13.7M8.1 18L9.5 14.4L10.9 18" />
-        <path className="la-sticky-note-check__fx-crouch" d="M8.7 10.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 13V15.2M6.4 11.6L9.5 13.3L12.6 11.6M8 18L7.2 16.4L9.5 15.2L11.8 16.4L11 18" />
-        <path className="la-sticky-note-check__fx-jump" d="M8.7 6.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 9V12M6.5 7L9.5 9.6L12.5 7M6.8 15L9.5 12L12.2 15" />
-        <path className="la-sticky-note-check__fx-cheer" d="M8.7 8.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 11V14.4M6.5 8.6L9.5 11.6L12.5 8.6M7.9 18L9.5 14.4L11.1 18" />
-      </g>
-      <path className="la-sticky-note-check__symbol" pathLength={1} d="m15 19 2 2 4-4" />
+      <path className="la-sticky-note-check__tick" pathLength={1} d="m15 19 2 2 4-4" />
     </svg>
   )
 }

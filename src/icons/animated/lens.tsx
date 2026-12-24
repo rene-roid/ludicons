@@ -6,63 +6,31 @@ export interface LensIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Zooming in: a duck far away is brought closer, and closer again, until its face fills the whole lens; it notices,
-// looks straight at you and blinks. Then the lens zooms back out and there is only the glass.
+// The aperture of the lens: its blades turn in from the rim and close down to a small six-sided opening in the
+// middle, hold there for a beat, and turn back out until the glass is clear.
 const css = `
-.la-lens .la-lens__fx-duck { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-lens .la-lens__fx-duck-lid { transform-box: view-box; transform-origin: 0 -.3px; }
-.la-lens:hover .la-lens__shine, .la-lens.la-on .la-lens__shine { animation: la-lens-shine 1.3s both; }
-.la-lens:hover .la-lens__spot, .la-lens.la-on .la-lens__spot { animation: la-lens-spot 1.3s steps(1, end) both; }
-.la-lens:hover .la-lens__fx-duck, .la-lens.la-on .la-lens__fx-duck { animation: la-lens-zoom 1.3s both; }
-.la-lens:hover .la-lens__fx-duck-look, .la-lens.la-on .la-lens__fx-duck-look { animation: la-lens-look 1.3s both; }
-.la-lens:hover .la-lens__fx-duck-lid, .la-lens.la-on .la-lens__fx-duck-lid { animation: la-lens-blink 1.3s both; }
-@keyframes la-lens-shine {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  7.69% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: steps(1, end); }
-  7.77% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: steps(1, end); }
-  83.85% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94.62% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
-  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+.la-lens .la-lens__fx-blades { opacity: 0; }
+.la-lens .la-lens__iris { transform-box: view-box; transform-origin: 12px 12px; }
+.la-lens:hover .la-lens__iris, .la-lens.la-on .la-lens__iris { animation: la-lens-iris 0.9s both; }
+.la-lens:hover .la-lens__fx-blades, .la-lens.la-on .la-lens__fx-blades { animation: la-lens-blades 0.9s both; }
+@keyframes la-lens-iris {
+  0% { transform: rotate(0deg) scale(1.1); animation-timing-function: steps(1, end); }
+  2.22% { transform: rotate(0deg) scale(1.1); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  42.22%, 56.67% { transform: rotate(100deg) scale(0.4); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  95.56% { transform: rotate(0deg) scale(1.1); animation-timing-function: steps(1, end); }
+  96.11%, 100% { transform: none; }
 }
-@keyframes la-lens-spot {
-  0% { opacity: 1; }
-  4.62% { opacity: 0; }
-  90.77% { opacity: 1; }
+@keyframes la-lens-blades {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  2.22% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.56%, 100% { opacity: 0; }
 }
-@keyframes la-lens-zoom {
-  0% { opacity: 0; transform: translate(13.2px, 11.5px) scale(0.15); animation-timing-function: steps(1, end); }
-  6.92% { opacity: 1; transform: translate(13.2px, 11.5px) scale(0.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.38% { opacity: 1; transform: translate(13.6px, 11px) scale(0.5); animation-timing-function: linear; }
-  24.62% { opacity: 1; transform: translate(13.6px, 11px) scale(0.5); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  32.31% { opacity: 1; transform: translate(14.8px, 9.4px) scale(1); animation-timing-function: linear; }
-  41.54% { opacity: 1; transform: translate(14.8px, 9.4px) scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.77% { opacity: 1; transform: translate(10.6px, 11.6px) scale(2.5); animation-timing-function: linear; }
-  76.15% { opacity: 1; transform: translate(10.6px, 11.6px) scale(2.5); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.62% { opacity: 1; transform: translate(13.2px, 11.5px) scale(0.15); animation-timing-function: steps(1, end); }
-  84.69% { opacity: 0; transform: translate(13.2px, 11.5px) scale(0.15); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(13.2px, 11.5px) scale(0.15); }
-}
-@keyframes la-lens-look {
-  0% { transform: translateX(.35px); animation-timing-function: linear; }
-  53.85% { transform: translateX(.35px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  58.46% { transform: none; animation-timing-function: linear; }
-  100% { transform: none; }
-}
-@keyframes la-lens-blink {
-  0% { transform: none; animation-timing-function: linear; }
-  63.85% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  66.92% { transform: scaleY(.12); animation-timing-function: linear; }
-  69.23% { transform: scaleY(.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.31% { transform: none; animation-timing-function: linear; }
-  100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-lens .la-lens__shine, .la-lens .la-lens__spot, .la-lens .la-lens__fx-duck, .la-lens .la-lens__fx-duck-look, .la-lens .la-lens__fx-duck-lid { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-lens .la-lens__iris, .la-lens .la-lens__fx-blades { animation: none !important; } }
 `
 
 export function LensIcon({ size = 24, animate, className, ...props }: LensIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const glassId = `la-lens-glass-${uid}`
-  const eyeId = `la-lens-eye-${uid}`
+  const openId = `la-lens-open-${uid}`
 
   return (
     <svg
@@ -80,24 +48,14 @@ export function LensIcon({ size = 24, animate, className, ...props }: LensIconPr
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={glassId}>
-          <circle cx="12" cy="12" r="8.200" />
-        </clipPath>
-        <mask id={eyeId} maskUnits="userSpaceOnUse" x="-12" y="-6" width="24" height="24">
-          <rect x="-12" y="-6" width="24" height="24" fill="white" stroke="none" />
-          <g className="la-lens__fx-duck-lid">
-            <path fill="black" stroke="none" d="M-0.45 -0.3a0.95 0.95 0 1 0 1.9 0a0.95 0.95 0 1 0 -1.9 0z" />
-            <path className="la-lens__fx-duck-look" fill="white" stroke="none" d="M0.05 -0.3a0.45 0.45 0 1 0 0.9 0a0.45 0.45 0 1 0 -0.9 0z" />
-          </g>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={openId}>
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-lens__iris" fill="#000" stroke="none" d="M21.60 12.00L16.80 20.31L7.20 20.31L2.40 12.00L7.20 3.69L16.80 3.69z" />
         </mask>
       </defs>
-      <g clipPath={`url(#${glassId})`}>
-        <g className="la-lens__fx-duck">
-          <path className="la-lens__fx-duck-body" fill="currentColor" stroke="none" mask={`url(#${eyeId})`} d="M-2.5 0A2.5 2.5 0 0 1 2.3-.9L4.6.1a.5.5 0 0 1-.1.95L2.2 1.3C2 2.1 1.5 2.7 1.5 3.3c1 .6 1.5 1.5 1.5 2.5C3 8-.2 9-3.5 9-7 9-9.2 7-9.4 3.8c1.2.9 2.2 1.2 3.4 1.2C-4 5-2 4.2-1.6 2.8-1.7 2-2.5 1.2-2.5 0z" />
-        </g>
-      </g>
-      <path className="la-lens__spot" d="M15.725 7.296h.01" />
-      <path className="la-lens__shine" pathLength={1} d="M6 12a6 6 0 0 1 6-6" />
+      <path d="M15.725 7.296h.01" />
+      <path d="M6 12a6 6 0 0 1 6-6" />
+      <circle className="la-lens__fx-blades" cx="12" cy="12" r="10" fill="currentColor" stroke="none" mask={`url(#${openId})`} />
       <circle cx="12" cy="12" r="10" />
     </svg>
   )

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface UserRoundCogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,65 +6,32 @@ export interface UserRoundCogIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Reconfigured part by part: the cog cranks round one hard click and the head snaps into a robot head with an
-// antenna, a second click squares off the shoulders, the robot blinks, and the cog spins back and puts the person
-// right again.
+// Set up the account: the cog winds back and lets the person down until only the top of the head shows, then turns two hard
+// clicks: the first jacks them up to the shoulders, the second all the way back.
 const css = `
 .la-user-round-cog .la-user-round-cog__cog { transform-box: view-box; transform-origin: 18px 18px; }
-.la-user-round-cog .la-user-round-cog__fx-bothead { opacity: 0; transform-box: view-box; transform-origin: 10px 9px; }
-.la-user-round-cog .la-user-round-cog__fx-botbody { opacity: 0; }
-.la-user-round-cog:hover .la-user-round-cog__cog, .la-user-round-cog.la-on .la-user-round-cog__cog { animation: la-user-round-cog-crank 1.2s both; }
-.la-user-round-cog:hover .la-user-round-cog__head, .la-user-round-cog.la-on .la-user-round-cog__head { animation: la-user-round-cog-head 1.2s steps(1, end) both; }
-.la-user-round-cog:hover .la-user-round-cog__body, .la-user-round-cog.la-on .la-user-round-cog__body { animation: la-user-round-cog-body 1.2s steps(1, end) both; }
-.la-user-round-cog:hover .la-user-round-cog__fx-bothead, .la-user-round-cog.la-on .la-user-round-cog__fx-bothead { animation: la-user-round-cog-bothead 1.2s both; }
-.la-user-round-cog:hover .la-user-round-cog__fx-botbody, .la-user-round-cog.la-on .la-user-round-cog__fx-botbody { animation: la-user-round-cog-botbody 1.2s steps(1, end) both; }
-.la-user-round-cog:hover .la-user-round-cog__fx-bothead-eyes, .la-user-round-cog.la-on .la-user-round-cog__fx-bothead-eyes { animation: la-user-round-cog-blink 1.2s steps(1, end) both; }
-@keyframes la-user-round-cog-crank {
+.la-user-round-cog:hover .la-user-round-cog__cog, .la-user-round-cog.la-on .la-user-round-cog__cog { animation: la-user-round-cog-cog 0.9s both; }
+.la-user-round-cog:hover .la-user-round-cog__person, .la-user-round-cog.la-on .la-user-round-cog__person { animation: la-user-round-cog-person 0.9s both; }
+@keyframes la-user-round-cog-cog {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.67% { transform: rotate(90deg); }
-  27.5% { transform: rotate(90deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  36.67% { transform: rotate(180deg); }
-  66.67% { transform: rotate(180deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  91.67% { transform: none; }
-  100% { transform: none; }
+  24%, 30% { transform: rotate(-180deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  55%, 63% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  90%, 100% { transform: none; }
 }
-@keyframes la-user-round-cog-head {
-  0% { opacity: 1; }
-  15.83% { opacity: 0; }
-  75% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-user-round-cog-person {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24%, 30% { transform: translateY(13px); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  55%, 63% { transform: translateY(5px); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  90%, 100% { transform: none; }
 }
-@keyframes la-user-round-cog-body {
-  0% { opacity: 1; }
-  35.83% { opacity: 0; }
-  75% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@keyframes la-user-round-cog-bothead {
-  0% { opacity: 0; transform: scale(.8); }
-  15.75% { opacity: 0; transform: scale(.8); }
-  15.83% { opacity: 1; transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24.17% { opacity: 1; transform: none; }
-  74.92% { opacity: 1; transform: none; }
-  75% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-user-round-cog-botbody {
-  0% { opacity: 0; }
-  35.83% { opacity: 1; }
-  75% { opacity: 0; }
-}
-@keyframes la-user-round-cog-blink {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-  57.5% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-user-round-cog .la-user-round-cog__cog, .la-user-round-cog .la-user-round-cog__head, .la-user-round-cog .la-user-round-cog__body, .la-user-round-cog .la-user-round-cog__fx-bothead, .la-user-round-cog .la-user-round-cog__fx-botbody, .la-user-round-cog .la-user-round-cog__fx-bothead-eyes { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-round-cog .la-user-round-cog__cog, .la-user-round-cog .la-user-round-cog__person { animation: none !important; } }
 `
 
 export function UserRoundCogIcon({ size = 24, animate, className, ...props }: UserRoundCogIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const floorId = `la-user-round-cog-floor-${uid}`
+  const clearId = `la-user-round-cog-clear-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -80,14 +47,21 @@ export function UserRoundCogIcon({ size = 24, animate, className, ...props }: Us
       {...props}
     >
       <style>{css}</style>
-      <path className="la-user-round-cog__body" d="M2 21a8 8 0 0 1 10.434-7.62" />
-      <circle className="la-user-round-cog__head" cx="10" cy="8" r="5" />
-      <g className="la-user-round-cog__fx-bothead">
-        <rect className="la-user-round-cog__fx-bothead-box" x="4.5" y="5" width="11" height="8" rx="1" />
-        <path className="la-user-round-cog__fx-bothead-antenna" d="M10 5V1.5" />
-        <path className="la-user-round-cog__fx-bothead-eyes" d="M8 9h.01M12 9h.01" />
+      <defs>
+        <clipPath id={floorId}>
+          <rect x="0" y="0" width="24" height="22" />
+        </clipPath>
+        <mask id={clearId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle cx="18" cy="18" r="5.7" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <g clipPath={`url(#${floorId})`} mask={`url(#${clearId})`}>
+        <g className="la-user-round-cog__person">
+          <path d="M2 21a8 8 0 0 1 10.434-7.62" />
+          <circle cx="10" cy="8" r="5" />
+        </g>
       </g>
-      <path className="la-user-round-cog__fx-botbody" d="M11 16.5H3a1 1 0 0 0-1 1V21" />
       <g className="la-user-round-cog__cog">
         <path d="m14.305 19.53.923-.382" />
         <path d="m15.228 16.852-.923-.383" />

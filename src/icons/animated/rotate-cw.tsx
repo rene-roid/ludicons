@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface RotateCwIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,47 +6,31 @@ export interface RotateCwIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Turn that frown upside down: a sad face looks out of the ring; the arrow winds back, races once round and takes
-// the mouth half a turn with it, and the face is all smiles. It beams for a moment and is gone.
+// Turned round: the arrow winds back and gathers its tail in, then whirls once round clockwise, the tail
+// streaming out behind until the ring is whole again.
 const css = `
-.la-rotate-cw .la-rotate-cw__fx-eyes, .la-rotate-cw .la-rotate-cw__fx-glad, .la-rotate-cw .la-rotate-cw__fx-mouth { opacity: 0; }
-.la-rotate-cw .la-rotate-cw__fit { transform-box: view-box; transform-origin: 12px 12px; }
-.la-rotate-cw .la-rotate-cw__spin { transform-box: view-box; transform-origin: 12px 12px; }
-.la-rotate-cw .la-rotate-cw__fx-mouth { transform-box: view-box; transform-origin: 11.6px 15.1px; }
-.la-rotate-cw:hover .la-rotate-cw__fit, .la-rotate-cw.la-on .la-rotate-cw__fit { animation: la-rotate-cw-fit 1.2s both; }
-.la-rotate-cw:hover .la-rotate-cw__spin, .la-rotate-cw.la-on .la-rotate-cw__spin { animation: la-rotate-cw-spin 1.2s both; }
-.la-rotate-cw:hover .la-rotate-cw__fx-eyes, .la-rotate-cw.la-on .la-rotate-cw__fx-eyes { animation: la-rotate-cw-eyes 1.2s both; }
-.la-rotate-cw:hover .la-rotate-cw__fx-glad, .la-rotate-cw.la-on .la-rotate-cw__fx-glad { animation: la-rotate-cw-glad 1.2s both; }
-.la-rotate-cw:hover .la-rotate-cw__fx-mouth, .la-rotate-cw.la-on .la-rotate-cw__fx-mouth { animation: la-rotate-cw-mouth 1.2s both; }
+.la-rotate-cw .la-rotate-cw__fit, .la-rotate-cw .la-rotate-cw__spin { transform-box: view-box; transform-origin: 12px 12px; }
+.la-rotate-cw:hover .la-rotate-cw__fit, .la-rotate-cw.la-on .la-rotate-cw__fit { animation: la-rotate-cw-fit 0.94s both; }
+.la-rotate-cw:hover .la-rotate-cw__spin, .la-rotate-cw.la-on .la-rotate-cw__spin { animation: la-rotate-cw-spin 0.94s both; }
+.la-rotate-cw:hover .la-rotate-cw__trail, .la-rotate-cw.la-on .la-rotate-cw__trail { animation: la-rotate-cw-trail 0.94s both; }
 @keyframes la-rotate-cw-fit {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  15%, 53.33% { transform: scale(.86); animation-timing-function: ease-in-out; }
-  74.17%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.28%, 68.09% { transform: scale(.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.62%, 100% { transform: none; }
 }
 @keyframes la-rotate-cw-spin {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18.33% { transform: rotate(-35deg); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
-  79.17% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
-  79.33%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.47% { transform: rotate(-40deg); animation-timing-function: cubic-bezier(.45, 0, .15, 1); }
+  93.62% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
+  94.68%, 100% { transform: none; }
 }
-@keyframes la-rotate-cw-eyes {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  5.83%, 53.33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  53.42%, 100% { opacity: 0; transform: none; }
+@keyframes la-rotate-cw-trail {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.47% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.62; animation-timing-function: linear; }
+  42.55% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.62; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.49%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-rotate-cw-glad {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  53.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  90.83%, 100% { opacity: 0; }
-}
-@keyframes la-rotate-cw-mouth {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  5.83% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  18.33% { opacity: 1; transform: rotate(-20deg); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
-  79.17%, 90.83% { opacity: 1; transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  90.92%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-rotate-cw .la-rotate-cw__fit, .la-rotate-cw .la-rotate-cw__spin, .la-rotate-cw .la-rotate-cw__fx-eyes, .la-rotate-cw .la-rotate-cw__fx-glad, .la-rotate-cw .la-rotate-cw__fx-mouth { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-rotate-cw .la-rotate-cw__fit, .la-rotate-cw .la-rotate-cw__spin, .la-rotate-cw .la-rotate-cw__trail { animation: none !important; } }
 `
 
 export function RotateCwIcon({ size = 24, animate, className, ...props }: RotateCwIconProps) {
@@ -67,13 +51,10 @@ export function RotateCwIcon({ size = 24, animate, className, ...props }: Rotate
       <style>{css}</style>
       <g className="la-rotate-cw__fit">
         <g className="la-rotate-cw__spin">
-          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+          <path className="la-rotate-cw__trail" pathLength={1} d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
           <path d="M21 3v5h-5" />
         </g>
       </g>
-      <path className="la-rotate-cw__fx-eyes" strokeWidth={2.6} d="M9 10.5v.4M14.2 10.5v.4" />
-      <path className="la-rotate-cw__fx-glad" d="M7.8 11.6a1.3 1.3 0 0 1 2.4 0M13 11.6a1.3 1.3 0 0 1 2.4 0" />
-      <path className="la-rotate-cw__fx-mouth" d="M8.5 16.2a3.7 3.7 0 0 1 6.2 0" />
     </svg>
   )
 }

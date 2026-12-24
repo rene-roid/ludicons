@@ -6,66 +6,52 @@ export interface TreePineIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Christmas Eve: the tree goes dark, a star pops onto its top and the fairy lights are switched on, twinkling in
-// two sets that take turns, then all of them shine together before the decorations come down.
+// The tree grows: its bottom tier folds in behind the others until it is a small tree with two tiers, and then
+// it shoots up to its full height, the bottom tier spreading out under it, and stands thick for a beat.
 const css = `
-.la-tree-pine .la-tree-pine__fx-dark { opacity: 0; }
-.la-tree-pine .la-tree-pine__fx-lights-a { opacity: 0; }
-.la-tree-pine .la-tree-pine__fx-lights-b { opacity: 0; }
-.la-tree-pine .la-tree-pine__fx-tip { opacity: 0; }
-.la-tree-pine .la-tree-pine__fx-star { opacity: 0; transform-box: view-box; transform-origin: 12px 3.8px; }
-.la-tree-pine:hover .la-tree-pine__fx-dark, .la-tree-pine.la-on .la-tree-pine__fx-dark { animation: la-tree-pine-fx-dark 1.32s both; }
-.la-tree-pine:hover .la-tree-pine__fx-lights-a, .la-tree-pine.la-on .la-tree-pine__fx-lights-a { animation: la-tree-pine-fx-lights-a 1.32s both; }
-.la-tree-pine:hover .la-tree-pine__fx-lights-b, .la-tree-pine.la-on .la-tree-pine__fx-lights-b { animation: la-tree-pine-fx-lights-b 1.32s both; }
-.la-tree-pine:hover .la-tree-pine__fx-tip, .la-tree-pine.la-on .la-tree-pine__fx-tip { animation: la-tree-pine-fx-tip 1.32s both; }
-.la-tree-pine:hover .la-tree-pine__fx-star, .la-tree-pine.la-on .la-tree-pine__fx-star { animation: la-tree-pine-fx-star 1.32s both; }
-@keyframes la-tree-pine-fx-dark {
+.la-tree-pine .la-tree-pine__fx-grow { opacity: 0; }
+.la-tree-pine:hover .la-tree-pine__tree, .la-tree-pine.la-on .la-tree-pine__tree { animation: la-tree-pine-tree 0.95s both; }
+.la-tree-pine:hover .la-tree-pine__fx-grow, .la-tree-pine.la-on .la-tree-pine__fx-grow { animation: la-tree-pine-grow 0.95s both; }
+.la-tree-pine:hover .la-tree-pine__fx-grow-up, .la-tree-pine.la-on .la-tree-pine__fx-grow-up { animation: la-tree-pine-up 0.95s both; }
+.la-tree-pine:hover .la-tree-pine__fx-grow-left, .la-tree-pine.la-on .la-tree-pine__fx-grow-left { animation: la-tree-pine-left 0.95s both; }
+.la-tree-pine:hover .la-tree-pine__fx-grow-right, .la-tree-pine.la-on .la-tree-pine__fx-grow-right { animation: la-tree-pine-right 0.95s both; }
+.la-tree-pine:hover .la-tree-pine__sign, .la-tree-pine.la-on .la-tree-pine__sign { animation: la-tree-pine-weight 0.95s both; }
+@keyframes la-tree-pine-tree {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  0.53% { opacity: 0; animation-timing-function: steps(1, end); }
+  98.42%, 100% { opacity: 1; }
+}
+@keyframes la-tree-pine-grow {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  4.55% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.61% { opacity: 1; animation-timing-function: ease-out; }
-  96.97% { opacity: 0; }
-  100% { opacity: 0; }
+  0.53% { opacity: 1; animation-timing-function: steps(1, end); }
+  98.42%, 100% { opacity: 0; }
 }
-@keyframes la-tree-pine-fx-lights-a {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  21.97% { opacity: 1; animation-timing-function: steps(1, end); }
-  32.58% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.18% { opacity: 1; animation-timing-function: steps(1, end); }
-  53.79% { opacity: 0; animation-timing-function: steps(1, end); }
-  64.39% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.61% { opacity: 1; animation-timing-function: steps(1, end); }
-  96.97% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-tree-pine-up {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  25.26%, 33.68% { transform: translate(0px, 5px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  58.95%, 100% { transform: none; }
 }
-@keyframes la-tree-pine-fx-lights-b {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  32.58% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.18% { opacity: 0; animation-timing-function: steps(1, end); }
-  53.79% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.61% { opacity: 1; animation-timing-function: steps(1, end); }
-  96.97% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-tree-pine-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  25.26%, 33.68% { transform: translate(3.4px, 0px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  58.95%, 100% { transform: none; }
 }
-@keyframes la-tree-pine-fx-tip {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  11.36% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.64% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-tree-pine-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  25.26%, 33.68% { transform: translate(-3.4px, 0px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  58.95%, 100% { transform: none; }
 }
-@keyframes la-tree-pine-fx-star {
-  0% { opacity: 0; transform: rotate(-72deg) scale(.2); animation-timing-function: steps(1, end); }
-  10.61% { opacity: 1; transform: rotate(-72deg) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.73% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  82.58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.15% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  90.23% { opacity: 0; transform: rotate(-72deg) scale(.2); }
-  100% { opacity: 0; transform: rotate(-72deg) scale(.2); }
+@keyframes la-tree-pine-weight {
+  0%, 33.68% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.42%, 71.58% { stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.84%, 100% { stroke-width: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-tree-pine .la-tree-pine__fx-dark, .la-tree-pine .la-tree-pine__fx-lights-a, .la-tree-pine .la-tree-pine__fx-lights-b, .la-tree-pine .la-tree-pine__fx-tip, .la-tree-pine .la-tree-pine__fx-star { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-tree-pine .la-tree-pine__tree, .la-tree-pine .la-tree-pine__fx-grow, .la-tree-pine .la-tree-pine__fx-grow-up, .la-tree-pine .la-tree-pine__fx-grow-left, .la-tree-pine .la-tree-pine__fx-grow-right, .la-tree-pine .la-tree-pine__sign { animation: none !important; } }
 `
 
 export function TreePineIcon({ size = 24, animate, className, ...props }: TreePineIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const behindId = `la-tree-pine-behind-${uid}`
 
   return (
     <svg
@@ -83,35 +69,22 @@ export function TreePineIcon({ size = 24, animate, className, ...props }: TreePi
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-tree-pine-lights-${uid}`} maskUnits="userSpaceOnUse" x="-10" y="-14" width="44" height="50">
-          <rect x="-10" y="-14" width="44" height="50" fill="#fff" stroke="none" />
-          <g fill="#000" stroke="none">
-            <g className="la-tree-pine__fx-lights-a">
-              <circle cx="12.2" cy="9.4" r="1.350" />
-              <circle cx="8.9" cy="12.4" r="1.350" />
-              <circle cx="14.2" cy="16.2" r="1.350" />
-              <circle cx="7.4" cy="16.7" r="1.350" />
-            </g>
-            <g className="la-tree-pine__fx-lights-b">
-              <circle cx="14.7" cy="12.3" r="1.350" />
-              <circle cx="10.8" cy="15.4" r="1.350" />
-              <circle cx="17.2" cy="16.7" r="1.350" />
-            </g>
-          </g>
-        </mask>
-        <mask id={`la-tree-pine-star-${uid}`} maskUnits="userSpaceOnUse" x="-10" y="-14" width="44" height="50">
-          <rect x="-10" y="-14" width="44" height="50" fill="#fff" stroke="none" />
-          <path className="la-tree-pine__fx-tip" fill="#000" stroke="none" d="M7 0h10v6.9H7z" />
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={behindId}>
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path className="la-tree-pine__fx-grow-up" fill="#000" stroke="none" d="M6.3 13 6 12.300 9 9 8 7.300 12 3l4 4.300L15 9l3 3.300-.3.700z" />
         </mask>
       </defs>
-      <g mask={`url(#la-tree-pine-star-${uid})`}>
-        <g mask={`url(#la-tree-pine-lights-${uid})`}>
-          <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z" />
-          <path className="la-tree-pine__fx-dark" fill="currentColor" stroke="none" d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z" />
+      <g className="la-tree-pine__sign">
+        <path className="la-tree-pine__tree" d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z" />
+        <path d="M12 22v-3" />
+        <g className="la-tree-pine__fx-grow">
+          <g mask={`url(#${behindId})`}>
+            <path className="la-tree-pine__fx-grow-left" d="M7 14l-3 3.3a1 1 0 0 0 .7 1.700H12" />
+            <path className="la-tree-pine__fx-grow-right" d="M17 14l3 3.3a1 1 0 0 1-.7 1.700H12" />
+          </g>
+          <path className="la-tree-pine__fx-grow-up" d="M7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17" />
         </g>
       </g>
-      <path d="M12 22v-3" />
-      <path className="la-tree-pine__fx-star" fill="currentColor" stroke="none" d="M12 0.1L12.97 2.47L15.52 2.66L13.57 4.31L14.17 6.79L12 5.45L9.83 6.79L10.43 4.31L8.48 2.66L11.03 2.47z" />
     </svg>
   )
 }

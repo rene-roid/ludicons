@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface MonitorDotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,79 +6,53 @@ export interface MonitorDotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// A round of breakout: the dot drops out of its corner into the black screen, off the bat, into the bricks and back again, one, two,
-// three, until the wall is gone; then it flies home and the lights come on.
-// Bat, ball and bricks are cut out of the black screen with a mask; a whole frame stands in for the notched one meanwhile.
+// A notification: the dot is pressed in and springs back solid, two lines of a message shoot out of it across
+// the screen and stay to be read, then run back in and the dot clears.
 const css = `
-.la-monitor-dot .la-monitor-dot__fx-frame, .la-monitor-dot .la-monitor-dot__fx-dark, .la-monitor-dot .la-monitor-dot__fx-bat { opacity: 0; }
-.la-monitor-dot .la-monitor-dot__dot { transform-box: fill-box; transform-origin: center; }
-.la-monitor-dot .la-monitor-dot__fx-ball { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-monitor-dot:hover .la-monitor-dot__notched, .la-monitor-dot.la-on .la-monitor-dot__notched { animation: la-monitor-dot-notched 1.35s both; }
-.la-monitor-dot:hover .la-monitor-dot__fx-frame, .la-monitor-dot.la-on .la-monitor-dot__fx-frame, .la-monitor-dot:hover .la-monitor-dot__fx-dark, .la-monitor-dot.la-on .la-monitor-dot__fx-dark { animation: la-monitor-dot-frame 1.35s both; }
-.la-monitor-dot:hover .la-monitor-dot__dot, .la-monitor-dot.la-on .la-monitor-dot__dot { animation: la-monitor-dot-dot 1.35s both; }
-.la-monitor-dot:hover .la-monitor-dot__fx-ball, .la-monitor-dot.la-on .la-monitor-dot__fx-ball { animation: la-monitor-dot-ball 1.35s both; }
-.la-monitor-dot:hover .la-monitor-dot__fx-bat, .la-monitor-dot.la-on .la-monitor-dot__fx-bat { animation: la-monitor-dot-bat 1.35s both; }
-.la-monitor-dot:hover .la-monitor-dot__b1, .la-monitor-dot.la-on .la-monitor-dot__b1 { animation: la-monitor-dot-b1 1.35s both; }
-.la-monitor-dot:hover .la-monitor-dot__b2, .la-monitor-dot.la-on .la-monitor-dot__b2 { animation: la-monitor-dot-b2 1.35s both; }
-.la-monitor-dot:hover .la-monitor-dot__b3, .la-monitor-dot.la-on .la-monitor-dot__b3 { animation: la-monitor-dot-b3 1.35s both; }
-@keyframes la-monitor-dot-notched {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  7.41% { opacity: 0; animation-timing-function: steps(1, end); }
-  85.19%, 100% { opacity: 1; }
+.la-monitor-dot .la-monitor-dot__fx-one, .la-monitor-dot .la-monitor-dot__fx-two { opacity: 0; }
+.la-monitor-dot .la-monitor-dot__dot, .la-monitor-dot .la-monitor-dot__fx-ink, .la-monitor-dot .la-monitor-dot__hole { transform-box: view-box; transform-origin: 19px 6px; }
+.la-monitor-dot .la-monitor-dot__fx-ink, .la-monitor-dot .la-monitor-dot__hole { transform: scale(0); }
+.la-monitor-dot:hover .la-monitor-dot__dot, .la-monitor-dot.la-on .la-monitor-dot__dot { animation: la-monitor-dot-pop .98s both; }
+.la-monitor-dot:hover .la-monitor-dot__fx-ink, .la-monitor-dot.la-on .la-monitor-dot__fx-ink { animation: la-monitor-dot-fill .98s both; }
+.la-monitor-dot:hover .la-monitor-dot__hole, .la-monitor-dot.la-on .la-monitor-dot__hole { animation: la-monitor-dot-clear .98s both; }
+.la-monitor-dot:hover .la-monitor-dot__fx-one, .la-monitor-dot.la-on .la-monitor-dot__fx-one { animation: la-monitor-dot-one .98s both; }
+.la-monitor-dot:hover .la-monitor-dot__fx-two, .la-monitor-dot.la-on .la-monitor-dot__fx-two { animation: la-monitor-dot-two .98s both; }
+@keyframes la-monitor-dot-pop {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13.27%, 16.33% { transform: scale(.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28.57%, 100% { transform: none; }
 }
-@keyframes la-monitor-dot-frame {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.41% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.19%, 100% { opacity: 0; }
+@keyframes la-monitor-dot-fill {
+  0% { transform: scale(0); animation-timing-function: linear; }
+  9.18% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.33% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: scale(0); }
 }
-@keyframes la-monitor-dot-dot {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.41% { opacity: 1; transform: scale(.7); animation-timing-function: steps(1, end); }
-  7.48% { opacity: 0; transform: scale(.7); animation-timing-function: steps(1, end); }
-  85.19% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94.81%, 100% { opacity: 1; transform: none; }
+@keyframes la-monitor-dot-clear {
+  0% { transform: scale(0); animation-timing-function: linear; }
+  80.61% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  99.9% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-monitor-dot-ball {
-  0% { opacity: 0; transform: translate(19px, 6px); animation-timing-function: steps(1, end); }
-  7.41% { opacity: 1; transform: translate(19px, 6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  21.48% { opacity: 1; transform: translate(15.2px, 12px); animation-timing-function: linear; }
-  28.89% { opacity: 1; transform: translate(10.2px, 8.7px); animation-timing-function: linear; }
-  36.3% { opacity: 1; transform: translate(7px, 12px); animation-timing-function: linear; }
-  43.7% { opacity: 1; transform: translate(5.4px, 8.7px); animation-timing-function: linear; }
-  51.11% { opacity: 1; transform: translate(8.6px, 12px); animation-timing-function: linear; }
-  58.52% { opacity: 1; transform: translate(14.2px, 8.7px); animation-timing-function: linear; }
-  68.89% { opacity: 1; transform: translate(19px, 6px); animation-timing-function: steps(1, end); }
-  85.19%, 100% { opacity: 0; transform: translate(19px, 6px); }
+@keyframes la-monitor-dot-one {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  22.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.82%, 66.33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  81.63% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  81.73%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; }
 }
-@keyframes la-monitor-dot-bat {
-  0%, 10.37% { opacity: 1; transform: translateX(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.48% { opacity: 1; transform: translateX(12.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.3% { opacity: 1; transform: translateX(4.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  51.11% { opacity: 1; transform: translateX(6.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  65.93%, 100% { opacity: 1; transform: translateX(9.5px); }
+@keyframes la-monitor-dot-two {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  29.59% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  51.02%, 71.43% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  87.76% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  87.86%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; }
 }
-@keyframes la-monitor-dot-b1 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.7% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.59%, 100% { opacity: 1; }
-}
-@keyframes la-monitor-dot-b2 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  28.89% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.59%, 100% { opacity: 1; }
-}
-@keyframes la-monitor-dot-b3 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  58.52% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.59%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-monitor-dot .la-monitor-dot__notched, .la-monitor-dot .la-monitor-dot__fx-frame, .la-monitor-dot .la-monitor-dot__fx-dark, .la-monitor-dot .la-monitor-dot__dot, .la-monitor-dot .la-monitor-dot__fx-ball, .la-monitor-dot .la-monitor-dot__fx-bat, .la-monitor-dot .la-monitor-dot__b1, .la-monitor-dot .la-monitor-dot__b2, .la-monitor-dot .la-monitor-dot__b3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-monitor-dot .la-monitor-dot__dot, .la-monitor-dot .la-monitor-dot__fx-ink, .la-monitor-dot .la-monitor-dot__hole, .la-monitor-dot .la-monitor-dot__fx-one, .la-monitor-dot .la-monitor-dot__fx-two { animation: none !important; } }
 `
 
 export function MonitorDotIcon({ size = 24, animate, className, ...props }: MonitorDotIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const gameId = `la-monitor-dot-game-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -95,25 +69,22 @@ export function MonitorDotIcon({ size = 24, animate, className, ...props }: Moni
     >
       <style>{css}</style>
       <defs>
-        <mask id={gameId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g fill="black" stroke="none">
-            <path className="la-monitor-dot__b1" d="M3.8 4.9h3.4v2.2H3.8z" />
-            <path className="la-monitor-dot__b2" d="M8.3 4.9h3.4v2.2H8.3z" />
-            <path className="la-monitor-dot__b3" d="M12.8 4.9h3.4v2.2h-3.4z" />
-            <rect className="la-monitor-dot__fx-bat" y="13.7" width="5.5" height="1.8" rx=".5" />
-            <circle className="la-monitor-dot__fx-ball" r="1.7" />
-          </g>
+        <mask id={`la-monitor-dot-ink-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-monitor-dot__hole" cx="19" cy="6" r="3" fill="#000" stroke="none" />
         </mask>
       </defs>
       <path d="M12 17v4" />
-      <path className="la-monitor-dot__notched" d="M22 12.307V15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8.693" />
-      <rect className="la-monitor-dot__fx-frame" x="2" y="3" width="20" height="14" rx="2" />
       <path d="M8 21h8" />
-      <g mask={`url(#${gameId})`}>
-        <rect className="la-monitor-dot__fx-dark" x="2" y="3" width="20" height="14" rx="2" fill="currentColor" stroke="none" />
+      <path d="M22 12.307V15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8.693" />
+      <path className="la-monitor-dot__fx-one" pathLength={1} d="M12 8H6" />
+      <path className="la-monitor-dot__fx-two" pathLength={1} d="M17 12.3H6" />
+      <g className="la-monitor-dot__dot">
+        <circle cx="19" cy="6" r="3" />
+        <g mask={`url(#la-monitor-dot-ink-${uid})`}>
+          <circle className="la-monitor-dot__fx-ink" cx="19" cy="6" r="3" fill="currentColor" stroke="none" />
+        </g>
       </g>
-      <circle className="la-monitor-dot__dot" cx="19" cy="6" r="3" />
     </svg>
   )
 }

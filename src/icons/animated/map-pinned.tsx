@@ -6,19 +6,18 @@ export interface MapPinnedIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Pinned down: the pin is plucked out like the rest of map-pin-*, and straight away the wind gets under the map and lifts it,
-// a ripple runs through the sheet; the pin drops, goes in by its tip and nails it flat to the table again, and the hit
-// sends the ink shooting up the pin until it is solid, its eye opening wide in white; then it stands up straight and the ink runs out.
-// The sheet flaps as a path of its own; its rest shape is the drawn one.
+// Pinned down: the pin is plucked up, drops and goes in by its tip, the hit presses the map flat to the table and sends the
+// ink shooting up the pin until it is solid with a white eye; then it stands up straight and the ink runs out, like map-pin.
 const css = `
 .la-map-pinned .la-map-pinned__pin { transform-box: view-box; transform-origin: 12px 17.3px; }
+.la-map-pinned .la-map-pinned__sheet { transform-box: view-box; transform-origin: 12px 22px; }
 .la-map-pinned .la-map-pinned__fx-ink { opacity: 0; }
-.la-map-pinned:hover .la-map-pinned__level, .la-map-pinned.la-on .la-map-pinned__level { animation: la-map-pinned-level 1.25s both; }
-.la-map-pinned:hover .la-map-pinned__fx-ink, .la-map-pinned.la-on .la-map-pinned__fx-ink { animation: la-map-pinned-show-ink 1.25s both; }
-.la-map-pinned:hover .la-map-pinned__pin, .la-map-pinned.la-on .la-map-pinned__pin { animation: la-map-pinned-drop 1.25s both; }
-.la-map-pinned:hover .la-map-pinned__dot, .la-map-pinned.la-on .la-map-pinned__dot { animation: la-map-pinned-lag 1.25s both; }
-.la-map-pinned:hover .la-map-pinned__ring, .la-map-pinned.la-on .la-map-pinned__ring { animation: la-map-pinned-lag 1.25s both, la-map-pinned-eye 1.25s both; }
-.la-map-pinned:hover .la-map-pinned__sheet, .la-map-pinned.la-on .la-map-pinned__sheet { animation: la-map-pinned-flap 1.25s both; }
+.la-map-pinned:hover .la-map-pinned__level, .la-map-pinned.la-on .la-map-pinned__level { animation: la-map-pinned-level 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__fx-ink, .la-map-pinned.la-on .la-map-pinned__fx-ink { animation: la-map-pinned-show-ink 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__pin, .la-map-pinned.la-on .la-map-pinned__pin { animation: la-map-pinned-drop 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__dot, .la-map-pinned.la-on .la-map-pinned__dot { animation: la-map-pinned-lag 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__ring, .la-map-pinned.la-on .la-map-pinned__ring { animation: la-map-pinned-lag 1.05s both, la-map-pinned-eye 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__sheet, .la-map-pinned.la-on .la-map-pinned__sheet { animation: la-map-pinned-flap 1.05s both; }
 @keyframes la-map-pinned-drop {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   16% { transform: translateY(-2.9px) rotate(-10deg) scale(.85); stroke-width: 2.35px; animation-timing-function: ease-in-out; }
@@ -33,12 +32,9 @@ const css = `
   81.95%, 100% { transform: none; }
 }
 @keyframes la-map-pinned-flap {
-  0%, 7.2% { d: path("M4.47 15H4.277A1 1 0 0 0 3.308 15.75L2.211 20.1A1.5 1.5 0 0 0 3.655 22C9.22 22 14.78 22 20.34 22A1.5 1.5 0 0 0 21.79 20.1L20.69 15.75A1 1 0 0 0 19.72 15H19.53"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { d: path("M4.47 15H4.277A1 1 0 0 0 3.308 15.75L2.211 20.1A1.5 1.5 0 0 0 3.655 22C9.22 23 14.78 19.6 19.74 18A1.5 1.5 0 0 0 21.19 16.1L20.09 11.75A1 1 0 0 0 19.12 11H18.93"); animation-timing-function: ease-in-out; }
-  29.6% { d: path("M4.47 15H4.277A1 1 0 0 0 3.308 15.75L2.211 20.1A1.5 1.5 0 0 0 3.655 22C9.22 20 14.78 18.2 20.04 19.6A1.5 1.5 0 0 0 21.49 17.7L20.39 13.35A1 1 0 0 0 19.42 12.6H19.23"); animation-timing-function: ease-in-out; }
-  40% { d: path("M4.47 15H4.277A1 1 0 0 0 3.308 15.75L2.211 20.1A1.5 1.5 0 0 0 3.655 22C9.22 23 14.78 19.2 19.64 17.4A1.5 1.5 0 0 0 21.09 15.5L19.99 11.15A1 1 0 0 0 19.02 10.4H18.83"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48%, 59.2% { d: path("M4.47 15H4.277A1 1 0 0 0 3.308 15.75L2.211 20.1A1.5 1.5 0 0 0 3.655 22C9.22 22.6 14.78 22.6 20.34 22A1.5 1.5 0 0 0 21.79 20.1L20.69 15.75A1 1 0 0 0 19.72 15H19.53"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.47%, 100% { d: path("M4.47 15H4.277A1 1 0 0 0 3.308 15.75L2.211 20.1A1.5 1.5 0 0 0 3.655 22C9.22 22 14.78 22 20.34 22A1.5 1.5 0 0 0 21.79 20.1L20.69 15.75A1 1 0 0 0 19.72 15H19.53"); }
+  0%, 47% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 59.2% { transform: translateY(.9px) scaleY(.8); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-map-pinned-eye {
   0% { r: 2px; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }

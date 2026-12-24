@@ -13,7 +13,7 @@ const css = `
 .la-lasso-playful .la-lasso-playful__fx-bull-eyes { transform-box: view-box; transform-origin: 12px 7.4px; }
 .la-lasso-playful .la-lasso-playful__fx-puff-l { transform-box: view-box; transform-origin: 9.4px 13px; }
 .la-lasso-playful .la-lasso-playful__fx-puff-r { transform-box: view-box; transform-origin: 14.6px 13px; }
-.la-lasso-playful:hover .la-lasso-playful__rope, .la-lasso-playful.la-on .la-lasso-playful__rope { animation: la-lasso-playful-cinch 1.25s both; }
+.la-lasso-playful .la-lasso-playful__fx-loop1, .la-lasso-playful .la-lasso-playful__fx-loop2, .la-lasso-playful .la-lasso-playful__fx-loop3, .la-lasso-playful .la-lasso-playful__fx-loop4, .la-lasso-playful .la-lasso-playful__fx-loop5, .la-lasso-playful .la-lasso-playful__fx-loop6, .la-lasso-playful .la-lasso-playful__fx-loop7 { opacity: 0; }
 .la-lasso-playful:hover .la-lasso-playful__fx-bull, .la-lasso-playful.la-on .la-lasso-playful__fx-bull { animation: la-lasso-playful-bull 1.25s both; }
 .la-lasso-playful:hover .la-lasso-playful__fx-bull-eyes, .la-lasso-playful.la-on .la-lasso-playful__fx-bull-eyes { animation: la-lasso-playful-eyes 1.25s both; }
 .la-lasso-playful:hover .la-lasso-playful__fx-puff-l, .la-lasso-playful.la-on .la-lasso-playful__fx-puff-l { animation: la-lasso-playful-puffl 1.25s both; }
@@ -21,14 +21,14 @@ const css = `
 .la-lasso-playful:hover .la-lasso-playful__fx-neck, .la-lasso-playful.la-on .la-lasso-playful__fx-neck { animation: la-lasso-playful-held 1.25s steps(1, end) both; }
 .la-lasso-playful:hover .la-lasso-playful__fx-cut, .la-lasso-playful.la-on .la-lasso-playful__fx-cut { animation: la-lasso-playful-held 1.25s steps(1, end) both; }
 .la-lasso-playful:hover .la-lasso-playful__fx-bull-pupils, .la-lasso-playful.la-on .la-lasso-playful__fx-bull-pupils { animation: la-lasso-playful-stare 1.25s steps(1, end) both; }
-@keyframes la-lasso-playful-cinch {
-  0% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); animation-timing-function: linear; }
-  21.6% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  30.4% { d: path("M6.4 14.6a5.7 2.7 0 1 1 .1 1.4"); animation-timing-function: linear; }
-  72% { d: path("M6.4 14.6a5.7 2.7 0 1 1 .1 1.4"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86.4% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); animation-timing-function: linear; }
-  100% { d: path("M3.704 14.467a10 8 0 1 1 3.115 2.375"); }
-}
+.la-lasso-playful:hover .la-lasso-playful__rope, .la-lasso-playful.la-on .la-lasso-playful__rope { animation: la-lasso-playful-loop0 1.25s steps(1, end) both; }
+.la-lasso-playful:hover .la-lasso-playful__fx-loop1, .la-lasso-playful.la-on .la-lasso-playful__fx-loop1 { animation: la-lasso-playful-loop1 1.25s steps(1, end) both; }
+.la-lasso-playful:hover .la-lasso-playful__fx-loop2, .la-lasso-playful.la-on .la-lasso-playful__fx-loop2 { animation: la-lasso-playful-loop2 1.25s steps(1, end) both; }
+.la-lasso-playful:hover .la-lasso-playful__fx-loop3, .la-lasso-playful.la-on .la-lasso-playful__fx-loop3 { animation: la-lasso-playful-loop3 1.25s steps(1, end) both; }
+.la-lasso-playful:hover .la-lasso-playful__fx-loop4, .la-lasso-playful.la-on .la-lasso-playful__fx-loop4 { animation: la-lasso-playful-loop4 1.25s steps(1, end) both; }
+.la-lasso-playful:hover .la-lasso-playful__fx-loop5, .la-lasso-playful.la-on .la-lasso-playful__fx-loop5 { animation: la-lasso-playful-loop5 1.25s steps(1, end) both; }
+.la-lasso-playful:hover .la-lasso-playful__fx-loop6, .la-lasso-playful.la-on .la-lasso-playful__fx-loop6 { animation: la-lasso-playful-loop6 1.25s steps(1, end) both; }
+.la-lasso-playful:hover .la-lasso-playful__fx-loop7, .la-lasso-playful.la-on .la-lasso-playful__fx-loop7 { animation: la-lasso-playful-loop7 1.25s steps(1, end) both; }
 @keyframes la-lasso-playful-bull {
   0% { opacity: 0; transform: translateY(16px); animation-timing-function: steps(1, end); }
   4% { opacity: 1; transform: translateY(16px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -73,7 +73,59 @@ const css = `
   30.4% { opacity: 1; }
   80.8% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-lasso-playful .la-lasso-playful__rope, .la-lasso-playful .la-lasso-playful__fx-bull, .la-lasso-playful .la-lasso-playful__fx-bull-eyes, .la-lasso-playful .la-lasso-playful__fx-puff-l, .la-lasso-playful .la-lasso-playful__fx-puff-r, .la-lasso-playful .la-lasso-playful__fx-neck, .la-lasso-playful .la-lasso-playful__fx-cut, .la-lasso-playful .la-lasso-playful__fx-bull-pupils { animation: none !important; } }
+@keyframes la-lasso-playful-loop0 {
+  0% { opacity: 1; }
+  24.68% { opacity: 0; }
+  81.82%, 100% { opacity: 1; }
+}
+@keyframes la-lasso-playful-loop1 {
+  0% { opacity: 0; }
+  24.68% { opacity: 1; }
+  26.76% { opacity: 0; }
+  79.32% { opacity: 1; }
+  81.82% { opacity: 0; }
+}
+@keyframes la-lasso-playful-loop2 {
+  0% { opacity: 0; }
+  26.76% { opacity: 1; }
+  28.04% { opacity: 0; }
+  77.98% { opacity: 1; }
+  79.32% { opacity: 0; }
+}
+@keyframes la-lasso-playful-loop3 {
+  0% { opacity: 0; }
+  28.04% { opacity: 1; }
+  28.98% { opacity: 0; }
+  77.04% { opacity: 1; }
+  77.98% { opacity: 0; }
+}
+@keyframes la-lasso-playful-loop4 {
+  0% { opacity: 0; }
+  28.98% { opacity: 1; }
+  29.66% { opacity: 0; }
+  76.28% { opacity: 1; }
+  77.04% { opacity: 0; }
+}
+@keyframes la-lasso-playful-loop5 {
+  0% { opacity: 0; }
+  29.66% { opacity: 1; }
+  30.12% { opacity: 0; }
+  75.48% { opacity: 1; }
+  76.28% { opacity: 0; }
+}
+@keyframes la-lasso-playful-loop6 {
+  0% { opacity: 0; }
+  30.12% { opacity: 1; }
+  30.38% { opacity: 0; }
+  74.24% { opacity: 1; }
+  75.48% { opacity: 0; }
+}
+@keyframes la-lasso-playful-loop7 {
+  0% { opacity: 0; }
+  30.38% { opacity: 1; }
+  74.24% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-lasso-playful .la-lasso-playful__fx-bull, .la-lasso-playful .la-lasso-playful__fx-bull-eyes, .la-lasso-playful .la-lasso-playful__fx-puff-l, .la-lasso-playful .la-lasso-playful__fx-puff-r, .la-lasso-playful .la-lasso-playful__fx-neck, .la-lasso-playful .la-lasso-playful__fx-cut, .la-lasso-playful .la-lasso-playful__fx-bull-pupils, .la-lasso-playful .la-lasso-playful__rope, .la-lasso-playful .la-lasso-playful__fx-loop1, .la-lasso-playful .la-lasso-playful__fx-loop2, .la-lasso-playful .la-lasso-playful__fx-loop3, .la-lasso-playful .la-lasso-playful__fx-loop4, .la-lasso-playful .la-lasso-playful__fx-loop5, .la-lasso-playful .la-lasso-playful__fx-loop6, .la-lasso-playful .la-lasso-playful__fx-loop7 { animation: none !important; } }
 `
 
 export function LassoPlayfulIcon({ size = 24, animate, className, ...props }: LassoPlayfulIconProps) {
@@ -131,6 +183,13 @@ export function LassoPlayfulIcon({ size = 24, animate, className, ...props }: La
       <path className="la-lasso-playful__fx-neck" fill="currentColor" stroke="none" mask={`url(#${wrapId})`} d="M8.2 11h7.6v12h-7.6z" />
       <g mask={`url(#${chinId})`}>
         <path className="la-lasso-playful__rope" d="M3.704 14.467a10 8 0 1 1 3.115 2.375" />
+        <path className="la-lasso-playful__fx-loop1" d="M4.09 14.49a9.39 7.24 0 1 1 2.68 2.24" />
+        <path className="la-lasso-playful__fx-loop2" d="M4.47 14.51a8.77 6.49 0 1 1 2.25 2.1" />
+        <path className="la-lasso-playful__fx-loop3" d="M4.86 14.52a8.16 5.73 0 1 1 1.82 1.96" />
+        <path className="la-lasso-playful__fx-loop4" d="M5.24 14.54a7.54 4.97 0 1 1 1.39 1.82" />
+        <path className="la-lasso-playful__fx-loop5" d="M5.63 14.56a6.93 4.21 0 1 1 .96 1.68" />
+        <path className="la-lasso-playful__fx-loop6" d="M6.01 14.58a6.31 3.46 0 1 1 .53 1.54" />
+        <path className="la-lasso-playful__fx-loop7" d="M6.4 14.6a5.7 2.7 0 1 1 .1 1.4" />
       </g>
       <path d="M7 22a5 5 0 0 1-2-3.994" />
       <circle cx="5" cy="16" r="2" />

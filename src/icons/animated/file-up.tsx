@@ -6,62 +6,30 @@ export interface FileUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Uploading: the arrow crouches and is a rocket; the engine lights, smoke rolls out over the foot of the page on both sides, and it
-// lifts off, up through the top of the page and away; then the next arrow comes up into its place.
-// The rocket leaves the frame, so the icon lets it show; a mask riding with it keeps the page clear of it.
+// Uploading: the arrow crouches and pushes up, and ink rises behind it from the foot of the page to the top, like progress, until
+// the page is full; then the ink goes out through the top.
+// Arrow and fold are white where they are in the ink: two masks share the same rising level.
 const css = `
-.la-file-up { overflow: visible; }
-.la-file-up__fx-ship { transform-box: view-box; transform-origin: 12px 15px; }
-.la-file-up__fx-ship-fire { transform-box: view-box; transform-origin: 12px 18.8px; }
-.la-file-up__fx-puff-l, .la-file-up__fx-puff-r { transform-box: fill-box; transform-origin: center; }
-.la-file-up__fx-ship, .la-file-up__fx-puff-l, .la-file-up__fx-puff-r { opacity: 0; }
-.la-file-up:hover .la-file-up__arrow, .la-file-up.la-on .la-file-up__arrow { animation: la-file-up-arrow 1.25s both; }
-.la-file-up:hover .la-file-up__fx-ship, .la-file-up.la-on .la-file-up__fx-ship { animation: la-file-up-launch 1.25s both; }
-.la-file-up:hover .la-file-up__fx-ship-fire, .la-file-up.la-on .la-file-up__fx-ship-fire { animation: la-file-up-fire 1.25s both; }
-.la-file-up:hover .la-file-up__fx-puff-l, .la-file-up.la-on .la-file-up__fx-puff-l { animation: la-file-up-puff-l 1.25s both; }
-.la-file-up:hover .la-file-up__fx-puff-r, .la-file-up.la-on .la-file-up__fx-puff-r { animation: la-file-up-puff-r 1.25s both; }
+.la-file-up__fx-level { opacity: 0; }
+.la-file-up:hover .la-file-up__arrow, .la-file-up.la-on .la-file-up__arrow { animation: la-file-up-arrow .95s both; }
+.la-file-up:hover .la-file-up__fx-level, .la-file-up.la-on .la-file-up__fx-level { animation: la-file-up-level .95s both; }
 @keyframes la-file-up-arrow {
-  0% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  11% { opacity: 1; transform: translateY(1.4px); animation-timing-function: steps(1, end); }
-  11.1%, 60% { opacity: 0; transform: translateY(11px); animation-timing-function: steps(1, end); }
-  60.1% { opacity: 1; transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  95%, 100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  13.68% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.3, .4, .2, 1); }
+  42.11%, 63.16% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.63%, 100% { transform: none; }
 }
-@keyframes la-file-up-launch {
-  0%, 11% { opacity: 0; transform: translateY(1px) scale(.7); animation-timing-function: steps(1, end); }
-  11.1% { opacity: 1; transform: translateY(1px) scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 30% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  58% { opacity: 1; transform: translateY(-25px); animation-timing-function: steps(1, end); }
-  58.1%, 100% { opacity: 0; transform: translateY(-25px); }
+@keyframes la-file-up-level {
+  0%, 13.68% { opacity: 1; transform: translateY(24px); animation-timing-function: cubic-bezier(.35, .2, .3, 1); }
+  49.47%, 61.05% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  93.68% { opacity: 1; transform: translateY(-24px); animation-timing-function: steps(1, end); }
+  93.79%, 100% { opacity: 0; transform: translateY(-24px); }
 }
-@keyframes la-file-up-fire {
-  0%, 21.9% { transform: scale(0); animation-timing-function: steps(1, end); }
-  22% { transform: scale(1, .5); animation-timing-function: linear; }
-  27% { transform: scale(1, .9); animation-timing-function: linear; }
-  31% { transform: scale(1, .6); animation-timing-function: linear; }
-  36% { transform: scale(1); animation-timing-function: linear; }
-  42% { transform: scale(1, 1.4); animation-timing-function: linear; }
-  48%, 100% { transform: scale(1, 1.1); }
-}
-@keyframes la-file-up-puff-l {
-  0%, 32% { opacity: 0; transform: translateX(2.6px) scale(.3); animation-timing-function: steps(1, end); }
-  32.1% { opacity: 1; transform: translateX(2.6px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 52% { opacity: 1; transform: none; animation-timing-function: ease-in; }
-  64% { opacity: 1; transform: translateX(-0.8px) scale(0); animation-timing-function: steps(1, end); }
-  64.1%, 100% { opacity: 0; transform: scale(0); }
-}
-@keyframes la-file-up-puff-r {
-  0%, 32% { opacity: 0; transform: translateX(-2.6px) scale(.3); animation-timing-function: steps(1, end); }
-  32.1% { opacity: 1; transform: translateX(-2.6px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46%, 52% { opacity: 1; transform: none; animation-timing-function: ease-in; }
-  64% { opacity: 1; transform: translateX(0.8px) scale(0); animation-timing-function: steps(1, end); }
-  64.1%, 100% { opacity: 0; transform: scale(0); }
-}
-@media (prefers-reduced-motion: reduce) { .la-file-up .la-file-up__arrow, .la-file-up .la-file-up__fx-ship, .la-file-up .la-file-up__fx-ship-fire, .la-file-up .la-file-up__fx-puff-l, .la-file-up .la-file-up__fx-puff-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-up .la-file-up__arrow, .la-file-up .la-file-up__fx-level { animation: none !important; } }
 `
 
 export function FileUpIcon({ size = 24, animate, className, ...props }: FileUpIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,28 +46,32 @@ export function FileUpIcon({ size = 24, animate, className, ...props }: FileUpIc
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-file-up-page-${id}`}><path d="M0-30h24v51H0z" /></clipPath>
-        <mask id={`la-file-up-clear-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path className="la-file-up__fx-ship" d="M12 8.4c2 1.7 2.9 3.7 2.9 5.9v.4l1.9 2.2v2.3l-2.7-1H9.9l-2.7 1v-2.3l1.9-2.2v-.4c0-2.2.9-4.2 2.9-5.9z" fill="#000" stroke="#000" strokeWidth={3} />
+        <clipPath id={`la-file-up-page-${uid}`}>
+          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+        </clipPath>
+        <mask id={`la-file-up-ink-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g stroke="#000">
+            <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+            <path className="la-file-up__arrow" d="M12 18v-6M9 15l3-3 3 3" />
+          </g>
+        </mask>
+        <mask id={`la-file-up-line-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-file-up__fx-level" fill="#000" stroke="none" d="M0 0h24v24H0z" />
         </mask>
       </defs>
-      <g mask={`url(#la-file-up-clear-${id})`}>
-        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+      <g mask={`url(#la-file-up-ink-${uid})`}>
+        <g clipPath={`url(#la-file-up-page-${uid})`}>
+          <path className="la-file-up__fx-level" fill="currentColor" stroke="none" d="M0 0h24v24H0z" />
+        </g>
+      </g>
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+      <g mask={`url(#la-file-up-line-${uid})`}>
         <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-      </g>
-      <g fill="currentColor" stroke="none">
-        <path className="la-file-up__fx-puff-l" d="M5.6 20.6a1.5 1.5 0 0 1 .2-2.9 1.7 1.7 0 0 1 3.2-.2 1.6 1.6 0 0 1 .8 3.1z" />
-        <path className="la-file-up__fx-puff-r" d="M18.4 20.6a1.5 1.5 0 0 0-.2-2.9 1.7 1.7 0 0 0-3.2-.2 1.6 1.6 0 0 0-.8 3.1z" />
-      </g>
-      <g clipPath={`url(#la-file-up-page-${id})`}>
         <g className="la-file-up__arrow">
           <path d="M12 12v6" />
           <path d="m15 15-3-3-3 3" />
-        </g>
-        <g className="la-file-up__fx-ship" fill="currentColor" stroke="none">
-          <path className="la-file-up__fx-ship-body" d="M12 8.4c2 1.7 2.9 3.7 2.9 5.9v.4l1.9 2.2v2.3l-2.7-1H9.9l-2.7 1v-2.3l1.9-2.2v-.4c0-2.2.9-4.2 2.9-5.9zM12 12.2a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2z" fillRule="evenodd" />
-          <path className="la-file-up__fx-ship-fire" d="M10.3 18.8h3.4c0 1.4-.8 2.2-1.7 3.4-.9-1.2-1.7-2-1.7-3.4z" />
         </g>
       </g>
     </svg>

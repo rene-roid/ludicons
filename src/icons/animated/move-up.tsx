@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface MoveUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,53 +6,36 @@ export interface MoveUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Off you go: the arrow curls up at its tail into a little fellow with two eyes, who looks up, ducks and dashes
-// there, laying the shaft behind him; at the end of it he turns into the arrowhead.
+// Moved: the arrowhead is pulled all the way back to the tail, loading up solid, then shoots up to the top with
+// the shaft stretching out behind it, and opens out again where it lands.
 const css = `
-.la-move-up .la-move-up__fx-ball { opacity: 0; }
-.la-move-up .la-move-up__head { transform-box: view-box; transform-origin: 12px 2px; }
-.la-move-up .la-move-up__fx-ball { transform-box: view-box; transform-origin: 12px 18.2px; }
-.la-move-up:hover .la-move-up__head, .la-move-up.la-on .la-move-up__head { animation: la-move-up-head 0.92s both; }
-.la-move-up:hover .la-move-up__shaft, .la-move-up.la-on .la-move-up__shaft { animation: la-move-up-shaft 0.92s both; }
-.la-move-up:hover .la-move-up__fx-ball, .la-move-up.la-on .la-move-up__fx-ball { animation: la-move-up-ball 0.92s both; }
-.la-move-up:hover .la-move-up__gaze, .la-move-up.la-on .la-move-up__gaze { animation: la-move-up-gaze 0.92s both; }
+.la-move-up .la-move-up__fx-ink { opacity: 0; }
+.la-move-up .la-move-up__fx-ink { transform-box: view-box; transform-origin: 12px 2px; }
+.la-move-up:hover .la-move-up__head, .la-move-up.la-on .la-move-up__head { animation: la-move-up-head 0.72s both; }
+.la-move-up:hover .la-move-up__shaft, .la-move-up.la-on .la-move-up__shaft { animation: la-move-up-shaft 0.72s both; }
+.la-move-up:hover .la-move-up__fx-ink, .la-move-up.la-on .la-move-up__fx-ink { animation: la-move-up-ink 0.72s both; }
 @keyframes la-move-up-head {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  20.65% { opacity: 1; transform: translate(0px, 14.6px) scale(.4); animation-timing-function: steps(1, end); }
-  21.2% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  77.17% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92.39%, 100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { transform: translate(0px, 14px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89%, 100% { transform: none; }
 }
 @keyframes la-move-up-shaft {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  20.65% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.98; animation-timing-function: steps(1, end); }
-  21.2% { opacity: 0; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.98; animation-timing-function: steps(1, end); }
-  59.78% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.98; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  78.26% { opacity: 1; stroke-dasharray: 0.59 2; stroke-dashoffset: -0.43; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89.13%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.7; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  64.58%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-move-up-ball {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  9.78% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25%, 45.65% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55.43% { opacity: 1; transform: translate(0px, 0.5px) scale(.9); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  78.26% { opacity: 1; transform: translate(0px, -11.3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.96% { opacity: 1; transform: translate(0px, -16.2px) scale(.3); animation-timing-function: steps(1, end); }
-  87.5%, 100% { opacity: 0; transform: none; }
+@keyframes la-move-up-ink {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  6.94% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.83% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  96.53%, 100% { opacity: 0; transform: scale(0); }
 }
-@keyframes la-move-up-gaze {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  22.28%, 33.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  39.67%, 86.96% { opacity: 1; transform: translate(0px, -1.5px); animation-timing-function: steps(1, end); }
-  87.5%, 100% { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-move-up .la-move-up__head, .la-move-up .la-move-up__shaft, .la-move-up .la-move-up__fx-ball, .la-move-up .la-move-up__gaze { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-move-up .la-move-up__head, .la-move-up .la-move-up__shaft, .la-move-up .la-move-up__fx-ink { animation: none !important; } }
 `
 
 export function MoveUpIcon({ size = 24, animate, className, ...props }: MoveUpIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const eyesId = `la-move-up-eyes-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,16 +51,10 @@ export function MoveUpIcon({ size = 24, animate, className, ...props }: MoveUpIc
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={eyesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-move-up__gaze" fill="#000" stroke="none" d="M10.25 16.45a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5zM13.75 16.45a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5z" />
-        </mask>
-      </defs>
       <path className="la-move-up__shaft" pathLength={1} d="M12 2v20" />
-      <path className="la-move-up__head" d="m8 6 4-4 4 4" />
-      <g className="la-move-up__fx-ball">
-        <circle className="la-move-up__fx-ball-in" cx="12" cy="18.2" r="4.7" fill="currentColor" stroke="none" mask={`url(#${eyesId})`} />
+      <g className="la-move-up__head">
+        <path className="la-move-up__fx-ink" fill="currentColor" stroke="none" d="M8 6l4-4 4 4v.4H8z" />
+        <path d="m8 6 4-4 4 4" />
       </g>
     </svg>
   )

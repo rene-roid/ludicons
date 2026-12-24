@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface TriangleExclamationPointIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,51 +6,39 @@ export interface TriangleExclamationPointIconProps extends Omit<SVGProps<SVGSVGE
   animate?: boolean
 }
 
-// High voltage: the exclamation mark is struck by a surge: it turns into a lightning bolt and the whole sign flashes on and
-// off with it, before the bolt burns out and the mark drops back into the sign.
+// Warning: the stem of the ! lifts and hammers down on its dot, and at the blow the whole sign lights up solid with the mark in white, twice, like a warning lamp.
+// The mark is cut out of the ink with a mask; the original mark is hidden while the sign is lit.
 const css = `
-.la-triangle-exclamation-point .la-triangle-exclamation-point__fx-bolt, .la-triangle-exclamation-point .la-triangle-exclamation-point__fx-sign { opacity: 0; }
-.la-triangle-exclamation-point:hover .la-triangle-exclamation-point__mark, .la-triangle-exclamation-point.la-on .la-triangle-exclamation-point__mark { animation: la-triangle-exclamation-point-jump 1.15s both, la-triangle-exclamation-point-gone 1.15s both; }
-.la-triangle-exclamation-point:hover .la-triangle-exclamation-point__fx-bolt, .la-triangle-exclamation-point.la-on .la-triangle-exclamation-point__fx-bolt { animation: la-triangle-exclamation-point-bolt 1.15s both; }
-.la-triangle-exclamation-point:hover .la-triangle-exclamation-point__fx-sign, .la-triangle-exclamation-point.la-on .la-triangle-exclamation-point__fx-sign { animation: la-triangle-exclamation-point-flash 1.15s both; }
-@keyframes la-triangle-exclamation-point-jump {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  10% { transform: translate(0px, -1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16% { transform: translate(0px, 0.6px); animation-timing-function: steps(1, end); }
-  72% { transform: translate(0px, -2.2px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  90%, 100% { transform: none; }
+.la-triangle-exclamation-point .la-triangle-exclamation-point__fx-lit { opacity: 0; }
+.la-triangle-exclamation-point:hover .la-triangle-exclamation-point__stem, .la-triangle-exclamation-point.la-on .la-triangle-exclamation-point__stem { animation: la-triangle-exclamation-point-stem 1s both; }
+.la-triangle-exclamation-point:hover .la-triangle-exclamation-point__mark, .la-triangle-exclamation-point.la-on .la-triangle-exclamation-point__mark { animation: la-triangle-exclamation-point-mark 1s both; }
+.la-triangle-exclamation-point:hover .la-triangle-exclamation-point__fx-lit, .la-triangle-exclamation-point.la-on .la-triangle-exclamation-point__fx-lit { animation: la-triangle-exclamation-point-lit 1s both; }
+@keyframes la-triangle-exclamation-point-stem {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18%, 24% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32%, 100% { transform: none; }
 }
-@keyframes la-triangle-exclamation-point-gone {
+@keyframes la-triangle-exclamation-point-mark {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  16% { opacity: 0; animation-timing-function: steps(1, end); }
-  72% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+  32% { opacity: 0; animation-timing-function: steps(1, end); }
+  50% { opacity: 1; animation-timing-function: steps(1, end); }
+  62% { opacity: 0; animation-timing-function: steps(1, end); }
+  90%, 100% { opacity: 1; }
 }
-@keyframes la-triangle-exclamation-point-bolt {
+@keyframes la-triangle-exclamation-point-lit {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  24% { opacity: 1; animation-timing-function: steps(1, end); }
-  31% { opacity: 0; animation-timing-function: steps(1, end); }
-  48% { opacity: 1; animation-timing-function: steps(1, end); }
-  55% { opacity: 0; animation-timing-function: steps(1, end); }
-  66% { opacity: 1; animation-timing-function: steps(1, end); }
-  72% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  32% { opacity: 1; animation-timing-function: steps(1, end); }
+  50% { opacity: 0; animation-timing-function: steps(1, end); }
+  62% { opacity: 1; animation-timing-function: steps(1, end); }
+  90%, 100% { opacity: 0; }
 }
-@keyframes la-triangle-exclamation-point-flash {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  16% { opacity: 1; animation-timing-function: steps(1, end); }
-  24% { opacity: 0; animation-timing-function: steps(1, end); }
-  31% { opacity: 1; animation-timing-function: steps(1, end); }
-  48% { opacity: 0; animation-timing-function: steps(1, end); }
-  55% { opacity: 1; animation-timing-function: steps(1, end); }
-  66% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-triangle-exclamation-point .la-triangle-exclamation-point__mark, .la-triangle-exclamation-point .la-triangle-exclamation-point__fx-bolt, .la-triangle-exclamation-point .la-triangle-exclamation-point__fx-sign { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-triangle-exclamation-point .la-triangle-exclamation-point__stem, .la-triangle-exclamation-point .la-triangle-exclamation-point__mark, .la-triangle-exclamation-point .la-triangle-exclamation-point__fx-lit { animation: none !important; } }
 `
 
 export function TriangleExclamationPointIcon({ size = 24, animate, className, ...props }: TriangleExclamationPointIconProps) {
-  const id = `la-triangle-exclamation-point-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const markId = `la-triangle-exclamation-point-mark-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,18 +55,19 @@ export function TriangleExclamationPointIcon({ size = 24, animate, className, ..
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-bolt`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path d="M12.9 7.6 8.6 14.1h2.9L10.7 18.9 15.4 12h-3z" fill="#000" stroke="#000" strokeWidth={0.8} />
+        <mask id={markId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <path d="M12 9v4M12 17h.01" stroke="black" />
         </mask>
       </defs>
       <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
       <g className="la-triangle-exclamation-point__mark">
-        <path d="M12 9v4" />
+        <path className="la-triangle-exclamation-point__stem" d="M12 9v4" />
         <path d="M12 17h.01" />
       </g>
-      <path className="la-triangle-exclamation-point__fx-sign" d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" fill="currentColor" mask={`url(#${id}-bolt)`} />
-      <path className="la-triangle-exclamation-point__fx-bolt" d="M12.9 7.6 8.6 14.1h2.9L10.7 18.9 15.4 12h-3z" fill="currentColor" strokeWidth={0.8} />
+      <g mask={`url(#${markId})`}>
+        <path className="la-triangle-exclamation-point__fx-lit" d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

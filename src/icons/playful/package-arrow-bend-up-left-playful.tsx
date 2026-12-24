@@ -22,11 +22,11 @@ const css = `
 .la-package-arrow-bend-up-left-playful:hover .la-package-arrow-bend-up-left-playful__box, .la-package-arrow-bend-up-left-playful.la-on .la-package-arrow-bend-up-left-playful__box { animation: la-package-arrow-bend-up-left-playful-box 1.35s both; }
 .la-package-arrow-bend-up-left-playful:hover .la-package-arrow-bend-up-left-playful__arrow, .la-package-arrow-bend-up-left-playful.la-on .la-package-arrow-bend-up-left-playful__arrow { animation: la-package-arrow-bend-up-left-playful-arrow 1.35s both; }
 @keyframes la-package-arrow-bend-up-left-playful-hole {
-  0% { opacity: 0; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: steps(1, end); }
-  5.93% { opacity: 1; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.07%, 62.22% { opacity: 1; d: path('M12 2 20.7 7 12 12 3.3 7z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.89% { opacity: 1; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: steps(1, end); }
-  68.96%, 100% { opacity: 0; d: path('M12 2 20.7 7 20.7 7 12 2z'); }
+  0% { opacity: 0; transform: translate(8.7px, -5px); animation-timing-function: steps(1, end); }
+  5.93% { opacity: 1; transform: translate(8.7px, -5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14.07%, 62.22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68.89% { opacity: 1; transform: translate(8.7px, -5px); animation-timing-function: steps(1, end); }
+  68.96%, 100% { opacity: 0; transform: translate(8.7px, -5px); }
 }
 @keyframes la-package-arrow-bend-up-left-playful-tape {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -73,6 +73,7 @@ const css = `
 export function PackageArrowBendUpLeftPlayfulIcon({ size = 24, animate, className, ...props }: PackageArrowBendUpLeftPlayfulIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const aboveId = `la-package-arrow-bend-up-left-playful-above-${uid}`
+  const lidId = `la-package-arrow-bend-up-left-playful-lid-la-package-arrow-bend-up-left-playful{uid}`
   const haloId = `la-package-arrow-bend-up-left-playful-halo-${uid}`
 
   return (
@@ -94,6 +95,9 @@ export function PackageArrowBendUpLeftPlayfulIcon({ size = 24, animate, classNam
         <clipPath id={aboveId}>
           <path d="M-6-14h36V7h-9.3L12 12 3.3 7H-6z" />
         </clipPath>
+        <clipPath id={lidId}>
+          <path d="M12 2 20.7 7 12 12 3.3 7z" />
+        </clipPath>
         <mask id={haloId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
           <rect x="-6" y="-6" width="36" height="36" fill="white" stroke="none" />
           <g clipPath={`url(#${aboveId})`}>
@@ -106,7 +110,9 @@ export function PackageArrowBendUpLeftPlayfulIcon({ size = 24, animate, classNam
       </defs>
       <g className="la-package-arrow-bend-up-left-playful__box">
         <g mask={`url(#${haloId})`}>
-          <path className="la-package-arrow-bend-up-left-playful__fx-hole" fill="currentColor" stroke="none" d="M12 2 20.7 7 12 12 3.3 7z" />
+          <g clipPath={`url(#la-package-arrow-bend-up-left-playful{lidId})`}>
+            <path className="la-package-arrow-bend-up-left-playful__fx-hole" fill="currentColor" stroke="none" d="M12 2 20.7 7 12 12 3.3 7z" />
+          </g>
           <path d="M21 15V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4" />
           <path className="la-package-arrow-bend-up-left-playful__tape" pathLength={1} d="m7.5 4.27 9 5.15" />
         </g>

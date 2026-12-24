@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface MonitorOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,60 +6,57 @@ export interface MonitorOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Switched off: the slash pulls out, the monitor heals and the screensaver comes on like in monitor, the logo bouncing about on the
-// black screen, but the slash strikes down through it, the picture dies on the spot and the blow knocks the monitor.
+// Switched off: the slash pulls back into its corner, the monitor heals and its screen lights up solid; then
+// the slash strikes through the light, which goes out from the cut to the corners.
 const css = `
-.la-monitor-off .la-monitor-off__fx-whole { opacity: 0; }
-.la-monitor-off .la-monitor-off__fx-off { opacity: 0; transform-box: view-box; transform-origin: 12px 10px; }
-.la-monitor-off .la-monitor-off__fx-logo { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-monitor-off:hover .la-monitor-off__knock, .la-monitor-off.la-on .la-monitor-off__knock { animation: la-monitor-off-knock 1.13s both; }
-.la-monitor-off:hover .la-monitor-off__cut, .la-monitor-off.la-on .la-monitor-off__cut { animation: la-monitor-off-cut 1.13s both; }
-.la-monitor-off:hover .la-monitor-off__fx-whole, .la-monitor-off.la-on .la-monitor-off__fx-whole { animation: la-monitor-off-whole 1.13s both; }
-.la-monitor-off:hover .la-monitor-off__fx-off, .la-monitor-off.la-on .la-monitor-off__fx-off { animation: la-monitor-off-off 1.13s both; }
-.la-monitor-off:hover .la-monitor-off__fx-logo, .la-monitor-off.la-on .la-monitor-off__fx-logo { animation: la-monitor-off-logo 1.13s both; }
-.la-monitor-off:hover .la-monitor-off__slash, .la-monitor-off.la-on .la-monitor-off__slash { animation: la-monitor-off-slash 1.13s both; }
-@keyframes la-monitor-off-knock {
-  0%, 70.71% { transform: none; animation-timing-function: steps(1, end); }
-  70.8% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  87.61%, 100% { transform: none; }
-}
-@keyframes la-monitor-off-cut {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  9.73% { opacity: 0; animation-timing-function: steps(1, end); }
-  68.14%, 100% { opacity: 1; }
-}
-@keyframes la-monitor-off-whole {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9.73% { opacity: 1; animation-timing-function: steps(1, end); }
-  68.14%, 100% { opacity: 0; }
-}
-@keyframes la-monitor-off-off {
-  0% { opacity: 0; transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  13.27% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.01%, 67.26% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  67.35%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-monitor-off-logo {
-  0%, 22.12% { opacity: 1; transform: translate(9px, 12px); animation-timing-function: linear; }
-  26.73% { opacity: 1; transform: translate(11.1px, 14.1px); animation-timing-function: linear; }
-  41.59% { opacity: 1; transform: translate(17.8px, 7.4px); animation-timing-function: linear; }
-  44.96% { opacity: 1; transform: translate(16.3px, 5.9px); animation-timing-function: linear; }
-  61.06%, 100% { opacity: 1; transform: translate(9px, 13.2px); }
+.la-monitor-off .la-monitor-off__fx-top, .la-monitor-off .la-monitor-off__fx-corner, .la-monitor-off .la-monitor-off__fx-light { opacity: 0; }
+.la-monitor-off .la-monitor-off__fx-light { transform-box: view-box; transform-origin: 12px 10px; }
+.la-monitor-off:hover .la-monitor-off__monitor, .la-monitor-off.la-on .la-monitor-off__monitor { animation: la-monitor-off-thud 1s both; }
+.la-monitor-off:hover .la-monitor-off__slash, .la-monitor-off.la-on .la-monitor-off__slash { animation: la-monitor-off-slash 1s both; }
+.la-monitor-off:hover .la-monitor-off__fx-light, .la-monitor-off.la-on .la-monitor-off__fx-light { animation: la-monitor-off-light 1s both; }
+.la-monitor-off:hover .la-monitor-off__cut, .la-monitor-off.la-on .la-monitor-off__cut { animation: la-monitor-off-cut 1s both; }
+.la-monitor-off:hover .la-monitor-off__fx-corner, .la-monitor-off.la-on .la-monitor-off__fx-corner { animation: la-monitor-off-corner 1s both; }
+.la-monitor-off:hover .la-monitor-off__fx-top, .la-monitor-off.la-on .la-monitor-off__fx-top { animation: la-monitor-off-top 1s both; }
+@keyframes la-monitor-off-thud {
+  0% { transform: none; animation-timing-function: linear; }
+  59% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-monitor-off-slash {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  11.59% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  61.06% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  70.8%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  13.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  49% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  59%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-monitor-off .la-monitor-off__knock, .la-monitor-off .la-monitor-off__cut, .la-monitor-off .la-monitor-off__fx-whole, .la-monitor-off .la-monitor-off__fx-off, .la-monitor-off .la-monitor-off__fx-logo, .la-monitor-off .la-monitor-off__slash { animation: none !important; } }
+@keyframes la-monitor-off-light {
+  0% { opacity: 0; transform: scaleY(.1); animation-timing-function: steps(1, end); }
+  16% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  90%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-monitor-off-cut {
+  0% { opacity: 0; stroke-width: 6px; animation-timing-function: steps(1, end); }
+  54% { opacity: 1; stroke-width: 6px; animation-timing-function: linear; }
+  67% { opacity: 1; stroke-width: 6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { opacity: 1; stroke-width: 24px; }
+}
+@keyframes la-monitor-off-corner {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  6% { opacity: 1; animation-timing-function: steps(1, end); }
+  56.5%, 100% { opacity: 0; }
+}
+@keyframes la-monitor-off-top {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  11.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  51%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-monitor-off .la-monitor-off__monitor, .la-monitor-off .la-monitor-off__slash, .la-monitor-off .la-monitor-off__fx-light, .la-monitor-off .la-monitor-off__cut, .la-monitor-off .la-monitor-off__fx-corner, .la-monitor-off .la-monitor-off__fx-top { animation: none !important; } }
 `
 
 export function MonitorOffIcon({ size = 24, animate, className, ...props }: MonitorOffIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const saverId = `la-monitor-off-saver-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -76,23 +73,22 @@ export function MonitorOffIcon({ size = 24, animate, className, ...props }: Moni
     >
       <style>{css}</style>
       <defs>
-        <mask id={saverId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <ellipse className="la-monitor-off__fx-logo" rx="2.8" ry="1.9" fill="black" stroke="none" />
+        <mask id={`la-monitor-off-lit-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-monitor-off__cut" stroke="#000" strokeWidth={6} d="m0 0 24 24" />
         </mask>
       </defs>
-      <g className="la-monitor-off__knock">
-        <g mask={`url(#${saverId})`}>
-          <rect className="la-monitor-off__fx-off" x="2" y="3" width="20" height="14" rx="2" fill="currentColor" stroke="none" />
+      <g className="la-monitor-off__monitor">
+        <path d="M17 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 1.184-1.826" />
+        <path d="M8.656 3H20a2 2 0 0 1 2 2v10a2 2 0 0 1-.293 1.042" />
+        <path className="la-monitor-off__fx-top" d="M3.184 3.174A2 2 0 0 1 4 3h4.656" />
+        <path className="la-monitor-off__fx-corner" d="M21.707 16.042A2 2 0 0 1 20 17h-3" />
+        <g mask={`url(#la-monitor-off-lit-${uid})`}>
+          <path className="la-monitor-off__fx-light" fill="currentColor" stroke="none" d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
         </g>
-        <rect className="la-monitor-off__fx-whole" x="2" y="3" width="20" height="14" rx="2" />
-        <g className="la-monitor-off__cut">
-          <path d="M17 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 1.184-1.826" />
-          <path d="M8.656 3H20a2 2 0 0 1 2 2v10a2 2 0 0 1-.293 1.042" />
-        </g>
+        <path className="la-monitor-off__slash" pathLength={1} d="m2 2 20 20" />
         <path d="M12 17v4" />
         <path d="M8 21h8" />
-        <path className="la-monitor-off__slash" pathLength={1} d="m2 2 20 20" />
       </g>
     </svg>
   )

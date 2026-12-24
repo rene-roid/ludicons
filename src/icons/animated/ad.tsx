@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface AdIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,37 +6,34 @@ export interface AdIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// You close it and it comes straight back: a pointer glides onto the ad and clicks, the ad shrinks away to nothing
-// under it, and the moment the coast is clear it pops up again, right over the pointer.
+// The next ad comes round: the panel in the frame slides up and out and another one follows it in, solid with
+// its letters in white; it stands for a beat, and the first one comes round again.
 const css = `
-.la-ad .la-ad__ad { transform-box: view-box; transform-origin: 12px 12px; }
-.la-ad .la-ad__fx-pointer { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
-.la-ad .la-ad__fx-halo { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
-.la-ad:hover .la-ad__ad, .la-ad.la-on .la-ad__ad { animation: la-ad-ad 0.96s both; }
-.la-ad:hover .la-ad__fx-pointer, .la-ad.la-on .la-ad__fx-pointer { animation: la-ad-pointer 0.96s both; }
-.la-ad:hover .la-ad__fx-halo, .la-ad.la-on .la-ad__fx-halo { animation: la-ad-pointer 0.96s both; }
-@keyframes la-ad-ad {
-  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  37.2% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49.2% { opacity: 1; transform: scale(.12); animation-timing-function: steps(1, end); }
-  49.32% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  70.8% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-  91.2%, 100% { opacity: 1; transform: none; }
+.la-ad .la-ad__fx-next { opacity: 0; }
+.la-ad:hover .la-ad__letters, .la-ad.la-on .la-ad__letters { animation: la-ad-letters 1s both; }
+.la-ad:hover .la-ad__fx-next, .la-ad.la-on .la-ad__fx-next { animation: la-ad-next 1s both; }
+@keyframes la-ad-letters {
+  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30% { transform: translate(0px, -14px); animation-timing-function: steps(1, end); }
+  31% { transform: translate(0px, 14px); animation-timing-function: steps(1, end); }
+  58% { transform: translate(0px, 14px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86%, 100% { transform: none; }
 }
-@keyframes la-ad-pointer {
-  0% { opacity: 0; transform: translate(15.4px, 15.4px) scale(.3); animation-timing-function: steps(1, end); }
-  2.4% { opacity: 1; transform: translate(15.4px, 15.4px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.8% { opacity: 1; transform: translate(12px, 12px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  37.2% { opacity: 1; transform: translate(12px, 12px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48%, 67.2% { opacity: 1; transform: translate(12px, 12px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72% { opacity: 1; transform: translate(12px, 12px) scale(.3); animation-timing-function: steps(1, end); }
-  72.12%, 100% { opacity: 0; transform: translate(12px, 12px) scale(.3); }
+@keyframes la-ad-next {
+  0% { opacity: 0; transform: translate(0px, 14px); animation-timing-function: steps(1, end); }
+  4% { opacity: 1; transform: translate(0px, 14px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30%, 58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86% { opacity: 1; transform: translate(0px, -14px); animation-timing-function: steps(1, end); }
+  87%, 100% { opacity: 0; transform: translate(0px, -14px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-ad .la-ad__ad, .la-ad .la-ad__fx-pointer, .la-ad .la-ad__fx-halo { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-ad .la-ad__letters, .la-ad .la-ad__fx-next { animation: none !important; } }
 `
 
 export function AdIcon({ size = 24, animate, className, ...props }: AdIconProps) {
-  const uid = `la-ad-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const frameId = `la-ad-frame-${uid}`
+  const cutId = `la-ad-cut-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -53,20 +50,25 @@ export function AdIcon({ size = 24, animate, className, ...props }: AdIconProps)
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${uid}-m`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path className="la-ad__fx-halo" fill="#000" stroke="#000" strokeWidth={4.4} d="M0 0l7.4 2.9-3.2 1.3L2.9 7.4z" />
+        <clipPath id={frameId}>
+          <path d="M2.5 5.5h19v13h-19z" />
+        </clipPath>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={cutId}>
+          <path d="M2 6h20v12H2z" fill="#fff" stroke="none" />
+          <path d="M10 13H6M10 15v-4a2 2 0 0 0-4 0v4M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z" stroke="#000" />
         </mask>
       </defs>
-      <g mask={`url(#${uid}-m)`}>
-        <g className="la-ad__ad">
+      <g clipPath={`url(#${frameId})`}>
+        <g className="la-ad__letters">
           <path d="M10 13H6" />
           <path d="M10 15v-4a2 2 0 0 0-4 0v4" />
           <path d="M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z" />
-          <rect x="2" y="5" width="20" height="14" rx="2" />
+        </g>
+        <g className="la-ad__fx-next">
+          <path className="la-ad__fx-next-in" fill="currentColor" stroke="none" mask={`url(#${cutId})`} d="M2 5h20v14H2z" />
         </g>
       </g>
-      <path className="la-ad__fx-pointer" fill="currentColor" strokeWidth={1.4} d="M0 0l7.4 2.9-3.2 1.3L2.9 7.4z" />
+      <rect x="2" y="5" width="20" height="14" rx="2" />
     </svg>
   )
 }

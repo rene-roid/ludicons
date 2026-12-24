@@ -16,12 +16,15 @@ const css = `
 .la-person-cycling-playful .la-person-cycling-playful__spin-f { transform-box: view-box; transform-origin: 18.5px 17.5px; }
 .la-person-cycling-playful .la-person-cycling-playful__spin-b { transform-box: view-box; transform-origin: 5.5px 17.5px; }
 .la-person-cycling-playful .la-person-cycling-playful__fx-moon { transform: scale(0); transform-box: view-box; transform-origin: 12px 12px; }
+.la-person-cycling-playful .la-person-cycling-playful__fx-limb-leg { transform-box: view-box; transform-origin: 9.3px 11.3px; }
+.la-person-cycling-playful .la-person-cycling-playful__fx-limb-leg2 { transform-box: view-box; transform-origin: 11.9px 13.9px; }
 .la-person-cycling-playful:hover .la-person-cycling-playful__fx-limb, .la-person-cycling-playful.la-on .la-person-cycling-playful__fx-limb { animation: la-person-cycling-playful-limb 1.65s both; }
 .la-person-cycling-playful:hover .la-person-cycling-playful__joined, .la-person-cycling-playful.la-on .la-person-cycling-playful__joined { animation: la-person-cycling-playful-joined 1.65s both; }
 .la-person-cycling-playful:hover .la-person-cycling-playful__ride, .la-person-cycling-playful.la-on .la-person-cycling-playful__ride { animation: la-person-cycling-playful-ride 1.65s both; }
-.la-person-cycling-playful:hover .la-person-cycling-playful__leg, .la-person-cycling-playful.la-on .la-person-cycling-playful__leg { animation: la-person-cycling-playful-leg 1.65s linear both; }
+.la-person-cycling-playful:hover .la-person-cycling-playful__fx-limb-leg, .la-person-cycling-playful.la-on .la-person-cycling-playful__fx-limb-leg { animation: la-person-cycling-playful-leg 1.65s linear both; }
 .la-person-cycling-playful:hover .la-person-cycling-playful__spin-f, .la-person-cycling-playful.la-on .la-person-cycling-playful__spin-f, .la-person-cycling-playful:hover .la-person-cycling-playful__spin-b, .la-person-cycling-playful.la-on .la-person-cycling-playful__spin-b { animation: la-person-cycling-playful-spin-f 1.65s both; }
 .la-person-cycling-playful:hover .la-person-cycling-playful__fx-moon, .la-person-cycling-playful.la-on .la-person-cycling-playful__fx-moon { animation: la-person-cycling-playful-moon 1.65s both; }
+.la-person-cycling-playful:hover .la-person-cycling-playful__fx-limb-leg2, .la-person-cycling-playful.la-on .la-person-cycling-playful__fx-limb-leg2 { animation: la-person-cycling-playful-leg2 1.65s linear both; }
 @keyframes la-person-cycling-playful-limb {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   0.06% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -42,30 +45,50 @@ const css = `
   90.91%, 100% { transform: none; }
 }
 @keyframes la-person-cycling-playful-leg {
-  0% { d: path('M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5'); }
-  6.06% { d: path('M9.3 11.3L11 12.9Q11.9 13.8 11.8 15.1L11.5 17.4'); }
-  10.91% { d: path('M9.3 11.3L11.4 12.4Q12.5 13.1 11.8 14.1L10.5 16.1'); }
-  14.55% { d: path('M9.3 11.3L11.6 11.7Q12.9 11.9 12.2 13L11 14.9'); }
-  18.18% { d: path('M9.3 11.3L11.6 11.1Q12.9 11 12.6 12.3L12.1 14.5'); }
-  20.61% { d: path('M9.3 11.3L11.6 11.2Q12.9 11.2 12.9 12.5L12.9 14.8'); }
-  24.24% { d: path('M9.3 11.3L11.6 11.9Q12.8 12.3 13.1 13.6L13.5 15.8'); }
-  30.3% { d: path('M9.3 11.3L11 13Q11.9 13.9 12.1 15.2L12.4 17.4'); }
-  33.94% { d: path('M9.3 11.3L11 12.9Q12 13.8 11.7 15L11.2 17.3'); }
-  37.58% { d: path('M9.3 11.3L11.3 12.6Q12.4 13.2 11.7 14.3L10.5 16.3'); }
-  41.21% { d: path('M9.3 11.3L11.6 11.9Q12.9 12.2 12.1 13.2L10.8 15.1'); }
-  44.85% { d: path('M9.3 11.3L11.6 11.2Q12.9 11.1 12.5 12.3L11.8 14.5'); }
-  48.48% { d: path('M9.3 11.3L11.6 11.3Q12.9 11.3 13 12.6L13 14.9'); }
-  52.12% { d: path('M9.3 11.3L11.5 12.1Q12.8 12.5 13 13.7L13.5 16'); }
-  55.76% { d: path('M9.3 11.3L11.1 12.8Q12.2 13.6 12.5 14.9L13 17.1'); }
-  59.39% { d: path('M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L11.9 17.5'); }
-  65.45% { d: path('M9.3 11.3L11.4 12.5Q12.5 13.1 11.8 14.2L10.5 16.1'); }
-  69.09% { d: path('M9.3 11.3L11.6 11.8Q12.9 12 12.2 13.1L10.9 15'); }
-  72.73% { d: path('M9.3 11.3L11.6 11.1Q12.9 11 12.6 12.3L12 14.5'); }
-  76.36% { d: path('M9.3 11.3L11.6 11.4Q12.9 11.4 13 12.7L13.1 15'); }
-  80% { d: path('M9.3 11.3L11.5 12.2Q12.7 12.6 13 13.9L13.5 16.2'); }
-  82.42% { d: path('M9.3 11.3L11.3 12.6Q12.4 13.3 12.7 14.6L13.3 16.8'); }
-  87.27% { d: path('M9.3 11.3L11.1 12.9Q12.1 13.7 12.3 15L12.8 17.2'); }
-  94.55%, 100% { d: path('M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5'); }
+  0% { transform: none; }
+  6.06% { transform: rotate(-1deg); }
+  10.91% { transform: rotate(-16deg); }
+  14.55% { transform: rotate(-36deg); }
+  18.18% { transform: rotate(-50deg); }
+  20.61% { transform: rotate(-47deg); }
+  30.3% { transform: none; }
+  33.94% { transform: rotate(-2deg); }
+  37.58% { transform: rotate(-13deg); }
+  44.85% { transform: rotate(-48deg); }
+  48.48% { transform: rotate(-45deg); }
+  55.76% { transform: rotate(-7deg); }
+  59.39% { transform: none; }
+  65.45% { transform: rotate(-16deg); }
+  72.73% { transform: rotate(-50deg); }
+  76.36% { transform: rotate(-43deg); }
+  82.42% { transform: rotate(-12deg); }
+  87.27% { transform: rotate(-4deg); }
+  94.55%, 100% { transform: none; }
+}
+@keyframes la-person-cycling-playful-leg2 {
+  0% { transform: none; }
+  6.06% { transform: rotate(9deg); }
+  10.91% { transform: rotate(51deg); }
+  14.55% { transform: rotate(69deg); }
+  18.18% { transform: rotate(64deg); }
+  20.61% { transform: rotate(48deg); }
+  24.24% { transform: rotate(19deg); }
+  30.3% { transform: rotate(-7deg); }
+  33.94% { transform: rotate(17deg); }
+  37.58% { transform: rotate(47deg); }
+  41.21%, 44.85% { transform: rotate(68deg); }
+  48.48% { transform: rotate(45deg); }
+  52.12% { transform: rotate(16deg); }
+  55.76% { transform: rotate(-5deg); }
+  59.39% { transform: rotate(2deg); }
+  65.45% { transform: rotate(51deg); }
+  69.09% { transform: rotate(69deg); }
+  72.73% { transform: rotate(66deg); }
+  76.36% { transform: rotate(42deg); }
+  80% { transform: rotate(13deg); }
+  82.42% { transform: rotate(-1deg); }
+  87.27% { transform: rotate(-5deg); }
+  94.55%, 100% { transform: none; }
 }
 @keyframes la-person-cycling-playful-spin-f {
   0% { transform: rotate(-1620deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -78,7 +101,7 @@ const css = `
   41.21%, 68.48% { transform: scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   83.03%, 100% { transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-person-cycling-playful .la-person-cycling-playful__fx-limb, .la-person-cycling-playful .la-person-cycling-playful__joined, .la-person-cycling-playful .la-person-cycling-playful__ride, .la-person-cycling-playful .la-person-cycling-playful__leg, .la-person-cycling-playful .la-person-cycling-playful__spin-f, .la-person-cycling-playful .la-person-cycling-playful__spin-b, .la-person-cycling-playful .la-person-cycling-playful__fx-moon { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-person-cycling-playful .la-person-cycling-playful__fx-limb, .la-person-cycling-playful .la-person-cycling-playful__joined, .la-person-cycling-playful .la-person-cycling-playful__ride, .la-person-cycling-playful .la-person-cycling-playful__fx-limb-leg, .la-person-cycling-playful .la-person-cycling-playful__spin-f, .la-person-cycling-playful .la-person-cycling-playful__spin-b, .la-person-cycling-playful .la-person-cycling-playful__fx-moon, .la-person-cycling-playful .la-person-cycling-playful__fx-limb-leg2 { animation: none !important; } }
 `
 
 export function PersonCyclingPlayfulIcon({ size = 24, animate, className, ...props }: PersonCyclingPlayfulIconProps) {
@@ -114,7 +137,10 @@ export function PersonCyclingPlayfulIcon({ size = 24, animate, className, ...pro
           </g>
           <g className="la-person-cycling-playful__ride" stroke="black" strokeWidth={2.3}>
             <path d="M9.408 11.408a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
-            <path className="la-person-cycling-playful__leg" d="M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5" />
+            <g className="la-person-cycling-playful__fx-limb-leg">
+              <path className="la-person-cycling-playful__fx-limb-s" d="M9.3 11.3L11.9 13.9" />
+              <path className="la-person-cycling-playful__fx-limb-leg2" d="M11.9 13.9L12 17.5" />
+            </g>
             <circle cx="16" cy="5" r="1" fill="black" />
             <circle cx="18.5" cy="17.5" r="3.5" />
             <circle cx="5.5" cy="17.5" r="3.5" />
@@ -131,7 +157,10 @@ export function PersonCyclingPlayfulIcon({ size = 24, animate, className, ...pro
           <circle cx="5.5" cy="17.5" r="3.5" />
           <g className="la-person-cycling-playful__fx-limb">
             <path className="la-person-cycling-playful__fx-limb-s" d="M9.408 11.408a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
-            <path className="la-person-cycling-playful__fx-limb-s la-person-cycling-playful__leg" d="M9.3 11.3L11 13Q11.9 13.9 11.9 15.2L12 17.5" />
+            <g className="la-person-cycling-playful__fx-limb-leg">
+              <path className="la-person-cycling-playful__fx-limb-s" d="M9.3 11.3L11.9 13.9" />
+              <path className="la-person-cycling-playful__fx-limb-leg2" d="M11.9 13.9L12 17.5" />
+            </g>
             <g strokeWidth={1.1}>
               <path className="la-person-cycling-playful__fx-limb-s la-person-cycling-playful__spin-f" d="M18.5 15.7v3.6" />
               <path className="la-person-cycling-playful__fx-limb-s la-person-cycling-playful__spin-b" d="M5.5 15.7v3.6" />

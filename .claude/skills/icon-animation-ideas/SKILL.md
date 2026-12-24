@@ -24,6 +24,10 @@ personality.** Obvious is good. A clock rings, a door opens, a ball bounces, a t
 something thrown in. The creativity goes into *how* it happens (the anticipation, the overshoot, the
 small reaction or punchline), not into inventing a surprising premise.
 
+**First rule, newer than everything below:** the default animation must fit a real web page: no gags, characters or
+niche readings on interface icons. Read "it has to fit a real web page" in the `animate-lucide-icon` skill. Jokes go in
+the Playful variant.
+
 **The user's latest feedback raises the bar above the levels described below.** An idea that comes down to "it
 leans / sways / tilts / slides over / nods" is rejected at any level: they called it lazy. They want something custom to
 each piece (headphones play notes, a user tries on a hat, a fingerprint scan opens a padlock). So a Crisp icon

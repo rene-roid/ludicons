@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SquareLetterPIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,51 +6,26 @@ export interface SquareLetterPIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Typed (shared by the square-letters): the P key pops up to its full height, showing its thick front edge,
-// waits a beat for the finger, and is struck home: it slams flush, the whole key dips and comes to rest.
-// The front edge is three __fx copies of the square's bottom edge, stacked from the foot up to the face's lower lip.
+// Switched on: light sweeps up from the bottom edge until the sign is solid with a white P, holds, and sweeps on out at the top.
+// The P is cut out of the ink with one mask and hidden under it with another, so it turns exactly along the edge of the light.
 const css = `
-.la-square-letter-p .la-square-letter-p__fx-foot, .la-square-letter-p .la-square-letter-p__fx-mid, .la-square-letter-p .la-square-letter-p__fx-lip { opacity: 0; }
-.la-square-letter-p:hover .la-square-letter-p__key, .la-square-letter-p.la-on .la-square-letter-p__key { animation: la-square-letter-p-key .9s both; }
-.la-square-letter-p:hover .la-square-letter-p__cap, .la-square-letter-p.la-on .la-square-letter-p__cap { animation: la-square-letter-p-cap .9s both; }
-.la-square-letter-p:hover .la-square-letter-p__glyph, .la-square-letter-p.la-on .la-square-letter-p__glyph { animation: la-square-letter-p-glyph .9s both; }
-.la-square-letter-p:hover .la-square-letter-p__fx-foot, .la-square-letter-p.la-on .la-square-letter-p__fx-foot { animation: la-square-letter-p-front .9s both; }
-.la-square-letter-p:hover .la-square-letter-p__fx-mid, .la-square-letter-p.la-on .la-square-letter-p__fx-mid { animation: la-square-letter-p-front .9s both, la-square-letter-p-mid .9s both; }
-.la-square-letter-p:hover .la-square-letter-p__fx-lip, .la-square-letter-p.la-on .la-square-letter-p__fx-lip { animation: la-square-letter-p-front .9s both, la-square-letter-p-lip .9s both; }
-@keyframes la-square-letter-p-key {
-  0%, 46.9% { transform: none; animation-timing-function: linear; }
-  47%, 62% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
-  86%, 100% { transform: none; }
+.la-square-letter-p .la-square-letter-p__fx-ink { opacity: 0; }
+.la-square-letter-p:hover .la-square-letter-p__fx-ink, .la-square-letter-p.la-on .la-square-letter-p__fx-ink { animation: la-square-letter-p-ink 0.95s both; }
+@keyframes la-square-letter-p-ink {
+  0% { opacity: 1; transform: translateY(18px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  28%, 66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { opacity: 1; transform: translateY(-19px); animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-square-letter-p-cap {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  18%, 40% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47%, 100% { transform: none; }
-}
-@keyframes la-square-letter-p-glyph {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  18%, 40% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47%, 100% { transform: none; }
-}
-@keyframes la-square-letter-p-mid {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  18%, 40% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47%, 100% { transform: none; }
-}
-@keyframes la-square-letter-p-lip {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  18%, 40% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47%, 100% { transform: none; }
-}
-@keyframes la-square-letter-p-front {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  .1%, 46.9% { opacity: 1; animation-timing-function: steps(1, end); }
-  47%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-letter-p .la-square-letter-p__key, .la-square-letter-p .la-square-letter-p__cap, .la-square-letter-p .la-square-letter-p__glyph, .la-square-letter-p .la-square-letter-p__fx-foot, .la-square-letter-p .la-square-letter-p__fx-mid, .la-square-letter-p .la-square-letter-p__fx-lip { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-letter-p .la-square-letter-p__fx-ink { animation: none !important; } }
 `
 
 export function SquareLetterPIcon({ size = 24, animate, className, ...props }: SquareLetterPIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const frameId = `la-square-letter-p-frame-${uid}`
+  const cutId = `la-square-letter-p-cut-${uid}`
+  const underId = `la-square-letter-p-under-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,13 +41,26 @@ export function SquareLetterPIcon({ size = 24, animate, className, ...props }: S
       {...props}
     >
       <style>{css}</style>
-      <g className="la-square-letter-p__key">
-        <path className="la-square-letter-p__fx-foot" d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2" />
-        <path className="la-square-letter-p__fx-mid" d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2" />
-        <path className="la-square-letter-p__fx-lip" d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2" />
-        <rect className="la-square-letter-p__cap" width="18" height="18" x="3" y="3" rx="2" />
-        <g className="la-square-letter-p__glyph">
-          <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
+      <defs>
+        <clipPath id={frameId}>
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </clipPath>
+        <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" stroke="black" />
+        </mask>
+        <mask id={underId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <rect className="la-square-letter-p__fx-ink" x="3" y="3" width="18" height="18" fill="black" stroke="none" />
+        </mask>
+      </defs>
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <g mask={`url(#${underId})`}>
+        <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
+      </g>
+      <g clipPath={`url(#${frameId})`}>
+        <g mask={`url(#${cutId})`}>
+          <rect className="la-square-letter-p__fx-ink" x="3" y="3" width="18" height="18" fill="currentColor" stroke="none" />
         </g>
       </g>
     </svg>

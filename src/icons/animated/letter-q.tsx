@@ -6,33 +6,39 @@ export interface LetterQIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Q and A: the tail is pulled out of the bowl to make room, a question mark is asked inside it, stroke first and dot
-// after, and once it has been read it is taken back and the tail pokes in again.
+// Written afresh in bold: the far end reels in while the pen is already on its way, round the ring from the
+// top, then out through it for the tail; it holds, bold, and slims back to normal weight.
 const css = `
-.la-letter-q .la-letter-q__fx-hook, .la-letter-q .la-letter-q__fx-dot { opacity: 0; }
-.la-letter-q .la-letter-q__fx-dot { transform-box: view-box; transform-origin: 12px 15.6px; }
-.la-letter-q:hover .la-letter-q__tail, .la-letter-q.la-on .la-letter-q__tail { animation: la-letter-q-tail 1.15s both; }
-.la-letter-q:hover .la-letter-q__fx-hook, .la-letter-q.la-on .la-letter-q__fx-hook { animation: la-letter-q-ask 1.15s both; }
-.la-letter-q:hover .la-letter-q__fx-dot, .la-letter-q.la-on .la-letter-q__fx-dot { animation: la-letter-q-dot 1.15s both; }
-@keyframes la-letter-q-tail {
-  0%, 3% { stroke-dasharray: 7.2 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16%, 80% { stroke-dasharray: 3.2 9; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  93%, 100% { stroke-dasharray: 7.2 9; }
+.la-letter-q .la-letter-q__fx-ink1, .la-letter-q .la-letter-q__fx-ink2 { opacity: 0; }
+.la-letter-q:hover .la-letter-q__thin1, .la-letter-q.la-on .la-letter-q__thin1 { animation: la-letter-q-thin1 .91s both; }
+.la-letter-q:hover .la-letter-q__fx-ink1, .la-letter-q.la-on .la-letter-q__fx-ink1 { animation: la-letter-q-ink1 .91s both; }
+.la-letter-q:hover .la-letter-q__thin2, .la-letter-q.la-on .la-letter-q__thin2 { animation: la-letter-q-thin2 .91s both; }
+.la-letter-q:hover .la-letter-q__fx-ink2, .la-letter-q.la-on .la-letter-q__fx-ink2 { animation: la-letter-q-ink2 .91s both; }
+@keyframes la-letter-q-thin1 {
+  0% { stroke-dasharray: 1 0; stroke-dashoffset: .25; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  16.48% { stroke-dasharray: .66 .34; stroke-dashoffset: -.09; animation-timing-function: steps(1, end); }
+  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@keyframes la-letter-q-ask {
-  0%, 14% { opacity: 0; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  14.1% { opacity: 1; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36%, 66% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  82% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.92; animation-timing-function: steps(1, end); }
-  82.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -.92; }
+@keyframes la-letter-q-ink1 {
+  0% { opacity: 0; stroke-width: 2; stroke-dasharray: 0 1; stroke-dashoffset: -.75; animation-timing-function: steps(1, end); }
+  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: 0 1; stroke-dashoffset: -.75; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  45.75%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1 0; stroke-dashoffset: .25; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1 0; stroke-dashoffset: .25; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1 0; stroke-dashoffset: .25; }
 }
-@keyframes la-letter-q-dot {
-  0%, 35.9% { opacity: 0; transform: translateY(-2px); animation-timing-function: steps(1, end); }
-  36% { opacity: 1; transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43%, 84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  84.1%, 100% { opacity: 0; transform: none; }
+@keyframes la-letter-q-thin2 {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  16.48% { stroke-dasharray: .6 2; stroke-dashoffset: -.45; animation-timing-function: steps(1, end); }
+  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-q .la-letter-q__tail, .la-letter-q .la-letter-q__fx-hook, .la-letter-q .la-letter-q__fx-dot { animation: none !important; } }
+@keyframes la-letter-q-ink2 {
+  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .05 2; stroke-dashoffset: -.999; animation-timing-function: steps(1, end); }
+  45.75% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .05 2; stroke-dashoffset: -.999; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-q .la-letter-q__thin1, .la-letter-q .la-letter-q__fx-ink1, .la-letter-q .la-letter-q__thin2, .la-letter-q .la-letter-q__fx-ink2 { animation: none !important; } }
 `
 
 export function LetterQIcon({ size = 24, animate, className, ...props }: LetterQIconProps) {
@@ -51,10 +57,10 @@ export function LetterQIcon({ size = 24, animate, className, ...props }: LetterQ
       {...props}
     >
       <style>{css}</style>
-      <circle cx="12" cy="12" r="8" />
-      <path className="la-letter-q__tail" d="m20 20-5-5" />
-      <path className="la-letter-q__fx-hook" pathLength={1} d="M9.7 9.4a2.35 2.35 0 0 1 4.6.7c0 1.6-2.3 2-2.3 2.6" />
-      <path className="la-letter-q__fx-dot" d="M12 15.9h.01" />
+      <circle className="la-letter-q__thin1" pathLength={1} cx="12" cy="12" r="8" />
+      <path className="la-letter-q__thin2" pathLength={1} d="m20 20-5-5" />
+      <circle className="la-letter-q__fx-ink1" pathLength={1} cx="12" cy="12" r="8" />
+      <path className="la-letter-q__fx-ink2" pathLength={1} d="m20 20-5-5" />
     </svg>
   )
 }

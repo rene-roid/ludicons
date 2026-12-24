@@ -6,77 +6,51 @@ export interface ScanSquareIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// What is in the box? The brackets spread, the square is brought up close, and the laser runs down it like an X-ray
-// at the airport: behind it the box turns black, and there in white sits a rubber duck. The brackets snap in, and it
-// bobs twice, quack, quack; then the ink runs out and it is only a box again.
+// Captured: the brackets spread, a laser line runs down the square and leaves it solid behind it, and the
+// brackets snap in tight on it; then the ink runs out and they open again.
 const css = `
-.la-scan-square .la-scan-square__frame, .la-scan-square .la-scan-square__box, .la-scan-square .la-scan-square__duck { transform-box: view-box; transform-origin: 12px 12px; }
-.la-scan-square .la-scan-square__fx-laser, .la-scan-square .la-scan-square__fx-ink, .la-scan-square .la-scan-square__fx-shut, .la-scan-square .la-scan-square__fx-open { opacity: 0; }
-.la-scan-square:hover .la-scan-square__frame, .la-scan-square.la-on .la-scan-square__frame { animation: la-scan-square-frame 1.6s both; }
-.la-scan-square:hover .la-scan-square__box, .la-scan-square.la-on .la-scan-square__box { animation: la-scan-square-box 1.6s both; }
-.la-scan-square:hover .la-scan-square__level, .la-scan-square.la-on .la-scan-square__level { animation: la-scan-square-level 1.6s both; }
-.la-scan-square:hover .la-scan-square__fx-ink, .la-scan-square.la-on .la-scan-square__fx-ink { animation: la-scan-square-show-ink 1.6s both; }
-.la-scan-square:hover .la-scan-square__fx-laser, .la-scan-square.la-on .la-scan-square__fx-laser { animation: la-scan-square-show-laser 1.6s both; }
-.la-scan-square:hover .la-scan-square__duck, .la-scan-square.la-on .la-scan-square__duck { animation: la-scan-square-duck 1.6s both; }
-.la-scan-square:hover .la-scan-square__fx-shut, .la-scan-square.la-on .la-scan-square__fx-shut { animation: la-scan-square-show-shut 1.6s both; }
-.la-scan-square:hover .la-scan-square__fx-open, .la-scan-square.la-on .la-scan-square__fx-open { animation: la-scan-square-show-open 1.6s both; }
-@keyframes la-scan-square-frame {
+.la-scan-square .la-scan-square__fx-laser, .la-scan-square .la-scan-square__fx-ink { opacity: 0; }
+.la-scan-square .la-scan-square__tl { --x: -1; --y: -1; }
+.la-scan-square .la-scan-square__tr { --x: 1; --y: -1; }
+.la-scan-square .la-scan-square__br { --x: 1; --y: 1; }
+.la-scan-square .la-scan-square__bl { --x: -1; --y: 1; }
+.la-scan-square:hover .la-scan-square__corner, .la-scan-square.la-on .la-scan-square__corner { animation: la-scan-square-corner 1s both; }
+.la-scan-square:hover .la-scan-square__fx-laser, .la-scan-square.la-on .la-scan-square__fx-laser { animation: la-scan-square-laser 1s both; }
+.la-scan-square:hover .la-scan-square__level, .la-scan-square.la-on .la-scan-square__level { animation: la-scan-square-level 1s both; }
+.la-scan-square:hover .la-scan-square__fx-ink, .la-scan-square.la-on .la-scan-square__fx-ink { animation: la-scan-square-ink 1s both; }
+@keyframes la-scan-square-corner {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10%, 40% { transform: scale(1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43.13% { transform: scale(.98); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51.25%, 100% { transform: none; }
+  13%, 48% { transform: translate(calc(var(--x) * 1.1px), calc(var(--y) * 1.1px)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  54%, 69% { transform: translate(calc(var(--x) * -1.7px), calc(var(--y) * -1.7px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89%, 100% { transform: none; }
 }
-@keyframes la-scan-square-box {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12.5%, 80.63% { transform: scale(1.45); stroke-width: 1.38px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95%, 100% { transform: none; stroke-width: 2px; }
+@keyframes la-scan-square-laser {
+  0% { opacity: 0; transform: translate(0px, -0.5px); animation-timing-function: steps(1, end); }
+  11% { opacity: 1; transform: translate(0px, -0.5px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  48% { opacity: 1; transform: translate(0px, 12.5px); animation-timing-function: steps(1, end); }
+  48.5% { opacity: 0; transform: translate(0px, 12.5px); }
+  100% { opacity: 0; transform: translate(0px, 12.5px); }
 }
 @keyframes la-scan-square-level {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  15.56% { transform: translate(0px, -16px); animation-timing-function: linear; }
-  38.75%, 77.5% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.38% { transform: translate(0px, 16px); animation-timing-function: steps(1, end); }
-  90.63%, 100% { transform: none; }
+  0% { transform: translate(0px, -20px); animation-timing-function: steps(1, end); }
+  11% { transform: translate(0px, -18.5px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  48%, 69% { transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { transform: translate(0px, 19px); animation-timing-function: steps(1, end); }
+  90.5%, 100% { transform: none; }
 }
-@keyframes la-scan-square-show-ink {
+@keyframes la-scan-square-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  15.63% { opacity: 1; animation-timing-function: steps(1, end); }
-  89.38%, 100% { opacity: 0; }
-}
-@keyframes la-scan-square-show-laser {
-  0% { opacity: 0; transform: translate(0px, -8px); animation-timing-function: steps(1, end); }
-  15.63% { opacity: 1; transform: translate(0px, -8px); animation-timing-function: linear; }
-  38.75% { opacity: 1; transform: translate(0px, 8px); animation-timing-function: steps(1, end); }
-  38.81%, 100% { opacity: 0; transform: translate(0px, 8px); }
-}
-@keyframes la-scan-square-duck {
-  0%, 48.75% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.13% { transform: translate(0px, -1.1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  59.38%, 61.25% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65.63% { transform: translate(0px, -1.1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71.88%, 100% { transform: none; }
-}
-@keyframes la-scan-square-show-shut {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.06% { opacity: 1; animation-timing-function: steps(1, end); }
-  48.75% { opacity: 0; animation-timing-function: steps(1, end); }
-  58.13% { opacity: 1; animation-timing-function: steps(1, end); }
-  61.25% { opacity: 0; animation-timing-function: steps(1, end); }
-  70.63% { opacity: 1; animation-timing-function: steps(1, end); }
+  11% { opacity: 1; animation-timing-function: steps(1, end); }
   90%, 100% { opacity: 0; }
 }
-@keyframes la-scan-square-show-open {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  48.75% { opacity: 1; animation-timing-function: steps(1, end); }
-  58.13% { opacity: 0; animation-timing-function: steps(1, end); }
-  61.25% { opacity: 1; animation-timing-function: steps(1, end); }
-  70.63%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-scan-square .la-scan-square__frame, .la-scan-square .la-scan-square__box, .la-scan-square .la-scan-square__level, .la-scan-square .la-scan-square__fx-ink, .la-scan-square .la-scan-square__fx-laser, .la-scan-square .la-scan-square__duck, .la-scan-square .la-scan-square__fx-shut, .la-scan-square .la-scan-square__fx-open { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-scan-square .la-scan-square__corner, .la-scan-square .la-scan-square__fx-laser, .la-scan-square .la-scan-square__level, .la-scan-square .la-scan-square__fx-ink { animation: none !important; } }
 `
 
 export function ScanSquareIcon({ size = 24, animate, className, ...props }: ScanSquareIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const slitId = `la-scan-square-slit-${uid}`
+  const doneId = `la-scan-square-done-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -93,43 +67,25 @@ export function ScanSquareIcon({ size = 24, animate, className, ...props }: Scan
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-scan-square-level-${uid}`}>
-          <path className="la-scan-square__level" d="M0 4h24v16H0z" />
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={slitId}>
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-scan-square__fx-laser" stroke="#000" strokeWidth={5} d="M4 6h16" />
+        </mask>
+        <clipPath id={doneId}>
+          <path className="la-scan-square__level" d="M0 0h24v24H0z" />
         </clipPath>
-        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={`la-scan-square-slit-${uid}`}>
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-scan-square__fx-laser" stroke="#000" strokeWidth={3.8} d="M2 12h20" />
-        </mask>
-        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={`la-scan-square-duck-${uid}`}>
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <g className="la-scan-square__duck" fill="#000" stroke="none">
-            <circle cx="13.1" cy="9.9" r="2.2" />
-            <path d="M7.3 11.4c.9 1 2.2 1.1 3.3.7.8-.3 1.3-.8 1.8-1.2h2.7c1.3 2.2.4 5.1-2.4 5.1h-2.3c-2.6 0-3.8-2.2-3.1-4.6z" />
-            <circle cx="13.6" cy="9.5" r=".65" fill="#fff" />
-            <path className="la-scan-square__fx-shut" d="m14.9 9.1 2.1.9-2.1 1z" />
-            <path className="la-scan-square__fx-open" d="m14.7 8.9 2.3-.4-1.6 1.5 1.6 1.7-2.4-.5z" />
-          </g>
-        </mask>
       </defs>
-      <g className="la-scan-square__frame">
-        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-      </g>
-      <g mask={`url(#la-scan-square-slit-${uid})`}>
-        <g className="la-scan-square__box">
-          <rect width="8" height="8" x="8" y="8" rx="1" />
-        </g>
-        <g clipPath={`url(#la-scan-square-level-${uid})`}>
-          <g mask={`url(#la-scan-square-duck-${uid})`}>
-            <g className="la-scan-square__box">
-              <rect className="la-scan-square__fx-ink" x="8" y="8" width="8" height="8" rx="1" fill="currentColor" stroke="none" />
-            </g>
-          </g>
+      <path className="la-scan-square__corner la-scan-square__tl" d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path className="la-scan-square__corner la-scan-square__tr" d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path className="la-scan-square__corner la-scan-square__br" d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path className="la-scan-square__corner la-scan-square__bl" d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <g mask={`url(#${slitId})`}>
+        <rect width="8" height="8" x="8" y="8" rx="1" />
+        <g clipPath={`url(#${doneId})`}>
+          <path className="la-scan-square__fx-ink" fill="currentColor" d="M9 8h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
         </g>
       </g>
-      <path className="la-scan-square__fx-laser" strokeWidth={1.4} d="M4.8 12h14.4" />
+      <path className="la-scan-square__fx-laser" d="M4 6h16" />
     </svg>
   )
 }

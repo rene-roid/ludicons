@@ -6,44 +6,52 @@ export interface BracketsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// [ ] means to do, [x] means done: the arms reach out until the brackets close into a checkbox, a fat tick is
-// flicked into it, the box dips under the pen, and it opens up again.
+// A list of values: the brackets clap together, then are pushed wide apart as three values land between them
+// one after another; the values clear and the brackets close back to their place.
 const css = `
-.la-brackets .la-brackets__fx-arm-l, .la-brackets .la-brackets__fx-arm-r, .la-brackets .la-brackets__fx-tick { opacity: 0; }
-.la-brackets:hover .la-brackets__dip, .la-brackets.la-on .la-brackets__dip { animation: la-brackets-dip 1.15s both; }
-.la-brackets:hover .la-brackets__fx-arm-l, .la-brackets.la-on .la-brackets__fx-arm-l { animation: la-brackets-arm-l 1.15s both; }
-.la-brackets:hover .la-brackets__fx-arm-r, .la-brackets.la-on .la-brackets__fx-arm-r { animation: la-brackets-arm-r 1.15s both; }
-.la-brackets:hover .la-brackets__fx-tick, .la-brackets.la-on .la-brackets__fx-tick { animation: la-brackets-tick 1.15s both; }
-@keyframes la-brackets-dip {
-  0%, 16.52% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20.43% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  33.04%, 40.87% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44.78% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  57.39%, 100% { transform: none; }
+.la-brackets .la-brackets__fx-value1, .la-brackets .la-brackets__fx-value2, .la-brackets .la-brackets__fx-value3 { opacity: 0; }
+.la-brackets:hover .la-brackets__right, .la-brackets.la-on .la-brackets__right { animation: la-brackets-right 1s both; }
+.la-brackets:hover .la-brackets__left, .la-brackets.la-on .la-brackets__left { animation: la-brackets-left 1s both; }
+.la-brackets .la-brackets__fx-value1 { transform-box: view-box; transform-origin: 7px 12px; }
+.la-brackets:hover .la-brackets__fx-value1, .la-brackets.la-on .la-brackets__fx-value1 { animation: la-brackets-value1 1s both; }
+.la-brackets .la-brackets__fx-value2 { transform-box: view-box; transform-origin: 12px 12px; }
+.la-brackets:hover .la-brackets__fx-value2, .la-brackets.la-on .la-brackets__fx-value2 { animation: la-brackets-value2 1s both; }
+.la-brackets .la-brackets__fx-value3 { transform-box: view-box; transform-origin: 17px 12px; }
+.la-brackets:hover .la-brackets__fx-value3, .la-brackets.la-on .la-brackets__fx-value3 { animation: la-brackets-value3 1s both; }
+@keyframes la-brackets-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  15% { transform: translateX(-2.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 74% { transform: translateX(1.3px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-brackets-arm-l {
-  0% { opacity: 0; transform: translateX(-4px); animation-timing-function: steps(1, end); }
-  3.48% { opacity: 1; transform: translateX(-4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.52%, 76.52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92.17% { opacity: 1; transform: translateX(-4px); animation-timing-function: steps(1, end); }
-  92.61%, 100% { opacity: 0; transform: translateX(-4px); }
+@keyframes la-brackets-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  15% { transform: translateX(2.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 74% { transform: translateX(-1.3px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-brackets-arm-r {
-  0% { opacity: 0; transform: translateX(4px); animation-timing-function: steps(1, end); }
-  3.48% { opacity: 1; transform: translateX(4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.52%, 76.52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92.17% { opacity: 1; transform: translateX(4px); animation-timing-function: steps(1, end); }
-  92.61%, 100% { opacity: 0; transform: translateX(4px); }
+@keyframes la-brackets-value1 {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  20% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32%, 68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  76% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  76.4%, 100% { opacity: 0; transform: scale(.3); }
 }
-@keyframes la-brackets-tick {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.72; animation-timing-function: steps(1, end); }
-  26.09% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.72; animation-timing-function: linear; }
-  32.17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.62; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.87%, 68.7% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  78.26% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.8; animation-timing-function: steps(1, end); }
-  78.7%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.8; }
+@keyframes la-brackets-value2 {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  30% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  80% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  80.4%, 100% { opacity: 0; transform: scale(.3); }
 }
-@media (prefers-reduced-motion: reduce) { .la-brackets .la-brackets__dip, .la-brackets .la-brackets__fx-arm-l, .la-brackets .la-brackets__fx-arm-r, .la-brackets .la-brackets__fx-tick { animation: none !important; } }
+@keyframes la-brackets-value3 {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  40% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52%, 76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  84% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
+  84.4%, 100% { opacity: 0; transform: scale(.3); }
+}
+@media (prefers-reduced-motion: reduce) { .la-brackets .la-brackets__right, .la-brackets .la-brackets__left, .la-brackets .la-brackets__fx-value1, .la-brackets .la-brackets__fx-value2, .la-brackets .la-brackets__fx-value3 { animation: none !important; } }
 `
 
 export function BracketsIcon({ size = 24, animate, className, ...props }: BracketsIconProps) {
@@ -62,13 +70,11 @@ export function BracketsIcon({ size = 24, animate, className, ...props }: Bracke
       {...props}
     >
       <style>{css}</style>
-      <g className="la-brackets__dip">
-        <path d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3" />
-        <path d="M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" />
-        <path className="la-brackets__fx-arm-l" d="M9 3h3M9 21h3" />
-        <path className="la-brackets__fx-arm-r" d="M15 3h-3M15 21h-3" />
-        <path className="la-brackets__fx-tick" pathLength={1} strokeWidth="2.5" d="m8 12.3 2.8 2.9L16 9" />
-      </g>
+      <path className="la-brackets__right" d="M16 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-3" />
+      <path className="la-brackets__left" d="M8 21H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" />
+      <path className="la-brackets__fx-value1" strokeWidth={3.4} d="M7 12h.01" />
+      <path className="la-brackets__fx-value2" strokeWidth={3.4} d="M12 12h.01" />
+      <path className="la-brackets__fx-value3" strokeWidth={3.4} d="M17 12h.01" />
     </svg>
   )
 }

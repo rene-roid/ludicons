@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface ZoomOutIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,52 +6,28 @@ export interface ZoomOutIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Zooming out: two big eyes fill the glass and blink; it pulls back and they belong to a cat, further, and further
-// again, until the cat is a tiny speck.
+// Further away: the minus stretches wide across the glass, then the magnifier falls back into the distance and comes
+// home at its own size.
 const css = `
+.la-zoom-out .la-zoom-out__glass { transform-box: view-box; transform-origin: 12px 12px; }
 .la-zoom-out .la-zoom-out__mark { transform-box: view-box; transform-origin: 11px 11px; }
-.la-zoom-out .la-zoom-out__fx-cat { opacity: 0; transform-box: view-box; transform-origin: 11px 11px; }
-.la-zoom-out .la-zoom-out__eyes { transform-box: view-box; transform-origin: 11px 11px; }
-.la-zoom-out:hover .la-zoom-out__mark, .la-zoom-out.la-on .la-zoom-out__mark { animation: la-zoom-out-mark 1.25s both, la-zoom-out-hide-mark 1.25s steps(1, end) both; }
-.la-zoom-out:hover .la-zoom-out__fx-cat, .la-zoom-out.la-on .la-zoom-out__fx-cat { animation: la-zoom-out-cat 1.25s both, la-zoom-out-show-cat 1.25s steps(1, end) both; }
-.la-zoom-out:hover .la-zoom-out__eyes, .la-zoom-out.la-on .la-zoom-out__eyes { animation: la-zoom-out-eyes 1.25s both; }
+.la-zoom-out:hover .la-zoom-out__glass, .la-zoom-out.la-on .la-zoom-out__glass { animation: la-zoom-out-glass 0.85s both; }
+.la-zoom-out:hover .la-zoom-out__mark, .la-zoom-out.la-on .la-zoom-out__mark { animation: la-zoom-out-mark 0.85s both; }
+@keyframes la-zoom-out-glass {
+  0%, 28% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 66% { transform: scale(.55); stroke-width: 2.8; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; stroke-width: 2; }
+}
 @keyframes la-zoom-out-mark {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8.8%, 89.6% { transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  98.4%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  22%, 30% { transform: scale(1.6); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 66% { transform: scale(.85); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
-@keyframes la-zoom-out-hide-mark {
-  0% { opacity: 1; }
-  8.8% { opacity: 0; }
-  89.6% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@keyframes la-zoom-out-cat {
-  0%, 8.8% { transform: scale(1.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.4%, 38.4% { transform: scale(2.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  49.6%, 59.2% { transform: scale(.85); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  70.4%, 80% { transform: scale(.35); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  89.6%, 100% { transform: scale(.2); }
-}
-@keyframes la-zoom-out-show-cat {
-  0% { opacity: 0; }
-  8.8% { opacity: 1; }
-  89.6% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@keyframes la-zoom-out-eyes {
-  0%, 27.2% { transform: none; }
-  30%, 33.2% { transform: scaleY(.1); }
-  36%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-zoom-out .la-zoom-out__mark, .la-zoom-out .la-zoom-out__fx-cat, .la-zoom-out .la-zoom-out__eyes { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-zoom-out .la-zoom-out__glass, .la-zoom-out .la-zoom-out__mark { animation: none !important; } }
 `
 
 export function ZoomOutIcon({ size = 24, animate, className, ...props }: ZoomOutIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const lensId = `la-zoom-out-lens-${uid}`
-  const faceId = `la-zoom-out-face-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -67,27 +43,13 @@ export function ZoomOutIcon({ size = 24, animate, className, ...props }: ZoomOut
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={lensId}>
-          <path d="M3.6 11a7.4 7.4 0 1 0 14.8 0a7.4 7.4 0 1 0 -14.8 0z" />
-        </clipPath>
-        <mask id={faceId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="white" stroke="none" d="M0 0h24v24H0z" />
-          <g className="la-zoom-out__eyes" stroke="none">
-            <path fill="black" d="M7.3 11a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0zM11.7 11a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z" />
-            <path fill="white" d="M8.3 11a.5 1.1 0 1 0 1 0a.5 1.1 0 1 0 -1 0zM12.7 11a.5 1.1 0 1 0 1 0a.5 1.1 0 1 0 -1 0z" />
-          </g>
-          <path fill="black" stroke="none" d="M10.1 13.4h1.8l-.9 1.1z" />
-        </mask>
-      </defs>
-      <circle cx="11" cy="11" r="8" />
-      <line x1="21" x2="16.65" y1="21" y2="16.65" />
-      <g clipPath={`url(#${lensId})`}>
-        <g className="la-zoom-out__fx-cat">
-          <path className="la-zoom-out__fx-cat-art" mask={`url(#${faceId})`} fill="currentColor" stroke="none" d="M5.2 11.8 4.8 6.2Q4.8 5.4 5.6 5.8L8.6 7.4Q11 6.8 13.4 7.4L16.4 5.8Q17.2 5.4 17.2 6.2L16.8 11.8C16.8 15 14.2 16.6 11 16.6S5.2 15 5.2 11.8z" />
+      <g className="la-zoom-out__glass">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" x2="16.65" y1="21" y2="16.65" />
+        <g className="la-zoom-out__mark">
+          <line x1="8" x2="14" y1="11" y2="11" />
         </g>
       </g>
-      <line className="la-zoom-out__mark" x1="8" x2="14" y1="11" y2="11" />
     </svg>
   )
 }

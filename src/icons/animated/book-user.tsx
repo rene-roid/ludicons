@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface BookUserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,73 +6,33 @@ export interface BookUserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). The
-// person on it comes up close to see who is there, until their face fills the cover, breaks into a smile, winks at
-// you and steps back into the picture.
+// The next contact: a new page comes down over the cover and pushes the person out at the bottom, then the next person comes up on it,
+// head first with the shoulders just behind (as in contact).
 const css = `
-.la-book-user .la-book-user__fx-body, .la-book-user .la-book-user__fx-face, .la-book-user .la-book-user__fx-eyes, .la-book-user .la-book-user__fx-smile { opacity: 0; }
-.la-book-user .la-book-user__fx-face { transform-box: view-box; transform-origin: 12px 9.3px; }
-.la-book-user:hover .la-book-user__dip, .la-book-user.la-on .la-book-user__dip { animation: la-book-user-dip 1.25s both; }
-.la-book-user:hover .la-book-user__person, .la-book-user.la-on .la-book-user__person { animation: la-book-user-person 1.25s both; }
-.la-book-user:hover .la-book-user__fx-face, .la-book-user.la-on .la-book-user__fx-face { animation: la-book-user-face 1.25s both; }
-.la-book-user:hover .la-book-user__fx-body, .la-book-user.la-on .la-book-user__fx-body { animation: la-book-user-body 1.25s both; }
-.la-book-user:hover .la-book-user__fx-eyes, .la-book-user.la-on .la-book-user__fx-eyes { animation: la-book-user-eyes 1.25s both; }
-.la-book-user:hover .la-book-user__fx-smile, .la-book-user.la-on .la-book-user__fx-smile { animation: la-book-user-smile 1.25s both; }
-.la-book-user:hover .la-book-user__fx-eyes-wink, .la-book-user.la-on .la-book-user__fx-eyes-wink { animation: la-book-user-eyes-wink 1.25s both; }
-.la-book-user:hover .la-book-user__fx-eyes-open, .la-book-user.la-on .la-book-user__fx-eyes-open { animation: la-book-user-eyes-open 1.25s both; }
-@keyframes la-book-user-dip {
-  0%, 21.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.2% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.8%, 90.4% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  105.6% { transform: none; }
+.la-book-user__fx-page { opacity: 0; }
+.la-book-user:hover .la-book-user__head, .la-book-user.la-on .la-book-user__head { animation: la-book-user-head .9s both; }
+.la-book-user:hover .la-book-user__shoulders, .la-book-user.la-on .la-book-user__shoulders { animation: la-book-user-shoulders .9s both; }
+.la-book-user:hover .la-book-user__fx-page, .la-book-user.la-on .la-book-user__fx-page { animation: la-book-user-page .9s both; }
+@keyframes la-book-user-head {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  33.33%, 38.89% { transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  75.56%, 100% { transform: none; }
 }
-@keyframes la-book-user-person {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  4.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  90.4%, 100% { opacity: 1; }
+@keyframes la-book-user-shoulders {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  33.33%, 52.22% { transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  88.89%, 100% { transform: none; }
 }
-@keyframes la-book-user-face {
-  0% { opacity: 0; transform: translateY(-1.3px) scale(.455); stroke-width: 4.4px; animation-timing-function: steps(1, end); }
-  4.8% { opacity: 1; transform: translateY(-1.3px) scale(.455); stroke-width: 4.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  23.2%, 72% { opacity: 1; transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90.4% { opacity: 1; transform: translateY(-1.3px) scale(.455); stroke-width: 4.4px; animation-timing-function: steps(1, end); }
-  90.56%, 100% { opacity: 0; transform: translateY(-1.3px) scale(.455); stroke-width: 4.4px; }
+@keyframes la-book-user-page {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  33.33% { opacity: 1; transform: translateY(15px); animation-timing-function: steps(1, end); }
+  33.44%, 100% { opacity: 0; transform: translateY(15px); }
 }
-@keyframes la-book-user-body {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  4.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  18.4%, 76.8% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  90.4% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  90.56%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-book-user-eyes {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  21.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  72.8%, 100% { opacity: 0; }
-}
-@keyframes la-book-user-smile {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  29.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  72.8%, 100% { opacity: 0; }
-}
-@keyframes la-book-user-eyes-wink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  44.8% { opacity: 1; animation-timing-function: steps(1, end); }
-  59.2%, 100% { opacity: 0; }
-}
-@keyframes la-book-user-eyes-open {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  44.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  59.2%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-book-user .la-book-user__dip, .la-book-user .la-book-user__person, .la-book-user .la-book-user__fx-face, .la-book-user .la-book-user__fx-body, .la-book-user .la-book-user__fx-eyes, .la-book-user .la-book-user__fx-smile, .la-book-user .la-book-user__fx-eyes-wink, .la-book-user .la-book-user__fx-eyes-open { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-user .la-book-user__head, .la-book-user .la-book-user__shoulders, .la-book-user .la-book-user__fx-page { animation: none !important; } }
 `
 
 export function BookUserIcon({ size = 24, animate, className, ...props }: BookUserIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const pageId = `la-book-user-page-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -89,27 +49,16 @@ export function BookUserIcon({ size = 24, animate, className, ...props }: BookUs
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={pageId}>
-          <path d="M4.5 2.5h15v13.5h-15z" />
+        <clipPath id={`la-book-user-cover-${uid}`}>
+          <path d="M4 2h16v14.500H4z" />
         </clipPath>
       </defs>
-      <g className="la-book-user__dip">
-        <g className="la-book-user__person">
-          <path d="M15 13a3 3 0 1 0-6 0" />
-          <circle cx="12" cy="8" r="2" />
-        </g>
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-        <g clipPath={`url(#${pageId})`}>
-          <path className="la-book-user__fx-body" d="M15 13a3 3 0 1 0-6 0" />
-          <circle className="la-book-user__fx-face" cx="12" cy="9.3" r="4.4" />
-        </g>
-        <g className="la-book-user__fx-eyes" strokeWidth="1.8">
-          <path className="la-book-user__fx-eyes-left" d="M10.3 8.5v.4" />
-          <path className="la-book-user__fx-eyes-open" d="M13.7 8.5v.4" />
-          <path className="la-book-user__fx-eyes-wink" strokeWidth="1.5" d="M13.1 8.8h1.3" />
-        </g>
-        <path className="la-book-user__fx-smile" strokeWidth="1.5" d="M10.3 11.1a2.4 2.4 0 0 0 3.4 0" />
+      <g clipPath={`url(#la-book-user-cover-${uid})`}>
+        <path className="la-book-user__shoulders" d="M15 13a3 3 0 1 0-6 0" />
+        <circle className="la-book-user__head" cx="12" cy="8" r="2" />
       </g>
+      <path className="la-book-user__fx-page" d="M6 2h13" />
+      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
     </svg>
   )
 }

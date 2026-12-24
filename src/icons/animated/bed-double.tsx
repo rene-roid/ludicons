@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface BedDoubleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,51 +6,25 @@ export interface BedDoubleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Tucked in together: two heads pop up from under the blanket, one on each pillow, and a heart swells up on the
-// blanket between them and beats twice; then they slip back under.
+// The bed is made: a thick cover is drawn up from the foot to the pillows in one smooth sweep, solid with a
+// white fold along its edge, lies there for a beat and is turned down again.
 const css = `
-.la-bed-double .la-bed-double__fx-head-l, .la-bed-double .la-bed-double__fx-head-r, .la-bed-double .la-bed-double__fx-heart { opacity: 0; }
-.la-bed-double .la-bed-double__fx-heart { transform-box: view-box; transform-origin: 12px 14.200px; }
-.la-bed-double:hover .la-bed-double__fx-head-l, .la-bed-double.la-on .la-bed-double__fx-head-l { animation: la-bed-double-fx-head-l 1300ms both; }
-.la-bed-double:hover .la-bed-double__fx-head-r, .la-bed-double.la-on .la-bed-double__fx-head-r { animation: la-bed-double-fx-head-r 1300ms both; }
-.la-bed-double:hover .la-bed-double__fx-heart, .la-bed-double.la-on .la-bed-double__fx-heart { animation: la-bed-double-fx-heart 1300ms both; }
-@keyframes la-bed-double-fx-head-l {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  3.08% { opacity: 1; transform: translate(0, 5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.69% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.77% { opacity: 1; transform: translate(0, 5px); animation-timing-function: steps(1, end); }
-  90.85% { opacity: 0; transform: translate(0, 5px); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(0, 5px); }
+.la-bed-double .la-bed-double__fx-cover { opacity: 0; }
+.la-bed-double:hover .la-bed-double__fx-cover, .la-bed-double.la-on .la-bed-double__fx-cover { animation: la-bed-double-cover 0.95s both; }
+@keyframes la-bed-double-cover {
+  0% { opacity: 0; transform: translate(0px, 9px); animation-timing-function: steps(1, end); }
+  2.11% { opacity: 1; transform: translate(0px, 9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.74%, 62.11% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.74% { opacity: 1; transform: translate(0px, 9px); animation-timing-function: steps(1, end); }
+  95.26%, 100% { opacity: 0; transform: translate(0px, 9px); }
 }
-@keyframes la-bed-double-fx-head-r {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  10.77% { opacity: 1; transform: translate(0, 5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.38% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.77% { opacity: 1; transform: translate(0, 5px); animation-timing-function: steps(1, end); }
-  90.85% { opacity: 0; transform: translate(0, 5px); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(0, 5px); }
-}
-@keyframes la-bed-double-fx-heart {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  29.23% { opacity: 1; transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  46.15% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50.77% { opacity: 1; transform: scale(1.25); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  58.46% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  61.54% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.15% { opacity: 1; transform: scale(1.25); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75.38% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.08% { opacity: 1; transform: scale(0.3); animation-timing-function: steps(1, end); }
-  83.15% { opacity: 0; transform: scale(0.3); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(0.3); }
-}
-@media (prefers-reduced-motion: reduce) { .la-bed-double .la-bed-double__fx-head-l, .la-bed-double .la-bed-double__fx-head-r, .la-bed-double .la-bed-double__fx-heart { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bed-double .la-bed-double__fx-cover { animation: none !important; } }
 `
 
 export function BedDoubleIcon({ size = 24, animate, className, ...props }: BedDoubleIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const bedId = `la-bed-double-bed-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,17 +41,17 @@ export function BedDoubleIcon({ size = 24, animate, className, ...props }: BedDo
     >
       <style>{css}</style>
       <defs>
-        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-bed-double-under-${id}`}><rect x="-12" y="-12" width="48" height="21.5" fill="#fff" stroke="none" /></mask>
+        <clipPath id={bedId}>
+          <path d="M2.5 18.5V12A1.5 1.5 0 0 1 4 10.5h16a1.5 1.5 0 0 1 1.5 1.5v6.5z" />
+        </clipPath>
       </defs>
+      <g clipPath={`url(#${bedId})`}>
+        <path className="la-bed-double__fx-cover" fill="currentColor" stroke="none" d="M2 9h20v3.6H2zM2 14h20v5H2z" />
+      </g>
       <path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
       <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
       <path d="M12 4v6" />
       <path d="M2 18h20" />
-      <g mask={`url(#la-bed-double-under-${id})`}>
-        <circle className="la-bed-double__fx-head-l" fill="currentColor" stroke="none" cx="8" cy="8.3" r="2.1" />
-        <circle className="la-bed-double__fx-head-r" fill="currentColor" stroke="none" cx="16" cy="8.3" r="2.1" />
-      </g>
-      <path className="la-bed-double__fx-heart" fill="currentColor" stroke="none" d="M12 16.5c-2-1.4-2.7-2.3-2.7-3.3a1.45 1.45 0 0 1 2.7-.8 1.45 1.45 0 0 1 2.7.8c0 1-.7 1.9-2.7 3.3z" />
     </svg>
   )
 }

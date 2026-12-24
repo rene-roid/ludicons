@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface WalletMinimalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,69 +6,38 @@ export interface WalletMinimalIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Nothing left in it: a moth flutters up out of the empty wallet, loops round, settles on the front of it, opens and
-// closes its wings, and flies back up and in at the top.
+// Paying: a solid bank card slides up out of the wallet, stands there for a beat, and drops back in with a
+// thump that presses the clasp shut.
 const css = `
+.la-wallet-minimal .la-wallet-minimal__fx-card { opacity: 0; }
 .la-wallet-minimal { overflow: visible; }
-.la-wallet-minimal .la-wallet-minimal__fx-top, .la-wallet-minimal .la-wallet-minimal__fx-free { opacity: 0; }
-.la-wallet-minimal .la-wallet-minimal__fx-moth, .la-wallet-minimal .la-wallet-minimal__fx-wings { transform-box: view-box; transform-origin: 0px 0px; opacity: 0; }
-.la-wallet-minimal:hover .la-wallet-minimal__fx-top, .la-wallet-minimal.la-on .la-wallet-minimal__fx-top { animation: la-wallet-minimal-fx-top 1.35s steps(1, end) both; }
-.la-wallet-minimal:hover .la-wallet-minimal__fx-free, .la-wallet-minimal.la-on .la-wallet-minimal__fx-free { animation: la-wallet-minimal-fx-free 1.35s steps(1, end) both; }
-.la-wallet-minimal:hover .la-wallet-minimal__fx-moth, .la-wallet-minimal.la-on .la-wallet-minimal__fx-moth { animation: la-wallet-minimal-fx-moth 1.35s both; }
-.la-wallet-minimal:hover .la-wallet-minimal__fx-wings, .la-wallet-minimal.la-on .la-wallet-minimal__fx-wings { animation: la-wallet-minimal-fx-wings 1.35s both; }
-@keyframes la-wallet-minimal-fx-top {
-  0% { opacity: 0; }
-  8.89% { opacity: 1; }
-  19.26% { opacity: 0; }
-  82.22% { opacity: 1; }
-  91.11%, 100% { opacity: 0; }
+.la-wallet-minimal:hover .la-wallet-minimal__wallet, .la-wallet-minimal.la-on .la-wallet-minimal__wallet { animation: la-wallet-minimal-dip 0.9s both; }
+.la-wallet-minimal:hover .la-wallet-minimal__fx-card, .la-wallet-minimal.la-on .la-wallet-minimal__fx-card { animation: la-wallet-minimal-card 0.9s both; }
+.la-wallet-minimal:hover .la-wallet-minimal__clasp, .la-wallet-minimal.la-on .la-wallet-minimal__clasp { animation: la-wallet-minimal-clasp 0.9s both; }
+@keyframes la-wallet-minimal-dip {
+  0%, 66.67% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71.67% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.89%, 100% { transform: none; }
 }
-@keyframes la-wallet-minimal-fx-free {
-  0% { opacity: 0; }
-  19.26% { opacity: 1; }
-  82.22%, 100% { opacity: 0; }
+@keyframes la-wallet-minimal-card {
+  0% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
+  2.22% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30%, 50% { transform: translateY(-9.4px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  66.67% { transform: none; opacity: 1; animation-timing-function: steps(1, end); }
+  67.78%, 100% { transform: none; opacity: 0; }
 }
-@keyframes la-wallet-minimal-fx-moth {
-  0% { opacity: 1; transform: translate(9px, 7px); animation-timing-function: steps(1, end); }
-  8.89% { opacity: 1; transform: translate(9px, 7px) rotate(0deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.26% { opacity: 1; transform: translate(8px, -3.2px) rotate(-14deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  27.41% { opacity: 1; transform: translate(14px, -5.4px) rotate(14deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  34.81% { opacity: 1; transform: translate(19px, -1.2px) rotate(22deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  42.96% { opacity: 1; transform: translate(13.5px, 4px) rotate(-16deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50.37% { opacity: 1; transform: translate(10.6px, 13.6px) rotate(0deg); animation-timing-function: steps(1, end); }
-  66.67% { opacity: 1; transform: translate(10.6px, 13.6px) rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  74.81% { opacity: 1; transform: translate(14.6px, 3.5px) rotate(16deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82.22% { opacity: 1; transform: translate(12px, -3.6px) rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  91.11%, 100% { opacity: 1; transform: translate(12px, 7px) rotate(0deg); }
+@keyframes la-wallet-minimal-clasp {
+  0%, 65.56% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72.22%, 77.78% { stroke-width: 4.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.67%, 100% { stroke-width: 2px; }
 }
-@keyframes la-wallet-minimal-fx-wings {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  8.89% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  12.59% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  16.3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  20% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  23.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  27.41% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  31.11% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  34.81% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  38.52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  42.22% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  45.93% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  49.63% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  53.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  61.48% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  69.63% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  73.33% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  77.04% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  80.74% { opacity: 1; transform: scaleX(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  84.44% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  88.15%, 100% { opacity: 1; transform: scaleX(.42); }
-}
-@media (prefers-reduced-motion: reduce) { .la-wallet-minimal .la-wallet-minimal__fx-top, .la-wallet-minimal .la-wallet-minimal__fx-free, .la-wallet-minimal .la-wallet-minimal__fx-moth, .la-wallet-minimal .la-wallet-minimal__fx-wings { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-wallet-minimal .la-wallet-minimal__wallet, .la-wallet-minimal .la-wallet-minimal__fx-card, .la-wallet-minimal .la-wallet-minimal__clasp { animation: none !important; } }
 `
 
 export function WalletMinimalIcon({ size = 24, animate, className, ...props }: WalletMinimalIconProps) {
-  const id = `la-wallet-minimal-${useId().replace(/\W/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const overId = `la-wallet-minimal-over-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -85,23 +54,15 @@ export function WalletMinimalIcon({ size = 24, animate, className, ...props }: W
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`${id}-over`}><path d="M-20-30h64V1h-64z" /></clipPath>
-        <mask id={`${id}-gap`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <g className="la-wallet-minimal__fx-free"><g className="la-wallet-minimal__fx-moth"><g className="la-wallet-minimal__fx-wings"><path fill="#000" stroke="#000" strokeWidth={2.6} d="M0-2.4C2-3 4.6-3.6 6.2-3c.8.3.7 1 .3 1.7C5.7 0 4.6 1.3 3.5 1.9 3.7 3 3.1 3.9 2.2 3.9 1.3 3.9.5 3.2 0 2.2zM0-2.4C-2-3-4.6-3.6-6.2-3c-.8.3-.7 1-.3 1.7C-5.7 0-4.6 1.3-3.5 1.9-3.7 3-3.1 3.9-2.2 3.9-1.3 3.9-.5 3.2 0 2.2z" /></g></g></g>
-        </mask>
+        <clipPath id={overId}>
+          <path d="M0-10h24V7H0z" />
+        </clipPath>
       </defs>
-      <g mask={`url(#${id}-gap)`}>
-        <path d="M17 14h.01" />
+      <g className="la-wallet-minimal__wallet">
+        <path className="la-wallet-minimal__clasp" d="M17 14h.01" />
         <path d="M7 7h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14" />
-      </g>
-      <g>
-        <g className="la-wallet-minimal__fx-top" clipPath={`url(#${id}-over)`}><g className="la-wallet-minimal__fx-moth"><g className="la-wallet-minimal__fx-wings"><path className="la-wallet-minimal__fx-wings-art" fill="currentColor" stroke="none" d="M0-2.4C2-3 4.6-3.6 6.2-3c.8.3.7 1 .3 1.7C5.7 0 4.6 1.3 3.5 1.9 3.7 3 3.1 3.9 2.2 3.9 1.3 3.9.5 3.2 0 2.2zM0-2.4C-2-3-4.6-3.6-6.2-3c-.8.3-.7 1-.3 1.7C-5.7 0-4.6 1.3-3.5 1.9-3.7 3-3.1 3.9-2.2 3.9-1.3 3.9-.5 3.2 0 2.2z" /></g></g></g>
-        <g className="la-wallet-minimal__fx-free">
-          <g className="la-wallet-minimal__fx-moth">
-            <g className="la-wallet-minimal__fx-wings"><path className="la-wallet-minimal__fx-wings-art" fill="currentColor" stroke="none" d="M0-2.4C2-3 4.6-3.6 6.2-3c.8.3.7 1 .3 1.7C5.7 0 4.6 1.3 3.5 1.9 3.7 3 3.1 3.9 2.2 3.9 1.3 3.9.5 3.2 0 2.2zM0-2.4C-2-3-4.6-3.6-6.2-3c-.8.3-.7 1-.3 1.7C-5.7 0-4.6 1.3-3.5 1.9-3.7 3-3.1 3.9-2.2 3.9-1.3 3.9-.5 3.2 0 2.2z" /></g>
-            <path className="la-wallet-minimal__fx-moth-art" strokeWidth={1.1} d="M-.3-3-2-5.6M.3-3 2-5.6" /><path className="la-wallet-minimal__fx-moth-art" strokeWidth={1.9} d="M0-2.2v5.8" />
-          </g>
+        <g clipPath={`url(#${overId})`}>
+          <path className="la-wallet-minimal__fx-card" fill="currentColor" stroke="none" d="M7.4 7h9.2a1.4 1.4 0 0 1 1.4 1.4V20H6V8.4A1.4 1.4 0 0 1 7.4 7zM8 9v2.3h3V9z" fillRule="evenodd" />
         </g>
       </g>
     </svg>

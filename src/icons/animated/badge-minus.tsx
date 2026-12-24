@@ -6,51 +6,42 @@ export interface BadgeMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// The badge is made of metal: its rim floods inward until it is a solid seal, something happens on it in
-// the bare metal, and it opens up again from the middle.
-// On this one a plus is cut into it, and its upright folds down flat into the bar: one less. (badge-plus is the reverse.)
+// One taken away: the badge fills up solid while the bar draws in to its middle; the bar shoots out in white
+// across the full badge, and the ink is cleared out above and below it.
 const css = `
-.la-badge-minus .la-badge-minus__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-minus .la-badge-minus__bar, .la-badge-minus .la-badge-minus__hole, .la-badge-minus .la-badge-minus__band { transform-box: view-box; transform-origin: 12px 12px; }
 .la-badge-minus .la-badge-minus__fx-ink { opacity: 0; }
-.la-badge-minus .la-badge-minus__fx-bar, .la-badge-minus .la-badge-minus__fx-upright { opacity: 0; }
-.la-badge-minus .la-badge-minus__fx-upright { transform-box: view-box; transform-origin: 12px 12px; }
-.la-badge-minus:hover .la-badge-minus__hole, .la-badge-minus.la-on .la-badge-minus__hole { animation: la-badge-minus-hole 1.3s both; }
-.la-badge-minus:hover .la-badge-minus__fx-ink, .la-badge-minus.la-on .la-badge-minus__fx-ink { animation: la-badge-minus-ink 1.3s both; }
-.la-badge-minus:hover .la-badge-minus__fx-bar, .la-badge-minus.la-on .la-badge-minus__fx-bar { animation: la-badge-minus-bar 1.3s both; }
-.la-badge-minus:hover .la-badge-minus__fx-upright, .la-badge-minus.la-on .la-badge-minus__fx-upright { animation: la-badge-minus-upright 1.3s both; }
-@keyframes la-badge-minus-hole {
-  0% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
-  13% { transform: scale(0); animation-timing-function: steps(1, end); }
-  82% { transform: scale(.32); animation-timing-function: cubic-bezier(.3, .5, .7, 1); }
-  93% { transform: scale(1); }
-  100% { transform: scale(1); }
-}
+.la-badge-minus .la-badge-minus__band { transform: scaleY(0); }
+.la-badge-minus:hover .la-badge-minus__fx-ink, .la-badge-minus.la-on .la-badge-minus__fx-ink { animation: la-badge-minus-ink .88s both; }
+.la-badge-minus:hover .la-badge-minus__hole, .la-badge-minus.la-on .la-badge-minus__hole { animation: la-badge-minus-hole .88s both; }
+.la-badge-minus:hover .la-badge-minus__bar, .la-badge-minus.la-on .la-badge-minus__bar { animation: la-badge-minus-bar .88s both; }
+.la-badge-minus:hover .la-badge-minus__band, .la-badge-minus.la-on .la-badge-minus__band { animation: la-badge-minus-band .88s both; }
 @keyframes la-badge-minus-ink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
-  93.1% { opacity: 0; }
-  100% { opacity: 0; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.73%, 100% { opacity: 0; }
+}
+@keyframes la-badge-minus-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  22.73% { transform: scale(0); animation-timing-function: steps(1, end); }
+  97.84%, 100% { transform: none; }
 }
 @keyframes la-badge-minus-bar {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
-  14% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  22% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.73%, 32.95% { transform: scaleX(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45.45%, 63.64% { transform: scaleX(1.35); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.18%, 100% { transform: none; }
 }
-@keyframes la-badge-minus-upright {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; transform: none; animation-timing-function: steps(1, end); }
-  22% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: linear; }
-  42% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  60% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: rotate(90deg); animation-timing-function: steps(1, end); }
-  60.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: rotate(90deg); }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; transform: rotate(90deg); }
+@keyframes la-badge-minus-band {
+  0% { transform: scaleY(0); animation-timing-function: linear; }
+  59.09% { transform: scaleY(0); animation-timing-function: steps(1, end); }
+  59.2% { transform: scaleY(.22); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  95.45%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-badge-minus .la-badge-minus__hole, .la-badge-minus .la-badge-minus__fx-ink, .la-badge-minus .la-badge-minus__fx-bar, .la-badge-minus .la-badge-minus__fx-upright { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-minus .la-badge-minus__fx-ink, .la-badge-minus .la-badge-minus__hole, .la-badge-minus .la-badge-minus__bar, .la-badge-minus .la-badge-minus__band { animation: none !important; } }
 `
 
 export function BadgeMinusIcon({ size = 24, animate, className, ...props }: BadgeMinusIconProps) {
-  const id = `la-badge-minus-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -67,23 +58,22 @@ export function BadgeMinusIcon({ size = 24, animate, className, ...props }: Badg
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <g stroke="#000">
-            <path className="la-badge-minus__fx-bar" pathLength={1} d="M8 12h8" />
-            <path className="la-badge-minus__fx-upright" pathLength={1} d="M12 8v8" />
-            <path className="la-badge-minus__hole" fill="#000" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-          </g>
+        <mask id={`la-badge-minus-ink-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-badge-minus__bar" stroke="#000" d="M8 12h8" />
+          <path className="la-badge-minus__hole" fill="#000" stroke="none" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+          <path className="la-badge-minus__band" fill="#000" stroke="none" d="M0 1h24v22H0z" />
         </mask>
-        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path className="la-badge-minus__hole" fill="#fff" stroke="#fff" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+        <mask id={`la-badge-minus-bare-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path className="la-badge-minus__hole" fill="#fff" stroke="none" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+          <path className="la-badge-minus__band" fill="#fff" stroke="none" d="M0 4h24v16H0z" />
         </mask>
       </defs>
       <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
-      <g mask={`url(#${id}-bare)`}>
-        <line x1="8" x2="16" y1="12" y2="12" />
+      <g mask={`url(#la-badge-minus-bare-${uid})`}>
+        <line className="la-badge-minus__bar" x1="8" x2="16" y1="12" y2="12" />
       </g>
-      <g mask={`url(#${id}-ink)`}>
+      <g mask={`url(#la-badge-minus-ink-${uid})`}>
         <path className="la-badge-minus__fx-ink" fill="currentColor" stroke="none" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
       </g>
     </svg>

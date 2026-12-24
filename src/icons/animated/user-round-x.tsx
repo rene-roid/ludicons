@@ -6,38 +6,42 @@ export interface UserRoundXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Kicked out: the X winds up, lunges and boots the person, who goes tumbling off into the far distance and vanishes
-// with a twinkle; the X has the place to itself for a moment, then they come hurtling back and land in their place.
+// Removed: the X is struck again, one stroke after the other, and on the second the person's outline breaks up into
+// dashes, an empty seat; after a beat it closes up whole again.
 const css = `
-.la-user-round-x .la-user-round-x__x { transform-box: view-box; transform-origin: 19px 19px; }
-.la-user-round-x .la-user-round-x__person { transform-box: view-box; transform-origin: 10px 13px; }
-.la-user-round-x .la-user-round-x__fx-twinkle { transform-box: view-box; transform-origin: 4px 4.2px; opacity: 0; }
-.la-user-round-x:hover .la-user-round-x__x, .la-user-round-x.la-on .la-user-round-x__x { animation: la-user-round-x-kick 1.2s both; }
-.la-user-round-x:hover .la-user-round-x__person, .la-user-round-x.la-on .la-user-round-x__person { animation: la-user-round-x-fly 1.2s both; }
-.la-user-round-x:hover .la-user-round-x__fx-twinkle, .la-user-round-x.la-on .la-user-round-x__fx-twinkle { animation: la-user-round-x-twinkle 1.2s both; }
-@keyframes la-user-round-x-kick {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16%, 20% { transform: translate(.2px, .2px) rotate(24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27%, 31% { transform: translate(-4px, -3px) rotate(-40deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  46%, 80% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86% { transform: translateY(-1.6px); animation-timing-function: ease-in; }
-  94%, 100% { transform: none; }
+.la-user-round-x:hover .la-user-round-x__stroke-1, .la-user-round-x.la-on .la-user-round-x__stroke-1 { animation: la-user-round-x-stroke-1 .95s both; }
+.la-user-round-x:hover .la-user-round-x__stroke-2, .la-user-round-x.la-on .la-user-round-x__stroke-2 { animation: la-user-round-x-stroke-2 .95s both; }
+.la-user-round-x:hover .la-user-round-x__shoulders, .la-user-round-x.la-on .la-user-round-x__shoulders { animation: la-user-round-x-shoulders .95s both; }
+.la-user-round-x:hover .la-user-round-x__head, .la-user-round-x.la-on .la-user-round-x__head { animation: la-user-round-x-head .95s both; }
+@keyframes la-user-round-x-stroke-1 {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  9.47% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  9.58% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  13.68% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.21%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-user-round-x-fly {
-  0%, 26% { transform: none; stroke-width: 2; opacity: 1; animation-timing-function: cubic-bezier(.2, .4, .6, 1); }
-  49% { transform: translate(-6px, -8.8px) rotate(-300deg) scale(.08); stroke-width: 3.6; opacity: 1; animation-timing-function: steps(1, end); }
-  49.1%, 66% { transform: translate(-6px, -8.8px) rotate(-60deg) scale(.08); stroke-width: 3.6; opacity: 0; animation-timing-function: steps(1, end); }
-  66.1% { transform: translate(-6px, -8.8px) rotate(-60deg) scale(.08); stroke-width: 3.6; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  82% { transform: translateY(.9px); stroke-width: 2; opacity: 1; animation-timing-function: ease-out; }
-  94%, 100% { transform: none; stroke-width: 2; opacity: 1; }
+@keyframes la-user-round-x-stroke-2 {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  9.47% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  9.58% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  28.42% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.95%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-user-round-x-twinkle {
-  0%, 48% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  48.1% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { opacity: 1; transform: rotate(45deg); animation-timing-function: ease-in; }
-  66%, 100% { opacity: 0; transform: rotate(90deg) scale(.2); }
+@keyframes la-user-round-x-shoulders {
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  36.84% { stroke-width: 2; stroke-dasharray: 4.907 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45.26%, 66.32% { stroke-width: 1.4; stroke-dasharray: 1.4 3.507; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.63% { stroke-width: 2; stroke-dasharray: 4.907 0; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  92.74%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-x .la-user-round-x__x, .la-user-round-x .la-user-round-x__person, .la-user-round-x .la-user-round-x__fx-twinkle { animation: none !important; } }
+@keyframes la-user-round-x-head {
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  36.84% { stroke-width: 2; stroke-dasharray: 5.237 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45.26%, 66.32% { stroke-width: 1.4; stroke-dasharray: 1.5 3.737; stroke-dashoffset: -1.868; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.63% { stroke-width: 2; stroke-dasharray: 5.237 0; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  92.74%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-round-x .la-user-round-x__stroke-1, .la-user-round-x .la-user-round-x__stroke-2, .la-user-round-x .la-user-round-x__shoulders, .la-user-round-x .la-user-round-x__head { animation: none !important; } }
 `
 
 export function UserRoundXIcon({ size = 24, animate, className, ...props }: UserRoundXIconProps) {
@@ -56,15 +60,10 @@ export function UserRoundXIcon({ size = 24, animate, className, ...props }: User
       {...props}
     >
       <style>{css}</style>
-      <g className="la-user-round-x__person">
-        <path d="M2 21a8 8 0 0 1 11.531-7.18" />
-        <circle cx="10" cy="8" r="5" />
-      </g>
-      <path className="la-user-round-x__fx-twinkle" fill="currentColor" strokeWidth={1} d="M4 0.8000000000000003l.9 2.5 2.5 .9-2.5 .9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z" />
-      <g className="la-user-round-x__x">
-        <path d="m16.5 16.5 5 5" />
-        <path d="m21.5 16.5-5 5" />
-      </g>
+      <path className="la-user-round-x__shoulders" d="M2 21a8 8 0 0 1 11.531-7.18" />
+      <circle className="la-user-round-x__head" cx="10" cy="8" r="5" />
+      <path className="la-user-round-x__stroke-1" pathLength={1} d="m21.5 16.5-5 5" />
+      <path className="la-user-round-x__stroke-2" pathLength={1} d="m16.5 16.5 5 5" />
     </svg>
   )
 }

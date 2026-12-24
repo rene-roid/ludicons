@@ -6,79 +6,51 @@ export interface ScanQrCodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// What does it say? The brackets spread, a laser runs down the code, the brackets snap in, the pixels scramble,
-// and out comes a space invader; it marches, left, right, left, right, wiggling its legs, then the pixels scramble
-// again and it is only a code.
+// Read: the brackets spread, a laser line runs down the code and leaves its finder square solid behind it, the
+// brackets snap in on it, and then the ink runs out and the brackets open out.
 const css = `
-.la-scan-qr-code .la-scan-qr-code__frame { transform-box: view-box; transform-origin: 12px 12px; }
-.la-scan-qr-code .la-scan-qr-code__fx-laser, .la-scan-qr-code .la-scan-qr-code__fx-pose-a, .la-scan-qr-code .la-scan-qr-code__fx-pose-b, .la-scan-qr-code .la-scan-qr-code__fx-noise-1, .la-scan-qr-code .la-scan-qr-code__fx-noise-2 { opacity: 0; }
-.la-scan-qr-code:hover .la-scan-qr-code__frame, .la-scan-qr-code.la-on .la-scan-qr-code__frame { animation: la-scan-qr-code-frame 1.48s both; }
-.la-scan-qr-code:hover .la-scan-qr-code__fx-laser, .la-scan-qr-code.la-on .la-scan-qr-code__fx-laser { animation: la-scan-qr-code-show-laser 1.48s both; }
-.la-scan-qr-code:hover .la-scan-qr-code__code, .la-scan-qr-code.la-on .la-scan-qr-code__code { animation: la-scan-qr-code-code 1.48s both; }
-.la-scan-qr-code:hover .la-scan-qr-code__fx-noise-1, .la-scan-qr-code.la-on .la-scan-qr-code__fx-noise-1 { animation: la-scan-qr-code-show-noise-1 1.48s both; }
-.la-scan-qr-code:hover .la-scan-qr-code__fx-noise-2, .la-scan-qr-code.la-on .la-scan-qr-code__fx-noise-2 { animation: la-scan-qr-code-show-noise-2 1.48s both; }
-.la-scan-qr-code:hover .la-scan-qr-code__fx-pose-a, .la-scan-qr-code.la-on .la-scan-qr-code__fx-pose-a { animation: la-scan-qr-code-show-pose-a 1.48s both; }
-.la-scan-qr-code:hover .la-scan-qr-code__fx-pose-b, .la-scan-qr-code.la-on .la-scan-qr-code__fx-pose-b { animation: la-scan-qr-code-show-pose-b 1.48s both; }
-.la-scan-qr-code:hover .la-scan-qr-code__march, .la-scan-qr-code.la-on .la-scan-qr-code__march { animation: la-scan-qr-code-march 1.48s both; }
-@keyframes la-scan-qr-code-frame {
+.la-scan-qr-code .la-scan-qr-code__fx-laser, .la-scan-qr-code .la-scan-qr-code__fx-ink { opacity: 0; }
+.la-scan-qr-code .la-scan-qr-code__tl { --x: -1; --y: -1; }
+.la-scan-qr-code .la-scan-qr-code__tr { --x: 1; --y: -1; }
+.la-scan-qr-code .la-scan-qr-code__br { --x: 1; --y: 1; }
+.la-scan-qr-code .la-scan-qr-code__bl { --x: -1; --y: 1; }
+.la-scan-qr-code:hover .la-scan-qr-code__corner, .la-scan-qr-code.la-on .la-scan-qr-code__corner { animation: la-scan-qr-code-corner 1s both; }
+.la-scan-qr-code:hover .la-scan-qr-code__fx-laser, .la-scan-qr-code.la-on .la-scan-qr-code__fx-laser { animation: la-scan-qr-code-laser 1s both; }
+.la-scan-qr-code:hover .la-scan-qr-code__level, .la-scan-qr-code.la-on .la-scan-qr-code__level { animation: la-scan-qr-code-level 1s both; }
+.la-scan-qr-code:hover .la-scan-qr-code__fx-ink, .la-scan-qr-code.la-on .la-scan-qr-code__fx-ink { animation: la-scan-qr-code-ink 1s both; }
+@keyframes la-scan-qr-code-corner {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.135% { transform: scale(1.1); animation-timing-function: linear; }
-  30.405% { transform: scale(1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34.459% { transform: scale(0.94); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45.946%, 100% { transform: none; }
+  13%, 48% { transform: translate(calc(var(--x) * 1.1px), calc(var(--y) * 1.1px)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  54%, 69% { transform: translate(calc(var(--x) * -1px), calc(var(--y) * -1px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89%, 100% { transform: none; }
 }
-@keyframes la-scan-qr-code-show-laser {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  12.162% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31.757% { opacity: 1; transform: translateY(7px); animation-timing-function: steps(1, end); }
-  31.824%, 100% { opacity: 0; transform: translateY(7px); }
+@keyframes la-scan-qr-code-laser {
+  0% { opacity: 0; transform: translate(0px, -0.5px); animation-timing-function: steps(1, end); }
+  11% { opacity: 1; transform: translate(0px, -0.5px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  48% { opacity: 1; transform: translate(0px, 12.5px); animation-timing-function: steps(1, end); }
+  48.5% { opacity: 0; transform: translate(0px, 12.5px); }
+  100% { opacity: 0; transform: translate(0px, 12.5px); }
 }
-@keyframes la-scan-qr-code-code {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  35.811% { opacity: 0; animation-timing-function: steps(1, end); }
-  85.811%, 100% { opacity: 1; }
+@keyframes la-scan-qr-code-level {
+  0% { transform: translate(0px, -20px); animation-timing-function: steps(1, end); }
+  11% { transform: translate(0px, -18.5px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  48%, 69% { transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { transform: translate(0px, 19px); animation-timing-function: steps(1, end); }
+  90.5%, 100% { transform: none; }
 }
-@keyframes la-scan-qr-code-show-noise-1 {
+@keyframes la-scan-qr-code-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  35.811% { opacity: 1; animation-timing-function: steps(1, end); }
-  39.527% { opacity: 0; animation-timing-function: steps(1, end); }
-  82.095% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.811%, 100% { opacity: 0; }
+  11% { opacity: 1; animation-timing-function: steps(1, end); }
+  90%, 100% { opacity: 0; }
 }
-@keyframes la-scan-qr-code-show-noise-2 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  39.527% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.243% { opacity: 0; animation-timing-function: steps(1, end); }
-  78.378% { opacity: 1; animation-timing-function: steps(1, end); }
-  82.095%, 100% { opacity: 0; }
-}
-@keyframes la-scan-qr-code-show-pose-a {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.243% { opacity: 1; animation-timing-function: steps(1, end); }
-  51.689% { opacity: 0; animation-timing-function: steps(1, end); }
-  60.135% { opacity: 1; animation-timing-function: steps(1, end); }
-  68.581%, 100% { opacity: 0; }
-}
-@keyframes la-scan-qr-code-show-pose-b {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  51.689% { opacity: 1; animation-timing-function: steps(1, end); }
-  60.135% { opacity: 0; animation-timing-function: steps(1, end); }
-  68.581% { opacity: 1; animation-timing-function: steps(1, end); }
-  78.378%, 100% { opacity: 0; }
-}
-@keyframes la-scan-qr-code-march {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  43.243% { transform: none; animation-timing-function: steps(1, end); }
-  51.689% { transform: translateX(-1.3px); animation-timing-function: steps(1, end); }
-  60.135% { transform: none; animation-timing-function: steps(1, end); }
-  68.581% { transform: translateX(1.3px); animation-timing-function: steps(1, end); }
-  78.378%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-scan-qr-code .la-scan-qr-code__frame, .la-scan-qr-code .la-scan-qr-code__fx-laser, .la-scan-qr-code .la-scan-qr-code__code, .la-scan-qr-code .la-scan-qr-code__fx-noise-1, .la-scan-qr-code .la-scan-qr-code__fx-noise-2, .la-scan-qr-code .la-scan-qr-code__fx-pose-a, .la-scan-qr-code .la-scan-qr-code__fx-pose-b, .la-scan-qr-code .la-scan-qr-code__march { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-scan-qr-code .la-scan-qr-code__corner, .la-scan-qr-code .la-scan-qr-code__fx-laser, .la-scan-qr-code .la-scan-qr-code__level, .la-scan-qr-code .la-scan-qr-code__fx-ink { animation: none !important; } }
 `
 
 export function ScanQrCodeIcon({ size = 24, animate, className, ...props }: ScanQrCodeIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const slitId = `la-scan-qr-code-slit-${uid}`
+  const doneId = `la-scan-qr-code-done-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -95,32 +67,28 @@ export function ScanQrCodeIcon({ size = 24, animate, className, ...props }: Scan
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-scan-qr-code-slit-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={slitId}>
           <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-scan-qr-code__fx-laser" stroke="#000" strokeWidth="3.6" d="M2 12h20" />
+          <path className="la-scan-qr-code__fx-laser" stroke="#000" strokeWidth={5} d="M4 6h16" />
         </mask>
+        <clipPath id={doneId}>
+          <path className="la-scan-qr-code__level" d="M0 0h24v24H0z" />
+        </clipPath>
       </defs>
-      <g className="la-scan-qr-code__frame">
-        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-      </g>
-      <g className="la-scan-qr-code__code">
-        <g mask={`url(#la-scan-qr-code-slit-${uid})`}>
-          <path d="M17 12v4a1 1 0 0 1-1 1h-4" />
-          <path d="M17 8V7" />
-          <path d="M7 17h.01" />
-          <rect x="7" y="7" width="5" height="5" rx="1" />
+      <path className="la-scan-qr-code__corner la-scan-qr-code__tl" d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path className="la-scan-qr-code__corner la-scan-qr-code__tr" d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path className="la-scan-qr-code__corner la-scan-qr-code__br" d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path className="la-scan-qr-code__corner la-scan-qr-code__bl" d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <g mask={`url(#${slitId})`}>
+        <path d="M17 12v4a1 1 0 0 1-1 1h-4" />
+        <path d="M17 8V7" />
+        <path d="M7 17h.01" />
+        <rect x="7" y="7" width="5" height="5" rx="1" />
+        <g clipPath={`url(#${doneId})`}>
+          <path className="la-scan-qr-code__fx-ink" fill="currentColor" d="M8 7h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" />
         </g>
       </g>
-      <g className="la-scan-qr-code__march" fill="currentColor" stroke="none">
-        <path className="la-scan-qr-code__fx-pose-a" d="M10.65 6.6h2.7v1.41h-2.7zM9.3 7.95h5.4v1.41h-5.4zM7.95 9.3h8.1v1.41h-8.1zM6.6 10.65h2.7v1.41h-2.7zM10.65 10.65h2.7v1.41h-2.7zM14.7 10.65h2.7v1.41h-2.7zM6.6 12h10.8v1.41h-10.8zM9.3 13.35h1.35v1.41h-1.35zM13.35 13.35h1.35v1.41h-1.35zM7.95 14.7h1.35v1.41h-1.35zM10.65 14.7h2.7v1.41h-2.7zM14.7 14.7h1.35v1.41h-1.35zM6.6 16.05h1.35v1.35h-1.35zM9.3 16.05h1.35v1.35h-1.35zM13.35 16.05h1.35v1.35h-1.35zM16.05 16.05h1.35v1.35h-1.35z" />
-        <path className="la-scan-qr-code__fx-pose-b" d="M10.65 6.6h2.7v1.41h-2.7zM9.3 7.95h5.4v1.41h-5.4zM7.95 9.3h8.1v1.41h-8.1zM6.6 10.65h2.7v1.41h-2.7zM10.65 10.65h2.7v1.41h-2.7zM14.7 10.65h2.7v1.41h-2.7zM6.6 12h10.8v1.41h-10.8zM7.95 13.35h1.35v1.41h-1.35zM10.65 13.35h2.7v1.41h-2.7zM14.7 13.35h1.35v1.41h-1.35zM6.6 14.7h1.35v1.41h-1.35zM16.05 14.7h1.35v1.41h-1.35zM7.95 16.05h1.35v1.35h-1.35zM14.7 16.05h1.35v1.35h-1.35z" />
-      </g>
-      <path className="la-scan-qr-code__fx-noise-1" fill="currentColor" stroke="none" d="M6.6 6.6h2.7v1.41h-2.7zM10.65 6.6h1.35v1.41h-1.35zM14.7 6.6h2.7v1.41h-2.7zM6.6 7.95h1.35v1.41h-1.35zM10.65 7.95h2.7v1.41h-2.7zM16.05 7.95h1.35v1.41h-1.35zM7.95 9.3h2.7v1.41h-2.7zM13.35 9.3h1.35v1.41h-1.35zM16.05 9.3h1.35v1.41h-1.35zM6.6 10.65h1.35v1.41h-1.35zM9.3 10.65h1.35v1.41h-1.35zM12 10.65h2.7v1.41h-2.7zM9.3 12h2.7v1.41h-2.7zM13.35 12h1.35v1.41h-1.35zM16.05 12h1.35v1.41h-1.35zM6.6 13.35h2.7v1.41h-2.7zM13.35 13.35h2.7v1.41h-2.7zM7.95 14.7h1.35v1.41h-1.35zM10.65 14.7h1.35v1.41h-1.35zM16.05 14.7h1.35v1.41h-1.35zM6.6 16.05h2.7v1.35h-2.7zM10.65 16.05h2.7v1.35h-2.7zM14.7 16.05h1.35v1.35h-1.35z" />
-      <path className="la-scan-qr-code__fx-noise-2" fill="currentColor" stroke="none" d="M7.95 6.6h1.35v1.41h-1.35zM10.65 6.6h2.7v1.41h-2.7zM14.7 6.6h1.35v1.41h-1.35zM6.6 7.95h2.7v1.41h-2.7zM12 7.95h1.35v1.41h-1.35zM14.7 7.95h2.7v1.41h-2.7zM6.6 9.3h1.35v1.41h-1.35zM9.3 9.3h2.7v1.41h-2.7zM16.05 9.3h1.35v1.41h-1.35zM7.95 10.65h1.35v1.41h-1.35zM12 10.65h4.05v1.41h-4.05zM6.6 12h2.7v1.41h-2.7zM10.65 12h1.35v1.41h-1.35zM14.7 12h1.35v1.41h-1.35zM9.3 13.35h1.35v1.41h-1.35zM12 13.35h2.7v1.41h-2.7zM16.05 13.35h1.35v1.41h-1.35zM6.6 14.7h1.35v1.41h-1.35zM9.3 14.7h2.7v1.41h-2.7zM14.7 14.7h1.35v1.41h-1.35zM7.95 16.05h1.35v1.35h-1.35zM12 16.05h1.35v1.35h-1.35zM14.7 16.05h2.7v1.35h-2.7z" />
-      <path className="la-scan-qr-code__fx-laser" strokeWidth={1.4} d="M4.8 12h14.4" />
+      <path className="la-scan-qr-code__fx-laser" d="M4 6h16" />
     </svg>
   )
 }

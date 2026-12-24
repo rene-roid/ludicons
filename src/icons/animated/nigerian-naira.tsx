@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface NigerianNairaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,102 +6,40 @@ export interface NigerianNairaIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Life of the party: at a Nigerian party you spray the dancer with banknotes. The naira hops to the beat while solid notes
-// flutter down around it and pile up on the floor at its feet.
+// The sign is written: its upper bar is pulled out and the N runs off, and right behind it is written again in
+// one bold sweep, up, across and up; the bars strike through it from left to right, one after the other, and
+// the ink settles to its normal weight.
 const css = `
-.la-nigerian-naira { overflow: visible; }
-.la-nigerian-naira .la-nigerian-naira__sign { transform-box: view-box; transform-origin: 12px 20px; }
-.la-nigerian-naira .la-nigerian-naira__fx-n0, .la-nigerian-naira .la-nigerian-naira__fx-n1, .la-nigerian-naira .la-nigerian-naira__fx-n2, .la-nigerian-naira .la-nigerian-naira__fx-n3 { opacity: 0; }
-.la-nigerian-naira .la-nigerian-naira__fx-n0-in, .la-nigerian-naira .la-nigerian-naira__fx-n1-in, .la-nigerian-naira .la-nigerian-naira__fx-n2-in, .la-nigerian-naira .la-nigerian-naira__fx-n3-in { transform-box: view-box; transform-origin: 0px 0px; }
-.la-nigerian-naira:hover .la-nigerian-naira__sign, .la-nigerian-naira.la-on .la-nigerian-naira__sign { animation: la-nigerian-naira-sign 1.3s both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n0, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n0 { animation: la-nigerian-naira-fx-n0 1.3s steps(1, end) both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n1, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n1 { animation: la-nigerian-naira-fx-n1 1.3s steps(1, end) both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n2, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n2 { animation: la-nigerian-naira-fx-n2 1.3s steps(1, end) both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n3, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n3 { animation: la-nigerian-naira-fx-n3 1.3s steps(1, end) both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n0-in, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n0-in { animation: la-nigerian-naira-fx-n0-in 1.3s both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n1-in, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n1-in { animation: la-nigerian-naira-fx-n1-in 1.3s both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n2-in, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n2-in { animation: la-nigerian-naira-fx-n2-in 1.3s both; }
-.la-nigerian-naira:hover .la-nigerian-naira__fx-n3-in, .la-nigerian-naira.la-on .la-nigerian-naira__fx-n3-in { animation: la-nigerian-naira-fx-n3-in 1.3s both; }
-@keyframes la-nigerian-naira-sign {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  10% { transform: translateY(1px) rotate(0deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.46% { transform: translateY(-3.4px) rotate(-9deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25% { transform: translateY(1px) rotate(0deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33.85% { transform: translateY(-3.4px) rotate(9deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.38% { transform: translateY(1px) rotate(0deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.23% { transform: translateY(-3.4px) rotate(-9deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  55.77% { transform: translateY(1px) rotate(0deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64.62% { transform: translateY(-3.4px) rotate(9deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  71.15% { transform: translateY(1px) rotate(0deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.62% { transform: translateY(1px) rotate(0deg) scale(.6); stroke-width: 3px; animation-timing-function: steps(1, end); }
-  76.15% { transform: translateY(1px) rotate(0deg) scale(.6); stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.69%, 100% { transform: none; stroke-width: 2px; }
+.la-nigerian-naira:hover .la-nigerian-naira__sign, .la-nigerian-naira.la-on .la-nigerian-naira__sign { animation: la-nigerian-naira-weight 0.9s both; }
+.la-nigerian-naira:hover .la-nigerian-naira__n, .la-nigerian-naira.la-on .la-nigerian-naira__n { animation: la-nigerian-naira-n 0.9s both; }
+.la-nigerian-naira:hover .la-nigerian-naira__top, .la-nigerian-naira.la-on .la-nigerian-naira__top { animation: la-nigerian-naira-top 0.9s both; }
+.la-nigerian-naira:hover .la-nigerian-naira__low, .la-nigerian-naira.la-on .la-nigerian-naira__low { animation: la-nigerian-naira-low 0.9s both; }
+@keyframes la-nigerian-naira-weight {
+  0%, 24.44% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 78.89% { stroke-width: 2.7px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { stroke-width: 2px; }
 }
-@keyframes la-nigerian-naira-fx-n0 {
-  0% { opacity: 0; }
-  8.46% { opacity: 1; }
-  88.46%, 100% { opacity: 0; }
+@keyframes la-nigerian-naira-n {
+  0%, 5.56% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  55.56% { stroke-dasharray: 1.05 .5; stroke-dashoffset: -1.55; animation-timing-function: steps(1, end); }
+  56.11%, 100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; }
 }
-@keyframes la-nigerian-naira-fx-n1 {
-  0% { opacity: 0; }
-  15.38% { opacity: 1; }
-  88.46%, 100% { opacity: 0; }
+@keyframes la-nigerian-naira-top {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  14.44% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  14.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  44.44% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  56.67%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-nigerian-naira-fx-n2 {
-  0% { opacity: 0; }
-  24.62% { opacity: 1; }
-  88.46%, 100% { opacity: 0; }
+@keyframes la-nigerian-naira-low {
+  0%, 41.11% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  72.22% { stroke-dasharray: 1.05 .5; stroke-dashoffset: -1.55; animation-timing-function: steps(1, end); }
+  72.78%, 100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; }
 }
-@keyframes la-nigerian-naira-fx-n3 {
-  0% { opacity: 0; }
-  32.31% { opacity: 1; }
-  88.46%, 100% { opacity: 0; }
-}
-@keyframes la-nigerian-naira-fx-n0-in {
-  0% { transform: translate(1.6px, -9px) rotate(24deg); animation-timing-function: steps(1, end); }
-  8.46% { transform: translate(1.6px, -9px) rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  16.92% { transform: translate(2.9px, -1.5px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  25.38% { transform: translate(0.3px, 5.9px) rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  33.85% { transform: translate(2.9px, 13.4px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  42.31% { transform: translate(1.6px, 20.8px); animation-timing-function: steps(1, end); }
-  77.69% { transform: translate(1.6px, 20.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.46%, 100% { transform: translate(1.6px, 21.8px) scale(0); }
-}
-@keyframes la-nigerian-naira-fx-n1-in {
-  0% { transform: translate(22.4px, -9px) rotate(-26deg); animation-timing-function: steps(1, end); }
-  15.38% { transform: translate(22.4px, -9px) rotate(-26deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  23.85% { transform: translate(23.7px, -1.5px) rotate(26deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  32.31% { transform: translate(21.1px, 5.9px) rotate(-26deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40.77% { transform: translate(23.7px, 13.4px) rotate(26deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  49.23% { transform: translate(22.4px, 20.8px); animation-timing-function: steps(1, end); }
-  77.69% { transform: translate(22.4px, 20.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.46%, 100% { transform: translate(22.4px, 21.8px) scale(0); }
-}
-@keyframes la-nigerian-naira-fx-n2-in {
-  0% { transform: translate(22px, -9px) rotate(22deg); animation-timing-function: steps(1, end); }
-  24.62% { transform: translate(22px, -9px) rotate(22deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  33.08% { transform: translate(23.3px, -2.8px) rotate(-22deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  41.54% { transform: translate(20.7px, 3.5px) rotate(22deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  50% { transform: translate(23.3px, 9.8px) rotate(-22deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  58.46% { transform: translate(22px, 16px); animation-timing-function: steps(1, end); }
-  77.69% { transform: translate(22px, 16px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.46%, 100% { transform: translate(22px, 17px) scale(0); }
-}
-@keyframes la-nigerian-naira-fx-n3-in {
-  0% { transform: translate(2px, -9px) rotate(-24deg); animation-timing-function: steps(1, end); }
-  32.31% { transform: translate(2px, -9px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40.77% { transform: translate(3.3px, -2.8px) rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  49.23% { transform: translate(0.7px, 3.5px) rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  57.69% { transform: translate(3.3px, 9.8px) rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  66.15% { transform: translate(2px, 16px); animation-timing-function: steps(1, end); }
-  77.69% { transform: translate(2px, 16px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.46%, 100% { transform: translate(2px, 17px) scale(0); }
-}
-@media (prefers-reduced-motion: reduce) { .la-nigerian-naira .la-nigerian-naira__sign, .la-nigerian-naira .la-nigerian-naira__fx-n0, .la-nigerian-naira .la-nigerian-naira__fx-n1, .la-nigerian-naira .la-nigerian-naira__fx-n2, .la-nigerian-naira .la-nigerian-naira__fx-n3, .la-nigerian-naira .la-nigerian-naira__fx-n0-in, .la-nigerian-naira .la-nigerian-naira__fx-n1-in, .la-nigerian-naira .la-nigerian-naira__fx-n2-in, .la-nigerian-naira .la-nigerian-naira__fx-n3-in { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-nigerian-naira .la-nigerian-naira__sign, .la-nigerian-naira .la-nigerian-naira__n, .la-nigerian-naira .la-nigerian-naira__top, .la-nigerian-naira .la-nigerian-naira__low { animation: none !important; } }
 `
 
 export function NigerianNairaIcon({ size = 24, animate, className, ...props }: NigerianNairaIconProps) {
-  const id = `la-nigerian-naira-${useId().replace(/\W/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -117,22 +55,10 @@ export function NigerianNairaIcon({ size = 24, animate, className, ...props }: N
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-dot`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <circle cx="0" cy="0" r="1.1" fill="#000" stroke="none" />
-        </mask>
-      </defs>
       <g className="la-nigerian-naira__sign">
-        <path d="M4 10h16" />
-        <path d="M4 14h16" />
-        <path d="M6 20V4.25a.25.25 0 0 1 .455-.143l11.09 15.786a.25.25 0 0 0 .455-.144V4" />
-      </g>
-      <g fill="currentColor" stroke="none">
-        <g className="la-nigerian-naira__fx-n0"><g className="la-nigerian-naira__fx-n0-in"><path className="la-nigerian-naira__fx-n0-in-art" mask={`url(#${id}-dot)`} d="M-3.4-2h6.8a.6.6 0 0 1 .6.6v2.8a.6.6 0 0 1-.6.6h-6.8a.6.6 0 0 1-.6-.6v-2.8a.6.6 0 0 1 .6-.6z" /></g></g>
-        <g className="la-nigerian-naira__fx-n1"><g className="la-nigerian-naira__fx-n1-in"><path className="la-nigerian-naira__fx-n1-in-art" mask={`url(#${id}-dot)`} d="M-3.4-2h6.8a.6.6 0 0 1 .6.6v2.8a.6.6 0 0 1-.6.6h-6.8a.6.6 0 0 1-.6-.6v-2.8a.6.6 0 0 1 .6-.6z" /></g></g>
-        <g className="la-nigerian-naira__fx-n2"><g className="la-nigerian-naira__fx-n2-in"><path className="la-nigerian-naira__fx-n2-in-art" mask={`url(#${id}-dot)`} d="M-3.4-2h6.8a.6.6 0 0 1 .6.6v2.8a.6.6 0 0 1-.6.6h-6.8a.6.6 0 0 1-.6-.6v-2.8a.6.6 0 0 1 .6-.6z" /></g></g>
-        <g className="la-nigerian-naira__fx-n3"><g className="la-nigerian-naira__fx-n3-in"><path className="la-nigerian-naira__fx-n3-in-art" mask={`url(#${id}-dot)`} d="M-3.4-2h6.8a.6.6 0 0 1 .6.6v2.8a.6.6 0 0 1-.6.6h-6.8a.6.6 0 0 1-.6-.6v-2.8a.6.6 0 0 1 .6-.6z" /></g></g>
+        <path className="la-nigerian-naira__top" pathLength={1} d="M4 10h16" />
+        <path className="la-nigerian-naira__low" pathLength={1} d="M4 14h16" />
+        <path className="la-nigerian-naira__n" pathLength={1} d="M6 20V4.25a.25.25 0 0 1 .455-.143l11.09 15.786a.25.25 0 0 0 .455-.144V4" />
       </g>
     </svg>
   )

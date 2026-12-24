@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface VenusAndMarsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,79 +6,50 @@ export interface VenusAndMarsIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Better together: a face wakes up in the ring, with the arrow for an arm and the cross for feet. It leaps off the
-// ground and punches the air at once, as venus and mars do, and on the second leap a heart pops up beside it (base
-// of the gender signs: ring = head, mark = limbs).
+// The sign is drawn again in one bold stroke: ink runs from the foot of its cross up the stem and once round
+// the ring; the arrow, drawn in, shoots out as the ink goes by, and the bar of the cross strikes through.
 const css = `
-.la-venus-and-mars .la-venus-and-mars__fx-face { opacity: 0; }
-.la-venus-and-mars .la-venus-and-mars__fx-face-happy { opacity: 0; }
-.la-venus-and-mars .la-venus-and-mars__fx-heart { opacity: 0; transform-box: view-box; transform-origin: 5px 7.6px; }
-.la-venus-and-mars:hover .la-venus-and-mars__body, .la-venus-and-mars.la-on .la-venus-and-mars__body { animation: la-venus-and-mars-crouch 1.15s both; }
-.la-venus-and-mars:hover .la-venus-and-mars__arm, .la-venus-and-mars.la-on .la-venus-and-mars__arm { animation: la-venus-and-mars-pump 1.15s both; }
-.la-venus-and-mars:hover .la-venus-and-mars__feet, .la-venus-and-mars.la-on .la-venus-and-mars__feet { animation: la-venus-and-mars-leap 1.15s both; }
-.la-venus-and-mars:hover .la-venus-and-mars__fx-face, .la-venus-and-mars.la-on .la-venus-and-mars__fx-face { animation: la-venus-and-mars-face-show 1.15s both; }
-.la-venus-and-mars:hover .la-venus-and-mars__fx-face-open, .la-venus-and-mars.la-on .la-venus-and-mars__fx-face-open { animation: la-venus-and-mars-look 1.15s both; }
-.la-venus-and-mars:hover .la-venus-and-mars__fx-face-happy, .la-venus-and-mars.la-on .la-venus-and-mars__fx-face-happy { animation: la-venus-and-mars-beam 1.15s both; }
-.la-venus-and-mars:hover .la-venus-and-mars__fx-heart, .la-venus-and-mars.la-on .la-venus-and-mars__fx-heart { animation: la-venus-and-mars-heart 1.15s both; }
-@keyframes la-venus-and-mars-crouch {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  13.91% { transform: translate(-0.5px, 1.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.22% { transform: translate(0.3px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.26% { transform: translate(-0.5px, 1.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: translate(0.3px, -1px); animation-timing-function: linear; }
-  73.91% { transform: translate(0.3px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.57%, 100% { transform: none; }
+.la-venus-and-mars .la-venus-and-mars__fx-ink { opacity: 0; }
+.la-venus-and-mars:hover .la-venus-and-mars__fx-ink, .la-venus-and-mars.la-on .la-venus-and-mars__fx-ink { animation: la-venus-and-mars-ink 0.9s both; }
+.la-venus-and-mars:hover .la-venus-and-mars__arm, .la-venus-and-mars.la-on .la-venus-and-mars__arm { animation: la-venus-and-mars-arm 0.9s both; }
+.la-venus-and-mars:hover .la-venus-and-mars__arm-head, .la-venus-and-mars.la-on .la-venus-and-mars__arm-head { animation: la-venus-and-mars-arm-head 0.9s both; }
+.la-venus-and-mars:hover .la-venus-and-mars__bar, .la-venus-and-mars.la-on .la-venus-and-mars__bar { animation: la-venus-and-mars-bar 0.9s both, la-venus-and-mars-weight 0.9s both; }
+@keyframes la-venus-and-mars-ink {
+  0% { opacity: 0; stroke-width: 3.2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  10% { opacity: 1; stroke-width: 3.2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
+  58.89% { opacity: 1; stroke-width: 3.2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  81.11% { opacity: 1; stroke-width: 3.2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  97.89%, 100% { opacity: 0; stroke-width: 2px; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; }
 }
-@keyframes la-venus-and-mars-pump {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  13.91% { transform: translate(-3.1px, 3.1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.22% { transform: translate(0.8px, -0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.26% { transform: translate(-3.1px, 3.1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: translate(0.8px, -0.8px); animation-timing-function: linear; }
-  73.91% { transform: translate(0.8px, -0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.57%, 100% { transform: none; }
+@keyframes la-venus-and-mars-arm {
+  0% { stroke-dasharray: 1.1 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  18.89%, 41.11% { stroke-dasharray: 1.1 3; stroke-dashoffset: -0.33; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  55.56%, 81.11% { stroke-dasharray: 1.1 3; stroke-dashoffset: 0; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { stroke-dasharray: 1.1 3; stroke-dashoffset: 0; stroke-width: 2px; }
 }
-@keyframes la-venus-and-mars-leap {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  13.91% { transform: translate(0px, 0.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.22% { transform: translate(0px, -2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.26% { transform: translate(0px, 0.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: translate(0px, -2.4px); animation-timing-function: linear; }
-  73.91% { transform: translate(0px, -2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.57%, 100% { transform: none; }
+@keyframes la-venus-and-mars-arm-head {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  18.89%, 41.11% { transform: translate(-1.8px, 1.8px); stroke-width: 2px; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  55.56%, 81.11% { transform: none; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-venus-and-mars-face-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  6.09% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.48%, 100% { opacity: 0; }
+@keyframes la-venus-and-mars-bar {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  10% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  10.11% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  60% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  72.22%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-venus-and-mars-look {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  17.39% { opacity: 0; animation-timing-function: steps(1, end); }
-  34.78% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.48% { opacity: 0; animation-timing-function: steps(1, end); }
-  77.39%, 100% { opacity: 1; }
+@keyframes la-venus-and-mars-weight {
+  0%, 55.56% { stroke-width: 2px; animation-timing-function: steps(1, end); }
+  55.67%, 81.11% { stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { stroke-width: 2px; }
 }
-@keyframes la-venus-and-mars-beam {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  17.39% { opacity: 1; animation-timing-function: steps(1, end); }
-  34.78% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.48% { opacity: 1; animation-timing-function: steps(1, end); }
-  77.39%, 100% { opacity: 0; }
-}
-@keyframes la-venus-and-mars-heart {
-  0% { opacity: 0; transform: translate(2px, 3px) scale(0.2); animation-timing-function: steps(1, end); }
-  41.74% { opacity: 1; transform: translate(2px, 3px) scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.91% { opacity: 1; transform: none; animation-timing-function: linear; }
-  72.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  81.74% { opacity: 1; transform: translate(2px, 3px) scale(0.2); animation-timing-function: steps(1, end); }
-  81.83%, 100% { opacity: 0; transform: translate(2px, 3px) scale(0.2); }
-}
-@media (prefers-reduced-motion: reduce) { .la-venus-and-mars .la-venus-and-mars__body, .la-venus-and-mars .la-venus-and-mars__arm, .la-venus-and-mars .la-venus-and-mars__feet, .la-venus-and-mars .la-venus-and-mars__fx-face, .la-venus-and-mars .la-venus-and-mars__fx-face-open, .la-venus-and-mars .la-venus-and-mars__fx-face-happy, .la-venus-and-mars .la-venus-and-mars__fx-heart { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-venus-and-mars .la-venus-and-mars__fx-ink, .la-venus-and-mars .la-venus-and-mars__arm, .la-venus-and-mars .la-venus-and-mars__arm-head, .la-venus-and-mars .la-venus-and-mars__bar { animation: none !important; } }
 `
 
 export function VenusAndMarsIcon({ size = 24, animate, className, ...props }: VenusAndMarsIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -94,31 +65,12 @@ export function VenusAndMarsIcon({ size = 24, animate, className, ...props }: Ve
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-venus-and-mars-cut-${uid}`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <path fill="#fff" stroke="none" d="M-6-6h36v36h-36z" />
-          <circle className="la-venus-and-mars__body" cx="12" cy="11" r="5" fill="#000" stroke="none" />
-        </mask>
-      </defs>
-      <g mask={`url(#la-venus-and-mars-cut-${uid})`}>
-        <g className="la-venus-and-mars__arm">
-          <path d="M17 2h4v4" />
-          <path d="m21 2-5.46 5.46" />
-        </g>
-        <g className="la-venus-and-mars__feet">
-          <path d="M10 20h4" />
-          <path d="M12 16v6" />
-        </g>
-      </g>
-      <g className="la-venus-and-mars__body">
-        <circle cx="12" cy="11" r="5" />
-        <g className="la-venus-and-mars__fx-face">
-          <path className="la-venus-and-mars__fx-face-open" d="M10.36 10h.01M13.64 10h.01" />
-          <path className="la-venus-and-mars__fx-face-happy" strokeWidth={1.6} d="M9.21 10.4q0.82-2 1.64 0M13.15 10.4q0.82-2 1.64 0" />
-          <path className="la-venus-and-mars__fx-face-smile" strokeWidth={1.6} d="M10.11 12.39q1.89 1.97 3.77 0" />
-        </g>
-      </g>
-      <path className="la-venus-and-mars__fx-heart" fill="currentColor" stroke="none" d="M4.6 7.8C2.4 6.2 1 4.9 1 3.2A1.95 1.95 0 0 1 4.6 2.1 1.95 1.95 0 0 1 8.2 3.2C8.2 4.9 6.8 6.2 4.6 7.8z" />
+      <path className="la-venus-and-mars__bar" pathLength={1} d="M10 20h4" />
+      <path d="M12 16v6" />
+      <path className="la-venus-and-mars__arm-head" d="M17 2h4v4" />
+      <path className="la-venus-and-mars__arm" pathLength={1} d="m21 2-5.46 5.46" />
+      <circle cx="12" cy="11" r="5" />
+      <path className="la-venus-and-mars__fx-ink" pathLength={1} d="M12 22v-6a5 5 0 0 1 0-10 5 5 0 0 1 0 10" />
     </svg>
   )
 }

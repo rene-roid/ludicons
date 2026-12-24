@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface WholeWordIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,40 +6,47 @@ export interface WholeWordIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Match whole word: the bracket tries just the a, then just the b, no good; it opens out under both and the whole
-// word lights up as found, white letters on solid ink.
+// Match whole word: the bracket closes up under the first letter, tries the second one, and then opens out under the whole word. Its two ends
+// are stand-ins, and the line between them is a dash that follows them.
 const css = `
-.la-whole-word .la-whole-word__fx-ink { opacity: 0; }
-.la-whole-word:hover .la-whole-word__bracket, .la-whole-word.la-on .la-whole-word__bracket { animation: la-whole-word-try 1.2s both; }
-.la-whole-word:hover .la-whole-word__fx-ink-level, .la-whole-word.la-on .la-whole-word__fx-ink-level { animation: la-whole-word-found 1.2s both; }
-.la-whole-word:hover .la-whole-word__level, .la-whole-word.la-on .la-whole-word__level { animation: la-whole-word-found 1.2s both; }
-.la-whole-word:hover .la-whole-word__fx-ink, .la-whole-word.la-on .la-whole-word__fx-ink { animation: la-whole-word-ink-show 1.2s both; }
-@keyframes la-whole-word-try {
-  0% { d: path("M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1"); animation-timing-function: linear; }
-  2.5% { d: path("M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.83% { d: path("M11 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1"); animation-timing-function: linear; }
-  24.17% { d: path("M11 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.5% { d: path("M22 17v1c0 .5-.5 1-1 1H14c-.5 0-1-.5-1-1v-1"); animation-timing-function: linear; }
-  45% { d: path("M22 17v1c0 .5-.5 1-1 1H14c-.5 0-1-.5-1-1v-1"); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.33%, 100% { d: path("M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1"); }
+.la-whole-word .la-whole-word__fx-end-l, .la-whole-word .la-whole-word__fx-end-r, .la-whole-word .la-whole-word__fx-line { opacity: 0; }
+.la-whole-word:hover .la-whole-word__bracket, .la-whole-word.la-on .la-whole-word__bracket { animation: la-whole-word-bracket 0.9s both; }
+.la-whole-word:hover .la-whole-word__fx-end-l, .la-whole-word.la-on .la-whole-word__fx-end-l { animation: la-whole-word-end-l 0.9s both; }
+.la-whole-word:hover .la-whole-word__fx-end-r, .la-whole-word.la-on .la-whole-word__fx-end-r { animation: la-whole-word-end-r 0.9s both; }
+.la-whole-word:hover .la-whole-word__fx-line, .la-whole-word.la-on .la-whole-word__fx-line { animation: la-whole-word-line 0.9s both; }
+@keyframes la-whole-word-bracket {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1.11% { opacity: 0; animation-timing-function: steps(1, end); }
+  94.44%, 100% { opacity: 1; }
 }
-@keyframes la-whole-word-found {
-  0% { transform: none; animation-timing-function: linear; }
-  51.67% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.67% { transform: translate(0px, -17px); animation-timing-function: linear; }
-  83.33% { transform: translate(0px, -17px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.83%, 100% { transform: none; }
+@keyframes la-whole-word-end-l {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  1.11% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 30% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48.89%, 58.89% { opacity: 1; transform: translateX(10px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  84.44% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  94.44%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-whole-word-ink-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  51.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  95.92%, 100% { opacity: 0; }
+@keyframes la-whole-word-end-r {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  1.11% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 30% { opacity: 1; transform: translateX(-10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48.89%, 58.89% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  84.44% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  94.44%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-whole-word .la-whole-word__bracket, .la-whole-word .la-whole-word__fx-ink-level, .la-whole-word .la-whole-word__level, .la-whole-word .la-whole-word__fx-ink { animation: none !important; } }
+@keyframes la-whole-word-line {
+  0% { opacity: 0; stroke-dasharray: 18 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  1.11% { opacity: 1; stroke-dasharray: 18 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 30% { opacity: 1; stroke-dasharray: 8 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48.89%, 58.89% { opacity: 1; stroke-dasharray: 8 60; stroke-dashoffset: -10; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  84.44% { opacity: 1; stroke-dasharray: 18 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.44%, 100% { opacity: 0; stroke-dasharray: 18 60; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-whole-word .la-whole-word__bracket, .la-whole-word .la-whole-word__fx-end-l, .la-whole-word .la-whole-word__fx-end-r, .la-whole-word .la-whole-word__fx-line { animation: none !important; } }
 `
 
 export function WholeWordIcon({ size = 24, animate, className, ...props }: WholeWordIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -55,30 +62,14 @@ export function WholeWordIcon({ size = 24, animate, className, ...props }: Whole
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={`la-whole-word-page-${uid}`}>
-          <path className="la-whole-word__fx-ink-level" d="M0 20h24v18H0z" />
-        </clipPath>
-        <clipPath id={`la-whole-word-plain-${uid}`}>
-          <path className="la-whole-word__level" d="M0 0h24v20H0z" />
-        </clipPath>
-        <mask id={`la-whole-word-word-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <circle cx="7" cy="12" r="3" stroke="#000" />
-          <path stroke="#000" d="M10 9v6M14 7v8" />
-          <circle cx="17" cy="12" r="3" stroke="#000" />
-        </mask>
-      </defs>
-      <g clipPath={`url(#la-whole-word-plain-${uid})`}>
-        <circle cx="7" cy="12" r="3" />
-        <path d="M10 9v6" />
-        <circle cx="17" cy="12" r="3" />
-        <path d="M14 7v8" />
-      </g>
+      <circle cx="7" cy="12" r="3" />
+      <path d="M10 9v6" />
+      <circle cx="17" cy="12" r="3" />
+      <path d="M14 7v8" />
       <path className="la-whole-word__bracket" d="M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1" />
-      <g className="la-whole-word__fx-ink" clipPath={`url(#la-whole-word-page-${uid})`}>
-        <rect className="la-whole-word__fx-ink-page" x="1" y="4" width="22" height="16" rx="2" fill="currentColor" stroke="none" mask={`url(#la-whole-word-word-${uid})`} />
-      </g>
+      <path className="la-whole-word__fx-end-l" d="M2 17v1c0 .5.5 1 1 1" />
+      <path className="la-whole-word__fx-end-r" d="M22 17v1c0 .5-.5 1-1 1" />
+      <path className="la-whole-word__fx-line" d="M3 19h18" />
     </svg>
   )
 }

@@ -6,72 +6,38 @@ export interface Package2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// It is a present: the box is wrapped in black from the bottom up, a white ribbon is run down the middle and round it, and a big white bow is
-// tied where they cross, first one loop, then the other; it is pulled tight. Then the bow comes undone and the paper slides off again.
-// Ribbon and bow are cut out of the solid box with a mask.
+// Packed and sealed: the box fills up solid from the floor to the lid, and a white strip of tape is run over
+// the top and down the front; it stands ready for a beat and the ink sinks away.
 const css = `
-.la-package-2 .la-package-2__fx-paper, .la-package-2 .la-package-2__fx-ribbon { opacity: 0; }
-.la-package-2 .la-package-2__fx-band, .la-package-2 .la-package-2__fx-loop-l, .la-package-2 .la-package-2__fx-loop-r { opacity: 0; transform-box: view-box; transform-origin: 12px 13.5px; }
-.la-package-2:hover .la-package-2__knock, .la-package-2.la-on .la-package-2__knock { animation: la-package-2-knock 1.4s both; }
-.la-package-2:hover .la-package-2__fx-paper, .la-package-2.la-on .la-package-2__fx-paper { animation: la-package-2-paper 1.4s both; }
-.la-package-2:hover .la-package-2__lines, .la-package-2.la-on .la-package-2__lines { animation: la-package-2-lines 1.4s both; }
-.la-package-2:hover .la-package-2__fx-ribbon, .la-package-2.la-on .la-package-2__fx-ribbon { animation: la-package-2-ribbon 1.4s both; }
-.la-package-2:hover .la-package-2__fx-band, .la-package-2.la-on .la-package-2__fx-band { animation: la-package-2-band 1.4s both; }
-.la-package-2:hover .la-package-2__fx-loop-l, .la-package-2.la-on .la-package-2__fx-loop-l { animation: la-package-2-loop-l 1.4s both; }
-.la-package-2:hover .la-package-2__fx-loop-r, .la-package-2.la-on .la-package-2__fx-loop-r { animation: la-package-2-loop-r 1.4s both; }
-@keyframes la-package-2-knock {
-  0%, 45.64% { transform: none; animation-timing-function: steps(1, end); }
-  45.71% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.43%, 100% { transform: none; }
+.la-package-2 .la-package-2__fx-tape, .la-package-2 .la-package-2__fx-solid { opacity: 0; }
+.la-package-2 .la-package-2__fx-level { opacity: 0; transform: translateY(20px); }
+.la-package-2:hover .la-package-2__fx-solid, .la-package-2.la-on .la-package-2__fx-solid { animation: la-package-2-solid 0.95s both; }
+.la-package-2:hover .la-package-2__fx-level, .la-package-2.la-on .la-package-2__fx-level { animation: la-package-2-level 0.95s both; }
+.la-package-2:hover .la-package-2__fx-tape, .la-package-2.la-on .la-package-2__fx-tape { animation: la-package-2-tape 0.95s both; }
+@keyframes la-package-2-solid {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  2.11% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.84%, 100% { opacity: 0; }
 }
-@keyframes la-package-2-paper {
-  0% { opacity: 0; transform: translateY(19px); animation-timing-function: steps(1, end); }
-  1.43% { opacity: 1; transform: translateY(19px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16.43%, 77.86% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.57% { opacity: 1; transform: translateY(19px); animation-timing-function: steps(1, end); }
-  93.64%, 100% { opacity: 0; transform: none; }
+@keyframes la-package-2-level {
+  0%, 2.11% { opacity: 1; transform: translate(0px, 20px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.68%, 73.68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.79%, 100% { opacity: 1; transform: translate(0px, 20px); }
 }
-@keyframes la-package-2-lines {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  16.43% { opacity: 0; animation-timing-function: steps(1, end); }
-  77.86%, 100% { opacity: 1; }
+@keyframes la-package-2-tape {
+  0% { opacity: 0; stroke-dasharray: .1 9; animation-timing-function: steps(1, end); }
+  34.74% { opacity: 1; stroke-dasharray: .1 9; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  52.63%, 96.84% { opacity: 1; stroke-dasharray: 11.5 9; animation-timing-function: steps(1, end); }
+  97.37%, 100% { opacity: 0; stroke-dasharray: 11.5 9; }
 }
-@keyframes la-package-2-ribbon {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
-  15% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.7; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  27.14%, 72.86% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77.86%, 93.57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.65; animation-timing-function: steps(1, end); }
-  93.64%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.65; }
-}
-@keyframes la-package-2-band {
-  0% { opacity: 0; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  16.43% { opacity: 1; transform: scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.57%, 77.86% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  77.93%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-package-2-loop-l {
-  0% { opacity: 0; transform: scale(.1); animation-timing-function: steps(1, end); }
-  30% { opacity: 1; transform: scale(.1) rotate(-40deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45.71%, 68.57% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  75.71% { opacity: 1; transform: scale(.1) rotate(-40deg); animation-timing-function: steps(1, end); }
-  75.79%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-package-2-loop-r {
-  0% { opacity: 0; transform: scale(.1); animation-timing-function: steps(1, end); }
-  35.71% { opacity: 1; transform: scale(.1) rotate(40deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42.86% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45.71%, 68.57% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  75.71% { opacity: 1; transform: scale(.1) rotate(40deg); animation-timing-function: steps(1, end); }
-  75.79%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-package-2 .la-package-2__knock, .la-package-2 .la-package-2__fx-paper, .la-package-2 .la-package-2__lines, .la-package-2 .la-package-2__fx-ribbon, .la-package-2 .la-package-2__fx-band, .la-package-2 .la-package-2__fx-loop-l, .la-package-2 .la-package-2__fx-loop-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-package-2 .la-package-2__fx-solid, .la-package-2 .la-package-2__fx-level, .la-package-2 .la-package-2__fx-tape { animation: none !important; } }
 `
 
 export function Package2Icon({ size = 24, animate, className, ...props }: Package2IconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const boxId = `la-package-2-box-${uid}`
-  const ribbonId = `la-package-2-ribbon-${uid}`
+  const inkId = `la-package-2-ink-${uid}`
+  const artId = `la-package-2-art-${uid}`
+  const cutId = `la-package-2-cut-${uid}`
 
   return (
     <svg
@@ -89,32 +55,26 @@ export function Package2Icon({ size = 24, animate, className, ...props }: Packag
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={boxId}>
-          <path d="M16.76 3a2 2 0 0 1 1.8 1.1l2.23 4.479a2 2 0 0 1 .21.891V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.472a2 2 0 0 1 .211-.894L5.45 4.1A2 2 0 0 1 7.24 3z" />
+        <clipPath id={inkId}>
+          <path className="la-package-2__fx-level" d="M0 2h24v20H0z" />
         </clipPath>
-        <mask id={ribbonId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g stroke="black">
-            <path className="la-package-2__fx-ribbon" pathLength={1} d="M12 3v18" />
-            <path className="la-package-2__fx-band" d="M4 13.5h16" />
-            <g fill="white" strokeWidth={1.7}>
-              <path className="la-package-2__fx-loop-l" d="M12 13.5C11.4 9.6 7.8 6.4 6 8 4.2 9.9 8 13.2 12 13.5z" />
-              <path className="la-package-2__fx-loop-r" d="M12 13.5C12.6 9.6 16.2 6.4 18 8 19.8 9.9 16 13.2 12 13.5z" />
-            </g>
-          </g>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={artId}>
+          <path d="M-12-12h48v48h-48z" fill="#fff" stroke="none" />
+          <path className="la-package-2__fx-level" d="M0 2h24v20H0z" fill="#000" stroke="none" />
+        </mask>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={cutId}>
+          <path d="M-12-12h48v48h-48z" fill="#fff" stroke="none" />
+          <path d="M4.4 9h5M14.6 9h5" stroke="#000" strokeWidth={1.7} strokeLinecap="butt" />
+          <path className="la-package-2__fx-tape" d="M12 3v11.5" stroke="#000" strokeWidth={3.6} strokeLinecap="butt" />
         </mask>
       </defs>
-      <g className="la-package-2__knock">
-        <g className="la-package-2__lines">
-          <path d="M12 3v6" />
-          <path d="M3.054 9.013h17.893" />
-        </g>
-        <g clipPath={`url(#${boxId})`}>
-          <g mask={`url(#${ribbonId})`}>
-            <rect className="la-package-2__fx-paper" x="2" y="2" width="20" height="20" fill="currentColor" stroke="none" />
-          </g>
-        </g>
+      <g mask={`url(#${artId})`}>
+        <path d="M12 3v6" />
         <path d="M16.76 3a2 2 0 0 1 1.8 1.1l2.23 4.479a2 2 0 0 1 .21.891V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.472a2 2 0 0 1 .211-.894L5.45 4.1A2 2 0 0 1 7.24 3z" />
+        <path d="M3.054 9.013h17.893" />
+      </g>
+      <g className="la-package-2__fx-solid" clipPath={`url(#${inkId})`}>
+        <path className="la-package-2__fx-solid-in" fill="currentColor" mask={`url(#${cutId})`} d="M16.76 3a2 2 0 0 1 1.8 1.1l2.23 4.479a2 2 0 0 1 .21.891V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.472a2 2 0 0 1 .211-.894L5.45 4.1A2 2 0 0 1 7.24 3z" />
       </g>
     </svg>
   )

@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface HashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,79 +6,42 @@ export interface HashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Noughts and crosses: the bars open into a board, the marks go down in turn, X wins on the diagonal and flashes, and
-// the board is cleared.
+// A tag being set: the two uprights are drawn up and strike back down, then the two crossbars shoot across them,
+// all four bold for a moment.
 const css = `
-.la-hash .la-hash__fx-x1, .la-hash .la-hash__fx-x2, .la-hash .la-hash__fx-x3, .la-hash .la-hash__fx-o1, .la-hash .la-hash__fx-o2 { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-hash:hover .la-hash__left, .la-hash.la-on .la-hash__left { animation: la-hash-left 1.3s both; }
-.la-hash:hover .la-hash__right, .la-hash.la-on .la-hash__right { animation: la-hash-right 1.3s both; }
-.la-hash:hover .la-hash__top, .la-hash.la-on .la-hash__top { animation: la-hash-top 1.3s both; }
-.la-hash:hover .la-hash__bottom, .la-hash.la-on .la-hash__bottom { animation: la-hash-bottom 1.3s both; }
-.la-hash:hover .la-hash__fx-x1, .la-hash.la-on .la-hash__fx-x1 { animation: la-hash-x1 1.3s both; }
-.la-hash:hover .la-hash__fx-o1, .la-hash.la-on .la-hash__fx-o1 { animation: la-hash-o1 1.3s both; }
-.la-hash:hover .la-hash__fx-x2, .la-hash.la-on .la-hash__fx-x2 { animation: la-hash-x2 1.3s both; }
-.la-hash:hover .la-hash__fx-o2, .la-hash.la-on .la-hash__fx-o2 { animation: la-hash-o2 1.3s both; }
-.la-hash:hover .la-hash__fx-x3, .la-hash.la-on .la-hash__fx-x3 { animation: la-hash-x3 1.3s both; }
-@keyframes la-hash-left {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12%, 84% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95%, 100% { transform: none; }
+.la-hash:hover .la-hash__post1, .la-hash.la-on .la-hash__post1 { animation: la-hash-post1 .98s both; }
+.la-hash:hover .la-hash__post2, .la-hash.la-on .la-hash__post2 { animation: la-hash-post2 .98s both; }
+.la-hash:hover .la-hash__bar1, .la-hash.la-on .la-hash__bar1 { animation: la-hash-bar1 .98s both; }
+.la-hash:hover .la-hash__bar2, .la-hash.la-on .la-hash__bar2 { animation: la-hash-bar2 .98s both; }
+@keyframes la-hash-post1 {
+  0% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  12.24% { stroke-width: 2; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  13.27% { stroke-width: 3; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  24.49%, 79.59% { stroke-width: 3; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-hash-right {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12%, 84% { transform: translateX(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95%, 100% { transform: none; }
+@keyframes la-hash-post2 {
+  0% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  12.24% { stroke-width: 2; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  21.43% { stroke-width: 3; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32.65%, 79.59% { stroke-width: 3; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-hash-top {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12%, 84% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95%, 100% { transform: none; }
+@keyframes la-hash-bar1 {
+  0%, 19.39% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  31.63% { stroke-width: 2; stroke-dasharray: .35 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  32.65% { stroke-width: 3; stroke-dasharray: .35 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  43.88%, 79.59% { stroke-width: 3; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-hash-bottom {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12%, 84% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95%, 100% { transform: none; }
+@keyframes la-hash-bar2 {
+  0%, 24.49% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  36.73% { stroke-width: 2; stroke-dasharray: .35 2; stroke-dashoffset: 0; animation-timing-function: linear; }
+  40.82% { stroke-width: 3; stroke-dasharray: .35 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  52.04%, 79.59% { stroke-width: 3; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  100% { stroke-width: 2; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-hash-x1 {
-  0%, 13.9% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  14% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19%, 62% { opacity: 1; transform: none; animation-timing-function: steps(1, start); }
-  62.1%, 66.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  67%, 82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, start); }
-  87.1%, 100% { opacity: 0; transform: scale(.4); }
-}
-@keyframes la-hash-o1 {
-  0%, 23.9% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  24% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29%, 62% { opacity: 1; transform: none; animation-timing-function: steps(1, start); }
-  62.1%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-hash-x2 {
-  0%, 33.9% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  34% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39%, 62% { opacity: 1; transform: none; animation-timing-function: steps(1, start); }
-  62.1%, 66.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  67%, 82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, start); }
-  87.1%, 100% { opacity: 0; transform: scale(.4); }
-}
-@keyframes la-hash-o2 {
-  0%, 43.9% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  44% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49%, 62% { opacity: 1; transform: none; animation-timing-function: steps(1, start); }
-  62.1%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-hash-x3 {
-  0%, 53.9% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  54% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59%, 62% { opacity: 1; transform: none; animation-timing-function: steps(1, start); }
-  62.1%, 66.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  67%, 82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, start); }
-  87.1%, 100% { opacity: 0; transform: scale(.4); }
-}
-@media (prefers-reduced-motion: reduce) { .la-hash .la-hash__left, .la-hash .la-hash__right, .la-hash .la-hash__top, .la-hash .la-hash__bottom, .la-hash .la-hash__fx-x1, .la-hash .la-hash__fx-o1, .la-hash .la-hash__fx-x2, .la-hash .la-hash__fx-o2, .la-hash .la-hash__fx-x3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-hash .la-hash__post1, .la-hash .la-hash__post2, .la-hash .la-hash__bar1, .la-hash .la-hash__bar2 { animation: none !important; } }
 `
 
 export function HashIcon({ size = 24, animate, className, ...props }: HashIconProps) {
@@ -97,15 +60,10 @@ export function HashIcon({ size = 24, animate, className, ...props }: HashIconPr
       {...props}
     >
       <style>{css}</style>
-      <line className="la-hash__top" x1="4" x2="20" y1="9" y2="9" />
-      <line className="la-hash__bottom" x1="4" x2="20" y1="15" y2="15" />
-      <line className="la-hash__left" x1="10" x2="8" y1="3" y2="21" />
-      <line className="la-hash__right" x1="16" x2="14" y1="3" y2="21" />
-      <path className="la-hash__fx-x1" strokeWidth={1.8} d="M10.8 10.8l2.4 2.4M13.2 10.8l-2.4 2.4" />
-      <circle className="la-hash__fx-o1" strokeWidth={1.6} cx="3.7" cy="12" r="1.5" />
-      <path className="la-hash__fx-x2" strokeWidth={1.8} d="M3.4 2.8l2.4 2.4M5.8 2.8l-2.4 2.4" />
-      <circle className="la-hash__fx-o2" strokeWidth={1.6} cx="20.3" cy="4" r="1.5" />
-      <path className="la-hash__fx-x3" strokeWidth={1.8} d="M18.2 18.8l2.4 2.4M20.6 18.8l-2.4 2.4" />
+      <line className="la-hash__bar1" pathLength={1} x1="4" x2="20" y1="9" y2="9" />
+      <line className="la-hash__bar2" pathLength={1} x1="4" x2="20" y1="15" y2="15" />
+      <line className="la-hash__post1" pathLength={1} x1="10" x2="8" y1="3" y2="21" />
+      <line className="la-hash__post2" pathLength={1} x1="16" x2="14" y1="3" y2="21" />
     </svg>
   )
 }

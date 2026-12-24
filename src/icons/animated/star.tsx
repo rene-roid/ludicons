@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface StarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,38 +6,44 @@ export interface StarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A shooting star: the star dwindles away into the far corner of the sky, lighting up solid, then streaks down
-// across the frame with three trails behind it; the trails burn out into it and it swells back into place as its
-// light fades into its middle.
+// Marked as a favourite: the star is pressed in tight, springs back filled with solid ink from its bottom
+// points to its tip while five short rays burst out between its points, and the ink drains away again.
 const css = `
-.la-star .la-star__fly { transform-box: view-box; transform-origin: 12px 12px; }
-.la-star .la-star__fx-lit { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
-.la-star .la-star__fx-trail { opacity: 0; }
-.la-star:hover .la-star__fly, .la-star.la-on .la-star__fly { animation: la-star-fly 1.15s both; }
-.la-star:hover .la-star__fx-lit, .la-star.la-on .la-star__fx-lit { animation: la-star-lit 1.15s both; }
-.la-star:hover .la-star__fx-trail, .la-star.la-on .la-star__fx-trail { animation: la-star-trail 1.15s both; }
-@keyframes la-star-fly {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20%, 25% { transform: translate(5.6px, -5.6px) rotate(9deg) scale(.42); stroke-width: 4.4px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43%, 53% { transform: translate(-5px, 5px) rotate(9deg) scale(.42); stroke-width: 4.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  82%, 100% { transform: none; stroke-width: 2px; }
+.la-star .la-star__star { transform-box: view-box; transform-origin: 12px 12.6px; }
+.la-star .la-star__fx-ink, .la-star .la-star__fx-ray { opacity: 0; }
+.la-star:hover .la-star__star, .la-star.la-on .la-star__star { animation: la-star-press 1s both; }
+.la-star:hover .la-star__fx-ink, .la-star.la-on .la-star__fx-ink { animation: la-star-ink 1s both; }
+.la-star:hover .la-star__level, .la-star.la-on .la-star__level { animation: la-star-level 1s both; }
+.la-star:hover .la-star__fx-ray, .la-star.la-on .la-star__fx-ray { animation: la-star-burst 1s both; }
+@keyframes la-star-press {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17%, 21% { transform: scale(.58); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 100% { transform: none; }
 }
-@keyframes la-star-lit {
-  0% { transform: scale(0); animation-timing-function: ease-out; }
-  14%, 74% { transform: none; animation-timing-function: ease-in; }
-  91%, 100% { transform: scale(0); }
+@keyframes la-star-ink {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  17% { opacity: 1; animation-timing-function: steps(1, end); }
+  98.1%, 100% { opacity: 0; }
 }
-@keyframes la-star-trail {
-  0%, 38% { opacity: 0; stroke-dasharray: 1.05 2.2; stroke-dashoffset: .9; animation-timing-function: steps(1, end); }
-  38.5% { opacity: 1; stroke-dasharray: 1.05 2.2; stroke-dashoffset: .8; animation-timing-function: ease-out; }
-  46%, 52% { opacity: 1; stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  62% { opacity: 1; stroke-dasharray: 1.05 2.2; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
-  62.5%, 100% { opacity: 0; stroke-dasharray: 1.05 2.2; stroke-dashoffset: -.95; }
+@keyframes la-star-level {
+  0% { transform: translateY(22px); animation-timing-function: linear; }
+  19% { transform: translateY(18px); animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  40%, 66% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98% { transform: translateY(22px); animation-timing-function: steps(1, end); }
+  99.9%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-star .la-star__fly, .la-star .la-star__fx-lit, .la-star .la-star__fx-trail { animation: none !important; } }
+@keyframes la-star-burst {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  23% { opacity: 1; stroke-dasharray: .3 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  52% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
+  52.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; }
+}
+@media (prefers-reduced-motion: reduce) { .la-star .la-star__star, .la-star .la-star__fx-ink, .la-star .la-star__level, .la-star .la-star__fx-ray { animation: none !important; } }
 `
 
 export function StarIcon({ size = 24, animate, className, ...props }: StarIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -53,13 +59,22 @@ export function StarIcon({ size = 24, animate, className, ...props }: StarIconPr
       {...props}
     >
       <style>{css}</style>
-      <path className="la-star__fx-trail" pathLength={1} d="M20 4 11.5 12.5" />
-      <path className="la-star__fx-trail" pathLength={1} d="M13.8 5 8.2 10.6" />
-      <path className="la-star__fx-trail" pathLength={1} d="M19 10.2 13.4 15.8" />
-      <g className="la-star__fly">
-        <path className="la-star__fx-lit" fill="currentColor" stroke="none" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+      <defs>
+        <clipPath id={`la-star-full-${uid}`}>
+          <path className="la-star__level" d="M0 1h24v24H0z" />
+        </clipPath>
+      </defs>
+      <g className="la-star__star">
         <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+        <g clipPath={`url(#la-star-full-${uid})`}>
+          <path className="la-star__fx-ink" fill="currentColor" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+        </g>
       </g>
+      <path className="la-star__fx-ray" pathLength={1} d="M17.11 5.56L18.11 4.19" />
+      <path className="la-star__fx-ray" pathLength={1} d="M20.27 15.29L21.89 15.81" />
+      <path className="la-star__fx-ray" pathLength={1} d="M12 21.3L12 23" />
+      <path className="la-star__fx-ray" pathLength={1} d="M3.73 15.29L2.11 15.81" />
+      <path className="la-star__fx-ray" pathLength={1} d="M6.89 5.56L5.89 4.19" />
     </svg>
   )
 }

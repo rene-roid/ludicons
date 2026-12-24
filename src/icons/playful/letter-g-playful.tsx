@@ -14,14 +14,19 @@ const css = `
 .la-letter-g-playful .la-letter-g-playful__fx-ghost { opacity: 0; }
 .la-letter-g-playful .la-letter-g-playful__eye-a, .la-letter-g-playful .la-letter-g-playful__eye-b, .la-letter-g-playful .la-letter-g-playful__fx-mouth { transform-box: fill-box; transform-origin: center; }
 .la-letter-g-playful .la-letter-g-playful__fx-mouth { opacity: 0; }
+.la-letter-g-playful .la-letter-g-playful__fx-hem0, .la-letter-g-playful .la-letter-g-playful__fx-hem1, .la-letter-g-playful .la-letter-g-playful__fx-hem2, .la-letter-g-playful .la-letter-g-playful__fx-hem3, .la-letter-g-playful .la-letter-g-playful__fx-hem4 { opacity: 0; }
 .la-letter-g-playful:hover .la-letter-g-playful__letter, .la-letter-g-playful.la-on .la-letter-g-playful__letter { animation: la-letter-g-playful-letter 1.25s both; }
 .la-letter-g-playful:hover .la-letter-g-playful__fx-ghost, .la-letter-g-playful.la-on .la-letter-g-playful__fx-ghost { animation: la-letter-g-playful-thing 1.25s both; }
-.la-letter-g-playful:hover .la-letter-g-playful__sheet, .la-letter-g-playful.la-on .la-letter-g-playful__sheet { animation: la-letter-g-playful-hem 1.25s both; }
 .la-letter-g-playful:hover .la-letter-g-playful__eyes, .la-letter-g-playful.la-on .la-letter-g-playful__eyes { animation: la-letter-g-playful-peer 1.25s both; }
 .la-letter-g-playful:hover .la-letter-g-playful__eye-a, .la-letter-g-playful.la-on .la-letter-g-playful__eye-a { animation: la-letter-g-playful-wide 1.25s both; }
 .la-letter-g-playful:hover .la-letter-g-playful__eye-b, .la-letter-g-playful.la-on .la-letter-g-playful__eye-b { animation: la-letter-g-playful-wide 1.25s both; }
 .la-letter-g-playful:hover .la-letter-g-playful__fx-mouth, .la-letter-g-playful.la-on .la-letter-g-playful__fx-mouth { animation: la-letter-g-playful-boo 1.25s both; }
 .la-letter-g-playful:hover .la-letter-g-playful__hover, .la-letter-g-playful.la-on .la-letter-g-playful__hover { animation: la-letter-g-playful-hover 1.25s both; }
+.la-letter-g-playful:hover .la-letter-g-playful__fx-hem0, .la-letter-g-playful.la-on .la-letter-g-playful__fx-hem0 { animation: la-letter-g-playful-hem0 1.25s steps(1, end) both; }
+.la-letter-g-playful:hover .la-letter-g-playful__fx-hem1, .la-letter-g-playful.la-on .la-letter-g-playful__fx-hem1 { animation: la-letter-g-playful-hem1 1.25s steps(1, end) both; }
+.la-letter-g-playful:hover .la-letter-g-playful__fx-hem2, .la-letter-g-playful.la-on .la-letter-g-playful__fx-hem2 { animation: la-letter-g-playful-hem2 1.25s steps(1, end) both; }
+.la-letter-g-playful:hover .la-letter-g-playful__fx-hem3, .la-letter-g-playful.la-on .la-letter-g-playful__fx-hem3 { animation: la-letter-g-playful-hem3 1.25s steps(1, end) both; }
+.la-letter-g-playful:hover .la-letter-g-playful__fx-hem4, .la-letter-g-playful.la-on .la-letter-g-playful__fx-hem4 { animation: la-letter-g-playful-hem4 1.25s steps(1, end) both; }
 @keyframes la-letter-g-playful-letter {
   0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   4.8% { opacity: 1; transform: scale(0.6); animation-timing-function: steps(1, end); }
@@ -36,17 +41,6 @@ const css = `
   80.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   84.8% { opacity: 1; transform: scale(0.6); animation-timing-function: steps(1, end); }
   84.88%, 100% { opacity: 0; transform: scale(0.6); }
-}
-@keyframes la-letter-g-playful-hem {
-  0% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 22 5.6 22.2 6.5 21.2 7.6 20 8.6 20 9.6 21.2 11 22.6 13 22.6 14.4 21.2 15.4 20 16.4 20 17.5 21.2 18.4 22.2 19.8 22 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  10.4% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 21 5.6 19.8 6.5 20.4 7.6 21.2 8.6 22.6 9.6 21.8 11 20.4 13 20.4 14.4 21.8 15.4 22.6 16.4 21.2 17.5 20.4 18.4 19.8 19.8 21 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.8% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 22 5.6 22.2 6.5 21.2 7.6 20 8.6 20 9.6 21.2 11 22.6 13 22.6 14.4 21.2 15.4 20 16.4 20 17.5 21.2 18.4 22.2 19.8 22 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31.2% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 21 5.6 19.8 6.5 20.4 7.6 21.2 8.6 22.6 9.6 21.8 11 20.4 13 20.4 14.4 21.8 15.4 22.6 16.4 21.2 17.5 20.4 18.4 19.8 19.8 21 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.6% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 22 5.6 22.2 6.5 21.2 7.6 20 8.6 20 9.6 21.2 11 22.6 13 22.6 14.4 21.2 15.4 20 16.4 20 17.5 21.2 18.4 22.2 19.8 22 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  52% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 21 5.6 19.8 6.5 20.4 7.6 21.2 8.6 22.6 9.6 21.8 11 20.4 13 20.4 14.4 21.8 15.4 22.6 16.4 21.2 17.5 20.4 18.4 19.8 19.8 21 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  62.4% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 22 5.6 22.2 6.5 21.2 7.6 20 8.6 20 9.6 21.2 11 22.6 13 22.6 14.4 21.2 15.4 20 16.4 20 17.5 21.2 18.4 22.2 19.8 22 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.8% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 21 5.6 19.8 6.5 20.4 7.6 21.2 8.6 22.6 9.6 21.8 11 20.4 13 20.4 14.4 21.8 15.4 22.6 16.4 21.2 17.5 20.4 18.4 19.8 19.8 21 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.2%, 100% { d: path("M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 22 5.6 22.2 6.5 21.2 7.6 20 8.6 20 9.6 21.2 11 22.6 13 22.6 14.4 21.2 15.4 20 16.4 20 17.5 21.2 18.4 22.2 19.8 22 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z"); }
 }
 @keyframes la-letter-g-playful-peer {
   0% { transform: none; animation-timing-function: linear; }
@@ -78,7 +72,86 @@ const css = `
   80% { transform: translate(0px, -0.8px); animation-timing-function: steps(1, end); }
   88%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-g-playful .la-letter-g-playful__letter, .la-letter-g-playful .la-letter-g-playful__fx-ghost, .la-letter-g-playful .la-letter-g-playful__sheet, .la-letter-g-playful .la-letter-g-playful__eyes, .la-letter-g-playful .la-letter-g-playful__eye-a, .la-letter-g-playful .la-letter-g-playful__eye-b, .la-letter-g-playful .la-letter-g-playful__fx-mouth, .la-letter-g-playful .la-letter-g-playful__hover { animation: none !important; } }
+@keyframes la-letter-g-playful-hem0 {
+  0% { opacity: 1; }
+  2.04% { opacity: 0; }
+  16.64% { opacity: 1; }
+  22.84% { opacity: 0; }
+  37.44% { opacity: 1; }
+  43.64% { opacity: 0; }
+  58.24% { opacity: 1; }
+  64.44% { opacity: 0; }
+  79.04%, 100% { opacity: 1; }
+}
+@keyframes la-letter-g-playful-hem1 {
+  0% { opacity: 0; }
+  2.04% { opacity: 1; }
+  3.16% { opacity: 0; }
+  14.62% { opacity: 1; }
+  16.64% { opacity: 0; }
+  22.84% { opacity: 1; }
+  23.96% { opacity: 0; }
+  35.42% { opacity: 1; }
+  37.44% { opacity: 0; }
+  43.64% { opacity: 1; }
+  44.76% { opacity: 0; }
+  56.22% { opacity: 1; }
+  58.24% { opacity: 0; }
+  64.44% { opacity: 1; }
+  65.56% { opacity: 0; }
+  77.02% { opacity: 1; }
+  79.04% { opacity: 0; }
+}
+@keyframes la-letter-g-playful-hem2 {
+  0% { opacity: 0; }
+  3.16% { opacity: 1; }
+  4.22% { opacity: 0; }
+  13.56% { opacity: 1; }
+  14.62% { opacity: 0; }
+  23.96% { opacity: 1; }
+  25.02% { opacity: 0; }
+  34.36% { opacity: 1; }
+  35.42% { opacity: 0; }
+  44.76% { opacity: 1; }
+  45.82% { opacity: 0; }
+  55.16% { opacity: 1; }
+  56.22% { opacity: 0; }
+  65.56% { opacity: 1; }
+  66.62% { opacity: 0; }
+  75.96% { opacity: 1; }
+  77.02% { opacity: 0; }
+}
+@keyframes la-letter-g-playful-hem3 {
+  0% { opacity: 0; }
+  4.22% { opacity: 1; }
+  6.24% { opacity: 0; }
+  12.44% { opacity: 1; }
+  13.56% { opacity: 0; }
+  25.02% { opacity: 1; }
+  27.04% { opacity: 0; }
+  33.24% { opacity: 1; }
+  34.36% { opacity: 0; }
+  45.82% { opacity: 1; }
+  47.84% { opacity: 0; }
+  54.04% { opacity: 1; }
+  55.16% { opacity: 0; }
+  66.62% { opacity: 1; }
+  68.64% { opacity: 0; }
+  74.84% { opacity: 1; }
+  75.96% { opacity: 0; }
+}
+@keyframes la-letter-g-playful-hem4 {
+  0% { opacity: 0; }
+  6.24% { opacity: 1; }
+  12.44% { opacity: 0; }
+  27.04% { opacity: 1; }
+  33.24% { opacity: 0; }
+  47.84% { opacity: 1; }
+  54.04% { opacity: 0; }
+  68.64% { opacity: 1; }
+  74.84% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-g-playful .la-letter-g-playful__letter, .la-letter-g-playful .la-letter-g-playful__fx-ghost, .la-letter-g-playful .la-letter-g-playful__eyes, .la-letter-g-playful .la-letter-g-playful__eye-a, .la-letter-g-playful .la-letter-g-playful__eye-b, .la-letter-g-playful .la-letter-g-playful__fx-mouth, .la-letter-g-playful .la-letter-g-playful__hover, .la-letter-g-playful .la-letter-g-playful__fx-hem0, .la-letter-g-playful .la-letter-g-playful__fx-hem1, .la-letter-g-playful .la-letter-g-playful__fx-hem2, .la-letter-g-playful .la-letter-g-playful__fx-hem3, .la-letter-g-playful .la-letter-g-playful__fx-hem4 { animation: none !important; } }
 `
 
 export function LetterGPlayfulIcon({ size = 24, animate, className, ...props }: LetterGPlayfulIconProps) {
@@ -114,7 +187,14 @@ export function LetterGPlayfulIcon({ size = 24, animate, className, ...props }: 
       <g className="la-letter-g-playful__fx-ghost">
         <g className="la-letter-g-playful__hover">
           <g mask={`url(#la-letter-g-playful-face-${uid})`}>
-            <path className="la-letter-g-playful__fx-ghost-bit la-letter-g-playful__sheet" fill="currentColor" stroke="none" d="M12 2.4a7.8 7.8 0 0 0-7.8 7.8V20.5C4.2 22 5.6 22.2 6.5 21.2 7.6 20 8.6 20 9.6 21.2 11 22.6 13 22.6 14.4 21.2 15.4 20 16.4 20 17.5 21.2 18.4 22.2 19.8 22 19.8 20.5V10.2A7.8 7.8 0 0 0 12 2.4Z" />
+            <g fill="currentColor" stroke="none">
+              <path d="M12 2.4a7.8 7.8 0 0 0-7.8 7.8v9.3h15.6v-9.3A7.8 7.8 0 0 0 12 2.4z" className="la-letter-g-playful__fx-ghost-bit" />
+              <path className="la-letter-g-playful__fx-hem0" d="M4.2 19V20.5C4.2 22 5.6 22.2 6.5 21.2 7.6 20 8.6 20 9.6 21.2 11 22.6 13 22.6 14.4 21.2 15.4 20 16.4 20 17.5 21.2 18.4 22.2 19.8 22 19.8 20.5V19Z" />
+              <path className="la-letter-g-playful__fx-hem1" d="M4.2 19V20.5C4.2 21.75 5.6 21.6 6.5 21 7.6 20.3 8.6 20.65 9.6 21.35 11 22.05 13 22.05 14.4 21.35 15.4 20.65 16.4 20.3 17.5 21 18.4 21.6 19.8 21.75 19.8 20.5V19Z" />
+              <path className="la-letter-g-playful__fx-hem2" d="M4.2 19V20.5C4.2 21.5 5.6 21 6.5 20.8 7.6 20.6 8.6 21.3 9.6 21.5 11 21.5 13 21.5 14.4 21.5 15.4 21.3 16.4 20.6 17.5 20.8 18.4 21 19.8 21.5 19.8 20.5V19Z" />
+              <path className="la-letter-g-playful__fx-hem3" d="M4.2 19V20.5C4.2 21.25 5.6 20.4 6.5 20.6 7.6 20.9 8.6 21.95 9.6 21.65 11 20.95 13 20.95 14.4 21.65 15.4 21.95 16.4 20.9 17.5 20.6 18.4 20.4 19.8 21.25 19.8 20.5V19Z" />
+              <path className="la-letter-g-playful__fx-hem4" d="M4.2 19V20.5C4.2 21 5.6 19.8 6.5 20.4 7.6 21.2 8.6 22.6 9.6 21.8 11 20.4 13 20.4 14.4 21.8 15.4 22.6 16.4 21.2 17.5 20.4 18.4 19.8 19.8 21 19.8 20.5V19Z" />
+            </g>
           </g>
         </g>
       </g>

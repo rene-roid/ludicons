@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface MessagesCircleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,77 +6,39 @@ export interface MessagesCircleIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Telling a joke: the first bubble pops up and types it, dot, dot, dot, and the second one leaps in front of it, laughing out loud,
-// eyes shut and mouth wide open, ha, ha, ha.
-// The whole second bubble, drawn fatter in a mask, cuts the first one while it is in front.
+// A conversation: the second bubble ducks into its tail while the first one says something, two lines of text;
+// then the second pops back up in front with the reply, and the text is cleared.
 const css = `
-.la-messages-circle .la-messages-circle__first { transform-box: view-box; transform-origin: 2.3px 15.7px; }
-.la-messages-circle .la-messages-circle__fx-a, .la-messages-circle .la-messages-circle__fx-b, .la-messages-circle .la-messages-circle__fx-c { opacity: 0; }
-.la-messages-circle .la-messages-circle__fx-front { opacity: 0; transform-box: view-box; transform-origin: 21.7px 21.7px; }
-.la-messages-circle .la-messages-circle__fx-face { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-messages-circle:hover .la-messages-circle__first, .la-messages-circle.la-on .la-messages-circle__first { animation: la-messages-circle-first 1.25s both; }
-.la-messages-circle:hover .la-messages-circle__fx-a, .la-messages-circle.la-on .la-messages-circle__fx-a { animation: la-messages-circle-a 1.25s both; }
-.la-messages-circle:hover .la-messages-circle__fx-b, .la-messages-circle.la-on .la-messages-circle__fx-b { animation: la-messages-circle-b 1.25s both; }
-.la-messages-circle:hover .la-messages-circle__fx-c, .la-messages-circle.la-on .la-messages-circle__fx-c { animation: la-messages-circle-c 1.25s both; }
-.la-messages-circle:hover .la-messages-circle__second, .la-messages-circle.la-on .la-messages-circle__second { animation: la-messages-circle-second 1.25s both; }
-.la-messages-circle:hover .la-messages-circle__fx-front, .la-messages-circle.la-on .la-messages-circle__fx-front { animation: la-messages-circle-front 1.25s both; }
-.la-messages-circle:hover .la-messages-circle__fx-face, .la-messages-circle.la-on .la-messages-circle__fx-face { animation: la-messages-circle-face 1.25s both; }
-@keyframes la-messages-circle-first {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.2% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.2%, 100% { transform: none; }
+.la-messages-circle .la-messages-circle__fx-one, .la-messages-circle .la-messages-circle__fx-two { opacity: 0; }
+.la-messages-circle .la-messages-circle__reply { transform-box: view-box; transform-origin: 21.4px 21.4px; }
+.la-messages-circle:hover .la-messages-circle__reply, .la-messages-circle.la-on .la-messages-circle__reply { animation: la-messages-circle-reply .98s both; }
+.la-messages-circle:hover .la-messages-circle__fx-one, .la-messages-circle.la-on .la-messages-circle__fx-one { animation: la-messages-circle-one .98s both; }
+.la-messages-circle:hover .la-messages-circle__fx-two, .la-messages-circle.la-on .la-messages-circle__fx-two { animation: la-messages-circle-two .98s both; }
+@keyframes la-messages-circle-reply {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  14.29% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
+  14.39% { opacity: 0; transform: scale(.35); animation-timing-function: steps(1, end); }
+  46.94% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  67.35%, 100% { opacity: 1; transform: none; }
 }
-@keyframes la-messages-circle-a {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  7.2%, 14.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  20.8% { opacity: 1; transform: translateY(-2.6px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
-  27.2%, 41.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  41.68%, 100% { opacity: 0; transform: none; }
+@keyframes la-messages-circle-one {
+  0% { opacity: 0; stroke-dasharray: .1 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  11.22% { opacity: 1; stroke-dasharray: .1 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24.49%, 71.43% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  86.73% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.97; animation-timing-function: steps(1, end); }
+  86.84%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.97; }
 }
-@keyframes la-messages-circle-b {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  7.2%, 20% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  26.4% { opacity: 1; transform: translateY(-2.6px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
-  32.8%, 41.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  41.68%, 100% { opacity: 0; transform: none; }
+@keyframes la-messages-circle-two {
+  0% { opacity: 0; stroke-dasharray: .1 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  23.47% { opacity: 1; stroke-dasharray: .1 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  36.73%, 76.53% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  91.84% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.97; animation-timing-function: steps(1, end); }
+  91.94%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.97; }
 }
-@keyframes la-messages-circle-c {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  7.2%, 25.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  32% { opacity: 1; transform: translateY(-2.6px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
-  38.4%, 41.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  41.68%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-messages-circle-second {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  41.6% { opacity: 0; animation-timing-function: steps(1, end); }
-  84.88%, 100% { opacity: 1; }
-}
-@keyframes la-messages-circle-front {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  41.6% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54.4%, 84.8% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  84.88%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-messages-circle-face {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  41.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54.4% { opacity: 1; transform: translateY(-.8px) scale(.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  59.2% { opacity: 1; transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64% { opacity: 1; transform: translateY(-.8px) scale(.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  68.8% { opacity: 1; transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  73.6% { opacity: 1; transform: translateY(-.8px) scale(.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.8% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
-  84.88%, 100% { opacity: 0; transform: scale(.4); }
-}
-@media (prefers-reduced-motion: reduce) { .la-messages-circle .la-messages-circle__first, .la-messages-circle .la-messages-circle__fx-a, .la-messages-circle .la-messages-circle__fx-b, .la-messages-circle .la-messages-circle__fx-c, .la-messages-circle .la-messages-circle__second, .la-messages-circle .la-messages-circle__fx-front, .la-messages-circle .la-messages-circle__fx-face { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-messages-circle .la-messages-circle__reply, .la-messages-circle .la-messages-circle__fx-one, .la-messages-circle .la-messages-circle__fx-two { animation: none !important; } }
 `
 
 export function MessagesCircleIcon({ size = 24, animate, className, ...props }: MessagesCircleIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const frontId = `la-messages-circle-front-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -92,30 +54,10 @@ export function MessagesCircleIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={frontId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g className="la-messages-circle__fx-front">
-            <path transform="matrix(-1 0 0 1 24 6)" fill="black" stroke="black" strokeWidth={5} d="M2.696 12.708a1 1 0 0 0-.058-.785 7 7 0 1 1 3.518 3.473 1 1 0 0 0-.744-.061l-2.155.63a1 1 0 0 1-1.236-1.167z" />
-          </g>
-        </mask>
-      </defs>
-      <path className="la-messages-circle__second" d="M19.95 10.05a7 7 0 0 1 1.412 7.872 1 1 0 0 0-.058.787l.675 2.089a1 1 0 0 1-1.236 1.168l-2.155-.631a1 1 0 0 0-.745.06 7 7 0 0 1-7.793-1.445" />
-      <g mask={`url(#${frontId})`}>
-        <g className="la-messages-circle__first">
-          <path d="M2.696 12.708a1 1 0 0 0-.058-.785 7 7 0 1 1 3.518 3.473 1 1 0 0 0-.744-.061l-2.155.63a1 1 0 0 1-1.236-1.167z" />
-          <path className="la-messages-circle__fx-a" d="M5.8 9h.01" />
-          <path className="la-messages-circle__fx-b" d="M9 9h.01" />
-          <path className="la-messages-circle__fx-c" d="M12.2 9h.01" />
-        </g>
-      </g>
-      <g className="la-messages-circle__fx-front">
-        <path className="la-messages-circle__fx-front-bubble" transform="matrix(-1 0 0 1 24 6)" d="M2.696 12.708a1 1 0 0 0-.058-.785 7 7 0 1 1 3.518 3.473 1 1 0 0 0-.744-.061l-2.155.63a1 1 0 0 1-1.236-1.167z" />
-        <g className="la-messages-circle__fx-face" strokeWidth={1.5}>
-          <path className="la-messages-circle__fx-face-eyes" d="m11.2 13.6 1.2-1.3 1.2 1.3M16.4 13.6l1.2-1.3 1.2 1.3" />
-          <path className="la-messages-circle__fx-face-mouth" fill="currentColor" d="M11.9 15.9h6.2a3.1 3.1 0 0 1-6.2 0z" />
-        </g>
-      </g>
+      <path className="la-messages-circle__reply" d="M19.95 10.05a7 7 0 0 1 1.412 7.872 1 1 0 0 0-.058.787l.675 2.089a1 1 0 0 1-1.236 1.168l-2.155-.631a1 1 0 0 0-.745.06 7 7 0 0 1-7.793-1.445" />
+      <path d="M2.696 12.708a1 1 0 0 0-.058-.785 7 7 0 1 1 3.518 3.473 1 1 0 0 0-.744-.061l-2.155.63a1 1 0 0 1-1.236-1.167z" />
+      <path className="la-messages-circle__fx-one" pathLength={1} d="M6 7.2h6" />
+      <path className="la-messages-circle__fx-two" pathLength={1} d="M6 10.8h4" />
     </svg>
   )
 }

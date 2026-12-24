@@ -6,37 +6,55 @@ export interface ListEndIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Put at the end of the queue: the last row makes way, and a fat new one slides in down the arrow, round the bend
-// and out of its point, slots in at the end of the list with a bump and settles down as an ordinary row.
+// Moved to the end: the first row slides into the pipe, is squeezed round the bend and down it as a fat lump, and while the
+// other rows move up a place, it is spat out through the arrowhead as the new last row, the mirror of list-start.
 const css = `
-.la-list-end .la-list-end__fx-new { opacity: 0; }
-.la-list-end:hover .la-list-end__fx-new, .la-list-end.la-on .la-list-end__fx-new { animation: la-list-end-slide 1.2s both; }
-.la-list-end:hover .la-list-end__last, .la-list-end.la-on .la-list-end__last { animation: la-list-end-last 1.2s both; }
-.la-list-end:hover .la-list-end__list, .la-list-end.la-on .la-list-end__list { animation: la-list-end-bump 1.2s both; }
-@keyframes la-list-end-slide {
-  0% { opacity: 0; stroke-dasharray: 0.1 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: steps(1, end); }
-  10.83% { opacity: 1; stroke-dasharray: 0.1 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.33% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: linear; }
-  27.5% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: 0; stroke-width: 4.6px; animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  58.33% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 4.6px; animation-timing-function: linear; }
-  75% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 4.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  91.67% { opacity: 1; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 2px; animation-timing-function: steps(1, end); }
-  91.75%, 100% { opacity: 0; stroke-dasharray: 6 60; stroke-dashoffset: -26.14; stroke-width: 2px; }
+.la-list-end .la-list-end__fx-grow, .la-list-end .la-list-end__fx-parcel { opacity: 0; }
+.la-list-end:hover .la-list-end__fx-parcel, .la-list-end.la-on .la-list-end__fx-parcel { animation: la-list-end-parcel 0.98s both; }
+.la-list-end:hover .la-list-end__row-1, .la-list-end.la-on .la-list-end__row-1 { animation: la-list-end-row-1 0.98s both; }
+.la-list-end:hover .la-list-end__row-2, .la-list-end.la-on .la-list-end__row-2 { animation: la-list-end-row-2 0.98s both; }
+.la-list-end:hover .la-list-end__row-3, .la-list-end.la-on .la-list-end__row-3 { animation: la-list-end-row-3 0.98s both; }
+.la-list-end:hover .la-list-end__fx-grow, .la-list-end.la-on .la-list-end__fx-grow { animation: la-list-end-grow 0.98s both; }
+.la-list-end:hover .la-list-end__head, .la-list-end.la-on .la-list-end__head { animation: la-list-end-head 0.98s both; }
+@keyframes la-list-end-parcel {
+  0% { opacity: 0; stroke-dasharray: 13 99; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: steps(1, end); }
+  3.061% { opacity: 1; stroke-dasharray: 13 99; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  23.469% { opacity: 1; stroke-dasharray: 5 99; stroke-dashoffset: -19; stroke-width: 2.6; animation-timing-function: linear; }
+  26.531% { opacity: 1; stroke-dasharray: 3.4 99; stroke-dashoffset: -21.5; stroke-width: 3.8; animation-timing-function: linear; }
+  47% { opacity: 1; stroke-dasharray: 3.6 99; stroke-dashoffset: -29.6; stroke-width: 3.8; animation-timing-function: linear; }
+  57.143% { opacity: 1; stroke-dasharray: 5 99; stroke-dashoffset: -33.6; stroke-width: 2; animation-timing-function: linear; }
+  63.265% { opacity: 1; stroke-dasharray: 5 99; stroke-dashoffset: -37.2; stroke-width: 2; animation-timing-function: cubic-bezier(.22, .62, .36, 1); }
+  86.735% { opacity: 1; stroke-dasharray: 6 99; stroke-dashoffset: -43.14; stroke-width: 2; animation-timing-function: steps(1, end); }
+  87.143%, 100% { opacity: 0; stroke-dasharray: 6 99; stroke-dashoffset: -43.14; stroke-width: 2; }
 }
-@keyframes la-list-end-last {
-  0% { opacity: 1; d: path("M9 19H3"); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.17% { opacity: 1; d: path("M3.1 19H3"); animation-timing-function: steps(1, end); }
-  14.25% { opacity: 0; d: path("M3.1 19H3"); animation-timing-function: steps(1, end); }
-  91.67% { opacity: 1; d: path("M9 19H3"); animation-timing-function: linear; }
-  100% { opacity: 1; d: path("M9 19H3"); }
+@keyframes la-list-end-row-1 {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  3.061% { opacity: 0; animation-timing-function: steps(1, end); }
+  86.735%, 100% { opacity: 1; }
 }
-@keyframes la-list-end-bump {
-  0% { transform: none; animation-timing-function: linear; }
-  57.92% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62.5% { transform: translate(-1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75%, 100% { transform: none; }
+@keyframes la-list-end-row-2 {
+  0%, 26.531% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  51.02% { transform: translateY(-7px); animation-timing-function: steps(1, end); }
+  86.735%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-list-end .la-list-end__fx-new, .la-list-end .la-list-end__last, .la-list-end .la-list-end__list { animation: none !important; } }
+@keyframes la-list-end-row-3 {
+  0%, 30.612% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  55.102% { opacity: 1; transform: translateY(-7px); animation-timing-function: steps(1, end); }
+  55.51% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  86.735%, 100% { opacity: 1; transform: none; }
+}
+@keyframes la-list-end-grow {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .54; animation-timing-function: steps(1, end); }
+  55.102% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .54; animation-timing-function: cubic-bezier(.22, .62, .36, 1); }
+  71.429% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  86.735%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-list-end-head {
+  0%, 60.204% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66.327% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86.735%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-list-end .la-list-end__fx-parcel, .la-list-end .la-list-end__row-1, .la-list-end .la-list-end__row-2, .la-list-end .la-list-end__row-3, .la-list-end .la-list-end__fx-grow, .la-list-end .la-list-end__head { animation: none !important; } }
 `
 
 export function ListEndIcon({ size = 24, animate, className, ...props }: ListEndIconProps) {
@@ -55,14 +73,13 @@ export function ListEndIcon({ size = 24, animate, className, ...props }: ListEnd
       {...props}
     >
       <style>{css}</style>
-      <g className="la-list-end__list">
-        <path d="M16 5H3" />
-        <path d="M16 12H3" />
-        <path className="la-list-end__last" d="M9 19H3" />
-      </g>
-      <path d="m16 16-3 3 3 3" />
+      <path className="la-list-end__row-1" d="M16 5H3" />
+      <path className="la-list-end__row-2" d="M16 12H3" />
+      <path className="la-list-end__row-3" d="M9 19H3" />
+      <path className="la-list-end__fx-grow" pathLength={1} d="M3 12h13" />
+      <path className="la-list-end__head" d="m16 16-3 3 3 3" />
       <path d="M21 5v12a2 2 0 0 1-2 2h-6" />
-      <path className="la-list-end__fx-new" d="M21 4v13a2 2 0 0 1-2 2H3" />
+      <path className="la-list-end__fx-parcel" d="M3 5h18v12a2 2 0 0 1-2 2H3" />
     </svg>
   )
 }

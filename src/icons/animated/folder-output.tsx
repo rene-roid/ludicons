@@ -6,39 +6,43 @@ export interface FolderOutputIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Breaking out: the arrow backs up into the folder and two doors close in front of it; it takes a run at them and bursts out through the saloon doors, which are flung wide open, then strolls back to the doorstep.
+// Sent out: the arrow draws back into the folder and the wall drops shut behind it; the wall lifts and the arrow
+// shoots out through the gap with a long shaft streaming behind, then the shaft is reeled in and it eases home.
 const css = `
 .la-folder-output { overflow: visible; }
-.la-folder-output__fx-top, .la-folder-output__fx-bottom { opacity: 0; }
-.la-folder-output__fx-top { transform-box: view-box; transform-origin: 2px 7.4px; }
-.la-folder-output__fx-bottom { transform-box: view-box; transform-origin: 2px 18.8px; }
-.la-folder-output:hover .la-folder-output__arrow, .la-folder-output.la-on .la-folder-output__arrow { animation: la-folder-output-burst 1.15s both; }
-.la-folder-output:hover .la-folder-output__fx-top, .la-folder-output.la-on .la-folder-output__fx-top { animation: la-folder-output-top 1.15s both; }
-.la-folder-output:hover .la-folder-output__fx-bottom, .la-folder-output.la-on .la-folder-output__fx-bottom { animation: la-folder-output-bottom 1.15s both; }
-@keyframes la-folder-output-burst {
+.la-folder-output__fx-wall, .la-folder-output__fx-shaft { opacity: 0; }
+.la-folder-output:hover .la-folder-output__arrow, .la-folder-output.la-on .la-folder-output__arrow { animation: la-folder-output-arrow .93s both; }
+.la-folder-output:hover .la-folder-output__fx-shaft, .la-folder-output.la-on .la-folder-output__fx-shaft { animation: la-folder-output-fx-shaft .93s both, la-folder-output-fx-shaft-show .93s steps(1, end) both; }
+.la-folder-output:hover .la-folder-output__fx-wall, .la-folder-output.la-on .la-folder-output__fx-wall { animation: la-folder-output-fx-wall .93s both, la-folder-output-fx-wall-show .93s steps(1, end) both; }
+@keyframes la-folder-output-arrow {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  22%, 34% { transform: translateX(8.5px); animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
-  48% { transform: translateX(-6px); animation-timing-function: ease-out; }
-  54%, 62% { transform: translateX(-7.5px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  88%, 100% { transform: none; }
+  21.505%, 43.011% { transform: translateX(8px); animation-timing-function: cubic-bezier(.6, 0, .7, .7); }
+  56.989% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  63.441%, 68.817% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94.624%, 100% { transform: none; }
 }
-@keyframes la-folder-output-top {
-  0% { transform: none; opacity: 0; stroke-dasharray: 0 20; animation-timing-function: steps(1, end); }
-  12% { transform: none; opacity: 1; stroke-dasharray: 0 20; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  24%, 41% { transform: none; opacity: 1; stroke-dasharray: 5.7 20; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 64% { transform: rotate(105deg); opacity: 1; stroke-dasharray: 5.7 20; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
-  78% { transform: rotate(105deg); opacity: 1; stroke-dasharray: 0 20; animation-timing-function: steps(1, end); }
-  78.1%, 100% { transform: rotate(105deg); opacity: 0; stroke-dasharray: 0 20; }
+@keyframes la-folder-output-fx-shaft {
+  0%, 43.011% { stroke-dasharray: .001 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .7, .7); }
+  56.989% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  64.516% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  92.473%, 100% { stroke-dasharray: .001 3; stroke-dashoffset: 0; }
 }
-@keyframes la-folder-output-bottom {
-  0% { transform: none; opacity: 0; stroke-dasharray: 0 20; animation-timing-function: steps(1, end); }
-  12% { transform: none; opacity: 1; stroke-dasharray: 0 20; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  24%, 41% { transform: none; opacity: 1; stroke-dasharray: 5.7 20; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 64% { transform: rotate(-105deg); opacity: 1; stroke-dasharray: 5.7 20; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
-  78% { transform: rotate(-105deg); opacity: 1; stroke-dasharray: 0 20; animation-timing-function: steps(1, end); }
-  78.1%, 100% { transform: rotate(-105deg); opacity: 0; stroke-dasharray: 0 20; }
+@keyframes la-folder-output-fx-shaft-show {
+  0% { opacity: 0; }
+  43.118% { opacity: 1; }
+  92.473%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-folder-output .la-folder-output__arrow, .la-folder-output .la-folder-output__fx-top, .la-folder-output .la-folder-output__fx-bottom { animation: none !important; } }
+@keyframes la-folder-output-fx-wall {
+  0%, 18.28% { stroke-dasharray: .001 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  29.032%, 40.86% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .8, .6); }
+  49.462%, 100% { stroke-dasharray: .001 3; stroke-dashoffset: 0; }
+}
+@keyframes la-folder-output-fx-wall-show {
+  0% { opacity: 0; }
+  18.28% { opacity: 1; }
+  49.462%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-folder-output .la-folder-output__arrow, .la-folder-output .la-folder-output__fx-shaft, .la-folder-output .la-folder-output__fx-wall { animation: none !important; } }
 `
 
 export function FolderOutputIcon({ size = 24, animate, className, ...props }: FolderOutputIconProps) {
@@ -58,10 +62,10 @@ export function FolderOutputIcon({ size = 24, animate, className, ...props }: Fo
     >
       <style>{css}</style>
       <path d="M2 7.37V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-1.796-1" />
-      <path className="la-folder-output__fx-top" d="M2 7.4v5.7" />
-      <path className="la-folder-output__fx-bottom" d="M2 18.8v-5.7" />
+      <path className="la-folder-output__fx-wall" pathLength={1} d="M2 7.4v11.4" />
       <g className="la-folder-output__arrow">
         <path d="M2 13h8" />
+        <path className="la-folder-output__fx-shaft" pathLength={1} d="M10 13h8" />
         <path d="m5 10-3 3 3 3" />
       </g>
     </svg>

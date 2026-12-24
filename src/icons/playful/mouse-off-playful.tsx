@@ -49,10 +49,10 @@ const css = `
   70%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-mouse-off-playful-wheel {
-  0% { opacity: 0; d: path('M12 6L12 10'); stroke-width: 2; animation-timing-function: steps(1, end); }
-  9.73% { opacity: 1; d: path('M12 6L12 10'); stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25.66%, 69.91% { opacity: 1; d: path('M12 14.4L12 15'); stroke-width: 2.8; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; d: path('M12 6L12 10'); stroke-width: 2; }
+  0% { opacity: 0; transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; animation-timing-function: steps(1, end); }
+  9.73% { opacity: 1; transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  25.66%, 69.91% { opacity: 1; transform: translateY(8.4px); stroke-dasharray: .6 9; stroke-width: 2.8; animation-timing-function: steps(1, end); }
+  70%, 100% { opacity: 0; transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; }
 }
 @keyframes la-mouse-off-playful-nose {
   0%, 33.63% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }

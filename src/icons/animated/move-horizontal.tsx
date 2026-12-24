@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface MoveHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,80 +6,44 @@ export interface MoveHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Which way? Both: the two arrows curl up into a little fellow in the middle, who looks one way, then the other,
-// cannot choose, and splits in two; each half dashes to its own end, laying the shaft behind it, and turns into the
-// head there.
+// Resize handle: the two arrowheads are pulled in close together and turn solid, then
+// shoot apart to both sides, stretching the line between them, and open out again.
 const css = `
-.la-move-horizontal .la-move-horizontal__fx-run-right, .la-move-horizontal .la-move-horizontal__fx-run-left, .la-move-horizontal .la-move-horizontal__fx-ball { opacity: 0; }
-.la-move-horizontal .la-move-horizontal__right { transform-box: view-box; transform-origin: 22px 12px; }
-.la-move-horizontal .la-move-horizontal__left { transform-box: view-box; transform-origin: 2px 12px; }
-.la-move-horizontal .la-move-horizontal__fx-ball { transform-box: view-box; transform-origin: 12px 12px; }
-.la-move-horizontal .la-move-horizontal__fx-run-right { transform-box: view-box; transform-origin: 12px 12px; }
-.la-move-horizontal .la-move-horizontal__fx-run-left { transform-box: view-box; transform-origin: 12px 12px; }
-.la-move-horizontal:hover .la-move-horizontal__right, .la-move-horizontal.la-on .la-move-horizontal__right { animation: la-move-horizontal-right 1s both; }
-.la-move-horizontal:hover .la-move-horizontal__left, .la-move-horizontal.la-on .la-move-horizontal__left { animation: la-move-horizontal-left 1s both; }
-.la-move-horizontal:hover .la-move-horizontal__shaft, .la-move-horizontal.la-on .la-move-horizontal__shaft { animation: la-move-horizontal-shaft 1s both; }
-.la-move-horizontal:hover .la-move-horizontal__fx-ball, .la-move-horizontal.la-on .la-move-horizontal__fx-ball { animation: la-move-horizontal-ball 1s both; }
-.la-move-horizontal:hover .la-move-horizontal__gaze, .la-move-horizontal.la-on .la-move-horizontal__gaze { animation: la-move-horizontal-gaze 1s both; }
-.la-move-horizontal:hover .la-move-horizontal__fx-run-right, .la-move-horizontal.la-on .la-move-horizontal__fx-run-right { animation: la-move-horizontal-run-right 1s both; }
-.la-move-horizontal:hover .la-move-horizontal__fx-run-left, .la-move-horizontal.la-on .la-move-horizontal__fx-run-left { animation: la-move-horizontal-run-left 1s both; }
-@keyframes la-move-horizontal-right {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  19% { opacity: 1; transform: translate(-8.4px, 0px) scale(.4); animation-timing-function: steps(1, end); }
-  19.5% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94%, 100% { opacity: 1; transform: none; }
+.la-move-horizontal .la-move-horizontal__fx-ink-a, .la-move-horizontal .la-move-horizontal__fx-ink-b { opacity: 0; }
+.la-move-horizontal .la-move-horizontal__fx-ink-a { transform-box: view-box; transform-origin: 2px 12px; }
+.la-move-horizontal .la-move-horizontal__fx-ink-b { transform-box: view-box; transform-origin: 22px 12px; }
+.la-move-horizontal:hover .la-move-horizontal__head-a, .la-move-horizontal.la-on .la-move-horizontal__head-a { animation: la-move-horizontal-head-a 0.72s both; }
+.la-move-horizontal:hover .la-move-horizontal__head-b, .la-move-horizontal.la-on .la-move-horizontal__head-b { animation: la-move-horizontal-head-b 0.72s both; }
+.la-move-horizontal:hover .la-move-horizontal__shaft, .la-move-horizontal.la-on .la-move-horizontal__shaft { animation: la-move-horizontal-shaft 0.72s both; }
+.la-move-horizontal:hover .la-move-horizontal__fx-ink-a, .la-move-horizontal.la-on .la-move-horizontal__fx-ink-a { animation: la-move-horizontal-ink 0.72s both; }
+.la-move-horizontal:hover .la-move-horizontal__fx-ink-b, .la-move-horizontal.la-on .la-move-horizontal__fx-ink-b { animation: la-move-horizontal-ink 0.72s both; }
+@keyframes la-move-horizontal-head-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { transform: translate(4px, 0px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89%, 100% { transform: none; }
 }
-@keyframes la-move-horizontal-left {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  19% { opacity: 1; transform: translate(8.4px, 0px) scale(.4); animation-timing-function: steps(1, end); }
-  19.5% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94%, 100% { opacity: 1; transform: none; }
+@keyframes la-move-horizontal-head-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { transform: translate(-4px, 0px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89%, 100% { transform: none; }
 }
 @keyframes la-move-horizontal-shaft {
-  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  19% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
-  19.5% { opacity: 0; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.49; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  81% { opacity: 1; stroke-dasharray: 0.38 2; stroke-dashoffset: -0.32; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 0.999 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 38.89% { stroke-dasharray: 0.599 2; stroke-dashoffset: -0.2; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  63.89% { stroke-dasharray: 0.999 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  64.58%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
-@keyframes la-move-horizontal-ball {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  9% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23%, 53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  62% { opacity: 1; transform: scale(.85); animation-timing-function: steps(1, end); }
-  62.5%, 100% { opacity: 0; transform: none; }
+@keyframes la-move-horizontal-ink {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  6.94% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.83% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  96.53%, 100% { opacity: 0; transform: scale(0); }
 }
-@keyframes la-move-horizontal-gaze {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  20.5%, 27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  32.5%, 42.5% { opacity: 1; transform: translate(1.4px, 0px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  48%, 56% { opacity: 1; transform: translate(-1.4px, 0px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  61%, 100% { opacity: 1; transform: none; }
-}
-@keyframes la-move-horizontal-run-right {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  81% { opacity: 1; transform: translate(6.3px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89% { opacity: 1; transform: translate(10px, 0px) scale(.35); animation-timing-function: steps(1, end); }
-  89.5%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-move-horizontal-run-left {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  81% { opacity: 1; transform: translate(-6.3px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89% { opacity: 1; transform: translate(-10px, 0px) scale(.35); animation-timing-function: steps(1, end); }
-  89.5%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-move-horizontal .la-move-horizontal__right, .la-move-horizontal .la-move-horizontal__left, .la-move-horizontal .la-move-horizontal__shaft, .la-move-horizontal .la-move-horizontal__fx-ball, .la-move-horizontal .la-move-horizontal__gaze, .la-move-horizontal .la-move-horizontal__fx-run-right, .la-move-horizontal .la-move-horizontal__fx-run-left { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-move-horizontal .la-move-horizontal__head-a, .la-move-horizontal .la-move-horizontal__head-b, .la-move-horizontal .la-move-horizontal__shaft, .la-move-horizontal .la-move-horizontal__fx-ink-a, .la-move-horizontal .la-move-horizontal__fx-ink-b { animation: none !important; } }
 `
 
 export function MoveHorizontalIcon({ size = 24, animate, className, ...props }: MoveHorizontalIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const eyesId = `la-move-horizontal-eyes-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -95,19 +59,14 @@ export function MoveHorizontalIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={eyesId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-move-horizontal__gaze" fill="#000" stroke="none" d="M10.25 10.25a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5zM13.75 10.25a1.2 1.75 0 1 0 0 3.5 1.2 1.75 0 1 0 0-3.5z" />
-        </mask>
-      </defs>
       <path className="la-move-horizontal__shaft" pathLength={1} d="M2 12h20" />
-      <path className="la-move-horizontal__right" d="m18 8 4 4-4 4" />
-      <path className="la-move-horizontal__left" d="m6 8-4 4 4 4" />
-      <path className="la-move-horizontal__fx-run-right" fill="currentColor" stroke="none" fillRule="evenodd" d="M8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0 -7 0zM11.88 10.78a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44zM14.32 10.78a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44z" />
-      <path className="la-move-horizontal__fx-run-left" fill="currentColor" stroke="none" fillRule="evenodd" d="M8.5 12a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0 -7 0zM9.68 10.78a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44zM12.13 10.78a0.84 1.22 0 1 0 0 2.44 0.84 1.22 0 1 0 0-2.44z" />
-      <g className="la-move-horizontal__fx-ball">
-        <circle className="la-move-horizontal__fx-ball-in" cx="12" cy="12" r="5.2" fill="currentColor" stroke="none" mask={`url(#${eyesId})`} />
+      <g className="la-move-horizontal__head-a">
+        <path className="la-move-horizontal__fx-ink-a" fill="currentColor" stroke="none" d="M6 8l-4 4 4 4h.4V8z" />
+        <path d="m6 8-4 4 4 4" />
+      </g>
+      <g className="la-move-horizontal__head-b">
+        <path className="la-move-horizontal__fx-ink-b" fill="currentColor" stroke="none" d="M18 8l4 4-4 4h-.4V8z" />
+        <path d="m18 8 4 4-4 4" />
       </g>
     </svg>
   )

@@ -6,74 +6,74 @@ export interface PackageArrowBendUpLeftIconProps extends Omit<SVGProps<SVGSVGEle
   animate?: boolean
 }
 
-// Return to sender: the lid slides open and a big heart comes up out of the box, and it breaks in two; it sinks back in, the lid is shut, and
-// the arrow draws back and shoots off the way it came: send it back.
-// The lid slides open on the dark inside and the tape comes off with it (shared by package-*). The heart rises over the edge of the frame on purpose.
+// Return: the lid slides open, something drops in, and the arrow is drawn back round its bend; the lid is shut,
+// the tape is run over it, and the arrow shoots off to the left, bold: back it goes. The lid is shared by
+// package-*.
 const css = `
-.la-package-arrow-bend-up-left { overflow: visible; }
-.la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-hole { opacity: 0; }
-.la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-heart { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
-.la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-heart-l, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-heart-r { transform-box: view-box; transform-origin: 0px 3px; opacity: 0; }
-.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__fx-hole, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__fx-hole { animation: la-package-arrow-bend-up-left-hole 1.35s both; }
-.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__tape, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__tape { animation: la-package-arrow-bend-up-left-tape 1.35s both; }
-.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__fx-heart, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__fx-heart { animation: la-package-arrow-bend-up-left-heart 1.35s both; }
-.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__fx-heart-l, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__fx-heart-l { animation: la-package-arrow-bend-up-left-heart-l 1.35s both; }
-.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__fx-heart-r, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__fx-heart-r { animation: la-package-arrow-bend-up-left-heart-r 1.35s both; }
-.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__box, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__box { animation: la-package-arrow-bend-up-left-box 1.35s both; }
-.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__arrow, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__arrow { animation: la-package-arrow-bend-up-left-arrow 1.35s both; }
+.la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-item, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-hole { opacity: 0; }
+.la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-item { opacity: 0; transform-box: view-box; transform-origin: 12px 7px; }
+.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__fx-hole, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__fx-hole { animation: la-package-arrow-bend-up-left-hole 0.98s both; }
+.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__tape, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__tape { animation: la-package-arrow-bend-up-left-tape 0.98s both; }
+.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__fx-item, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__fx-item { animation: la-package-arrow-bend-up-left-item 0.98s both; }
+.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__box, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__box { animation: la-package-arrow-bend-up-left-box 0.98s both; }
+.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__arrow, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__arrow { animation: la-package-arrow-bend-up-left-weight 0.98s both; }
+.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__head, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__head { animation: la-package-arrow-bend-up-left-head 0.98s both; }
+.la-package-arrow-bend-up-left:hover .la-package-arrow-bend-up-left__shaft, .la-package-arrow-bend-up-left.la-on .la-package-arrow-bend-up-left__shaft { animation: la-package-arrow-bend-up-left-shaft 0.98s both; }
 @keyframes la-package-arrow-bend-up-left-hole {
-  0% { opacity: 0; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: steps(1, end); }
-  5.93% { opacity: 1; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.07%, 62.22% { opacity: 1; d: path('M12 2 20.7 7 12 12 3.3 7z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.89% { opacity: 1; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: steps(1, end); }
-  68.96%, 100% { opacity: 0; d: path('M12 2 20.7 7 20.7 7 12 2z'); }
+  0% { opacity: 0; transform: translate(8.7px, -5px); animation-timing-function: steps(1, end); }
+  9.18% { opacity: 1; transform: translate(8.7px, -5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22.45%, 62.24% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72.45% { opacity: 1; transform: translate(8.7px, -5px); animation-timing-function: steps(1, end); }
+  72.55%, 100% { opacity: 0; transform: translate(8.7px, -5px); }
 }
 @keyframes la-package-arrow-bend-up-left-tape {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5.93% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  6% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  68.89% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78.52%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  9.18% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  9.29% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  72.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  87.76%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-package-arrow-bend-up-left-heart {
-  0% { opacity: 0; transform: translate(12px, 13px); animation-timing-function: steps(1, end); }
-  15.56% { opacity: 1; transform: translate(12px, 13px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
-  26.67%, 51.11% { opacity: 1; transform: translate(12px, -0.4px) scale(1.15); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60.74% { opacity: 1; transform: translate(12px, 13px); animation-timing-function: steps(1, end); }
-  60.81%, 100% { opacity: 0; transform: translate(12px, 13px); }
-}
-@keyframes la-package-arrow-bend-up-left-heart-l {
-  0%, 34.81% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.74%, 60.74% { opacity: 1; transform: translateX(-0.5px) rotate(-11deg); animation-timing-function: steps(1, end); }
-  60.81%, 100% { opacity: 1; transform: none; }
-}
-@keyframes la-package-arrow-bend-up-left-heart-r {
-  0%, 34.81% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.74%, 60.74% { opacity: 1; transform: translateX(0.5px) rotate(11deg); animation-timing-function: steps(1, end); }
-  60.81%, 100% { opacity: 1; transform: none; }
+@keyframes la-package-arrow-bend-up-left-item {
+  0% { opacity: 0; transform: translate(0px, -3.5px); animation-timing-function: steps(1, end); }
+  23.47% { opacity: 1; transform: translate(0px, -3.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  35.82% { opacity: 1; transform: none; animation-timing-function: linear; }
+  45.92% { opacity: 1; transform: translateY(1px) scale(.3); animation-timing-function: steps(1, end); }
+  46.02%, 100% { opacity: 0; transform: translateY(1px) scale(.3); }
 }
 @keyframes la-package-arrow-bend-up-left-box {
-  0%, 34.74% { transform: none; animation-timing-function: steps(1, end); }
-  34.81% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44.44%, 68.81% { transform: none; animation-timing-function: steps(1, end); }
-  68.89% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77.04%, 79.93% { transform: none; animation-timing-function: steps(1, end); }
-  80% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91.85%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  45.92% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  57.14% { transform: none; animation-timing-function: steps(1, end); }
+  72.45% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  83.67% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-package-arrow-bend-up-left-arrow {
-  0%, 63.7% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.07% { transform: translateX(1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  95.56%, 100% { transform: none; }
+@keyframes la-package-arrow-bend-up-left-weight {
+  0%, 71.43% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72.96%, 89.8% { stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.96%, 100% { stroke-width: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-hole, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__tape, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-heart, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-heart-l, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-heart-r, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__box, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__arrow { animation: none !important; } }
+@keyframes la-package-arrow-bend-up-left-head {
+  0%, 45.92% { stroke-dasharray: 1.05 9; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  57.14% { stroke-dasharray: 0.04 9; stroke-dashoffset: -0.48; opacity: 1; animation-timing-function: steps(1, end); }
+  57.24% { stroke-dasharray: 0.04 9; stroke-dashoffset: -0.48; opacity: 0; animation-timing-function: steps(1, end); }
+  80.61% { stroke-dasharray: 0.2 9; stroke-dashoffset: -0.4; opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  89.8%, 100% { stroke-dasharray: 1.05 9; stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes la-package-arrow-bend-up-left-shaft {
+  0%, 53.06% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  65.31% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  65.41% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  72.96% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  83.67%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-hole, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__tape, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__fx-item, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__box, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__arrow, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__head, .la-package-arrow-bend-up-left .la-package-arrow-bend-up-left__shaft { animation: none !important; } }
 `
 
 export function PackageArrowBendUpLeftIcon({ size = 24, animate, className, ...props }: PackageArrowBendUpLeftIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const aboveId = `la-package-arrow-bend-up-left-above-${uid}`
-  const haloId = `la-package-arrow-bend-up-left-halo-${uid}`
+  const topId = `la-package-arrow-bend-up-left-top-${uid}`
+  const itemId = `la-package-arrow-bend-up-left-item-${uid}`
 
   return (
     <svg
@@ -91,37 +91,28 @@ export function PackageArrowBendUpLeftIcon({ size = 24, animate, className, ...p
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={aboveId}>
-          <path d="M-6-14h36V7h-9.3L12 12 3.3 7H-6z" />
+        <clipPath id={topId}>
+          <path d="m12 2 8.7 5L12 12 3.3 7z" />
         </clipPath>
-        <mask id={haloId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <rect x="-6" y="-6" width="36" height="36" fill="white" stroke="none" />
-          <g clipPath={`url(#${aboveId})`}>
-            <g className="la-package-arrow-bend-up-left__fx-heart" fill="black" stroke="black" strokeWidth={2.4}>
-              <path className="la-package-arrow-bend-up-left__fx-heart-l" d="M0 3.9C-1.6 2.4-3.9.9-3.9-1.2A2.1 2.1 0 0 1 0-2.3L-.9-.9.9.7 0 2z" />
-              <path className="la-package-arrow-bend-up-left__fx-heart-r" d="M0 3.9C1.6 2.4 3.9.9 3.9-1.2A2.1 2.1 0 0 0 0-2.3L-.9-.9.9.7 0 2z" />
-            </g>
-          </g>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={itemId}>
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-package-arrow-bend-up-left__fx-item" cx="12" cy="7" r="2.4" fill="#000" stroke="none" />
         </mask>
       </defs>
       <g className="la-package-arrow-bend-up-left__box">
-        <g mask={`url(#${haloId})`}>
-          <path className="la-package-arrow-bend-up-left__fx-hole" fill="currentColor" stroke="none" d="M12 2 20.7 7 12 12 3.3 7z" />
-          <path d="M21 15V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4" />
-          <path className="la-package-arrow-bend-up-left__tape" pathLength={1} d="m7.5 4.27 9 5.15" />
+        <g clipPath={`url(#${topId})`}>
+          <g mask={`url(#${itemId})`}>
+            <path className="la-package-arrow-bend-up-left__fx-hole" fill="currentColor" stroke="none" d="m12 2 8.7 5L12 12 3.3 7z" />
+          </g>
         </g>
         <path d="M12 15.343V12l8.71-5" />
+        <path d="M21 15V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4" />
         <path d="M3.29 7 12 12" />
-      </g>
-      <g clipPath={`url(#${aboveId})`}>
-        <g className="la-package-arrow-bend-up-left__fx-heart" fill="currentColor" stroke="none">
-          <path className="la-package-arrow-bend-up-left__fx-heart-l" d="M0 3.9C-1.6 2.4-3.9.9-3.9-1.2A2.1 2.1 0 0 1 0-2.3L-.9-.9.9.7 0 2z" />
-          <path className="la-package-arrow-bend-up-left__fx-heart-r" d="M0 3.9C1.6 2.4 3.9.9 3.9-1.2A2.1 2.1 0 0 0 0-2.3L-.9-.9.9.7 0 2z" />
-        </g>
+        <path className="la-package-arrow-bend-up-left__tape" pathLength={1} d="m7.5 4.27 9 5.15" />
       </g>
       <g className="la-package-arrow-bend-up-left__arrow">
-        <path d="m17 22-3-3 3-3" />
-        <path d="M22 22v-1a2 2 0 0 0-2-2h-6" />
+        <path className="la-package-arrow-bend-up-left__head" pathLength={1} d="m17 22-3-3 3-3" />
+        <path className="la-package-arrow-bend-up-left__shaft" pathLength={1} d="M22 22v-1a2 2 0 0 0-2-2h-6" />
       </g>
     </svg>
   )

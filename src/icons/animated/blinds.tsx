@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface BlindsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,41 @@ export interface BlindsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Nosy neighbour: the slats are pushed apart in the middle and two eyes peek out, look one way and the other,
-// blink, and the blinds snap shut.
+// Raised and lowered: the cord is pulled and the bottom slat goes up, picking up the others one by one until
+// they are stacked tight under the rail and the window is clear; then the cord is let go and they drop back
+// into place.
 const css = `
-.la-blinds .la-blinds__fx-up, .la-blinds .la-blinds__fx-down, .la-blinds .la-blinds__fx-eyes { opacity: 0; }
-.la-blinds .la-blinds__fx-up { transform-box: view-box; transform-origin: 14px 11px; }
-.la-blinds .la-blinds__fx-down { transform-box: view-box; transform-origin: 14px 15px; }
-.la-blinds .la-blinds__fx-eyes-dot { transform-box: fill-box; transform-origin: center; }
-.la-blinds:hover .la-blinds__top, .la-blinds.la-on .la-blinds__top { animation: la-blinds-top 1.2s both; }
-.la-blinds:hover .la-blinds__up, .la-blinds.la-on .la-blinds__up { animation: la-blinds-up 1.2s both; }
-.la-blinds:hover .la-blinds__down, .la-blinds.la-on .la-blinds__down { animation: la-blinds-up 1.2s both; }
-.la-blinds:hover .la-blinds__fx-up, .la-blinds.la-on .la-blinds__fx-up { animation: la-blinds-fx-up 1.2s both; }
-.la-blinds:hover .la-blinds__fx-down, .la-blinds.la-on .la-blinds__fx-down { animation: la-blinds-fx-up 1.2s both; }
-.la-blinds:hover .la-blinds__bottom, .la-blinds.la-on .la-blinds__bottom { animation: la-blinds-bottom 1.2s both; }
-.la-blinds:hover .la-blinds__fx-eyes, .la-blinds.la-on .la-blinds__fx-eyes { animation: la-blinds-eyes 1.2s both; }
-.la-blinds:hover .la-blinds__fx-eyes-dot, .la-blinds.la-on .la-blinds__fx-eyes-dot { animation: la-blinds-eyes-dot 1.2s both; }
-@keyframes la-blinds-top {
-  0%, 5.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.5%, 83.33% { transform: translateY(-0.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.83%, 100% { transform: none; }
+.la-blinds:hover .la-blinds__cord, .la-blinds.la-on .la-blinds__cord { animation: la-blinds-cord 1s both; }
+.la-blinds:hover .la-blinds__four, .la-blinds.la-on .la-blinds__four { animation: la-blinds-four 1s both; }
+.la-blinds:hover .la-blinds__three, .la-blinds.la-on .la-blinds__three { animation: la-blinds-three 1s both; }
+.la-blinds:hover .la-blinds__two, .la-blinds.la-on .la-blinds__two { animation: la-blinds-two 1s both; }
+.la-blinds:hover .la-blinds__one, .la-blinds.la-on .la-blinds__one { animation: la-blinds-one 1s both; }
+@keyframes la-blinds-cord {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  11%, 56% { transform: translate(0px, 1.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76%, 100% { transform: none; }
 }
-@keyframes la-blinds-up {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  5.83% { opacity: 0; animation-timing-function: steps(1, end); }
-  90.83%, 100% { opacity: 1; }
+@keyframes la-blinds-four {
+  0%, 9% { transform: none; animation-timing-function: linear; }
+  40%, 56% { transform: translate(0px, -8.5px); animation-timing-function: linear; }
+  87%, 100% { transform: none; }
 }
-@keyframes la-blinds-fx-up {
-  0% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  5.83% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.5%, 83.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.83% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  91%, 100% { opacity: 0; transform: scaleY(.3); }
+@keyframes la-blinds-three {
+  0%, 18.1% { transform: none; animation-timing-function: linear; }
+  40%, 56% { transform: translate(0px, -6px); animation-timing-function: linear; }
+  77.9%, 100% { transform: none; }
 }
-@keyframes la-blinds-bottom {
-  0%, 5.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.5%, 83.33% { transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.83%, 100% { transform: none; }
+@keyframes la-blinds-two {
+  0%, 27.3% { transform: none; animation-timing-function: linear; }
+  40%, 56% { transform: translate(0px, -3.5px); animation-timing-function: linear; }
+  68.7%, 100% { transform: none; }
 }
-@keyframes la-blinds-eyes {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  19.17%, 31.67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.33%, 49.17% { opacity: 1; transform: translateX(-1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  57.5%, 68.33% { opacity: 1; transform: translateX(1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.17% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  83.33%, 100% { opacity: 0; transform: none; }
+@keyframes la-blinds-one {
+  0%, 36.4% { transform: none; animation-timing-function: linear; }
+  40%, 56% { transform: translate(0px, -1px); animation-timing-function: linear; }
+  59.6%, 100% { transform: none; }
 }
-@keyframes la-blinds-eyes-dot {
-  0%, 19.17% { transform: scaleY(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.83% { transform: none; animation-timing-function: steps(1, end); }
-  75% { transform: scaleY(.2); animation-timing-function: steps(1, end); }
-  80% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.33%, 100% { transform: scaleY(.2); }
-}
-@media (prefers-reduced-motion: reduce) { .la-blinds .la-blinds__top, .la-blinds .la-blinds__up, .la-blinds .la-blinds__down, .la-blinds .la-blinds__fx-up, .la-blinds .la-blinds__fx-down, .la-blinds .la-blinds__bottom, .la-blinds .la-blinds__fx-eyes, .la-blinds .la-blinds__fx-eyes-dot { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-blinds .la-blinds__cord, .la-blinds .la-blinds__four, .la-blinds .la-blinds__three, .la-blinds .la-blinds__two, .la-blinds .la-blinds__one { animation: none !important; } }
 `
 
 export function BlindsIcon({ size = 24, animate, className, ...props }: BlindsIconProps) {
@@ -77,19 +59,15 @@ export function BlindsIcon({ size = 24, animate, className, ...props }: BlindsIc
       {...props}
     >
       <style>{css}</style>
-      <path d="M3 3h18" />
-      <path className="la-blinds__top" d="M20 7H8" />
-      <path className="la-blinds__up" d="M20 11H8" />
-      <path className="la-blinds__bottom" d="M10 19h10" />
-      <path className="la-blinds__down" d="M8 15h12" />
-      <path d="M4 3v14" />
-      <circle cx="4" cy="19" r="2" />
-      <path className="la-blinds__fx-up" d="M8 11q6-2.2 12 0" />
-      <path className="la-blinds__fx-down" d="M8 15q6 2.6 12 0" />
-      <g className="la-blinds__fx-eyes">
-        <ellipse className="la-blinds__fx-eyes-dot" cx="11.9" cy="13.1" rx="1.4" ry="1.7" fill="currentColor" stroke="none" />
-        <ellipse className="la-blinds__fx-eyes-dot" cx="16.1" cy="13.1" rx="1.4" ry="1.7" fill="currentColor" stroke="none" />
+      <g className="la-blinds__cord">
+        <path d="M4 3v14" />
+        <circle cx="4" cy="19" r="2" />
       </g>
+      <path className="la-blinds__one" d="M20 7H8" />
+      <path className="la-blinds__two" d="M20 11H8" />
+      <path className="la-blinds__three" d="M8 15h12" />
+      <path className="la-blinds__four" d="M10 19h10" />
+      <path d="M3 3h18" />
     </svg>
   )
 }

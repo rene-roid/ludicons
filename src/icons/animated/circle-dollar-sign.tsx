@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CircleDollarSignIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,40 @@ export interface CircleDollarSignIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// What is it worth today? The coin is an exchange counter: the dollar sign rolls away and a strip of solid gold
-// comes down with the other currencies struck into it, one after another, until it stops on this one, white on gold:
-// ka-ching. It shines for a moment, then the counter rolls on and the coin is plain again. The coin (the ring) gives
-// a pixel as the counter stops.
+// Struck like a coin: the bar is pulled out and the S runs off and is written again right behind itself in one
+// bold sweep, the bar strikes down through it, and the rim of the coin takes the blow and stands out thick with
+// it before both settle.
 const css = `
-.la-circle-dollar-sign .la-circle-dollar-sign__fx-more { opacity: 0; }
-.la-circle-dollar-sign:hover .la-circle-dollar-sign__reel, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__reel { animation: la-circle-dollar-sign-roll 1.2s both; }
-.la-circle-dollar-sign:hover .la-circle-dollar-sign__coin, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__coin { animation: la-circle-dollar-sign-stop 1.2s both; }
-.la-circle-dollar-sign:hover .la-circle-dollar-sign__fx-more, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__fx-more { animation: la-circle-dollar-sign-more-show 1.2s both; }
-@keyframes la-circle-dollar-sign-roll {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  5.83% { transform: translate(0px, -1.2px); animation-timing-function: cubic-bezier(.45, .05, .3, 1); }
-  51.67% { transform: translate(0px, 51px); animation-timing-function: linear; }
-  69.17% { transform: translate(0px, 51px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  92.5% { transform: translate(0px, 68px); animation-timing-function: steps(1, end); }
-  92.92%, 100% { transform: none; }
+.la-circle-dollar-sign:hover .la-circle-dollar-sign__sign, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__sign { animation: la-circle-dollar-sign-weight 0.95s both; }
+.la-circle-dollar-sign:hover .la-circle-dollar-sign__rim, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__rim { animation: la-circle-dollar-sign-rim 0.95s both; }
+.la-circle-dollar-sign:hover .la-circle-dollar-sign__s, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__s { animation: la-circle-dollar-sign-s 0.95s both; }
+.la-circle-dollar-sign:hover .la-circle-dollar-sign__bar, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__bar { animation: la-circle-dollar-sign-bar 0.95s both; }
+@keyframes la-circle-dollar-sign-weight {
+  0%, 21.05% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26.32%, 77.89% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.89%, 100% { stroke-width: 2px; }
 }
-@keyframes la-circle-dollar-sign-stop {
-  0% { transform: none; animation-timing-function: linear; }
-  43.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.17% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.33%, 100% { transform: none; }
+@keyframes la-circle-dollar-sign-rim {
+  0%, 63.16% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  69.47%, 77.89% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.89%, 100% { stroke-width: 2px; }
 }
-@keyframes la-circle-dollar-sign-more-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.42% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.92%, 100% { opacity: 0; }
+@keyframes la-circle-dollar-sign-s {
+  0%, 4.21% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  52.63% { stroke-dasharray: 1.05 .5; stroke-dashoffset: -1.55; animation-timing-function: steps(1, end); }
+  53.16%, 100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-dollar-sign .la-circle-dollar-sign__reel, .la-circle-dollar-sign .la-circle-dollar-sign__coin, .la-circle-dollar-sign .la-circle-dollar-sign__fx-more { animation: none !important; } }
+@keyframes la-circle-dollar-sign-bar {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  12.63% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: -1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  12.74% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: -1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  51.58% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: -0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  64.21%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-dollar-sign .la-circle-dollar-sign__sign, .la-circle-dollar-sign .la-circle-dollar-sign__rim, .la-circle-dollar-sign .la-circle-dollar-sign__s, .la-circle-dollar-sign .la-circle-dollar-sign__bar { animation: none !important; } }
 `
 
 export function CircleDollarSignIcon({ size = 24, animate, className, ...props }: CircleDollarSignIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,31 +55,10 @@ export function CircleDollarSignIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={`la-circle-dollar-sign-coin-${uid}`}>
-          <circle cx="12" cy="12" r="10" />
-        </clipPath>
-        <mask id={`la-circle-dollar-sign-struck-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-60" width="48" height="100">
-          <path fill="#fff" stroke="none" d="M-12 -60h48v100h-48z" />
-          <g stroke="#000">
-            <path d="M15 9.4a4 4 0 1 0 0 5.2M7 12h5" transform="translate(0 -17)" />
-            <path d="M10 16V9.5a1 1 0 0 1 5 0M8 12h4M8 16h7" transform="translate(0 -34)" />
-            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6" transform="translate(0 -51)" />
-          </g>
-        </mask>
-      </defs>
-      <g className="la-circle-dollar-sign__coin">
-        <g clipPath={`url(#la-circle-dollar-sign-coin-${uid})`}>
-          <g className="la-circle-dollar-sign__reel">
-            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
-            <path d="M12 18V6" />
-            <g className="la-circle-dollar-sign__fx-more">
-              <path className="la-circle-dollar-sign__fx-more-gold" mask={`url(#la-circle-dollar-sign-struck-${uid})`} fill="currentColor" stroke="none" d="M0 -47.5h24v51H0z" />
-              <path className="la-circle-dollar-sign__fx-more-last" d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6" transform="translate(0 -68)" />
-            </g>
-          </g>
-        </g>
-        <circle cx="12" cy="12" r="10" />
+      <circle className="la-circle-dollar-sign__rim" cx="12" cy="12" r="10" />
+      <g className="la-circle-dollar-sign__sign">
+        <path className="la-circle-dollar-sign__s" pathLength={1} d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+        <path className="la-circle-dollar-sign__bar" pathLength={1} d="M12 18V6" />
       </g>
     </svg>
   )

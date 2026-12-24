@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CropIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,66 +6,44 @@ export interface CropIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The group photo: the crop frame opens up as wide as the picture, three friends pop up in it, and then the corners
-// close in and the two at the sides are cut out: just me now. The last one drops out of the picture too.
+// Cropping: the two corner brackets slide apart round a solid area, then close in and trim it down to the final
+// square; it holds for a beat, and the crop clears from the middle.
 const css = `
-.la-crop .la-crop__fx-me, .la-crop .la-crop__fx-friend-l, .la-crop .la-crop__fx-friend-r { opacity: 0; }
-.la-crop .la-crop__view { transform-box: view-box; transform-origin: 12px 12px; }
-.la-crop:hover .la-crop__corner-a, .la-crop.la-on .la-crop__corner-a { animation: la-crop-corner-a 1.1s both; }
-.la-crop:hover .la-crop__corner-b, .la-crop.la-on .la-crop__corner-b { animation: la-crop-corner-b 1.1s both; }
-.la-crop:hover .la-crop__view, .la-crop.la-on .la-crop__view { animation: la-crop-view 1.1s both; }
-.la-crop:hover .la-crop__fx-me, .la-crop.la-on .la-crop__fx-me { animation: la-crop-fx-me 1.1s both; }
-.la-crop:hover .la-crop__fx-friend-l, .la-crop.la-on .la-crop__fx-friend-l { animation: la-crop-fx-friend-l 1.1s both; }
-.la-crop:hover .la-crop__fx-friend-r, .la-crop.la-on .la-crop__fx-friend-r { animation: la-crop-fx-friend-r 1.1s both; }
-@keyframes la-crop-corner-a {
+.la-crop .la-crop__fx-area { opacity: 0; }
+.la-crop .la-crop__fx-area, .la-crop .la-crop__clear { transform-box: view-box; transform-origin: 12px 12px; }
+.la-crop:hover .la-crop__a, .la-crop.la-on .la-crop__a { animation: la-crop-a 0.92s both; }
+.la-crop:hover .la-crop__b, .la-crop.la-on .la-crop__b { animation: la-crop-b 0.92s both; }
+.la-crop:hover .la-crop__fx-area, .la-crop.la-on .la-crop__fx-area { animation: la-crop-area 0.92s both; }
+.la-crop:hover .la-crop__clear, .la-crop.la-on .la-crop__clear { animation: la-crop-clear 0.92s both; }
+@keyframes la-crop-a {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19.09% { transform: translate(-4px, 4px); animation-timing-function: linear; }
-  49.09% { transform: translate(-4px, 4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61.82% { transform: none; }
-  100% { transform: none; }
+  25%, 33.7% { transform: translate(-3.9px, 3.9px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  54.35%, 100% { transform: none; }
 }
-@keyframes la-crop-corner-b {
+@keyframes la-crop-b {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19.09% { transform: translate(4px, -4px); animation-timing-function: linear; }
-  49.09% { transform: translate(4px, -4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61.82% { transform: none; }
-  100% { transform: none; }
+  25%, 33.7% { transform: translate(3.9px, -3.9px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  54.35%, 100% { transform: none; }
 }
-@keyframes la-crop-view {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19.09% { transform: scale(1.6667); animation-timing-function: linear; }
-  49.09% { transform: scale(1.6667); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61.82% { transform: none; }
-  100% { transform: none; }
+@keyframes la-crop-area {
+  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
+  4.35% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25%, 33.7% { opacity: 1; transform: scale(1.25); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  54.35% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  95.65%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-crop-fx-me {
-  0% { opacity: 0; transform: translateY(15px); animation-timing-function: steps(1, end); }
-  4.55% { opacity: 1; transform: translateY(15px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.73% { opacity: 1; transform: none; animation-timing-function: linear; }
-  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  94.55% { opacity: 1; transform: translateY(12px); animation-timing-function: steps(1, end); }
-  94.64% { opacity: 0; transform: translateY(12px); }
-  100% { opacity: 0; transform: translateY(12px); }
+@keyframes la-crop-clear {
+  0% { transform: scale(0); animation-timing-function: linear; }
+  68.48% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.57%, 100% { transform: none; }
 }
-@keyframes la-crop-fx-friend-l {
-  0% { opacity: 0; transform: translateY(15px); animation-timing-function: steps(1, end); }
-  10.91% { opacity: 1; transform: translateY(15px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.09% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  61.82% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: translateY(15px); }
-}
-@keyframes la-crop-fx-friend-r {
-  0% { opacity: 0; transform: translateY(15px); animation-timing-function: steps(1, end); }
-  16.36% { opacity: 1; transform: translateY(15px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.55% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  61.82% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: translateY(15px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-crop .la-crop__corner-a, .la-crop .la-crop__corner-b, .la-crop .la-crop__view, .la-crop .la-crop__fx-me, .la-crop .la-crop__fx-friend-l, .la-crop .la-crop__fx-friend-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-crop .la-crop__a, .la-crop .la-crop__b, .la-crop .la-crop__fx-area, .la-crop .la-crop__clear { animation: none !important; } }
 `
 
 export function CropIcon({ size = 24, animate, className, ...props }: CropIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const cropId = `la-crop-crop-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -82,15 +60,16 @@ export function CropIcon({ size = 24, animate, className, ...props }: CropIconPr
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-crop-photo-${uid}`}><rect className="la-crop__view" x="6" y="6" width="12" height="12" /></clipPath>
+        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={cropId}>
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-crop__clear" fill="#000" stroke="none" d="M6 6h12v12H6z" />
+        </mask>
       </defs>
-      <g clipPath={`url(#la-crop-photo-${uid})`} fill="currentColor" stroke="none">
-        <path className="la-crop__fx-friend-l" d="M3.2 12.2a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0-3.8 0zM2 20v-2a2.6 2.6 0 0 1 2.6-2.6h.4a1.9 1.9 0 0 1 1.9 1.9V22H4a2 2 0 0 1-2-2z" />
-        <path className="la-crop__fx-friend-r" d="M17 12.2a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0-3.8 0zM22 20v-2a2.6 2.6 0 0 0-2.6-2.6H19a1.9 1.9 0 0 0-1.9 1.9V22H20a2 2 0 0 0 2-2z" />
-        <path className="la-crop__fx-me" d="M9.7 10.2a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0zM8.1 23v-6a3 3 0 0 1 3-3h1.8a3 3 0 0 1 3 3v6z" />
+      <g mask={`url(#${cropId})`}>
+        <path className="la-crop__fx-area" fill="currentColor" stroke="none" d="M6 6h12v12H6z" />
       </g>
-      <path className="la-crop__corner-a" d="M6 2v14a2 2 0 0 0 2 2h14" />
-      <path className="la-crop__corner-b" d="M18 22V8a2 2 0 0 0-2-2H2" />
+      <path className="la-crop__a" d="M6 2v14a2 2 0 0 0 2 2h14" />
+      <path className="la-crop__b" d="M18 22V8a2 2 0 0 0-2-2H2" />
     </svg>
   )
 }

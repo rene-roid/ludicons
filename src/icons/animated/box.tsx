@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface BoxIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,50 +6,118 @@ export interface BoxIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A box with nothing in it does not stay empty for long: it gives a bump, and a black cat pops up out of the top,
-// looks one way, then the other, blinks at you and drops back in with a thud. The cat is clipped to the open top,
-// so it sits behind the front edges.
+// Seen from every side: the box makes one smooth quarter turn, its front edge going round to the side as the
+// next one comes to the front. Drawn as a real cube: the corners run on an ellipse and the edges are dashes as
+// long as the distance between them.
 const css = `
-.la-box { overflow: visible; }
-.la-box .la-box__fx-cat { opacity: 0; }
-.la-box .la-box__eyes { transform-box: fill-box; transform-origin: center; }
-.la-box:hover .la-box__dip, .la-box.la-on .la-box__dip { animation: la-box-dip 1.25s both; }
-.la-box:hover .la-box__fx-cat, .la-box.la-on .la-box__fx-cat { animation: la-box-cat 1.25s both; }
-.la-box:hover .la-box__look, .la-box.la-on .la-box__look { animation: la-box-look 1.25s both; }
-.la-box:hover .la-box__eyes, .la-box.la-on .la-box__eyes { animation: la-box-eyes 1.25s both; }
-@keyframes la-box-dip {
-  0%, 3.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  6.8% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.4%, 84% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  87.6% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  99.2%, 100% { transform: none; }
+.la-box .la-box__fx-cube { opacity: 0; }
+.la-box .la-box__fx-cube-e0, .la-box .la-box__fx-cube-e1, .la-box .la-box__fx-cube-e2, .la-box .la-box__fx-cube-e3 { transform-box: view-box; transform-origin: 0 0; }
+.la-box:hover .la-box__real, .la-box.la-on .la-box__real { animation: la-box-real 0.75s both; }
+.la-box:hover .la-box__fx-cube, .la-box.la-on .la-box__fx-cube { animation: la-box-cube 0.75s both; }
+.la-box:hover .la-box__fx-cube-v0, .la-box.la-on .la-box__fx-cube-v0 { animation: la-box-v0 0.75s both; }
+.la-box:hover .la-box__fx-cube-e0, .la-box.la-on .la-box__fx-cube-e0 { animation: la-box-e0 0.75s both; }
+.la-box:hover .la-box__fx-cube-v1, .la-box.la-on .la-box__fx-cube-v1 { animation: la-box-v1 0.75s both; }
+.la-box:hover .la-box__fx-cube-e1, .la-box.la-on .la-box__fx-cube-e1 { animation: la-box-e1 0.75s both; }
+.la-box:hover .la-box__fx-cube-v2, .la-box.la-on .la-box__fx-cube-v2 { animation: la-box-v2 0.75s both; }
+.la-box:hover .la-box__fx-cube-e2, .la-box.la-on .la-box__fx-cube-e2 { animation: la-box-e2 0.75s both; }
+.la-box:hover .la-box__fx-cube-goes, .la-box.la-on .la-box__fx-cube-goes { animation: la-box-goes 0.75s both; }
+.la-box:hover .la-box__fx-cube-v3, .la-box.la-on .la-box__fx-cube-v3 { animation: la-box-v3 0.75s both; }
+.la-box:hover .la-box__fx-cube-e3, .la-box.la-on .la-box__fx-cube-e3 { animation: la-box-e3 0.75s both; }
+.la-box:hover .la-box__fx-cube-comes, .la-box.la-on .la-box__fx-cube-comes { animation: la-box-comes 0.75s both; }
+@keyframes la-box-real {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  2% { opacity: 0; animation-timing-function: steps(1, end); }
+  97.33%, 100% { opacity: 1; }
 }
-@keyframes la-box-cat {
-  0% { opacity: 0; transform: translateY(19px); animation-timing-function: steps(1, end); }
-  10.4% { opacity: 1; transform: translateY(19px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24.8%, 74.4% { opacity: 1; transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84% { opacity: 1; transform: translateY(19px); animation-timing-function: steps(1, end); }
-  84.4%, 100% { opacity: 0; transform: translateY(19px); }
+@keyframes la-box-cube {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  2% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.33%, 100% { opacity: 0; }
 }
-@keyframes la-box-look {
-  0%, 26.4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  32%, 43.2% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.4%, 62.4% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  67.2%, 100% { transform: none; }
+@keyframes la-box-v0 {
+  0%, 2% { transform: translate(21px, 7px); animation-timing-function: linear; }
+  17.6% { transform: translate(20.94px, 7.58px); animation-timing-function: linear; }
+  33.07% { transform: translate(20.26px, 8.98px); animation-timing-function: linear; }
+  48.67% { transform: translate(18.36px, 10.54px); animation-timing-function: linear; }
+  64.27% { transform: translate(15.56px, 11.59px); animation-timing-function: linear; }
+  79.73% { transform: translate(13.04px, 11.97px); animation-timing-function: linear; }
+  95.33%, 100% { transform: translate(12px, 12px); animation-timing-function: linear; }
 }
-@keyframes la-box-eyes {
-  0%, 68% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70.4%, 72.8% { transform: scaleY(.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75.2%, 100% { transform: none; }
+@keyframes la-box-e0 {
+  0%, 2% { transform: rotate(150.95deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
+  17.6% { transform: rotate(156.29deg); stroke-dasharray: 10.9 99; animation-timing-function: linear; }
+  33.07% { transform: rotate(167.55deg); stroke-dasharray: 12.11 99; animation-timing-function: linear; }
+  48.67% { transform: rotate(180deg); stroke-dasharray: 12.73 99; animation-timing-function: linear; }
+  64.27% { transform: rotate(192.45deg); stroke-dasharray: 12.11 99; animation-timing-function: linear; }
+  79.73% { transform: rotate(203.71deg); stroke-dasharray: 10.9 99; animation-timing-function: linear; }
+  95.33%, 100% { transform: rotate(209.05deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
 }
-@media (prefers-reduced-motion: reduce) { .la-box .la-box__dip, .la-box .la-box__fx-cat, .la-box .la-box__look, .la-box .la-box__eyes { animation: none !important; } }
+@keyframes la-box-v1 {
+  0%, 2% { transform: translate(12px, 12px); animation-timing-function: linear; }
+  17.6% { transform: translate(10.96px, 11.97px); animation-timing-function: linear; }
+  33.07% { transform: translate(8.44px, 11.59px); animation-timing-function: linear; }
+  48.67% { transform: translate(5.64px, 10.54px); animation-timing-function: linear; }
+  64.27% { transform: translate(3.74px, 8.98px); animation-timing-function: linear; }
+  79.73% { transform: translate(3.06px, 7.58px); animation-timing-function: linear; }
+  95.33%, 100% { transform: translate(3px, 7px); animation-timing-function: linear; }
+}
+@keyframes la-box-e1 {
+  0%, 2% { transform: rotate(-150.95deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
+  17.6% { transform: rotate(-144.91deg); stroke-dasharray: 9.65 99; animation-timing-function: linear; }
+  33.07% { transform: rotate(-125.57deg); stroke-dasharray: 8.08 99; animation-timing-function: linear; }
+  48.67% { transform: rotate(-90deg); stroke-dasharray: 7.07 99; animation-timing-function: linear; }
+  64.27% { transform: rotate(-54.43deg); stroke-dasharray: 8.08 99; animation-timing-function: linear; }
+  79.73% { transform: rotate(-35.09deg); stroke-dasharray: 9.65 99; animation-timing-function: linear; }
+  95.33%, 100% { transform: rotate(-29.05deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
+}
+@keyframes la-box-v2 {
+  0%, 2% { transform: translate(3px, 7px); animation-timing-function: linear; }
+  17.6% { transform: translate(3.06px, 6.42px); animation-timing-function: linear; }
+  33.07% { transform: translate(3.74px, 5.02px); animation-timing-function: linear; }
+  48.67% { transform: translate(5.64px, 3.46px); animation-timing-function: linear; }
+  64.27% { transform: translate(8.44px, 2.41px); animation-timing-function: linear; }
+  79.73% { transform: translate(10.96px, 2.03px); animation-timing-function: linear; }
+  95.33%, 100% { transform: translate(12px, 2px); animation-timing-function: linear; }
+}
+@keyframes la-box-e2 {
+  0%, 2% { transform: rotate(-29.05deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
+  17.6% { transform: rotate(-23.71deg); stroke-dasharray: 10.9 99; animation-timing-function: linear; }
+  33.07% { transform: rotate(-12.45deg); stroke-dasharray: 12.11 99; animation-timing-function: linear; }
+  48.67% { transform: rotate(0deg); stroke-dasharray: 12.73 99; animation-timing-function: linear; }
+  64.27% { transform: rotate(12.45deg); stroke-dasharray: 12.11 99; animation-timing-function: linear; }
+  79.73% { transform: rotate(23.71deg); stroke-dasharray: 10.9 99; animation-timing-function: linear; }
+  95.33%, 100% { transform: rotate(29.05deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
+}
+@keyframes la-box-goes {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  48.67%, 100% { opacity: 0; }
+}
+@keyframes la-box-v3 {
+  0%, 2% { transform: translate(12px, 2px); animation-timing-function: linear; }
+  17.6% { transform: translate(13.04px, 2.03px); animation-timing-function: linear; }
+  33.07% { transform: translate(15.56px, 2.41px); animation-timing-function: linear; }
+  48.67% { transform: translate(18.36px, 3.46px); animation-timing-function: linear; }
+  64.27% { transform: translate(20.26px, 5.02px); animation-timing-function: linear; }
+  79.73% { transform: translate(20.94px, 6.42px); animation-timing-function: linear; }
+  95.33%, 100% { transform: translate(21px, 7px); animation-timing-function: linear; }
+}
+@keyframes la-box-e3 {
+  0%, 2% { transform: rotate(29.05deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
+  17.6% { transform: rotate(35.09deg); stroke-dasharray: 9.65 99; animation-timing-function: linear; }
+  33.07% { transform: rotate(54.43deg); stroke-dasharray: 8.08 99; animation-timing-function: linear; }
+  48.67% { transform: rotate(90deg); stroke-dasharray: 7.07 99; animation-timing-function: linear; }
+  64.27% { transform: rotate(125.57deg); stroke-dasharray: 8.08 99; animation-timing-function: linear; }
+  79.73% { transform: rotate(144.91deg); stroke-dasharray: 9.65 99; animation-timing-function: linear; }
+  95.33%, 100% { transform: rotate(150.95deg); stroke-dasharray: 10.3 99; animation-timing-function: linear; }
+}
+@keyframes la-box-comes {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  48.67%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-box .la-box__real, .la-box .la-box__fx-cube, .la-box .la-box__fx-cube-v0, .la-box .la-box__fx-cube-e0, .la-box .la-box__fx-cube-v1, .la-box .la-box__fx-cube-e1, .la-box .la-box__fx-cube-v2, .la-box .la-box__fx-cube-e2, .la-box .la-box__fx-cube-goes, .la-box .la-box__fx-cube-v3, .la-box .la-box__fx-cube-e3, .la-box .la-box__fx-cube-comes { animation: none !important; } }
 `
 
 export function BoxIcon({ size = 24, animate, className, ...props }: BoxIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const openId = `la-box-open-${uid}`
-  const stareId = `la-box-stare-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -65,27 +133,37 @@ export function BoxIcon({ size = 24, animate, className, ...props }: BoxIconProp
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={openId}>
-          <path d="M-4-16h32V2.8L12 12-4 2.8z" />
-        </clipPath>
-        <mask id={stareId} maskUnits="userSpaceOnUse" x="0" y="-8" width="24" height="30">
-          <path fill="#fff" stroke="none" d="M0-8h24v30H0z" />
-          <g className="la-box__look" fill="#000" stroke="none">
-            <ellipse className="la-box__eyes" cx="9.2" cy=".5" rx="1.4" ry="1.7" />
-            <ellipse className="la-box__eyes" cx="14.8" cy=".5" rx="1.4" ry="1.7" />
-          </g>
-        </mask>
-      </defs>
-      <g className="la-box__dip">
+      <g className="la-box__real">
         <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-        <g clipPath={`url(#${openId})`}>
-          <g className="la-box__fx-cat">
-            <path className="la-box__fx-cat-fur" mask={`url(#${stareId})`} fill="currentColor" stroke="none" d="M6.4-3.7c.2-1.2 1.4-1.4 2.2-.7L10.8-2.5h2.4l2.2-1.9c.8-.7 2-.5 2.2.7.5 2 .7 3.7.7 5.4 0 2.6-.9 4.5-2.3 5.6V18H8V7.3C6.6 6.2 5.7 4.3 5.7 1.7c0-1.7.2-3.4.7-5.4z" />
-          </g>
-        </g>
         <path d="m3.3 7 8.7 5 8.7-5" />
         <path d="M12 22V12" />
+      </g>
+      <g className="la-box__fx-cube">
+        <g className="la-box__fx-cube-v0">
+          <path className="la-box__fx-cube-in" d="M0 0v10" />
+          <path className="la-box__fx-cube-e0" d="M0 0h13" />
+          <g transform="translate(0 10)">
+            <path className="la-box__fx-cube-e0" d="M0 0h13" />
+          </g>
+        </g>
+        <g className="la-box__fx-cube-v1">
+          <path className="la-box__fx-cube-in" d="M0 0v10" />
+          <path className="la-box__fx-cube-e1" d="M0 0h13" />
+          <g className="la-box__fx-cube-goes" transform="translate(0 10)">
+            <path className="la-box__fx-cube-e1" d="M0 0h13" />
+          </g>
+        </g>
+        <g className="la-box__fx-cube-v2">
+          <path className="la-box__fx-cube-goes" d="M0 0v10" />
+          <path className="la-box__fx-cube-e2" d="M0 0h13" />
+        </g>
+        <g className="la-box__fx-cube-v3">
+          <path className="la-box__fx-cube-comes" d="M0 0v10" />
+          <path className="la-box__fx-cube-e3" d="M0 0h13" />
+          <g className="la-box__fx-cube-comes" transform="translate(0 10)">
+            <path className="la-box__fx-cube-e3" d="M0 0h13" />
+          </g>
+        </g>
       </g>
     </svg>
   )

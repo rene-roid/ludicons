@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CalendarSearchIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,40 +6,43 @@ export interface CalendarSearchIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Finding the day: the glass lifts out of its corner and glides over the empty page, and in it something turns up:
-// a heart. The glass goes back to its corner and the big day is left on the page, and beats twice before it slips
-// away.
+// Finding a date: the glass lifts out of its corner and goes over the days on the page, first one, then the
+// next, which is the one: it turns into a big solid square and stays marked as the glass goes back.
 const css = `
-.la-calendar-search .la-calendar-search__fx-heal, .la-calendar-search .la-calendar-search__fx-heart { opacity: 0; }
+.la-calendar-search .la-calendar-search__fx-heal, .la-calendar-search .la-calendar-search__fx-day, .la-calendar-search .la-calendar-search__fx-found { opacity: 0; }
 .la-calendar-search .la-calendar-search__lens { transform-box: view-box; transform-origin: 18px 17px; }
-.la-calendar-search .la-calendar-search__fx-heart { transform-box: view-box; transform-origin: 9.7px 15px; }
-.la-calendar-search:hover .la-calendar-search__lens, .la-calendar-search.la-on .la-calendar-search__lens { animation: la-calendar-search-lens 1.3s both; }
-.la-calendar-search:hover .la-calendar-search__fx-heal, .la-calendar-search.la-on .la-calendar-search__fx-heal { animation: la-calendar-search-heal 1.3s both; }
-.la-calendar-search:hover .la-calendar-search__fx-heart, .la-calendar-search.la-on .la-calendar-search__fx-heart { animation: la-calendar-search-heart 1.3s both; }
+.la-calendar-search .la-calendar-search__fx-day, .la-calendar-search .la-calendar-search__fx-found { transform-box: fill-box; transform-origin: center; }
+.la-calendar-search:hover .la-calendar-search__lens, .la-calendar-search.la-on .la-calendar-search__lens { animation: la-calendar-search-lens 1.05s both; }
+.la-calendar-search:hover .la-calendar-search__fx-heal, .la-calendar-search.la-on .la-calendar-search__fx-heal { animation: la-calendar-search-heal 1.05s both; }
+.la-calendar-search:hover .la-calendar-search__fx-day, .la-calendar-search.la-on .la-calendar-search__fx-day { animation: la-calendar-search-day 1.05s both; }
+.la-calendar-search:hover .la-calendar-search__fx-found, .la-calendar-search.la-on .la-calendar-search__fx-found { animation: la-calendar-search-found 1.05s both; }
 @keyframes la-calendar-search-lens {
-  0% { transform: translate(0px, 0px) rotate(0deg) scale(1); stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  22.31%, 40% { transform: translate(-8.3px, -2.2px) rotate(-6deg) scale(1.2); stroke-width: 1.76px; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  61.54%, 100% { transform: translate(0px, 0px) rotate(0deg) scale(1); stroke-width: 2px; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.9%, 29.52% { transform: translate(-4.4px, -2.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.76%, 53.33% { transform: translate(-9.8px, -2.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78.1%, 100% { transform: none; }
 }
 @keyframes la-calendar-search-heal {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  11.54% { opacity: 1; animation-timing-function: steps(1, end); }
-  50.77%, 100% { opacity: 0; }
+  10.48% { opacity: 1; animation-timing-function: steps(1, end); }
+  70.48%, 100% { opacity: 0; }
 }
-@keyframes la-calendar-search-heart {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  22.31% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.77%, 50.77% { opacity: 1; transform: scale(.52); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59.23% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64.62% { opacity: 1; transform: scale(.78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75.38% { opacity: 1; transform: scale(.78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  81.54%, 84.62% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  94.62% { opacity: 1; transform: scale(.15); animation-timing-function: steps(1, end); }
-  94.77% { opacity: 0; transform: scale(.15); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+@keyframes la-calendar-search-day {
+  0% { opacity: 0; transform: scale(.42); animation-timing-function: steps(1, end); }
+  10.48% { opacity: 1; transform: scale(.42); animation-timing-function: steps(1, end); }
+  60.95% { opacity: 0; transform: scale(.42); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(.42); }
 }
-@media (prefers-reduced-motion: reduce) { .la-calendar-search .la-calendar-search__lens, .la-calendar-search .la-calendar-search__fx-heal, .la-calendar-search .la-calendar-search__fx-heart { animation: none !important; } }
+@keyframes la-calendar-search-found {
+  0% { opacity: 0; transform: scale(.42); animation-timing-function: steps(1, end); }
+  14.29% { opacity: 1; transform: scale(.42); animation-timing-function: steps(1, end); }
+  60.95% { opacity: 1; transform: scale(.42); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71.43%, 85.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  95.24% { opacity: 1; transform: scale(.42); animation-timing-function: steps(1, end); }
+  95.71% { opacity: 0; transform: scale(.42); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(.42); }
+}
+@media (prefers-reduced-motion: reduce) { .la-calendar-search .la-calendar-search__lens, .la-calendar-search .la-calendar-search__fx-heal, .la-calendar-search .la-calendar-search__fx-day, .la-calendar-search .la-calendar-search__fx-found { animation: none !important; } }
 `
 
 export function CalendarSearchIcon({ size = 24, animate, className, ...props }: CalendarSearchIconProps) {
@@ -63,7 +66,8 @@ export function CalendarSearchIcon({ size = 24, animate, className, ...props }: 
       <path d="M3 9h18" />
       <path d="M8 2v3" />
       <path className="la-calendar-search__fx-heal" d="M12.25 21H19a2 2 0 0 0 2-2v-8.31" />
-      <path className="la-calendar-search__fx-heart" fill="currentColor" stroke="none" d="M9.7 18.7C7.7 17.2 6 15.8 6 14a2 2 0 0 1 3.7-1.1A2 2 0 0 1 13.4 14c0 1.8-1.7 3.2-3.7 4.7z" />
+      <rect className="la-calendar-search__fx-day" x="11.3" y="12.5" width="4.6" height="4.6" rx="1.3" fill="currentColor" stroke="none" />
+      <rect className="la-calendar-search__fx-found" x="5.9" y="12.5" width="4.6" height="4.6" rx="1.3" fill="currentColor" stroke="none" />
       <g className="la-calendar-search__lens">
         <path d="m22 21-1.875-1.875" />
         <circle cx="18" cy="17" r="3" />

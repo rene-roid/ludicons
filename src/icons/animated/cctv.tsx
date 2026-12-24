@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface CctvIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,43 @@ export interface CctvIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Caught on camera: a mouse scurries in across the floor and the camera turns down on its arm after it, following
-// it all the way; the mouse stops, looks up at the lens, the red light flashes at it, and it bolts back where it
-// came from with the camera swinging up behind it.
+// Recording: the camera looks up and switches on, its body solid with a white record light, sweeps down across
+// the scene on its arm with the light blinking, and goes back to its post.
 const css = `
-.la-cctv .la-cctv__fx-mouse { opacity: 0; }
 .la-cctv .la-cctv__cam { transform-box: view-box; transform-origin: 9px 15px; }
-.la-cctv .la-cctv__led { transform-box: fill-box; transform-origin: center; }
-.la-cctv .la-cctv__fx-mouse { transform-box: view-box; transform-origin: 10px 23.4px; }
-.la-cctv:hover .la-cctv__cam, .la-cctv.la-on .la-cctv__cam { animation: la-cctv-cam 1.3s both; }
-.la-cctv:hover .la-cctv__led, .la-cctv.la-on .la-cctv__led { animation: la-cctv-led 1.3s both; }
-.la-cctv:hover .la-cctv__fx-mouse, .la-cctv.la-on .la-cctv__fx-mouse { animation: la-cctv-mouse 1.3s both; }
-@keyframes la-cctv-cam {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  13.85% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40%, 65.38% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  81.54% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.15%, 100% { transform: none; }
+.la-cctv .la-cctv__fx-ink { opacity: 0; }
+.la-cctv:hover .la-cctv__cam, .la-cctv.la-on .la-cctv__cam { animation: la-cctv-pan 1.05s both; }
+.la-cctv:hover .la-cctv__fx-ink, .la-cctv.la-on .la-cctv__fx-ink { animation: la-cctv-on 1.05s both; }
+.la-cctv:hover .la-cctv__lamp, .la-cctv.la-on .la-cctv__lamp { animation: la-cctv-lamp 1.05s both; }
+.la-cctv:hover .la-cctv__dot, .la-cctv.la-on .la-cctv__dot { animation: la-cctv-dot 1.05s both; }
+@keyframes la-cctv-pan {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.05%, 26.67% { transform: rotate(-11deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  66.67%, 72.38% { transform: rotate(12deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.24%, 100% { transform: none; }
 }
-@keyframes la-cctv-led {
-  0%, 44.62% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  45% { opacity: 1; transform: scale(1.9); animation-timing-function: steps(1, end); }
-  51.15% { opacity: 0; transform: scale(1.9); animation-timing-function: steps(1, end); }
-  55.77% { opacity: 1; transform: scale(1.9); animation-timing-function: steps(1, end); }
-  61.92% { opacity: 0; transform: scale(1.9); animation-timing-function: steps(1, end); }
-  66.54%, 100% { opacity: 1; transform: none; }
+@keyframes la-cctv-on {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  18.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  75.24%, 100% { opacity: 0; }
 }
-@keyframes la-cctv-mouse {
-  0% { opacity: 0; transform: translate(8px, 0px) scale(0.2, 0.2); animation-timing-function: steps(1, end); }
-  5.38% { opacity: 1; transform: translate(8px, 0px) scale(0.2, 0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.54% { opacity: 1; transform: translate(6.4px, 0px) scale(1, 1); animation-timing-function: ease-out; }
-  14.9% { opacity: 1; transform: translate(5.6px, -0.7px) scale(1, 1); animation-timing-function: ease-in; }
-  18.27% { opacity: 1; transform: translate(4.8px, 0px) scale(1, 1); animation-timing-function: ease-out; }
-  21.63% { opacity: 1; transform: translate(4px, -0.7px) scale(1, 1); animation-timing-function: ease-in; }
-  25% { opacity: 1; transform: translate(3.2px, 0px) scale(1, 1); animation-timing-function: ease-out; }
-  28.37% { opacity: 1; transform: translate(2.4px, -0.7px) scale(1, 1); animation-timing-function: ease-in; }
-  31.73% { opacity: 1; transform: translate(1.6px, 0px) scale(1, 1); animation-timing-function: ease-out; }
-  35.1% { opacity: 1; transform: translate(0.8px, -0.7px) scale(1, 1); animation-timing-function: ease-in; }
-  38.46%, 60.77% { opacity: 1; transform: translate(0px, 0px) scale(1, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63.08% { opacity: 1; transform: translate(0px, -1.2px) scale(1, 1); animation-timing-function: steps(1, end); }
-  63.23% { opacity: 1; transform: translate(0px, -1.2px) scale(-1, 1); animation-timing-function: ease-in; }
-  65.38% { opacity: 1; transform: translate(0px, 0px) scale(-1, 1); animation-timing-function: ease-out; }
-  69.04% { opacity: 1; transform: translate(1.6px, -0.7px) scale(-1, 1); animation-timing-function: ease-in; }
-  72.69% { opacity: 1; transform: translate(3.2px, 0px) scale(-1, 1); animation-timing-function: ease-out; }
-  76.35% { opacity: 1; transform: translate(4.8px, -0.7px) scale(-1, 1); animation-timing-function: ease-in; }
-  80% { opacity: 1; transform: translate(6.4px, 0px) scale(-1, 1); animation-timing-function: ease-out; }
-  85.38% { opacity: 1; transform: translate(8px, 0px) scale(-0.2, 0.2); animation-timing-function: steps(1, end); }
-  85.54% { opacity: 0; transform: translate(8px, 0px) scale(-0.2, 0.2); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+@keyframes la-cctv-lamp {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  33.33% { opacity: 0; animation-timing-function: steps(1, end); }
+  42.86% { opacity: 1; animation-timing-function: steps(1, end); }
+  52.38% { opacity: 0; animation-timing-function: steps(1, end); }
+  61.9%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cctv .la-cctv__cam, .la-cctv .la-cctv__led, .la-cctv .la-cctv__fx-mouse { animation: none !important; } }
+@keyframes la-cctv-dot {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  18.1% { opacity: 0; animation-timing-function: steps(1, end); }
+  75.24%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-cctv .la-cctv__cam, .la-cctv .la-cctv__fx-ink, .la-cctv .la-cctv__lamp, .la-cctv .la-cctv__dot { animation: none !important; } }
 `
 
 export function CctvIcon({ size = 24, animate, className, ...props }: CctvIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,17 +58,22 @@ export function CctvIcon({ size = 24, animate, className, ...props }: CctvIconPr
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`la-cctv-ink-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-cctv__lamp" stroke="#000" strokeWidth={3} d="M7.2 9.1h.01" />
+        </mask>
+      </defs>
       <g className="la-cctv__cam">
         <path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" />
         <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
-        <path className="la-cctv__led" d="M7 9h.01" />
+        <path className="la-cctv__dot" d="M7 9h.01" />
+        <g mask={`url(#la-cctv-ink-${uid})`}>
+          <path className="la-cctv__fx-ink" fill="currentColor" d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" />
+        </g>
       </g>
       <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" />
       <path d="M2 21v-4" />
-      <g className="la-cctv__fx-mouse">
-        <path className="la-cctv__fx-mouse-in" fill="currentColor" stroke="none" fillRule="evenodd" d="M5.5 22.5c.8-.9 1.4-1.5 2.1-1.9a1.35 1.35 0 1 1 2.6-.7c2.4-.5 4.3.9 4.3 3.5H6.2c-.7 0-1-.5-.7-.9zM7.3 22a.5.5 0 1 0 1 0a.5.5 0 1 0-1 0z" />
-        <path className="la-cctv__fx-mouse-in" strokeWidth="1.1" d="M14 22.8c1.8.4 1.4-1.7 2.9-1.5" />
-      </g>
     </svg>
   )
 }

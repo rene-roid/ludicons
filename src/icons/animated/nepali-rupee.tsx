@@ -6,60 +6,37 @@ export interface NepaliRupeeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// The only flag in the world that is not a rectangle: the sign gives way to a pole and the two pennants of Nepal,
-// moon and sun cut out of them, run up it and fly in the wind.
+// The sign is written: its tail is pulled out and the bowl runs off, and right behind it is written again in
+// one bold sweep, down into the leg; the tail sweeps round and the bar strikes across the top, and the ink
+// settles to its normal weight.
 const css = `
-.la-nepali-rupee .la-nepali-rupee__sign { transform-box: view-box; transform-origin: 12px 12px; }
-.la-nepali-rupee .la-nepali-rupee__fx-pole { opacity: 0; transform-box: view-box; transform-origin: 4px 23px; }
-.la-nepali-rupee .la-nepali-rupee__fx-hoist { opacity: 0; transform-box: view-box; transform-origin: 4px 2px; }
-.la-nepali-rupee .la-nepali-rupee__fx-hoist-wind { transform-box: view-box; transform-origin: 4px 10px; }
-.la-nepali-rupee:hover .la-nepali-rupee__sign, .la-nepali-rupee.la-on .la-nepali-rupee__sign { animation: la-nepali-rupee-sign 1.25s both, la-nepali-rupee-hide-sign 1.25s steps(1, end) both; }
-.la-nepali-rupee:hover .la-nepali-rupee__fx-pole, .la-nepali-rupee.la-on .la-nepali-rupee__fx-pole { animation: la-nepali-rupee-pole 1.25s both, la-nepali-rupee-show-pole 1.25s steps(1, end) both; }
-.la-nepali-rupee:hover .la-nepali-rupee__fx-hoist, .la-nepali-rupee.la-on .la-nepali-rupee__fx-hoist { animation: la-nepali-rupee-hoist 1.25s both, la-nepali-rupee-show-hoist 1.25s steps(1, end) both; }
-.la-nepali-rupee:hover .la-nepali-rupee__fx-hoist-wind, .la-nepali-rupee.la-on .la-nepali-rupee__fx-hoist-wind { animation: la-nepali-rupee-hoist-wind 1.25s both; }
-@keyframes la-nepali-rupee-sign {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8.8%, 90.4% { transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  98.4%, 100% { transform: none; }
+.la-nepali-rupee:hover .la-nepali-rupee__sign, .la-nepali-rupee.la-on .la-nepali-rupee__sign { animation: la-nepali-rupee-weight 0.9s both; }
+.la-nepali-rupee:hover .la-nepali-rupee__bowl, .la-nepali-rupee.la-on .la-nepali-rupee__bowl { animation: la-nepali-rupee-bowl 0.9s both; }
+.la-nepali-rupee:hover .la-nepali-rupee__tail, .la-nepali-rupee.la-on .la-nepali-rupee__tail { animation: la-nepali-rupee-tail 0.9s both; }
+.la-nepali-rupee:hover .la-nepali-rupee__bar, .la-nepali-rupee.la-on .la-nepali-rupee__bar { animation: la-nepali-rupee-bar 0.9s both; }
+@keyframes la-nepali-rupee-weight {
+  0%, 24.44% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 78.89% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.78%, 100% { stroke-width: 2px; }
 }
-@keyframes la-nepali-rupee-hide-sign {
-  0% { opacity: 1; }
-  8.8% { opacity: 0; }
-  90.4% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-nepali-rupee-bowl {
+  0%, 5.56% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  54.44% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 1.55; animation-timing-function: steps(1, end); }
+  55%, 100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; }
 }
-@keyframes la-nepali-rupee-pole {
-  0%, 8.8% { transform: scaleY(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.4% { transform: none; }
-  81.6% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.4%, 100% { transform: scaleY(.4); }
+@keyframes la-nepali-rupee-tail {
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  14.44% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
+  14.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
+  43.33% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  57.78%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-nepali-rupee-show-pole {
-  0% { opacity: 0; }
-  8.8% { opacity: 1; }
-  90.4% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-nepali-rupee-bar {
+  0%, 41.11% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, .05, .4, 1); }
+  71.11% { stroke-dasharray: 1.05 .5; stroke-dashoffset: -1.55; animation-timing-function: steps(1, end); }
+  71.67%, 100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; }
 }
-@keyframes la-nepali-rupee-hoist {
-  0%, 15.2% { transform: translateY(13px) scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.4% { transform: none; }
-  74.4% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.8%, 100% { transform: translateY(13px) scale(.35); }
-}
-@keyframes la-nepali-rupee-show-hoist {
-  0% { opacity: 0; }
-  15.2% { opacity: 1; }
-  84.8% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@keyframes la-nepali-rupee-hoist-wind {
-  0%, 28.8% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  40% { transform: skewY(-6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  52.8% { transform: skewY(5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  65.6% { transform: skewY(-4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75.2%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-nepali-rupee .la-nepali-rupee__sign, .la-nepali-rupee .la-nepali-rupee__fx-pole, .la-nepali-rupee .la-nepali-rupee__fx-hoist, .la-nepali-rupee .la-nepali-rupee__fx-hoist-wind { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-nepali-rupee .la-nepali-rupee__sign, .la-nepali-rupee .la-nepali-rupee__bowl, .la-nepali-rupee .la-nepali-rupee__tail, .la-nepali-rupee .la-nepali-rupee__bar { animation: none !important; } }
 `
 
 export function NepaliRupeeIcon({ size = 24, animate, className, ...props }: NepaliRupeeIconProps) {
@@ -79,13 +56,9 @@ export function NepaliRupeeIcon({ size = 24, animate, className, ...props }: Nep
     >
       <style>{css}</style>
       <g className="la-nepali-rupee__sign">
-        <path d="m14 20-8-8h4c5.333 0 5.333-8 0-8" />
-        <path d="M14 8c4.078 0 5.038 4.678 2.88 6.88" />
-        <path d="M6 4h12" />
-      </g>
-      <path className="la-nepali-rupee__fx-pole" d="M4 2v20.5" />
-      <g className="la-nepali-rupee__fx-hoist">
-        <path className="la-nepali-rupee__fx-hoist-wind" fill="currentColor" stroke="none" fillRule="evenodd" d="M4 2 20.5 10.5H11.5L21 20H4zM6.4 6.8a2.6 2.6 0 0 0 5 0 3.6 3.6 0 0 1-5 0zM8.9 12.7L9.551 13.829L10.809 13.491L10.471 14.749L11.6 15.4L10.471 16.051L10.809 17.309L9.551 16.971L8.9 18.1L8.249 16.971L6.991 17.309L7.329 16.051L6.2 15.4L7.329 14.749L6.991 13.491L8.249 13.829z" />
+        <path className="la-nepali-rupee__bowl" pathLength={1} d="m14 20-8-8h4c5.333 0 5.333-8 0-8" />
+        <path className="la-nepali-rupee__tail" pathLength={1} d="M14 8c4.078 0 5.038 4.678 2.88 6.88" />
+        <path className="la-nepali-rupee__bar" pathLength={1} d="M6 4h12" />
       </g>
     </svg>
   )

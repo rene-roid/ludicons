@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface FileIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,45 @@ export interface FileIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A sheet of paper is a paper plane waiting to happen: the top corners are folded in, then the sides, it is drawn
-// back and thrown, off up into the distance until it is a speck; and there is a fresh sheet on the desk.
+// A look at the page: its corner is peeled wide open, two lines of text run out across it, and they run off again as the corner
+// folds back. The corner is a stand-in that grows from the page's own corner, with its stroke thinned to match.
 const css = `
-.la-file .la-file__page { transform-box: view-box; transform-origin: 12px 22px; }
-.la-file .la-file__fx-fold { transform-box: view-box; transform-origin: 12px 22px; }
-.la-file .la-file__fx-plane { transform-box: view-box; transform-origin: 12px 12px; }
-.la-file .la-file__fx-fold, .la-file .la-file__fx-plane { opacity: 0; }
-.la-file:hover .la-file__page, .la-file.la-on .la-file__page { animation: la-file-page 1.3s both; }
-.la-file:hover .la-file__fx-fold, .la-file.la-on .la-file__fx-fold { animation: la-file-fold 1.3s both; }
-.la-file:hover .la-file__fx-plane, .la-file.la-on .la-file__fx-plane { animation: la-file-fly 1.3s both; }
-@keyframes la-file-page {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  5.38% { opacity: 1; transform: translate(0px, 0.6px); animation-timing-function: steps(1, end); }
-  8.46% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  63.85% { opacity: 1; transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  84.62%, 100% { opacity: 1; transform: none; }
-}
+.la-file__fx-corner, .la-file__fx-cut { transform-box: view-box; transform-origin: 20px 2px; }
+.la-file__fx-corner, .la-file__fx-cut, .la-file__fx-line-1, .la-file__fx-line-2 { opacity: 0; }
+.la-file:hover .la-file__fold, .la-file.la-on .la-file__fold { animation: la-file-fold .95s steps(1, end) both; }
+.la-file:hover .la-file__fx-corner, .la-file.la-on .la-file__fx-corner { animation: la-file-corner .95s both; }
+.la-file:hover .la-file__fx-cut, .la-file.la-on .la-file__fx-cut { animation: la-file-cut .95s both; }
+.la-file:hover .la-file__fx-line-1, .la-file.la-on .la-file__fx-line-1 { animation: la-file-line-1 .95s both; }
+.la-file:hover .la-file__fx-line-2, .la-file.la-on .la-file__fx-line-2 { animation: la-file-line-2 .95s both; }
 @keyframes la-file-fold {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  8.46% { opacity: 1; transform: translate(0px, 0.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.38% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  20%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; }
+  96.95%, 100% { opacity: 1; }
 }
-@keyframes la-file-fly {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  20% { opacity: 1; transform: rotate(0deg) scale(0.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27.69% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.54% { opacity: 1; transform: translate(-0.9px, 0.4px) rotate(24deg) scale(0.84); animation-timing-function: linear; }
-  43.85% { opacity: 1; transform: translate(-0.9px, 0.4px) rotate(24deg) scale(0.84); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  65.38% { opacity: 1; transform: translate(7.6px, -8px) rotate(48deg) scale(0.12); animation-timing-function: steps(1, end); }
-  65.46%, 100% { opacity: 0; transform: none; }
+@keyframes la-file-corner {
+  0% { opacity: 1; stroke-width: 2px; transform: none; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  24.21%, 72.63% { opacity: 1; stroke-width: 1.23px; transform: scale(1.62); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.84%, 100% { opacity: 1; stroke-width: 2px; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-file .la-file__page, .la-file .la-file__fx-fold, .la-file .la-file__fx-plane { animation: none !important; } }
+@keyframes la-file-cut {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  24.21%, 72.63% { opacity: 1; transform: scale(1.62); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.84%, 100% { opacity: 1; transform: none; }
+}
+@keyframes la-file-line-1 {
+  0%, 17.89% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  18% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  38.95%, 63.16% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  78.95% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  79.05%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; }
+}
+@keyframes la-file-line-2 {
+  0%, 28.42% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  28.53% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  49.47%, 69.47% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  85.26% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  85.37%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; }
+}
+@media (prefers-reduced-motion: reduce) { .la-file .la-file__fold, .la-file .la-file__fx-corner, .la-file .la-file__fx-cut, .la-file .la-file__fx-line-1, .la-file .la-file__fx-line-2 { animation: none !important; } }
 `
 
 export function FileIcon({ size = 24, animate, className, ...props }: FileIconProps) {
@@ -59,22 +65,18 @@ export function FileIcon({ size = 24, animate, className, ...props }: FileIconPr
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-file-crease-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
-          <path stroke="#000" strokeWidth={1.4} strokeLinecap="butt" d="M12 5.5V20" />
+        <mask id={`la-file-cut-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-file__fx-cut" fill="#000" stroke="none" d="M14 0h8v8h-2.500L14 2.500z" />
         </mask>
       </defs>
-      <g className="la-file__page">
+      <g mask={`url(#la-file-cut-${uid})`}>
         <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
       </g>
-      <g className="la-file__fx-fold">
-        <path className="la-file__fx-fold-sheet" d="M6 22a2 2 0 0 1-2-2v-9.5L12 2.5l8 8V20a2 2 0 0 1-2 2zM12 11v11" />
-        <path className="la-file__fx-fold-flaps" mask={`url(#la-file-crease-${uid})`} fill="currentColor" d="M12 2.5 4 10.5h8zM12 2.5l8 8h-8z" />
-      </g>
-      <g className="la-file__fx-plane">
-        <path className="la-file__fx-plane-dart" mask={`url(#la-file-crease-${uid})`} fill="currentColor" d="M12 2.5 19.5 21 12 17.5 4.5 21z" />
-      </g>
+      <path className="la-file__fold" d="M14 2v5a1 1 0 0 0 1 1h5" />
+      <path className="la-file__fx-corner" d="M14 2v5a1 1 0 0 0 1 1h5M14 2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8" />
+      <path className="la-file__fx-line-1" pathLength={1} d="M8 14h8" />
+      <path className="la-file__fx-line-2" pathLength={1} d="M8 18h5" />
     </svg>
   )
 }

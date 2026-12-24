@@ -6,72 +6,57 @@ export interface PackageQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// What is in it? The lid slides open, the question mark knocks at the box from below and a star jumps up out of it, hangs in the air and is
-// gone again; it knocks once more, and this time it is a heart. So which is it? The lid is shut again.
-// The lid slides open on the dark inside and the tape comes off with it (shared by package-*). The things jump over the edge of the frame on purpose.
+// What is in it? The lid slides open and a question mark looks up out of the dark, white on black, while the one outside tilts its
+// head at it; it sinks back and the lid is shut.
+// The lid slides open on the dark inside and the tape comes off with it (shared by package-*).
 const css = `
-.la-package-question-mark { overflow: visible; }
-.la-package-question-mark .la-package-question-mark__fx-hole { opacity: 0; }
-.la-package-question-mark .la-package-question-mark__fx-star, .la-package-question-mark .la-package-question-mark__fx-heart { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
-.la-package-question-mark:hover .la-package-question-mark__fx-hole, .la-package-question-mark.la-on .la-package-question-mark__fx-hole { animation: la-package-question-mark-hole 1.35s both; }
-.la-package-question-mark:hover .la-package-question-mark__tape, .la-package-question-mark.la-on .la-package-question-mark__tape { animation: la-package-question-mark-tape 1.35s both; }
-.la-package-question-mark:hover .la-package-question-mark__mark, .la-package-question-mark.la-on .la-package-question-mark__mark { animation: la-package-question-mark-mark 1.35s both; }
-.la-package-question-mark:hover .la-package-question-mark__box, .la-package-question-mark.la-on .la-package-question-mark__box { animation: la-package-question-mark-box 1.35s both; }
-.la-package-question-mark:hover .la-package-question-mark__fx-star, .la-package-question-mark.la-on .la-package-question-mark__fx-star { animation: la-package-question-mark-star 1.35s both; }
-.la-package-question-mark:hover .la-package-question-mark__fx-heart, .la-package-question-mark.la-on .la-package-question-mark__fx-heart { animation: la-package-question-mark-heart 1.35s both; }
+.la-package-question-mark .la-package-question-mark__fx-item, .la-package-question-mark .la-package-question-mark__fx-hole { opacity: 0; }
+.la-package-question-mark .la-package-question-mark__fx-item { transform-box: view-box; transform-origin: 12px 7px; }
+.la-package-question-mark .la-package-question-mark__mark { transform-box: view-box; transform-origin: 19px 22px; }
+.la-package-question-mark:hover .la-package-question-mark__fx-hole, .la-package-question-mark.la-on .la-package-question-mark__fx-hole { animation: la-package-question-mark-hole 0.98s both; }
+.la-package-question-mark:hover .la-package-question-mark__tape, .la-package-question-mark.la-on .la-package-question-mark__tape { animation: la-package-question-mark-tape 0.98s both; }
+.la-package-question-mark:hover .la-package-question-mark__fx-item, .la-package-question-mark.la-on .la-package-question-mark__fx-item { animation: la-package-question-mark-item 0.98s both; }
+.la-package-question-mark:hover .la-package-question-mark__box, .la-package-question-mark.la-on .la-package-question-mark__box { animation: la-package-question-mark-box 0.98s both; }
+.la-package-question-mark:hover .la-package-question-mark__mark, .la-package-question-mark.la-on .la-package-question-mark__mark { animation: la-package-question-mark-mark 0.98s both; }
 @keyframes la-package-question-mark-hole {
-  0% { opacity: 0; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: steps(1, end); }
-  5.93% { opacity: 1; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.07%, 75.56% { opacity: 1; d: path('M12 2 20.7 7 12 12 3.3 7z'); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.22% { opacity: 1; d: path('M12 2 20.7 7 20.7 7 12 2z'); animation-timing-function: steps(1, end); }
-  82.3%, 100% { opacity: 0; d: path('M12 2 20.7 7 20.7 7 12 2z'); }
+  0% { opacity: 0; transform: translate(8.7px, -5px); animation-timing-function: steps(1, end); }
+  9.184% { opacity: 1; transform: translate(8.7px, -5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22.449%, 62.245% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  72.449% { opacity: 1; transform: translate(8.7px, -5px); animation-timing-function: steps(1, end); }
+  72.551%, 100% { opacity: 0; transform: translate(8.7px, -5px); }
 }
 @keyframes la-package-question-mark-tape {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5.93% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  6% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  82.22% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91.85%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  9.184% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  9.286% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  72.449% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  87.755%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-package-question-mark-mark {
-  0%, 14.81% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.26% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23.7% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33.33%, 45.19% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.63% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54.07% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63.7%, 100% { transform: none; }
+@keyframes la-package-question-mark-item {
+  0% { opacity: 0; transform: translateY(1px) scale(.2); animation-timing-function: steps(1, end); }
+  22.449% { opacity: 1; transform: translateY(1px) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36.735%, 50% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  61.224% { opacity: 1; transform: translateY(1px) scale(.2); animation-timing-function: steps(1, end); }
+  61.327%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-package-question-mark-box {
-  0%, 23.63% { transform: none; animation-timing-function: steps(1, end); }
-  23.7% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33.33%, 54% { transform: none; animation-timing-function: steps(1, end); }
-  54.07% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63.7%, 82.15% { transform: none; animation-timing-function: steps(1, end); }
-  82.22% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91.85%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  72.449% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  83.673% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-package-question-mark-star {
-  0% { opacity: 0; transform: translate(12px, 13px); animation-timing-function: steps(1, end); }
-  23.7% { opacity: 1; transform: translate(12px, 13px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
-  34.81%, 40.74% { opacity: 1; transform: translate(12px, -0.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50.37% { opacity: 1; transform: translate(12px, 13px); animation-timing-function: steps(1, end); }
-  50.44%, 100% { opacity: 0; transform: translate(12px, 13px); }
+@keyframes la-package-question-mark-mark {
+  0%, 20.408% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.694%, 53.061% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77.551%, 100% { transform: none; }
 }
-@keyframes la-package-question-mark-heart {
-  0% { opacity: 0; transform: translate(12px, 13px); animation-timing-function: steps(1, end); }
-  54.07% { opacity: 1; transform: translate(12px, 13px); animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
-  65.19%, 71.11% { opacity: 1; transform: translate(12px, -0.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80.74% { opacity: 1; transform: translate(12px, 13px); animation-timing-function: steps(1, end); }
-  80.81%, 100% { opacity: 0; transform: translate(12px, 13px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-package-question-mark .la-package-question-mark__fx-hole, .la-package-question-mark .la-package-question-mark__tape, .la-package-question-mark .la-package-question-mark__mark, .la-package-question-mark .la-package-question-mark__box, .la-package-question-mark .la-package-question-mark__fx-star, .la-package-question-mark .la-package-question-mark__fx-heart { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-package-question-mark .la-package-question-mark__fx-hole, .la-package-question-mark .la-package-question-mark__tape, .la-package-question-mark .la-package-question-mark__fx-item, .la-package-question-mark .la-package-question-mark__box, .la-package-question-mark .la-package-question-mark__mark { animation: none !important; } }
 `
 
 export function PackageQuestionMarkIcon({ size = 24, animate, className, ...props }: PackageQuestionMarkIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const aboveId = `la-package-question-mark-above-${uid}`
-  const haloId = `la-package-question-mark-halo-${uid}`
+  const topId = `la-package-question-mark-top-${uid}`
+  const itemId = `la-package-question-mark-item-${uid}`
 
   return (
     <svg
@@ -89,29 +74,24 @@ export function PackageQuestionMarkIcon({ size = 24, animate, className, ...prop
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={aboveId}>
-          <path d="M-6-14h36V7h-9.3L12 12 3.3 7H-6z" />
+        <clipPath id={topId}>
+          <path d="m12 2 8.7 5L12 12 3.3 7z" />
         </clipPath>
-        <mask id={haloId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <rect x="-6" y="-6" width="36" height="36" fill="white" stroke="none" />
-          <g clipPath={`url(#${aboveId})`}>
-            <path className="la-package-question-mark__fx-star" fill="black" stroke="black" strokeWidth={2.6} d="M0-3.2 1-1 3.3-.8 1.6.8 2.1 3.1 0 1.8-2.1 3.1-1.6.8-3.3-.8-1-1z" />
-            <path className="la-package-question-mark__fx-heart" fill="black" stroke="black" strokeWidth={2.6} d="M0 3.2C-1.3 2-3.2.7-3.2-1A1.75 1.75 0 0 1 0-1.9 1.75 1.75 0 0 1 3.2-1C3.2.7 1.3 2 0 3.2z" />
-          </g>
+        <mask id={itemId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-package-question-mark__fx-item" stroke="#000" strokeWidth={1.9} d="M10.6 5.1a1.7 1.7 0 0 1 3.1.9c0 1-1.7 1.1-1.7 1.9M12 10.1h.01" />
         </mask>
       </defs>
       <g className="la-package-question-mark__box">
-        <g mask={`url(#${haloId})`}>
-          <path className="la-package-question-mark__fx-hole" fill="currentColor" stroke="none" d="M12 2 20.7 7 12 12 3.3 7z" />
-          <path d="M21 10.342V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2.33-1.332" />
-          <path className="la-package-question-mark__tape" pathLength={1} d="m7.5 4.27 9 5.15" />
+        <g clipPath={`url(#${topId})`}>
+          <g mask={`url(#${itemId})`}>
+            <path className="la-package-question-mark__fx-hole" fill="currentColor" stroke="none" d="m12 2 8.7 5L12 12 3.3 7z" />
+          </g>
         </g>
         <path d="M12 22V12l8.71-5" />
+        <path d="M21 10.342V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2.33-1.332" />
         <path d="M3.29 7 12 12" />
-      </g>
-      <g clipPath={`url(#${aboveId})`}>
-        <path className="la-package-question-mark__fx-star" fill="currentColor" stroke="none" d="M0-3.2 1-1 3.3-.8 1.6.8 2.1 3.1 0 1.8-2.1 3.1-1.6.8-3.3-.8-1-1z" />
-        <path className="la-package-question-mark__fx-heart" fill="currentColor" stroke="none" d="M0 3.2C-1.3 2-3.2.7-3.2-1A1.75 1.75 0 0 1 0-1.9 1.75 1.75 0 0 1 3.2-1C3.2.7 1.3 2 0 3.2z" />
+        <path className="la-package-question-mark__tape" pathLength={1} d="m7.5 4.27 9 5.15" />
       </g>
       <g className="la-package-question-mark__mark">
         <path d="M19 18.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />

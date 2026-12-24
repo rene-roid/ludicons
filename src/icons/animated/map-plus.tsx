@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface MapPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,53 +6,63 @@ export interface MapPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The map folds along its creases like the rest of map-*: the panels close up like an accordion, right to left, and it is
-// snapped open again. The plus is folded with the last panel, flat onto its own bar, and as the map opens it is
-// flung out with it and its upright swings up: one more thing on the map.
-// Outline and creases move to the same poses, so they stay joined.
+// The map is folded shut panel by panel along its creases, then snapped wide open again; the plus is drawn in with the last panel, and as the map opens
+// its bar shoots out and its upright springs from it both ways. A clip follows the edge that is being folded over (shared by map-*).
 const css = `
-.la-map-plus .la-map-plus__plus, .la-map-plus .la-map-plus__bar { transform-box: view-box; transform-origin: 18px 18px; }
-.la-map-plus:hover .la-map-plus__sheet, .la-map-plus.la-on .la-map-plus__sheet { animation: la-map-plus-sheet .94s both; }
-.la-map-plus:hover .la-map-plus__crease-a, .la-map-plus.la-on .la-map-plus__crease-a { animation: la-map-plus-crease-a .94s both; }
-.la-map-plus:hover .la-map-plus__crease-b, .la-map-plus.la-on .la-map-plus__crease-b { animation: la-map-plus-crease-b .94s both; }
-.la-map-plus:hover .la-map-plus__plus, .la-map-plus.la-on .la-map-plus__plus { animation: la-map-plus-tuck .94s both; }
-.la-map-plus:hover .la-map-plus__bar, .la-map-plus.la-on .la-map-plus__bar { animation: la-map-plus-fold .94s both; }
-@keyframes la-map-plus-sheet {
-  0% { d: path("M11 19L9.89 18.45A2 2 0 0 0 8.11 18.45L4.45 20.28A1 1 0 0 1 3 19.38L3 6.62A1 1 0 0 1 3.55 5.72L8.11 3.45A2 2 0 0 1 9.89 3.45L14.11 5.55A2 2 0 0 0 15.89 5.55L19.55 3.72A1 1 0 0 1 21 4.62L21 12"); animation-timing-function: cubic-bezier(.5, 0, .9, .8); }
-  18.09% { d: path("M11 18.93L10.12 18.14A2 2 0 0 0 8.63 18.05L5.45 20.31A1 1 0 0 1 4.2 19.58L4.2 6.82A1 1 0 0 1 4.68 5.86L8.63 3.05A2 2 0 0 1 10.12 3.14L13.48 6.16A2 2 0 0 0 14.86 6.14L17.54 3.46A1 1 0 0 1 18.6 4.02L18.6 11.4"); animation-timing-function: cubic-bezier(.2, .4, .4, 1); }
-  35.11%, 50% { d: path("M11.33 18.7L10.6 17.82A2 2 0 0 0 9.4 17.76L6.96 20.44A1 1 0 0 1 6 19.88L6 7.12A1 1 0 0 1 6.37 6.09L9.4 2.76A2 2 0 0 1 10.6 2.82L13.4 6.18A2 2 0 0 0 14.6 6.24L17.04 3.56A1 1 0 0 1 18 4.12L18 11.5"); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  57.45% { d: path("M11.37 18.77L10.45 18.01A2 2 0 0 0 8.97 17.98L5.98 20.36A1 1 0 0 1 4.8 19.68L4.8 6.92A1 1 0 0 1 5.25 5.94L8.97 2.98A2 2 0 0 1 10.45 3.01L13.95 5.89A2 2 0 0 0 15.49 5.95L18.72 3.69A1 1 0 0 1 20 4.42L20 11.8"); animation-timing-function: cubic-bezier(.2, .4, .3, 1); }
-  84.04%, 100% { d: path("M11 19L9.89 18.45A2 2 0 0 0 8.11 18.45L4.45 20.28A1 1 0 0 1 3 19.38L3 6.62A1 1 0 0 1 3.55 5.72L8.11 3.45A2 2 0 0 1 9.89 3.45L14.11 5.55A2 2 0 0 0 15.89 5.55L19.55 3.72A1 1 0 0 1 21 4.62L21 12"); }
+.la-map-plus .la-map-plus__fx-edge-a, .la-map-plus .la-map-plus__fx-edge-b { opacity: 0; }
+.la-map-plus .la-map-plus__fx-edge-a { transform-box: view-box; transform-origin: 15px 8.9px; }
+.la-map-plus .la-map-plus__fx-edge-b { transform-box: view-box; transform-origin: 9px 10.736px; }
+.la-map-plus .la-map-plus__up { transform-box: view-box; transform-origin: 18px 18px; }
+.la-map-plus:hover .la-map-plus__lid, .la-map-plus.la-on .la-map-plus__lid { animation: la-map-plus-lid 0.9s both; }
+.la-map-plus:hover .la-map-plus__fx-edge-a, .la-map-plus.la-on .la-map-plus__fx-edge-a { animation: la-map-plus-edge-a 0.9s both; }
+.la-map-plus:hover .la-map-plus__fx-edge-b, .la-map-plus.la-on .la-map-plus__fx-edge-b { animation: la-map-plus-edge-b 0.9s both; }
+.la-map-plus:hover .la-map-plus__bar, .la-map-plus.la-on .la-map-plus__bar { animation: la-map-plus-bar 0.9s both; }
+.la-map-plus:hover .la-map-plus__up, .la-map-plus.la-on .la-map-plus__up { animation: la-map-plus-up 0.9s both; }
+@keyframes la-map-plus-lid {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.556% { transform: translateX(-6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30%, 38.889% { transform: translateX(-12px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48.889% { transform: translateX(-6px); animation-timing-function: linear; }
+  58.889%, 100% { transform: none; }
 }
-@keyframes la-map-plus-crease-a {
-  0% { d: path("M9 3.24L9 18.24"); animation-timing-function: cubic-bezier(.5, 0, .9, .8); }
-  18.09% { d: path("M9.4 2.74L9.4 17.74"); animation-timing-function: cubic-bezier(.2, .4, .4, 1); }
-  35.11%, 50% { d: path("M10 2.34L10 17.34"); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  57.45% { d: path("M9.7 2.64L9.7 17.64"); animation-timing-function: cubic-bezier(.2, .4, .3, 1); }
-  84.04%, 100% { d: path("M9 3.24L9 18.24"); }
+@keyframes la-map-plus-edge-a {
+  0% { opacity: 0; transform: translate(6px, -0.57px) scaleY(1.2); animation-timing-function: steps(1, end); }
+  0.111% { opacity: 1; transform: translate(6px, -0.57px) scaleY(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.556% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  15.667% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  48.889% { opacity: 1; transform: none; animation-timing-function: linear; }
+  58.889% { opacity: 1; transform: translate(6px, -0.57px) scaleY(1.2); animation-timing-function: steps(1, end); }
+  59%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-map-plus-crease-b {
-  0% { d: path("M15 5.76L15 12"); animation-timing-function: cubic-bezier(.5, 0, .9, .8); }
-  18.09% { d: path("M14.2 6.56L14.2 12.8"); animation-timing-function: cubic-bezier(.2, .4, .4, 1); }
-  35.11%, 50% { d: path("M14 6.66L14 12.9"); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  57.45% { d: path("M14.7 6.26L14.7 12.5"); animation-timing-function: cubic-bezier(.2, .4, .3, 1); }
-  84.04%, 100% { d: path("M15 5.76L15 12"); }
+@keyframes la-map-plus-edge-b {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  15.556% { opacity: 1; transform: translate(6px, -1.85px) scaleY(0.5); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30%, 38.889% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48.889% { opacity: 1; transform: translate(6px, -1.85px) scaleY(0.5); animation-timing-function: steps(1, end); }
+  49%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-map-plus-tuck {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.5, 0, .9, .8); }
-  18.09% { transform: translateX(-1.4px) scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.2, .4, .4, 1); }
-  35.11%, 51.06% { transform: translateX(-2px) scale(.7); stroke-width: 2.86px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76.6%, 100% { transform: none; stroke-width: 2px; }
+@keyframes la-map-plus-bar {
+  0% { opacity: 1; stroke-dasharray: 1.05 1.2; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.222% { opacity: 1; stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.9; stroke-width: 2; animation-timing-function: steps(1, end); }
+  22.333% { opacity: 0; stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.8; stroke-width: 2; animation-timing-function: steps(1, end); }
+  51.111% { opacity: 1; stroke-dasharray: 1.05 1.2; stroke-dashoffset: -.8; stroke-width: 3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.556% { opacity: 1; stroke-dasharray: 1.05 1.2; stroke-dashoffset: 0; stroke-width: 3.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.444%, 100% { opacity: 1; stroke-dasharray: 1.05 1.2; stroke-dashoffset: 0; stroke-width: 2; }
 }
-@keyframes la-map-plus-fold {
-  0%, 2.13% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  24.47%, 57.45% { transform: rotate(90deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78.72%, 100% { transform: none; }
+@keyframes la-map-plus-up {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  12.222% { opacity: 1; transform: scaleY(.1); animation-timing-function: steps(1, end); }
+  12.333% { opacity: 0; transform: scaleY(.1); animation-timing-function: steps(1, end); }
+  62.222% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  76.667%, 100% { opacity: 1; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-map-plus .la-map-plus__sheet, .la-map-plus .la-map-plus__crease-a, .la-map-plus .la-map-plus__crease-b, .la-map-plus .la-map-plus__plus, .la-map-plus .la-map-plus__bar { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-map-plus .la-map-plus__lid, .la-map-plus .la-map-plus__fx-edge-a, .la-map-plus .la-map-plus__fx-edge-b, .la-map-plus .la-map-plus__bar, .la-map-plus .la-map-plus__up { animation: none !important; } }
 `
 
 export function MapPlusIcon({ size = 24, animate, className, ...props }: MapPlusIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const foldId = `la-map-plus-fold-${uid}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -68,13 +78,20 @@ export function MapPlusIcon({ size = 24, animate, className, ...props }: MapPlus
       {...props}
     >
       <style>{css}</style>
-      <path className="la-map-plus__sheet" d="m11 19-1.106-.552a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0l4.212 2.106a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619V12" />
-      <path className="la-map-plus__crease-b" d="M15 5.764V12" />
-      <g className="la-map-plus__plus">
-        <path className="la-map-plus__bar" d="M18 15v6" />
-        <path d="M21 18h-6" />
+      <defs>
+        <clipPath id={foldId}>
+          <path className="la-map-plus__lid" d="M-14-2h36v28h-36z" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${foldId})`}>
+        <path d="m11 19-1.106-.552a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0l4.212 2.106a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619V12" />
+        <path d="M15 5.764V12" />
       </g>
-      <path className="la-map-plus__crease-a" d="M9 3.236v15" />
+      <path d="M9 3.236v15" />
+      <path className="la-map-plus__fx-edge-a" d="M15 5.764V12" />
+      <path className="la-map-plus__fx-edge-b" d="M9 3.236v15" />
+      <path className="la-map-plus__up" d="M18 15v6" />
+      <path className="la-map-plus__bar" pathLength={1} d="M21 18h-6" />
     </svg>
   )
 }

@@ -6,72 +6,42 @@ export interface UserIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Character creator: the blank avatar tries on one identity after another in crisp snaps, a cap, then long side-swept
-// hair, then a secret agent's suit, tie and shades, each one pushing its head down a little as it lands, and then goes back to being itself.
+// Signed in: the person ducks down until just the top of the head shows, then comes back up filling solid, head first
+// and the shoulders just behind; they stay lit for a beat and the ink drains back to the outline.
 const css = `
-.la-user .la-user__fx-cap, .la-user .la-user__fx-hair, .la-user .la-user__fx-shades, .la-user .la-user__fx-suit { opacity: 0; transform-box: view-box; transform-origin: 12px 8px; }
-.la-user:hover .la-user__person, .la-user.la-on .la-user__person { animation: la-user-dip 1.2s both; }
-.la-user:hover .la-user__fx-cap, .la-user.la-on .la-user__fx-cap { animation: la-user-cap 1.2s both; }
-.la-user:hover .la-user__fx-hair, .la-user.la-on .la-user__fx-hair { animation: la-user-hair 1.2s both; }
-.la-user:hover .la-user__fx-shades, .la-user.la-on .la-user__fx-shades { animation: la-user-shades 1.2s both; }
-.la-user:hover .la-user__body, .la-user.la-on .la-user__body { animation: la-user-body 1.2s steps(1, end) both; }
-.la-user:hover .la-user__fx-suit, .la-user.la-on .la-user__fx-suit { animation: la-user-suit 1.2s steps(1, end) both; }
-@keyframes la-user-dip {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  7.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.67% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  23.33% { transform: none; }
-  35% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.17% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.83% { transform: none; }
-  62.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.67% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78.33% { transform: none; }
-  100% { transform: none; }
+.la-user .la-user__fx-solid { opacity: 0; }
+.la-user .la-user__fx-solid-level { transform: translateY(22px); }
+.la-user:hover .la-user__head, .la-user.la-on .la-user__head { animation: la-user-head .95s both; }
+.la-user:hover .la-user__shoulders, .la-user.la-on .la-user__shoulders { animation: la-user-shoulders .95s both; }
+.la-user:hover .la-user__fx-solid, .la-user.la-on .la-user__fx-solid { animation: la-user-fx-solid .95s steps(1, end) both; }
+.la-user:hover .la-user__fx-solid-level, .la-user.la-on .la-user__fx-solid-level { animation: la-user-fx-solid-level .95s both; }
+@keyframes la-user-head {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  17.89%, 21.05% { transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  49.47%, 100% { transform: none; }
 }
-@keyframes la-user-cap {
-  0% { opacity: 0; transform: scale(.7); }
-  7.42% { opacity: 0; transform: scale(.7); }
-  7.5% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.83% { opacity: 1; transform: none; }
-  34.92% { opacity: 1; transform: none; }
-  35% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-user-shoulders {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  17.89%, 26.32% { transform: translateY(13px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  58.95%, 100% { transform: none; }
 }
-@keyframes la-user-hair {
-  0% { opacity: 0; transform: scale(.7); }
-  34.92% { opacity: 0; transform: scale(.7); }
-  35% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.33% { opacity: 1; transform: none; }
-  62.42% { opacity: 1; transform: none; }
-  62.5% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-user-shades {
-  0% { opacity: 0; transform: scale(.7); }
-  62.42% { opacity: 0; transform: scale(.7); }
-  62.5% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70.83% { opacity: 1; transform: none; }
-  90.75% { opacity: 1; transform: none; }
-  90.83% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-user-suit {
+@keyframes la-user-fx-solid {
   0% { opacity: 0; }
-  62.5% { opacity: 1; }
-  90.83% { opacity: 0; }
+  15.79% { opacity: 1; }
+  91.58% { opacity: 0; }
 }
-@keyframes la-user-body {
-  0% { opacity: 1; }
-  62.5% { opacity: 0; }
-  90.83%, 100% { opacity: 1; }
+@keyframes la-user-fx-solid-level {
+  0%, 15.79% { transform: translateY(22px); animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  52.63%, 69.47% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  91.58%, 100% { transform: translateY(22px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-user .la-user__body, .la-user .la-user__person, .la-user .la-user__fx-cap, .la-user .la-user__fx-hair, .la-user .la-user__fx-shades, .la-user .la-user__fx-suit { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user .la-user__head, .la-user .la-user__shoulders, .la-user .la-user__fx-solid, .la-user .la-user__fx-solid-level { animation: none !important; } }
 `
 
 export function UserIcon({ size = 24, animate, className, ...props }: UserIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const lapelsId = `la-user-lapels-${uid}`
+  const floorId = `la-user-floor-${uid}`
+  const levelId = `la-user-level-${uid}`
 
   return (
     <svg
@@ -89,21 +59,24 @@ export function UserIcon({ size = 24, animate, className, ...props }: UserIconPr
     >
       <style>{css}</style>
       <defs>
-        <mask id={lapelsId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <path fill="black" stroke="none" d="M8.6 13.8h6.8L12 20.1z" />
-          <path fill="white" stroke="none" d="M10.9 13.8h2.2l-.5 1.8.8 3L12 20.2l-1.4-1.6.8-3z" />
-        </mask>
+        <clipPath id={floorId}>
+          <rect x="0" y="0" width="24" height="22" />
+        </clipPath>
+        <clipPath id={levelId}>
+          <rect className="la-user__fx-solid-level" x="0" y="0" width="24" height="24" />
+        </clipPath>
       </defs>
-      <path className="la-user__body" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-      <g className="la-user__person">
-        <circle cx="12" cy="7" r="4" />
-        <path className="la-user__fx-cap" fill="currentColor" stroke="none" d="M6.2 7v-.7a5.8 5.8 0 0 1 11.5-.9l3.6.6a1 1 0 0 1-.1 2h-14a1 1 0 0 1-1-1z" />
-        <path className="la-user__fx-hair" fill="currentColor" stroke="none" d="M12 .8A6.2 6.2 0 0 0 5.8 7c0 2.9-.4 4.6-1.6 6.1-.5.6-.1 1.4.7 1.4 1.7 0 3.2-.5 4.1-1.5V7.4c2.6-.2 4.3-1.2 5-2.6.1 1.3.5 2.1 1 2.7V13c.9 1 2.4 1.5 4.1 1.5.8 0 1.2-.8.7-1.4C18.6 11.6 18.2 9.9 18.2 7A6.2 6.2 0 0 0 12 .8z" />
-        <path className="la-user__fx-shades" fill="currentColor" stroke="none" d="M5.6 5.2h12.8v1.1l-1 .3a2.5 2.5 0 0 1-4.9.4h-1a2.5 2.5 0 0 1-4.9-.4l-1-.3z" />
-      </g>
-      <g mask={`url(#${lapelsId})`}>
-        <path className="la-user__fx-suit" fill="currentColor" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z" />
+      <g clipPath={`url(#${floorId})`}>
+        <path className="la-user__shoulders" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle className="la-user__head" cx="12" cy="7" r="4" />
+        <g className="la-user__fx-solid" clipPath={`url(#${levelId})`} fill="currentColor">
+          <g className="la-user__shoulders">
+            <path className="la-user__fx-solid-body" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z" />
+          </g>
+          <g className="la-user__head">
+            <circle className="la-user__fx-solid-head" cx="12" cy="7" r="4" />
+          </g>
+        </g>
       </g>
     </svg>
   )

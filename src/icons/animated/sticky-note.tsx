@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface StickyNoteIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,87 +6,72 @@ export interface StickyNoteIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Flipbook: someone has doodled on the corner of the pad. A thumb riffles the pages, the folded corner springing flat
-// and up again with every one, and the little stick figure crouches and jumps for joy, twice, and waves goodbye; the
-// last page is blank.
+// A note is made: its corner is peeled up wide and pressed down flat again, and as it sticks two lines of text are
+// written on it; then they run out.
 const css = `
-.la-sticky-note .la-sticky-note__fx-flat { opacity: 0; }
-.la-sticky-note .la-sticky-note__fx-stand { opacity: 0; }
-.la-sticky-note .la-sticky-note__fx-crouch { opacity: 0; }
-.la-sticky-note .la-sticky-note__fx-jump { opacity: 0; }
-.la-sticky-note .la-sticky-note__fx-wave { opacity: 0; }
-.la-sticky-note:hover .la-sticky-note__note, .la-sticky-note.la-on .la-sticky-note__note { animation: la-sticky-note-folded 1.2s step-end both; }
-.la-sticky-note:hover .la-sticky-note__fx-flat, .la-sticky-note.la-on .la-sticky-note__fx-flat { animation: la-sticky-note-flat 1.2s step-end both; }
-.la-sticky-note:hover .la-sticky-note__fx-stand, .la-sticky-note.la-on .la-sticky-note__fx-stand { animation: la-sticky-note-stand 1.2s step-end both; }
-.la-sticky-note:hover .la-sticky-note__fx-crouch, .la-sticky-note.la-on .la-sticky-note__fx-crouch { animation: la-sticky-note-crouch 1.2s step-end both; }
-.la-sticky-note:hover .la-sticky-note__fx-jump, .la-sticky-note.la-on .la-sticky-note__fx-jump { animation: la-sticky-note-jump 1.2s step-end both; }
-.la-sticky-note:hover .la-sticky-note__fx-wave, .la-sticky-note.la-on .la-sticky-note__fx-wave { animation: la-sticky-note-wave 1.2s step-end both; }
-@keyframes la-sticky-note-folded {
-  0% { opacity: 1; }
-  5% { opacity: 0; }
-  9.58% { opacity: 1; }
-  15.83% { opacity: 0; }
-  20.42% { opacity: 1; }
-  26.67% { opacity: 0; }
-  31.25% { opacity: 1; }
-  37.5% { opacity: 0; }
-  42.08% { opacity: 1; }
-  48.33% { opacity: 0; }
-  52.92% { opacity: 1; }
-  59.17% { opacity: 0; }
-  63.75% { opacity: 1; }
-  70% { opacity: 0; }
-  74.58% { opacity: 1; }
-  80.83% { opacity: 0; }
-  85.42%, 100% { opacity: 1; }
+.la-sticky-note__fold, .la-sticky-note__fx-edge, .la-sticky-note__fx-off { transform-box: view-box; transform-origin: 21px 3px; }
+.la-sticky-note__fx-off, .la-sticky-note__fx-edge, .la-sticky-note__fx-line-1, .la-sticky-note__fx-line-2 { opacity: 0; }
+.la-sticky-note:hover .la-sticky-note__note, .la-sticky-note.la-on .la-sticky-note__note { animation: la-sticky-note-note 1s both; }
+.la-sticky-note:hover .la-sticky-note__fold, .la-sticky-note.la-on .la-sticky-note__fold { animation: la-sticky-note-fold 1s both; }
+.la-sticky-note:hover .la-sticky-note__fx-edge, .la-sticky-note.la-on .la-sticky-note__fx-edge { animation: la-sticky-note-fx-edge 1s both, la-sticky-note-fx-edge-show 1s steps(1, end) both; }
+.la-sticky-note:hover .la-sticky-note__fx-off, .la-sticky-note.la-on .la-sticky-note__fx-off { animation: la-sticky-note-fx-off 1s both, la-sticky-note-fx-off-show 1s steps(1, end) both; }
+.la-sticky-note:hover .la-sticky-note__fx-line-1, .la-sticky-note.la-on .la-sticky-note__fx-line-1 { animation: la-sticky-note-fx-line-1 1s both, la-sticky-note-fx-line-1-show 1s steps(1, end) both; }
+.la-sticky-note:hover .la-sticky-note__fx-line-2, .la-sticky-note.la-on .la-sticky-note__fx-line-2 { animation: la-sticky-note-fx-line-2 1s both, la-sticky-note-fx-line-2-show 1s steps(1, end) both; }
+@keyframes la-sticky-note-note {
+  0%, 40% { transform: none; animation-timing-function: steps(1, end); }
+  40.1%, 46% { transform: translateY(1px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  62%, 100% { transform: none; }
 }
-@keyframes la-sticky-note-flat {
+@keyframes la-sticky-note-fold {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  22%, 26% { transform: scale(1.8); stroke-width: 1.11px; animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
+  40%, 100% { transform: none; stroke-width: 2px; }
+}
+@keyframes la-sticky-note-fx-edge {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  22%, 26% { transform: scale(1.8); stroke-width: 1.11px; animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
+  40%, 100% { transform: none; stroke-width: 2px; }
+}
+@keyframes la-sticky-note-fx-edge-show {
   0% { opacity: 0; }
-  5% { opacity: 1; }
-  9.58% { opacity: 0; }
-  15.83% { opacity: 1; }
-  20.42% { opacity: 0; }
-  26.67% { opacity: 1; }
-  31.25% { opacity: 0; }
-  37.5% { opacity: 1; }
-  42.08% { opacity: 0; }
-  48.33% { opacity: 1; }
-  52.92% { opacity: 0; }
-  59.17% { opacity: 1; }
-  63.75% { opacity: 0; }
-  70% { opacity: 1; }
-  74.58% { opacity: 0; }
-  80.83% { opacity: 1; }
-  85.42%, 100% { opacity: 0; }
+  .1% { opacity: 1; }
+  40%, 100% { opacity: 0; }
 }
-@keyframes la-sticky-note-stand {
+@keyframes la-sticky-note-fx-off {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  22%, 26% { transform: scale(1.8); stroke-width: 1.11px; animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
+  40%, 100% { transform: none; stroke-width: 2px; }
+}
+@keyframes la-sticky-note-fx-off-show {
   0% { opacity: 0; }
-  5% { opacity: 1; }
-  15.83%, 100% { opacity: 0; }
+  .1% { opacity: 1; }
+  40%, 100% { opacity: 0; }
 }
-@keyframes la-sticky-note-crouch {
+@keyframes la-sticky-note-fx-line-1 {
+  0%, 40% { stroke-dasharray: .15 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  53%, 72% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  86%, 100% { stroke-dasharray: .2 3; stroke-dashoffset: -.85; }
+}
+@keyframes la-sticky-note-fx-line-1-show {
   0% { opacity: 0; }
-  15.83% { opacity: 1; }
-  26.67% { opacity: 0; }
-  37.5% { opacity: 1; }
-  48.33%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+  86%, 100% { opacity: 0; }
 }
-@keyframes la-sticky-note-jump {
+@keyframes la-sticky-note-fx-line-2 {
+  0%, 50% { stroke-dasharray: .15 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  63%, 78% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  92%, 100% { stroke-dasharray: .2 3; stroke-dashoffset: -.85; }
+}
+@keyframes la-sticky-note-fx-line-2-show {
   0% { opacity: 0; }
-  26.67% { opacity: 1; }
-  37.5% { opacity: 0; }
-  48.33% { opacity: 1; }
-  59.17%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+  92%, 100% { opacity: 0; }
 }
-@keyframes la-sticky-note-wave {
-  0% { opacity: 0; }
-  59.17% { opacity: 1; }
-  80.83%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-sticky-note .la-sticky-note__note, .la-sticky-note .la-sticky-note__fx-flat, .la-sticky-note .la-sticky-note__fx-stand, .la-sticky-note .la-sticky-note__fx-crouch, .la-sticky-note .la-sticky-note__fx-jump, .la-sticky-note .la-sticky-note__fx-wave { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sticky-note .la-sticky-note__note, .la-sticky-note .la-sticky-note__fold, .la-sticky-note .la-sticky-note__fx-edge, .la-sticky-note .la-sticky-note__fx-off, .la-sticky-note .la-sticky-note__fx-line-1, .la-sticky-note .la-sticky-note__fx-line-2 { animation: none !important; } }
 `
 
 export function StickyNoteIcon({ size = 24, animate, className, ...props }: StickyNoteIconProps) {
+  const id = `la-sticky-note-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -102,16 +87,20 @@ export function StickyNoteIcon({ size = 24, animate, className, ...props }: Stic
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`${id}-flat`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
+          <path className="la-sticky-note__fx-off" d="M15 3 17 .5h6.5V7L21 9z" fill="#000" stroke="#000" />
+        </mask>
+      </defs>
       <g className="la-sticky-note__note">
-        <path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
-        <path d="M15 3v5a1 1 0 0 0 1 1h5" />
-      </g>
-      <path className="la-sticky-note__fx-flat" d="M21 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
-      <g strokeWidth={1.6}>
-        <path className="la-sticky-note__fx-stand" d="M8.7 8.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 11V14.4M7.2 13.7L9.5 11.4L11.8 13.7M8.1 18L9.5 14.4L10.9 18" />
-        <path className="la-sticky-note__fx-crouch" d="M8.7 10.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 13V15.2M6.4 11.6L9.5 13.3L12.6 11.6M8 18L7.2 16.4L9.5 15.2L11.8 16.4L11 18" />
-        <path className="la-sticky-note__fx-jump" d="M8.7 6.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 9V12M6.5 7L9.5 9.6L12.5 7M6.8 15L9.5 12L12.2 15" />
-        <path className="la-sticky-note__fx-wave" d="M8.7 8.6a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0M9.5 11V14.4M7.2 13.7L9.5 11.4L12.5 8.8M8.1 18L9.5 14.4L10.9 18" />
+        <g mask={`url(#${id}-flat)`}>
+          <path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
+        </g>
+        <path className="la-sticky-note__fx-edge" d="M15 3a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 21 9" />
+        <path className="la-sticky-note__fold" d="M15 3v5a1 1 0 0 0 1 1h5" />
+        <path className="la-sticky-note__fx-line-1" pathLength={1} d="M7.5 12.5H14" />
+        <path className="la-sticky-note__fx-line-2" pathLength={1} d="M7.5 16.5h3.5" />
       </g>
     </svg>
   )

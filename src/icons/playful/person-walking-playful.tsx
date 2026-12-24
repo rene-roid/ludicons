@@ -11,23 +11,40 @@ export interface PersonWalkingPlayfulIconProps extends Omit<SVGProps<SVGSVGEleme
 // Lucide joins the torso with one leg and both arms with each other, so stand-in limbs take over, computed so that the feet keep to the ground; the
 // leash runs from the computed hand to the collar.
 const css = `
-.la-person-walking-playful .la-person-walking-playful__fx-limb, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-a, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-b, .la-person-walking-playful .la-person-walking-playful__fx-leash, .la-person-walking-playful .la-person-walking-playful__fx-leash-s { opacity: 0; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-a, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-b, .la-person-walking-playful .la-person-walking-playful__fx-leash { opacity: 0; }
 .la-person-walking-playful .la-person-walking-playful__fx-dog { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
 .la-person-walking-playful .la-person-walking-playful__fx-dog-tail { transform-box: view-box; transform-origin: -3.6px -3.8px; opacity: 0; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-arm-a { transform-box: view-box; transform-origin: 13px 8px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-arm-a2 { transform-box: view-box; transform-origin: 14.1px 11.7px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-arm-b { transform-box: view-box; transform-origin: 13px 8px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-arm-b2 { transform-box: view-box; transform-origin: 9.2px 8.7px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-leg-a { transform-box: view-box; transform-origin: 11.5px 14px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-leg-a2 { transform-box: view-box; transform-origin: 15.2px 16.8px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-leg-b { transform-box: view-box; transform-origin: 11.5px 14px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-leg-b2 { transform-box: view-box; transform-origin: 9.7px 18.2px; }
+.la-person-walking-playful .la-person-walking-playful__fx-limb-torso { transform-box: view-box; transform-origin: 13px 8px; }
+.la-person-walking-playful .la-person-walking-playful__fx-dog-leg-a, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-b { transform-box: view-box; transform-origin: -2.4px -2.8px; }
+.la-person-walking-playful .la-person-walking-playful__fx-dog-front { transform-box: view-box; transform-origin: 1.3px -2.8px; }
 .la-person-walking-playful:hover .la-person-walking-playful__fx-limb, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb { animation: la-person-walking-playful-limb 1.55s both; }
 .la-person-walking-playful:hover .la-person-walking-playful__joined, .la-person-walking-playful.la-on .la-person-walking-playful__joined { animation: la-person-walking-playful-joined 1.55s both; }
-.la-person-walking-playful:hover .la-person-walking-playful__arm-a, .la-person-walking-playful.la-on .la-person-walking-playful__arm-a { animation: la-person-walking-playful-arm-a 1.55s linear both; }
-.la-person-walking-playful:hover .la-person-walking-playful__arm-b, .la-person-walking-playful.la-on .la-person-walking-playful__arm-b { animation: la-person-walking-playful-arm-b 1.55s linear both; }
-.la-person-walking-playful:hover .la-person-walking-playful__leg-a, .la-person-walking-playful.la-on .la-person-walking-playful__leg-a { animation: la-person-walking-playful-leg-a 1.55s linear both; }
-.la-person-walking-playful:hover .la-person-walking-playful__leg-b, .la-person-walking-playful.la-on .la-person-walking-playful__leg-b { animation: la-person-walking-playful-leg-b 1.55s linear both; }
-.la-person-walking-playful:hover .la-person-walking-playful__torso, .la-person-walking-playful.la-on .la-person-walking-playful__torso { animation: la-person-walking-playful-torso 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-arm-a, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-arm-a { animation: la-person-walking-playful-arm-a 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-arm-b, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-arm-b { animation: la-person-walking-playful-arm-b 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-leg-a, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-leg-a { animation: la-person-walking-playful-leg-a 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-leg-b, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-leg-b { animation: la-person-walking-playful-leg-b 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-torso, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-torso { animation: la-person-walking-playful-torso 1.55s linear both; }
 .la-person-walking-playful:hover .la-person-walking-playful__head, .la-person-walking-playful.la-on .la-person-walking-playful__head { animation: la-person-walking-playful-head 1.55s linear both; }
 .la-person-walking-playful:hover .la-person-walking-playful__fx-dog, .la-person-walking-playful.la-on .la-person-walking-playful__fx-dog { animation: la-person-walking-playful-dog 1.55s both; }
 .la-person-walking-playful:hover .la-person-walking-playful__fx-dog-leg-a, .la-person-walking-playful.la-on .la-person-walking-playful__fx-dog-leg-a { animation: la-person-walking-playful-dog-leg-a 0.1s 0.13s 11 both; }
 .la-person-walking-playful:hover .la-person-walking-playful__fx-dog-leg-b, .la-person-walking-playful.la-on .la-person-walking-playful__fx-dog-leg-b { animation: la-person-walking-playful-dog-leg-b 0.1s 0.13s 11 both; }
 .la-person-walking-playful:hover .la-person-walking-playful__fx-dog-tail, .la-person-walking-playful.la-on .la-person-walking-playful__fx-dog-tail { animation: la-person-walking-playful-dog-tail 1.55s both; }
 .la-person-walking-playful:hover .la-person-walking-playful__fx-leash, .la-person-walking-playful.la-on .la-person-walking-playful__fx-leash { animation: la-person-walking-playful-leash 1.55s both; }
-.la-person-walking-playful:hover .la-person-walking-playful__fx-leash-s, .la-person-walking-playful.la-on .la-person-walking-playful__fx-leash-s { animation: la-person-walking-playful-leash-s 1.55s linear both; }
+.la-person-walking-playful .la-person-walking-playful__fx-leash-t { opacity: 0; transform-box: view-box; transform-origin: 19.4px 16.4px; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-leash-s, .la-person-walking-playful.la-on .la-person-walking-playful__fx-leash-s { animation: la-person-walking-playful-leash-s 1.55s both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-arm-a2, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-arm-a2 { animation: la-person-walking-playful-arm-a2 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-arm-b2, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-arm-b2 { animation: la-person-walking-playful-arm-b2 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-leg-a2, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-leg-a2 { animation: la-person-walking-playful-leg-a2 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-limb-leg-b2, .la-person-walking-playful.la-on .la-person-walking-playful__fx-limb-leg-b2 { animation: la-person-walking-playful-leg-b2 1.55s linear both; }
+.la-person-walking-playful:hover .la-person-walking-playful__fx-leash-t, .la-person-walking-playful.la-on .la-person-walking-playful__fx-leash-t { animation: la-person-walking-playful-leash-t 1.55s linear both; }
 @keyframes la-person-walking-playful-limb {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   0.06% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -39,77 +56,134 @@ const css = `
   99.87%, 100% { opacity: 1; }
 }
 @keyframes la-person-walking-playful-arm-a {
-  0% { d: path('M13 8L13.7 10.2Q14.1 11.7 15.7 11.8L18 12'); }
-  14.19% { d: path('M9 7.8L9.6 10Q10 11.6 11.6 11.5L13.9 11.4'); }
-  41.29% { d: path('M8.7 7.8L9.3 10Q9.7 11.6 11.3 11.5L13.6 11.4'); }
-  43.87% { d: path('M6 9.1L8.1 10.2Q9.5 11 10.9 11.6L13 12.5'); }
-  49.03% { d: path('M5.6 9.4L7.6 10.4Q9.1 11.2 10.5 11.8L12.7 12.6'); }
-  76.13% { d: path('M7.6 9L9.6 10.1Q11 10.8 12.5 11.4L14.6 12.3'); }
-  86.45% { d: path('M12 8.1L12.9 10.2Q13.5 11.7 15.1 11.8L17.4 12'); }
-  100% { d: path('M13 8L13.7 10.2Q14.1 11.7 15.7 11.8L18 12'); }
+  0% { transform: none; }
+  14.19% { transform: translate(-4px, -0.2px) rotate(2deg); }
+  41.29% { transform: translate(-4.3px, -0.2px) rotate(2deg); }
+  43.87% { transform: translate(-7px, 1.1px) rotate(-45deg); }
+  49.03% { transform: translate(-7.4px, 1.4px) rotate(-46deg); }
+  76.13% { transform: translate(-5.4px, 1px) rotate(-46deg); }
+  86.45% { transform: translate(-1px, 0.1px) rotate(-6deg); }
+  100% { transform: none; }
+}
+@keyframes la-person-walking-playful-arm-a2 {
+  0% { transform: none; }
+  14.19%, 41.29% { transform: rotate(-9deg); }
+  43.87%, 76.13% { transform: rotate(64deg); }
+  86.45% { transform: rotate(6deg); }
+  100% { transform: none; }
 }
 @keyframes la-person-walking-playful-arm-b {
-  0% { d: path('M13 8L10.7 8.4Q9.2 8.7 8.3 10.1L7 12'); }
-  5.16% { d: path('M11.9 7.5L9.6 7.9Q8.1 8.2 8.6 9.8L9.3 12'); }
-  10.32% { d: path('M9.7 7.6L8.8 9.7Q8.1 11.2 9.7 11.7L11.9 12.4'); }
-  13.74% { d: path('M9.1 7.8L8.8 10.1Q8.7 11.7 10.2 12.1L12.5 12.6'); }
-  17.23% { d: path('M8.8 7.6L8 9.7Q7.4 11.2 8.9 11.7L11.1 12.4'); }
-  21.94% { d: path('M8.7 7.4L6.7 8.5Q5.3 9.2 6.2 10.5L7.6 12.3'); }
-  25.81% { d: path('M8.7 7.8L6.5 8.4Q5 8.9 5.2 10.5L5.4 12.7'); }
-  28.39% { d: path('M8.7 7.8L6.5 8.5Q5 8.9 5.1 10.5L5.2 12.8'); }
-  33.55% { d: path('M8.7 7.4L6.8 8.6Q5.4 9.4 6.4 10.6L8 12.3'); }
-  37.87% { d: path('M8.7 7.6L8 9.8Q7.4 11.3 8.9 11.7L11.1 12.4'); }
-  41.29% { d: path('M8.7 7.8L8.5 10.1Q8.4 11.7 9.9 12.1L12.1 12.6'); }
-  43.87% { d: path('M6 9.1L4.4 10.7Q3.3 11.8 4.8 12.3L7 13'); }
-  46.45% { d: path('M5.6 9.3L3.3 9.1Q1.8 8.9 2.7 10.2L4.1 12'); }
-  49.03% { d: path('M5.6 9.4L3.7 8.1Q2.4 7.2 2.1 8.7L1.6 11'); }
-  76.13% { d: path('M7.6 9L5.6 7.8Q4.3 6.9 3.9 8.5L3.5 10.7'); }
-  86.45% { d: path('M12 8.1L9.7 8.2Q8.1 8.3 7.4 9.7L6.3 11.7'); }
-  100% { d: path('M13 8L10.7 8.4Q9.2 8.7 8.3 10.1L7 12'); }
+  0% { transform: none; }
+  5.16% { transform: translate(-1.1px, -0.5px); }
+  10.32% { transform: translate(-3.3px, -0.4px) rotate(-56deg); }
+  13.74% { transform: translate(-3.9px, -0.2px) rotate(-74deg); }
+  17.23% { transform: translate(-4.2px, -0.4px) rotate(-58deg); }
+  21.94% { transform: translate(-4.3px, -0.6px) rotate(-17deg); }
+  25.81%, 28.39% { transform: translate(-4.3px, -0.2px) rotate(-6deg); }
+  33.55% { transform: translate(-4.3px, -0.6px) rotate(-21deg); }
+  37.87% { transform: translate(-4.3px, -0.4px) rotate(-60deg); }
+  41.29% { transform: translate(-4.3px, -0.2px) rotate(-75deg); }
+  43.87% { transform: translate(-7px, 1.1px) rotate(-35deg); }
+  46.45% { transform: translate(-7.4px, 1.3px) rotate(16deg); }
+  49.03% { transform: translate(-7.4px, 1.4px) rotate(45deg); }
+  76.13% { transform: translate(-5.4px, 1px) rotate(43deg); }
+  86.45% { transform: translate(-1px, 0.1px) rotate(8deg); }
+  100% { transform: none; }
+}
+@keyframes la-person-walking-playful-arm-b2 {
+  0% { transform: none; }
+  5.16%, 10.32% { transform: rotate(-51deg); }
+  13.74% { transform: rotate(-37deg); }
+  17.23% { transform: rotate(-47deg); }
+  21.94% { transform: rotate(-53deg); }
+  25.81% { transform: rotate(-34deg); }
+  28.39% { transform: rotate(-31deg); }
+  33.55% { transform: rotate(-55deg); }
+  37.87% { transform: rotate(-47deg); }
+  41.29% { transform: rotate(-35deg); }
+  43.87% { transform: rotate(-71deg); }
+  46.45% { transform: rotate(-87deg); }
+  49.03% { transform: rotate(-67deg); }
+  76.13% { transform: rotate(-65deg); }
+  86.45% { transform: rotate(-13deg); }
+  100% { transform: none; }
 }
 @keyframes la-person-walking-playful-leg-a {
-  0% { d: path('M11.5 14L13.9 15.8Q15.2 16.8 15.8 18.2L17 21'); }
-  3.87% { d: path('M11.2 13.7L13.5 15.6Q14.8 16.6 14.3 18.1L13.5 21'); }
-  9.03% { d: path('M9.3 13.6L10.6 16.4Q11.3 17.8 10.2 18.9L8 21'); }
-  13.74% { d: path('M8.5 14L8.7 17Q8.8 18.6 7.4 19.4L4.8 21'); }
-  17.23% { d: path('M8.3 13.8L9.5 16.5Q10.1 18 8.6 18.5L5.7 19.4'); }
-  21.94% { d: path('M8.2 13.6L10.8 15.1Q12.2 15.9 11 17L8.8 19'); }
-  25.81% { d: path('M8.2 13.9L11 15Q12.5 15.6 12.2 17.2L11.7 20.1'); }
-  27.1% { d: path('M8.2 14L10.8 15.4Q12.2 16.2 12 17.8L11.7 20.8'); }
-  41.29% { d: path('M8.2 14L8.5 17Q8.6 18.6 7.3 19.4L4.7 21'); }
-  42.58% { d: path('M7.7 14.8L8.6 17.7Q9 19.2 7.6 19.8L4.8 21'); }
-  45.16% { d: path('M7.4 15.2L10.2 16.4Q11.7 17.1 10.8 18.4L9.3 21'); }
-  47.74% { d: path('M7.4 15.3L10.3 16.1Q11.8 16.5 11.4 18.1L10.7 21'); }
-  73.55% { d: path('M8.8 15.1L11.7 16Q13.2 16.5 12.9 18.1L12.2 21'); }
-  82.58% { d: path('M10.3 14.5L13.2 15.1Q14.8 15.4 14.7 17L14.6 20'); }
-  90.32% { d: path('M11.3 14.1L13.8 15.7Q15.2 16.5 15.7 18L16.7 20.9'); }
-  100% { d: path('M11.5 14L13.9 15.8Q15.2 16.8 15.8 18.2L17 21'); }
+  0% { transform: none; }
+  3.87% { transform: translate(-0.3px, -0.3px) rotate(2deg); }
+  9.03% { transform: translate(-2.2px, -0.4px) rotate(27deg); }
+  13.74% { transform: translateX(-3px) rotate(49deg); }
+  17.23% { transform: translate(-3.2px, -0.2px) rotate(30deg); }
+  21.94% { transform: translate(-3.3px, -0.4px) rotate(-7deg); }
+  25.81% { transform: translate(-3.3px, -0.1px) rotate(-16deg); }
+  27.1% { transform: translateX(-3.3px) rotate(-8deg); }
+  41.29% { transform: translateX(-3.3px) rotate(48deg); }
+  42.58% { transform: translate(-3.8px, 0.8px) rotate(36deg); }
+  45.16% { transform: translate(-4.1px, 1.2px) rotate(-13deg); }
+  47.74% { transform: translate(-4.1px, 1.3px) rotate(-22deg); }
+  73.55% { transform: translate(-2.7px, 1.1px) rotate(-19deg); }
+  82.58% { transform: translate(-1.2px, 0.5px) rotate(-26deg); }
+  90.32% { transform: translate(-0.2px, 0.1px) rotate(-6deg); }
+  100% { transform: none; }
+}
+@keyframes la-person-walking-playful-leg-a2 {
+  0% { transform: none; }
+  3.87% { transform: rotate(38deg); }
+  9.03% { transform: rotate(42deg); }
+  13.74% { transform: rotate(33deg); }
+  17.23% { transform: rotate(66deg); }
+  21.94% { transform: rotate(78deg); }
+  27.1% { transform: rotate(38deg); }
+  41.29% { transform: rotate(34deg); }
+  42.58% { transform: rotate(54deg); }
+  45.16% { transform: rotate(68deg); }
+  47.74% { transform: rotate(59deg); }
+  73.55% { transform: rotate(55deg); }
+  82.58% { transform: rotate(51deg); }
+  90.32% { transform: rotate(10deg); }
+  100% { transform: none; }
 }
 @keyframes la-person-walking-playful-leg-b {
-  0% { d: path('M11.5 14L10.3 16.8Q9.7 18.2 8.4 19.2L6 21'); }
-  3.42% { d: path('M11.2 13.8L11.6 16.8Q11.8 18.3 10.3 18.7L7.4 19.4'); }
-  6.45% { d: path('M10.3 13.6L12.4 15.7Q13.5 16.8 12.1 17.6L9.6 19.1'); }
-  11.61% { d: path('M8.8 13.9L11.6 14.9Q13.1 15.4 12.9 17L12.4 19.9'); }
-  13.74% { d: path('M8.5 14L11.1 15.6Q12.4 16.4 12.3 18L12.2 21'); }
-  27.55% { d: path('M8.2 14L8.5 17Q8.6 18.6 7.3 19.4L4.7 21'); }
-  30.97% { d: path('M8.2 13.8L9.4 16.5Q10 18 8.5 18.5L5.7 19.4'); }
-  34.84% { d: path('M8.2 13.6L10.6 15.3Q11.9 16.3 10.6 17.2L8.3 19.1'); }
-  40% { d: path('M8.2 14L11 15.2Q12.4 15.8 12.2 17.4L11.7 20.3'); }
-  47.74% { d: path('M7.4 15.3L10 16.7Q11.4 17.5 10.4 18.7L8.4 21'); }
-  73.55% { d: path('M8.8 15.1L11.4 16.6Q12.7 17.5 11.7 18.7L9.8 21'); }
-  85.16% { d: path('M10.8 14.3L11.7 17.1Q12.2 18.7 10.7 19.1L7.8 20'); }
-  90.32% { d: path('M11.3 14.1L10.6 17Q10.2 18.6 8.8 19.4L6.3 20.9'); }
-  100% { d: path('M11.5 14L10.3 16.8Q9.7 18.2 8.4 19.2L6 21'); }
+  0% { transform: none; }
+  3.42% { transform: translate(-0.3px, -0.2px) rotate(-31deg); }
+  6.45% { transform: translate(-1.2px, -0.4px) rotate(-68deg); }
+  11.61% { transform: translate(-2.7px, -0.1px) rotate(-94deg); }
+  13.74% { transform: translateX(-3px) rotate(-82deg); }
+  27.55% { transform: translateX(-3.3px) rotate(-28deg); }
+  30.97% { transform: translate(-3.3px, -0.2px) rotate(-46deg); }
+  34.84% { transform: translate(-3.3px, -0.4px) rotate(-77deg); }
+  40% { transform: translateX(-3.3px) rotate(-90deg); }
+  47.74% { transform: translate(-4.1px, 1.3px) rotate(-84deg); }
+  73.55% { transform: translate(-2.7px, 1.1px) rotate(-82deg); }
+  85.16% { transform: translate(-0.7px, 0.3px) rotate(-41deg); }
+  90.32% { transform: translate(-0.2px, 0.1px) rotate(-9deg); }
+  100% { transform: none; }
+}
+@keyframes la-person-walking-playful-leg-b2 {
+  0% { transform: none; }
+  3.42% { transform: rotate(54deg); }
+  6.45% { transform: rotate(75deg); }
+  11.61% { transform: rotate(50deg); }
+  13.74% { transform: rotate(31deg); }
+  27.55% { transform: rotate(34deg); }
+  30.97% { transform: rotate(65deg); }
+  34.84% { transform: rotate(76deg); }
+  40% { transform: rotate(46deg); }
+  47.74% { transform: rotate(72deg); }
+  73.55% { transform: rotate(68deg); }
+  85.16% { transform: rotate(62deg); }
+  90.32% { transform: rotate(16deg); }
+  100% { transform: none; }
 }
 @keyframes la-person-walking-playful-torso {
-  0% { d: path('M13 8L11.5 14'); }
-  14.19% { d: path('M9 7.8L8.5 14'); }
-  41.29% { d: path('M8.7 7.8L8.2 14'); }
-  43.87% { d: path('M6 9.1L7.5 15.1'); }
-  49.03% { d: path('M5.6 9.4L7.4 15.3'); }
-  76.13% { d: path('M7.6 9L8.9 15.1'); }
-  86.45% { d: path('M12 8.1L11 14.2'); }
-  100% { d: path('M13 8L11.5 14'); }
+  0% { transform: none; }
+  14.19% { transform: translate(-4px, -0.2px) rotate(-9deg); }
+  41.29% { transform: translate(-4.3px, -0.2px) rotate(-9deg); }
+  43.87% { transform: translate(-7px, 1.1px) rotate(-28deg); }
+  49.03% { transform: translate(-7.4px, 1.4px) rotate(-31deg); }
+  76.13% { transform: translate(-5.4px, 1px) rotate(-26deg); }
+  86.45% { transform: translate(-1px, 0.1px) rotate(-5deg); }
+  100% { transform: none; }
 }
 @keyframes la-person-walking-playful-head {
   0% { transform: none; }
@@ -131,14 +205,14 @@ const css = `
   80.06%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-person-walking-playful-dog-leg-a {
-  0% { opacity: 1; d: path('M-2.4-2.8-1.2-.7M1.3-2.8 2.5-.7'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50% { opacity: 1; d: path('M-2.4-2.8-3.6-.7M1.3-2.8 .1-.7'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { opacity: 1; d: path('M-2.4-2.8-1.2-.7M1.3-2.8 2.5-.7'); }
+  0% { opacity: 1; transform: rotate(-30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50% { opacity: 1; transform: rotate(30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  100% { opacity: 1; transform: rotate(-30deg); }
 }
 @keyframes la-person-walking-playful-dog-leg-b {
-  0% { opacity: 1; d: path('M-2.4-2.8-3.6-.7M1.3-2.8 .1-.7'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50% { opacity: 1; d: path('M-2.4-2.8-1.2-.7M1.3-2.8 2.5-.7'); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { opacity: 1; d: path('M-2.4-2.8-3.6-.7M1.3-2.8 .1-.7'); }
+  0% { opacity: 1; transform: rotate(30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50% { opacity: 1; transform: rotate(-30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  100% { opacity: 1; transform: rotate(30deg); }
 }
 @keyframes la-person-walking-playful-dog-tail {
   0%, 16.77% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -155,19 +229,16 @@ const css = `
   73.55%, 100% { opacity: 0; }
 }
 @keyframes la-person-walking-playful-leash-s {
-  0% { opacity: 1; d: path('M18 12Q19 17.1 20 17.4'); }
-  3.42% { opacity: 1; d: path('M17.6 11.7Q18.8 16.9 20 17.4'); }
-  9.03% { opacity: 1; d: path('M15 11.2Q17.5 16.7 20 17.4'); }
-  13.74% { opacity: 1; d: path('M14 11.4Q17 16.8 20 17.4'); }
-  41.29% { opacity: 1; d: path('M13.6 11.4Q16.8 16.8 20 17.4'); }
-  42.58% { opacity: 1; d: path('M13.2 12.1Q16.4 15 19.6 16.8'); }
-  43.87% { opacity: 1; d: path('M13 12.5Q16.3 14.6 19.5 16.5'); }
-  49.03% { opacity: 1; d: path('M12.7 12.6Q16 14.5 19.4 16.4'); }
-  74.84% { opacity: 1; d: path('M14.5 12.3Q16.9 14.4 19.4 16.4'); }
-  86.45% { opacity: 1; d: path('M17.4 12Q18.4 14.2 19.4 16.4'); }
-  100% { opacity: 1; d: path('M18 12Q18.7 14.2 19.4 16.4'); }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  42%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-person-walking-playful .la-person-walking-playful__fx-limb, .la-person-walking-playful .la-person-walking-playful__joined, .la-person-walking-playful .la-person-walking-playful__arm-a, .la-person-walking-playful .la-person-walking-playful__arm-b, .la-person-walking-playful .la-person-walking-playful__leg-a, .la-person-walking-playful .la-person-walking-playful__leg-b, .la-person-walking-playful .la-person-walking-playful__torso, .la-person-walking-playful .la-person-walking-playful__head, .la-person-walking-playful .la-person-walking-playful__fx-dog, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-a, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-b, .la-person-walking-playful .la-person-walking-playful__fx-dog-tail, .la-person-walking-playful .la-person-walking-playful__fx-leash, .la-person-walking-playful .la-person-walking-playful__fx-leash-s { animation: none !important; } }
+@keyframes la-person-walking-playful-leash-t {
+  0% { opacity: 0; transform: none; stroke-dasharray: 7.4 20; animation-timing-function: steps(1, end); }
+  42% { opacity: 1; transform: none; stroke-dasharray: 7.4 20; }
+  49.03% { opacity: 1; transform: none; stroke-dasharray: 7.7 20; }
+  74.84%, 100% { opacity: 1; transform: rotate(10deg); stroke-dasharray: 6.4 20; }
+}
+@media (prefers-reduced-motion: reduce) { .la-person-walking-playful .la-person-walking-playful__fx-limb, .la-person-walking-playful .la-person-walking-playful__joined, .la-person-walking-playful .la-person-walking-playful__fx-limb-arm-a, .la-person-walking-playful .la-person-walking-playful__fx-limb-arm-b, .la-person-walking-playful .la-person-walking-playful__fx-limb-leg-a, .la-person-walking-playful .la-person-walking-playful__fx-limb-leg-b, .la-person-walking-playful .la-person-walking-playful__fx-limb-torso, .la-person-walking-playful .la-person-walking-playful__head, .la-person-walking-playful .la-person-walking-playful__fx-dog, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-a, .la-person-walking-playful .la-person-walking-playful__fx-dog-leg-b, .la-person-walking-playful .la-person-walking-playful__fx-dog-tail, .la-person-walking-playful .la-person-walking-playful__fx-leash, .la-person-walking-playful .la-person-walking-playful__fx-leash-s, .la-person-walking-playful .la-person-walking-playful__fx-limb-arm-a2, .la-person-walking-playful .la-person-walking-playful__fx-limb-arm-b2, .la-person-walking-playful .la-person-walking-playful__fx-limb-leg-a2, .la-person-walking-playful .la-person-walking-playful__fx-limb-leg-b2, .la-person-walking-playful .la-person-walking-playful__fx-leash-t { animation: none !important; } }
 `
 
 export function PersonWalkingPlayfulIcon({ size = 24, animate, className, ...props }: PersonWalkingPlayfulIconProps) {
@@ -193,22 +264,37 @@ export function PersonWalkingPlayfulIcon({ size = 24, animate, className, ...pro
       </g>
       <circle className="la-person-walking-playful__head" cx="14" cy="4" r="1" fill="currentColor" />
       <g className="la-person-walking-playful__fx-limb">
-        <path className="la-person-walking-playful__fx-limb-s la-person-walking-playful__arm-a" d="M13 8L13.7 10.2Q14.1 11.7 15.7 11.8L18 12" />
-        <path className="la-person-walking-playful__fx-limb-s la-person-walking-playful__arm-b" d="M13 8L10.7 8.4Q9.2 8.7 8.3 10.1L7 12" />
-        <path className="la-person-walking-playful__fx-limb-s la-person-walking-playful__leg-a" d="M11.5 14L13.9 15.8Q15.2 16.8 15.8 18.2L17 21" />
-        <path className="la-person-walking-playful__fx-limb-s la-person-walking-playful__leg-b" d="M11.5 14L10.3 16.8Q9.7 18.2 8.4 19.2L6 21" />
-        <path className="la-person-walking-playful__fx-limb-s la-person-walking-playful__torso" d="M13 8L11.5 14" />
+        <g className="la-person-walking-playful__fx-limb-arm-a">
+          <path className="la-person-walking-playful__fx-limb-s" d="M13 8L14.1 11.7" />
+          <path className="la-person-walking-playful__fx-limb-arm-a2" d="M14.1 11.7L18 12" />
+        </g>
+        <g className="la-person-walking-playful__fx-limb-arm-b">
+          <path className="la-person-walking-playful__fx-limb-s" d="M13 8L9.2 8.7" />
+          <path className="la-person-walking-playful__fx-limb-arm-b2" d="M9.2 8.7L7 12" />
+        </g>
+        <g className="la-person-walking-playful__fx-limb-leg-a">
+          <path className="la-person-walking-playful__fx-limb-s" d="M11.5 14L15.2 16.8" />
+          <path className="la-person-walking-playful__fx-limb-leg-a2" d="M15.2 16.8L17 21" />
+        </g>
+        <g className="la-person-walking-playful__fx-limb-leg-b">
+          <path className="la-person-walking-playful__fx-limb-s" d="M11.5 14L9.7 18.2" />
+          <path className="la-person-walking-playful__fx-limb-leg-b2" d="M9.7 18.2L6 21" />
+        </g>
+        <path className="la-person-walking-playful__fx-limb-torso" d="M13 8L11.5 14" />
       </g>
       <g className="la-person-walking-playful__fx-leash">
-        <path className="la-person-walking-playful__fx-leash-s" strokeWidth={1} d="M18 12Q19 17.1 20 17.4" />
+        <path className="la-person-walking-playful__fx-leash-s" strokeWidth={1} d="M13.8 11.4Q16.9 16.8 20 17.4" />
+        <path className="la-person-walking-playful__fx-leash-t" strokeWidth={1} d="M19.4 16.4 12.7 12.6" />
       </g>
       <g className="la-person-walking-playful__fx-dog">
         <path className="la-person-walking-playful__fx-dog-body" strokeWidth={2.6} d="M-2.6-3.3H1.1" />
         <path className="la-person-walking-playful__fx-dog-face" strokeWidth={1.9} d="M2.3-5.1H4.1" />
         <path className="la-person-walking-playful__fx-dog-ear" strokeWidth={1.3} d="M1.9-6.7 1.9-5" />
         <path className="la-person-walking-playful__fx-dog-tail" strokeWidth={1.2} d="M-3.6-3.8-4.6-5.9" />
-        <path className="la-person-walking-playful__fx-dog-leg-a" strokeWidth={1.3} d="M-2.4-2.8-2.4-.7M1.3-2.8 1.3-.7" />
-        <path className="la-person-walking-playful__fx-dog-leg-b" strokeWidth={1.3} d="M-2.4-2.8-2.4-.7M1.3-2.8 1.3-.7" />
+        <path className="la-person-walking-playful__fx-dog-leg-a" strokeWidth={1.3} d="M-2.4-2.8v2.3" />
+        <path className="la-person-walking-playful__fx-dog-leg-a la-person-walking-playful__fx-dog-front" strokeWidth={1.3} d="M1.3-2.8v2.3" />
+        <path className="la-person-walking-playful__fx-dog-leg-b" strokeWidth={1.3} d="M-2.4-2.8v2.3" />
+        <path className="la-person-walking-playful__fx-dog-leg-b la-person-walking-playful__fx-dog-front" strokeWidth={1.3} d="M1.3-2.8v2.3" />
       </g>
     </svg>
   )

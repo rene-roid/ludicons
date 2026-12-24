@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface MouseOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,88 +6,64 @@ export interface MouseOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Mousetrap: the slash pulls out, the mouse heals, and like in mouse two ears and a pair of eyes pop up and the wheel becomes a
-// twitching nose; then the slash snaps shut like a trap, the ears are gone in a flash and it is only a computer mouse, switched off.
+// Switched off: the slash pulls back into its corner and the mouse heals, its wheel is rolled down through the
+// body as in mouse and the next turn sets off; then the slash strikes and it stops dead.
 const css = `
-.la-mouse-off .la-mouse-off__fx-whole, .la-mouse-off .la-mouse-off__fx-wheel { opacity: 0; }
-.la-mouse-off .la-mouse-off__fx-ear-l, .la-mouse-off .la-mouse-off__fx-ear-r, .la-mouse-off .la-mouse-off__fx-eyes { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-mouse-off:hover .la-mouse-off__knock, .la-mouse-off.la-on .la-mouse-off__knock { animation: la-mouse-off-knock 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__cut, .la-mouse-off.la-on .la-mouse-off__cut { animation: la-mouse-off-cut 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__fx-whole, .la-mouse-off.la-on .la-mouse-off__fx-whole { animation: la-mouse-off-whole 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__fx-ear-l, .la-mouse-off.la-on .la-mouse-off__fx-ear-l { animation: la-mouse-off-ear-l 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__fx-ear-r, .la-mouse-off.la-on .la-mouse-off__fx-ear-r { animation: la-mouse-off-ear-r 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__fx-wheel, .la-mouse-off.la-on .la-mouse-off__fx-wheel { animation: la-mouse-off-wheel 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__nose, .la-mouse-off.la-on .la-mouse-off__nose { animation: la-mouse-off-nose 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__look, .la-mouse-off.la-on .la-mouse-off__look { animation: la-mouse-off-look 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__fx-eyes, .la-mouse-off.la-on .la-mouse-off__fx-eyes { animation: la-mouse-off-eyes 1.13s both; }
-.la-mouse-off:hover .la-mouse-off__slash, .la-mouse-off.la-on .la-mouse-off__slash { animation: la-mouse-off-slash 1.13s both; }
-@keyframes la-mouse-off-knock {
-  0%, 75.13% { transform: none; animation-timing-function: steps(1, end); }
-  75.22% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92.04%, 100% { transform: none; }
-}
-@keyframes la-mouse-off-cut {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  9.73% { opacity: 0; animation-timing-function: steps(1, end); }
-  72.57%, 100% { opacity: 1; }
-}
-@keyframes la-mouse-off-whole {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9.73% { opacity: 1; animation-timing-function: steps(1, end); }
-  72.57%, 100% { opacity: 0; }
-}
-@keyframes la-mouse-off-ear-l {
-  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  15.04% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.66%, 68.58% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  68.67%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-mouse-off-ear-r {
-  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  19.47% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.09%, 69.91% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-mouse-off-wheel {
-  0% { opacity: 0; d: path('M12 6L12 10'); stroke-width: 2; animation-timing-function: steps(1, end); }
-  9.73% { opacity: 1; d: path('M12 6L12 10'); stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25.66%, 69.91% { opacity: 1; d: path('M12 14.4L12 15'); stroke-width: 2.8; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; d: path('M12 6L12 10'); stroke-width: 2; }
-}
-@keyframes la-mouse-off-nose {
-  0%, 33.63% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  39.38% { transform: translateY(-1.1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45.13% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.88% { transform: translateY(-1.1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.64%, 100% { transform: none; }
-}
-@keyframes la-mouse-off-look {
-  0%, 33.63% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.94%, 49.56% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.64%, 72.57% { transform: translate(-1.4px, -1px); animation-timing-function: steps(1, end); }
-  72.65%, 100% { transform: none; }
-}
-@keyframes la-mouse-off-eyes {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  22.12% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.97%, 56.64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.95%, 70.35% { opacity: 1; transform: scale(1.25); animation-timing-function: steps(1, end); }
-  70.44%, 100% { opacity: 0; transform: none; }
+.la-mouse-off .la-mouse-off__fx-one, .la-mouse-off .la-mouse-off__fx-two, .la-mouse-off .la-mouse-off__fx-top, .la-mouse-off .la-mouse-off__fx-side { opacity: 0; }
+.la-mouse-off:hover .la-mouse-off__mouse, .la-mouse-off.la-on .la-mouse-off__mouse { animation: la-mouse-off-thud 1s both; }
+.la-mouse-off:hover .la-mouse-off__slash, .la-mouse-off.la-on .la-mouse-off__slash { animation: la-mouse-off-slash 1s both; }
+.la-mouse-off:hover .la-mouse-off__stub, .la-mouse-off.la-on .la-mouse-off__stub { animation: la-mouse-off-stub 1s both; }
+.la-mouse-off:hover .la-mouse-off__fx-side, .la-mouse-off.la-on .la-mouse-off__fx-side { animation: la-mouse-off-side 1s both; }
+.la-mouse-off:hover .la-mouse-off__fx-top, .la-mouse-off.la-on .la-mouse-off__fx-top { animation: la-mouse-off-top 1s both; }
+.la-mouse-off:hover .la-mouse-off__fx-one, .la-mouse-off.la-on .la-mouse-off__fx-one { animation: la-mouse-off-one 1s both; }
+.la-mouse-off:hover .la-mouse-off__fx-two, .la-mouse-off.la-on .la-mouse-off__fx-two { animation: la-mouse-off-two 1s both; }
+@keyframes la-mouse-off-thud {
+  0% { transform: none; animation-timing-function: linear; }
+  63% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85%, 100% { transform: none; }
 }
 @keyframes la-mouse-off-slash {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
-  11.59% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
-  66.37% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  75.22%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  15% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
+  15.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
+  54% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  64%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-mouse-off .la-mouse-off__knock, .la-mouse-off .la-mouse-off__cut, .la-mouse-off .la-mouse-off__fx-whole, .la-mouse-off .la-mouse-off__fx-ear-l, .la-mouse-off .la-mouse-off__fx-ear-r, .la-mouse-off .la-mouse-off__fx-wheel, .la-mouse-off .la-mouse-off__nose, .la-mouse-off .la-mouse-off__look, .la-mouse-off .la-mouse-off__fx-eyes, .la-mouse-off .la-mouse-off__slash { animation: none !important; } }
+@keyframes la-mouse-off-stub {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  12% { opacity: 0; animation-timing-function: steps(1, end); }
+  60%, 100% { opacity: 1; }
+}
+@keyframes la-mouse-off-side {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  7% { opacity: 1; animation-timing-function: steps(1, end); }
+  56.5%, 100% { opacity: 0; }
+}
+@keyframes la-mouse-off-top {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  12.5% { opacity: 1; animation-timing-function: steps(1, end); }
+  61%, 100% { opacity: 0; }
+}
+@keyframes la-mouse-off-one {
+  0% { opacity: 0; stroke-width: 2px; stroke-dasharray: 4 40; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  12% { opacity: 1; stroke-width: 2px; stroke-dasharray: 4 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21% { opacity: 1; stroke-width: 4px; stroke-dasharray: 5 40; stroke-dashoffset: -0.6; animation-timing-function: cubic-bezier(.45, .1, .6, 1); }
+  39% { opacity: 1; stroke-width: 4px; stroke-dasharray: 0.01 40; stroke-dashoffset: -11.6; animation-timing-function: steps(1, end); }
+  39.1%, 100% { opacity: 0; stroke-width: 4px; stroke-dasharray: 0.01 40; stroke-dashoffset: -11.6; }
+}
+@keyframes la-mouse-off-two {
+  0% { opacity: 0; stroke-width: 3px; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  39.5% { opacity: 1; stroke-width: 3px; stroke-dasharray: 0.01 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  49.5% { opacity: 1; stroke-width: 3px; stroke-dasharray: 4 40; stroke-dashoffset: 0; animation-timing-function: linear; }
+  49.6% { opacity: 1; stroke-width: 3px; stroke-dasharray: 4 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.9% { opacity: 1; stroke-width: 4px; stroke-dasharray: 5 40; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
+  60%, 100% { opacity: 0; stroke-width: 4px; stroke-dasharray: 5 40; stroke-dashoffset: -3; }
+}
+@media (prefers-reduced-motion: reduce) { .la-mouse-off .la-mouse-off__mouse, .la-mouse-off .la-mouse-off__slash, .la-mouse-off .la-mouse-off__stub, .la-mouse-off .la-mouse-off__fx-side, .la-mouse-off .la-mouse-off__fx-top, .la-mouse-off .la-mouse-off__fx-one, .la-mouse-off .la-mouse-off__fx-two { animation: none !important; } }
 `
 
 export function MouseOffIcon({ size = 24, animate, className, ...props }: MouseOffIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const headId = `la-mouse-off-head-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -103,30 +79,14 @@ export function MouseOffIcon({ size = 24, animate, className, ...props }: MouseO
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={headId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <rect x="5" y="2" width="14" height="20" rx="7" fill="black" stroke="none" />
-        </mask>
-      </defs>
-      <g className="la-mouse-off__knock">
-        <g mask={`url(#${headId})`}>
-          <circle className="la-mouse-off__fx-ear-l" cx="4.7" cy="5" r="3.1" />
-          <circle className="la-mouse-off__fx-ear-r" cx="19.3" cy="5" r="3.1" />
-        </g>
-        <rect className="la-mouse-off__fx-whole" x="5" y="2" width="14" height="20" rx="7" />
-        <g className="la-mouse-off__cut">
-          <path d="M12 6v.343" />
-          <path d="M18.218 18.218A7 7 0 0 1 5 15V9a7 7 0 0 1 .782-3.218" />
-          <path d="M19 13.343V9A7 7 0 0 0 8.56 2.902" />
-        </g>
-        <g className="la-mouse-off__nose">
-          <path className="la-mouse-off__fx-wheel" d="M12 6v4" />
-        </g>
-        <g className="la-mouse-off__look">
-          <circle className="la-mouse-off__fx-eyes" cx="9" cy="10.4" r="1.5" fill="currentColor" stroke="none" />
-          <circle className="la-mouse-off__fx-eyes" cx="15" cy="10.4" r="1.5" fill="currentColor" stroke="none" />
-        </g>
+      <g className="la-mouse-off__mouse">
+        <path className="la-mouse-off__stub" d="M12 6v.343" />
+        <path d="M18.218 18.218A7 7 0 0 1 5 15V9a7 7 0 0 1 .782-3.218" />
+        <path d="M19 13.343V9A7 7 0 0 0 8.56 2.902" />
+        <path className="la-mouse-off__fx-top" d="M5.782 5.782A7 7 0 0 1 8.56 2.902" />
+        <path className="la-mouse-off__fx-side" d="M18.218 18.218A7 7 0 0 0 19 15v-1.657" />
+        <path className="la-mouse-off__fx-one" d="M12 6v12" />
+        <path className="la-mouse-off__fx-two" d="M12 6v12" />
         <path className="la-mouse-off__slash" pathLength={1} d="M22 22 2 2" />
       </g>
     </svg>

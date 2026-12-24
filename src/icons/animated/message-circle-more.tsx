@@ -6,63 +6,55 @@ export interface MessageCircleMoreIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Typing, and it is good news: the three dots hop in a wave, then the outer two jump up to be the eyes and the middle one drops and
-// opens into a big smile. It winks, and goes back to typing.
-// The bubble pops up out of the tip of its tail, as if it had just come in (shared by message-*).
+// Typing: the three dots hop one after another, and the message they were waiting for is written out in three
+// lines of text; it is held long enough to be seen and runs back into the dots.
 const css = `
-.la-message-circle-more .la-message-circle-more__bubble { transform-box: view-box; transform-origin: 2.3px 21.7px; }
-.la-message-circle-more .la-message-circle-more__fx-wink, .la-message-circle-more .la-message-circle-more__fx-smile { opacity: 0; }
-.la-message-circle-more:hover .la-message-circle-more__bubble, .la-message-circle-more.la-on .la-message-circle-more__bubble { animation: la-message-circle-more-bubble 1.25s both; }
-.la-message-circle-more:hover .la-message-circle-more__l, .la-message-circle-more.la-on .la-message-circle-more__l { animation: la-message-circle-more-l 1.25s both; }
-.la-message-circle-more:hover .la-message-circle-more__r, .la-message-circle-more.la-on .la-message-circle-more__r { animation: la-message-circle-more-r 1.25s both; }
-.la-message-circle-more:hover .la-message-circle-more__m, .la-message-circle-more.la-on .la-message-circle-more__m { animation: la-message-circle-more-m 1.25s both; }
-.la-message-circle-more:hover .la-message-circle-more__r-dot, .la-message-circle-more.la-on .la-message-circle-more__r-dot { animation: la-message-circle-more-r-dot 1.25s both; }
-.la-message-circle-more:hover .la-message-circle-more__fx-wink, .la-message-circle-more.la-on .la-message-circle-more__fx-wink { animation: la-message-circle-more-wink 1.25s both; }
-.la-message-circle-more:hover .la-message-circle-more__fx-smile, .la-message-circle-more.la-on .la-message-circle-more__fx-smile { animation: la-message-circle-more-smile 1.25s both; }
-@keyframes la-message-circle-more-bubble {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.2% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.2%, 100% { transform: none; }
+.la-message-circle-more .la-message-circle-more__fx-top, .la-message-circle-more .la-message-circle-more__fx-mid, .la-message-circle-more .la-message-circle-more__fx-low { opacity: 0; }
+.la-message-circle-more:hover .la-message-circle-more__one, .la-message-circle-more.la-on .la-message-circle-more__one { animation: la-message-circle-more-one 1.05s both; }
+.la-message-circle-more:hover .la-message-circle-more__two, .la-message-circle-more.la-on .la-message-circle-more__two { animation: la-message-circle-more-two 1.05s both; }
+.la-message-circle-more:hover .la-message-circle-more__three, .la-message-circle-more.la-on .la-message-circle-more__three { animation: la-message-circle-more-three 1.05s both; }
+.la-message-circle-more:hover .la-message-circle-more__fx-top, .la-message-circle-more.la-on .la-message-circle-more__fx-top { animation: la-message-circle-more-top 1.05s both; }
+.la-message-circle-more:hover .la-message-circle-more__fx-mid, .la-message-circle-more.la-on .la-message-circle-more__fx-mid { animation: la-message-circle-more-mid 1.05s both; }
+.la-message-circle-more:hover .la-message-circle-more__fx-low, .la-message-circle-more.la-on .la-message-circle-more__fx-low { animation: la-message-circle-more-low 1.05s both; }
+@keyframes la-message-circle-more-one {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  9.52% { transform: translateY(-3.6px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  19.05%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-message-circle-more-l {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  23.2% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
-  30.4%, 48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.6%, 78.4% { transform: translateY(-2.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90.4%, 100% { transform: none; }
+@keyframes la-message-circle-more-two {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  9.52% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  19.05% { transform: translateY(-3.6px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  28.57%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-message-circle-more-r {
-  0%, 28.8% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  36% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
-  43.2%, 48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.6%, 78.4% { transform: translateY(-2.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90.4%, 100% { transform: none; }
+@keyframes la-message-circle-more-three {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: linear; }
+  19.05% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  28.57% { transform: translateY(-3.6px); stroke-width: 3px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  38.1%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-message-circle-more-m {
-  0%, 22.4% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  29.6% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
-  36.8%, 48% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52.8%, 84% { transform: translateY(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+@keyframes la-message-circle-more-top {
+  0% { opacity: 0; stroke-dasharray: .1 2.1; animation-timing-function: steps(1, end); }
+  35.24% { opacity: 1; stroke-dasharray: .1 2.1; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  47.62%, 78.1% { opacity: 1; stroke-dasharray: 1.05 2.1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  90.48% { opacity: 1; stroke-dasharray: .1 2.1; animation-timing-function: steps(1, end); }
+  90.57%, 100% { opacity: 0; stroke-dasharray: .1 2.1; }
 }
-@keyframes la-message-circle-more-r-dot {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  64% { opacity: 0; animation-timing-function: steps(1, end); }
-  73.6%, 100% { opacity: 1; }
+@keyframes la-message-circle-more-mid {
+  0% { opacity: 0; stroke-dasharray: .1 2.1; animation-timing-function: steps(1, end); }
+  41.9% { opacity: 1; stroke-dasharray: .1 2.1; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  56.19%, 73.33% { opacity: 1; stroke-dasharray: 1.05 2.1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  85.71% { opacity: 1; stroke-dasharray: .1 2.1; animation-timing-function: steps(1, end); }
+  85.81%, 100% { opacity: 0; stroke-dasharray: .1 2.1; }
 }
-@keyframes la-message-circle-more-wink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; animation-timing-function: steps(1, end); }
-  73.6%, 100% { opacity: 0; }
+@keyframes la-message-circle-more-low {
+  0% { opacity: 0; stroke-dasharray: .1 2.1; animation-timing-function: steps(1, end); }
+  50.48% { opacity: 1; stroke-dasharray: .1 2.1; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  60.95%, 68.57% { opacity: 1; stroke-dasharray: 1.05 2.1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  80.95% { opacity: 1; stroke-dasharray: .1 2.1; animation-timing-function: steps(1, end); }
+  81.05%, 100% { opacity: 0; stroke-dasharray: .1 2.1; }
 }
-@keyframes la-message-circle-more-smile {
-  0% { opacity: 0; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: steps(1, end); }
-  52.4% { opacity: 1; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62.4%, 76.8% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .025; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.4% { opacity: 1; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: steps(1, end); }
-  84.48%, 100% { opacity: 0; stroke-dasharray: .04 3; stroke-dashoffset: -.48; }
-}
-@media (prefers-reduced-motion: reduce) { .la-message-circle-more .la-message-circle-more__bubble, .la-message-circle-more .la-message-circle-more__l, .la-message-circle-more .la-message-circle-more__r, .la-message-circle-more .la-message-circle-more__m, .la-message-circle-more .la-message-circle-more__r-dot, .la-message-circle-more .la-message-circle-more__fx-wink, .la-message-circle-more .la-message-circle-more__fx-smile { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-message-circle-more .la-message-circle-more__one, .la-message-circle-more .la-message-circle-more__two, .la-message-circle-more .la-message-circle-more__three, .la-message-circle-more .la-message-circle-more__fx-top, .la-message-circle-more .la-message-circle-more__fx-mid, .la-message-circle-more .la-message-circle-more__fx-low { animation: none !important; } }
 `
 
 export function MessageCircleMoreIcon({ size = 24, animate, className, ...props }: MessageCircleMoreIconProps) {
@@ -81,16 +73,13 @@ export function MessageCircleMoreIcon({ size = 24, animate, className, ...props 
       {...props}
     >
       <style>{css}</style>
-      <g className="la-message-circle-more__bubble">
-        <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-        <path className="la-message-circle-more__m" d="M12 12h.01" />
-        <g className="la-message-circle-more__r">
-          <path className="la-message-circle-more__r-dot" d="M16 12h.01" />
-          <path className="la-message-circle-more__fx-wink" d="M14.6 12h2.8" />
-        </g>
-        <path className="la-message-circle-more__l" d="M8 12h.01" />
-        <path className="la-message-circle-more__fx-smile" pathLength={1} d="M7.2 13.6q4.8 5.2 9.6 0" />
-      </g>
+      <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+      <path className="la-message-circle-more__one" d="M8 12h.01" />
+      <path className="la-message-circle-more__two" d="M12 12h.01" />
+      <path className="la-message-circle-more__three" d="M16 12h.01" />
+      <path className="la-message-circle-more__fx-top" pathLength={1} d="M8 8h7" />
+      <path className="la-message-circle-more__fx-mid" pathLength={1} d="M8 12h8" />
+      <path className="la-message-circle-more__fx-low" pathLength={1} d="M8 16h5" />
     </svg>
   )
 }
