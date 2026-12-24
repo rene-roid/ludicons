@@ -6,8 +6,7 @@ export interface AlarmClockPlusIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Time added: while the clock rings, the two strokes of the plus run forward round the dial like its hands, the
-// minute hand lapping the hour hand, and click back together as a plus.
+// Time added: while the clock rings, the plus is wound half a turn like a key and comes to rest upright.
 const css = `
 .la-alarm-clock-plus .la-alarm-clock-plus__body { transform-box: view-box; transform-origin: 12px 13px; }
 .la-alarm-clock-plus .la-alarm-clock-plus__bell-l { transform-box: fill-box; transform-origin: center; }
@@ -34,12 +33,12 @@ const css = `
   14%, 28%, 42%, 56% { transform: translateY(-.5px) rotate(16deg); }
 }
 @keyframes la-alarm-clock-plus-minute {
-  0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
-  88% { transform: rotate(540deg); animation-timing-function: steps(1, end); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  88% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
   88.1%, 100% { transform: none; }
 }
 @keyframes la-alarm-clock-plus-hour {
-  0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   88% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
   88.1%, 100% { transform: none; }
 }

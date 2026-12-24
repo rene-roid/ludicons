@@ -6,15 +6,15 @@ export interface PencilPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Dot, dot, smile: the pencil is picked up, dabs in two eyes, sweeps a big smile under them and stands back to look;
+// Dot, dot, line: the pencil is picked up, dabs in two eyes, rules a straight mouth under them and stands back to look;
 // the face winks, rubs itself out, and the pencil swings back to its place.
 const css = `
 .la-pencil-playful .la-pencil-playful__pencil { transform-box: view-box; transform-origin: 2.6px 21.4px; }
-.la-pencil-playful .la-pencil-playful__fx-eye-1, .la-pencil-playful .la-pencil-playful__fx-eye-2, .la-pencil-playful .la-pencil-playful__fx-smile { opacity: 0; }
+.la-pencil-playful .la-pencil-playful__fx-eye-1, .la-pencil-playful .la-pencil-playful__fx-eye-2, .la-pencil-playful .la-pencil-playful__fx-mouth { opacity: 0; }
 .la-pencil-playful .la-pencil-playful__wink { transform-box: view-box; transform-origin: 10.6px 13.9px; }
 .la-pencil-playful:hover .la-pencil-playful__fx-eye-1, .la-pencil-playful.la-on .la-pencil-playful__fx-eye-1 { animation: la-pencil-playful-eye-1 1.2s both; }
 .la-pencil-playful:hover .la-pencil-playful__fx-eye-2, .la-pencil-playful.la-on .la-pencil-playful__fx-eye-2 { animation: la-pencil-playful-eye-2 1.2s both; }
-.la-pencil-playful:hover .la-pencil-playful__fx-smile, .la-pencil-playful.la-on .la-pencil-playful__fx-smile { animation: la-pencil-playful-smile 1.2s both; }
+.la-pencil-playful:hover .la-pencil-playful__fx-mouth, .la-pencil-playful.la-on .la-pencil-playful__fx-mouth { animation: la-pencil-playful-mouth 1.2s both; }
 .la-pencil-playful:hover .la-pencil-playful__wink, .la-pencil-playful.la-on .la-pencil-playful__wink { animation: la-pencil-playful-wink 1.2s both; }
 .la-pencil-playful:hover .la-pencil-playful__pencil, .la-pencil-playful.la-on .la-pencil-playful__pencil { animation: la-pencil-playful-pencil 1.2s both; }
 @keyframes la-pencil-playful-eye-1 {
@@ -31,7 +31,7 @@ const css = `
   73.3% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
   100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-pencil-playful-smile {
+@keyframes la-pencil-playful-mouth {
   0% { opacity: 0; stroke-dasharray: .02 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
   32.5% { opacity: 1; stroke-dasharray: .02 3; stroke-dashoffset: 0; animation-timing-function: linear; }
   34.8% { opacity: 1; stroke-dasharray: 0.045 3; stroke-dashoffset: 0; animation-timing-function: linear; }
@@ -68,15 +68,8 @@ const css = `
   27.5% { transform: translate(8px, -6.2px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
   29.2% { transform: translate(5.47px, -6.52px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
   30.8% { transform: translate(2.93px, -5.96px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  32.5% { transform: translate(0.4px, -4.5px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  34.8% { transform: translate(0.54px, -3.85px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  37.1% { transform: translate(1.22px, -2.4px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  39.4% { transform: translate(2.77px, -1.06px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  41.7% { transform: translate(5px, -0.52px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  44% { transform: translate(7.23px, -1.06px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  46.3% { transform: translate(8.78px, -2.4px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  48.5% { transform: translate(9.46px, -3.85px) rotate(-6deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
-  50.8% { transform: translate(9.6px, -4.5px) rotate(-7deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
+  32.5% { transform: translate(0.4px, -3.8px) rotate(-5deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
+  50.8% { transform: translate(9.6px, -3.8px) rotate(-7deg) scale(0.6); stroke-width: 3.33px; animation-timing-function: linear; }
   53.9% { transform: translate(10.74px, -3.44px) rotate(-13.7deg) scale(0.616); stroke-width: 3.25px; animation-timing-function: linear; }
   56.9% { transform: translate(12.86px, -1.46px) rotate(-26.3deg) scale(0.644); stroke-width: 3.1px; animation-timing-function: linear; }
   60% { transform: translate(14px, -0.4px) rotate(-33deg) scale(0.66); stroke-width: 3.03px; animation-timing-function: steps(1, end); }
@@ -91,7 +84,7 @@ const css = `
   94.2% { transform: none; stroke-width: 2px; }
   100% { transform: none; stroke-width: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-pencil-playful .la-pencil-playful__fx-eye-1, .la-pencil-playful .la-pencil-playful__fx-eye-2, .la-pencil-playful .la-pencil-playful__fx-smile, .la-pencil-playful .la-pencil-playful__wink, .la-pencil-playful .la-pencil-playful__pencil { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-pencil-playful .la-pencil-playful__fx-eye-1, .la-pencil-playful .la-pencil-playful__fx-eye-2, .la-pencil-playful .la-pencil-playful__fx-mouth, .la-pencil-playful .la-pencil-playful__wink, .la-pencil-playful .la-pencil-playful__pencil { animation: none !important; } }
 `
 
 export function PencilPlayfulIcon({ size = 24, animate, className, ...props }: PencilPlayfulIconProps) {
@@ -114,7 +107,7 @@ export function PencilPlayfulIcon({ size = 24, animate, className, ...props }: P
       <g className="la-pencil-playful__wink">
         <path className="la-pencil-playful__fx-eye-2" pathLength={1} d="M10.6 12.6v2.6" />
       </g>
-      <path className="la-pencil-playful__fx-smile" pathLength={1} d="M3 16.9C3.8 22.2 11.4 22.2 12.2 16.9" />
+      <path className="la-pencil-playful__fx-mouth" pathLength={1} d="M3 17.6h9.2" />
       <g className="la-pencil-playful__pencil">
         <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
         <path d="m15 5 4 4" />

@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SquareCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,34 @@ export interface SquareCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Approved: the long stroke of the tick is drawn back like a pen being pressed down, then flicked out hard, and from
-// that flick the whole badge bursts into solid ink with the tick shining white on it; it stays lit for a moment, then
-// the ink opens up from the middle and clears out to the box, leaving the tick black again. The tick is cut out of
-// the ink wherever they overlap. The path starts at the long stroke's end, so a negative dash offset pulls the long
-// stroke back into the corner.
+// Approved: ink closes in from the frame until it is one solid box, the check is ticked on it in white in one stroke
+// and held, and the box opens up again from the middle.
 const css = `
-.la-square-check .la-square-check__tick { transform-box: view-box; transform-origin: 10.5px 14.5px; }
-.la-square-check .la-square-check__fx-ink { transform: scale(0); transform-box: fill-box; transform-origin: center; }
-.la-square-check .la-square-check__fx-solid { transform: scale(0); transform-box: fill-box; transform-origin: center; }
-.la-square-check .la-square-check__fx-hole { transform: scale(0); transform-box: fill-box; transform-origin: center; }
-.la-square-check:hover .la-square-check__badge, .la-square-check.la-on .la-square-check__badge { animation: la-square-check-press 1.1s both; }
-.la-square-check:hover .la-square-check__tick, .la-square-check.la-on .la-square-check__tick { animation: la-square-check-tick 1.1s both; }
-.la-square-check:hover .la-square-check__mark, .la-square-check.la-on .la-square-check__mark { animation: la-square-check-flick 1.1s both; }
-.la-square-check:hover .la-square-check__fx-ink, .la-square-check.la-on .la-square-check__fx-ink, .la-square-check:hover .la-square-check__fx-solid, .la-square-check.la-on .la-square-check__fx-solid { animation: la-square-check-burst 1.1s both; }
-.la-square-check:hover .la-square-check__fx-hole, .la-square-check.la-on .la-square-check__fx-hole { animation: la-square-check-clear 1.1s both; }
-@keyframes la-square-check-press {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.91%, 29.09% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.36%, 100% { transform: none; }
+.la-square-check .la-square-check__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-square-check .la-square-check__fx-ink { opacity: 0; }
+.la-square-check .la-square-check__fx-flick { opacity: 0; }
+.la-square-check:hover .la-square-check__hole, .la-square-check.la-on .la-square-check__hole { animation: la-square-check-hole 1.05s both; }
+.la-square-check:hover .la-square-check__fx-ink, .la-square-check.la-on .la-square-check__fx-ink { animation: la-square-check-ink 1.05s both; }
+.la-square-check:hover .la-square-check__fx-flick, .la-square-check.la-on .la-square-check__fx-flick { animation: la-square-check-flick 1.05s both; }
+@keyframes la-square-check-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .65, .8); }
+  17.14%, 70% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.19%, 100% { transform: none; }
 }
-@keyframes la-square-check-tick {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.91%, 29.09% { transform: translate(-0.4px, 1.2px) rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.09%, 72.73% { transform: scale(1.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.09%, 100% { transform: none; }
+@keyframes la-square-check-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.38%, 100% { opacity: 0; }
 }
 @keyframes la-square-check-flick {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.91%, 29.09% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.42; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.18%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
+  23.33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  43.33%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-square-check-burst {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  31.82% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47.27% { transform: scale(1); animation-timing-function: steps(1, end); }
-  90.91% { transform: scale(0); animation-timing-function: steps(1, end); }
-  100% { transform: scale(0); }
-}
-@keyframes la-square-check-clear {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  70.91% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90% { transform: scale(1); animation-timing-function: steps(1, end); }
-  90.91% { transform: scale(0); animation-timing-function: steps(1, end); }
-  100% { transform: scale(0); }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-check .la-square-check__badge, .la-square-check .la-square-check__tick, .la-square-check .la-square-check__mark, .la-square-check .la-square-check__fx-ink, .la-square-check .la-square-check__fx-solid, .la-square-check .la-square-check__fx-hole { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-check .la-square-check__hole, .la-square-check .la-square-check__fx-ink, .la-square-check .la-square-check__fx-flick { animation: none !important; } }
 `
 
 export function SquareCheckIcon({ size = 24, animate, className, ...props }: SquareCheckIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const outsideId = `la-square-check-outside-${uid}`
-  const cutoutId = `la-square-check-cutout-${uid}`
-
+  const id = `la-square-check-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -75,29 +50,25 @@ export function SquareCheckIcon({ size = 24, animate, className, ...props }: Squ
     >
       <style>{css}</style>
       <defs>
-        <mask id={outsideId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-          <rect x="-2" y="-2" width="28" height="28" fill="#fff" stroke="none" />
-          <rect className="la-square-check__fx-ink" x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#000" stroke="none" />
-          <rect className="la-square-check__fx-hole" x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#fff" stroke="none" />
-        </mask>
-        <mask id={cutoutId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-          <rect x="-2" y="-2" width="28" height="28" fill="#fff" stroke="none" />
-          <rect className="la-square-check__fx-hole" x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#000" stroke="none" />
-          <g className="la-square-check__tick" stroke="#000">
-            <path className="la-square-check__mark" pathLength={1} d="m16 9-5.5 5.5L8 12" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-square-check__fx-flick" pathLength={1} d="m16 9-5.5 5.5L8 12" />
           </g>
+          <rect className="la-square-check__hole" x="3.3" y="3.3" width="17.4" height="17.4" rx="1.7" fill="#000" stroke="none" />
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <rect className="la-square-check__fx-ink" x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="#000" stroke="none" />
+          <rect className="la-square-check__hole" x="3.3" y="3.3" width="17.4" height="17.4" rx="1.7" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <g className="la-square-check__badge">
-        <g mask={`url(#${outsideId})`}>
-        <g className="la-square-check__tick">
-          <path className="la-square-check__mark" pathLength={1} d="m16 9-5.5 5.5L8 12" />
-        </g>
-        </g>
-        <g mask={`url(#${cutoutId})`}>
-          <rect className="la-square-check__fx-solid" x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="currentColor" stroke="none" />
-        </g>
-        <rect width="18" height="18" x="3" y="3" rx="2" />
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <g mask={`url(#${id}-bare)`}>
+        <path d="m16 9-5.5 5.5L8 12" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <rect className="la-square-check__fx-ink" x="3.5" y="3.5" width="17" height="17" rx="1.5" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

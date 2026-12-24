@@ -6,61 +6,30 @@ export interface UserRoundPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// A friend is added: the plus is pressed in and gone, and a real second person springs up beside the first, exactly
-// the pair of the users-round icon; they stand together for a beat, then the friend ducks away and the plus pops back
-// out.
+// Added: the plus turns and closes up, and a second person steps out from behind the first; they stand together for a
+// beat, then the second steps back and the plus opens up again.
 const css = `
 .la-user-round-plus .la-user-round-plus__sym { transform-box: view-box; transform-origin: 19px 19px; }
-.la-user-round-plus .la-user-round-plus__fx-friend { opacity: 0; transform: translateY(21px); }
-.la-user-round-plus .la-user-round-plus__fx-side { opacity: 0; }
-.la-user-round-plus:hover .la-user-round-plus__sym, .la-user-round-plus.la-on .la-user-round-plus__sym { animation: la-user-round-plus-press 1.15s both; }
-.la-user-round-plus:hover .la-user-round-plus__fx-friend, .la-user-round-plus.la-on .la-user-round-plus__fx-friend { animation: la-user-round-plus-spring 1.15s both; }
-.la-user-round-plus:hover .la-user-round-plus__person, .la-user-round-plus.la-on .la-user-round-plus__person { animation: la-user-round-plus-greet 1.15s both; }
-.la-user-round-plus:hover .la-user-round-plus__fx-side, .la-user-round-plus.la-on .la-user-round-plus__fx-side { animation: la-user-round-plus-side 1.15s both; }
-@keyframes la-user-round-plus-press {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  9.57% { opacity: 1; transform: rotate(-30deg) scale(1.15); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  20% { opacity: 1; transform: rotate(90deg) scale(.2); }
-  20.09% { opacity: 0; transform: rotate(90deg) scale(.2); }
-  80.78% { opacity: 0; transform: rotate(-90deg) scale(.2); }
-  80.87% { opacity: 1; transform: rotate(-90deg) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  97.39% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
-}
-@keyframes la-user-round-plus-spring {
-  0% { opacity: 0; transform: translateY(21px); }
-  18.17% { opacity: 0; transform: translateY(21px); }
-  18.26% { opacity: 1; transform: translateY(21px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  36.52% { opacity: 1; transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  46.09% { opacity: 1; transform: none; }
-  67.83% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80.87% { opacity: 1; transform: translateY(21px); }
-  80.96% { opacity: 0; transform: translateY(21px); }
-  100% { opacity: 0; transform: translateY(21px); }
-}
-@keyframes la-user-round-plus-greet {
-  0% { transform: none; }
-  28.7% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37.39% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  47.83% { transform: none; }
+.la-user-round-plus .la-user-round-plus__fx-friend { opacity: 0; transform: translateX(-5px); }
+.la-user-round-plus:hover .la-user-round-plus__sym, .la-user-round-plus.la-on .la-user-round-plus__sym { animation: la-user-round-plus-sym 1.1s both; }
+.la-user-round-plus:hover .la-user-round-plus__fx-friend, .la-user-round-plus.la-on .la-user-round-plus__fx-friend { animation: la-user-round-plus-fx-friend 1.1s both; }
+@keyframes la-user-round-plus-sym {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  20.91%, 76.36% { transform: rotate(90deg) scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   100% { transform: none; }
 }
-@keyframes la-user-round-plus-side {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  17.3% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  17.39% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: ease-out; }
-  27.83% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  69.57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  79.13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  79.22% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
+@keyframes la-user-round-plus-fx-friend {
+  0% { opacity: 0; transform: translateX(-5px); animation-timing-function: steps(1, end); }
+  13.64% { opacity: 1; transform: translateX(-5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  40.91%, 60% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  81.82% { opacity: 1; transform: translateX(-5px); animation-timing-function: steps(1, end); }
+  81.91%, 100% { opacity: 0; transform: translateX(-5px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-plus .la-user-round-plus__sym, .la-user-round-plus .la-user-round-plus__fx-friend, .la-user-round-plus .la-user-round-plus__person, .la-user-round-plus .la-user-round-plus__fx-side { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-round-plus .la-user-round-plus__sym, .la-user-round-plus .la-user-round-plus__fx-friend { animation: none !important; } }
 `
 
 export function UserRoundPlusIcon({ size = 24, animate, className, ...props }: UserRoundPlusIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const floorId = `la-user-round-plus-floor-${uid}`
+  const id = `la-user-round-plus-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -78,23 +47,21 @@ export function UserRoundPlusIcon({ size = 24, animate, className, ...props }: U
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={floorId}>
-          <rect x="0" y="0" width="24" height="22" />
-        </clipPath>
+        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path d="M2 23v-2a8 8 0 0 1 16 0v2zM10 3a5 5 0 0 1 0 10 5 5 0 0 1 0-10z" fill="#000" stroke="#000" strokeWidth={4.2} />
+        </mask>
       </defs>
-      <g className="la-user-round-plus__person">
-        <path d="M2 21a8 8 0 0 1 13.292-6" />
-        <path className="la-user-round-plus__fx-side" pathLength={1} d="M15.292 15A8 8 0 0 1 18 21" />
-        <circle cx="10" cy="8" r="5" />
+      <path d="M2 21a8 8 0 0 1 13.292-6" />
+      <circle cx="10" cy="8" r="5" />
+      <g mask={`url(#${id}-behind)`}>
+        <g className="la-user-round-plus__fx-friend">
+          <path className="la-user-round-plus__fx-friend-line" d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+        </g>
       </g>
       <g className="la-user-round-plus__sym">
         <path d="M19 16v6" />
         <path d="M22 19h-6" />
-      </g>
-      <g clipPath={`url(#${floorId})`}>
-        <g className="la-user-round-plus__fx-friend">
-          <path className="la-user-round-plus__fx-friend-shape" d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
-        </g>
       </g>
     </svg>
   )

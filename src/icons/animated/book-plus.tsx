@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BookPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,49 +7,29 @@ export interface BookPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). One
-// more for the shelf: the plus is pushed down into the pages and comes back up as books, one, two, three, standing
-// in a row, before it takes its place again.
+// The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). The
+// plus is taken apart, one bar into the spine and the other up over the top edge; then both shoot back in and meet
+// in the middle: added.
 const css = `
-.la-book-plus .la-book-plus__fx-book-1, .la-book-plus .la-book-plus__fx-book-2, .la-book-plus .la-book-plus__fx-book-3 { opacity: 0; }
-.la-book-plus:hover .la-book-plus__dip, .la-book-plus.la-on .la-book-plus__dip { animation: la-book-plus-dip 1.2s both; }
-.la-book-plus:hover .la-book-plus__sign, .la-book-plus.la-on .la-book-plus__sign { animation: la-book-plus-sign 1.2s both; }
-.la-book-plus:hover .la-book-plus__fx-book-1, .la-book-plus.la-on .la-book-plus__fx-book-1 { animation: la-book-plus-book-1 1.2s both; }
-.la-book-plus:hover .la-book-plus__fx-book-2, .la-book-plus.la-on .la-book-plus__fx-book-2 { animation: la-book-plus-book-2 1.2s both; }
-.la-book-plus:hover .la-book-plus__fx-book-3, .la-book-plus.la-on .la-book-plus__fx-book-3 { animation: la-book-plus-book-3 1.2s both; }
+.la-book-plus:hover .la-book-plus__dip, .la-book-plus.la-on .la-book-plus__dip { animation: la-book-plus-dip 0.85s both; }
+.la-book-plus:hover .la-book-plus__across, .la-book-plus.la-on .la-book-plus__across { animation: la-book-plus-across 0.85s both; }
+.la-book-plus:hover .la-book-plus__upright, .la-book-plus.la-on .la-book-plus__upright { animation: la-book-plus-upright 0.85s both; }
 @keyframes la-book-plus-dip {
-  0%, 15% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.75% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30.83%, 100% { transform: none; }
+  0%, 58.82% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.29% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  81.18%, 100% { transform: none; }
 }
-@keyframes la-book-plus-sign {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  5.83% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  15.83%, 80% { transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  95.83%, 100% { transform: none; }
+@keyframes la-book-plus-across {
+  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  22.35%, 34.12% { transform: translateX(-12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65.88%, 100% { transform: none; }
 }
-@keyframes la-book-plus-book-1 {
-  0% { opacity: 0; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
-  20% { opacity: 1; transform: translateY(12.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.17%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79.17% { opacity: 1; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
-  79.33%, 100% { opacity: 0; transform: translateY(12.5px); }
+@keyframes la-book-plus-upright {
+  0%, 4.71% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27.06%, 41.18% { transform: translateY(-12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72.94%, 100% { transform: none; }
 }
-@keyframes la-book-plus-book-2 {
-  0% { opacity: 0; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
-  31.67% { opacity: 1; transform: translateY(12.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.83%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79.17% { opacity: 1; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
-  79.33%, 100% { opacity: 0; transform: translateY(12.5px); }
-}
-@keyframes la-book-plus-book-3 {
-  0% { opacity: 0; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
-  43.33% { opacity: 1; transform: translateY(12.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.5%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79.17% { opacity: 1; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
-  79.33%, 100% { opacity: 0; transform: translateY(12.5px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-book-plus .la-book-plus__dip, .la-book-plus .la-book-plus__sign, .la-book-plus .la-book-plus__fx-book-1, .la-book-plus .la-book-plus__fx-book-2, .la-book-plus .la-book-plus__fx-book-3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-plus .la-book-plus__dip, .la-book-plus .la-book-plus__across, .la-book-plus .la-book-plus__upright { animation: none !important; } }
 `
 
 export function BookPlusIcon({ size = 24, animate, className, ...props }: BookPlusIconProps) {
@@ -77,13 +58,8 @@ export function BookPlusIcon({ size = 24, animate, className, ...props }: BookPl
       </defs>
       <g className="la-book-plus__dip">
         <g clipPath={`url(#${pageId})`}>
-          <g className="la-book-plus__sign">
-            <path d="M12 7v6" />
-            <path d="M9 10h6" />
-          </g>
-          <path className="la-book-plus__fx-book-1" fill="currentColor" stroke="none" d="M6.2 17.8L9.3 17.8L9.3 9.1L6.2 9.1zM6.2 8.1L9.3 8.1L9.3 5.8L6.2 5.8z" />
-          <path className="la-book-plus__fx-book-2" fill="currentColor" stroke="none" d="M10.3 17.8L13.4 17.8L13.4 9.1L10.3 9.1zM10.3 8.1L13.4 8.1L13.4 5.8L10.3 5.8z" />
-          <path className="la-book-plus__fx-book-3" fill="currentColor" stroke="none" d="M16.54 17.77L19.55 17.02L17.59 9.16L14.58 9.91zM14.34 8.94L17.35 8.19L16.79 5.96L13.78 6.71z" />
+          <path className="la-book-plus__upright" d="M12 7v6" />
+          <path className="la-book-plus__across" d="M9 10h6" />
         </g>
         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
       </g>

@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CircleLetterRIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,47 +6,34 @@ export interface CircleLetterRIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Tapped: circle-letter-a's tap with the R: the letter is pushed in, and as it bottoms out the button
-// inverts, the R showing through in reverse, and the ink spreads to the rim; it holds, selected, then lets go: the
-// R turns back at once and the ink drains out into the rim.
+// Picked: ink closes in from the ring over the R, which is pressed in and turns white as the ink passes over it; the
+// R stands there on a solid button for a beat, and the button opens up again from the middle.
 const css = `
-.la-circle-letter-r .la-circle-letter-r__press { transform-box: fill-box; transform-origin: center; }
-.la-circle-letter-r .la-circle-letter-r__fx-flood, .la-circle-letter-r .la-circle-letter-r__flood, .la-circle-letter-r .la-circle-letter-r__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
-.la-circle-letter-r .la-circle-letter-r__fx-flood { opacity: 0; }
-.la-circle-letter-r:hover .la-circle-letter-r__press, .la-circle-letter-r.la-on .la-circle-letter-r__press { animation: la-circle-letter-r-press 1s both; }
-.la-circle-letter-r:hover .la-circle-letter-r__fx-flood, .la-circle-letter-r.la-on .la-circle-letter-r__fx-flood { animation: la-circle-letter-r-ink 1s both; }
-.la-circle-letter-r:hover .la-circle-letter-r__flood, .la-circle-letter-r.la-on .la-circle-letter-r__flood { animation: la-circle-letter-r-flood 1s both; }
+.la-circle-letter-r .la-circle-letter-r__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle-letter-r .la-circle-letter-r__fx-ink { opacity: 0; }
+.la-circle-letter-r .la-circle-letter-r__letter { transform-box: view-box; transform-origin: 12px 12px; }
 .la-circle-letter-r:hover .la-circle-letter-r__hole, .la-circle-letter-r.la-on .la-circle-letter-r__hole { animation: la-circle-letter-r-hole 1s both; }
-@keyframes la-circle-letter-r-press {
-  0% { transform: none; animation-timing-function: ease-in; }
-  10% { transform: translateY(.6px) scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32%, 100% { transform: none; }
-}
-@keyframes la-circle-letter-r-flood {
-  0%, 9.9% { transform: scale(0); animation-timing-function: linear; }
-  10% { transform: scale(.66); animation-timing-function: cubic-bezier(.1, .8, .25, 1); }
-  30%, 96% { transform: none; }
-  96.1%, 100% { transform: scale(0); }
+.la-circle-letter-r:hover .la-circle-letter-r__fx-ink, .la-circle-letter-r.la-on .la-circle-letter-r__fx-ink { animation: la-circle-letter-r-ink 1s both; }
+.la-circle-letter-r:hover .la-circle-letter-r__letter, .la-circle-letter-r.la-on .la-circle-letter-r__letter { animation: la-circle-letter-r-letter 1s both; }
+@keyframes la-circle-letter-r-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .65, .8); }
+  20%, 64% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
 @keyframes la-circle-letter-r-ink {
-  0%, 9.9% { transform: scale(0); opacity: 1; animation-timing-function: linear; }
-  10% { transform: scale(.66); opacity: 1; animation-timing-function: cubic-bezier(.1, .8, .25, 1); }
-  30%, 96% { transform: none; opacity: 1; }
-  96.1%, 100% { transform: scale(0); opacity: 0; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.2%, 100% { opacity: 0; }
 }
-@keyframes la-circle-letter-r-hole {
-  0%, 55% { transform: scale(0); animation-timing-function: linear; }
-  55.1% { transform: scale(.78); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
-  88%, 96% { transform: none; }
-  96.1%, 100% { transform: scale(0); }
+@keyframes la-circle-letter-r-letter {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20% { transform: scale(0.84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-letter-r .la-circle-letter-r__press, .la-circle-letter-r .la-circle-letter-r__fx-flood, .la-circle-letter-r .la-circle-letter-r__flood, .la-circle-letter-r .la-circle-letter-r__hole { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-letter-r .la-circle-letter-r__hole, .la-circle-letter-r .la-circle-letter-r__fx-ink, .la-circle-letter-r .la-circle-letter-r__letter { animation: none !important; } }
 `
 
 export function CircleLetterRIcon({ size = 24, animate, className, ...props }: CircleLetterRIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const inkId = `la-circle-letter-r-ink-${id}`
-  const letterId = `la-circle-letter-r-letter-${id}`
+  const id = `la-circle-letter-r-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -63,30 +50,32 @@ export function CircleLetterRIcon({ size = 24, animate, className, ...props }: C
     >
       <style>{css}</style>
       <defs>
-        {/* the ink: everywhere but the letter and the hole */}
-        <mask id={inkId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g className="la-circle-letter-r__press" stroke="black">
-            <path d="m11 12 4 4" />
-            <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <g className="la-circle-letter-r__letter">
+              <path d="m11 12 4 4" />
+              <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
+            </g>
           </g>
-          <circle className="la-circle-letter-r__hole" cx="12" cy="12" r="10.5" fill="black" stroke="none" />
+          <circle className="la-circle-letter-r__hole" cx="12" cy="12" r="9.7" fill="#000" stroke="none" />
         </mask>
-        {/* the letter: everywhere but the ink, unless the hole has opened there */}
-        <mask id={letterId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <circle className="la-circle-letter-r__flood" cx="12" cy="12" r="10.5" fill="black" stroke="none" />
-          <circle className="la-circle-letter-r__hole" cx="12" cy="12" r="10.5" fill="white" stroke="none" />
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-circle-letter-r__fx-ink" cx="12" cy="12" r="9.5" fill="#000" stroke="none" />
+          <circle className="la-circle-letter-r__hole" cx="12" cy="12" r="9.7" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <circle className="la-circle-letter-r__fx-flood" cx="12" cy="12" r="10.5" fill="currentColor" stroke="none" mask={`url(#${inkId})`} />
-      <g mask={`url(#${letterId})`}>
-        <g className="la-circle-letter-r__press">
+      <circle cx="12" cy="12" r="10" />
+      <g mask={`url(#${id}-bare)`}>
+        <g className="la-circle-letter-r__letter">
           <path d="m11 12 4 4" />
           <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
         </g>
       </g>
-      <circle cx="12" cy="12" r="10" />
+      <g mask={`url(#${id}-ink)`}>
+        <circle className="la-circle-letter-r__fx-ink" cx="12" cy="12" r="9.5" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

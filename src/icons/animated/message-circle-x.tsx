@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface MessageCircleXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,44 +6,41 @@ export interface MessageCircleXIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// The bubble is popped: the X winds up, stabs, and the bubble bursts like a balloon, flying off in all directions; the X is left
-// hanging there with nothing round it, then dives to where the tail was and a new bubble pops up with it.
+// Rejected: ink closes in from the outline until the message is one solid bubble, the X is struck across it in
+// white with two strokes, one after the other, and the bubble opens up again from the middle.
 const css = `
-.la-message-circle-x .la-message-circle-x__x, .la-message-circle-x .la-message-circle-x__ring { transform-box: view-box; transform-origin: 2.3px 21.7px; }
-.la-message-circle-x .la-message-circle-x__mark { transform-box: fill-box; transform-origin: center; }
-.la-message-circle-x .la-message-circle-x__fx-rays { opacity: 0; }
-.la-message-circle-x:hover .la-message-circle-x__x, .la-message-circle-x.la-on .la-message-circle-x__x { animation: la-message-circle-x-x 1.2s both; }
-.la-message-circle-x:hover .la-message-circle-x__ring, .la-message-circle-x.la-on .la-message-circle-x__ring { animation: la-message-circle-x-ring 1.2s both; }
-.la-message-circle-x:hover .la-message-circle-x__mark, .la-message-circle-x.la-on .la-message-circle-x__mark { animation: la-message-circle-x-mark 1.2s both; }
-.la-message-circle-x:hover .la-message-circle-x__fx-rays, .la-message-circle-x.la-on .la-message-circle-x__fx-rays { animation: la-message-circle-x-rays 1.2s both; }
-@keyframes la-message-circle-x-x {
-  0%, 53.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64.17% { transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82.5%, 100% { transform: none; }
+.la-message-circle-x .la-message-circle-x__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-message-circle-x .la-message-circle-x__fx-ink, .la-message-circle-x .la-message-circle-x__fx-cut-1, .la-message-circle-x .la-message-circle-x__fx-cut-2 { opacity: 0; }
+.la-message-circle-x:hover .la-message-circle-x__hole, .la-message-circle-x.la-on .la-message-circle-x__hole { animation: la-message-circle-x-hole 1.05s both; }
+.la-message-circle-x:hover .la-message-circle-x__fx-ink, .la-message-circle-x.la-on .la-message-circle-x__fx-ink { animation: la-message-circle-x-ink 1.05s both; }
+.la-message-circle-x:hover .la-message-circle-x__fx-cut-1, .la-message-circle-x.la-on .la-message-circle-x__fx-cut-1 { animation: la-message-circle-x-cut-1 1.05s both; }
+.la-message-circle-x:hover .la-message-circle-x__fx-cut-2, .la-message-circle-x.la-on .la-message-circle-x__fx-cut-2 { animation: la-message-circle-x-cut-2 1.05s both; }
+@keyframes la-message-circle-x-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
+  16.19% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.95%, 100% { transform: none; }
 }
-@keyframes la-message-circle-x-ring {
-  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  18.33% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  64.17% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  82.5%, 100% { opacity: 1; transform: none; }
+@keyframes la-message-circle-x-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.05%, 100% { opacity: 0; }
 }
-@keyframes la-message-circle-x-mark {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12.5% { transform: rotate(-40deg) scale(.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  18.33% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  40%, 100% { transform: none; }
+@keyframes la-message-circle-x-cut-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  12.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  24%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-message-circle-x-rays {
-  0% { opacity: 0; stroke-dasharray: 0.5 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  18.33% { opacity: 1; stroke-dasharray: 0.5 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33% { opacity: 1; stroke-dasharray: 0.5 3; stroke-dashoffset: -0.5; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: -.8; animation-timing-function: steps(1, end); }
-  45.08%, 100% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: -.8; }
+@keyframes la-message-circle-x-cut-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  26% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  37%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-message-circle-x .la-message-circle-x__x, .la-message-circle-x .la-message-circle-x__ring, .la-message-circle-x .la-message-circle-x__mark, .la-message-circle-x .la-message-circle-x__fx-rays { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-message-circle-x .la-message-circle-x__hole, .la-message-circle-x .la-message-circle-x__fx-ink, .la-message-circle-x .la-message-circle-x__fx-cut-1, .la-message-circle-x .la-message-circle-x__fx-cut-2 { animation: none !important; } }
 `
 
 export function MessageCircleXIcon({ size = 24, animate, className, ...props }: MessageCircleXIconProps) {
+  const id = `la-message-circle-x-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -59,22 +56,26 @@ export function MessageCircleXIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <path className="la-message-circle-x__ring" d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-      <g className="la-message-circle-x__x">
-        <g className="la-message-circle-x__mark">
-          <path d="m15 9-6 6" />
-          <path d="m9 9 6 6" />
-        </g>
+      <defs>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-message-circle-x__fx-cut-1" pathLength={1} d="m15 9-6 6" />
+            <path className="la-message-circle-x__fx-cut-2" pathLength={1} d="m9 9 6 6" />
+            <path className="la-message-circle-x__hole" fill="#000" d="M3.086 17.509a2 2 0 0 0-.094-1.167 10 10 0 1 1 4.777 4.719 2 2 0 0 0-1.099-.092l-3.413.998a1 1 0 0 1-1.236-1.168z" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <path className="la-message-circle-x__hole" fill="#fff" stroke="#fff" d="M3.086 17.509a2 2 0 0 0-.094-1.167 10 10 0 1 1 4.777 4.719 2 2 0 0 0-1.099-.092l-3.413.998a1 1 0 0 1-1.236-1.168z" />
+        </mask>
+      </defs>
+      <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+      <g mask={`url(#${id}-bare)`}>
+        <path d="m15 9-6 6" />
+        <path d="m9 9 6 6" />
       </g>
-      <g>
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M12 5.5 12 1" />
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M16.6 7.4 19.78 4.22" />
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M18.5 12 23 12" />
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M16.6 16.6 19.78 19.78" />
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M12 18.5 12 23" />
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M7.4 16.6 4.22 19.78" />
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M5.5 12 1 12" />
-        <path className="la-message-circle-x__fx-rays" pathLength={1} d="M7.4 7.4 4.22 4.22" />
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-message-circle-x__fx-ink" fill="currentColor" stroke="none" d="M3.086 17.509a2 2 0 0 0-.094-1.167 10 10 0 1 1 4.777 4.719 2 2 0 0 0-1.099-.092l-3.413.998a1 1 0 0 1-1.236-1.168z" />
       </g>
     </svg>
   )

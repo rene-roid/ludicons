@@ -30,7 +30,7 @@ const css = `
 .la-bug:hover .la-bug__ant-r, .la-bug.la-on .la-bug__ant-r { animation: la-bug-ant-r 1.04s both; }
 .la-bug:hover .la-bug__fx-coat, .la-bug.la-on .la-bug__fx-coat { animation: la-bug-coat 1.04s both; }
 .la-bug:hover .la-bug__shade, .la-bug.la-on .la-bug__shade { animation: la-bug-shade 1.04s both; }
-.la-bug:hover .la-bug__line, .la-bug.la-on .la-bug__line { animation: la-bug-line 1.04s both; }
+.la-bug:hover .la-bug__clear, .la-bug.la-on .la-bug__clear { animation: la-bug-clear 1.04s both; }
 @keyframes la-bug-body {
   0%, 13.46% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   23.08% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
@@ -93,17 +93,18 @@ const css = `
   92.31% { transform: translateY(-16px); animation-timing-function: steps(1, end); }
   92.6%, 100% { transform: none; }
 }
-@keyframes la-bug-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  15.38% { opacity: 0; animation-timing-function: steps(1, end); }
-  84.62%, 100% { opacity: 1; }
+@keyframes la-bug-clear {
+  0%, 5.77% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  23.08%, 76.92% { transform: translateY(16px); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  92.31%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bug .la-bug__body, .la-bug .la-bug__l1, .la-bug .la-bug__r1, .la-bug .la-bug__l2, .la-bug .la-bug__r2, .la-bug .la-bug__l3, .la-bug .la-bug__r3, .la-bug .la-bug__ant-l, .la-bug .la-bug__ant-r, .la-bug .la-bug__fx-coat, .la-bug .la-bug__shade, .la-bug .la-bug__line { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bug .la-bug__body, .la-bug .la-bug__l1, .la-bug .la-bug__r1, .la-bug .la-bug__l2, .la-bug .la-bug__r2, .la-bug .la-bug__l3, .la-bug .la-bug__r3, .la-bug .la-bug__ant-l, .la-bug .la-bug__ant-r, .la-bug .la-bug__fx-coat, .la-bug .la-bug__shade, .la-bug .la-bug__clear { animation: none !important; } }
 `
 
 export function BugIcon({ size = 24, animate, className, ...props }: BugIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const downId = `la-bug-down-${uid}`
+  const clearId = `la-bug-clear-${uid}`
   const spotsId = `la-bug-spots-${uid}`
 
   return (
@@ -125,6 +126,9 @@ export function BugIcon({ size = 24, animate, className, ...props }: BugIconProp
         <clipPath id={downId}>
           <path className="la-bug__shade" d="M2 5h20v16.5H2z" />
         </clipPath>
+        <clipPath id={clearId}>
+          <path className="la-bug__clear" d="M2 5.5h20V40H2z" />
+        </clipPath>
         <mask id={spotsId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
           <path stroke="#000" strokeWidth="1.2" d="M12 9.5V22" />
@@ -132,7 +136,9 @@ export function BugIcon({ size = 24, animate, className, ...props }: BugIconProp
         </mask>
       </defs>
       <g className="la-bug__body">
-        <path className="la-bug__line" d="M12 20v-9" />
+        <g clipPath={`url(#${clearId})`}>
+          <path d="M12 20v-9" />
+        </g>
         <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" />
         <g clipPath={`url(#${downId})`}>
           <path className="la-bug__fx-coat" mask={`url(#${spotsId})`} fill="currentColor" stroke="none" d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" />

@@ -21,10 +21,11 @@ const css = `
 .la-file-music:hover .la-file-music__fx-second, .la-file-music.la-on .la-file-music__fx-second { animation: la-file-music-second 1.2s both; }
 .la-file-music:hover .la-file-music__fx-second-drop, .la-file-music.la-on .la-file-music__fx-second-drop { animation: la-file-music-drop 1.2s both; }
 @keyframes la-file-music-fold {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  15% { opacity: 0; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+  0%, 2% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  14% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  14.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  78% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.98; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-file-music-gone {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -93,7 +94,7 @@ export function FileMusicIcon({ size = 24, animate, className, ...props }: FileM
         <clipPath id={`la-file-music-under-${id}`}><path d="M0 11.4h24V24H0z" /></clipPath>
       </defs>
       <path d="M11.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v10.35" />
-      <path className="la-file-music__fold" d="M14 2v5a1 1 0 0 0 1 1h5" />
+      <path className="la-file-music__fold" pathLength={1} d="M14 2v5a1 1 0 0 0 1 1h5" />
       <g className="la-file-music__notes">
         <path className="la-file-music__quaver" d="M8 20v-7l3 1.474" />
         <path className="la-file-music__fx-stem" d="M8 20v-7" />

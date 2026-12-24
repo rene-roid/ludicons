@@ -6,40 +6,32 @@ export interface ArrowsToAxisHorizontalIconProps extends Omit<SVGProps<SVGSVGEle
   animate?: boolean
 }
 
-// Clap: the arrows wind back and slam into the axis from both sides, flattening it as impact lines burst out, then ease back apart.
+// Pressed flat: the arrows draw back as the axis draws in, then both press onto it at once and squeeze it out to its full
+// length, hold it there, and ease back apart.
 const css = `
-.la-arrows-to-axis-horizontal__arrow-a { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-arrows-to-axis-horizontal__arrow-b { transform-box: fill-box; transform-origin: 50% 0%; }
-.la-arrows-to-axis-horizontal__axis { transform-box: fill-box; transform-origin: center; }
-.la-arrows-to-axis-horizontal__fx-pow { opacity: 0; }
-.la-arrows-to-axis-horizontal:hover .la-arrows-to-axis-horizontal__arrow-a, .la-arrows-to-axis-horizontal.la-on .la-arrows-to-axis-horizontal__arrow-a { animation: la-arrows-to-axis-horizontal-clap-a 1.1s both; }
-.la-arrows-to-axis-horizontal:hover .la-arrows-to-axis-horizontal__arrow-b, .la-arrows-to-axis-horizontal.la-on .la-arrows-to-axis-horizontal__arrow-b { animation: la-arrows-to-axis-horizontal-clap-b 1.1s both; }
-.la-arrows-to-axis-horizontal:hover .la-arrows-to-axis-horizontal__axis, .la-arrows-to-axis-horizontal.la-on .la-arrows-to-axis-horizontal__axis { animation: la-arrows-to-axis-horizontal-flatten 1.1s both; }
-.la-arrows-to-axis-horizontal:hover .la-arrows-to-axis-horizontal__fx-pow, .la-arrows-to-axis-horizontal.la-on .la-arrows-to-axis-horizontal__fx-pow { animation: la-arrows-to-axis-horizontal-pow .42s .3s ease-out both; }
-@keyframes la-arrows-to-axis-horizontal-clap-a {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: translateY(-0.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28% { transform: translateY(2px) scale(1.1, 0.85); animation-timing-function: ease-out; }
+.la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__axis { transform-box: view-box; transform-origin: 12px 12px;; }
+.la-arrows-to-axis-horizontal:hover .la-arrows-to-axis-horizontal__axis, .la-arrows-to-axis-horizontal.la-on .la-arrows-to-axis-horizontal__axis { animation: la-arrows-to-axis-horizontal-axis 0.95s both; }
+.la-arrows-to-axis-horizontal:hover .la-arrows-to-axis-horizontal__arrow-a, .la-arrows-to-axis-horizontal.la-on .la-arrows-to-axis-horizontal__arrow-a { animation: la-arrows-to-axis-horizontal-arrow-a 0.95s both; }
+.la-arrows-to-axis-horizontal:hover .la-arrows-to-axis-horizontal__arrow-b, .la-arrows-to-axis-horizontal.la-on .la-arrows-to-axis-horizontal__arrow-b { animation: la-arrows-to-axis-horizontal-arrow-b 0.95s both; }
+@keyframes la-arrows-to-axis-horizontal-axis {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24% { transform: scaleX(.5); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  33% { transform: scaleX(.56); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   56%, 100% { transform: none; }
 }
-@keyframes la-arrows-to-axis-horizontal-clap-b {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: translateY(0.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28% { transform: translateY(-2px) scale(1.1, 0.85); animation-timing-function: ease-out; }
-  56%, 100% { transform: none; }
+@keyframes la-arrows-to-axis-horizontal-arrow-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22% { transform: translateY(-0.8px); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  36%, 54% { transform: translateY(2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
-@keyframes la-arrows-to-axis-horizontal-flatten {
-  0%, 27% { transform: none; animation-timing-function: ease-out; }
-  29% { transform: scale(1.03, 0.4); animation-timing-function: ease-out; }
-  50%, 100% { transform: none; }
+@keyframes la-arrows-to-axis-horizontal-arrow-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22% { transform: translateY(0.8px); animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
+  36%, 54% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
-@keyframes la-arrows-to-axis-horizontal-pow {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  10% { opacity: 1; }
-  45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
-}
-@media (prefers-reduced-motion: reduce) { .la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__arrow-a, .la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__arrow-b, .la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__axis, .la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__fx-pow { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__axis, .la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__arrow-a, .la-arrows-to-axis-horizontal .la-arrows-to-axis-horizontal__arrow-b { animation: none !important; } }
 `
 
 export function ArrowsToAxisHorizontalIcon({ size = 24, animate, className, ...props }: ArrowsToAxisHorizontalIconProps) {
@@ -58,16 +50,12 @@ export function ArrowsToAxisHorizontalIcon({ size = 24, animate, className, ...p
       {...props}
     >
       <style>{css}</style>
-      <path className="la-arrows-to-axis-horizontal__fx-pow" pathLength={1} strokeWidth={1.5} d="M9.3 10.3L5.5 9.2" />
-      <path className="la-arrows-to-axis-horizontal__fx-pow" pathLength={1} strokeWidth={1.5} d="M14.7 10.3L18.5 9.2" />
-      <path className="la-arrows-to-axis-horizontal__fx-pow" pathLength={1} strokeWidth={1.5} d="M9.3 13.7L5.5 14.8" />
-      <path className="la-arrows-to-axis-horizontal__fx-pow" pathLength={1} strokeWidth={1.5} d="M14.7 13.7L18.5 14.8" />
       <path className="la-arrows-to-axis-horizontal__axis" d="M22 12H2" />
-      <g className="la-arrows-to-axis-horizontal__arrow la-arrows-to-axis-horizontal__arrow-a">
+      <g className="la-arrows-to-axis-horizontal__arrow-a">
         <path d="M12 8V2" />
         <path d="m15 5-3 3-3-3" />
       </g>
-      <g className="la-arrows-to-axis-horizontal__arrow la-arrows-to-axis-horizontal__arrow-b">
+      <g className="la-arrows-to-axis-horizontal__arrow-b">
         <path d="M12 22v-6" />
         <path d="m15 19-3-3-3 3" />
       </g>

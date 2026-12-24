@@ -6,51 +6,65 @@ export interface MessageSquareIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Says hi: the message comes in and spells it out, a big H, an i, and an exclamation mark that lands so hard the bubble drops
-// with it; then the word pops away and the bubble is blank again.
-// The bubble pops up out of the tip of its tail, as if it had just come in (shared by message-*).
+// Talking: the bubble pops up out of the tip of its tail, a voice runs through it as four bars rising and falling
+// like speech, and dies away. The pop is shared by message-*.
 const css = `
-.la-message-square .la-message-square__bubble { transform-box: view-box; transform-origin: 2.4px 21.6px; }
-.la-message-square .la-message-square__fx-h { opacity: 0; transform-box: view-box; transform-origin: 8.5px 15px; }
-.la-message-square .la-message-square__fx-i { opacity: 0; transform-box: view-box; transform-origin: 14.2px 15px; }
-.la-message-square .la-message-square__fx-bang { opacity: 0; transform-box: view-box; transform-origin: 17.8px 15px; }
-.la-message-square:hover .la-message-square__bubble, .la-message-square.la-on .la-message-square__bubble { animation: la-message-square-bubble 1.2s both; }
-.la-message-square:hover .la-message-square__jolt, .la-message-square.la-on .la-message-square__jolt { animation: la-message-square-jolt 1.2s both; }
-.la-message-square:hover .la-message-square__fx-h, .la-message-square.la-on .la-message-square__fx-h { animation: la-message-square-h 1.2s both; }
-.la-message-square:hover .la-message-square__fx-i, .la-message-square.la-on .la-message-square__fx-i { animation: la-message-square-i 1.2s both; }
-.la-message-square:hover .la-message-square__fx-bang, .la-message-square.la-on .la-message-square__fx-bang { animation: la-message-square-bang 1.2s both; }
+.la-message-square .la-message-square__bubble { transform-box: view-box; transform-origin: 2.3px 21.7px; }
+.la-message-square .la-message-square__fx-bar-1 { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-message-square .la-message-square__fx-bar-2 { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-message-square .la-message-square__fx-bar-3 { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-message-square .la-message-square__fx-bar-4 { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-message-square:hover .la-message-square__bubble, .la-message-square.la-on .la-message-square__bubble { animation: la-message-square-bubble 1.05s both; }
+.la-message-square:hover .la-message-square__fx-bar-1, .la-message-square.la-on .la-message-square__fx-bar-1 { animation: la-message-square-fx-bar-1 1.05s both; }
+.la-message-square:hover .la-message-square__fx-bar-2, .la-message-square.la-on .la-message-square__fx-bar-2 { animation: la-message-square-fx-bar-2 1.05s both; }
+.la-message-square:hover .la-message-square__fx-bar-3, .la-message-square.la-on .la-message-square__fx-bar-3 { animation: la-message-square-fx-bar-3 1.05s both; }
+.la-message-square:hover .la-message-square__fx-bar-4, .la-message-square.la-on .la-message-square__fx-bar-4 { animation: la-message-square-fx-bar-4 1.05s both; }
 @keyframes la-message-square-bubble {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 100% { transform: none; }
+  7.62% { transform: scale(0.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20.95%, 100% { transform: none; }
 }
-@keyframes la-message-square-jolt {
-  0%, 39.92% { transform: none; animation-timing-function: steps(1, end); }
-  40% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.5%, 100% { transform: none; }
+@keyframes la-message-square-fx-bar-1 {
+  0%, 12.38% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.1% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.67% { transform: none; stroke-dasharray: 0.364 3; stroke-dashoffset: -0.318; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  39.05% { transform: none; stroke-dasharray: 0.682 3; stroke-dashoffset: -0.159; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  51.43% { transform: none; stroke-dasharray: 0.273 3; stroke-dashoffset: -0.364; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.81% { transform: none; stroke-dasharray: 0.545 3; stroke-dashoffset: -0.227; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74.29% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80.95%, 100% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; }
 }
-@keyframes la-message-square-h {
-  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  10.83% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20.83%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.17% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
-  84.25%, 100% { opacity: 0; transform: scale(.4); }
+@keyframes la-message-square-fx-bar-2 {
+  0%, 17.62% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.33% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.9% { transform: none; stroke-dasharray: 0.773 3; stroke-dashoffset: -0.114; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.29% { transform: none; stroke-dasharray: 0.364 3; stroke-dashoffset: -0.318; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.67% { transform: none; stroke-dasharray: 0.955 3; stroke-dashoffset: -0.023; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  69.05% { transform: none; stroke-dasharray: 0.364 3; stroke-dashoffset: -0.318; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  79.52% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86.19%, 100% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; }
 }
-@keyframes la-message-square-i {
-  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  24.17% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.17%, 78.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.5% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
-  87.58%, 100% { opacity: 0; transform: scale(.4); }
+@keyframes la-message-square-fx-bar-3 {
+  0%, 22.86% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  28.57% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.14% { transform: none; stroke-dasharray: 0.455 3; stroke-dashoffset: -0.273; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  49.52% { transform: none; stroke-dasharray: 0.955 3; stroke-dashoffset: -0.023; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  61.9% { transform: none; stroke-dasharray: 0.364 3; stroke-dashoffset: -0.318; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74.29% { transform: none; stroke-dasharray: 0.773 3; stroke-dashoffset: -0.114; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.76% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.43%, 100% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; }
 }
-@keyframes la-message-square-bang {
-  0% { opacity: 0; transform: translateY(-3px) scale(1.25); animation-timing-function: steps(1, end); }
-  35% { opacity: 1; transform: translateY(-3px) scale(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40%, 81.67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.83% { opacity: 1; transform: scale(.4); animation-timing-function: steps(1, end); }
-  90.92%, 100% { opacity: 0; transform: scale(.4); }
+@keyframes la-message-square-fx-bar-4 {
+  0%, 28.1% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33.81% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42.38% { transform: none; stroke-dasharray: 0.273 3; stroke-dashoffset: -0.364; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54.76% { transform: none; stroke-dasharray: 0.545 3; stroke-dashoffset: -0.227; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.14% { transform: none; stroke-dasharray: 0.682 3; stroke-dashoffset: -0.159; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  79.52% { transform: none; stroke-dasharray: 0.273 3; stroke-dashoffset: -0.364; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { transform: none; stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.67%, 100% { transform: scale(0); stroke-dasharray: 0.002 3; stroke-dashoffset: -0.499; }
 }
-@media (prefers-reduced-motion: reduce) { .la-message-square .la-message-square__bubble, .la-message-square .la-message-square__jolt, .la-message-square .la-message-square__fx-h, .la-message-square .la-message-square__fx-i, .la-message-square .la-message-square__fx-bang { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-message-square .la-message-square__bubble, .la-message-square .la-message-square__fx-bar-1, .la-message-square .la-message-square__fx-bar-2, .la-message-square .la-message-square__fx-bar-3, .la-message-square .la-message-square__fx-bar-4 { animation: none !important; } }
 `
 
 export function MessageSquareIcon({ size = 24, animate, className, ...props }: MessageSquareIconProps) {
@@ -69,14 +83,11 @@ export function MessageSquareIcon({ size = 24, animate, className, ...props }: M
       {...props}
     >
       <style>{css}</style>
-      <g className="la-message-square__jolt">
-        <g className="la-message-square__bubble">
-          <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
-          <path className="la-message-square__fx-h" d="M6.4 7v8M6.4 11h4.2M10.6 7v8" />
-          <path className="la-message-square__fx-i" d="M14.2 10.8V15M14.2 7h.01" />
-          <path className="la-message-square__fx-bang" d="M17.8 7v4M17.8 15h.01" />
-        </g>
-      </g>
+      <path className="la-message-square__bubble" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+      <path className="la-message-square__fx-bar-1" pathLength={1} d="M7.5 6.6v8.8" />
+      <path className="la-message-square__fx-bar-2" pathLength={1} d="M10.5 6.6v8.8" />
+      <path className="la-message-square__fx-bar-3" pathLength={1} d="M13.5 6.6v8.8" />
+      <path className="la-message-square__fx-bar-4" pathLength={1} d="M16.5 6.6v8.8" />
     </svg>
   )
 }

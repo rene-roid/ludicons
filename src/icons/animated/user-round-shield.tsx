@@ -12,6 +12,7 @@ export interface UserRoundShieldIconProps extends Omit<SVGProps<SVGSVGElement>, 
 // shield is lowered and they are still there, unharmed.
 const css = `
 .la-user-round-shield { overflow: visible; }
+.la-user-round-shield .la-user-round-shield__fx-clear { transform-box: view-box; transform-origin: 18px 17px; transform: scale(0); }
 .la-user-round-shield .la-user-round-shield__shield { transform-box: view-box; transform-origin: 18px 17px; }
 .la-user-round-shield .la-user-round-shield__fx-cover, .la-user-round-shield .la-user-round-shield__fx-solid, .la-user-round-shield .la-user-round-shield__fx-ball, .la-user-round-shield .la-user-round-shield__fx-rest, .la-user-round-shield .la-user-round-shield__fx-spark { opacity: 0; }
 .la-user-round-shield:hover .la-user-round-shield__shield, .la-user-round-shield.la-on .la-user-round-shield__shield { animation: la-user-round-shield-guard 1.15s both; }
@@ -21,6 +22,11 @@ const css = `
 .la-user-round-shield:hover .la-user-round-shield__fx-ball, .la-user-round-shield.la-on .la-user-round-shield__fx-ball { animation: la-user-round-shield-ball 1.15s both; }
 .la-user-round-shield:hover .la-user-round-shield__fx-spark, .la-user-round-shield.la-on .la-user-round-shield__fx-spark { animation: la-user-round-shield-spark 1.15s both; }
 .la-user-round-shield:hover .la-user-round-shield__fx-rest, .la-user-round-shield.la-on .la-user-round-shield__fx-rest { animation: la-user-round-shield-whole 1.15s both; }
+.la-user-round-shield:hover .la-user-round-shield__fx-clear, .la-user-round-shield.la-on .la-user-round-shield__fx-clear { animation: la-user-round-shield-clear 1.15s both; }
+@keyframes la-user-round-shield-clear {
+  0%, 60% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  78%, 100% { transform: none; }
+}
 @keyframes la-user-round-shield-guard {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
   24%, 37% { transform: translate(-8px, -4.8px) scale(2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -40,8 +46,8 @@ const css = `
 }
 @keyframes la-user-round-shield-flash {
   0%, 37% { opacity: 0; animation-timing-function: steps(1, end); }
-  37.1%, 66% { opacity: 1; animation-timing-function: steps(1, end); }
-  66.1%, 100% { opacity: 0; }
+  37.1%, 80% { opacity: 1; animation-timing-function: steps(1, end); }
+  80.1%, 100% { opacity: 0; }
 }
 @keyframes la-user-round-shield-ball {
   0%, 21% { opacity: 0; transform: translate(9px, -9px); animation-timing-function: steps(1, end); }
@@ -61,7 +67,7 @@ const css = `
   18%, 78% { opacity: 1; animation-timing-function: steps(1, end); }
   84%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-shield .la-user-round-shield__shield, .la-user-round-shield .la-user-round-shield__plate, .la-user-round-shield .la-user-round-shield__fx-cover, .la-user-round-shield .la-user-round-shield__fx-solid, .la-user-round-shield .la-user-round-shield__fx-ball, .la-user-round-shield .la-user-round-shield__fx-spark, .la-user-round-shield .la-user-round-shield__fx-rest { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-round-shield .la-user-round-shield__shield, .la-user-round-shield .la-user-round-shield__plate, .la-user-round-shield .la-user-round-shield__fx-cover, .la-user-round-shield .la-user-round-shield__fx-solid, .la-user-round-shield .la-user-round-shield__fx-ball, .la-user-round-shield .la-user-round-shield__fx-spark, .la-user-round-shield .la-user-round-shield__fx-rest, .la-user-round-shield .la-user-round-shield__fx-clear { animation: none !important; } }
 `
 
 export function UserRoundShieldIcon({ size = 24, animate, className, ...props }: UserRoundShieldIconProps) {
@@ -91,6 +97,7 @@ export function UserRoundShieldIcon({ size = 24, animate, className, ...props }:
           <rect x="12" y="10" width="12" height="14" fill="#fff" stroke="none" />
           <circle cx="18" cy="15.4" r="1.35" fill="#000" stroke="none" />
           <path d="M15.7 19.4a2.3 2.1 0 0 1 4.6 0z" fill="#000" stroke="#000" strokeWidth={.4} />
+          <path className="la-user-round-shield__fx-clear" d="M22 17.5c0 2.5-1.75 3.75-3.83 4.474a.5.5 0 0 1-.335-.005C15.75 21.25 14 20 14 17.5V14a.5.5 0 0 1 .5-.499c1 0 2.25-.6 3.12-1.36a.6.6 0 0 1 .76-.001c.875.765 2.12 1.36 3.12 1.36a.5.5 0 0 1 .5.5z" fill="#000" stroke="none" />
         </mask>
       </defs>
       <g mask={`url(#${id}-behind)`}>

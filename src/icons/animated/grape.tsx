@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface GrapeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,146 +6,35 @@ export interface GrapeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Ripening on the vine: starting at the stem the grapes turn dark and plump one after another down to the tip, then they are
-// plucked off from the tip back up, and a fresh one is left in each place.
+// Ripening: colour runs down the bunch from the stem, each row of grapes filling up dark from the inside and clearing
+// again as the next one takes over, down to the last grape at the tip.
 const css = `
-.la-grape .la-grape__fx-ripe-1 { opacity: 0; transform-box: view-box; transform-origin: 18.15px 10.09px; }
-.la-grape .la-grape__fx-ripe-2 { opacity: 0; transform-box: view-box; transform-origin: 13.91px 5.85px; }
-.la-grape .la-grape__fx-ripe-3 { opacity: 0; transform-box: view-box; transform-origin: 16.6px 15.89px; }
-.la-grape .la-grape__fx-ripe-4 { opacity: 0; transform-box: view-box; transform-origin: 12.35px 11.65px; }
-.la-grape .la-grape__fx-ripe-5 { opacity: 0; transform-box: view-box; transform-origin: 8.11px 7.4px; }
-.la-grape .la-grape__fx-ripe-6 { opacity: 0; transform-box: view-box; transform-origin: 10.8px 17.44px; }
-.la-grape .la-grape__fx-ripe-7 { opacity: 0; transform-box: view-box; transform-origin: 6.56px 13.2px; }
-.la-grape .la-grape__fx-ripe-8 { opacity: 0; transform-box: view-box; transform-origin: 5px 19px; }
-.la-grape:hover .la-grape__grape-1, .la-grape.la-on .la-grape__grape-1 { animation: la-grape-grape-1 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-1, .la-grape.la-on .la-grape__fx-ripe-1 { animation: la-grape-fx-ripe-1 1.15s both; }
-.la-grape:hover .la-grape__grape-2, .la-grape.la-on .la-grape__grape-2 { animation: la-grape-grape-2 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-2, .la-grape.la-on .la-grape__fx-ripe-2 { animation: la-grape-fx-ripe-2 1.15s both; }
-.la-grape:hover .la-grape__grape-3, .la-grape.la-on .la-grape__grape-3 { animation: la-grape-grape-3 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-3, .la-grape.la-on .la-grape__fx-ripe-3 { animation: la-grape-fx-ripe-3 1.15s both; }
-.la-grape:hover .la-grape__grape-4, .la-grape.la-on .la-grape__grape-4 { animation: la-grape-grape-4 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-4, .la-grape.la-on .la-grape__fx-ripe-4 { animation: la-grape-fx-ripe-4 1.15s both; }
-.la-grape:hover .la-grape__grape-5, .la-grape.la-on .la-grape__grape-5 { animation: la-grape-grape-5 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-5, .la-grape.la-on .la-grape__fx-ripe-5 { animation: la-grape-fx-ripe-5 1.15s both; }
-.la-grape:hover .la-grape__grape-6, .la-grape.la-on .la-grape__grape-6 { animation: la-grape-grape-6 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-6, .la-grape.la-on .la-grape__fx-ripe-6 { animation: la-grape-fx-ripe-6 1.15s both; }
-.la-grape:hover .la-grape__grape-7, .la-grape.la-on .la-grape__grape-7 { animation: la-grape-grape-7 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-7, .la-grape.la-on .la-grape__fx-ripe-7 { animation: la-grape-fx-ripe-7 1.15s both; }
-.la-grape:hover .la-grape__grape-8, .la-grape.la-on .la-grape__grape-8 { animation: la-grape-grape-8 1.15s both; }
-.la-grape:hover .la-grape__fx-ripe-8, .la-grape.la-on .la-grape__fx-ripe-8 { animation: la-grape-fx-ripe-8 1.15s both; }
-@keyframes la-grape-grape-1 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.74% { opacity: 0; animation-timing-function: steps(1, end); }
-  86.52% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+.la-grape .la-grape__fx-row-1, .la-grape .la-grape__fx-row-2, .la-grape .la-grape__fx-row-3, .la-grape .la-grape__fx-row-4 { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-grape:hover .la-grape__fx-row-1, .la-grape.la-on .la-grape__fx-row-1 { animation: la-grape-row-1 1.04s both; }
+.la-grape:hover .la-grape__fx-row-2, .la-grape.la-on .la-grape__fx-row-2 { animation: la-grape-row-2 1.04s both; }
+.la-grape:hover .la-grape__fx-row-3, .la-grape.la-on .la-grape__fx-row-3 { animation: la-grape-row-3 1.04s both; }
+.la-grape:hover .la-grape__fx-row-4, .la-grape.la-on .la-grape__fx-row-4 { animation: la-grape-row-4 1.04s both; }
+@keyframes la-grape-row-1 {
+  0%, 5.77% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.12%, 29.81% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50.96%, 100% { transform: scale(0); }
 }
-@keyframes la-grape-fx-ripe-1 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  1.74% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.3% { opacity: 1; transform: none; animation-timing-function: linear; }
-  86.52% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  86.61% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+@keyframes la-grape-row-2 {
+  0%, 20.19% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36.54%, 44.23% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  65.38%, 100% { transform: scale(0); }
 }
-@keyframes la-grape-grape-2 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  6.35% { opacity: 0; animation-timing-function: steps(1, end); }
-  83.3% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+@keyframes la-grape-row-3 {
+  0%, 34.62% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50.96%, 58.65% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  79.81%, 100% { transform: scale(0); }
 }
-@keyframes la-grape-fx-ripe-2 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  6.35% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.91% { opacity: 1; transform: none; animation-timing-function: linear; }
-  83.3% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  83.39% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+@keyframes la-grape-row-4 {
+  0%, 49.04% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  65.38%, 73.08% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.23%, 100% { transform: scale(0); }
 }
-@keyframes la-grape-grape-3 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  12.7% { opacity: 0; animation-timing-function: steps(1, end); }
-  78.7% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-grape-fx-ripe-3 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  12.7% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.26% { opacity: 1; transform: none; animation-timing-function: linear; }
-  78.7% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  78.78% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-grape-grape-4 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  16.35% { opacity: 0; animation-timing-function: steps(1, end); }
-  76.09% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-grape-fx-ripe-4 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  16.35% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.91% { opacity: 1; transform: none; animation-timing-function: linear; }
-  76.09% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.17% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-grape-grape-5 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  20% { opacity: 0; animation-timing-function: steps(1, end); }
-  73.48% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-grape-fx-ripe-5 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  20% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.57% { opacity: 1; transform: none; animation-timing-function: linear; }
-  73.48% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  73.57% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-grape-grape-6 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  27.3% { opacity: 0; animation-timing-function: steps(1, end); }
-  68.26% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-grape-fx-ripe-6 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  27.3% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.87% { opacity: 1; transform: none; animation-timing-function: linear; }
-  68.26% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  68.35% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-grape-grape-7 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  30.96% { opacity: 0; animation-timing-function: steps(1, end); }
-  65.65% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-grape-fx-ripe-7 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  30.96% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.52% { opacity: 1; transform: none; animation-timing-function: linear; }
-  65.65% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  65.74% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-grape-grape-8 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  40.09% { opacity: 0; animation-timing-function: steps(1, end); }
-  59.13% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-grape-fx-ripe-8 {
-  0% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  40.09% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.65% { opacity: 1; transform: none; animation-timing-function: linear; }
-  59.13% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  59.22% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-grape .la-grape__grape-1, .la-grape .la-grape__fx-ripe-1, .la-grape .la-grape__grape-2, .la-grape .la-grape__fx-ripe-2, .la-grape .la-grape__grape-3, .la-grape .la-grape__fx-ripe-3, .la-grape .la-grape__grape-4, .la-grape .la-grape__fx-ripe-4, .la-grape .la-grape__grape-5, .la-grape .la-grape__fx-ripe-5, .la-grape .la-grape__grape-6, .la-grape .la-grape__fx-ripe-6, .la-grape .la-grape__grape-7, .la-grape .la-grape__fx-ripe-7, .la-grape .la-grape__grape-8, .la-grape .la-grape__fx-ripe-8 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-grape .la-grape__fx-row-1, .la-grape .la-grape__fx-row-2, .la-grape .la-grape__fx-row-3, .la-grape .la-grape__fx-row-4 { animation: none !important; } }
 `
 
 export function GrapeIcon({ size = 24, animate, className, ...props }: GrapeIconProps) {
@@ -165,22 +54,22 @@ export function GrapeIcon({ size = 24, animate, className, ...props }: GrapeIcon
     >
       <style>{css}</style>
       <path d="M22 5V2l-5.89 5.89" />
-      <circle className="la-grape__grape-1" cx="18.15" cy="10.09" r="3" />
-      <circle className="la-grape__grape-2" cx="13.91" cy="5.85" r="3" />
-      <circle className="la-grape__grape-3" cx="16.6" cy="15.89" r="3" />
-      <circle className="la-grape__grape-4" cx="12.35" cy="11.65" r="3" />
-      <circle className="la-grape__grape-5" cx="8.11" cy="7.4" r="3" />
-      <circle className="la-grape__grape-6" cx="10.8" cy="17.44" r="3" />
-      <circle className="la-grape__grape-7" cx="6.56" cy="13.2" r="3" />
-      <circle className="la-grape__grape-8" cx="5" cy="19" r="3" />
-      <circle className="la-grape__fx-ripe-1" cx="18.15" cy="10.09" r="2.6" fill="currentColor" stroke="none" />
-      <circle className="la-grape__fx-ripe-2" cx="13.91" cy="5.85" r="2.6" fill="currentColor" stroke="none" />
-      <circle className="la-grape__fx-ripe-3" cx="16.6" cy="15.89" r="2.6" fill="currentColor" stroke="none" />
-      <circle className="la-grape__fx-ripe-4" cx="12.35" cy="11.65" r="2.6" fill="currentColor" stroke="none" />
-      <circle className="la-grape__fx-ripe-5" cx="8.11" cy="7.4" r="2.6" fill="currentColor" stroke="none" />
-      <circle className="la-grape__fx-ripe-6" cx="10.8" cy="17.44" r="2.6" fill="currentColor" stroke="none" />
-      <circle className="la-grape__fx-ripe-7" cx="6.56" cy="13.2" r="2.6" fill="currentColor" stroke="none" />
-      <circle className="la-grape__fx-ripe-8" cx="5" cy="19" r="2.6" fill="currentColor" stroke="none" />
+      <circle cx="16.6" cy="15.89" r="3" />
+      <circle cx="8.11" cy="7.4" r="3" />
+      <circle cx="12.35" cy="11.65" r="3" />
+      <circle cx="13.91" cy="5.85" r="3" />
+      <circle cx="18.15" cy="10.09" r="3" />
+      <circle cx="6.56" cy="13.2" r="3" />
+      <circle cx="10.8" cy="17.44" r="3" />
+      <circle cx="5" cy="19" r="3" />
+      <circle className="la-grape__fx-row-1" cx="18.15" cy="10.09" r="2.4" fill="currentColor" stroke="none" />
+      <circle className="la-grape__fx-row-1" cx="13.91" cy="5.85" r="2.4" fill="currentColor" stroke="none" />
+      <circle className="la-grape__fx-row-2" cx="16.6" cy="15.89" r="2.4" fill="currentColor" stroke="none" />
+      <circle className="la-grape__fx-row-2" cx="12.35" cy="11.65" r="2.4" fill="currentColor" stroke="none" />
+      <circle className="la-grape__fx-row-2" cx="8.11" cy="7.4" r="2.4" fill="currentColor" stroke="none" />
+      <circle className="la-grape__fx-row-3" cx="10.8" cy="17.44" r="2.4" fill="currentColor" stroke="none" />
+      <circle className="la-grape__fx-row-3" cx="6.56" cy="13.2" r="2.4" fill="currentColor" stroke="none" />
+      <circle className="la-grape__fx-row-4" cx="5" cy="19" r="2.4" fill="currentColor" stroke="none" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface BinaryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,94 +6,49 @@ export interface BinaryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Decoded: the bits flip between 0 and 1 one after another, and all at once they make sense: Hi. Then they scatter
-// back into zeros and ones.
+// Counting: one after another the four bits roll over to their other value, 0 to 1 and 1 to 0, and roll on again to the
+// one they had.
 const css = `
-.la-binary .la-binary__fx-a, .la-binary .la-binary__fx-b, .la-binary .la-binary__fx-c, .la-binary .la-binary__fx-d, .la-binary .la-binary__fx-hi { opacity: 0; }
-.la-binary .la-binary__fx-hi { transform-box: view-box; transform-origin: 12px 12px; }
-.la-binary:hover .la-binary__a, .la-binary.la-on .la-binary__a { animation: la-binary-a 1.2s both; }
-.la-binary:hover .la-binary__fx-a, .la-binary.la-on .la-binary__fx-a { animation: la-binary-fx-a 1.2s both; }
-.la-binary:hover .la-binary__b, .la-binary.la-on .la-binary__b { animation: la-binary-b 1.2s both; }
-.la-binary:hover .la-binary__fx-b, .la-binary.la-on .la-binary__fx-b { animation: la-binary-fx-b 1.2s both; }
-.la-binary:hover .la-binary__c, .la-binary.la-on .la-binary__c { animation: la-binary-c 1.2s both; }
-.la-binary:hover .la-binary__fx-c, .la-binary.la-on .la-binary__fx-c { animation: la-binary-fx-c 1.2s both; }
-.la-binary:hover .la-binary__d, .la-binary.la-on .la-binary__d { animation: la-binary-d 1.2s both; }
-.la-binary:hover .la-binary__fx-d, .la-binary.la-on .la-binary__fx-d { animation: la-binary-fx-d 1.2s both; }
-.la-binary:hover .la-binary__fx-hi, .la-binary.la-on .la-binary__fx-hi { animation: la-binary-hi 1.2s both; }
-@keyframes la-binary-a {
+.la-binary .la-binary__fx-next { opacity: 0; }
+.la-binary:hover .la-binary__bit-a, .la-binary.la-on .la-binary__bit-a { animation: la-binary-roll-a 1.1s both; }
+.la-binary:hover .la-binary__bit-b, .la-binary.la-on .la-binary__bit-b { animation: la-binary-roll-b 1.1s both; }
+.la-binary:hover .la-binary__bit-c, .la-binary.la-on .la-binary__bit-c { animation: la-binary-roll-c 1.1s both; }
+.la-binary:hover .la-binary__bit-d, .la-binary.la-on .la-binary__bit-d { animation: la-binary-roll-d 1.1s both; }
+.la-binary:hover .la-binary__fx-next, .la-binary.la-on .la-binary__fx-next { animation: la-binary-show 1.1s both; }
+@keyframes la-binary-roll-a {
+  0%, 3% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23%, 45% { transform: translateY(-10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66%, 99% { transform: translateY(-20px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-binary-roll-b {
+  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30%, 52% { transform: translateY(-10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73%, 99% { transform: translateY(-20px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-binary-roll-c {
+  0%, 17% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37%, 59% { transform: translateY(-10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 99% { transform: translateY(-20px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-binary-roll-d {
+  0%, 24% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44%, 66% { transform: translateY(-10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 99% { transform: translateY(-20px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-binary-show {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  5% { opacity: 0; animation-timing-function: steps(1, end); }
-  16.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  25.83% { opacity: 0; animation-timing-function: steps(1, end); }
-  72.5%, 100% { opacity: 1; }
+  99% { opacity: 1; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@keyframes la-binary-fx-a {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  5% { opacity: 1; animation-timing-function: steps(1, end); }
-  16.67% { opacity: 0; animation-timing-function: steps(1, end); }
-  25.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  72.5%, 100% { opacity: 0; }
-}
-@keyframes la-binary-b {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  7.92% { opacity: 0; animation-timing-function: steps(1, end); }
-  20% { opacity: 1; animation-timing-function: steps(1, end); }
-  27.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  76.67%, 100% { opacity: 1; }
-}
-@keyframes la-binary-fx-b {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.92% { opacity: 1; animation-timing-function: steps(1, end); }
-  20% { opacity: 0; animation-timing-function: steps(1, end); }
-  27.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  76.67%, 100% { opacity: 0; }
-}
-@keyframes la-binary-c {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  10.83% { opacity: 0; animation-timing-function: steps(1, end); }
-  22.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  29.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  80.83%, 100% { opacity: 1; }
-}
-@keyframes la-binary-fx-c {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  22.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  29.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  80.83%, 100% { opacity: 0; }
-}
-@keyframes la-binary-d {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  13.75% { opacity: 0; animation-timing-function: steps(1, end); }
-  25% { opacity: 1; animation-timing-function: steps(1, end); }
-  30.83% { opacity: 0; animation-timing-function: steps(1, end); }
-  85%, 100% { opacity: 1; }
-}
-@keyframes la-binary-fx-d {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  13.75% { opacity: 1; animation-timing-function: steps(1, end); }
-  25% { opacity: 0; animation-timing-function: steps(1, end); }
-  30.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  32.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  70.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  85%, 100% { opacity: 0; }
-}
-@keyframes la-binary-hi {
-  0% { opacity: 0; transform: scale(.7); animation-timing-function: steps(1, end); }
-  32.5% { opacity: 1; transform: scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  70.83%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-binary .la-binary__a, .la-binary .la-binary__fx-a, .la-binary .la-binary__b, .la-binary .la-binary__fx-b, .la-binary .la-binary__c, .la-binary .la-binary__fx-c, .la-binary .la-binary__d, .la-binary .la-binary__fx-d, .la-binary .la-binary__fx-hi { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-binary .la-binary__bit-a, .la-binary .la-binary__bit-b, .la-binary .la-binary__bit-c, .la-binary .la-binary__bit-d, .la-binary .la-binary__fx-next { animation: none !important; } }
 `
 
 export function BinaryIcon({ size = 24, animate, className, ...props }: BinaryIconProps) {
+  const id = `la-binary-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -109,21 +64,45 @@ export function BinaryIcon({ size = 24, animate, className, ...props }: BinaryIc
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-binary__d" x="14" y="14" width="4" height="6" rx="2" />
-      <rect className="la-binary__a" x="6" y="4" width="4" height="6" rx="2" />
-      <g className="la-binary__c">
-        <path d="M6 20h4" />
-        <path d="M6 14h2v6" />
+      <defs>
+        <clipPath id={`${id}-top`}>
+          <path d="M4 2h16v10H4z" />
+        </clipPath>
+        <clipPath id={`${id}-low`}>
+          <path d="M4 12h16v10H4z" />
+        </clipPath>
+      </defs>
+      {/* every bit is a reel with its other value and itself again below it, seen through the window of its row */}
+      <g clipPath={`url(#${id}-top)`}>
+        <g className="la-binary__bit-a">
+          <rect x="6" y="4" width="4" height="6" rx="2" />
+          <path className="la-binary__fx-next" d="M6 20h4" />
+          <path className="la-binary__fx-next" d="M6 14h2v6" />
+          <rect className="la-binary__fx-next" x="6" y="24" width="4" height="6" rx="2" />
+        </g>
+        <g className="la-binary__bit-b">
+          <path d="M14 10h4" />
+          <path d="M14 4h2v6" />
+          <rect className="la-binary__fx-next" x="14" y="14" width="4" height="6" rx="2" />
+          <path className="la-binary__fx-next" d="M14 30h4" />
+          <path className="la-binary__fx-next" d="M14 24h2v6" />
+        </g>
       </g>
-      <g className="la-binary__b">
-        <path d="M14 10h4" />
-        <path d="M14 4h2v6" />
+      <g clipPath={`url(#${id}-low)`}>
+        <g className="la-binary__bit-c">
+          <path d="M6 20h4" />
+          <path d="M6 14h2v6" />
+          <rect className="la-binary__fx-next" x="6" y="24" width="4" height="6" rx="2" />
+          <path className="la-binary__fx-next" d="M6 40h4" />
+          <path className="la-binary__fx-next" d="M6 34h2v6" />
+        </g>
+        <g className="la-binary__bit-d">
+          <rect x="14" y="14" width="4" height="6" rx="2" />
+          <path className="la-binary__fx-next" d="M14 30h4" />
+          <path className="la-binary__fx-next" d="M14 24h2v6" />
+          <rect className="la-binary__fx-next" x="14" y="34" width="4" height="6" rx="2" />
+        </g>
       </g>
-      <path className="la-binary__fx-a" d="M6 10h4M6 4h2v6" />
-      <rect className="la-binary__fx-b" x="14" y="4" width="4" height="6" rx="2" />
-      <rect className="la-binary__fx-c" x="6" y="14" width="4" height="6" rx="2" />
-      <path className="la-binary__fx-d" d="M14 20h4M14 14h2v6" />
-      <path className="la-binary__fx-hi" strokeWidth="3" d="M5 5v14M12.5 5v14M5 12h7.5M18.5 11v8M18.5 5.5v.01" />
     </svg>
   )
 }

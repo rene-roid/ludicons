@@ -6,29 +6,24 @@ export interface XIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Slash, slash: both strokes are drawn back into the top corners like two swords, then cut down across each other one after
-// the other. Each blow knocks the mark the way it was struck.
+// Closed: the X reaches out a little, draws together to half its size and opens up again. Both strokes move together,
+// so it is one X all the way.
 const css = `
-.la-x:hover .la-x__mark, .la-x.la-on .la-x__mark { animation: la-x-knock 1s both; }
-.la-x:hover .la-x__first, .la-x.la-on .la-x__first { animation: la-x-first 1s both; }
-.la-x:hover .la-x__second, .la-x.la-on .la-x__second { animation: la-x-second 1s both; }
-@keyframes la-x-first {
-  0% { transform: none; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  20%, 27% { transform: translate(4px, -4px); stroke-dasharray: 1.05 1.05; stroke-dashoffset: .72; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  37%, 41% { transform: translate(-2px, 2px); stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  50%, 100% { transform: none; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+.la-x .la-x__fx-arm { opacity: 0; }
+.la-x:hover .la-x__bars, .la-x.la-on .la-x__bars { animation: la-x-bars 0.8s both; }
+.la-x:hover .la-x__fx-arm, .la-x.la-on .la-x__fx-arm { animation: la-x-fx-arm 0.8s both; }
+@keyframes la-x-bars {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 1; }
 }
-@keyframes la-x-second {
-  0% { transform: none; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  20%, 48% { transform: translate(-4px, -4px); stroke-dasharray: 1.05 1.05; stroke-dashoffset: .72; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  58%, 100% { transform: none; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+@keyframes la-x-fx-arm {
+  0% { opacity: 1; stroke-dasharray: 0.75 3; stroke-dashoffset: -0.125; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.5% { opacity: 1; stroke-dasharray: 0.95 3; stroke-dashoffset: -0.025; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+  42%, 48% { opacity: 1; stroke-dasharray: 0.4 3; stroke-dashoffset: -0.3; animation-timing-function: cubic-bezier(.45, 0, .1, 1); }
+  97.5% { opacity: 1; stroke-dasharray: 0.75 3; stroke-dashoffset: -0.125; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 0.75 3; stroke-dashoffset: -0.125; }
 }
-@keyframes la-x-knock {
-  0%, 57% { transform: none; animation-timing-function: steps(1, start); }
-  58%, 68% { transform: translate(2.5px, 2.5px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  92%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-x .la-x__mark, .la-x .la-x__first, .la-x .la-x__second { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-x .la-x__bars, .la-x .la-x__fx-arm { animation: none !important; } }
 `
 
 export function XIcon({ size = 24, animate, className, ...props }: XIconProps) {
@@ -47,10 +42,12 @@ export function XIcon({ size = 24, animate, className, ...props }: XIconProps) {
       {...props}
     >
       <style>{css}</style>
-      <g className="la-x__mark">
-        <path className="la-x__first" pathLength={1} d="M18 6 6 18" />
-        <path className="la-x__second" pathLength={1} d="m6 6 12 12" />
+      <g className="la-x__bars">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
       </g>
+      <path className="la-x__fx-arm" pathLength={1} d="M20 4 4 20" />
+      <path className="la-x__fx-arm" pathLength={1} d="m4 4 16 16" />
     </svg>
   )
 }

@@ -10,7 +10,7 @@ export interface MousePlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 // twitches its whiskers, sniffs left and right for cheese, blinks at you, and is a computer mouse again.
 const css = `
 .la-mouse-playful .la-mouse-playful__fx-ear-l, .la-mouse-playful .la-mouse-playful__fx-ear-r, .la-mouse-playful .la-mouse-playful__fx-eyes { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-mouse-playful .la-mouse-playful__fx-whiskers { opacity: 0; }
+.la-mouse-playful .la-mouse-playful__fx-whiskers { opacity: 0; transform-box: view-box; transform-origin: 12px 15px; }
 .la-mouse-playful:hover .la-mouse-playful__fx-ear-l, .la-mouse-playful.la-on .la-mouse-playful__fx-ear-l { animation: la-mouse-playful-ear-l 1.35s both; }
 .la-mouse-playful:hover .la-mouse-playful__fx-ear-r, .la-mouse-playful.la-on .la-mouse-playful__fx-ear-r { animation: la-mouse-playful-ear-r 1.35s both; }
 .la-mouse-playful:hover .la-mouse-playful__wheel, .la-mouse-playful.la-on .la-mouse-playful__wheel { animation: la-mouse-playful-wheel 1.35s both; }
@@ -20,18 +20,16 @@ const css = `
 .la-mouse-playful:hover .la-mouse-playful__fx-whiskers, .la-mouse-playful.la-on .la-mouse-playful__fx-whiskers { animation: la-mouse-playful-whiskers 1.35s both; }
 .la-mouse-playful:hover .la-mouse-playful__twitch, .la-mouse-playful.la-on .la-mouse-playful__twitch { animation: la-mouse-playful-twitch 1.35s both; }
 @keyframes la-mouse-playful-ear-l {
-  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  4.44% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.33%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.15% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
-  88.22%, 100% { opacity: 0; transform: scale(.3); }
+  0% { opacity: 0; transform: translate(3px, 3px) scale(.3); animation-timing-function: steps(1, end); }
+  4.44% { opacity: 1; transform: translate(3px, 3px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.33%, 78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { opacity: 1; transform: translate(3px, 3px) scale(.3); }
 }
 @keyframes la-mouse-playful-ear-r {
-  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  8.15% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.04%, 82.22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.37% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
-  90.44%, 100% { opacity: 0; transform: scale(.3); }
+  0% { opacity: 0; transform: translate(-3px, 3px) scale(.3); animation-timing-function: steps(1, end); }
+  8.15% { opacity: 1; transform: translate(-3px, 3px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  17.04%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { opacity: 1; transform: translate(-3px, 3px) scale(.3); }
 }
 @keyframes la-mouse-playful-wheel {
   0%, 4.44% { transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -64,9 +62,10 @@ const css = `
   84.52%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-mouse-playful-whiskers {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  18.52% { opacity: 1; animation-timing-function: steps(1, end); }
-  80%, 100% { opacity: 0; }
+  0% { opacity: 0; transform: scaleX(.5); animation-timing-function: steps(1, end); }
+  14% { opacity: 1; transform: scaleX(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23%, 74% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85%, 100% { opacity: 1; transform: scaleX(.5); }
 }
 @keyframes la-mouse-playful-twitch {
   0%, 22.22% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -110,9 +109,9 @@ export function MousePlayfulIcon({ size = 24, animate, className, ...props }: Mo
       <g mask={`url(#${headId})`}>
         <circle className="la-mouse-playful__fx-ear-l" cx="4.7" cy="5" r="3.1" />
         <circle className="la-mouse-playful__fx-ear-r" cx="19.3" cy="5" r="3.1" />
-      </g>
-      <g className="la-mouse-playful__twitch">
-        <path className="la-mouse-playful__fx-whiskers" strokeWidth={1.5} d="M2.9 13.9 1.2 13.2M2.9 16.6 1.2 17.2M21.1 13.9l1.7-.7M21.1 16.6l1.7.6" />
+        <g className="la-mouse-playful__twitch">
+          <path className="la-mouse-playful__fx-whiskers" strokeWidth={1.5} d="M2.9 13.9 1.2 13.2M2.9 16.6 1.2 17.2M21.1 13.9l1.7-.7M21.1 16.6l1.7.6" />
+        </g>
       </g>
       <rect x="5" y="2" width="14" height="20" rx="7" />
       <g className="la-mouse-playful__nose">

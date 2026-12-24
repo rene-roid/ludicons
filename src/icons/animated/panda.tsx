@@ -6,55 +6,36 @@ export interface PandaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Bamboo time: the panda lifts its chin, a bamboo stalk with a leaf comes in from the side, and it munches it down
-// bite by bite, stalk first and the leaf last, until it is all gone.
+// Black and white: its markings come in, ink opening out in both ears and round both eyes; it looks like a real
+// panda for a beat, and the markings draw back to the lines.
 const css = `
-.la-panda { overflow: visible; }
-.la-panda .la-panda__fx-bamboo, .la-panda .la-panda__fx-cut { opacity: 0; }
-.la-panda:hover .la-panda__fx-bamboo, .la-panda.la-on .la-panda__fx-bamboo,
-.la-panda:hover .la-panda__fx-cut, .la-panda.la-on .la-panda__fx-cut { animation: la-panda-fx-bamboo 1.2s both; }
-.la-panda:hover .la-panda__fx-bamboo-stalk, .la-panda.la-on .la-panda__fx-bamboo-stalk,
-.la-panda:hover .la-panda__fx-cut-stalk, .la-panda.la-on .la-panda__fx-cut-stalk { animation: la-panda-fx-bamboo-stalk 1.2s both; }
-.la-panda:hover .la-panda__face, .la-panda.la-on .la-panda__face { animation: la-panda-face 1.2s both; }
-@keyframes la-panda-fx-bamboo {
-  0% { opacity: 0; transform: translate(7px, 1px); animation-timing-function: steps(1, end); }
-  8% { opacity: 1; transform: translate(7px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22% { opacity: 1; transform: none; }
-  64% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  64.1% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+.la-panda .la-panda__fx-ear { opacity: 0; }
+.la-panda .la-panda__left { transform-box: view-box; transform-origin: 6px 6px; }
+.la-panda .la-panda__right { transform-box: view-box; transform-origin: 18px 6px; }
+.la-panda:hover .la-panda__left, .la-panda.la-on .la-panda__left { animation: la-panda-left 1.1s both; }
+.la-panda:hover .la-panda__right, .la-panda.la-on .la-panda__right { animation: la-panda-left 1.1s both; }
+.la-panda:hover .la-panda__fx-ear, .la-panda.la-on .la-panda__fx-ear { animation: la-panda-ear 1.1s both; }
+.la-panda:hover .la-panda__eyes, .la-panda.la-on .la-panda__eyes { animation: la-panda-eyes 1.1s both; }
+@keyframes la-panda-left {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24%, 62% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95% { transform: scale(0); animation-timing-function: steps(1, end); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-panda-fx-bamboo-stalk {
-  0% { transform: translateX(0); }
-  28% { transform: translateX(0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  34% { transform: translateX(-3.4px); }
-  43% { transform: translateX(-3.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  49% { transform: translateX(-6.8px); }
-  58% { transform: translateX(-6.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64% { transform: translateX(-10.899999999999999px); }
-  100% { transform: translateX(-10.9px); }
+@keyframes la-panda-ear {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.2%, 100% { opacity: 0; }
 }
-@keyframes la-panda-face {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  10% { transform: translateY(-2.4px); }
-  24% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29% { transform: translateY(-3.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34% { transform: translateY(-2.4px); }
-  39% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  44% { transform: translateY(-3.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49% { transform: translateY(-2.4px); }
-  54% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  59% { transform: translateY(-3.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64% { transform: translateY(-2.4px); }
-  74% { transform: translateY(-2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90% { transform: none; }
-  100% { transform: none; }
+@keyframes la-panda-eyes {
+  0%, 8% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34%, 62% { stroke-width: 4.6px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95%, 100% { stroke-width: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-panda .la-panda__fx-bamboo, .la-panda .la-panda__fx-cut, .la-panda .la-panda__fx-bamboo-stalk, .la-panda .la-panda__fx-cut-stalk, .la-panda .la-panda__face { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-panda .la-panda__left, .la-panda .la-panda__right, .la-panda .la-panda__fx-ear, .la-panda .la-panda__eyes { animation: none !important; } }
 `
 
 export function PandaIcon({ size = 24, animate, className, ...props }: PandaIconProps) {
-  const id = `la-panda-${useId().replace(/\W/g, '')}`
+  const id = `la-panda-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,34 +52,29 @@ export function PandaIcon({ size = 24, animate, className, ...props }: PandaIcon
     >
       <style>{css}</style>
       <defs>
-        <mask id={id} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
-          <path fill="#fff" stroke="none" d="M-4-4h32v32h-32z" />
-          <g transform="rotate(-10 13 18.5)">
-            <g className="la-panda__fx-cut">
-              <g clipPath={`url(#${id}-m)`}>
-                <path className="la-panda__fx-cut-stalk" d="M13 17.6h2.7v2.9H13zM16.4 17.6h2.7v2.9h-2.7zM19.6 20.3c-.3-2.8 1-4.7 4-5.3.4 3.1-.9 5-4 5.3z" fill="#000" stroke="#000" strokeWidth={2} />
-              </g>
-            </g>
-          </g>
+        <clipPath id={`${id}-head`}><path d="M2 14.5C2 19.47 6.48 22 12 22s10-2.53 10-7.5a10 10 0 0 0-1.3-4.83 4.5 4.5 0 1 0-7.05-5.5 8 8 0 0 0-3.3 0 4.5 4.5 0 1 0-7.04 5.5A10 10 0 0 0 2 14.5" /></clipPath>
+        <mask id={`${id}-face`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+        <circle cx="12" cy="12.6" r="7.4" fill="#000" stroke="none" />
         </mask>
-        <clipPath id={`${id}-m`}>
-          <path d="M13 8h20v15H13z" />
-        </clipPath>
       </defs>
-      <path d="M17.902 6.599a8 8 0 0 0-.5-.5" />
-      <path d="M6.099 6.599a8 8 0 0 1 .5-.5" />
-      <path mask={`url(#${id})`} d="M2 14.5C2 19.47 6.48 22 12 22s10-2.53 10-7.5a10 10 0 0 0-1.3-4.83 4.5 4.5 0 1 0-7.05-5.5 8 8 0 0 0-3.3 0 4.5 4.5 0 1 0-7.04 5.5A10 10 0 0 0 2 14.5" />
-      <g className="la-panda__face">
-        <path d="m15 12 2 2" />
-        <path d="m9 12-2 2" />
-        <path d="M11.25 17.25h1.5L12 18z" />
-      </g>
-      <g transform="rotate(-10 13 18.5)">
-        <g className="la-panda__fx-bamboo">
-          <g clipPath={`url(#${id}-m)`}>
-            <path className="la-panda__fx-bamboo-stalk" fill="currentColor" stroke="none" d="M13 17.6h2.7v2.9H13zM16.4 17.6h2.7v2.9h-2.7zM19.6 20.3c-.3-2.8 1-4.7 4-5.3.4 3.1-.9 5-4 5.3z" />
+      <g clipPath={`url(#${id}-head)`}>
+        <g mask={`url(#${id}-face)`}>
+          <g className="la-panda__left">
+            <circle className="la-panda__fx-ear" cx="5.5" cy="5.5" r="6.5" fill="currentColor" stroke="none" />
+          </g>
+          <g className="la-panda__right">
+            <circle className="la-panda__fx-ear" cx="18.5" cy="5.5" r="6.5" fill="currentColor" stroke="none" />
           </g>
         </g>
+      </g>
+      <path d="M11.25 17.25h1.5L12 18z" />
+      <path d="M17.902 6.599a8 8 0 0 0-.5-.5" />
+      <path d="M2 14.5C2 19.47 6.48 22 12 22s10-2.53 10-7.5a10 10 0 0 0-1.3-4.83 4.5 4.5 0 1 0-7.05-5.5 8 8 0 0 0-3.3 0 4.5 4.5 0 1 0-7.04 5.5A10 10 0 0 0 2 14.5" />
+      <path d="M6.099 6.599a8 8 0 0 1 .5-.5" />
+      <g className="la-panda__eyes">
+        <path d="m15 12 2 2" />
+        <path d="m9 12-2 2" />
       </g>
     </svg>
   )

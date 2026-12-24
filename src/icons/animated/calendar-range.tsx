@@ -14,9 +14,9 @@ const css = `
 .la-calendar-range:hover .la-calendar-range__wk1, .la-calendar-range.la-on .la-calendar-range__wk1 { animation: la-calendar-range-wk1 1s both; }
 .la-calendar-range:hover .la-calendar-range__wk2, .la-calendar-range.la-on .la-calendar-range__wk2 { animation: la-calendar-range-wk2 1s both; }
 @keyframes la-calendar-range-press {
-  0%, 20% { transform: none; }
-  23%, 80% { transform: translateY(1px); }
-  83%, 100% { transform: none; }
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26%, 68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
 @keyframes la-calendar-range-wk1 {
   0%, 6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .9, .5); }

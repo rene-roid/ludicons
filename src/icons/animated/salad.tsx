@@ -31,13 +31,13 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   13% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18% { transform: translate(0px, -1px); animation-timing-function: linear; }
-  23.25% { transform: translate(-0.38px, -3.84px) rotate(-22.5deg); animation-timing-function: linear; }
-  28.5% { transform: translate(-0.71px, -5.88px) rotate(-45deg); animation-timing-function: linear; }
-  33.75% { transform: translate(-0.92px, -7.09px) rotate(-67.5deg); animation-timing-function: linear; }
-  39% { transform: translate(-1px, -7.5px) rotate(-90deg); animation-timing-function: linear; }
-  44.25% { transform: translate(-0.92px, -7.09px) rotate(-112.5deg); animation-timing-function: linear; }
-  49.5% { transform: translate(-0.71px, -5.88px) rotate(-135deg); animation-timing-function: linear; }
-  54.75% { transform: translate(-0.38px, -3.84px) rotate(-157.5deg); animation-timing-function: linear; }
+  23.25% { transform: translate(-0.38px, -2.56px) rotate(-22.5deg); animation-timing-function: linear; }
+  28.5% { transform: translate(-0.71px, -3.68px) rotate(-45deg); animation-timing-function: linear; }
+  33.75% { transform: translate(-0.92px, -4.35px) rotate(-67.5deg); animation-timing-function: linear; }
+  39% { transform: translate(-1px, -4.58px) rotate(-90deg); animation-timing-function: linear; }
+  44.25% { transform: translate(-0.92px, -4.35px) rotate(-112.5deg); animation-timing-function: linear; }
+  49.5% { transform: translate(-0.71px, -3.68px) rotate(-135deg); animation-timing-function: linear; }
+  54.75% { transform: translate(-0.38px, -2.56px) rotate(-157.5deg); animation-timing-function: linear; }
   60% { transform: translate(0px, 0px) rotate(-180deg); animation-timing-function: steps(1, end); }
   60.1% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   67% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
@@ -48,13 +48,13 @@ const css = `
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   13% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   18% { transform: translate(0px, -1px); animation-timing-function: linear; }
-  23.75% { transform: translate(0.38px, -4.06px) rotate(45deg); animation-timing-function: linear; }
-  29.5% { transform: translate(0.71px, -6.25px) rotate(90deg); animation-timing-function: linear; }
-  35.25% { transform: translate(0.92px, -7.56px) rotate(135deg); animation-timing-function: linear; }
-  41% { transform: translate(1px, -8px) rotate(180deg); animation-timing-function: linear; }
-  46.75% { transform: translate(0.92px, -7.56px) rotate(225deg); animation-timing-function: linear; }
-  52.5% { transform: translate(0.71px, -6.25px) rotate(270deg); animation-timing-function: linear; }
-  58.25% { transform: translate(0.38px, -4.06px) rotate(315deg); animation-timing-function: linear; }
+  23.75% { transform: translate(0.38px, -2.68px) rotate(45deg); animation-timing-function: linear; }
+  29.5% { transform: translate(0.71px, -3.89px) rotate(90deg); animation-timing-function: linear; }
+  35.25% { transform: translate(0.92px, -4.61px) rotate(135deg); animation-timing-function: linear; }
+  41% { transform: translate(1px, -4.85px) rotate(180deg); animation-timing-function: linear; }
+  46.75% { transform: translate(0.92px, -4.61px) rotate(225deg); animation-timing-function: linear; }
+  52.5% { transform: translate(0.71px, -3.89px) rotate(270deg); animation-timing-function: linear; }
+  58.25% { transform: translate(0.38px, -2.68px) rotate(315deg); animation-timing-function: linear; }
   64% { transform: translate(0px, 0px) rotate(360deg); animation-timing-function: steps(1, end); }
   64.1% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   68% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }

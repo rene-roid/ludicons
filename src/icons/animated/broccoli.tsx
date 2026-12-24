@@ -7,7 +7,8 @@ export interface BroccoliIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // Sprouting: the crown draws back into a single bud on the stalk, then the florets burst out of it one after
-// another, pop, pop, pop, until the head is full again. The crown is drawn as the outline of a union of circles
+// another, pop, pop, pop, until the head is full again and its two creases
+// are drawn back in. The crown is drawn as the outline of a union of circles
 // (white discs minus black discs in a mask), so the florets always merge cleanly.
 const css = `
 .la-broccoli .la-broccoli__inner-a-out { transform-box: fill-box; transform-origin: center; }
@@ -49,6 +50,7 @@ const css = `
 .la-broccoli:hover .la-broccoli__inner-e-core, .la-broccoli.la-on .la-broccoli__inner-e-core { animation: la-broccoli-e-core 1.15s both; }
 .la-broccoli:hover .la-broccoli__inner-f-core, .la-broccoli.la-on .la-broccoli__inner-f-core { animation: la-broccoli-f-core 1.15s both; }
 .la-broccoli:hover .la-broccoli__crown, .la-broccoli.la-on .la-broccoli__crown { animation: la-broccoli-crown 1.15s both; }
+.la-broccoli:hover .la-broccoli__crease, .la-broccoli.la-on .la-broccoli__crease { animation: la-broccoli-crease 1.15s both; }
 .la-broccoli:hover .la-broccoli__fx-crown, .la-broccoli.la-on .la-broccoli__fx-crown { animation: la-broccoli-fx-crown 1.15s both; }
 .la-broccoli:hover .la-broccoli__fx-ink, .la-broccoli.la-on .la-broccoli__fx-ink { animation: la-broccoli-ink 1.15s both; }
 @keyframes la-broccoli-a-out {
@@ -180,20 +182,26 @@ const css = `
 @keyframes la-broccoli-crown {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   4% { opacity: 0; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+  80%, 100% { opacity: 1; }
+}
+@keyframes la-broccoli-crease {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  9.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .97; animation-timing-function: steps(1, end); }
+  68% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-broccoli-fx-crown {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   4% { opacity: 1; animation-timing-function: steps(1, end); }
-  80% { opacity: 0; animation-timing-function: steps(1, end); }
+  94% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 0; }
 }
 @keyframes la-broccoli-ink {
   0%, 99.9% { opacity: 1; animation-timing-function: steps(1, end); }
   100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-broccoli .la-broccoli__inner-a-out, .la-broccoli .la-broccoli__inner-a-in, .la-broccoli .la-broccoli__inner-b-out, .la-broccoli .la-broccoli__inner-b-in, .la-broccoli .la-broccoli__inner-c-out, .la-broccoli .la-broccoli__inner-c-in, .la-broccoli .la-broccoli__inner-d-out, .la-broccoli .la-broccoli__inner-d-in, .la-broccoli .la-broccoli__inner-e-out, .la-broccoli .la-broccoli__inner-e-in, .la-broccoli .la-broccoli__inner-f-out, .la-broccoli .la-broccoli__inner-f-in, .la-broccoli .la-broccoli__inner-a-core, .la-broccoli .la-broccoli__inner-b-core, .la-broccoli .la-broccoli__inner-c-core, .la-broccoli .la-broccoli__inner-d-core, .la-broccoli .la-broccoli__inner-e-core, .la-broccoli .la-broccoli__inner-f-core, .la-broccoli .la-broccoli__crown, .la-broccoli .la-broccoli__fx-crown, .la-broccoli .la-broccoli__fx-ink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-broccoli .la-broccoli__inner-a-out, .la-broccoli .la-broccoli__inner-a-in, .la-broccoli .la-broccoli__inner-b-out, .la-broccoli .la-broccoli__inner-b-in, .la-broccoli .la-broccoli__inner-c-out, .la-broccoli .la-broccoli__inner-c-in, .la-broccoli .la-broccoli__inner-d-out, .la-broccoli .la-broccoli__inner-d-in, .la-broccoli .la-broccoli__inner-e-out, .la-broccoli .la-broccoli__inner-e-in, .la-broccoli .la-broccoli__inner-f-out, .la-broccoli .la-broccoli__inner-f-in, .la-broccoli .la-broccoli__inner-a-core, .la-broccoli .la-broccoli__inner-b-core, .la-broccoli .la-broccoli__inner-c-core, .la-broccoli .la-broccoli__inner-d-core, .la-broccoli .la-broccoli__inner-e-core, .la-broccoli .la-broccoli__inner-f-core, .la-broccoli .la-broccoli__crown, .la-broccoli .la-broccoli__crease, .la-broccoli .la-broccoli__fx-crown, .la-broccoli .la-broccoli__fx-ink { animation: none !important; } }
 `
 
 export function BroccoliIcon({ size = 24, animate, className, ...props }: BroccoliIconProps) {
@@ -237,9 +245,9 @@ export function BroccoliIcon({ size = 24, animate, className, ...props }: Brocco
         </mask>
       </defs>
       <path d="M15.606 14.204c-3.5 1.5-5.899 4.503-8.899 7.503A1 1 0 0 1 6 22c-2 0-4-2-4-4a1 1 0 0 1 .293-.707c1.911-1.911 3.823-3.578 5.347-5.441" />
+      <path className="la-broccoli__crease" pathLength={1} d="M10 13a3 3 0 0 1-2.121-5.121" />
+      <path className="la-broccoli__crease" pathLength={1} d="M16.573 14.737A4 4 0 0 1 14 11" />
       <g className="la-broccoli__crown">
-        <path d="M10 13a3 3 0 0 1-2.121-5.121" />
-        <path d="M16.573 14.737A4 4 0 0 1 14 11" />
         <path d="M7.14 10.907a4 4 0 1 1 2.756-7.43A4 4 0 0 1 16.7 4.48a2 2 0 0 1 2.82 2.82 4 4 0 0 1 1.002 6.805 4 4 0 1 1-7.51 1.59" />
       </g>
       <g className="la-broccoli__fx-crown">

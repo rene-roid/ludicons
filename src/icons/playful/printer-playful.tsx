@@ -6,19 +6,19 @@ export interface PrinterPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Prints a smile: the blank sheet is pulled in from the tray while the printer sits down, then it climbs line by line
-// up the page it is printing and a smiling face comes out; a new sheet slides up and it settles back.
+// A love letter: the blank sheet is pulled in from the tray while the printer sits down, then it climbs line by line
+// up the page it is printing and a heart comes out; a new sheet slides up and it settles back.
 const css = `
-.la-printer-playful .la-printer-playful__fx-long, .la-printer-playful .la-printer-playful__fx-face { opacity: 0; }
-.la-printer-playful .la-printer-playful__fx-ink, .la-printer-playful .la-printer-playful__fx-mouth { opacity: 0; }
-.la-printer-playful:hover .la-printer-playful__fx-ink, .la-printer-playful.la-on .la-printer-playful__fx-ink, .la-printer-playful:hover .la-printer-playful__fx-mouth, .la-printer-playful.la-on .la-printer-playful__fx-mouth { opacity: 1; }
+.la-printer-playful .la-printer-playful__fx-long, .la-printer-playful .la-printer-playful__fx-print { opacity: 0; }
+.la-printer-playful .la-printer-playful__fx-ink, .la-printer-playful .la-printer-playful__fx-heart { opacity: 0; }
+.la-printer-playful:hover .la-printer-playful__fx-ink, .la-printer-playful.la-on .la-printer-playful__fx-ink, .la-printer-playful:hover .la-printer-playful__fx-heart, .la-printer-playful.la-on .la-printer-playful__fx-heart { opacity: 1; }
 .la-printer-playful:hover .la-printer-playful__printer, .la-printer-playful.la-on .la-printer-playful__printer { animation: la-printer-playful-printer 1.2s both; }
 .la-printer-playful:hover .la-printer-playful__counter, .la-printer-playful.la-on .la-printer-playful__counter { animation: la-printer-playful-counter 1.2s both; }
 .la-printer-playful:hover .la-printer-playful__sheet, .la-printer-playful.la-on .la-printer-playful__sheet { animation: la-printer-playful-sheet 1.2s both; }
 .la-printer-playful:hover .la-printer-playful__page, .la-printer-playful.la-on .la-printer-playful__page { animation: la-printer-playful-page 1.2s both; }
 .la-printer-playful:hover .la-printer-playful__fx-long, .la-printer-playful.la-on .la-printer-playful__fx-long { animation: la-printer-playful-fx-long 1.2s both; }
-.la-printer-playful:hover .la-printer-playful__fx-face, .la-printer-playful.la-on .la-printer-playful__fx-face { animation: la-printer-playful-fx-face 1.2s both; }
-.la-printer-playful:hover .la-printer-playful__fx-mouth, .la-printer-playful.la-on .la-printer-playful__fx-mouth { animation: la-printer-playful-fx-mouth 1.2s both; }
+.la-printer-playful:hover .la-printer-playful__fx-print, .la-printer-playful.la-on .la-printer-playful__fx-print { animation: la-printer-playful-fx-print 1.2s both; }
+.la-printer-playful:hover .la-printer-playful__fx-heart, .la-printer-playful.la-on .la-printer-playful__fx-heart { animation: la-printer-playful-fx-heart 1.2s both; }
 @keyframes la-printer-playful-printer {
   0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   14%, 18% { transform: translateY(4px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
@@ -50,16 +50,16 @@ const css = `
   1% { opacity: 1; animation-timing-function: steps(1, end); }
   95%, 100% { opacity: 0; }
 }
-@keyframes la-printer-playful-fx-face {
+@keyframes la-printer-playful-fx-print {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   14% { opacity: 1; animation-timing-function: steps(1, end); }
   90%, 100% { opacity: 0; }
 }
-@keyframes la-printer-playful-fx-mouth {
+@keyframes la-printer-playful-fx-heart {
   0%, 76% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in; }
   90%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; }
 }
-@media (prefers-reduced-motion: reduce) { .la-printer-playful .la-printer-playful__printer, .la-printer-playful .la-printer-playful__counter, .la-printer-playful .la-printer-playful__sheet, .la-printer-playful .la-printer-playful__page, .la-printer-playful .la-printer-playful__fx-long, .la-printer-playful .la-printer-playful__fx-face, .la-printer-playful .la-printer-playful__fx-mouth { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-printer-playful .la-printer-playful__printer, .la-printer-playful .la-printer-playful__counter, .la-printer-playful .la-printer-playful__sheet, .la-printer-playful .la-printer-playful__page, .la-printer-playful .la-printer-playful__fx-long, .la-printer-playful .la-printer-playful__fx-print, .la-printer-playful .la-printer-playful__fx-heart { animation: none !important; } }
 `
 
 export function PrinterPlayfulIcon({ size = 24, animate, className, ...props }: PrinterPlayfulIconProps) {
@@ -105,9 +105,8 @@ export function PrinterPlayfulIcon({ size = 24, animate, className, ...props }: 
           <g clipPath={`url(#${slotId})`}>
             <g className="la-printer-playful__counter">
               <path className="la-printer-playful__fx-ink" d="M6 9v12M18 9v12" />
-              <g className="la-printer-playful__fx-face">
-                <path className="la-printer-playful__fx-ink" strokeWidth={2.5} d="M9.8 13.7v.01M14.2 13.7v.01" />
-                <path className="la-printer-playful__fx-mouth" pathLength={1} d="M9 16.9a3.2 3.2 0 0 0 6 0" />
+              <g className="la-printer-playful__fx-print">
+                <path className="la-printer-playful__fx-heart" pathLength={1} d="M12 18.6 9.2 15.8a1.9 1.9 0 0 1 2.8-2.6 1.9 1.9 0 0 1 2.8 2.6z" />
               </g>
             </g>
           </g>

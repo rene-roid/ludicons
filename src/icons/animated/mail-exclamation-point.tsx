@@ -6,48 +6,30 @@ export interface MailExclamationPointIconProps extends Omit<SVGProps<SVGSVGEleme
   animate?: boolean
 }
 
-// URGENT: the flap flies open and a huge exclamation mark jumps out of the envelope and shouts three times, while
-// the little one in the corner stamps on its dot with every shout; then the flap is slapped shut on it.
+// URGENT: the flap swings open and a huge exclamation mark jumps out of the envelope and shouts three times, while
+// the little one in the corner stamps on its dot with every shout; then the flap comes down shut on it.
 const css = `
-.la-mail-exclamation-point .la-mail-exclamation-point__fx-lower { transform-box: view-box; transform-origin: 12px 7px; }
-.la-mail-exclamation-point .la-mail-exclamation-point__fx-raised { transform-box: view-box; transform-origin: 12px 7px; }
 .la-mail-exclamation-point .la-mail-exclamation-point__pump { transform-box: view-box; transform-origin: 12px 11px; }
-.la-mail-exclamation-point .la-mail-exclamation-point__fx-mouth, .la-mail-exclamation-point .la-mail-exclamation-point__fx-shout, .la-mail-exclamation-point .la-mail-exclamation-point__fx-crown, .la-mail-exclamation-point .la-mail-exclamation-point__fx-lower, .la-mail-exclamation-point .la-mail-exclamation-point__fx-raised { opacity: 0; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__envelope, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__envelope { animation: la-mail-exclamation-point-envelope 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-lower, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-lower { animation: la-mail-exclamation-point-show-lower 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-raised, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-raised { animation: la-mail-exclamation-point-show-raised 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-mouth, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-mouth { animation: la-mail-exclamation-point-show-mouth 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__rise, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__rise { animation: la-mail-exclamation-point-rise 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__pump, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__pump { animation: la-mail-exclamation-point-pump 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-shout, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-shout { animation: la-mail-exclamation-point-show-shout 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-crown, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-crown { animation: la-mail-exclamation-point-show-crown 1.2s both; }
-.la-mail-exclamation-point:hover .la-mail-exclamation-point__stem, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__stem { animation: la-mail-exclamation-point-stem 1.2s both; }
-@keyframes la-mail-exclamation-point-envelope {
-  0% { transform: none; animation-timing-function: linear; }
-  74.167% { transform: none; animation-timing-function: ease-out; }
-  77.5% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  90.833%, 100% { transform: none; }
+.la-mail-exclamation-point .la-mail-exclamation-point__fx-shout, .la-mail-exclamation-point .la-mail-exclamation-point__fx-crown { opacity: 0; }
+.la-mail-exclamation-point:hover .la-mail-exclamation-point__rise, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__rise { animation: la-mail-exclamation-point-rise 1.12s both; }
+.la-mail-exclamation-point:hover .la-mail-exclamation-point__pump, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__pump { animation: la-mail-exclamation-point-pump 1.12s both; }
+.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-shout, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-shout { animation: la-mail-exclamation-point-show-shout 1.12s both; }
+.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-crown, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-crown { animation: la-mail-exclamation-point-show-crown 1.12s both; }
+.la-mail-exclamation-point:hover .la-mail-exclamation-point__stem, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__stem { animation: la-mail-exclamation-point-stem 1.12s both; }
+.la-mail-exclamation-point .la-mail-exclamation-point__fx-lid { opacity: 0; transform-box: view-box; transform-origin: 12px 7px; }
+.la-mail-exclamation-point .la-mail-exclamation-point__fx-fold { transform-box: view-box; transform-origin: 12px 7px; transform: scale(0); }
+.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-lid, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-lid { animation: la-mail-exclamation-point-lid 1.12s both; }
+.la-mail-exclamation-point:hover .la-mail-exclamation-point__fx-fold, .la-mail-exclamation-point.la-on .la-mail-exclamation-point__fx-fold { animation: la-mail-exclamation-point-fold 1.12s both; }
+@keyframes la-mail-exclamation-point-lid {
+  0%, 2.5% { opacity: 1; transform: scaleY(.52); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  19.17%, 66.67% { opacity: 1; transform: scaleY(.95); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  85.83% { opacity: 1; transform: scaleY(.52); animation-timing-function: steps(1, end); }
+  86.67%, 100% { opacity: 0; transform: scaleY(.52); }
 }
-@keyframes la-mail-exclamation-point-show-lower {
-  0% { opacity: 0; transform: scaleY(.62); animation-timing-function: steps(1, end); }
-  3.333% { opacity: 1; transform: scaleY(.62); animation-timing-function: linear; }
-  11.667% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  70.833% { opacity: 1; transform: scaleY(.3); animation-timing-function: linear; }
-  74.167% { opacity: 1; transform: scaleY(.62); animation-timing-function: steps(1, end); }
-  75%, 100% { opacity: 0; transform: scaleY(.62); }
-}
-@keyframes la-mail-exclamation-point-show-raised {
-  0% { opacity: 0; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  11.667% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.1, .5, .3, 1); }
-  20.833% { opacity: 1; transform: scaleY(.95); animation-timing-function: linear; }
-  63.333% { opacity: 1; transform: scaleY(.95); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  70.75% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  70.833%, 100% { opacity: 0; transform: scaleY(.3); }
-}
-@keyframes la-mail-exclamation-point-show-mouth {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  11.667% { opacity: 1; animation-timing-function: steps(1, end); }
-  70.833%, 100% { opacity: 0; }
+@keyframes la-mail-exclamation-point-fold {
+  0%, 2.5% { transform: scaleX(0); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  19.17%, 66.67% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  85.83%, 100% { transform: scaleX(0); }
 }
 @keyframes la-mail-exclamation-point-rise {
   0% { transform: translateY(14px); animation-timing-function: linear; }
@@ -86,7 +68,7 @@ const css = `
   49.167% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   53.333%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-mail-exclamation-point .la-mail-exclamation-point__envelope, .la-mail-exclamation-point .la-mail-exclamation-point__fx-lower, .la-mail-exclamation-point .la-mail-exclamation-point__fx-raised, .la-mail-exclamation-point .la-mail-exclamation-point__fx-mouth, .la-mail-exclamation-point .la-mail-exclamation-point__rise, .la-mail-exclamation-point .la-mail-exclamation-point__pump, .la-mail-exclamation-point .la-mail-exclamation-point__fx-shout, .la-mail-exclamation-point .la-mail-exclamation-point__fx-crown, .la-mail-exclamation-point .la-mail-exclamation-point__stem { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-mail-exclamation-point .la-mail-exclamation-point__rise, .la-mail-exclamation-point .la-mail-exclamation-point__pump, .la-mail-exclamation-point .la-mail-exclamation-point__fx-shout, .la-mail-exclamation-point .la-mail-exclamation-point__fx-crown, .la-mail-exclamation-point .la-mail-exclamation-point__stem, .la-mail-exclamation-point .la-mail-exclamation-point__fx-lid, .la-mail-exclamation-point .la-mail-exclamation-point__fx-fold { animation: none !important; } }
 `
 
 export function MailExclamationPointIcon({ size = 24, animate, className, ...props }: MailExclamationPointIconProps) {
@@ -109,7 +91,7 @@ export function MailExclamationPointIcon({ size = 24, animate, className, ...pro
       <defs>
         <mask id={`la-mail-exclamation-point-mouth-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-mail-exclamation-point__fx-mouth" fill="#000" stroke="none" d="M0 0h24v7H0z" />
+          <path className="la-mail-exclamation-point__fx-fold" fill="#000" stroke="none" d="M0 0h24v7H0z" />
         </mask>
         <clipPath id={`la-mail-exclamation-point-pocket-${uid}`}>
           <path d="M0 0h24v5.5l-1 1-9.4 6a3 3 0 0 1-3.2 0L1 6.5l-1-1z" />
@@ -123,15 +105,19 @@ export function MailExclamationPointIcon({ size = 24, animate, className, ...pro
           </g>
           <path className="la-mail-exclamation-point__fx-crown" fill="#000" stroke="none" d="M9 0h6v4H9z" />
         </mask>
+        <clipPath id={`la-mail-exclamation-point-lid-${uid}`}>
+          <path className="la-mail-exclamation-point__fx-fold" d="M0-6h24v15H0z" />
+        </clipPath>
       </defs>
-      <g className="la-mail-exclamation-point__envelope">
+      <g>
         <g mask={`url(#la-mail-exclamation-point-mouth-${uid})`}>
           <path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5" />
         </g>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        <path className="la-mail-exclamation-point__fx-lower" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
         <g mask={`url(#la-mail-exclamation-point-halo-${uid})`}>
-          <path className="la-mail-exclamation-point__fx-raised" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
+          <g clipPath={`url(#la-mail-exclamation-point-lid-${uid})`}>
+            <path className="la-mail-exclamation-point__fx-lid" d="m22 7-8.991-5.727a2 2 0 0 0-2.009 0L2 7" />
+          </g>
         </g>
         <g clipPath={`url(#la-mail-exclamation-point-pocket-${uid})`}>
           <g className="la-mail-exclamation-point__rise">

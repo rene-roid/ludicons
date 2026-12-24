@@ -6,58 +6,65 @@ export interface RadioIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// On air: the waves roll out of the frame and leave the transmitter silent; the dot gathers itself and thumps
-// twice, and each thump throws a new pair of waves outward, the first one riding all the way to the outside.
+// On air: the transmitter pulses twice, and each time a new pair of waves leaves it and pushes the pair before it outwards, until
+// the outermost one fades off its ends.
 const css = `
-.la-radio .la-radio__dot { transform-box: view-box; transform-origin: 12px 12px; }
-.la-radio .la-radio__outer, .la-radio .la-radio__inner { transform-box: view-box; transform-origin: 12px 12px; }
-.la-radio:hover .la-radio__dot, .la-radio.la-on .la-radio__dot { animation: la-radio-dot 1.02s both; }
-.la-radio:hover .la-radio__outer, .la-radio.la-on .la-radio__outer { animation: la-radio-outer 1.02s linear both; }
-.la-radio:hover .la-radio__inner, .la-radio.la-on .la-radio__inner { animation: la-radio-inner 1.02s linear both; }
+.la-radio .la-radio__dot, .la-radio .la-radio__outer, .la-radio .la-radio__inner { transform-box: view-box; transform-origin: 12px 12px; }
+.la-radio .la-radio__fx-gone { opacity: 0; }
+.la-radio:hover .la-radio__dot, .la-radio.la-on .la-radio__dot { animation: la-radio-dot 1s both; }
+.la-radio:hover .la-radio__fx-gone, .la-radio.la-on .la-radio__fx-gone { animation: la-radio-fx-gone 1s both; }
+.la-radio:hover .la-radio__outer, .la-radio.la-on .la-radio__outer { animation: la-radio-outer 1s both; }
+.la-radio:hover .la-radio__inner, .la-radio.la-on .la-radio__inner { animation: la-radio-inner 1s both; }
 @keyframes la-radio-dot {
-  0% { transform: none; }
-  16.47% { transform: none; animation-timing-function: ease-in; }
-  26.18% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.12% { transform: scale(1.3); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  51.76% { transform: none; }
-  51.76% { transform: none; animation-timing-function: ease-in; }
-  57.59% { transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62.35% { transform: scale(1.3); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  80% { transform: none; }
-  100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  8% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26% { transform: none; animation-timing-function: steps(1, end); }
+  47% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  55% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73%, 100% { transform: none; }
+}
+@keyframes la-radio-fx-gone {
+  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0.025; stroke-width: 2; animation-timing-function: steps(1, end); }
+  0.1% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0.025; stroke-width: 2; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  19.74% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; stroke-width: .4; animation-timing-function: steps(1, end); }
+  19.79% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0.025; stroke-width: 2; animation-timing-function: steps(1, end); }
+  47% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0.025; stroke-width: 2; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  67.58% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; stroke-width: .4; animation-timing-function: steps(1, end); }
+  67.63%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0.025; stroke-width: 2; }
 }
 @keyframes la-radio-outer {
-  0% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  3.53% { opacity: 1; transform: scale(1.019); stroke-width: 1.962; stroke-dasharray: .72 2; stroke-dashoffset: -.14; }
-  7.06% { opacity: 1; transform: scale(1.054); stroke-width: 1.897; stroke-dasharray: .46 2; stroke-dashoffset: -.27; }
-  10.59% { opacity: 1; transform: scale(1.1); stroke-width: 1.818; stroke-dasharray: .2 2; stroke-dashoffset: -.4; }
-  10.6%, 32.93% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  32.94% { opacity: 1; transform: scale(.53); stroke-width: 3.774; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  39.06% { opacity: 1; transform: scale(.712); stroke-width: 2.808; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  45.18% { opacity: 1; transform: scale(.847); stroke-width: 2.361; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  51.29% { opacity: 1; transform: scale(.937); stroke-width: 2.134; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  57.41% { opacity: 1; transform: scale(.986); stroke-width: 2.028; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  63.53%, 100% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+  0% { transform: none; stroke-width: 2; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  0.1% { transform: scale(0.6); stroke-width: 3.333; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  5.64% { transform: scale(0.618); stroke-width: 3.235; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  13.16% { transform: scale(0.711); stroke-width: 2.812; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  21.15% { transform: scale(0.847); stroke-width: 2.361; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  29.14% { transform: scale(0.938); stroke-width: 2.132; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  37.6% { transform: scale(0.985); stroke-width: 2.03; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  47% { transform: scale(0.6); stroke-width: 3.333; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  52.88% { transform: scale(0.618); stroke-width: 3.235; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  60.72% { transform: scale(0.711); stroke-width: 2.812; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  69.05% { transform: scale(0.847); stroke-width: 2.361; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  77.38% { transform: scale(0.938); stroke-width: 2.132; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  86.2% { transform: scale(0.985); stroke-width: 2.03; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  96%, 100% { transform: none; stroke-width: 2; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-radio-inner {
-  0% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  2.12% { opacity: 1; transform: scale(1.033); stroke-width: 1.936; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  4.24% { opacity: 1; transform: scale(1.093); stroke-width: 1.83; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  6.35% { opacity: 1; transform: scale(1.17); stroke-width: 1.709; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  8.47% { opacity: 1; transform: scale(1.262); stroke-width: 1.584; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  10.59% { opacity: 1; transform: scale(1.367); stroke-width: 1.463; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  13.41% { opacity: 1; transform: scale(1.46); stroke-width: 1.37; stroke-dasharray: .824 2; stroke-dashoffset: -.088; }
-  16.24% { opacity: 1; transform: scale(1.553); stroke-width: 1.288; stroke-dasharray: .668 2; stroke-dashoffset: -.166; }
-  19.06% { opacity: 1; transform: scale(1.647); stroke-width: 1.215; stroke-dasharray: .512 2; stroke-dashoffset: -.244; }
-  21.88% { opacity: 1; transform: scale(1.74); stroke-width: 1.149; stroke-dasharray: .356 2; stroke-dashoffset: -.322; }
-  24.71% { opacity: 1; transform: scale(1.833); stroke-width: 1.091; stroke-dasharray: .2 2; stroke-dashoffset: -.4; }
-  24.72%, 61.16% { opacity: 0; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  61.18% { opacity: 1; transform: scale(.867); stroke-width: 2.308; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  65.88% { opacity: 1; transform: scale(.945); stroke-width: 2.116; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  70.59% { opacity: 1; transform: scale(.988); stroke-width: 2.024; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
-  75.29%, 100% { opacity: 1; transform: none; stroke-width: 2; stroke-dasharray: 1.1 2; stroke-dashoffset: 0; }
+  0% { transform: none; stroke-width: 2; animation-timing-function: steps(1, end); }
+  0.1% { transform: scale(0.5); stroke-width: 0; animation-timing-function: linear; }
+  5.64% { transform: scale(0.523); stroke-width: 0.392; animation-timing-function: linear; }
+  13.16% { transform: scale(0.639); stroke-width: 1.959; animation-timing-function: linear; }
+  21.15% { transform: scale(0.809); stroke-width: 2.473; animation-timing-function: linear; }
+  29.14% { transform: scale(0.922); stroke-width: 2.168; animation-timing-function: linear; }
+  37.6% { transform: scale(0.982); stroke-width: 2.037; animation-timing-function: linear; }
+  47% { transform: scale(0.5); stroke-width: 0; animation-timing-function: linear; }
+  52.88% { transform: scale(0.523); stroke-width: 0.392; animation-timing-function: linear; }
+  60.72% { transform: scale(0.639); stroke-width: 1.959; animation-timing-function: linear; }
+  69.05% { transform: scale(0.809); stroke-width: 2.473; animation-timing-function: linear; }
+  77.38% { transform: scale(0.922); stroke-width: 2.168; animation-timing-function: linear; }
+  86.2% { transform: scale(0.982); stroke-width: 2.037; animation-timing-function: linear; }
+  96%, 100% { transform: none; stroke-width: 2; }
 }
-@media (prefers-reduced-motion: reduce) { .la-radio .la-radio__dot, .la-radio .la-radio__outer, .la-radio .la-radio__inner { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-radio .la-radio__dot, .la-radio .la-radio__fx-gone, .la-radio .la-radio__outer, .la-radio .la-radio__inner { animation: none !important; } }
 `
 
 export function RadioIcon({ size = 24, animate, className, ...props }: RadioIconProps) {
@@ -76,13 +83,15 @@ export function RadioIcon({ size = 24, animate, className, ...props }: RadioIcon
       {...props}
     >
       <style>{css}</style>
+      <path className="la-radio__fx-gone" pathLength={1} d="M19.075 4.933a10 10 0 0 1 0 14.134" />
+      <path className="la-radio__fx-gone" pathLength={1} d="M4.925 19.067a10 10 0 0 1 0-14.134" />
       <g className="la-radio__outer">
         <path pathLength={1} d="M19.075 4.933a10 10 0 0 1 0 14.134" />
         <path pathLength={1} d="M4.925 19.067a10 10 0 0 1 0-14.134" />
       </g>
       <g className="la-radio__inner">
-        <path pathLength={1} d="M16.247 7.761a6 6 0 0 1 0 8.478" />
-        <path pathLength={1} d="M7.753 16.239a6 6 0 0 1 0-8.478" />
+        <path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
+        <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
       </g>
       <circle className="la-radio__dot" cx="12" cy="12" r="2" />
     </svg>

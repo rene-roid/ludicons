@@ -53,13 +53,9 @@ const css = `
   60.81%, 100% { opacity: 1; transform: none; }
 }
 @keyframes la-package-arrow-bend-up-left-playful-box {
-  0%, 34.74% { transform: none; animation-timing-function: steps(1, end); }
-  34.81% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44.44%, 68.81% { transform: none; animation-timing-function: steps(1, end); }
-  68.89% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77.04%, 79.93% { transform: none; animation-timing-function: steps(1, end); }
-  80% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91.85%, 100% { transform: none; }
+  0%, 66.5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  70.5% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82%, 100% { transform: none; }
 }
 @keyframes la-package-arrow-bend-up-left-playful-arrow {
   0%, 63.7% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }

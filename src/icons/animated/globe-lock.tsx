@@ -6,8 +6,8 @@ export interface GlobeLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Locked in place: the shackle swings open and the globe, let go, leans over and spins freely; the shackle snaps shut and
-// the globe is stopped dead, back upright, with a clunk (shared with earth-lock).
+// Locked in place: the shackle swings open and the globe, let go, leans over and spins; it slows and comes back
+// upright as the shackle closes, and the lock settles with a small press (shared with earth-lock).
 const css = `
 .la-globe-lock .la-globe-lock__fx-globe, .la-globe-lock .la-globe-lock__fx-line, .la-globe-lock .la-globe-lock__fx-meridian-1, .la-globe-lock .la-globe-lock__fx-meridian-2, .la-globe-lock .la-globe-lock__fx-meridian-3 { opacity: 0; }
 .la-globe-lock .la-globe-lock__axis { transform-box: view-box; transform-origin: 12px 12px; }
@@ -33,9 +33,9 @@ const css = `
   73%, 100% { opacity: 0; }
 }
 @keyframes la-globe-lock-tilt {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  42%, 70% { transform: rotate(13deg); animation-timing-function: linear; }
-  73%, 100% { transform: none; }
+  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34%, 42% { transform: rotate(13deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72%, 100% { transform: none; }
 }
 @keyframes la-globe-lock-meridian-1 {
   0% { opacity: 1; rx: 4px; stroke-dasharray: 0.205 0.795; stroke-dashoffset: -0.045; }
@@ -95,19 +95,18 @@ const css = `
   65.27% { opacity: 0; rx: 7.27px; stroke-dasharray: 0.205 0.795; stroke-dashoffset: -0.045; }
 }
 @keyframes la-globe-lock-jolt {
-  0%, 71% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: translate(-1px, 1px); animation-timing-function: steps(1, end); }
-  80%, 100% { transform: none; }
+  0%, 72% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { transform: translate(-.6px, .6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-globe-lock-lock {
-  0%, 71% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  0%, 71% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  79% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-globe-lock-shackle {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16%, 63% { transform: rotate(36deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  18%, 52% { transform: rotate(36deg); animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
   72%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-globe-lock .la-globe-lock__art, .la-globe-lock .la-globe-lock__fx-globe, .la-globe-lock .la-globe-lock__fx-line, .la-globe-lock .la-globe-lock__axis, .la-globe-lock .la-globe-lock__fx-meridian-1, .la-globe-lock .la-globe-lock__fx-meridian-2, .la-globe-lock .la-globe-lock__fx-meridian-3, .la-globe-lock .la-globe-lock__body, .la-globe-lock .la-globe-lock__lock, .la-globe-lock .la-globe-lock__shackle { animation: none !important; } }

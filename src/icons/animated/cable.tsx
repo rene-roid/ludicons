@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CableIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,60 +6,50 @@ export interface CableIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Live wire: the upper plug lights up solid and sends two long fat surges of power racing down the cable and round its
-// loops; the lower plug lights up as the first one hits it, and each hit shoots sparks out past its prongs.
+// Power goes through: the upper plug fills up, sends one surge down the cable and round its loops and empties behind
+// it, and the lower plug fills up as it arrives, holds the charge and empties again.
 const css = `
-.la-cable { overflow: visible; }
-.la-cable .la-cable__fx-a, .la-cable .la-cable__fx-b, .la-cable .la-cable__fx-surge-1, .la-cable .la-cable__fx-surge-2, .la-cable .la-cable__fx-spark { opacity: 0; }
-.la-cable:hover .la-cable__fx-a, .la-cable.la-on .la-cable__fx-a { animation: la-cable-fx-a 1.2s both; }
-.la-cable:hover .la-cable__fx-b, .la-cable.la-on .la-cable__fx-b { animation: la-cable-fx-b 1.2s both; }
-.la-cable:hover .la-cable__fx-surge-1, .la-cable.la-on .la-cable__fx-surge-1 { animation: la-cable-fx-surge-1 1.2s both; }
-.la-cable:hover .la-cable__fx-surge-2, .la-cable.la-on .la-cable__fx-surge-2 { animation: la-cable-fx-surge-2 1.2s both; }
-.la-cable:hover .la-cable__fx-spark, .la-cable.la-on .la-cable__fx-spark { animation: la-cable-fx-spark 1.2s both; }
+.la-cable .la-cable__fx-a, .la-cable .la-cable__fx-b, .la-cable .la-cable__fx-surge { opacity: 0; }
+.la-cable .la-cable__hole-a { transform-box: view-box; transform-origin: 5px 7.5px; }
+.la-cable .la-cable__hole-b { transform-box: view-box; transform-origin: 19px 16.5px; }
+.la-cable:hover .la-cable__fx-a, .la-cable.la-on .la-cable__fx-a { animation: la-cable-fx-a 1.1s both; }
+.la-cable:hover .la-cable__hole-a, .la-cable.la-on .la-cable__hole-a { animation: la-cable-hole-a 1.1s both; }
+.la-cable:hover .la-cable__fx-surge, .la-cable.la-on .la-cable__fx-surge { animation: la-cable-fx-surge 1.1s both; }
+.la-cable:hover .la-cable__fx-b, .la-cable.la-on .la-cable__fx-b { animation: la-cable-fx-b 1.1s both; }
+.la-cable:hover .la-cable__hole-b, .la-cable.la-on .la-cable__hole-b { animation: la-cable-hole-b 1.1s both; }
 @keyframes la-cable-fx-a {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; animation-timing-function: steps(1, end); }
-  56% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  0.09% { opacity: 1; animation-timing-function: steps(1, end); }
+  42.73%, 100% { opacity: 0; }
+}
+@keyframes la-cable-hole-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.27%, 21.82% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  41.82%, 100% { transform: none; }
+}
+@keyframes la-cable-fx-surge {
+  0% { opacity: 0; stroke-width: 2; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  15.45% { opacity: 1; stroke-width: 2; stroke-dashoffset: -.98; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  28.18% { opacity: 1; stroke-width: 4; stroke-dashoffset: -.67; animation-timing-function: linear; }
+  50.91% { opacity: 1; stroke-width: 4; stroke-dashoffset: .01; animation-timing-function: cubic-bezier(.3, .3, .6, 1); }
+  62.73% { opacity: 1; stroke-width: 2; stroke-dashoffset: .33; animation-timing-function: steps(1, end); }
+  62.82%, 100% { opacity: 0; stroke-width: 2; stroke-dashoffset: .33; }
 }
 @keyframes la-cable-fx-b {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  38% { opacity: 1; animation-timing-function: steps(1, end); }
-  89% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  50.91% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.45%, 100% { opacity: 0; }
 }
-@keyframes la-cable-fx-surge-1 {
-  0% { opacity: 0; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
-  7% { opacity: 1; stroke-dashoffset: -.98; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  42% { opacity: 1; stroke-dashoffset: .27; animation-timing-function: steps(1, end); }
-  42.1% { opacity: 0; stroke-dashoffset: .27; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-dashoffset: .27; }
+@keyframes la-cable-hole-b {
+  0%, 50.91% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  65.45%, 72.73% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.55%, 100% { transform: none; }
 }
-@keyframes la-cable-fx-surge-2 {
-  0% { opacity: 0; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
-  36% { opacity: 1; stroke-dashoffset: -.98; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  71% { opacity: 1; stroke-dashoffset: .27; animation-timing-function: steps(1, end); }
-  71.1% { opacity: 0; stroke-dashoffset: .27; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-dashoffset: .27; }
-}
-@keyframes la-cable-fx-spark {
-  0% { opacity: 0; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  39% { opacity: 1; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  50% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  56% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.75; animation-timing-function: steps(1, end); }
-  56.1% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  68% { opacity: 1; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  79% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  85% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.75; animation-timing-function: steps(1, end); }
-  85.1% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-cable .la-cable__fx-a, .la-cable .la-cable__fx-b, .la-cable .la-cable__fx-surge-1, .la-cable .la-cable__fx-surge-2, .la-cable .la-cable__fx-spark { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cable .la-cable__fx-a, .la-cable .la-cable__hole-a, .la-cable .la-cable__fx-surge, .la-cable .la-cable__fx-b, .la-cable .la-cable__hole-b { animation: none !important; } }
 `
 
 export function CableIcon({ size = 24, animate, className, ...props }: CableIconProps) {
+  const id = `la-cable-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -75,6 +65,16 @@ export function CableIcon({ size = 24, animate, className, ...props }: CableIcon
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`${id}-empty-a`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-cable__hole-a" fill="#000" stroke="none" d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" />
+        </mask>
+        <mask id={`${id}-empty-b`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <path className="la-cable__hole-b" fill="#000" stroke="none" d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" />
+        </mask>
+      </defs>
       <path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" />
       <path d="M17 21v-2" />
       <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" />
@@ -82,14 +82,13 @@ export function CableIcon({ size = 24, animate, className, ...props }: CableIcon
       <path d="M3 5V3" />
       <path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" />
       <path d="M7 5V3" />
-      {/* the surges, the two plugs lit up solid, and the sparks */}
-      <path className="la-cable__fx-surge-1" pathLength={1} strokeWidth={4} strokeDasharray=".27 2" d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" />
-      <path className="la-cable__fx-surge-2" pathLength={1} strokeWidth={4} strokeDasharray=".27 2" d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" />
-      <path className="la-cable__fx-a" fill="currentColor" d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" />
-      <path className="la-cable__fx-b" fill="currentColor" d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" />
-      <path className="la-cable__fx-spark" pathLength={1} d="m14.2 23.8-2.2 2.7" />
-      <path className="la-cable__fx-spark" pathLength={1} d="M19 24.5V28" />
-      <path className="la-cable__fx-spark" pathLength={1} d="m23.8 23.8 2.2 2.7" />
+      <path className="la-cable__fx-surge" pathLength={1} strokeDasharray=".32 2" d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" />
+      <g mask={`url(#${id}-empty-a)`}>
+        <path className="la-cable__fx-a" fill="currentColor" stroke="none" d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" />
+      </g>
+      <g mask={`url(#${id}-empty-b)`}>
+        <path className="la-cable__fx-b" fill="currentColor" stroke="none" d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" />
+      </g>
     </svg>
   )
 }

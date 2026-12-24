@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface EarbudsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,69 +6,62 @@ export interface EarbudsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Stereo test: the left bud plays, solid, with sound waves running out of its tip, then the right one, then both of
-// them together.
+// Left, right: sound fills the left bud from its stem up and leaves its tip in two waves, then the right one, and both
+// run clear again.
 const css = `
 .la-earbuds { overflow: visible; }
-.la-earbuds .la-earbuds__fx-bud-l, .la-earbuds .la-earbuds__fx-bud-r, .la-earbuds .la-earbuds__fx-near-l, .la-earbuds .la-earbuds__fx-far-l, .la-earbuds .la-earbuds__fx-near-r, .la-earbuds .la-earbuds__fx-far-r { opacity: 0; }
-.la-earbuds:hover .la-earbuds__fx-bud-l, .la-earbuds.la-on .la-earbuds__fx-bud-l { animation: la-earbuds-bud-l 1.15s both; }
-.la-earbuds:hover .la-earbuds__fx-bud-r, .la-earbuds.la-on .la-earbuds__fx-bud-r { animation: la-earbuds-bud-r 1.15s both; }
-.la-earbuds:hover .la-earbuds__fx-near-l, .la-earbuds.la-on .la-earbuds__fx-near-l { animation: la-earbuds-near-l 1.15s both; }
-.la-earbuds:hover .la-earbuds__fx-far-l, .la-earbuds.la-on .la-earbuds__fx-far-l { animation: la-earbuds-far-l 1.15s both; }
-.la-earbuds:hover .la-earbuds__fx-near-r, .la-earbuds.la-on .la-earbuds__fx-near-r { animation: la-earbuds-near-r 1.15s both; }
-.la-earbuds:hover .la-earbuds__fx-far-r, .la-earbuds.la-on .la-earbuds__fx-far-r { animation: la-earbuds-far-r 1.15s both; }
-@keyframes la-earbuds-bud-l {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  3% { opacity: 1; animation-timing-function: steps(1, end); }
-  27% { opacity: 0; animation-timing-function: steps(1, end); }
-  59% { opacity: 1; animation-timing-function: steps(1, end); }
-  84% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+.la-earbuds .la-earbuds__fx-ink-l, .la-earbuds .la-earbuds__fx-ink-r, .la-earbuds .la-earbuds__fx-bud, .la-earbuds .la-earbuds__fx-near-l, .la-earbuds .la-earbuds__fx-far-l, .la-earbuds .la-earbuds__fx-near-r, .la-earbuds .la-earbuds__fx-far-r { opacity: 0; }
+.la-earbuds:hover .la-earbuds__fx-bud, .la-earbuds.la-on .la-earbuds__fx-bud { animation: la-earbuds-fx-bud 1.15s both; }
+.la-earbuds:hover .la-earbuds__fx-ink-l, .la-earbuds.la-on .la-earbuds__fx-ink-l { animation: la-earbuds-fx-ink-l 1.15s both; }
+.la-earbuds:hover .la-earbuds__fx-ink-r, .la-earbuds.la-on .la-earbuds__fx-ink-r { animation: la-earbuds-fx-ink-r 1.15s both; }
+.la-earbuds:hover .la-earbuds__fx-near-l, .la-earbuds.la-on .la-earbuds__fx-near-l { animation: la-earbuds-fx-near-l 1.15s both; }
+.la-earbuds:hover .la-earbuds__fx-far-l, .la-earbuds.la-on .la-earbuds__fx-far-l { animation: la-earbuds-fx-far-l 1.15s both; }
+.la-earbuds:hover .la-earbuds__fx-near-r, .la-earbuds.la-on .la-earbuds__fx-near-r { animation: la-earbuds-fx-near-r 1.15s both; }
+.la-earbuds:hover .la-earbuds__fx-far-r, .la-earbuds.la-on .la-earbuds__fx-far-r { animation: la-earbuds-fx-far-r 1.15s both; }
+@keyframes la-earbuds-fx-bud {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.39%, 100% { opacity: 0; }
 }
-@keyframes la-earbuds-bud-r {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  31% { opacity: 1; animation-timing-function: steps(1, end); }
-  55% { opacity: 0; animation-timing-function: steps(1, end); }
-  59% { opacity: 1; animation-timing-function: steps(1, end); }
-  84% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-earbuds-fx-ink-l {
+  0% { opacity: 0; transform: translateY(21px); animation-timing-function: steps(1, end); }
+  0% { opacity: 1; transform: translateY(21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 66.09% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.91% { opacity: 1; transform: translateY(21px); animation-timing-function: steps(1, end); }
+  94%, 100% { opacity: 0; transform: translateY(21px); }
 }
-@keyframes la-earbuds-near-l {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  6% { opacity: 1; animation-timing-function: steps(1, end); }
-  20% { opacity: 0; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; animation-timing-function: steps(1, end); }
-  76% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-earbuds-fx-ink-r {
+  0% { opacity: 0; transform: translateY(21px); animation-timing-function: steps(1, end); }
+  17.39% { opacity: 1; transform: translateY(21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.39%, 71.3% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.52% { opacity: 1; transform: translateY(21px); animation-timing-function: steps(1, end); }
+  96.61%, 100% { opacity: 0; transform: translateY(21px); }
 }
-@keyframes la-earbuds-far-l {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  13% { opacity: 1; animation-timing-function: steps(1, end); }
-  27% { opacity: 0; animation-timing-function: steps(1, end); }
-  69% { opacity: 1; animation-timing-function: steps(1, end); }
-  83% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-earbuds-fx-near-l {
+  0%, 16.52% { opacity: 0; transform: translateX(1.5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  25.22%, 48.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.52%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-earbuds-near-r {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  34% { opacity: 1; animation-timing-function: steps(1, end); }
-  48% { opacity: 0; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; animation-timing-function: steps(1, end); }
-  76% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-earbuds-fx-far-l {
+  0%, 23.48% { opacity: 0; transform: translateX(1.5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  32.17%, 55.65% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.48%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-earbuds-far-r {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  41% { opacity: 1; animation-timing-function: steps(1, end); }
-  55% { opacity: 0; animation-timing-function: steps(1, end); }
-  69% { opacity: 1; animation-timing-function: steps(1, end); }
-  83% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-earbuds-fx-near-r {
+  0%, 33.91% { opacity: 0; transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  42.61%, 59.13% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.96%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-earbuds .la-earbuds__fx-bud-l, .la-earbuds .la-earbuds__fx-bud-r, .la-earbuds .la-earbuds__fx-near-l, .la-earbuds .la-earbuds__fx-far-l, .la-earbuds .la-earbuds__fx-near-r, .la-earbuds .la-earbuds__fx-far-r { animation: none !important; } }
+@keyframes la-earbuds-fx-far-r {
+  0%, 40.87% { opacity: 0; transform: translateX(-1.5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  49.57%, 66.09% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73.91%, 100% { opacity: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-earbuds .la-earbuds__fx-bud, .la-earbuds .la-earbuds__fx-ink-l, .la-earbuds .la-earbuds__fx-ink-r, .la-earbuds .la-earbuds__fx-near-l, .la-earbuds .la-earbuds__fx-far-l, .la-earbuds .la-earbuds__fx-near-r, .la-earbuds .la-earbuds__fx-far-r { animation: none !important; } }
 `
 
 export function EarbudsIcon({ size = 24, animate, className, ...props }: EarbudsIconProps) {
+  const id = `la-earbuds-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -84,11 +77,14 @@ export function EarbudsIcon({ size = 24, animate, className, ...props }: Earbuds
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`${id}-left`}><path className="la-earbuds__fx-ink-l" d="M0 0h11.5v23H0z" /></clipPath>
+        <clipPath id={`${id}-right`}><path className="la-earbuds__fx-ink-r" d="M12.5 0H24v23H12.5z" /></clipPath>
+      </defs>
       <path d="M18 3a4 4 90 0 0-4 4v12a2 2 90 0 0 4 0v-8a5 5 90 0 0 3.75-1.693 1 1 90 0 0 .25-.661V5.354a1 1 90 0 0-.25-.661A5 5 90 0 0 18 3" />
       <path d="M6 3a4 4 0 0 1 4 4v12a2 2 0 0 1-4 0v-8a5 5 0 0 1-3.75-1.693A1 1 0 0 1 2 8.646V5.354a1 1 0 0 1 .25-.661A5 5 0 0 1 6 3" />
-      {/* the buds filled in while they play, and the sound coming out of their tips */}
-      <path className="la-earbuds__fx-bud-l" fill="currentColor" d="M6 3a4 4 0 0 1 4 4v12a2 2 0 0 1-4 0v-8a5 5 0 0 1-3.75-1.693A1 1 0 0 1 2 8.646V5.354a1 1 0 0 1 .25-.661A5 5 0 0 1 6 3" />
-      <path className="la-earbuds__fx-bud-r" fill="currentColor" d="M18 3a4 4 90 0 0-4 4v12a2 2 90 0 0 4 0v-8a5 5 90 0 0 3.75-1.693 1 1 90 0 0 .25-.661V5.354a1 1 90 0 0-.25-.661A5 5 90 0 0 18 3" />
+      <g clipPath={`url(#${id}-left)`}><path className="la-earbuds__fx-bud" fill="currentColor" d="M6 3a4 4 0 0 1 4 4v12a2 2 0 0 1-4 0v-8a5 5 0 0 1-3.75-1.693A1 1 0 0 1 2 8.646V5.354a1 1 0 0 1 .25-.661A5 5 0 0 1 6 3" /></g>
+      <g clipPath={`url(#${id}-right)`}><path className="la-earbuds__fx-bud" fill="currentColor" d="M18 3a4 4 90 0 0-4 4v12a2 2 90 0 0 4 0v-8a5 5 90 0 0 3.75-1.693 1 1 90 0 0 .25-.661V5.354a1 1 90 0 0-.25-.661A5 5 90 0 0 18 3" /></g>
       <path className="la-earbuds__fx-near-l" d="M-.9 4.2a5 5 0 0 0 0 5.6" />
       <path className="la-earbuds__fx-far-l" d="M-3.9 2.6a8 8 0 0 0 0 8.8" />
       <path className="la-earbuds__fx-near-r" d="M24.9 4.2a5 5 0 0 1 0 5.6" />

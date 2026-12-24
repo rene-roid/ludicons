@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface SlidersHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,120 +6,60 @@ export interface SlidersHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Sound desk: the three faders ride the beat, the outer two up while the middle one is down and back again, then all
-// of them pushed to full, the track swelling into a thick level bar behind each one; then the mix slides back to
-// where it was set.
+// Trying another mix: the three knobs glide along their tracks to a new setting one after another, stay there for
+// a beat and glide back to where they were set.
 const css = `
-.la-sliders-horizontal .la-sliders-horizontal__fx-track, .la-sliders-horizontal .la-sliders-horizontal__fx-level { opacity: 0; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__line, .la-sliders-horizontal.la-on .la-sliders-horizontal__line { animation: la-sliders-horizontal-line 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__fx-track, .la-sliders-horizontal.la-on .la-sliders-horizontal__fx-track { animation: la-sliders-horizontal-track 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__knob-1, .la-sliders-horizontal.la-on .la-sliders-horizontal__knob-1 { animation: la-sliders-horizontal-knob-1 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__track-1, .la-sliders-horizontal.la-on .la-sliders-horizontal__track-1 { animation: la-sliders-horizontal-track-1 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__level-1, .la-sliders-horizontal.la-on .la-sliders-horizontal__level-1 { animation: la-sliders-horizontal-level-1 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__knob-2, .la-sliders-horizontal.la-on .la-sliders-horizontal__knob-2 { animation: la-sliders-horizontal-knob-2 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__track-2, .la-sliders-horizontal.la-on .la-sliders-horizontal__track-2 { animation: la-sliders-horizontal-track-2 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__level-2, .la-sliders-horizontal.la-on .la-sliders-horizontal__level-2 { animation: la-sliders-horizontal-level-2 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__knob-3, .la-sliders-horizontal.la-on .la-sliders-horizontal__knob-3 { animation: la-sliders-horizontal-knob-3 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__track-3, .la-sliders-horizontal.la-on .la-sliders-horizontal__track-3 { animation: la-sliders-horizontal-track-3 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__level-3, .la-sliders-horizontal.la-on .la-sliders-horizontal__level-3 { animation: la-sliders-horizontal-level-3 1.15s both; }
-.la-sliders-horizontal:hover .la-sliders-horizontal__fx-level, .la-sliders-horizontal.la-on .la-sliders-horizontal__fx-level { animation: la-sliders-horizontal-level 1.15s both; }
+.la-sliders-horizontal .la-sliders-horizontal__fx-track-one { opacity: 0; }
+.la-sliders-horizontal .la-sliders-horizontal__fx-track-two { opacity: 0; }
+.la-sliders-horizontal .la-sliders-horizontal__fx-track-three { opacity: 0; }
+.la-sliders-horizontal:hover .la-sliders-horizontal__line, .la-sliders-horizontal.la-on .la-sliders-horizontal__line { animation: la-sliders-horizontal-line 1s both; }
+.la-sliders-horizontal:hover .la-sliders-horizontal__knob-one, .la-sliders-horizontal.la-on .la-sliders-horizontal__knob-one { animation: la-sliders-horizontal-knob-one 1s both; }
+.la-sliders-horizontal:hover .la-sliders-horizontal__fx-track-one, .la-sliders-horizontal.la-on .la-sliders-horizontal__fx-track-one { animation: la-sliders-horizontal-fx-track-one 1s both; }
+.la-sliders-horizontal:hover .la-sliders-horizontal__knob-two, .la-sliders-horizontal.la-on .la-sliders-horizontal__knob-two { animation: la-sliders-horizontal-knob-two 1s both; }
+.la-sliders-horizontal:hover .la-sliders-horizontal__fx-track-two, .la-sliders-horizontal.la-on .la-sliders-horizontal__fx-track-two { animation: la-sliders-horizontal-fx-track-two 1s both; }
+.la-sliders-horizontal:hover .la-sliders-horizontal__knob-three, .la-sliders-horizontal.la-on .la-sliders-horizontal__knob-three { animation: la-sliders-horizontal-knob-three 1s both; }
+.la-sliders-horizontal:hover .la-sliders-horizontal__fx-track-three, .la-sliders-horizontal.la-on .la-sliders-horizontal__fx-track-three { animation: la-sliders-horizontal-fx-track-three 1s both; }
 @keyframes la-sliders-horizontal-line {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.74% { opacity: 0; animation-timing-function: steps(1, end); }
-  99.13%, 100% { opacity: 1; }
+  1% { opacity: 0; animation-timing-function: steps(1, end); }
+  97.5%, 100% { opacity: 1; }
 }
-@keyframes la-sliders-horizontal-track {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  1.74% { opacity: 1; animation-timing-function: steps(1, end); }
-  99.13%, 100% { opacity: 0; }
+@keyframes la-sliders-horizontal-knob-one {
+  0%, 0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  34%, 47% { transform: translate(-6px, 0px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  85%, 100% { transform: none; }
 }
-@keyframes la-sliders-horizontal-knob-1 {
-  0% { transform: none; animation-timing-function: linear; }
-  3.48% { transform: translateX(0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { transform: translateX(6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { transform: translateX(-7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { transform: translateX(6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { transform: translateX(6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { transform: translateX(0px); }
+@keyframes la-sliders-horizontal-fx-track-one {
+  0% { opacity: 1; stroke-dasharray: 7 4 40; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  34%, 47% { opacity: 1; stroke-dasharray: 1 4 40; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  85% { opacity: 1; stroke-dasharray: 7 4 40; animation-timing-function: steps(1, end); }
+  97.5%, 100% { opacity: 0; stroke-dasharray: 7 4 40; }
 }
-@keyframes la-sliders-horizontal-track-1 {
-  0% { stroke-dasharray: 7 4 40; animation-timing-function: linear; }
-  3.48% { stroke-dasharray: 7 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { stroke-dasharray: 13 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { stroke-dasharray: 0 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { stroke-dasharray: 13 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { stroke-dasharray: 13 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { stroke-dasharray: 7 4 40; }
+@keyframes la-sliders-horizontal-knob-two {
+  0%, 7% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  41%, 52% { transform: translate(8px, 0px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  90%, 100% { transform: none; }
 }
-@keyframes la-sliders-horizontal-level-1 {
-  0% { stroke-dasharray: 7 40; stroke-width: 2; animation-timing-function: linear; }
-  3.48% { stroke-dasharray: 7 40; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { stroke-dasharray: 13 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { stroke-dasharray: 0 40; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { stroke-dasharray: 13 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { stroke-dasharray: 13 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { stroke-dasharray: 7 40; stroke-width: 2; }
+@keyframes la-sliders-horizontal-fx-track-two {
+  0% { opacity: 0; stroke-dasharray: 5 4 40; animation-timing-function: steps(1, end); }
+  1%, 7% { opacity: 1; stroke-dasharray: 5 4 40; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  41%, 52% { opacity: 1; stroke-dasharray: 13 4 40; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  90% { opacity: 1; stroke-dasharray: 5 4 40; animation-timing-function: steps(1, end); }
+  97.5%, 100% { opacity: 0; stroke-dasharray: 5 4 40; }
 }
-@keyframes la-sliders-horizontal-knob-2 {
-  0% { transform: none; animation-timing-function: linear; }
-  3.48% { transform: translateX(0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { transform: translateX(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { transform: translateX(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { transform: translateX(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { transform: translateX(0px); }
+@keyframes la-sliders-horizontal-knob-three {
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  48%, 57% { transform: translate(-8px, 0px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  95%, 100% { transform: none; }
 }
-@keyframes la-sliders-horizontal-track-2 {
-  0% { stroke-dasharray: 5 4 40; animation-timing-function: linear; }
-  3.48% { stroke-dasharray: 5 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { stroke-dasharray: 1 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { stroke-dasharray: 14 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { stroke-dasharray: 14 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { stroke-dasharray: 14 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { stroke-dasharray: 5 4 40; }
+@keyframes la-sliders-horizontal-fx-track-three {
+  0% { opacity: 0; stroke-dasharray: 9 4 40; animation-timing-function: steps(1, end); }
+  1%, 14% { opacity: 1; stroke-dasharray: 9 4 40; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  48%, 57% { opacity: 1; stroke-dasharray: 1 4 40; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  95% { opacity: 1; stroke-dasharray: 9 4 40; animation-timing-function: steps(1, end); }
+  97.5%, 100% { opacity: 0; stroke-dasharray: 9 4 40; }
 }
-@keyframes la-sliders-horizontal-level-2 {
-  0% { stroke-dasharray: 5 40; stroke-width: 2; animation-timing-function: linear; }
-  3.48% { stroke-dasharray: 5 40; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { stroke-dasharray: 1 40; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { stroke-dasharray: 14 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { stroke-dasharray: 14 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { stroke-dasharray: 14 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { stroke-dasharray: 5 40; stroke-width: 2; }
-}
-@keyframes la-sliders-horizontal-knob-3 {
-  0% { transform: none; animation-timing-function: linear; }
-  3.48% { transform: translateX(0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { transform: translateX(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { transform: translateX(-9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { transform: translateX(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { transform: translateX(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { transform: translateX(0px); }
-}
-@keyframes la-sliders-horizontal-track-3 {
-  0% { stroke-dasharray: 9 4 40; animation-timing-function: linear; }
-  3.48% { stroke-dasharray: 9 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { stroke-dasharray: 13 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { stroke-dasharray: 0 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { stroke-dasharray: 13 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { stroke-dasharray: 13 4 40; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { stroke-dasharray: 9 4 40; }
-}
-@keyframes la-sliders-horizontal-level-3 {
-  0% { stroke-dasharray: 9 40; stroke-width: 2; animation-timing-function: linear; }
-  3.48% { stroke-dasharray: 9 40; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20% { stroke-dasharray: 13 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.74% { stroke-dasharray: 0 40; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.48% { stroke-dasharray: 13 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.78% { stroke-dasharray: 13 40; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.26%, 100% { stroke-dasharray: 9 40; stroke-width: 2; }
-}
-@keyframes la-sliders-horizontal-level {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  1.74% { opacity: 1; animation-timing-function: steps(1, end); }
-  99.13%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-sliders-horizontal .la-sliders-horizontal__line, .la-sliders-horizontal .la-sliders-horizontal__fx-track, .la-sliders-horizontal .la-sliders-horizontal__knob-1, .la-sliders-horizontal .la-sliders-horizontal__track-1, .la-sliders-horizontal .la-sliders-horizontal__level-1, .la-sliders-horizontal .la-sliders-horizontal__knob-2, .la-sliders-horizontal .la-sliders-horizontal__track-2, .la-sliders-horizontal .la-sliders-horizontal__level-2, .la-sliders-horizontal .la-sliders-horizontal__knob-3, .la-sliders-horizontal .la-sliders-horizontal__track-3, .la-sliders-horizontal .la-sliders-horizontal__level-3, .la-sliders-horizontal .la-sliders-horizontal__fx-level { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sliders-horizontal .la-sliders-horizontal__line, .la-sliders-horizontal .la-sliders-horizontal__knob-one, .la-sliders-horizontal .la-sliders-horizontal__fx-track-one, .la-sliders-horizontal .la-sliders-horizontal__knob-two, .la-sliders-horizontal .la-sliders-horizontal__fx-track-two, .la-sliders-horizontal .la-sliders-horizontal__knob-three, .la-sliders-horizontal .la-sliders-horizontal__fx-track-three { animation: none !important; } }
 `
 
 export function SlidersHorizontalIcon({ size = 24, animate, className, ...props }: SlidersHorizontalIconProps) {
@@ -146,15 +86,12 @@ export function SlidersHorizontalIcon({ size = 24, animate, className, ...props 
         <path d="M21 5h-7" />
         <path d="M8 12H3" />
       </g>
-      <g className="la-sliders-horizontal__fx-track"><path className="la-sliders-horizontal__fx-track-1 la-sliders-horizontal__track-1" d="M3 5h18" /></g>
-      <g className="la-sliders-horizontal__fx-level"><path className="la-sliders-horizontal__fx-level-1 la-sliders-horizontal__level-1" d="M3 5h18" /></g>
-      <g className="la-sliders-horizontal__fx-track"><path className="la-sliders-horizontal__fx-track-2 la-sliders-horizontal__track-2" d="M3 12h18" /></g>
-      <g className="la-sliders-horizontal__fx-level"><path className="la-sliders-horizontal__fx-level-2 la-sliders-horizontal__level-2" d="M3 12h18" /></g>
-      <g className="la-sliders-horizontal__fx-track"><path className="la-sliders-horizontal__fx-track-3 la-sliders-horizontal__track-3" d="M3 19h18" /></g>
-      <g className="la-sliders-horizontal__fx-level"><path className="la-sliders-horizontal__fx-level-3 la-sliders-horizontal__level-3" d="M3 19h18" /></g>
-      <path className="la-sliders-horizontal__knob-1" d="M14 3v4" />
-      <path className="la-sliders-horizontal__knob-2" d="M8 10v4" />
-      <path className="la-sliders-horizontal__knob-3" d="M16 17v4" />
+      <path className="la-sliders-horizontal__fx-track-one" d="M3 5h18" />
+      <path className="la-sliders-horizontal__knob-one" d="M14 3v4" />
+      <path className="la-sliders-horizontal__fx-track-two" d="M3 12h18" />
+      <path className="la-sliders-horizontal__knob-two" d="M8 10v4" />
+      <path className="la-sliders-horizontal__fx-track-three" d="M3 19h18" />
+      <path className="la-sliders-horizontal__knob-three" d="M16 17v4" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CassetteTapeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,61 +6,37 @@ export interface CassetteTapeIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Side A: play is pressed and both reels start to turn, their three spokes flashing round, and as the music plays
-// the cassette fills up with ink from left to right like a progress bar; at the end of the tape it clicks to a
-// stop, and then it is all wound back in one whirr.
+// The tape plays: the reels open up and show their three spokes, turn together, slowly at first, and close again as
+// they come to a stop.
 const css = `
-.la-cassette-tape .la-cassette-tape__fx-ink, .la-cassette-tape .la-cassette-tape__fx-reels { opacity: 0; }
-.la-cassette-tape .la-cassette-tape__hub-l { transform-box: view-box; transform-origin: 8px 10px; }
-.la-cassette-tape .la-cassette-tape__hub-r { transform-box: view-box; transform-origin: 16px 10px; }
-.la-cassette-tape:hover .la-cassette-tape__body, .la-cassette-tape.la-on .la-cassette-tape__body { animation: la-cassette-tape-body 1.2s both; }
-.la-cassette-tape:hover .la-cassette-tape__rings, .la-cassette-tape.la-on .la-cassette-tape__rings { animation: la-cassette-tape-rings 1.2s both; }
-.la-cassette-tape:hover .la-cassette-tape__fx-reels, .la-cassette-tape.la-on .la-cassette-tape__fx-reels { animation: la-cassette-tape-reels 1.2s both; }
-.la-cassette-tape:hover .la-cassette-tape__fx-ink, .la-cassette-tape.la-on .la-cassette-tape__fx-ink { animation: la-cassette-tape-ink 1.2s both; }
-.la-cassette-tape:hover .la-cassette-tape__level, .la-cassette-tape.la-on .la-cassette-tape__level { animation: la-cassette-tape-level 1.2s both; }
-.la-cassette-tape:hover .la-cassette-tape__hub-l, .la-cassette-tape.la-on .la-cassette-tape__hub-l { animation: la-cassette-tape-hub-l 1.2s both; }
-.la-cassette-tape:hover .la-cassette-tape__hub-r, .la-cassette-tape.la-on .la-cassette-tape__hub-r { animation: la-cassette-tape-hub-l 1.2s both; }
-@keyframes la-cassette-tape-body {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  4.17% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.17%, 62.92% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65.83% { transform: translateY(0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71.67%, 100% { transform: none; }
+.la-cassette-tape .la-cassette-tape__ring-l, .la-cassette-tape .la-cassette-tape__fx-hub-l { transform-box: view-box; transform-origin: 8px 10px; }
+.la-cassette-tape .la-cassette-tape__ring-r, .la-cassette-tape .la-cassette-tape__fx-hub-r { transform-box: view-box; transform-origin: 16px 10px; }
+.la-cassette-tape .la-cassette-tape__fx-hub-l, .la-cassette-tape .la-cassette-tape__fx-hub-r { opacity: 0; }
+.la-cassette-tape:hover .la-cassette-tape__ring-l, .la-cassette-tape.la-on .la-cassette-tape__ring-l, .la-cassette-tape:hover .la-cassette-tape__ring-r, .la-cassette-tape.la-on .la-cassette-tape__ring-r { animation: la-cassette-tape-ring-l 1.1s both; }
+.la-cassette-tape:hover .la-cassette-tape__tape, .la-cassette-tape.la-on .la-cassette-tape__tape { animation: la-cassette-tape-tape 1.1s both; }
+.la-cassette-tape:hover .la-cassette-tape__fx-hub-l, .la-cassette-tape.la-on .la-cassette-tape__fx-hub-l, .la-cassette-tape:hover .la-cassette-tape__fx-hub-r, .la-cassette-tape.la-on .la-cassette-tape__fx-hub-r { animation: la-cassette-tape-fx-hub-l 1.1s both; }
+@keyframes la-cassette-tape-ring-l {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.27%, 78.18% { transform: scale(1.5); stroke-width: 1.33px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.36%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-cassette-tape-rings {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  5% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.08%, 100% { opacity: 1; }
+@keyframes la-cassette-tape-tape {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.27%, 78.18% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.36%, 100% { transform: none; }
 }
-@keyframes la-cassette-tape-reels {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  5% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.08%, 100% { opacity: 0; }
+@keyframes la-cassette-tape-fx-hub-l {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  5.45% { opacity: 1; transform: scale(0); animation-timing-function: linear; }
+  20% { opacity: 1; transform: rotate(40deg); animation-timing-function: cubic-bezier(.3, .3, .6, .9); }
+  80% { opacity: 1; transform: rotate(460deg); animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  93.64% { opacity: 1; transform: rotate(480deg) scale(0); animation-timing-function: steps(1, end); }
+  93.73%, 100% { opacity: 0; transform: scale(0); }
 }
-@keyframes la-cassette-tape-ink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  91.67%, 100% { opacity: 0; }
-}
-@keyframes la-cassette-tape-level {
-  0%, 7.5% { transform: translateX(-20px); animation-timing-function: cubic-bezier(.3, 0, .8, .9); }
-  63.33%, 69.17% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  91.67% { transform: translateX(-20px); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
-}
-@keyframes la-cassette-tape-hub-l {
-  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .8, .9); }
-  63.33%, 69.17% { transform: rotate(480deg); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  91.67%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-cassette-tape .la-cassette-tape__body, .la-cassette-tape .la-cassette-tape__rings, .la-cassette-tape .la-cassette-tape__fx-reels, .la-cassette-tape .la-cassette-tape__fx-ink, .la-cassette-tape .la-cassette-tape__level, .la-cassette-tape .la-cassette-tape__hub-l, .la-cassette-tape .la-cassette-tape__hub-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cassette-tape .la-cassette-tape__ring-l, .la-cassette-tape .la-cassette-tape__ring-r, .la-cassette-tape .la-cassette-tape__tape, .la-cassette-tape .la-cassette-tape__fx-hub-l, .la-cassette-tape .la-cassette-tape__fx-hub-r { animation: none !important; } }
 `
 
 export function CassetteTapeIcon({ size = 24, animate, className, ...props }: CassetteTapeIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const playedId = `la-cassette-tape-played-${uid}`
-  const windowsId = `la-cassette-tape-windows-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -76,35 +52,13 @@ export function CassetteTapeIcon({ size = 24, animate, className, ...props }: Ca
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={playedId}>
-          <path className="la-cassette-tape__level" d="M2 4h20v16H2z" />
-        </clipPath>
-        <mask id={windowsId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <circle cx="8" cy="10" r="3.2" fill="#000" stroke="none" />
-          <circle cx="16" cy="10" r="3.2" fill="#000" stroke="none" />
-          <path fill="#000" stroke="none" d="m6 21 .7-3.9A1.4 1.4 0 0 1 8.1 16h7.8a1.4 1.4 0 0 1 1.4 1l.7 4" />
-        </mask>
-      </defs>
-      <g className="la-cassette-tape__body">
-        <rect width="20" height="16" x="2" y="4" rx="2" />
-        <g className="la-cassette-tape__rings">
-          <circle cx="8" cy="10" r="2" />
-          <path d="M8 12h8" />
-          <circle cx="16" cy="10" r="2" />
-        </g>
-        <path d="m6 20 .7-2.9A1.4 1.4 0 0 1 8.1 16h7.8a1.4 1.4 0 0 1 1.4 1l.7 3" />
-        <g clipPath={`url(#${playedId})`}>
-          <path className="la-cassette-tape__fx-ink" mask={`url(#${windowsId})`} fill="currentColor" stroke="none" d="M3 4h18v16H3z" />
-        </g>
-        <g className="la-cassette-tape__fx-reels" strokeWidth="1.3">
-          <circle className="la-cassette-tape__fx-reels-in" cx="8" cy="10" r="3" />
-          <circle className="la-cassette-tape__fx-reels-in" cx="16" cy="10" r="3" />
-          <path className="la-cassette-tape__fx-reels-in la-cassette-tape__hub-l" d="M8 10V7.5M8 10l2.17 1.25M8 10l-2.17 1.25" />
-          <path className="la-cassette-tape__fx-reels-in la-cassette-tape__hub-r" d="M16 10V7.5M16 10l2.17 1.25M16 10l-2.17 1.25" />
-        </g>
-      </g>
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <circle className="la-cassette-tape__ring-l" cx="8" cy="10" r="2" />
+      <path className="la-cassette-tape__tape" d="M8 12h8" />
+      <circle className="la-cassette-tape__ring-r" cx="16" cy="10" r="2" />
+      <path d="m6 20 .7-2.9A1.4 1.4 0 0 1 8.1 16h7.8a1.4 1.4 0 0 1 1.4 1l.7 3" />
+      <path className="la-cassette-tape__fx-hub-l" strokeWidth="1.3" d="M8 10V7.4M8 10l2.25 1.3M8 10l-2.25 1.3" />
+      <path className="la-cassette-tape__fx-hub-r" strokeWidth="1.3" d="M16 10V7.4M16 10l2.25 1.3M16 10l-2.25 1.3" />
     </svg>
   )
 }

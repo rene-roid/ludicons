@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CopySlashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,36 @@ export interface CopySlashIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Sliced: the front sheet slides onto the original, so the two are one page; the slash strikes right across it from
-// corner to corner and cuts it in two, one half drops off, is held, and is put back; then the copy is pulled off
-// whole and laid in its place.
+// Not this copy: the front sheet slides onto the one behind, so the two are one page; the slash, drawn back on the
+// way, is struck across it in white as ink runs down over the page, and the sheet is pulled off solid and laid in its
+// place, where the ink runs out.
 const css = `
-.la-copy-slash__sheet { transform-box: view-box; transform-origin: 15px 15px; }
-.la-copy-slash__fx-knife { opacity: 0; transform-box: view-box; transform-origin: 15px 15px; }
-.la-copy-slash__fx-upper, .la-copy-slash__fx-lower { opacity: 0; }
-.la-copy-slash:hover .la-copy-slash__sheet, .la-copy-slash.la-on .la-copy-slash__sheet { animation: la-copy-slash-sheet 1.03s both; }
-.la-copy-slash:hover .la-copy-slash__whole, .la-copy-slash.la-on .la-copy-slash__whole { animation: la-copy-slash-whole 1.03s both; }
-.la-copy-slash:hover .la-copy-slash__slash, .la-copy-slash.la-on .la-copy-slash__slash { animation: la-copy-slash-slash 1.03s both; }
-.la-copy-slash:hover .la-copy-slash__fx-knife, .la-copy-slash.la-on .la-copy-slash__fx-knife { animation: la-copy-slash-knife 1.03s both; }
-.la-copy-slash:hover .la-copy-slash__fx-upper, .la-copy-slash.la-on .la-copy-slash__fx-upper { animation: la-copy-slash-upper 1.03s both; }
-.la-copy-slash:hover .la-copy-slash__fx-lower, .la-copy-slash.la-on .la-copy-slash__fx-lower { animation: la-copy-slash-lower 1.03s both; }
+.la-copy-slash .la-copy-slash__fx-ink { opacity: 0; }
+.la-copy-slash:hover .la-copy-slash__sheet, .la-copy-slash.la-on .la-copy-slash__sheet { animation: la-copy-slash-sheet 1.05s both; }
+.la-copy-slash:hover .la-copy-slash__fx-ink, .la-copy-slash.la-on .la-copy-slash__fx-ink { animation: la-copy-slash-ink 1.05s both; }
+.la-copy-slash:hover .la-copy-slash__mark, .la-copy-slash.la-on .la-copy-slash__mark { animation: la-copy-slash-mark 1.05s both; }
 @keyframes la-copy-slash-sheet {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  13.59% { transform: translate(-2px, -2px); animation-timing-function: steps(1, end); }
-  13.69% { transform: translate(-6px, -6px); animation-timing-function: steps(1, end); }
-  67.96% { transform: translate(-1.6px, -1.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  87.38%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  24.35%, 41.5% { transform: translate(-6px, -6px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  65%, 100% { transform: none; }
 }
-@keyframes la-copy-slash-whole {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  29.13% { opacity: 0; animation-timing-function: steps(1, end); }
-  64.08%, 100% { opacity: 1; }
+@keyframes la-copy-slash-ink {
+  0% { opacity: 0; transform: translateY(-15px); animation-timing-function: steps(1, end); }
+  23.48% { opacity: 1; transform: translateY(-15px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  41.5%, 67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  91% { opacity: 1; transform: translateY(15px); animation-timing-function: steps(1, end); }
+  91.2%, 100% { opacity: 0; transform: translateY(15px); }
 }
-@keyframes la-copy-slash-slash {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  20.39% { opacity: 0; animation-timing-function: steps(1, end); }
-  64.08%, 100% { opacity: 1; }
+@keyframes la-copy-slash-mark {
+  0%, 5.22% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  24.35%, 28.7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.6; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  43.48%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-copy-slash-knife {
-  0% { opacity: 0; stroke-width: 2px; transform: none; animation-timing-function: steps(1, end); }
-  20.39% { opacity: 1; stroke-width: 2px; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29.13% { opacity: 1; stroke-width: .9px; transform: scale(2.23); animation-timing-function: steps(1, end); }
-  29.22%, 100% { opacity: 0; stroke-width: .9px; transform: scale(2.23); }
-}
-@keyframes la-copy-slash-upper {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  29.13% { opacity: 1; animation-timing-function: steps(1, end); }
-  64.08%, 100% { opacity: 0; }
-}
-@keyframes la-copy-slash-lower {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  29.13% { opacity: 1; transform: translate(1.5px, 1.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.81% { opacity: 1; transform: translate(5px, 5px); }
-  53.4% { opacity: 1; transform: translate(5px, 5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63.98% { opacity: 1; transform: translate(1.5px, 1.5px); animation-timing-function: steps(1, end); }
-  64.08%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-copy-slash .la-copy-slash__sheet, .la-copy-slash .la-copy-slash__whole, .la-copy-slash .la-copy-slash__slash, .la-copy-slash .la-copy-slash__fx-knife, .la-copy-slash .la-copy-slash__fx-upper, .la-copy-slash .la-copy-slash__fx-lower { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-copy-slash .la-copy-slash__sheet, .la-copy-slash .la-copy-slash__fx-ink, .la-copy-slash .la-copy-slash__mark { animation: none !important; } }
 `
 
 export function CopySlashIcon({ size = 24, animate, className, ...props }: CopySlashIconProps) {
+  const id = `la-copy-slash-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,15 +51,40 @@ export function CopySlashIcon({ size = 24, animate, className, ...props }: CopyS
       {...props}
     >
       <style>{css}</style>
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      <defs>
+        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g className="la-copy-slash__sheet">
+            <rect x="8" y="8" width="14" height="14" rx="2" fill="#000" stroke="#000" strokeWidth={5} />
+          </g>
+        </mask>
+        <clipPath id={`${id}-page`}>
+          <rect x="8" y="8" width="14" height="14" rx="2" />
+        </clipPath>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <line className="la-copy-slash__mark" pathLength={1} x1="12" x2="18" y1="18" y2="12" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-copy-slash__fx-ink" fill="#000" stroke="none" d="M7 8h16v14H7z" />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-behind)`}>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </g>
       <g className="la-copy-slash__sheet">
-        <g className="la-copy-slash__whole">
-          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <g mask={`url(#${id}-bare)`}>
+          <line className="la-copy-slash__mark" pathLength={1} x1="12" x2="18" y1="18" y2="12" />
         </g>
-        <line className="la-copy-slash__slash" x1="12" x2="18" y1="18" y2="12" />
-        <path className="la-copy-slash__fx-knife" d="M12 18l6-6" />
-        <path className="la-copy-slash__fx-upper" d="M8.6 21.4A2 2 0 0 1 8 20V10a2 2 0 0 1 2-2h10a2 2 0 0 1 1.4.6z" />
-        <path className="la-copy-slash__fx-lower" d="M21.4 8.6A2 2 0 0 1 22 10v10a2 2 0 0 1-2 2H10a2 2 0 0 1-1.4-.6z" />
+        <g mask={`url(#${id}-ink)`}>
+          <g clipPath={`url(#${id}-page)`}>
+            <path className="la-copy-slash__fx-ink" fill="currentColor" stroke="none" d="M7 8h16v14H7z" />
+          </g>
+        </g>
       </g>
     </svg>
   )

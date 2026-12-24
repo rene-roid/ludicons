@@ -91,44 +91,52 @@ const css = `
   79.2%, 100% { transform: rotate(2deg); }
 }
 @keyframes la-circle-dot-dashed-playful-d0-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  19.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  75.2%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  19.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  74% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85.2%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-dot-dashed-playful-d1-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  26.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  77.6%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  26.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  75.84% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.04%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-dot-dashed-playful-d2-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  33.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  80%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  33.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  77.68% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.88%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-dot-dashed-playful-d3-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  40.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  82.4%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  40.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  79.52% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.72%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-dot-dashed-playful-d4-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  47.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  84.8%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  47.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  81.36% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.56%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-dot-dashed-playful-d5-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  54.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  87.2%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  54.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  83.2% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.4%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-dot-dashed-playful-d6-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  61.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  89.6%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  61.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  85.04% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.24%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-circle-dot-dashed-playful-d7-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  68.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  92%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  68.5% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  86.88% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98.08%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__fx-lap, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__fx-lap-out, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__dot, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__fx-lap-top, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__fx-lap-low, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d0, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d1, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d2, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d3, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d4, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d5, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d6, .la-circle-dot-dashed-playful .la-circle-dot-dashed-playful__d7 { animation: none !important; } }
 `
@@ -149,14 +157,14 @@ export function CircleDotDashedPlayfulIcon({ size = 24, animate, className, ...p
       {...props}
     >
       <style>{css}</style>
-      <path className="la-circle-dot-dashed-playful__d0" d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" />
-      <path className="la-circle-dot-dashed-playful__d1" d="M17.6 3.71a10 10 0 0 1 2.69 2.7" />
-      <path className="la-circle-dot-dashed-playful__d2" d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" />
-      <path className="la-circle-dot-dashed-playful__d3" d="M20.29 17.6a10 10 0 0 1-2.7 2.69" />
-      <path className="la-circle-dot-dashed-playful__d4" d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" />
-      <path className="la-circle-dot-dashed-playful__d5" d="M6.4 20.29a10 10 0 0 1-2.69-2.7" />
-      <path className="la-circle-dot-dashed-playful__d6" d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" />
-      <path className="la-circle-dot-dashed-playful__d7" d="M3.71 6.4a10 10 0 0 1 2.7-2.69" />
+      <path className="la-circle-dot-dashed-playful__d0" pathLength={1} d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" />
+      <path className="la-circle-dot-dashed-playful__d1" pathLength={1} d="M17.6 3.71a10 10 0 0 1 2.69 2.7" />
+      <path className="la-circle-dot-dashed-playful__d2" pathLength={1} d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" />
+      <path className="la-circle-dot-dashed-playful__d3" pathLength={1} d="M20.29 17.6a10 10 0 0 1-2.7 2.69" />
+      <path className="la-circle-dot-dashed-playful__d4" pathLength={1} d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" />
+      <path className="la-circle-dot-dashed-playful__d5" pathLength={1} d="M6.4 20.29a10 10 0 0 1-2.69-2.7" />
+      <path className="la-circle-dot-dashed-playful__d6" pathLength={1} d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" />
+      <path className="la-circle-dot-dashed-playful__d7" pathLength={1} d="M3.71 6.4a10 10 0 0 1 2.7-2.69" />
       <circle className="la-circle-dot-dashed-playful__dot" cx="12" cy="12" r="1" />
       <g className="la-circle-dot-dashed-playful__fx-lap">
         <g transform="translate(12 3.7)">

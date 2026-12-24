@@ -6,7 +6,7 @@ export interface SmartphonePlayfulIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Just one more post: the feed comes up on the screen and is flicked on, a holiday picture, a happy face, and on the third
+// Just one more post: the feed comes up on the screen and is flicked on, a holiday picture, a star, and on the third
 // one a big heart is tapped onto it; then the phone is put away.
 const css = `
 .la-smartphone-playful .la-smartphone-playful__fx-feed { opacity: 0; }
@@ -66,7 +66,7 @@ export function SmartphonePlayfulIcon({ size = 24, animate, className, ...props 
           <path fill="#fff" stroke="none" d="M-12-12h48v60h-48z" />
           <g fill="#000" stroke="none">
             <path d="m6.8 13 3-4.2 2 2.6 1.4-1.6 2.6 3.2zM14.4 6.6a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z" />
-            <path stroke="#000" strokeWidth={1.7} fill="none" d="M9.9 17.5v.6M14.1 17.5v.6M8.8 20.7q3.2 2.8 6.4 0" />
+            <path d="m12 16.2 1.1 2.3 2.5.3-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.3z" />
           </g>
         </mask>
         <mask id={`${id}-like`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">

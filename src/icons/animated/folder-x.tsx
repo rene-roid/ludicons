@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface FolderXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,41 +6,46 @@ export interface FolderXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Not in here: a page tries to slip into the folder while the X is lifted, but the X slams down, bold, the folder jolts, and the page is spat back out, tumbling away.
+// Rejected: the X draws back into its corners and is struck again with two strokes, and from where they cross ink
+// floods the whole folder solid with the X left white in it; then the ink clears again from the same point.
 const css = `
-.la-folder-x { overflow: visible; }
-.la-folder-x__x { transform-box: view-box; transform-origin: 12px 13px; }
-.la-folder-x__fx-page { transform-box: view-box; transform-origin: 16.2px 11px; opacity: 0; }
-.la-folder-x:hover .la-folder-x__fx-page, .la-folder-x.la-on .la-folder-x__fx-page { animation: la-folder-x-spat 1.05s both; }
-.la-folder-x:hover .la-folder-x__x, .la-folder-x.la-on .la-folder-x__x { animation: la-folder-x-slam 1.05s both; }
-.la-folder-x:hover .la-folder-x__folder, .la-folder-x.la-on .la-folder-x__folder { animation: la-folder-x-thud 1.05s both; }
-@keyframes la-folder-x-spat {
-  0% { transform: translateY(-18px) scale(.3); opacity: 0; animation-timing-function: steps(1, end); }
-  2% { transform: translateY(-18px) scale(.3); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14% { transform: translateY(-15px); opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  40%, 45% { transform: translateY(-5px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: translate(3px, -20px) rotate(80deg); opacity: 1; animation-timing-function: ease-in; }
-  78% { transform: translate(6px, -23px) rotate(170deg) scale(.1); opacity: 1; animation-timing-function: steps(1, end); }
-  78.1%, 100% { transform: translate(6px, -23px) rotate(170deg) scale(.1); opacity: 0; }
+.la-folder-x .la-folder-x__fx-flood, .la-folder-x .la-folder-x__fx-clear { transform: scale(0); transform-box: view-box; transform-origin: 12px 13px; }
+.la-folder-x .la-folder-x__fx-sheet { opacity: 0; }
+.la-folder-x:hover .la-folder-x__cut-1, .la-folder-x.la-on .la-folder-x__cut-1 { animation: la-folder-x-cut-1 1.05s both; }
+.la-folder-x:hover .la-folder-x__cut-2, .la-folder-x.la-on .la-folder-x__cut-2 { animation: la-folder-x-cut-2 1.05s both; }
+.la-folder-x:hover .la-folder-x__fx-flood, .la-folder-x.la-on .la-folder-x__fx-flood { animation: la-folder-x-flood 1.05s both; }
+.la-folder-x:hover .la-folder-x__fx-clear, .la-folder-x.la-on .la-folder-x__fx-clear { animation: la-folder-x-clear 1.05s both; }
+.la-folder-x:hover .la-folder-x__fx-sheet, .la-folder-x.la-on .la-folder-x__fx-sheet { animation: la-folder-x-sheet 1.05s both; }
+@keyframes la-folder-x-cut-1 {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  14.29%, 17.62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.62%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-folder-x-slam {
-  0% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  28%, 38% { transform: translateY(-1.6px) rotate(-18deg); stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45%, 60% { transform: scale(1.35); stroke-width: 2.6; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  88%, 100% { transform: none; stroke-width: 2; }
+@keyframes la-folder-x-cut-2 {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  18.1%, 29.05% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  39.52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-folder-x-thud {
-  0%, 44% { transform: none; animation-timing-function: steps(1, end); }
-  45% { transform: translateY(2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65%, 100% { transform: none; }
+@keyframes la-folder-x-flood {
+  0%, 36.19% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  58.1% { transform: none; animation-timing-function: steps(1, end); }
+  93.81%, 100% { transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-folder-x .la-folder-x__fx-page, .la-folder-x .la-folder-x__x, .la-folder-x .la-folder-x__folder { animation: none !important; } }
+@keyframes la-folder-x-clear {
+  0%, 65.71% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  93.33% { transform: none; animation-timing-function: steps(1, end); }
+  93.81%, 100% { transform: scale(0); }
+}
+@keyframes la-folder-x-sheet {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  36.19% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.43%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-folder-x .la-folder-x__cut-1, .la-folder-x .la-folder-x__cut-2, .la-folder-x .la-folder-x__fx-flood, .la-folder-x .la-folder-x__fx-clear, .la-folder-x .la-folder-x__fx-sheet { animation: none !important; } }
 `
 
 export function FolderXIcon({ size = 24, animate, className, ...props }: FolderXIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const slotId = `la-folder-x-slot-${uid}`
-
+  const id = `la-folder-x-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,19 +62,25 @@ export function FolderXIcon({ size = 24, animate, className, ...props }: FolderX
     >
       <style>{css}</style>
       <defs>
-        <mask id={slotId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="19.7" fill="white" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle className="la-folder-x__fx-flood" cx="12" cy="13" r="15" fill="#fff" stroke="none" />
+          <circle className="la-folder-x__fx-clear" cx="12" cy="13" r="15" fill="#000" stroke="none" />
+          <path className="la-folder-x__cut-1" pathLength={1} stroke="#000" d="m9.5 10.5 5 5" />
+          <path className="la-folder-x__cut-2" pathLength={1} stroke="#000" d="m14.5 10.5-5 5" />
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-folder-x__fx-flood" cx="12" cy="13" r="15" fill="#000" stroke="none" />
+          <circle className="la-folder-x__fx-clear" cx="12" cy="13" r="15" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <g className="la-folder-x__folder">
-        <g mask={`url(#${slotId})`}>
-          <path className="la-folder-x__fx-page" d="M13 7h4.4l2 2v6h-6.4z" />
-        </g>
-        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
-        <g className="la-folder-x__x">
-          <path d="m9.5 10.5 5 5" />
-          <path d="m14.5 10.5-5 5" />
-        </g>
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      <g mask={`url(#${id}-bare)`}>
+        <path className="la-folder-x__cut-1" pathLength={1} d="m9.5 10.5 5 5" />
+        <path className="la-folder-x__cut-2" pathLength={1} d="m14.5 10.5-5 5" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-folder-x__fx-sheet" fill="currentColor" stroke="none" d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
       </g>
     </svg>
   )

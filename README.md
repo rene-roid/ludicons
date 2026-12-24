@@ -151,6 +151,7 @@ bun run build        # production build -> dist/
 | `bun run check` | Animated icons match Lucide exactly and follow the file conventions |
 | `bun run filmstrip [names]` | Renders animation frames to `.filmstrip/filmstrip.png` in headless Chromium |
 | `bun run audit` | Frame-by-frame audit: lines sliced at the frame edge, ends that don't match the static icon |
+| `bun run audit-cuts` | Finds parts that pop or vanish in one frame instead of flowing back to the static icon |
 | `bun run audit-ends` | Zooms into the last 120ms of each animation |
 | `bun run lint-anim` | Lints the animation CSS |
 | `bun run critique-sheet` | Contact sheet for reviewing a batch |

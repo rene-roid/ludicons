@@ -6,8 +6,8 @@ export interface FenceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A coat of paint: a brush runs down the pickets one after another, leaving each one solid behind it, and when all
-// three are done the wet paint slides off and the fence is bare again.
+// A coat of paint: a brush runs down the pickets one after another, leaving each one solid behind it, and goes on
+// down out of sight; then the wet paint slides off and the fence is bare again.
 const css = `
 .la-fence { overflow: visible; }
 .la-fence .la-fence__fx-brush, .la-fence .la-fence__fx-paint0, .la-fence .la-fence__fx-paint1, .la-fence .la-fence__fx-paint2 { opacity: 0; }
@@ -18,7 +18,7 @@ const css = `
 @keyframes la-fence-fx-brush-show {
   0% { opacity: 0; }
   5% { opacity: 1; }
-  75.83% { opacity: 0; }
+  83.33% { opacity: 0; }
 }
 @keyframes la-fence-fx-brush {
   0% { transform: translate(4px, 7.5px); }
@@ -28,7 +28,8 @@ const css = `
   45% { transform: translate(12px, 19.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   51.67% { transform: translate(20px, 7.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   68.33% { transform: translate(20px, 19.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  100% { transform: translate(20px, 19.5px); }
+  70% { transform: translate(20px, 19.5px); animation-timing-function: cubic-bezier(.4, 0, .8, .7); }
+  83.33%, 100% { transform: translate(20px, 34.5px); }
 }
 @keyframes la-fence-fx-paint0-show {
   0% { opacity: 0; }
@@ -96,6 +97,9 @@ export function FenceIcon({ size = 24, animate, className, ...props }: FenceIcon
           <rect width="24" height="24" fill="white" stroke="none" />
           <path className="la-fence__fx-brush" fill="black" stroke="black" strokeWidth={2.4} d="M-2.7-4.2H2.7V-.5Q1.8.2.9-.3T-.9-.2T-2.7-.5zM-2.7-5.1v-.7a.9.9 0 0 1 .9-.9H-.8L-1.2-10a1.2 1.2 0 0 1 2.4 0L.8-6.7H1.8a.9.9 0 0 1 .9.9v.7z" />
         </mask>
+        <clipPath id={`${haloId}-ground`}>
+          <path d="M-4-14h32v36H-4z" />
+        </clipPath>
       </defs>
       <g mask={`url(#${haloId})`}>
         <path d="M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z" />
@@ -109,7 +113,9 @@ export function FenceIcon({ size = 24, animate, className, ...props }: FenceIcon
         <path className="la-fence__fx-paint1" pathLength={1} strokeWidth={2.6} d="M12 5.5v14" />
         <path className="la-fence__fx-paint2" pathLength={1} strokeWidth={2.6} d="M20 5.5v14" />
       </g>
-      <path className="la-fence__fx-brush" fill="currentColor" stroke="none" d="M-2.7-4.2H2.7V-.5Q1.8.2.9-.3T-.9-.2T-2.7-.5zM-2.7-5.1v-.7a.9.9 0 0 1 .9-.9H-.8L-1.2-10a1.2 1.2 0 0 1 2.4 0L.8-6.7H1.8a.9.9 0 0 1 .9.9v.7z" />
+      <g clipPath={`url(#${haloId}-ground)`}>
+        <path className="la-fence__fx-brush" fill="currentColor" stroke="none" d="M-2.7-4.2H2.7V-.5Q1.8.2.9-.3T-.9-.2T-2.7-.5zM-2.7-5.1v-.7a.9.9 0 0 1 .9-.9H-.8L-1.2-10a1.2 1.2 0 0 1 2.4 0L.8-6.7H1.8a.9.9 0 0 1 .9.9v.7z" />
+      </g>
     </svg>
   )
 }

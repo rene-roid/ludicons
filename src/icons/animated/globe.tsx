@@ -20,14 +20,15 @@ const css = `
 @keyframes la-globe-grid {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   3.158% { opacity: 0; animation-timing-function: steps(1, end); }
-  93.684%, 100% { opacity: 1; }
+  90% { opacity: 0; animation-timing-function: linear; }
+  95%, 100% { opacity: 1; }
 }
 @keyframes la-globe-turn {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   3.158% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   28.421%, 45.263% { opacity: 1; transform: rotate(23deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.158% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  93.684%, 100% { opacity: 0; transform: none; }
+  90%, 95% { opacity: 1; transform: none; animation-timing-function: linear; }
+  100% { opacity: 0; transform: none; }
 }
 @keyframes la-globe-turn-a {
   3.158% { rx: 4px; stroke-dashoffset: -.25; animation-timing-function: linear; }

@@ -7,7 +7,7 @@ export interface BlenderIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Blending: the button is pressed and the drink whirls into a dark smoothie that climbs up the jar in choppy waves,
-// rattling the lid, until the motor stops and it settles back down.
+// rattling the lid, until the motor stops and it drains out of the jar, leaving the level line behind.
 const css = `
 .la-blender .la-blender__fx-drink { opacity: 0; }
 .la-blender .la-blender__dot { transform-box: fill-box; transform-origin: center; }
@@ -34,14 +34,15 @@ const css = `
 @keyframes la-blender-liquid {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   12.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  83.33%, 100% { opacity: 1; }
+  78%, 100% { opacity: 1; }
 }
 @keyframes la-blender-drink {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   12.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  37.5%, 66.67% { opacity: 1; transform: translateY(-3.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  92.5%, 100% { opacity: 0; transform: none; }
+  37.5%, 66.67% { opacity: 1; transform: translateY(-3.2px); animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, .4, .6, 1); }
+  96% { opacity: 1; transform: translateY(8.4px); animation-timing-function: steps(1, end); }
+  96.1%, 100% { opacity: 0; transform: translateY(8.4px); }
 }
 @keyframes la-blender-drink-a {
   0% { opacity: 1; animation-timing-function: steps(1, end); }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CaseSensitiveIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,54 +6,32 @@ export interface CaseSensitiveIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// The two letters trade cases: the capital A is pressed down into an a and the small a shoots up into an A, they
-// stand there the wrong way round, and trade back.
+// Capital or not: the A rolls down to a lowercase a while the a beside it rolls up to a capital A, they stand there
+// the other way round for a moment and roll back.
 const css = `
-.la-case-sensitive__first, .la-case-sensitive__fx-first { transform-box: view-box; transform-origin: 6.5px 16px; }
-.la-case-sensitive__fx-first { opacity: 0; }
-.la-case-sensitive:hover .la-case-sensitive__first, .la-case-sensitive.la-on .la-case-sensitive__first { animation: la-case-sensitive-first 1s both; }
-.la-case-sensitive:hover .la-case-sensitive__fx-first, .la-case-sensitive.la-on .la-case-sensitive__fx-first { animation: la-case-sensitive-fx-first 1s both; }
-.la-case-sensitive__second, .la-case-sensitive__fx-second { transform-box: view-box; transform-origin: 18px 16px; }
-.la-case-sensitive__fx-second { opacity: 0; }
-.la-case-sensitive:hover .la-case-sensitive__second, .la-case-sensitive.la-on .la-case-sensitive__second { animation: la-case-sensitive-second 1s both; }
-.la-case-sensitive:hover .la-case-sensitive__fx-second, .la-case-sensitive.la-on .la-case-sensitive__fx-second { animation: la-case-sensitive-fx-second 1s both; }
-@keyframes la-case-sensitive-first {
-  0% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  11% { opacity: 1; transform: scale(1.08); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  20% { opacity: 1; transform: scale(.86, .72); animation-timing-function: linear; }
-  20.01%, 68% { opacity: 0; transform: scale(.88, .76); animation-timing-function: linear; }
-  68.01% { opacity: 1; transform: scale(.88, .76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88%, 100% { opacity: 1; transform: none; }
+.la-case-sensitive .la-case-sensitive__fx-one, .la-case-sensitive .la-case-sensitive__fx-two { opacity: 0; }
+.la-case-sensitive:hover .la-case-sensitive__one, .la-case-sensitive.la-on .la-case-sensitive__one { animation: la-case-sensitive-one 1s both; }
+.la-case-sensitive:hover .la-case-sensitive__two, .la-case-sensitive.la-on .la-case-sensitive__two { animation: la-case-sensitive-two 1s both; }
+.la-case-sensitive:hover .la-case-sensitive__fx-one, .la-case-sensitive.la-on .la-case-sensitive__fx-one, .la-case-sensitive:hover .la-case-sensitive__fx-two, .la-case-sensitive.la-on .la-case-sensitive__fx-two { animation: la-case-sensitive-fx-one 1s both; }
+@keyframes la-case-sensitive-one {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  39%, 55% { transform: translateY(15px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-case-sensitive-fx-first {
-  0%, 20% { opacity: 0; transform: scale(1.1, 1); animation-timing-function: linear; }
-  20.01% { opacity: 1; transform: scale(1.1, 1); animation-timing-function: ease-out; }
-  24% { opacity: 1; transform: scale(1.14, .84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31%, 56% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  63% { opacity: 1; transform: scale(1.12, .8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68% { opacity: 1; transform: scale(1, 1.18); animation-timing-function: linear; }
-  68.01%, 100% { opacity: 0; transform: none; }
+@keyframes la-case-sensitive-two {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  39%, 55% { transform: translateY(-15px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-case-sensitive-second {
-  0% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  15% { opacity: 1; transform: scale(1.12, .8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23% { opacity: 1; transform: scale(1, 1.18); animation-timing-function: linear; }
-  23.01%, 62% { opacity: 0; transform: scale(1.1, 1); animation-timing-function: linear; }
-  62.01% { opacity: 1; transform: scale(1.1, 1); animation-timing-function: ease-out; }
-  66% { opacity: 1; transform: scale(1.14, .84); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  81%, 100% { opacity: 1; transform: none; }
+@keyframes la-case-sensitive-fx-one {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97%, 100% { opacity: 0; }
 }
-@keyframes la-case-sensitive-fx-second {
-  0%, 23% { opacity: 0; transform: scale(.88, .76); animation-timing-function: linear; }
-  23.01% { opacity: 1; transform: scale(.88, .76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34%, 51% { opacity: 1; transform: scale(0.94); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62% { opacity: 1; transform: scale(.86, .72); animation-timing-function: linear; }
-  62.01%, 100% { opacity: 0; transform: scale(.86, .72); }
-}
-@media (prefers-reduced-motion: reduce) { .la-case-sensitive .la-case-sensitive__first, .la-case-sensitive .la-case-sensitive__fx-first, .la-case-sensitive .la-case-sensitive__second, .la-case-sensitive .la-case-sensitive__fx-second { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-case-sensitive .la-case-sensitive__one, .la-case-sensitive .la-case-sensitive__two, .la-case-sensitive .la-case-sensitive__fx-one, .la-case-sensitive .la-case-sensitive__fx-two { animation: none !important; } }
 `
 
 export function CaseSensitiveIcon({ size = 24, animate, className, ...props }: CaseSensitiveIconProps) {
+  const id = `la-case-sensitive-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,21 +47,34 @@ export function CaseSensitiveIcon({ size = 24, animate, className, ...props }: C
       {...props}
     >
       <style>{css}</style>
-      <g className="la-case-sensitive__first">
-        <path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" />
-        <path d="M3.304 13h6.392" />
-      </g>
-      <g className="la-case-sensitive__fx-first">
-        <path className="la-case-sensitive__fx-first-stroke" d="M10 9v7" />
-        <circle className="la-case-sensitive__fx-first-stroke" cx="6.5" cy="12.5" r="3.5" />
-      </g>
-      <g className="la-case-sensitive__second">
-        <path d="M22 9v7" />
-        <circle cx="18.5" cy="12.5" r="3.5" />
-      </g>
-      <g className="la-case-sensitive__fx-second">
-        <path className="la-case-sensitive__fx-second-stroke" d="m13.4 16 4.039-9.69a.5.5 0 0 1 .923 0L22.4 16" />
-        <path className="la-case-sensitive__fx-second-stroke" d="M14.704 13h6.392" />
+      <defs>
+        <linearGradient id={`${id}-fade`} x1="0" y1="2" x2="0" y2="20" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset=".17" stopColor="#fff" />
+          <stop offset=".83" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id={`${id}-row`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill={`url(#${id}-fade)`} stroke="none" d="M0 2h24v18H0z" />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-row)`}>
+        <g className="la-case-sensitive__one">
+          <path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" />
+          <path d="M3.304 13h6.392" />
+          <g className="la-case-sensitive__fx-one" transform="translate(0 -15)">
+            <circle className="la-case-sensitive__fx-one-1" cx="6.5" cy="12.5" r="3.5" />
+            <path className="la-case-sensitive__fx-one-2" d="M10 9v7" />
+          </g>
+        </g>
+        <g className="la-case-sensitive__two">
+          <circle cx="18.5" cy="12.5" r="3.5" />
+          <path d="M22 9v7" />
+          <g className="la-case-sensitive__fx-two" transform="translate(11 15)">
+            <path className="la-case-sensitive__fx-two-1" d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16" />
+            <path className="la-case-sensitive__fx-two-2" d="M3.304 13h6.392" />
+          </g>
+        </g>
       </g>
     </svg>
   )

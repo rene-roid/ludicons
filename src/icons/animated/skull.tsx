@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SkullIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,53 +6,27 @@ export interface SkullIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// It comes alive and cackles: the skull goes solid, the sockets open wide with a glint in each, and the jaw clacks open and
-// shut, ha, ha, ha, ha, before it drops dead again.
+// Danger: ink closes in from the rim until the skull is solid with its sockets and nose shining white, it is held
+// for a beat, and opens up again from the middle.
 const css = `
-.la-skull .la-skull__fx-alive { opacity: 0; }
-.la-skull:hover .la-skull__fx-alive, .la-skull.la-on .la-skull__fx-alive { animation: la-skull-fx-alive 1.2s both; }
-.la-skull:hover .la-skull__bone, .la-skull.la-on .la-skull__bone { animation: la-skull-bone 1.2s both; }
-.la-skull:hover .la-skull__fx-alive-top, .la-skull.la-on .la-skull__fx-alive-top { animation: la-skull-fx-alive-top 1.2s both; }
-.la-skull:hover .la-skull__fx-alive-jaw, .la-skull.la-on .la-skull__fx-alive-jaw { animation: la-skull-fx-alive-jaw 1.2s both; }
-@keyframes la-skull-fx-alive {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  8% { opacity: 1; animation-timing-function: steps(1, end); }
-  86%, 100% { opacity: 0; }
+.la-skull .la-skull__hole { transform-box: view-box; transform-origin: 12px 13px; }
+.la-skull .la-skull__fx-ink { opacity: 0; }
+.la-skull:hover .la-skull__hole, .la-skull.la-on .la-skull__hole { animation: la-skull-hole 1s both; }
+.la-skull:hover .la-skull__fx-ink, .la-skull.la-on .la-skull__fx-ink { animation: la-skull-fx-ink 1s both; }
+@keyframes la-skull-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  30%, 56% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95%, 100% { transform: none; }
 }
-@keyframes la-skull-bone {
+@keyframes la-skull-fx-ink {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8% { opacity: 0; animation-timing-function: steps(1, end); }
-  86%, 100% { opacity: 1; }
+  96%, 100% { opacity: 0; }
 }
-@keyframes la-skull-fx-alive-top {
-  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  39% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
-}
-@keyframes la-skull-fx-alive-jaw {
-  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  39% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-skull .la-skull__fx-alive, .la-skull .la-skull__bone, .la-skull .la-skull__fx-alive-top, .la-skull .la-skull__fx-alive-jaw { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-skull .la-skull__hole, .la-skull .la-skull__fx-ink { animation: none !important; } }
 `
 
 export function SkullIcon({ size = 24, animate, className, ...props }: SkullIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const id = `la-skull-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,35 +43,27 @@ export function SkullIcon({ size = 24, animate, className, ...props }: SkullIcon
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-skull-face-${id}`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
-          <rect x="-12" y="-24" width="48" height="43.4" fill="#fff" stroke="none" />
-          <g fill="#000" stroke="none">
-            <circle cx="8.8" cy="12" r="2.6" />
-            <circle cx="15.2" cy="12" r="2.6" />
-            <path d="M12 15l1.5 3h-3z" stroke="#000" strokeWidth={.8} />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000" fill="#000">
+            <path d="m12.5 17-.5-1-.5 1z" />
+            <circle cx="15" cy="12" r="1.1" />
+            <circle cx="9" cy="12" r="1.1" />
           </g>
-          <circle cx="9.3" cy="11.6" r="1" fill="#fff" stroke="none" />
-          <circle cx="15.7" cy="11.6" r="1" fill="#fff" stroke="none" />
+          <path className="la-skull__hole" fill="#000" stroke="#000" d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
         </mask>
-        <mask id={`la-skull-jaw-${id}`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
-          <rect x="-12" y="20.4" width="48" height="15" fill="#fff" stroke="none" />
-          <path d="M10.4 19v2.8M13.6 19v2.8" stroke="#000" strokeWidth={1} strokeLinecap="butt" />
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path className="la-skull__hole" fill="#fff" stroke="#fff" d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
         </mask>
       </defs>
-      <g className="la-skull__bone">
+      <path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
+      <g mask={`url(#${id}-bare)`}>
         <path d="m12.5 17-.5-1-.5 1z" />
-        <path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
         <circle cx="15" cy="12" r="1" />
         <circle cx="9" cy="12" r="1" />
       </g>
-      {/* the living skull, split into head and jaw */}
-      <g className="la-skull__fx-alive">
-        <g className="la-skull__fx-alive-top">
-          <path className="la-skull__fx-alive-bone" fill="currentColor" mask={`url(#la-skull-face-${id})`} d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
-        </g>
-        <g className="la-skull__fx-alive-jaw">
-          <path className="la-skull__fx-alive-teeth" fill="currentColor" mask={`url(#la-skull-jaw-${id})`} d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
-        </g>
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-skull__fx-ink" fill="currentColor" stroke="none" d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />
       </g>
     </svg>
   )

@@ -6,23 +6,17 @@ export interface HousePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// One more thing for the house: night comes down, the plus winds back and turns with a click, and a chimney pops up
-// out of the roof; it clicks again and the fire is lit: the attic glows and smoke puffs out of the chimney. Then it
-// is day again and the chimney goes back in.
+// One more thing for the house: night comes down, the plus winds back and turns with a click, and a chimney rises out
+// of the roof; it clicks again and the attic lights up. Then it is day again and the chimney goes back in.
 const css = `
-.la-house-plus { overflow: visible; }
 .la-house-plus .la-house-plus__fx-night { opacity: 0; transform: translate(0px, -21px); }
 .la-house-plus .la-house-plus__fx-lamp { opacity: 0; }
 .la-house-plus .la-house-plus__plus { transform-box: view-box; transform-origin: 18px 18px; }
 .la-house-plus .la-house-plus__fx-chimney { opacity: 0; transform: translateY(5px); }
-.la-house-plus .la-house-plus__fx-puff-a { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-house-plus .la-house-plus__fx-puff-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-house-plus:hover .la-house-plus__fx-night, .la-house-plus.la-on .la-house-plus__fx-night { animation: la-house-plus-night 1.3s both; }
-.la-house-plus:hover .la-house-plus__fx-lamp, .la-house-plus.la-on .la-house-plus__fx-lamp { animation: la-house-plus-lamp-show 1.3s both; }
-.la-house-plus:hover .la-house-plus__plus, .la-house-plus.la-on .la-house-plus__plus { animation: la-house-plus-click 1.3s both; }
-.la-house-plus:hover .la-house-plus__fx-chimney, .la-house-plus.la-on .la-house-plus__fx-chimney { animation: la-house-plus-chimney 1.3s both; }
-.la-house-plus:hover .la-house-plus__fx-puff-a, .la-house-plus.la-on .la-house-plus__fx-puff-a { animation: la-house-plus-puff-a 1.3s both; }
-.la-house-plus:hover .la-house-plus__fx-puff-b, .la-house-plus.la-on .la-house-plus__fx-puff-b { animation: la-house-plus-puff-b 1.3s both; }
+.la-house-plus:hover .la-house-plus__fx-night, .la-house-plus.la-on .la-house-plus__fx-night { animation: la-house-plus-night 1.1s both; }
+.la-house-plus:hover .la-house-plus__fx-lamp, .la-house-plus.la-on .la-house-plus__fx-lamp { animation: la-house-plus-lamp-show 1.1s both; }
+.la-house-plus:hover .la-house-plus__plus, .la-house-plus.la-on .la-house-plus__plus { animation: la-house-plus-click 1.1s both; }
+.la-house-plus:hover .la-house-plus__fx-chimney, .la-house-plus.la-on .la-house-plus__fx-chimney { animation: la-house-plus-chimney 1.1s both; }
 @keyframes la-house-plus-night {
   0% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: linear; }
   1.54% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -52,21 +46,7 @@ const css = `
   76.92% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   89.23%, 100% { opacity: 1; transform: translate(0px, 5px); }
 }
-@keyframes la-house-plus-puff-a {
-  0% { opacity: 0; transform: translate(0px, 2px) scale(.4); animation-timing-function: steps(1, end); }
-  41.54% { opacity: 1; transform: translate(0px, 2px) scale(.4); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
-  56.15% { opacity: 1; transform: translate(1px, -1.5px) scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.31% { opacity: 1; transform: translate(2.5px, -4px) scale(0); animation-timing-function: steps(1, end); }
-  73.08%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-house-plus-puff-b {
-  0% { opacity: 0; transform: translate(0px, 2px) scale(.4); animation-timing-function: steps(1, end); }
-  53.08% { opacity: 1; transform: translate(0px, 2px) scale(.4); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
-  67.69% { opacity: 1; transform: translate(1px, -1.5px) scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.85% { opacity: 1; transform: translate(2.5px, -4px) scale(0); animation-timing-function: steps(1, end); }
-  84.62%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-house-plus .la-house-plus__fx-night, .la-house-plus .la-house-plus__fx-lamp, .la-house-plus .la-house-plus__plus, .la-house-plus .la-house-plus__fx-chimney, .la-house-plus .la-house-plus__fx-puff-a, .la-house-plus .la-house-plus__fx-puff-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-house-plus .la-house-plus__fx-night, .la-house-plus .la-house-plus__fx-lamp, .la-house-plus .la-house-plus__plus, .la-house-plus .la-house-plus__fx-chimney { animation: none !important; } }
 `
 
 export function HousePlusIcon({ size = 24, animate, className, ...props }: HousePlusIconProps) {
@@ -107,8 +87,6 @@ export function HousePlusIcon({ size = 24, animate, className, ...props }: House
       <g clipPath={`url(#la-house-plus-roof-${uid})`}>
         <path className="la-house-plus__fx-chimney" fill="currentColor" stroke="none" d="M16.2 2.6a.6.6 0 0 1 .6-.6h2.4a.6.6 0 0 1 .6.6v6.4h-3.6z" />
       </g>
-      <circle className="la-house-plus__fx-puff-a" cx="18" cy="-.4" r="2" fill="currentColor" stroke="none" />
-      <circle className="la-house-plus__fx-puff-b" cx="18" cy="-.4" r="1.8" fill="currentColor" stroke="none" />
       <path d="M12.35 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v2.35" />
       <path d="M14.8 12.4a1 1 0 0 0-.8-.4h-4a1 1 0 0 0-1 1v8" />
       <g className="la-house-plus__plus">

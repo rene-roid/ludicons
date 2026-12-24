@@ -6,66 +6,46 @@ export interface DatabaseXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Deleted: the drum is full of data, the X is lifted off and slammed back against it, and the jolt knocks everything
-// out of the open top: a 1 and a 0 fly off and the drum is empty.
+// Deleted: the drum fills up with data, the X is lifted off and slammed back against it, and the jolt knocks
+// everything up and out: the ink leaves through the top and the drum is empty.
 const css = `
-.la-database-x { overflow: visible; }
 .la-database-x__x { transform-box: view-box; transform-origin: 19.5px 19.5px; }
-.la-database-x__fx-one, .la-database-x__fx-zero { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
 .la-database-x__fx-slug { opacity: 0; }
-.la-database-x:hover .la-database-x__jolt, .la-database-x.la-on .la-database-x__jolt { animation: la-database-x-jolt 1.05s both; }
-.la-database-x:hover .la-database-x__mid, .la-database-x.la-on .la-database-x__mid { animation: la-database-x-mid 1.05s both; }
-.la-database-x:hover .la-database-x__fx-slug, .la-database-x.la-on .la-database-x__fx-slug { animation: la-database-x-slug 1.05s both; }
-.la-database-x:hover .la-database-x__x, .la-database-x.la-on .la-database-x__x { animation: la-database-x-x 1.05s both; }
-.la-database-x:hover .la-database-x__fx-one, .la-database-x.la-on .la-database-x__fx-one { animation: la-database-x-one 1.05s both; }
-.la-database-x:hover .la-database-x__fx-zero, .la-database-x.la-on .la-database-x__fx-zero { animation: la-database-x-zero 1.05s both; }
+.la-database-x:hover .la-database-x__jolt, .la-database-x.la-on .la-database-x__jolt { animation: la-database-x-jolt 0.85s both; }
+.la-database-x:hover .la-database-x__mid, .la-database-x.la-on .la-database-x__mid { animation: la-database-x-mid 0.85s both; }
+.la-database-x:hover .la-database-x__fx-slug, .la-database-x.la-on .la-database-x__fx-slug { animation: la-database-x-slug 0.85s both; }
+.la-database-x:hover .la-database-x__x, .la-database-x.la-on .la-database-x__x { animation: la-database-x-x 0.85s both; }
 @keyframes la-database-x-jolt {
   0% { transform: none; animation-timing-function: steps(1, end); }
-  45% { transform: translate(-1.5px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  57% { transform: none; }
+  55.59% { transform: translate(-1.5px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70.41% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-database-x-mid {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  19% { opacity: 0; animation-timing-function: steps(1, end); }
-  53% { opacity: 1; animation-timing-function: steps(1, end); }
+  23.47% { opacity: 0; animation-timing-function: steps(1, end); }
+  65.47% { opacity: 1; animation-timing-function: steps(1, end); }
   100% { opacity: 1; }
 }
 @keyframes la-database-x-slug {
   0% { opacity: 0; transform: translateY(14px); animation-timing-function: steps(1, end); }
-  6% { opacity: 1; transform: translateY(14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15% { opacity: 1; transform: translateY(7px); }
-  18% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27% { opacity: 1; transform: none; }
-  45% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  62% { opacity: 1; transform: translateY(-14px); animation-timing-function: steps(1, end); }
-  62.1% { opacity: 0; transform: translateY(-14px); }
+  7.41% { opacity: 1; transform: translateY(14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.53% { opacity: 1; transform: translateY(7px); }
+  22.24% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33.35% { opacity: 1; transform: none; }
+  55.59% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84% { opacity: 1; transform: translateY(-14px); animation-timing-function: steps(1, end); }
+  84.12% { opacity: 0; transform: translateY(-14px); }
   100% { opacity: 0; transform: translateY(-14px); }
 }
 @keyframes la-database-x-x {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  24% { transform: translate(1.5px, -3.5px) rotate(24deg); }
-  33% { transform: translate(1.5px, -3.5px) rotate(24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45% { transform: none; animation-timing-function: steps(1, end); }
+  29.65% { transform: translate(-.4px, -3px) rotate(24deg); }
+  40.76% { transform: translate(-.4px, -3px) rotate(24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  55.59% { transform: none; animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
-@keyframes la-database-x-one {
-  0% { opacity: 0; transform: translate(12px, 14px); animation-timing-function: steps(1, end); }
-  47% { opacity: 1; transform: translate(12px, 14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66% { opacity: 1; transform: translate(6px, -6.5px) rotate(-24deg); }
-  70% { opacity: 1; transform: translate(6px, -6.5px) rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82% { opacity: 0; transform: translate(3.9px, -3px) rotate(-43.2deg); }
-  100% { opacity: 0; transform: translate(3.9px, -3px) rotate(-43.2deg); }
-}
-@keyframes la-database-x-zero {
-  0% { opacity: 0; transform: translate(12px, 14px); animation-timing-function: steps(1, end); }
-  47% { opacity: 1; transform: translate(12px, 14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66% { opacity: 1; transform: translate(17.5px, -6.5px) rotate(24deg); }
-  70% { opacity: 1; transform: translate(17.5px, -6.5px) rotate(24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82% { opacity: 0; transform: translate(19.425px, -3px) rotate(43.2deg); }
-  100% { opacity: 0; transform: translate(19.425px, -3px) rotate(43.2deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-database-x .la-database-x__jolt, .la-database-x .la-database-x__mid, .la-database-x .la-database-x__fx-slug, .la-database-x .la-database-x__x, .la-database-x .la-database-x__fx-one, .la-database-x .la-database-x__fx-zero { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-database-x .la-database-x__jolt, .la-database-x .la-database-x__mid, .la-database-x .la-database-x__fx-slug, .la-database-x .la-database-x__x { animation: none !important; } }
 `
 
 export function DatabaseXIcon({ size = 24, animate, className, ...props }: DatabaseXIconProps) {
@@ -92,7 +72,6 @@ export function DatabaseXIcon({ size = 24, animate, className, ...props }: Datab
           <path className="la-database-x__x" d="m17 17 5 5M22 17l-5 5" stroke="#000" strokeWidth={6} />
         </mask>
         <clipPath id={`${id}-body`}><path d="M3 5a9 3 0 0 0 18 0V19a9 3 0 0 1-18 0z" /></clipPath>
-        <clipPath id={`${id}-mouth`}><path d="M-12-24H36V5H21a9 3 0 0 1-18 0H-12z" /></clipPath>
       </defs>
       <g className="la-database-x__jolt">
         <path d="M19.323 13.744A9 3 0 0 0 21 12" />
@@ -105,10 +84,6 @@ export function DatabaseXIcon({ size = 24, animate, className, ...props }: Datab
             <path className="la-database-x__fx-slug" fill="currentColor" stroke="none" d="M3 5a9 3 0 0 0 18 0V19a9 3 0 0 1-18 0z" />
           </g>
         </g>
-      </g>
-      <g clipPath={`url(#${id}-mouth)`}>
-        <path className="la-database-x__fx-one" d="M-1.7-1.7L.2-3V3" />
-        <path className="la-database-x__fx-zero" d="M-1.8-1.2a1.8 1.8 0 0 1 3.6 0v2.4a1.8 1.8 0 0 1-3.6 0z" />
       </g>
       <g className="la-database-x__x">
         <path d="m17 17 5 5" />

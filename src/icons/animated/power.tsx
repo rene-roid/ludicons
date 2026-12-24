@@ -6,7 +6,7 @@ export interface PowerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Booting up: the upright is pushed down into the ring, which spins like a loader; when the gap comes round again the
+// Booting up: the upright is pushed down into the ring, which turns once round; when the gap comes round again the
 // upright springs back up through it and the whole button lights up solid, then the light opens out into the ring.
 const css = `
 .la-power .la-power__fx-light { opacity: 0; }
@@ -23,7 +23,7 @@ const css = `
 }
 @keyframes la-power-ring {
   0%, 8% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  54% { transform: rotate(720deg); animation-timing-function: steps(1, end); }
+  54% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
   54.1%, 100% { transform: none; }
 }
 @keyframes la-power-fx-light {

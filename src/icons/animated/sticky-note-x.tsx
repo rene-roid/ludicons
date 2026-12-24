@@ -16,9 +16,9 @@ const css = `
 .la-sticky-note-x:hover .la-sticky-note-x__fx-line-1, .la-sticky-note-x.la-on .la-sticky-note-x__fx-line-1 { animation: la-sticky-note-x-fx-line-1 .88s both, la-sticky-note-x-fx-line-1-show .88s steps(1, end) both; }
 .la-sticky-note-x:hover .la-sticky-note-x__fx-line-2, .la-sticky-note-x.la-on .la-sticky-note-x__fx-line-2 { animation: la-sticky-note-x-fx-line-2 .88s both, la-sticky-note-x-fx-line-2-show .88s steps(1, end) both; }
 @keyframes la-sticky-note-x-note {
-  0%, 70.455% { transform: none; animation-timing-function: steps(1, end); }
-  70.568%, 77.273% { transform: translateY(1px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  95.455%, 100% { transform: none; }
+  0%, 70.455% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  77%, 79% { transform: translateY(1px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-sticky-note-x-stroke-1 {
   0% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }

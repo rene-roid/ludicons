@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CircleCheckBigIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,34 @@ export interface CircleCheckBigIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Approved: the long stroke of the tick is drawn back like a pen being pressed down, then flicked out hard through the
-// gap in the ring, and from that flick the whole badge bursts into solid ink with the tick shining white on it; it
-// stays lit for a moment, then the ink opens up from the middle and clears out to the ring, leaving the tick black
-// again. The tick is cut out of the ink wherever they overlap. The path starts at the short stroke's end, so a
-// positive dash offset pulls the long stroke back into the corner.
+// Approved: the tick is drawn back into its corner while ink closes in from the ring; on the solid badge it is
+// flicked out again in one stroke, white on the ink and black where it leaves the ring, and the badge opens up again
+// from the middle.
 const css = `
-.la-circle-check-big .la-circle-check-big__tick { transform-box: view-box; transform-origin: 12px 14px; }
-.la-circle-check-big .la-circle-check-big__fx-ink { transform: scale(0); transform-box: fill-box; transform-origin: center; }
-.la-circle-check-big .la-circle-check-big__fx-solid { transform: scale(0); transform-box: fill-box; transform-origin: center; }
-.la-circle-check-big .la-circle-check-big__fx-hole { transform: scale(0); transform-box: fill-box; transform-origin: center; }
-.la-circle-check-big:hover .la-circle-check-big__badge, .la-circle-check-big.la-on .la-circle-check-big__badge { animation: la-circle-check-big-press 1.1s both; }
-.la-circle-check-big:hover .la-circle-check-big__tick, .la-circle-check-big.la-on .la-circle-check-big__tick { animation: la-circle-check-big-tick 1.1s both; }
-.la-circle-check-big:hover .la-circle-check-big__mark, .la-circle-check-big.la-on .la-circle-check-big__mark { animation: la-circle-check-big-flick 1.1s both; }
-.la-circle-check-big:hover .la-circle-check-big__fx-ink, .la-circle-check-big.la-on .la-circle-check-big__fx-ink, .la-circle-check-big:hover .la-circle-check-big__fx-solid, .la-circle-check-big.la-on .la-circle-check-big__fx-solid { animation: la-circle-check-big-burst 1.1s both; }
-.la-circle-check-big:hover .la-circle-check-big__fx-hole, .la-circle-check-big.la-on .la-circle-check-big__fx-hole { animation: la-circle-check-big-clear 1.1s both; }
-@keyframes la-circle-check-big-press {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.91%, 29.09% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.36%, 100% { transform: none; }
+.la-circle-check-big .la-circle-check-big__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle-check-big .la-circle-check-big__fx-ink { opacity: 0; }
+.la-circle-check-big:hover .la-circle-check-big__hole, .la-circle-check-big.la-on .la-circle-check-big__hole { animation: la-circle-check-big-hole 1.05s both; }
+.la-circle-check-big:hover .la-circle-check-big__fx-ink, .la-circle-check-big.la-on .la-circle-check-big__fx-ink { animation: la-circle-check-big-ink 1.05s both; }
+.la-circle-check-big:hover .la-circle-check-big__tick, .la-circle-check-big.la-on .la-circle-check-big__tick { animation: la-circle-check-big-tick 1.05s both; }
+@keyframes la-circle-check-big-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .65, .8); }
+  17.14%, 70% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.19%, 100% { transform: none; }
+}
+@keyframes la-circle-check-big-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.38%, 100% { opacity: 0; }
 }
 @keyframes la-circle-check-big-tick {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.91%, 29.09% { transform: translate(-0.4px, 1.2px) rotate(8deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.09%, 72.73% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.09%, 100% { transform: none; }
-}
-@keyframes la-circle-check-big-flick {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.91%, 29.09% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.45; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.18%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  19.05%, 24.76% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.68; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  44.76%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-circle-check-big-burst {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  31.82% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47.27% { transform: scale(1); animation-timing-function: steps(1, end); }
-  90.91% { transform: scale(0); animation-timing-function: steps(1, end); }
-  100% { transform: scale(0); }
-}
-@keyframes la-circle-check-big-clear {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  70.91% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90% { transform: scale(1); animation-timing-function: steps(1, end); }
-  90.91% { transform: scale(0); animation-timing-function: steps(1, end); }
-  100% { transform: scale(0); }
-}
-@media (prefers-reduced-motion: reduce) { .la-circle-check-big .la-circle-check-big__badge, .la-circle-check-big .la-circle-check-big__tick, .la-circle-check-big .la-circle-check-big__mark, .la-circle-check-big .la-circle-check-big__fx-ink, .la-circle-check-big .la-circle-check-big__fx-solid, .la-circle-check-big .la-circle-check-big__fx-hole { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-check-big .la-circle-check-big__hole, .la-circle-check-big .la-circle-check-big__fx-ink, .la-circle-check-big .la-circle-check-big__tick { animation: none !important; } }
 `
 
 export function CircleCheckBigIcon({ size = 24, animate, className, ...props }: CircleCheckBigIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const outsideId = `la-circle-check-big-outside-${uid}`
-  const cutoutId = `la-circle-check-big-cutout-${uid}`
-
+  const id = `la-circle-check-big-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -75,29 +50,25 @@ export function CircleCheckBigIcon({ size = 24, animate, className, ...props }: 
     >
       <style>{css}</style>
       <defs>
-        <mask id={outsideId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-          <rect x="-2" y="-2" width="28" height="28" fill="#fff" stroke="none" />
-          <circle className="la-circle-check-big__fx-ink" cx="12" cy="12" r="9" fill="#000" stroke="none" />
-          <circle className="la-circle-check-big__fx-hole" cx="12" cy="12" r="10.5" fill="#fff" stroke="none" />
-        </mask>
-        <mask id={cutoutId} maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28">
-          <rect x="-2" y="-2" width="28" height="28" fill="#fff" stroke="none" />
-          <circle className="la-circle-check-big__fx-hole" cx="12" cy="12" r="10.5" fill="#000" stroke="none" />
-          <g className="la-circle-check-big__tick" stroke="#000">
-            <path className="la-circle-check-big__mark" pathLength={1} d="m9 11 3 3L22 4" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-circle-check-big__tick" pathLength={1} d="m9 11 3 3L22 4" />
           </g>
+          <circle className="la-circle-check-big__hole" cx="12" cy="12" r="9.7" fill="#000" stroke="none" />
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-circle-check-big__fx-ink" cx="12" cy="12" r="9.5" fill="#000" stroke="none" />
+          <circle className="la-circle-check-big__hole" cx="12" cy="12" r="9.7" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <g className="la-circle-check-big__badge">
-        <g mask={`url(#${outsideId})`}>
-        <g className="la-circle-check-big__tick">
-          <path className="la-circle-check-big__mark" pathLength={1} d="m9 11 3 3L22 4" />
-        </g>
-        </g>
-        <g mask={`url(#${cutoutId})`}>
-          <circle className="la-circle-check-big__fx-solid" cx="12" cy="12" r="10.5" fill="currentColor" stroke="none" />
-        </g>
-        <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+      <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+      <g mask={`url(#${id}-bare)`}>
+        <path className="la-circle-check-big__tick" pathLength={1} d="m9 11 3 3L22 4" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <circle className="la-circle-check-big__fx-ink" cx="12" cy="12" r="9.5" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

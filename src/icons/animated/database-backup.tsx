@@ -6,54 +6,41 @@ export interface DatabaseBackupIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Undo: the upper disk is knocked loose, tips over the side and is lost; the arrow winds time back a full turn and
-// the disk flies back the way it fell and sits down on the stack.
+// Restored: the stack has sunk down to a single disk, and as the arrow winds back a full turn the lost disk comes up
+// again, solid; then its ink runs out and it is as it was.
 const css = `
 .la-database-backup { overflow: visible; }
-.la-database-backup__clock { transform-box: view-box; transform-origin: 17.3px 17px; }
-.la-database-backup__fx-disk { opacity: 0; transform-box: view-box; transform-origin: 12px 9px; }
-.la-database-backup:hover .la-database-backup__level, .la-database-backup.la-on .la-database-backup__level { animation: la-database-backup-level 1.2s both; }
-.la-database-backup:hover .la-database-backup__lid, .la-database-backup.la-on .la-database-backup__lid { animation: la-database-backup-lid 1.2s both; }
-.la-database-backup:hover .la-database-backup__fx-disk, .la-database-backup.la-on .la-database-backup__fx-disk { animation: la-database-backup-disk 1.2s both; }
-.la-database-backup:hover .la-database-backup__clock, .la-database-backup.la-on .la-database-backup__clock { animation: la-database-backup-clock 1.2s both; }
+.la-database-backup .la-database-backup__clock { transform-box: view-box; transform-origin: 17.3px 17px; }
+.la-database-backup .la-database-backup__fx-disk { opacity: 0; }
+.la-database-backup:hover .la-database-backup__level, .la-database-backup.la-on .la-database-backup__level { animation: la-database-backup-level 1.15s both; }
+.la-database-backup:hover .la-database-backup__lid, .la-database-backup.la-on .la-database-backup__lid { animation: la-database-backup-level 1.15s both; }
+.la-database-backup:hover .la-database-backup__fx-disk, .la-database-backup.la-on .la-database-backup__fx-disk { animation: la-database-backup-fx-disk 1.15s both; }
+.la-database-backup:hover .la-database-backup__clock, .la-database-backup.la-on .la-database-backup__clock { animation: la-database-backup-clock 1.15s both; }
 @keyframes la-database-backup-level {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  7% { transform: translateY(7px); animation-timing-function: steps(1, end); }
-  82% { transform: none; }
-  100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.87%, 28.7% { transform: translateY(7px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  66.09%, 100% { transform: none; }
 }
-@keyframes la-database-backup-lid {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  7% { transform: translateY(7px); animation-timing-function: steps(1, end); }
-  82% { transform: none; }
-  100% { transform: none; }
-}
-@keyframes la-database-backup-disk {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16% { opacity: 1; transform: translate(-2px, -4px) rotate(-14deg); }
-  24% { opacity: 1; transform: translate(-8px, -1px) rotate(-42deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34% { opacity: 0; transform: translate(-13px, 11px) rotate(-85deg); animation-timing-function: steps(1, end); }
-  44% { opacity: 0; transform: translate(-13px, 11px) rotate(-85deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { opacity: 1; transform: translate(-8px, -1px) rotate(-42deg); }
-  69% { opacity: 1; transform: translate(-2px, -4px) rotate(-14deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  82.1% { opacity: 1; transform: none; }
-  94% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-database-backup-fx-disk {
+  0% { opacity: 0; transform: translateY(7px); animation-timing-function: steps(1, end); }
+  26.09% { opacity: 1; transform: translateY(7px); animation-timing-function: steps(1, end); }
+  28.7% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  66.09%, 74.78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.52% { opacity: 1; transform: translateY(7.6px); animation-timing-function: steps(1, end); }
+  96.61%, 100% { opacity: 0; transform: translateY(7.6px); }
 }
 @keyframes la-database-backup-clock {
-  0% { transform: none; }
-  30% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  40% { transform: rotate(22deg) scale(0.92); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  84% { transform: rotate(-360deg) scale(1); animation-timing-function: steps(1, end); }
-  84.1%, 100% { transform: none; }
+  0%, 5.22% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.87% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  71.3%, 99.91% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-database-backup .la-database-backup__level, .la-database-backup .la-database-backup__lid, .la-database-backup .la-database-backup__fx-disk, .la-database-backup .la-database-backup__clock { animation: none !important; } }
 `
 
 export function DatabaseBackupIcon({ size = 24, animate, className, ...props }: DatabaseBackupIconProps) {
-  const id = `la-database-backup-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const id = `la-database-backup-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,8 +58,9 @@ export function DatabaseBackupIcon({ size = 24, animate, className, ...props }: 
       <style>{css}</style>
       <defs>
         <clipPath id={`${id}-walls`}><rect className="la-database-backup__level" x="0" y="4" width="24" height="30" /></clipPath>
-        <mask id={`${id}-away`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
-          <rect x="-12" y="-24" width="48" height="60" fill="#fff" stroke="none" />
+        <clipPath id={`${id}-top`}><path d="M0 0h24v12h-3a9 3 0 0 1-18 0H0z" /></clipPath>
+        <mask id={`${id}-away`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
           <g className="la-database-backup__clock" stroke="#000" strokeWidth={5.4}>
             <path d="M12 12v4h4M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16" fill="#000" />
           </g>
@@ -84,9 +72,10 @@ export function DatabaseBackupIcon({ size = 24, animate, className, ...props }: 
           <path d="M21 9.3V5" />
           <path d="M3 5v14a9 3 0 0 0 6.47 2.88" />
         </g>
-        <ellipse cx="12" cy="5" rx="9" ry="3" className="la-database-backup__lid" />
-        <path className="la-database-backup__fx-disk" d="M3 5a9 3 0 0 1 18 0" />
-        <path className="la-database-backup__fx-disk" fill="currentColor" d="M3 5a9 3 0 0 0 18 0V12a9 3 0 0 1-18 0z" />
+        <ellipse className="la-database-backup__lid" cx="12" cy="5" rx="9" ry="3" />
+        <g clipPath={`url(#${id}-top)`}>
+          <path className="la-database-backup__fx-disk" fill="currentColor" stroke="none" d="M3 5a9 3 0 0 0 18 0V20H3z" />
+        </g>
       </g>
       <g className="la-database-backup__clock">
         <path d="M12 12v4h4" />

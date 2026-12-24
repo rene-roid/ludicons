@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface FolderCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,49 +6,40 @@ export interface FolderCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// All done: the check is pulled back and flicked, and from its corner ink floods the whole folder, leaving the check white, then drains away again.
+// All done: the check is drawn back and flicked out, and from its corner ink floods the whole folder solid with the
+// check left white in it; then the ink clears again from the same point.
 const css = `
-.la-folder-check__fx-ink { opacity: 0; }
-.la-folder-check__grow, .la-folder-check__drain { transform-box: view-box; transform-origin: 11px 15px; transform: scale(0); }
-.la-folder-check:hover .la-folder-check__check, .la-folder-check.la-on .la-folder-check__check { animation: la-folder-check-flick 1.1s both; }
-.la-folder-check:hover .la-folder-check__knock, .la-folder-check.la-on .la-folder-check__knock { animation: la-folder-check-flick 1.1s both; }
-.la-folder-check:hover .la-folder-check__fx-ink, .la-folder-check.la-on .la-folder-check__fx-ink { animation: la-folder-check-show 1.1s steps(1, end) both; }
-.la-folder-check:hover .la-folder-check__grow, .la-folder-check.la-on .la-folder-check__grow { animation: la-folder-check-grow 1.1s both; }
-.la-folder-check:hover .la-folder-check__drain, .la-folder-check.la-on .la-folder-check__drain { animation: la-folder-check-drain 1.1s both; }
-.la-folder-check:hover .la-folder-check__folder, .la-folder-check.la-on .la-folder-check__folder { animation: la-folder-check-thud 1.1s both; }
-@keyframes la-folder-check-flick {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  16%, 22% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0.5; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  34%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+.la-folder-check .la-folder-check__fx-flood, .la-folder-check .la-folder-check__fx-clear { transform: scale(0); transform-box: view-box; transform-origin: 11px 15px; }
+.la-folder-check .la-folder-check__fx-sheet { opacity: 0; }
+.la-folder-check:hover .la-folder-check__cut-1, .la-folder-check.la-on .la-folder-check__cut-1 { animation: la-folder-check-cut-1 1.05s both; }
+.la-folder-check:hover .la-folder-check__fx-flood, .la-folder-check.la-on .la-folder-check__fx-flood { animation: la-folder-check-flood 1.05s both; }
+.la-folder-check:hover .la-folder-check__fx-clear, .la-folder-check.la-on .la-folder-check__fx-clear { animation: la-folder-check-clear 1.05s both; }
+.la-folder-check:hover .la-folder-check__fx-sheet, .la-folder-check.la-on .la-folder-check__fx-sheet { animation: la-folder-check-sheet 1.05s both; }
+@keyframes la-folder-check-cut-1 {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  14.29%, 17.62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.6; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  27.62%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-folder-check-show {
-  0% { opacity: 0; }
-  30% { opacity: 1; }
-  92%, 100% { opacity: 0; }
+@keyframes la-folder-check-flood {
+  0%, 23.81% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
+  45.71% { transform: none; animation-timing-function: steps(1, end); }
+  93.81%, 100% { transform: scale(0); }
 }
-@keyframes la-folder-check-grow {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  34% { transform: scale(.3); animation-timing-function: cubic-bezier(.3, .2, .5, 1); }
-  52%, 100% { transform: scale(1); }
+@keyframes la-folder-check-clear {
+  0%, 65.71% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  93.33% { transform: none; animation-timing-function: steps(1, end); }
+  93.81%, 100% { transform: scale(0); }
 }
-@keyframes la-folder-check-drain {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  68% { transform: scale(.3); animation-timing-function: cubic-bezier(.4, .2, .6, 1); }
-  90%, 100% { transform: scale(1); }
+@keyframes la-folder-check-sheet {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  23.81% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.43%, 100% { opacity: 0; }
 }
-@keyframes la-folder-check-thud {
-  0%, 33% { transform: none; animation-timing-function: steps(1, end); }
-  34% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-folder-check .la-folder-check__check, .la-folder-check .la-folder-check__knock, .la-folder-check .la-folder-check__fx-ink, .la-folder-check .la-folder-check__grow, .la-folder-check .la-folder-check__drain, .la-folder-check .la-folder-check__folder { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-folder-check .la-folder-check__cut-1, .la-folder-check .la-folder-check__fx-flood, .la-folder-check .la-folder-check__fx-clear, .la-folder-check .la-folder-check__fx-sheet { animation: none !important; } }
 `
 
 export function FolderCheckIcon({ size = 24, animate, className, ...props }: FolderCheckIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const inkId = `la-folder-check-ink-${uid}`
-  const lineId = `la-folder-check-line-${uid}`
-
+  const id = `la-folder-check-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -65,25 +56,23 @@ export function FolderCheckIcon({ size = 24, animate, className, ...props }: Fol
     >
       <style>{css}</style>
       <defs>
-        <mask id={inkId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <circle className="la-folder-check__grow" cx="11" cy="15" r="15.5" fill="white" />
-          <circle className="la-folder-check__drain" cx="11" cy="15" r="15.5" fill="black" />
-          <path className="la-folder-check__knock" pathLength={1} d="m9 13 2 2 4-4" stroke="black" fill="none" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle className="la-folder-check__fx-flood" cx="11" cy="15" r="15" fill="#fff" stroke="none" />
+          <circle className="la-folder-check__fx-clear" cx="11" cy="15" r="15" fill="#000" stroke="none" />
+          <path className="la-folder-check__cut-1" pathLength={1} stroke="#000" d="m9 13 2 2 4-4" />
         </mask>
-        <mask id={lineId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <circle className="la-folder-check__grow" cx="11" cy="15" r="15.5" fill="black" />
-          <circle className="la-folder-check__drain" cx="11" cy="15" r="15.5" fill="white" />
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-folder-check__fx-flood" cx="11" cy="15" r="15" fill="#000" stroke="none" />
+          <circle className="la-folder-check__fx-clear" cx="11" cy="15" r="15" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <g className="la-folder-check__folder">
-        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
-        <g mask={`url(#${inkId})`}>
-          <path className="la-folder-check__fx-ink" d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" fill="currentColor" />
-        </g>
-        <g mask={`url(#${lineId})`}>
-          <path className="la-folder-check__check" pathLength={1} d="m9 13 2 2 4-4" />
-        </g>
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      <g mask={`url(#${id}-bare)`}>
+        <path className="la-folder-check__cut-1" pathLength={1} d="m9 13 2 2 4-4" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-folder-check__fx-sheet" fill="currentColor" stroke="none" d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
       </g>
     </svg>
   )

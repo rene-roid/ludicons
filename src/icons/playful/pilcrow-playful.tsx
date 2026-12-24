@@ -35,15 +35,16 @@ const css = `
 @keyframes la-pilcrow-playful-stems {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   8.28% { opacity: 0; animation-timing-function: steps(1, end); }
-  88.97%, 100% { opacity: 1; }
+  87.6%, 100% { opacity: 1; }
 }
 @keyframes la-pilcrow-playful-legs {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   8.28% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.97%, 100% { opacity: 0; }
+  87.6%, 100% { opacity: 0; }
 }
 @keyframes la-pilcrow-playful-legs-a {
-  0%, 24.83% { opacity: 1; transform: none; }
+  0%, 8.28% { opacity: 1; transform: translate(0px, -.18px) rotate(12.9deg); }
+  16%, 24.83% { opacity: 1; transform: none; }
   27.59% { opacity: 1; transform: rotate(-12deg); }
   30.34% { opacity: 1; transform: rotate(-35deg); }
   34.48% { opacity: 1; transform: rotate(-56deg); }
@@ -58,10 +59,12 @@ const css = `
   71.72% { opacity: 1; transform: rotate(-38deg); }
   75.86% { opacity: 1; transform: rotate(-56deg); }
   80% { opacity: 1; transform: rotate(-8deg); }
-  82.76%, 100% { opacity: 1; transform: none; }
+  82.76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.5%, 100% { opacity: 1; transform: translate(0px, -.18px) rotate(12.9deg); }
 }
 @keyframes la-pilcrow-playful-legs-b {
-  0%, 24.83% { opacity: 1; transform: none; }
+  0%, 8.28% { opacity: 1; transform: translate(0px, -.18px) rotate(12.9deg); }
+  16%, 24.83% { opacity: 1; transform: none; }
   26.21%, 27.59% { opacity: 1; transform: rotate(-14deg); }
   30.34% { opacity: 1; transform: rotate(18deg); }
   35.86% { opacity: 1; transform: rotate(-7deg); }
@@ -75,44 +78,46 @@ const css = `
   68.97% { opacity: 1; transform: rotate(-17deg); }
   71.72% { opacity: 1; transform: rotate(21deg); }
   78.62% { opacity: 1; transform: rotate(-14deg); }
-  84.14%, 100% { opacity: 1; transform: none; }
+  84.14% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.5%, 100% { opacity: 1; transform: translate(0px, -.18px) rotate(12.9deg); }
 }
 @keyframes la-pilcrow-playful-bird {
-  0%, 24.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  35.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.34% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45.52% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50.69% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  55.86% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.03% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66.21% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71.38% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  0%, 24.83% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  30% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  35.17% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  40.34% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  45.52% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  50.69% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  55.86% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  61.03% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  66.21% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  71.38% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
   76.55%, 100% { transform: none; }
 }
 @keyframes la-pilcrow-playful-ink {
   0%, 0.69% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.79%, 81.38% { transform: scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  92.41%, 100% { transform: scale(0); }
+  13.79%, 86% { transform: scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  99%, 100% { transform: scale(0); }
 }
 @keyframes la-pilcrow-playful-eye {
   0%, 11.72% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   19.31% { transform: scale(1); animation-timing-function: steps(1, end); }
   22.76% { transform: scaleY(.12); animation-timing-function: steps(1, end); }
   27.59% { transform: none; animation-timing-function: steps(1, end); }
-  69.66% { transform: scaleY(.12); animation-timing-function: steps(1, end); }
-  75.17% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.76%, 100% { transform: scale(0); }
+  60% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64%, 65% { transform: scaleY(.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 76% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85%, 100% { transform: scale(0); }
 }
 @keyframes la-pilcrow-playful-beak {
   0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
   13.79% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.38%, 75.86% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.76% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  82.83%, 100% { opacity: 0; transform: scale(.2); }
+  21.38%, 74% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-pilcrow-playful-legs-a2 {
-  0%, 24.83% { transform: none; }
+  0%, 8.28% { transform: rotate(-25.75deg); }
+  16%, 24.83% { transform: none; }
   27.59% { transform: rotate(13deg); }
   30.34% { transform: rotate(31deg); }
   34.48% { transform: rotate(87deg); }
@@ -126,7 +131,8 @@ const css = `
   71.72% { transform: rotate(30deg); }
   75.86% { transform: rotate(87deg); }
   80% { transform: rotate(29deg); }
-  82.76%, 100% { transform: none; }
+  82.76% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.5%, 100% { transform: rotate(-25.75deg); }
 }
 @keyframes la-pilcrow-playful-legs-a3 {
   0%, 13.79% { transform: none; stroke-dasharray: 0.1 9; }
@@ -150,7 +156,8 @@ const css = `
   84.14%, 100% { transform: none; stroke-dasharray: 0.1 9; }
 }
 @keyframes la-pilcrow-playful-legs-b2 {
-  0%, 24.83% { transform: none; }
+  0%, 8.28% { transform: rotate(-25.75deg); }
+  16%, 24.83% { transform: none; }
   26.21% { transform: rotate(29deg); }
   27.59% { transform: rotate(36deg); }
   30.34% { transform: rotate(1deg); }
@@ -165,7 +172,8 @@ const css = `
   68.97% { transform: rotate(58deg); }
   71.72% { transform: rotate(-1deg); }
   78.62% { transform: rotate(15deg); }
-  84.14%, 100% { transform: none; }
+  84.14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.5%, 100% { transform: rotate(-25.75deg); }
 }
 @keyframes la-pilcrow-playful-legs-b3 {
   0%, 13.79% { transform: none; stroke-dasharray: 0.1 9; }

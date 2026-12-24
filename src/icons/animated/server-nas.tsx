@@ -6,96 +6,45 @@ export interface ServerNasIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Hot swap: the middle drive is pulled up out of its bay and a thick new one drops in with a thud; the copy spreads
-// out from it until the whole box runs solid, lights and drives shining white, and then it settles down.
+// Reading from storage: the box lights up from the left with its drives shining white, the three drives lift in
+// their bays one after another, and the light runs out at the other side.
 const css = `
-.la-server-nas { overflow: visible; }
-.la-server-nas__fx-new { opacity: 0; }
-.la-server-nas__fx-flood { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-server-nas:hover .la-server-nas__box, .la-server-nas.la-on .la-server-nas__box { animation: la-server-nas-box 1.2s both; }
-.la-server-nas:hover .la-server-nas__pull, .la-server-nas.la-on .la-server-nas__pull { animation: la-server-nas-pull 1.2s both; }
-.la-server-nas:hover .la-server-nas__fx-new, .la-server-nas.la-on .la-server-nas__fx-new { animation: la-server-nas-new 1.2s both; }
-.la-server-nas:hover .la-server-nas__slot, .la-server-nas.la-on .la-server-nas__slot { animation: la-server-nas-slot 1.2s both; }
-.la-server-nas:hover .la-server-nas__fx-flood, .la-server-nas.la-on .la-server-nas__fx-flood { animation: la-server-nas-flood 1.2s both; }
-.la-server-nas:hover .la-server-nas__drain, .la-server-nas.la-on .la-server-nas__drain { animation: la-server-nas-drain 1.2s both; }
-.la-server-nas:hover .la-server-nas__l1, .la-server-nas.la-on .la-server-nas__l1 { animation: la-server-nas-l1 1.2s both; }
-.la-server-nas:hover .la-server-nas__l2, .la-server-nas.la-on .la-server-nas__l2 { animation: la-server-nas-l2 1.2s both; }
-.la-server-nas:hover .la-server-nas__real, .la-server-nas.la-on .la-server-nas__real { animation: la-server-nas-real 1.2s both; }
-@keyframes la-server-nas-box {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  48% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56% { transform: none; animation-timing-function: steps(1, end); }
+.la-server-nas .la-server-nas__fx-on { opacity: 0; }
+.la-server-nas:hover .la-server-nas__fx-on, .la-server-nas.la-on .la-server-nas__fx-on { animation: la-server-nas-fx-on 1.05s both; }
+.la-server-nas:hover .la-server-nas__load, .la-server-nas.la-on .la-server-nas__load { animation: la-server-nas-load 1.05s both; }
+.la-server-nas:hover .la-server-nas__drive-a, .la-server-nas.la-on .la-server-nas__drive-a { animation: la-server-nas-drive-a 1.05s both; }
+.la-server-nas:hover .la-server-nas__drive-b, .la-server-nas.la-on .la-server-nas__drive-b { animation: la-server-nas-drive-b 1.05s both; }
+.la-server-nas:hover .la-server-nas__drive-c, .la-server-nas.la-on .la-server-nas__drive-c { animation: la-server-nas-drive-c 1.05s both; }
+@keyframes la-server-nas-fx-on {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.14%, 100% { opacity: 0; }
+}
+@keyframes la-server-nas-load {
+  0%, 1.9% { transform: translate(-23px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.71%, 70.48% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.24% { transform: translate(23px, 0px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
-@keyframes la-server-nas-pull {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  22% { opacity: 1; transform: translateY(-17px); animation-timing-function: steps(1, end); }
-  22.1% { opacity: 0; transform: translateY(-17px); animation-timing-function: steps(1, end); }
-  48% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+@keyframes la-server-nas-drive-a {
+  0%, 24.76% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  37.14% { transform: translate(0px, -2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  56.19%, 100% { transform: none; }
 }
-@keyframes la-server-nas-new {
-  0% { opacity: 0; transform: translateY(-19px); animation-timing-function: steps(1, end); }
-  30% { opacity: 1; transform: translateY(-19px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  50% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-server-nas-drive-b {
+  0%, 34.29% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  46.67% { transform: translate(0px, -2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  65.71%, 100% { transform: none; }
 }
-@keyframes la-server-nas-slot {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  22% { transform: translateY(-17px); animation-timing-function: steps(1, end); }
-  30% { transform: translateY(-19px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48% { transform: none; }
-  100% { transform: none; }
+@keyframes la-server-nas-drive-c {
+  0%, 43.81% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  56.19% { transform: translate(0px, -2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  75.24%, 100% { transform: none; }
 }
-@keyframes la-server-nas-flood {
-  0% { opacity: 0; transform: scaleX(.45); animation-timing-function: steps(1, end); }
-  50% { opacity: 1; transform: scaleX(.45); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  62% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  94% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-server-nas-drain {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  78% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94% { transform: translateY(18px); animation-timing-function: steps(1, end); }
-  95%, 100% { transform: none; }
-}
-@keyframes la-server-nas-l1 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  6% { opacity: 0; animation-timing-function: steps(1, end); }
-  14% { opacity: 1; animation-timing-function: steps(1, end); }
-  22% { opacity: 0; animation-timing-function: steps(1, end); }
-  30% { opacity: 1; animation-timing-function: steps(1, end); }
-  38% { opacity: 0; animation-timing-function: steps(1, end); }
-  48% { opacity: 1; animation-timing-function: steps(1, end); }
-  62% { opacity: 0; animation-timing-function: steps(1, end); }
-  68% { opacity: 1; animation-timing-function: steps(1, end); }
-  74% { opacity: 0; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-server-nas-l2 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  56% { opacity: 0; animation-timing-function: steps(1, end); }
-  62% { opacity: 1; animation-timing-function: steps(1, end); }
-  68% { opacity: 0; animation-timing-function: steps(1, end); }
-  74% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-server-nas-real {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  50% { opacity: 0; animation-timing-function: steps(1, end); }
-  83.8% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-server-nas .la-server-nas__box, .la-server-nas .la-server-nas__pull, .la-server-nas .la-server-nas__fx-new, .la-server-nas .la-server-nas__slot, .la-server-nas .la-server-nas__fx-flood, .la-server-nas .la-server-nas__drain, .la-server-nas .la-server-nas__l1, .la-server-nas .la-server-nas__l2, .la-server-nas .la-server-nas__real { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-server-nas .la-server-nas__fx-on, .la-server-nas .la-server-nas__load, .la-server-nas .la-server-nas__drive-a, .la-server-nas .la-server-nas__drive-b, .la-server-nas .la-server-nas__drive-c { animation: none !important; } }
 `
 
 export function ServerNasIcon({ size = 24, animate, className, ...props }: ServerNasIconProps) {
-  const id = `la-server-nas-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const id = `la-server-nas-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -112,37 +61,37 @@ export function ServerNasIcon({ size = 24, animate, className, ...props }: Serve
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-bay`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
-          <rect x="-12" y="-24" width="48" height="60" fill="#fff" stroke="none" />
-          <path className="la-server-nas__slot" d="M14 16V8" stroke="#000" strokeWidth={6} />
-        </mask>
-        <mask id={`${id}-face`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
-          <rect x="-12" y="-24" width="48" height="60" fill="#fff" stroke="none" />
-          <path d="M10 16V8M14 16V8M18 16V8" stroke="#000" />
-          <circle className="la-server-nas__l1" cx="6" cy="12" r="1.2" fill="#000" stroke="none" />
-          <circle className="la-server-nas__l2" cx="6" cy="16" r="1.2" fill="#000" stroke="none" />
-        </mask>
-        <clipPath id={`${id}-level`}><rect className="la-server-nas__drain" x="1" y="3" width="22" height="18" /></clipPath>
-        <clipPath id={`${id}-case`}><rect x="1" y="3" width="22" height="18" rx="3" /></clipPath>
-      </defs>
-      <g className="la-server-nas__box">
-        <g mask={`url(#${id}-bay)`}>
-          <rect x="2" y="4" width="20" height="16" rx="2" />
-        </g>
-        <g className="la-server-nas__real">
-          <path d="M10 16V8" />
-          <path className="la-server-nas__pull" d="M14 16V8" />
-          <path d="M18 16V8" />
-          <path className="la-server-nas__l1" d="M6 12h.01" />
-          <path className="la-server-nas__l2" d="M6 16h.01" />
-        </g>
-        <path className="la-server-nas__fx-new" strokeWidth={3.2} d="M14 16V8" />
-        <g mask={`url(#${id}-face)`}>
-          <g clipPath={`url(#${id}-case)`}>
-            <g clipPath={`url(#${id}-level)`}>
-              <path className="la-server-nas__fx-flood" fill="currentColor" stroke="none" d="M1 3h26v18H1z" />
-            </g>
+        <clipPath id={`${id}-load`}>
+          <rect className="la-server-nas__load" x="1" y="3" width="22" height="18" />
+        </clipPath>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g className="la-server-nas__fx-on">
+            <rect className="la-server-nas__load" x="1" y="3" width="22" height="18" fill="#000" stroke="none" />
           </g>
+        </mask>
+        <mask id={`${id}-face`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-server-nas__drive-a" d="M10 16V8" />
+            <path className="la-server-nas__drive-b" d="M14 16V8" />
+            <path className="la-server-nas__drive-c" d="M18 16V8" />
+            <path d="M6 12h.01" />
+            <path d="M6 16h.01" />
+          </g>
+        </mask>
+      </defs>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <g mask={`url(#${id}-bare)`}>
+        <path className="la-server-nas__drive-a" d="M10 16V8" />
+        <path className="la-server-nas__drive-b" d="M14 16V8" />
+        <path className="la-server-nas__drive-c" d="M18 16V8" />
+        <path d="M6 12h.01" />
+        <path d="M6 16h.01" />
+      </g>
+      <g mask={`url(#${id}-face)`}>
+        <g clipPath={`url(#${id}-load)`}>
+          <path className="la-server-nas__fx-on" fill="currentColor" stroke="none" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
         </g>
       </g>
     </svg>

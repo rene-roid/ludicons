@@ -6,48 +6,39 @@ export interface WrenchIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Tightening up: a nut is set in the jaws and the wrench cranks it round, lets go, takes a fresh grip and cranks it
-// again until it is home, with a sparkle to say it is tight.
+// Tightening up: a nut is set in the jaws and the wrench turns it, takes a fresh grip and turns it once more, and comes back
+// to rest as the nut is let go.
 const css = `
 .la-wrench { overflow: visible; }
 .la-wrench__wrench { transform-box: view-box; transform-origin: 19px 5px; }
 .la-wrench .la-wrench__fx-nut { transform-box: view-box; transform-origin: 19px 5px; opacity: 0; }
 .la-wrench .la-wrench__fx-grip { transform-box: view-box; transform-origin: 19px 5px; transform: scale(0); }
-.la-wrench .la-wrench__fx-ray { opacity: 0; transform-origin: 0 0; }
-.la-wrench:hover .la-wrench__wrench, .la-wrench.la-on .la-wrench__wrench { animation: la-wrench-wrench 1.3s both; }
-.la-wrench:hover .la-wrench__fx-nut, .la-wrench.la-on .la-wrench__fx-nut { animation: la-wrench-nut 1.3s both; }
-.la-wrench:hover .la-wrench__fx-grip, .la-wrench.la-on .la-wrench__fx-grip { animation: la-wrench-grip 1.3s both; }
-.la-wrench:hover .la-wrench__fx-ray, .la-wrench.la-on .la-wrench__fx-ray { animation: la-wrench-ray 1.3s both; }
+.la-wrench:hover .la-wrench__wrench, .la-wrench.la-on .la-wrench__wrench { animation: la-wrench-wrench 1.1s both; }
+.la-wrench:hover .la-wrench__fx-nut, .la-wrench.la-on .la-wrench__fx-nut { animation: la-wrench-nut 1.1s both; }
+.la-wrench:hover .la-wrench__fx-grip, .la-wrench.la-on .la-wrench__fx-grip { animation: la-wrench-grip 1.1s both; }
 @keyframes la-wrench-wrench {
-  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  43% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 70% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90%, 100% { transform: none; }
+  0%, 5% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  35% { transform: rotate(18deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  67%, 71% { transform: rotate(18deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95%, 100% { transform: none; }
 }
 @keyframes la-wrench-nut {
-  0% { opacity: 0; transform: rotate(-60deg) scale(.3); animation-timing-function: steps(1, end); }
-  1% { opacity: 1; transform: rotate(-60deg) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10%, 18% { opacity: 1; transform: rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29%, 43% { opacity: 1; transform: rotate(39deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54%, 80% { opacity: 1; transform: rotate(87deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88% { opacity: 1; transform: rotate(87deg) scale(.3); animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 0; transform: rotate(87deg) scale(.3); }
+  0% { opacity: 0; transform: rotate(-40deg) scale(.1); animation-timing-function: steps(1, end); }
+  1% { opacity: 1; transform: rotate(-40deg) scale(.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14%, 18% { opacity: 1; transform: rotate(-3deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  35%, 50% { opacity: 1; transform: rotate(33deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  67%, 73% { opacity: 1; transform: rotate(69deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92% { opacity: 1; transform: rotate(69deg) scale(.05); animation-timing-function: steps(1, end); }
+  92.1%, 100% { opacity: 0; transform: rotate(69deg) scale(.05); }
 }
 @keyframes la-wrench-grip {
-  0% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10%, 80% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  89%, 100% { transform: scale(0); }
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14%, 73% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { transform: scale(0); }
 }
-@keyframes la-wrench-ray {
-  0% { opacity: 0; transform: translate(16px, 16px) scale(.3); animation-timing-function: steps(1, end); }
-  53% { opacity: 1; transform: translate(16px, 16px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64%, 72% { opacity: 1; transform: translate(17.6px, 17.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80% { opacity: 1; transform: translate(17.6px, 17.6px) scale(.2); animation-timing-function: steps(1, end); }
-  80.1%, 100% { opacity: 0; transform: translate(17.6px, 17.6px) scale(.2); }
-}
-@media (prefers-reduced-motion: reduce) { .la-wrench .la-wrench__wrench, .la-wrench .la-wrench__fx-nut, .la-wrench .la-wrench__fx-grip, .la-wrench .la-wrench__fx-ray { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-wrench .la-wrench__wrench, .la-wrench .la-wrench__fx-nut, .la-wrench .la-wrench__fx-grip { animation: none !important; } }
 `
 
 export function WrenchIcon({ size = 24, animate, className, ...props }: WrenchIconProps) {
@@ -80,7 +71,6 @@ export function WrenchIcon({ size = 24, animate, className, ...props }: WrenchIc
       </g>
       {/* the nut */}
       <path className="la-wrench__fx-nut" fill="currentColor" fillRule="evenodd" stroke="none" d="M22.10 5.00 20.55 7.68 17.45 7.68 15.90 5.00 17.45 2.32 20.55 2.32zM19 3.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 1 0 0-2.4z" />
-      <path className="la-wrench__fx-ray" fill="currentColor" stroke="none" d="M0-5C.6-1.5 1.5-.6 5 0 1.5.6.6 1.5 0 5-.6 1.5-1.5.6-5 0-1.5-.6-.6-1.5 0-5z" />
     </svg>
   )
 }

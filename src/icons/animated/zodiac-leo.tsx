@@ -6,73 +6,80 @@ export interface ZodiacLeoIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// The lion: the sign turns into his head, with a big shaggy mane; he takes a breath, then his mane shakes out, his
-// eyes screw up and his mouth opens wide in a roar.
+// The constellation: the sign thins out to a fine line and its stars light up along it; then the ink runs from star
+// to star and draws the sign again, and each star goes out as it passes. Shared by the whole zodiac.
 const css = `
-.la-zodiac-leo .la-zodiac-leo__glyph { transform-box: view-box; transform-origin: 12px 10px; }
-.la-zodiac-leo .la-zodiac-leo__fx-mane { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-zodiac-leo .la-zodiac-leo__fx-face { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
-.la-zodiac-leo .la-zodiac-leo__fx-calm { opacity: 0; }
-.la-zodiac-leo .la-zodiac-leo__fx-roar { opacity: 0; }
-.la-zodiac-leo:hover .la-zodiac-leo__glyph, .la-zodiac-leo.la-on .la-zodiac-leo__glyph { animation: la-zodiac-leo-glyph 1.2s both, la-zodiac-leo-hide-glyph 1.2s steps(1, end) both; }
-.la-zodiac-leo:hover .la-zodiac-leo__fx-mane, .la-zodiac-leo.la-on .la-zodiac-leo__fx-mane { animation: la-zodiac-leo-mane 1.2s both, la-zodiac-leo-show-mane 1.2s steps(1, end) both; }
-.la-zodiac-leo:hover .la-zodiac-leo__fx-face, .la-zodiac-leo.la-on .la-zodiac-leo__fx-face { animation: la-zodiac-leo-face 1.2s both, la-zodiac-leo-show-face 1.2s steps(1, end) both; }
-.la-zodiac-leo:hover .la-zodiac-leo__fx-calm, .la-zodiac-leo.la-on .la-zodiac-leo__fx-calm { animation: la-zodiac-leo-show-calm 1.2s steps(1, end) both; }
-.la-zodiac-leo:hover .la-zodiac-leo__fx-roar, .la-zodiac-leo.la-on .la-zodiac-leo__fx-roar { animation: la-zodiac-leo-show-roar 1.2s steps(1, end) both; }
-@keyframes la-zodiac-leo-glyph {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  9.17%, 90% { transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  97.5%, 100% { transform: none; }
+.la-zodiac-leo .la-zodiac-leo__fx-star-1 { transform-box: view-box; transform-origin: 4px 16px; }
+.la-zodiac-leo .la-zodiac-leo__fx-star-2 { transform-box: view-box; transform-origin: 10px 16px; }
+.la-zodiac-leo .la-zodiac-leo__fx-star-3 { transform-box: view-box; transform-origin: 7px 8px; }
+.la-zodiac-leo .la-zodiac-leo__fx-star-4 { transform-box: view-box; transform-origin: 12px 3px; }
+.la-zodiac-leo .la-zodiac-leo__fx-star-5 { transform-box: view-box; transform-origin: 17px 8px; }
+.la-zodiac-leo .la-zodiac-leo__fx-star-6 { transform-box: view-box; transform-origin: 14px 18px; }
+.la-zodiac-leo .la-zodiac-leo__fx-star-7 { transform-box: view-box; transform-origin: 20px 18px; }
+.la-zodiac-leo .la-zodiac-leo__fx-ink-1, .la-zodiac-leo .la-zodiac-leo__fx-ink-2, .la-zodiac-leo .la-zodiac-leo__fx-star-1, .la-zodiac-leo .la-zodiac-leo__fx-star-2, .la-zodiac-leo .la-zodiac-leo__fx-star-3, .la-zodiac-leo .la-zodiac-leo__fx-star-4, .la-zodiac-leo .la-zodiac-leo__fx-star-5, .la-zodiac-leo .la-zodiac-leo__fx-star-6, .la-zodiac-leo .la-zodiac-leo__fx-star-7 { opacity: 0; }
+.la-zodiac-leo:hover .la-zodiac-leo__line, .la-zodiac-leo.la-on .la-zodiac-leo__line { animation: la-zodiac-leo-line 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-ink-1, .la-zodiac-leo.la-on .la-zodiac-leo__fx-ink-1 { animation: la-zodiac-leo-fx-ink-1 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-ink-2, .la-zodiac-leo.la-on .la-zodiac-leo__fx-ink-2 { animation: la-zodiac-leo-fx-ink-2 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-star-1, .la-zodiac-leo.la-on .la-zodiac-leo__fx-star-1 { animation: la-zodiac-leo-fx-star-1 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-star-2, .la-zodiac-leo.la-on .la-zodiac-leo__fx-star-2 { animation: la-zodiac-leo-fx-star-2 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-star-3, .la-zodiac-leo.la-on .la-zodiac-leo__fx-star-3 { animation: la-zodiac-leo-fx-star-3 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-star-4, .la-zodiac-leo.la-on .la-zodiac-leo__fx-star-4 { animation: la-zodiac-leo-fx-star-4 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-star-5, .la-zodiac-leo.la-on .la-zodiac-leo__fx-star-5 { animation: la-zodiac-leo-fx-star-5 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-star-6, .la-zodiac-leo.la-on .la-zodiac-leo__fx-star-6 { animation: la-zodiac-leo-fx-star-6 1s both; }
+.la-zodiac-leo:hover .la-zodiac-leo__fx-star-7, .la-zodiac-leo.la-on .la-zodiac-leo__fx-star-7 { animation: la-zodiac-leo-fx-star-7 1s both; }
+@keyframes la-zodiac-leo-line {
+  0% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22%, 92% { stroke-width: .8px; animation-timing-function: steps(1, end); }
+  92.1%, 100% { stroke-width: 2px; }
 }
-@keyframes la-zodiac-leo-hide-glyph {
-  0% { opacity: 1; }
-  9.17% { opacity: 0; }
-  90% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-zodiac-leo-fx-ink-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  56.76%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-leo-mane {
-  0%, 9.17% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20.83% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35.83%, 40% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 71.67% { transform: scale(1.04) rotate(15deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.83% { transform: scale(1) rotate(30deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90%, 100% { transform: scale(.55) rotate(30deg); }
+@keyframes la-zodiac-leo-fx-ink-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  51.53% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  88%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-leo-show-mane {
-  0% { opacity: 0; }
-  9.17% { opacity: 1; }
-  90% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-leo-fx-star-1 {
+  0%, 2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  21%, 47.88% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70.88%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-leo-face {
-  0%, 9.17% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20.83% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35.83%, 40% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: none; }
-  80.83% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90%, 100% { transform: scale(.55); }
+@keyframes la-zodiac-leo-fx-star-2 {
+  0%, 3.4% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  22.4%, 36% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-leo-show-face {
-  0% { opacity: 0; }
-  9.17% { opacity: 1; }
-  90% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-leo-fx-star-3 {
+  0%, 4.8% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  23.8%, 61.7% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.7%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-leo-show-calm {
-  0% { opacity: 0; }
-  9.17% { opacity: 1; }
-  42.5% { opacity: 0; }
-  73.33% { opacity: 1; }
-  90% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-leo-fx-star-4 {
+  0%, 6.2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  25.2%, 68.15% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.15%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-leo-show-roar {
-  0% { opacity: 0; }
-  42.5% { opacity: 1; }
-  73.33% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-leo-fx-star-5 {
+  0%, 7.6% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  26.6%, 74.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-zodiac-leo .la-zodiac-leo__glyph, .la-zodiac-leo .la-zodiac-leo__fx-mane, .la-zodiac-leo .la-zodiac-leo__fx-face, .la-zodiac-leo .la-zodiac-leo__fx-calm, .la-zodiac-leo .la-zodiac-leo__fx-roar { animation: none !important; } }
+@keyframes la-zodiac-leo-fx-star-6 {
+  0%, 9% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  28%, 83.26% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: scale(0); }
+}
+@keyframes la-zodiac-leo-fx-star-7 {
+  0%, 10.4% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  29.4%, 91% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-zodiac-leo .la-zodiac-leo__line, .la-zodiac-leo .la-zodiac-leo__fx-ink-1, .la-zodiac-leo .la-zodiac-leo__fx-ink-2, .la-zodiac-leo .la-zodiac-leo__fx-star-1, .la-zodiac-leo .la-zodiac-leo__fx-star-2, .la-zodiac-leo .la-zodiac-leo__fx-star-3, .la-zodiac-leo .la-zodiac-leo__fx-star-4, .la-zodiac-leo .la-zodiac-leo__fx-star-5, .la-zodiac-leo .la-zodiac-leo__fx-star-6, .la-zodiac-leo .la-zodiac-leo__fx-star-7 { animation: none !important; } }
 `
 
 export function ZodiacLeoIcon({ size = 24, animate, className, ...props }: ZodiacLeoIconProps) {
@@ -91,20 +98,20 @@ export function ZodiacLeoIcon({ size = 24, animate, className, ...props }: Zodia
       {...props}
     >
       <style>{css}</style>
-      <g className="la-zodiac-leo__glyph">
+      <g className="la-zodiac-leo__line">
         <path d="M10 16c0-4-3-4.5-3-8a5 5 0 0 1 10 0c0 3.466-3 6.196-3 10a3 3 0 0 0 6 0" />
         <circle cx="7" cy="16" r="3" />
       </g>
-      <path className="la-zodiac-leo__fx-mane" fill="currentColor" stroke="none" fillRule="evenodd" d="M21.2 12A2.6 2.6 0 0 1 19.967 16.6A2.6 2.6 0 0 1 16.6 19.967A2.6 2.6 0 0 1 12 21.2A2.6 2.6 0 0 1 7.4 19.967A2.6 2.6 0 0 1 4.033 16.6A2.6 2.6 0 0 1 2.8 12A2.6 2.6 0 0 1 4.033 7.4A2.6 2.6 0 0 1 7.4 4.033A2.6 2.6 0 0 1 12 2.8A2.6 2.6 0 0 1 16.6 4.033A2.6 2.6 0 0 1 19.967 7.4A2.6 2.6 0 0 1 21.2 12zM5.6 12a6.4 6.4 0 1 0 12.8 0a6.4 6.4 0 1 0 -12.8 0z" />
-      <g className="la-zodiac-leo__fx-face">
-        <g className="la-zodiac-leo__fx-calm">
-          <path className="la-zodiac-leo__fx-calm-art" fill="currentColor" stroke="none" d="M8.15 10.8a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0zM13.35 10.8a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0zM10 13.2h4l-2 2.2z" />
-          <path className="la-zodiac-leo__fx-calm-art" strokeWidth={1.4} d="M12 14.6v1.4M9.8 16.2c.8.7 1.6.7 2.2-.2.6.9 1.4.9 2.2.2" />
-        </g>
-        <g className="la-zodiac-leo__fx-roar">
-          <path className="la-zodiac-leo__fx-roar-art" strokeWidth={1.7} d="m7.9 9 2.4 1.2-2.4 1M16.1 9l-2.4 1.2 2.4 1" />
-          <path className="la-zodiac-leo__fx-roar-art" fill="currentColor" stroke="none" d="M8.6 13.2c1-1 5.8-1 6.8 0 .5 2.8-1.1 4.6-3.4 4.6s-3.9-1.8-3.4-4.6z" />
-        </g>
+      <circle className="la-zodiac-leo__fx-ink-1" pathLength={1} cx="7" cy="16" r="3" />
+      <path className="la-zodiac-leo__fx-ink-2" pathLength={1} d="M10 16c0-4-3-4.5-3-8a5 5 0 0 1 10 0c0 3.466-3 6.196-3 10a3 3 0 0 0 6 0" />
+      <g fill="currentColor" stroke="none">
+        <circle className="la-zodiac-leo__fx-star-1" cx="4" cy="16" r="1.7" />
+        <circle className="la-zodiac-leo__fx-star-2" cx="10" cy="16" r="1.4" />
+        <circle className="la-zodiac-leo__fx-star-3" cx="7" cy="8" r="1.9" />
+        <circle className="la-zodiac-leo__fx-star-4" cx="12" cy="3" r="1.5" />
+        <circle className="la-zodiac-leo__fx-star-5" cx="17" cy="8" r="2" />
+        <circle className="la-zodiac-leo__fx-star-6" cx="14" cy="18" r="1.5" />
+        <circle className="la-zodiac-leo__fx-star-7" cx="20" cy="18" r="1.9" />
       </g>
     </svg>
   )

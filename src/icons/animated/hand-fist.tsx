@@ -6,8 +6,8 @@ export interface HandFistIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Raised: the fist is pulled down and back, then thrust up to its full size, solid, the fingers and the thumb in
-// white lines; it is held up for a beat and the ink sinks away.
+// Raised: the fist draws in a little and is raised to its full size as strength fills it from the wrist up, solid,
+// the fingers and the thumb in white lines; it is held up for a beat and the ink sinks away.
 const css = `
 .la-hand-fist .la-hand-fist__fist { transform-box: view-box; transform-origin: 12px 22px; }
 .la-hand-fist .la-hand-fist__fx-solid { opacity: 0; }
@@ -16,22 +16,21 @@ const css = `
 .la-hand-fist:hover .la-hand-fist__fx-solid, .la-hand-fist.la-on .la-hand-fist__fx-solid { animation: la-hand-fist-solid 0.95s both; }
 .la-hand-fist:hover .la-hand-fist__edge, .la-hand-fist.la-on .la-hand-fist__edge { animation: la-hand-fist-edge 0.95s both; }
 @keyframes la-hand-fist-raise {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
-  20%, 24.21% { transform: scale(.72); animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
-  46.32%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21%, 25% { transform: scale(.88); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  48%, 100% { transform: none; }
 }
 @keyframes la-hand-fist-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  20% { opacity: 0; animation-timing-function: steps(1, end); }
-  69.47%, 100% { opacity: 1; }
+  0%, 100% { opacity: 1; }
 }
 @keyframes la-hand-fist-solid {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  20% { opacity: 1; animation-timing-function: steps(1, end); }
+  18% { opacity: 1; animation-timing-function: steps(1, end); }
   97.89%, 100% { opacity: 0; }
 }
 @keyframes la-hand-fist-edge {
-  0%, 69.47% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 18% { transform: translate(0px, 23px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46%, 67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   96.84% { transform: translate(0px, 23px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }

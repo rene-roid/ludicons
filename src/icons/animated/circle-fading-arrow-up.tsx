@@ -6,49 +6,35 @@ export interface CircleFadingArrowUpIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// Loaded, then sent up: the progress ring winds back and whirls a full turn while the arrow is pulled down; as the
-// ring stops ink floods up through it and arrow after arrow shoots up, white on black (circle-arrow-up), until the
-// last one brakes in the middle and the ink has run out over the top.
+// Loaded, then sent up: the progress ring goes round once, and as it comes to a stop the arrow leaves under the top
+// of it and the next one rises into its place.
 const css = `
 .la-circle-fading-arrow-up .la-circle-fading-arrow-up__ring { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle-fading-arrow-up .la-circle-fading-arrow-up__fx-ink { opacity: 0; }
 .la-circle-fading-arrow-up .la-circle-fading-arrow-up__fx-next { opacity: 0; }
-.la-circle-fading-arrow-up:hover .la-circle-fading-arrow-up__ring, .la-circle-fading-arrow-up.la-on .la-circle-fading-arrow-up__ring { animation: la-circle-fading-arrow-up-spin 1.5s both; }
-.la-circle-fading-arrow-up:hover .la-circle-fading-arrow-up__run, .la-circle-fading-arrow-up.la-on .la-circle-fading-arrow-up__run { animation: la-circle-fading-arrow-up-run 1.5s both; }
-.la-circle-fading-arrow-up:hover .la-circle-fading-arrow-up__fx-ink, .la-circle-fading-arrow-up.la-on .la-circle-fading-arrow-up__fx-ink { animation: la-circle-fading-arrow-up-ink 1.5s both; }
-.la-circle-fading-arrow-up:hover .la-circle-fading-arrow-up__fx-next, .la-circle-fading-arrow-up.la-on .la-circle-fading-arrow-up__fx-next { animation: la-circle-fading-arrow-up-next-show 1.5s both; }
-@keyframes la-circle-fading-arrow-up-spin {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  7.33% { transform: rotate(22deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
-  41.33% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  41.4%, 100% { transform: none; }
+.la-circle-fading-arrow-up:hover .la-circle-fading-arrow-up__ring, .la-circle-fading-arrow-up.la-on .la-circle-fading-arrow-up__ring { animation: la-circle-fading-arrow-up-ring 1.05s both; }
+.la-circle-fading-arrow-up:hover .la-circle-fading-arrow-up__run, .la-circle-fading-arrow-up.la-on .la-circle-fading-arrow-up__run { animation: la-circle-fading-arrow-up-run 1.05s both; }
+.la-circle-fading-arrow-up:hover .la-circle-fading-arrow-up__fx-next, .la-circle-fading-arrow-up.la-on .la-circle-fading-arrow-up__fx-next { animation: la-circle-fading-arrow-up-next 1.05s both; }
+@keyframes la-circle-fading-arrow-up-ring {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  72.38% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
+  72.57%, 100% { transform: none; }
 }
 @keyframes la-circle-fading-arrow-up-run {
-  0% { transform: none; animation-timing-function: linear; }
-  22% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.67% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
-  82% { transform: translate(0px, -30px); animation-timing-function: linear; }
-  93.33% { transform: translate(0px, -30px); animation-timing-function: steps(1, end); }
-  93.4%, 100% { transform: none; }
+  0%, 22.86% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.1% { transform: translate(0px, 1.6px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  97.14% { transform: translate(0px, -15px); animation-timing-function: steps(1, end); }
+  97.33%, 100% { transform: none; }
 }
-@keyframes la-circle-fading-arrow-up-ink {
-  0% { transform: translate(0px, 24px); opacity: 0; animation-timing-function: steps(1, end); }
-  38.67% { transform: translate(0px, 24px); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  52.67% { transform: none; opacity: 1; animation-timing-function: linear; }
-  75.33% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92.67% { transform: translate(0px, -23px); opacity: 1; animation-timing-function: steps(1, end); }
-  93%, 100% { transform: none; opacity: 0; }
-}
-@keyframes la-circle-fading-arrow-up-next-show {
+@keyframes la-circle-fading-arrow-up-next {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  39.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  93.4%, 100% { opacity: 0; }
+  38.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.33%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-fading-arrow-up .la-circle-fading-arrow-up__ring, .la-circle-fading-arrow-up .la-circle-fading-arrow-up__run, .la-circle-fading-arrow-up .la-circle-fading-arrow-up__fx-ink, .la-circle-fading-arrow-up .la-circle-fading-arrow-up__fx-next { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle-fading-arrow-up .la-circle-fading-arrow-up__ring, .la-circle-fading-arrow-up .la-circle-fading-arrow-up__run, .la-circle-fading-arrow-up .la-circle-fading-arrow-up__fx-next { animation: none !important; } }
 `
 
 export function CircleFadingArrowUpIcon({ size = 24, animate, className, ...props }: CircleFadingArrowUpIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-circle-fading-arrow-up-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -65,36 +51,26 @@ export function CircleFadingArrowUpIcon({ size = 24, animate, className, ...prop
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-circle-fading-arrow-up-outside-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <circle cx="12" cy="12" r="10.5" fill="#fff" stroke="none" />
-          <path className="la-circle-fading-arrow-up__fx-ink" fill="#000" stroke="none" d="M0 0h24v24H0z" />
-        </mask>
-        <mask id={`la-circle-fading-arrow-up-cutout-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <circle cx="12" cy="12" r="11" fill="#fff" stroke="none" />
-          <g className="la-circle-fading-arrow-up__run" stroke="#000">
-            <path d="m16 12-4-4-4 4M12 16V8" />
-            <path d="m16 12-4-4-4 4M12 16V8" transform="translate(0 15)" />
-            <path d="m16 12-4-4-4 4M12 16V8" transform="translate(0 30)" />
-          </g>
+        <mask id={`${id}-window`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle cx="12" cy="12" r="9" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <g mask={`url(#la-circle-fading-arrow-up-outside-${uid})`}>
-        <g className="la-circle-fading-arrow-up__run">
-          <path d="m16 12-4-4-4 4" />
-          <path d="M12 16V8" />
-          <path className="la-circle-fading-arrow-up__fx-next" d="m16 12-4-4-4 4M12 16V8" transform="translate(0 15)" />
-          <path className="la-circle-fading-arrow-up__fx-next" d="m16 12-4-4-4 4M12 16V8" transform="translate(0 30)" />
-        </g>
-      </g>
-      <g mask={`url(#la-circle-fading-arrow-up-cutout-${uid})`}>
-        <path className="la-circle-fading-arrow-up__fx-ink" fill="currentColor" stroke="none" d="M0 0h24v24H0z" />
-      </g>
       <g className="la-circle-fading-arrow-up__ring">
         <path d="M12 2a10 10 0 0 1 7.38 16.75" />
         <path d="M2.5 8.875a10 10 0 0 0-.5 3" />
         <path d="M2.83 16a10 10 0 0 0 2.43 3.4" />
         <path d="M4.636 5.235a10 10 0 0 1 .891-.857" />
         <path d="M8.644 21.42a10 10 0 0 0 7.631-.38" />
+      </g>
+      <g mask={`url(#${id}-window)`}>
+        <g className="la-circle-fading-arrow-up__run">
+          <path d="m16 12-4-4-4 4" />
+          <path d="M12 16V8" />
+          <g className="la-circle-fading-arrow-up__fx-next" transform="translate(0 15)">
+            <path className="la-circle-fading-arrow-up__fx-next-arrow" d="m16 12-4-4-4 4" />
+            <path className="la-circle-fading-arrow-up__fx-next-arrow" d="M12 16V8" />
+          </g>
+        </g>
       </g>
     </svg>
   )

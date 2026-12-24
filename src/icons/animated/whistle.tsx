@@ -13,11 +13,11 @@ const css = `
 .la-whistle .la-whistle__fx-solid-pea { transform-box: view-box; transform-origin: 8.6px 13.6px; }
 .la-whistle .la-whistle__whistle { transform-box: view-box; transform-origin: 9px 13px; }
 .la-whistle .la-whistle__fx-blast { opacity: 0; }
-.la-whistle:hover .la-whistle__air, .la-whistle.la-on .la-whistle__air { animation: la-whistle-breath 1.2s both; }
-.la-whistle:hover .la-whistle__fx-solid, .la-whistle.la-on .la-whistle__fx-solid { animation: la-whistle-solid-show 1.2s both; }
-.la-whistle:hover .la-whistle__fx-solid-pea, .la-whistle.la-on .la-whistle__fx-solid-pea { animation: la-whistle-whirl 1.2s both; }
-.la-whistle:hover .la-whistle__whistle, .la-whistle.la-on .la-whistle__whistle { animation: la-whistle-shrill 1.2s both; }
-.la-whistle:hover .la-whistle__fx-blast, .la-whistle.la-on .la-whistle__fx-blast { animation: la-whistle-blast-show 1.2s both; }
+.la-whistle:hover .la-whistle__air, .la-whistle.la-on .la-whistle__air { animation: la-whistle-breath 1.1s both; }
+.la-whistle:hover .la-whistle__fx-solid, .la-whistle.la-on .la-whistle__fx-solid { animation: la-whistle-solid-show 1.1s both; }
+.la-whistle:hover .la-whistle__fx-solid-pea, .la-whistle.la-on .la-whistle__fx-solid-pea { animation: la-whistle-whirl 1.1s both; }
+.la-whistle:hover .la-whistle__whistle, .la-whistle.la-on .la-whistle__whistle { animation: la-whistle-shrill 1.1s both; }
+.la-whistle:hover .la-whistle__fx-blast, .la-whistle.la-on .la-whistle__fx-blast { animation: la-whistle-blast-show 1.1s both; }
 @keyframes la-whistle-breath {
   0% { transform: none; animation-timing-function: linear; }
   3.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -54,15 +54,13 @@ const css = `
   67.5%, 100% { transform: none; }
 }
 @keyframes la-whistle-blast-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  25% { opacity: 1; animation-timing-function: steps(1, end); }
-  31.25% { opacity: 0; animation-timing-function: steps(1, end); }
-  33.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  42.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; animation-timing-function: steps(1, end); }
-  56.25% { opacity: 0; animation-timing-function: steps(1, end); }
-  58.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  70.83%, 100% { opacity: 0; }
+  0% { opacity: 0; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  22% { opacity: 1; stroke-width: 0px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31%, 40% { opacity: 1; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48% { opacity: 1; stroke-width: .7px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 66% { opacity: 1; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  80.1%, 100% { opacity: 0; stroke-width: 0px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-whistle .la-whistle__air, .la-whistle .la-whistle__fx-solid, .la-whistle .la-whistle__fx-solid-pea, .la-whistle .la-whistle__whistle, .la-whistle .la-whistle__fx-blast { animation: none !important; } }
 `

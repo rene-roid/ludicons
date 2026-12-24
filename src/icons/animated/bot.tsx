@@ -6,63 +6,53 @@ export interface BotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Curious robot (shared by the bots): it cocks its head to one side with a servo jerk, the bent antenna whipping
-// after it, blinks, and straightens up. Friend recognised: its eyes light up in a smile and the antenna beeps a
-// hello, two waves rolling off its tip.
+// Working on it: the eyes shrink and swell into two dots, a third one joins them in the middle, and the three hop in
+// a wave, twice, like the typing dots of a chat; then the eyes open again.
 const css = `
-.la-bot .la-bot__fx-joy, .la-bot .la-bot__fx-wave-1, .la-bot .la-bot__fx-wave-2 { opacity: 0; }
-.la-bot .la-bot__head { transform-box: view-box; transform-origin: 12px 14px; }
-.la-bot .la-bot__antenna { transform-box: view-box; transform-origin: 12px 8px; }
-.la-bot .la-bot__eye { transform-box: fill-box; transform-origin: center; }
-.la-bot:hover .la-bot__head, .la-bot.la-on .la-bot__head { animation: la-bot-head 1.25s both; }
-.la-bot:hover .la-bot__antenna, .la-bot.la-on .la-bot__antenna { animation: la-bot-antenna 1.25s both; }
-.la-bot:hover .la-bot__hop, .la-bot.la-on .la-bot__hop { animation: la-bot-hop 1.25s both; }
-.la-bot:hover .la-bot__eye, .la-bot.la-on .la-bot__eye { animation: la-bot-eye 1.25s both; }
-.la-bot:hover .la-bot__fx-joy, .la-bot.la-on .la-bot__fx-joy { animation: la-bot-joy 1.25s both; }
-.la-bot:hover .la-bot__fx-wave-1, .la-bot.la-on .la-bot__fx-wave-1 { animation: la-bot-wave-1 1.25s both; }
-.la-bot:hover .la-bot__fx-wave-2, .la-bot.la-on .la-bot__fx-wave-2 { animation: la-bot-wave-2 1.25s both; }
-@keyframes la-bot-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  8.8% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  17.6% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
-  32.8% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  44.8%, 100% { transform: none; }
-}
-@keyframes la-bot-antenna {
-  0%, 8.8% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  18.4% { transform: rotate(26deg); animation-timing-function: ease-in-out; }
-  25.6% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  32.8%, 100% { transform: none; }
-}
-@keyframes la-bot-hop {
-  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54.4% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61.6%, 100% { transform: none; }
-}
+.la-bot .la-bot__fx-dot { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-bot:hover .la-bot__eye, .la-bot.la-on .la-bot__eye { animation: la-bot-eye 0.88s both; }
+.la-bot:hover .la-bot__fx-dot, .la-bot.la-on .la-bot__fx-dot { animation: la-bot-fx-dot 0.88s both; }
+.la-bot:hover .la-bot__left, .la-bot.la-on .la-bot__left { animation: la-bot-left 0.88s both; }
+.la-bot:hover .la-bot__mid, .la-bot.la-on .la-bot__mid { animation: la-bot-mid 0.88s both; }
+.la-bot:hover .la-bot__right, .la-bot.la-on .la-bot__right { animation: la-bot-right 0.88s both; }
 @keyframes la-bot-eye {
-  0%, 20.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23.2%, 27.2% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  48% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  87.2% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  93.6%, 100% { opacity: 1; transform: none; }
+  0%, 2.27% { stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  15.91%, 79.55% { stroke-width: 3px; stroke-dasharray: 0 2.1; stroke-dashoffset: -0.5; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  95.45%, 100% { stroke-width: 2px; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-bot-joy {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  48% { opacity: 1; animation-timing-function: steps(1, end); }
-  87.2%, 100% { opacity: 0; }
+@keyframes la-bot-fx-dot {
+  0%, 9.09% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20.45%, 73.86% { transform: scale(1.5); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.5%, 100% { transform: scale(0); }
 }
-@keyframes la-bot-wave-1 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  51.2% { opacity: 1; animation-timing-function: steps(1, end); }
-  80%, 100% { opacity: 0; }
+@keyframes la-bot-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.91%, 19.32% { transform: translate(-1.1px, 0px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  28.41% { transform: translate(-1.1px, -2.8px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  37.5%, 45.45% { transform: translate(-1.1px, 0px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  54.55% { transform: translate(-1.1px, -2.8px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  63.64%, 79.55% { transform: translate(-1.1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.45%, 100% { transform: none; }
 }
-@keyframes la-bot-wave-2 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  59.2% { opacity: 1; animation-timing-function: steps(1, end); }
-  84.8%, 100% { opacity: 0; }
+@keyframes la-bot-mid {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.91%, 26.14% { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  35.23% { transform: translate(0px, -2.8px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  44.32%, 52.27% { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  61.36% { transform: translate(0px, -2.8px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  70.45%, 79.55% { transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.45%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bot .la-bot__head, .la-bot .la-bot__antenna, .la-bot .la-bot__hop, .la-bot .la-bot__eye, .la-bot .la-bot__fx-joy, .la-bot .la-bot__fx-wave-1, .la-bot .la-bot__fx-wave-2 { animation: none !important; } }
+@keyframes la-bot-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.91%, 32.95% { transform: translate(1.1px, 0px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  42.05% { transform: translate(1.1px, -2.8px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  51.14%, 59.09% { transform: translate(1.1px, 0px); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  68.18% { transform: translate(1.1px, -2.8px); animation-timing-function: cubic-bezier(.6, 0, .8, .3); }
+  77.27%, 79.55% { transform: translate(1.1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.45%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-bot .la-bot__eye, .la-bot .la-bot__fx-dot, .la-bot .la-bot__left, .la-bot .la-bot__mid, .la-bot .la-bot__right { animation: none !important; } }
 `
 
 export function BotIcon({ size = 24, animate, className, ...props }: BotIconProps) {
@@ -81,18 +71,18 @@ export function BotIcon({ size = 24, animate, className, ...props }: BotIconProp
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bot__hop">
-        <g className="la-bot__head">
-          <path className="la-bot__antenna" d="M12 8V4H8" />
-          <rect width="16" height="12" x="4" y="8" rx="2" />
-          <path d="M2 14h2" />
-          <path d="M20 14h2" />
-          <path className="la-bot__eye" d="M15 13v2" />
-          <path className="la-bot__eye" d="M9 13v2" />
-          <path className="la-bot__fx-joy" d="M7.6 14.4 9 12.6l1.4 1.8M13.6 14.4l1.4-1.8 1.4 1.8M9.6 16.6a3.4 3.4 0 0 0 4.8 0" />
-        </g>
-        <path className="la-bot__fx-wave-1" d="M5.2 2.3a3 3 0 0 0 0 3.4" />
-        <path className="la-bot__fx-wave-2" d="M2.2 1.8a5.6 5.6 0 0 0 0 4.4" />
+      <path d="M12 8V4H8" />
+      <rect width="16" height="12" x="4" y="8" rx="2" />
+      <path d="M2 14h2" />
+      <path d="M20 14h2" />
+      <g className="la-bot__right">
+        <path className="la-bot__eye" pathLength={1} d="M15 13v2" />
+      </g>
+      <g className="la-bot__left">
+        <path className="la-bot__eye" pathLength={1} d="M9 13v2" />
+      </g>
+      <g className="la-bot__mid">
+        <path className="la-bot__fx-dot" d="M12 14h.01" />
       </g>
     </svg>
   )

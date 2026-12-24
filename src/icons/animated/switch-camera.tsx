@@ -6,53 +6,25 @@ export interface SwitchCameraIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Selfie: the camera swings round half a turn the way its arrows point while the lens zooms in, and now it is you in it:
-// the face lights up with a smile and gives a wink before the lens zooms back out.
+// The other camera: the lens turns in as the frame swings round half a turn the way its arrows point, opens wide to
+// focus on the new view, and closes to its size.
 const css = `
-.la-switch-camera .la-switch-camera__fx-eye, .la-switch-camera .la-switch-camera__fx-eye-r, .la-switch-camera .la-switch-camera__fx-wink, .la-switch-camera .la-switch-camera__fx-smile { opacity: 0; }
 .la-switch-camera .la-switch-camera__body, .la-switch-camera .la-switch-camera__lens { transform-box: view-box; transform-origin: 12px 12px; }
-.la-switch-camera:hover .la-switch-camera__body, .la-switch-camera.la-on .la-switch-camera__body { animation: la-switch-camera-body 1.2s both; }
-.la-switch-camera:hover .la-switch-camera__lens, .la-switch-camera.la-on .la-switch-camera__lens { animation: la-switch-camera-lens 1.2s both; }
-.la-switch-camera:hover .la-switch-camera__fx-eye, .la-switch-camera.la-on .la-switch-camera__fx-eye { animation: la-switch-camera-fx-eye 1.2s both; }
-.la-switch-camera:hover .la-switch-camera__fx-wink, .la-switch-camera.la-on .la-switch-camera__fx-wink { animation: la-switch-camera-fx-wink 1.2s both; }
-.la-switch-camera:hover .la-switch-camera__fx-eye-r, .la-switch-camera.la-on .la-switch-camera__fx-eye-r { animation: la-switch-camera-fx-eye-r 1.2s both; }
-.la-switch-camera:hover .la-switch-camera__fx-smile, .la-switch-camera.la-on .la-switch-camera__fx-smile { animation: la-switch-camera-fx-smile 1.2s both; }
+.la-switch-camera:hover .la-switch-camera__body, .la-switch-camera.la-on .la-switch-camera__body { animation: la-switch-camera-body 1.05s both; }
+.la-switch-camera:hover .la-switch-camera__lens, .la-switch-camera.la-on .la-switch-camera__lens { animation: la-switch-camera-lens 1.05s both; }
 @keyframes la-switch-camera-body {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  5.83% { transform: rotate(-10deg) scale(.95); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35% { transform: rotate(176deg) scale(.95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45%, 99.17% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
+  0%, 5.71% { transform: rotate(0deg) scale(1); animation-timing-function: cubic-bezier(.5, 0, .8, .55); }
+  31.43% { transform: rotate(90deg) scale(.92); animation-timing-function: cubic-bezier(.2, .45, .4, 1); }
+  60.95%, 99.05% { transform: rotate(180deg) scale(1); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
 @keyframes la-switch-camera-lens {
-  0%, 8.33% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  33.33%, 80% { transform: scale(1.6); stroke-width: 1.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.83%, 100% { transform: none; stroke-width: 2px; }
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  21.9%, 31.43% { transform: scale(.72); stroke-width: 2.78px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  57.14%, 66.67% { transform: scale(1.45); stroke-width: 1.38px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.29%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-switch-camera-fx-eye {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  33.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  81.67%, 100% { opacity: 0; }
-}
-@keyframes la-switch-camera-fx-wink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  58.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  71.67%, 100% { opacity: 0; }
-}
-@keyframes la-switch-camera-fx-eye-r {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  33.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  58.33% { opacity: 0; animation-timing-function: steps(1, end); }
-  71.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  81.67%, 100% { opacity: 0; }
-}
-@keyframes la-switch-camera-fx-smile {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .93; animation-timing-function: steps(1, end); }
-  36.67% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .93; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  48.33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  81.67%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-switch-camera .la-switch-camera__body, .la-switch-camera .la-switch-camera__lens, .la-switch-camera .la-switch-camera__fx-eye, .la-switch-camera .la-switch-camera__fx-wink, .la-switch-camera .la-switch-camera__fx-eye-r, .la-switch-camera .la-switch-camera__fx-smile { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-switch-camera .la-switch-camera__body, .la-switch-camera .la-switch-camera__lens { animation: none !important; } }
 `
 
 export function SwitchCameraIcon({ size = 24, animate, className, ...props }: SwitchCameraIconProps) {
@@ -78,10 +50,6 @@ export function SwitchCameraIcon({ size = 24, animate, className, ...props }: Sw
         <path d="m6 2 3 3-3 3" />
       </g>
       <circle className="la-switch-camera__lens" cx="12" cy="12" r="3" />
-      <path className="la-switch-camera__fx-eye" strokeWidth={1.4} d="M10.3 10.6v.4" />
-      <path className="la-switch-camera__fx-eye-r" strokeWidth={1.4} d="M13.7 10.6v.4" />
-      <path className="la-switch-camera__fx-wink" strokeWidth={1.2} d="M12.9 10.9h1.6" />
-      <path className="la-switch-camera__fx-smile" pathLength={1} strokeWidth={1.4} d="M9.8 13.2q2.2 2.4 4.4 0" />
     </svg>
   )
 }

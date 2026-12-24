@@ -6,49 +6,34 @@ export interface BackpackIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// A stowaway: the whole front of the pack is unzipped from the top down, and in the dark inside two big eyes open, look one
-// way, look the other and blink twice before the pack is zipped up again.
+// Packed: the pack fills up solid from the bottom to the top, the slider of its zip runs across in white and closes it,
+// and it empties again.
 const css = `
-.la-backpack .la-backpack__fx-dark, .la-backpack .la-backpack__fx-lids { opacity: 0; }
-.la-backpack .la-backpack__fx-lids { transform-box: view-box; transform-origin: 12px 14px; }
-.la-backpack:hover .la-backpack__fx-dark, .la-backpack.la-on .la-backpack__fx-dark { animation: la-backpack-dark 1.5s both; }
-.la-backpack:hover .la-backpack__eyes, .la-backpack.la-on .la-backpack__eyes { animation: la-backpack-eyes 1.5s both; }
-.la-backpack:hover .la-backpack__fx-lids, .la-backpack.la-on .la-backpack__fx-lids { animation: la-backpack-lids 1.5s both; }
-.la-backpack:hover .la-backpack__front, .la-backpack.la-on .la-backpack__front { animation: la-backpack-front 1.5s both; }
-@keyframes la-backpack-dark {
-  0% { opacity: 1; transform: translateY(-17px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  18% { opacity: 1; transform: translateY(0px); animation-timing-function: linear; }
-  80% { opacity: 1; transform: translateY(0px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  94% { opacity: 1; transform: translateY(-17px); }
-  100% { opacity: 1; transform: translateY(-17px); }
+.la-backpack .la-backpack__fx-load, .la-backpack .la-backpack__fx-zip, .la-backpack .la-backpack__fx-slider { opacity: 0; }
+.la-backpack .la-backpack__fx-slider { transform-box: fill-box; transform-origin: center; }
+.la-backpack:hover .la-backpack__fx-load, .la-backpack.la-on .la-backpack__fx-load { animation: la-backpack-load 1.15s both; }
+.la-backpack:hover .la-backpack__fx-zip, .la-backpack.la-on .la-backpack__fx-zip { animation: la-backpack-zip 1.15s both; }
+.la-backpack:hover .la-backpack__fx-slider, .la-backpack.la-on .la-backpack__fx-slider { animation: la-backpack-slider 1.15s both; }
+@keyframes la-backpack-load {
+  0% { opacity: 1; transform: translateY(17px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  34%, 66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  96% { opacity: 1; transform: translateY(17px); animation-timing-function: steps(1, end); }
+  96.1%, 100% { opacity: 0; transform: translateY(17px); }
 }
-@keyframes la-backpack-eyes {
-  0% { transform: none; animation-timing-function: linear; }
-  32% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
-  38% { transform: translateX(-1.8px); animation-timing-function: linear; }
-  47% { transform: translateX(-1.8px); animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
-  54% { transform: translateX(1.8px); animation-timing-function: linear; }
-  62% { transform: translateX(1.8px); animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
-  67% { transform: none; }
-  100% { transform: none; }
+@keyframes la-backpack-zip {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.98; animation-timing-function: steps(1, end); }
+  35% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.98; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  55%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-backpack-lids {
-  0% { opacity: 0; transform: scaleY(.15); animation-timing-function: steps(1, end); }
-  21% { opacity: 1; transform: scaleY(0.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { opacity: 1; transform: scaleY(1); animation-timing-function: steps(1, end); }
-  68% { opacity: 1; transform: scaleY(0.18); animation-timing-function: steps(1, end); }
-  72% { opacity: 1; transform: scaleY(1); animation-timing-function: steps(1, end); }
-  76% { opacity: 1; transform: scaleY(0.18); animation-timing-function: steps(1, end); }
-  80% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-backpack-slider {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  30% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  55% { opacity: 1; transform: translateX(8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63% { opacity: 1; transform: translateX(8px) scale(0); animation-timing-function: steps(1, end); }
+  63.1%, 100% { opacity: 0; transform: translateX(8px) scale(0); }
 }
-@keyframes la-backpack-front {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  18% { opacity: 0; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-backpack .la-backpack__fx-dark, .la-backpack .la-backpack__eyes, .la-backpack .la-backpack__fx-lids, .la-backpack .la-backpack__front { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-backpack .la-backpack__fx-load, .la-backpack .la-backpack__fx-zip, .la-backpack .la-backpack__fx-slider { animation: none !important; } }
 `
 
 export function BackpackIcon({ size = 24, animate, className, ...props }: BackpackIconProps) {
@@ -69,25 +54,35 @@ export function BackpackIcon({ size = 24, animate, className, ...props }: Backpa
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-dark`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
-          <g className="la-backpack__eyes">
-            <g className="la-backpack__fx-lids" fill="#000" stroke="none">
-              <ellipse cx="9.2" cy="14" rx="1.8" ry="2.3" />
-              <ellipse cx="14.8" cy="14" rx="1.8" ry="2.3" />
-            </g>
+        <clipPath id={`${id}-pack`}>
+          <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+        </clipPath>
+        <mask id={`${id}-full`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-backpack__fx-zip" pathLength={1} d="M8 10h8" />
+            <circle className="la-backpack__fx-slider" cx="8" cy="10" r="2.1" fill="#000" stroke="none" />
+            <path d="M8 18h8" />
+            <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />
           </g>
         </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-backpack__fx-load" fill="#000" stroke="none" d="M3 5.5h18v17H3z" />
+        </mask>
       </defs>
-      <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
-      <path className="la-backpack__front" d="M8 10h8" />
-      <path className="la-backpack__front" d="M8 18h8" />
-      <path className="la-backpack__front" d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />
-      <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
-      {/* the dark inside of the pack, with two eyes in it */}
-      <g mask={`url(#${id}-dark)`}>
-        <path className="la-backpack__fx-dark" fill="currentColor" stroke="none" d="M4 5h16v18H4z" />
+      <g mask={`url(#${id}-bare)`}>
+        <path d="M8 10h8" />
+        <path d="M8 18h8" />
+        <path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" />
       </g>
+      <g clipPath={`url(#${id}-pack)`}>
+        <g mask={`url(#${id}-full)`}>
+          <path className="la-backpack__fx-load" fill="currentColor" stroke="none" d="M3 5.5h18v17H3z" />
+        </g>
+      </g>
+      <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" />
     </svg>
   )
 }

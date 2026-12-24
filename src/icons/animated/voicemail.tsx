@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface VoicemailIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,47 +6,35 @@ export interface VoicemailIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Leave a message after the beep: the two reels turn out to be a cassette from the answering machine, which snaps in
-// around them; they start to turn, the message is recorded on it, and they run down and stop.
+// The message plays: the left reel fills with tape, which runs along the line onto the right one as a bold stretch,
+// winds up there and empties again.
 const css = `
-.la-voicemail .la-voicemail__fx-tape { opacity: 0; }
-.la-voicemail .la-voicemail__fx-tape-in { transform-box: view-box; transform-origin: 12px 12.4px; }
-.la-voicemail .la-voicemail__reel1 { transform-box: view-box; transform-origin: 6px 12px; }
-.la-voicemail .la-voicemail__reel2 { transform-box: view-box; transform-origin: 18px 12px; }
-.la-voicemail:hover .la-voicemail__reels, .la-voicemail.la-on .la-voicemail__reels { animation: la-voicemail-reels 1.2s steps(1, end) both; }
-.la-voicemail:hover .la-voicemail__fx-tape, .la-voicemail.la-on .la-voicemail__fx-tape { animation: la-voicemail-fx-tape 1.2s steps(1, end) both; }
-.la-voicemail:hover .la-voicemail__fx-tape-in, .la-voicemail.la-on .la-voicemail__fx-tape-in { animation: la-voicemail-fx-tape-in 1.2s both; }
-.la-voicemail:hover .la-voicemail__reel1, .la-voicemail.la-on .la-voicemail__reel1, .la-voicemail:hover .la-voicemail__reel2, .la-voicemail.la-on .la-voicemail__reel2 { animation: la-voicemail-reel1 1.2s both; }
-@keyframes la-voicemail-reels {
-  0% { opacity: 1; }
-  5% { opacity: 0; }
-  90.83%, 100% { opacity: 1; }
+.la-voicemail .la-voicemail__fx-spool-a { transform-box: view-box; transform-origin: 6px 12px; }
+.la-voicemail .la-voicemail__fx-spool-b { transform-box: view-box; transform-origin: 18px 12px; }
+.la-voicemail .la-voicemail__fx-spool-a, .la-voicemail .la-voicemail__fx-tape, .la-voicemail .la-voicemail__fx-spool-b { opacity: 0; }
+.la-voicemail:hover .la-voicemail__fx-spool-a, .la-voicemail.la-on .la-voicemail__fx-spool-a { animation: la-voicemail-fx-spool-a 1s both; }
+.la-voicemail:hover .la-voicemail__fx-tape, .la-voicemail.la-on .la-voicemail__fx-tape { animation: la-voicemail-fx-tape 1s both; }
+.la-voicemail:hover .la-voicemail__fx-spool-b, .la-voicemail.la-on .la-voicemail__fx-spool-b { animation: la-voicemail-fx-spool-b 1s both; }
+@keyframes la-voicemail-fx-spool-a {
+  0% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23%, 28% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  60%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-voicemail-fx-tape {
-  0% { opacity: 0; }
-  5% { opacity: 1; }
-  90.83%, 100% { opacity: 0; }
+  0% { opacity: 0; stroke-dasharray: .5 3; stroke-dashoffset: .5; animation-timing-function: steps(1, end); }
+  24% { opacity: 1; stroke-dasharray: .5 3; stroke-dashoffset: .49; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64% { opacity: 1; stroke-dasharray: .5 3; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
+  64.1%, 100% { opacity: 0; stroke-dasharray: .5 3; stroke-dashoffset: -1.02; }
 }
-@keyframes la-voicemail-fx-tape-in {
-  0% { transform: scale(.8); animation-timing-function: steps(1, end); }
-  5% { transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.17% { transform: none; animation-timing-function: steps(1, end); }
-  84.17% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.83%, 100% { transform: scale(.8); }
+@keyframes la-voicemail-fx-spool-b {
+  0%, 33% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  63%, 69% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-voicemail-reel1 {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
-  25% { transform: rotate(80deg); animation-timing-function: linear; }
-  71.67% { transform: rotate(440deg); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
-  86.67% { transform: rotate(480deg); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-voicemail .la-voicemail__reels, .la-voicemail .la-voicemail__fx-tape, .la-voicemail .la-voicemail__fx-tape-in, .la-voicemail .la-voicemail__reel1, .la-voicemail .la-voicemail__reel2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-voicemail .la-voicemail__fx-spool-a, .la-voicemail .la-voicemail__fx-tape, .la-voicemail .la-voicemail__fx-spool-b { animation: none !important; } }
 `
 
 export function VoicemailIcon({ size = 24, animate, className, ...props }: VoicemailIconProps) {
-  const id = `la-voicemail-${useId().replace(/\W/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -62,26 +50,12 @@ export function VoicemailIcon({ size = 24, animate, className, ...props }: Voice
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-tape`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <circle cx="6" cy="12" r="3.6" fill="#000" stroke="none" />
-          <circle cx="18" cy="12" r="3.6" fill="#000" stroke="none" />
-          <path stroke="#000" strokeWidth={1.8} d="M8 18.2h8" />
-        </mask>
-      </defs>
-      <g className="la-voicemail__reels">
-        <circle cx="6" cy="12" r="4" />
-        <circle cx="18" cy="12" r="4" />
-        <line x1="6" x2="18" y1="16" y2="16" />
-      </g>
-      <g className="la-voicemail__fx-tape">
-        <g className="la-voicemail__fx-tape-in">
-          <rect className="la-voicemail__fx-tape-in-art" mask={`url(#${id}-tape)`} x=".8" y="4.4" width="22.4" height="16.6" rx="2.4" fill="currentColor" stroke="none" />
-          <path className="la-voicemail__fx-tape-in-art la-voicemail__reel1" strokeWidth={1.8} d="M6 12L6.00 9.60M6 12L8.08 13.20M6 12L3.92 13.20" />
-          <path className="la-voicemail__fx-tape-in-art la-voicemail__reel2" strokeWidth={1.8} d="M18 12L18.00 9.60M18 12L20.08 13.20M18 12L15.92 13.20" />
-        </g>
-      </g>
+      <circle cx="6" cy="12" r="4" />
+      <circle cx="18" cy="12" r="4" />
+      <line x1="6" x2="18" y1="16" y2="16" />
+      <circle className="la-voicemail__fx-spool-a" cx="6" cy="12" r="3.2" fill="currentColor" stroke="none" />
+      <circle className="la-voicemail__fx-spool-b" cx="18" cy="12" r="3.2" fill="currentColor" stroke="none" />
+      <path className="la-voicemail__fx-tape" pathLength={1} strokeWidth={3.6} d="M6 16h12" />
     </svg>
   )
 }

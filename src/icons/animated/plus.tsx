@@ -6,53 +6,25 @@ export interface PlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Adding up: the plus comes apart into four pieces that spread out as they turn, hang a beat, and slam together into one
-// plus again, a quarter turn on. The pieces are stand-ins that match the two bars.
+// One more, and one more: the arms tuck in, then grow in two firm clicks until the plus fills its frame, and ease
+// back to their own length. The mirror image of minus, which gets shorter in two steps.
 const css = `
-.la-plus .la-plus__fx-parts { transform-box: view-box; transform-origin: 12px 12px; }
-.la-plus .la-plus__fx-parts, .la-plus .la-plus__fx-n, .la-plus .la-plus__fx-e, .la-plus .la-plus__fx-s, .la-plus .la-plus__fx-w { opacity: 0; }
-.la-plus:hover .la-plus__bars, .la-plus.la-on .la-plus__bars { animation: la-plus-hide .85s steps(1, end) both; }
-.la-plus:hover .la-plus__fx-parts, .la-plus.la-on .la-plus__fx-parts { animation: la-plus-turn .85s both; }
-.la-plus:hover .la-plus__fx-n, .la-plus.la-on .la-plus__fx-n { animation: la-plus-n .85s both; }
-.la-plus:hover .la-plus__fx-e, .la-plus.la-on .la-plus__fx-e { animation: la-plus-e .85s both; }
-.la-plus:hover .la-plus__fx-s, .la-plus.la-on .la-plus__fx-s { animation: la-plus-s .85s both; }
-.la-plus:hover .la-plus__fx-w, .la-plus.la-on .la-plus__fx-w { animation: la-plus-w .85s both; }
-@keyframes la-plus-hide {
-  0% { opacity: 0; }
+.la-plus .la-plus__fx-arm { opacity: 0; }
+.la-plus:hover .la-plus__bars, .la-plus.la-on .la-plus__bars { animation: la-plus-bars 0.85s both; }
+.la-plus:hover .la-plus__fx-arm, .la-plus.la-on .la-plus__fx-arm { animation: la-plus-fx-arm 0.85s both; }
+@keyframes la-plus-bars {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 1; }
 }
-@keyframes la-plus-turn {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36% { opacity: 1; transform: rotate(45deg); animation-timing-function: linear; }
-  56% { opacity: 1; transform: rotate(50deg); animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
-  75%, 99.9% { opacity: 1; transform: rotate(90deg); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+@keyframes la-plus-fx-arm {
+  0% { opacity: 1; stroke-dasharray: 0.7 3; stroke-dashoffset: -0.15; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.12%, 17.65% { opacity: 1; stroke-dasharray: 0.44 3; stroke-dashoffset: -0.28; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  31.76%, 37.65% { opacity: 1; stroke-dasharray: 0.72 3; stroke-dashoffset: -0.14; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  51.76%, 68.24% { opacity: 1; stroke-dasharray: 0.97 3; stroke-dashoffset: -0.015; animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  97.65% { opacity: 1; stroke-dasharray: 0.7 3; stroke-dashoffset: -0.15; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 0.7 3; stroke-dashoffset: -0.15; }
 }
-@keyframes la-plus-n {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36%, 56% { opacity: 1; transform: translate(0px, -3.5px); animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
-  75%, 99.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-plus-e {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36%, 56% { opacity: 1; transform: translate(3.5px, 0px); animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
-  75%, 99.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-plus-s {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36%, 56% { opacity: 1; transform: translate(0px, 3.5px); animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
-  75%, 99.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-plus-w {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  36%, 56% { opacity: 1; transform: translate(-3.5px, 0px); animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
-  75%, 99.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-plus .la-plus__bars, .la-plus .la-plus__fx-parts, .la-plus .la-plus__fx-n, .la-plus .la-plus__fx-e, .la-plus .la-plus__fx-s, .la-plus .la-plus__fx-w { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-plus .la-plus__bars, .la-plus .la-plus__fx-arm { animation: none !important; } }
 `
 
 export function PlusIcon({ size = 24, animate, className, ...props }: PlusIconProps) {
@@ -75,12 +47,8 @@ export function PlusIcon({ size = 24, animate, className, ...props }: PlusIconPr
         <path d="M5 12h14" />
         <path d="M12 5v14" />
       </g>
-      <g className="la-plus__fx-parts">
-        <path className="la-plus__fx-n" d="M12 12V5" />
-        <path className="la-plus__fx-e" d="M12 12h7" />
-        <path className="la-plus__fx-s" d="M12 12v7" />
-        <path className="la-plus__fx-w" d="M12 12H5" />
-      </g>
+      <path className="la-plus__fx-arm" pathLength={1} d="M2 12h20" />
+      <path className="la-plus__fx-arm" pathLength={1} d="M12 2v20" />
     </svg>
   )
 }

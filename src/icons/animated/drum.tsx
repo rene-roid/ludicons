@@ -6,37 +6,36 @@ export interface DrumIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A drum fill: the sticks strike the head in turn, left, right, left, right, and the drum jumps under every hit.
+// A short fill: the sticks strike the head in turn, left and right, and then both together, and the drum gives a
+// little under each hit.
 const css = `
 .la-drum .la-drum__left { transform-box: view-box; transform-origin: 2px 2px; }
 .la-drum .la-drum__right { transform-box: view-box; transform-origin: 22px 2px; }
-.la-drum:hover .la-drum__left, .la-drum.la-on .la-drum__left { animation: la-drum-left 1.1s both; }
-.la-drum:hover .la-drum__right, .la-drum.la-on .la-drum__right { animation: la-drum-right 1.1s both; }
-.la-drum:hover .la-drum__shell, .la-drum.la-on .la-drum__shell { animation: la-drum-hit 1.1s both; }
+.la-drum:hover .la-drum__left, .la-drum.la-on .la-drum__left { animation: la-drum-left .95s both; }
+.la-drum:hover .la-drum__right, .la-drum.la-on .la-drum__right { animation: la-drum-right .95s both; }
+.la-drum:hover .la-drum__shell, .la-drum.la-on .la-drum__shell { animation: la-drum-hit .95s both; }
 @keyframes la-drum-left {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  12%, 14% { transform: rotate(-27deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  22%, 46% { transform: none; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  58%, 60% { transform: rotate(-27deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  68%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  11.58%, 13.16% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  21.05%, 45.26% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.89%, 60% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68.42%, 100% { transform: none; }
 }
 @keyframes la-drum-right {
-  0%, 23% { transform: none; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  35%, 37% { transform: rotate(27deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  45%, 69% { transform: none; animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  81%, 83% { transform: rotate(27deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  91%, 100% { transform: none; }
+  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  32.63%, 34.74% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  43.16%, 45.26% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.89%, 60% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  68.42%, 100% { transform: none; }
 }
 @keyframes la-drum-hit {
-  0%, 21% { transform: none; }
-  24% { transform: translateY(1.1px); animation-timing-function: ease-out; }
-  32%, 44% { transform: none; }
-  47% { transform: translateY(1.1px); animation-timing-function: ease-out; }
-  55%, 67% { transform: none; }
-  70% { transform: translateY(1.1px); animation-timing-function: ease-out; }
-  78%, 90% { transform: none; }
-  93% { transform: translateY(1.1px); animation-timing-function: ease-out; }
-  100% { transform: none; }
+  0%, 20.53% { transform: none; animation-timing-function: linear; }
+  22.63% { transform: translateY(.7px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  33.68%, 42.63% { transform: none; animation-timing-function: linear; }
+  44.74% { transform: translateY(.7px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  55.79%, 67.37% { transform: none; animation-timing-function: linear; }
+  70% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.74%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-drum .la-drum__left, .la-drum .la-drum__right, .la-drum .la-drum__shell { animation: none !important; } }
 `

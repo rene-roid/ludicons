@@ -7,7 +7,7 @@ export interface TransgenderPlayfulIconProps extends Omit<SVGProps<SVGSVGElement
 }
 
 // Jump for joy: a face wakes up in the ring, the arrows are its arms and the cross its leg. It crouches with both
-// arms pulled in and leaps, punching them at the sky, twice, beaming (as in mars); the stroke is a bangle that lags
+// arms pulled in and leaps, punching them at the sky, twice (as in mars); the stroke is a bangle that lags
 // behind.
 const css = `
 .la-transgender-playful .la-transgender-playful__fx-face { opacity: 0; }
@@ -132,7 +132,6 @@ export function TransgenderPlayfulIcon({ size = 24, animate, className, ...props
         <g className="la-transgender-playful__fx-face">
           <path className="la-transgender-playful__fx-face-open" strokeWidth={1.5} d="M10.6 11.3h.01M13.4 11.3h.01" />
           <path className="la-transgender-playful__fx-face-happy" strokeWidth={1.1} d="M9.8 11.7q.8-1.3 1.6 0M12.6 11.7q.8-1.3 1.6 0" />
-          <path className="la-transgender-playful__fx-face-smile" strokeWidth={1.2} d="M10.6 13.2q1.4 1.5 2.8 0" />
         </g>
       </g>
     </svg>

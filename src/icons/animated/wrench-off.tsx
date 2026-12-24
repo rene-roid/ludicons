@@ -6,8 +6,8 @@ export interface WrenchOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// No repairs today: the slash pulls back and the wrench gets a nut in its jaws and starts to crank it like its
-// sibling, but the slash strikes it down mid-turn and the nut is knocked flying.
+// No repairs: the slash pulls back and the wrench gets a nut in its jaws and turns it as in wrench; the slash is drawn across
+// it before the nut is tight, and the nut is let go.
 const css = `
 .la-wrench-off { overflow: visible; }
 .la-wrench-off .la-wrench-off__fx-whole { opacity: 0; }
@@ -16,56 +16,55 @@ const css = `
 .la-wrench-off__wrench { transform-box: view-box; transform-origin: 19px 5px; }
 .la-wrench-off .la-wrench-off__fx-nut { transform-box: view-box; transform-origin: 19px 5px; opacity: 0; }
 .la-wrench-off .la-wrench-off__fx-grip { transform-box: view-box; transform-origin: 19px 5px; transform: scale(0); }
-.la-wrench-off:hover .la-wrench-off__slash, .la-wrench-off.la-on .la-wrench-off__slash { animation: la-wrench-off-slash 1.2s both; }
-.la-wrench-off:hover .la-wrench-off__cut, .la-wrench-off.la-on .la-wrench-off__cut { animation: la-wrench-off-cut 1.2s both; }
-.la-wrench-off:hover .la-wrench-off__off, .la-wrench-off.la-on .la-wrench-off__off { animation: la-wrench-off-off 1.2s both; }
-.la-wrench-off:hover .la-wrench-off__fx-on, .la-wrench-off.la-on .la-wrench-off__fx-on { animation: la-wrench-off-on 1.2s both; }
-.la-wrench-off:hover .la-wrench-off__wrench, .la-wrench-off.la-on .la-wrench-off__wrench { animation: la-wrench-off-wrench 1.2s both; }
-.la-wrench-off:hover .la-wrench-off__fx-nut, .la-wrench-off.la-on .la-wrench-off__fx-nut { animation: la-wrench-off-nut 1.2s both; }
-.la-wrench-off:hover .la-wrench-off__fx-grip, .la-wrench-off.la-on .la-wrench-off__fx-grip { animation: la-wrench-off-grip 1.2s both; }
+.la-wrench-off:hover .la-wrench-off__slash, .la-wrench-off.la-on .la-wrench-off__slash { animation: la-wrench-off-slash 1.05s both; }
+.la-wrench-off:hover .la-wrench-off__cut, .la-wrench-off.la-on .la-wrench-off__cut { animation: la-wrench-off-cut 1.05s both; }
+.la-wrench-off:hover .la-wrench-off__off, .la-wrench-off.la-on .la-wrench-off__off { animation: la-wrench-off-off 1.05s both; }
+.la-wrench-off:hover .la-wrench-off__fx-on, .la-wrench-off.la-on .la-wrench-off__fx-on { animation: la-wrench-off-on 1.05s both; }
+.la-wrench-off:hover .la-wrench-off__wrench, .la-wrench-off.la-on .la-wrench-off__wrench { animation: la-wrench-off-wrench 1.05s both; }
+.la-wrench-off:hover .la-wrench-off__fx-nut, .la-wrench-off.la-on .la-wrench-off__fx-nut { animation: la-wrench-off-nut 1.05s both; }
+.la-wrench-off:hover .la-wrench-off__fx-grip, .la-wrench-off.la-on .la-wrench-off__fx-grip { animation: la-wrench-off-grip 1.05s both; }
 @keyframes la-wrench-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   12% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; opacity: 1; animation-timing-function: steps(1, end); }
-  12.1% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; opacity: 0; animation-timing-function: steps(1, end); }
-  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
+  12.07% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; opacity: 0; animation-timing-function: steps(1, end); }
+  48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes la-wrench-off-cut {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; opacity: 0; animation-timing-function: steps(1, end); }
-  62% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
+  48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes la-wrench-off-off {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   12% { opacity: 0; animation-timing-function: steps(1, end); }
-  70% { opacity: 1; animation-timing-function: steps(1, end); }
+  58% { opacity: 1; animation-timing-function: steps(1, end); }
   100% { opacity: 1; }
 }
 @keyframes la-wrench-off-on {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   12% { opacity: 1; animation-timing-function: steps(1, end); }
-  70% { opacity: 0; animation-timing-function: steps(1, end); }
+  58% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 0; }
 }
 @keyframes la-wrench-off-wrench {
-  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  28% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56%, 100% { transform: none; }
+  0%, 13% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25% { transform: rotate(-18deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40% { transform: rotate(18deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54%, 100% { transform: none; }
 }
 @keyframes la-wrench-off-nut {
-  0% { opacity: 0; transform: rotate(-60deg) scale(.3); animation-timing-function: steps(1, end); }
-  12% { opacity: 1; transform: rotate(-60deg) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 28% { opacity: 1; transform: rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40%, 67% { opacity: 1; transform: rotate(39deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  84% { opacity: 1; transform: translate(6px, -4px) rotate(160deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95% { opacity: 1; transform: translate(9px, 8px) rotate(240deg) scale(.5); animation-timing-function: steps(1, end); }
-  95.1%, 100% { opacity: 0; transform: translate(9px, 8px) rotate(240deg) scale(.5); }
+  0% { opacity: 0; transform: rotate(-40deg) scale(.1); animation-timing-function: steps(1, end); }
+  12% { opacity: 1; transform: rotate(-40deg) scale(.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22%, 25% { opacity: 1; transform: rotate(-3deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40%, 48% { opacity: 1; transform: rotate(33deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; transform: rotate(33deg) scale(.05); animation-timing-function: steps(1, end); }
+  80.1%, 100% { opacity: 0; transform: rotate(33deg) scale(.05); }
 }
 @keyframes la-wrench-off-grip {
-  0%, 12% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 69% { transform: none; animation-timing-function: steps(1, end); }
-  70%, 100% { transform: scale(0); }
+  0%, 12% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22%, 48% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57%, 100% { transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-wrench-off .la-wrench-off__slash, .la-wrench-off .la-wrench-off__cut, .la-wrench-off .la-wrench-off__off, .la-wrench-off .la-wrench-off__fx-on, .la-wrench-off .la-wrench-off__wrench, .la-wrench-off .la-wrench-off__fx-nut, .la-wrench-off .la-wrench-off__fx-grip { animation: none !important; } }
 `
@@ -97,7 +96,7 @@ export function WrenchOffIcon({ size = 24, animate, className, ...props }: Wrenc
         </mask>
         <mask id={cutId} maskUnits="userSpaceOnUse" x="-8" y="-8" width="44" height="44">
           <rect x="-8" y="-8" width="44" height="44" fill="white" stroke="none" />
-          <path className="la-wrench-off__cut" pathLength={1} d="m2 2 20 20" stroke="black" strokeWidth={5.6} />
+          <path className="la-wrench-off__cut" pathLength={1} d="m3.24.76 20 20" stroke="black" strokeWidth={3.6} strokeLinecap="butt" />
         </mask>
       </defs>
       <g className="la-wrench-off__off">

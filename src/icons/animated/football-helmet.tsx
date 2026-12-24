@@ -6,47 +6,23 @@ export interface FootballHelmetIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Incomplete pass: a football comes down out of the sky, smacks into the face mask and gets stuck in the bars,
-// knocking the helmet back; the player stands there a moment with it in his face, then shakes his head hard and it
-// drops out. A halo riding with the ball keeps the bars clear of it.
+// In team colours: the shell is painted from the face back, leaving a white stripe over the top, the ear hole and the
+// mask bare; it holds for a beat, and the colour runs off at the back.
 const css = `
-.la-football-helmet { overflow: visible; }
-.la-football-helmet .la-football-helmet__helmet { transform-box: view-box; transform-origin: 8px 21px; }
-.la-football-helmet .la-football-helmet__fx-ball { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-football-helmet .la-football-helmet__fx-halo { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-football-helmet:hover .la-football-helmet__helmet, .la-football-helmet.la-on .la-football-helmet__helmet { animation: la-football-helmet-knock 1.35s both; }
-.la-football-helmet:hover .la-football-helmet__fx-ball, .la-football-helmet.la-on .la-football-helmet__fx-ball { animation: la-football-helmet-throw 1.35s both; }
-.la-football-helmet:hover .la-football-helmet__fx-halo, .la-football-helmet.la-on .la-football-helmet__fx-halo { animation: la-football-helmet-throw 1.35s both; }
-@keyframes la-football-helmet-throw {
-  0% { opacity: 0; transform: translate(41px, 2px) rotate(30deg); animation-timing-function: steps(1, end); }
-  5.19% { opacity: 1; transform: translate(41px, 2px) rotate(30deg); animation-timing-function: cubic-bezier(.4, .2, .8, .9); }
-  24.44% { opacity: 1; transform: translate(20.6px, 15.6px) rotate(-14deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.89% { opacity: 1; transform: translate(19px, 14.9px) rotate(-20deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  37.04% { opacity: 1; transform: translate(20.4px, 15.5px) rotate(-14deg); animation-timing-function: linear; }
-  51.85% { opacity: 1; transform: translate(20.4px, 15.5px) rotate(-14deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.3% { opacity: 1; transform: translate(19.4px, 15.8px) rotate(-16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60.74% { opacity: 1; transform: translate(21.4px, 15.7px) rotate(-8deg); animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
-  77.04% { opacity: 1; transform: translate(28px, 33px) rotate(130deg); animation-timing-function: steps(1, end); }
-  77.11%, 100% { opacity: 0; transform: translate(28px, 33px) rotate(130deg); }
+.la-football-helmet .la-football-helmet__fx-ink, .la-football-helmet .la-football-helmet__fx-cover { opacity: 0; }
+.la-football-helmet:hover .la-football-helmet__fx-ink, .la-football-helmet.la-on .la-football-helmet__fx-ink, .la-football-helmet:hover .la-football-helmet__fx-cover, .la-football-helmet.la-on .la-football-helmet__fx-cover { animation: la-football-helmet-ink 1s both; }
+@keyframes la-football-helmet-ink {
+  0% { opacity: 0; transform: translateX(26px); animation-timing-function: steps(1, end); }
+  1% { opacity: 1; transform: translateX(26px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  38%, 58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  94% { opacity: 1; transform: translateX(-26px); animation-timing-function: steps(1, end); }
+  94.2%, 100% { opacity: 0; transform: translateX(-26px); }
 }
-@keyframes la-football-helmet-knock {
-  0%, 24.07% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.89% { transform: translateX(-1.6px) rotate(-9deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  37.04% { transform: rotate(-1deg); animation-timing-function: linear; }
-  51.11% { transform: rotate(-1deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.3% { transform: translateX(-.8px) rotate(-6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  61.48% { transform: translateX(.6px) rotate(5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  67.41% { transform: translateX(-.6px) rotate(-5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  73.33% { transform: translateX(.4px) rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.7%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-football-helmet .la-football-helmet__helmet, .la-football-helmet .la-football-helmet__fx-ball, .la-football-helmet .la-football-helmet__fx-halo { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-football-helmet .la-football-helmet__fx-ink, .la-football-helmet .la-football-helmet__fx-cover { animation: none !important; } }
 `
 
 export function FootballHelmetIcon({ size = 24, animate, className, ...props }: FootballHelmetIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const haloId = `la-football-helmet-halo-${uid}`
-
+  const id = `la-football-helmet-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -63,20 +39,30 @@ export function FootballHelmetIcon({ size = 24, animate, className, ...props }: 
     >
       <style>{css}</style>
       <defs>
-        <mask id={haloId} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
-          <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
-          <path className="la-football-helmet__fx-halo" d="M-5.8 0C-3.6-4.4 3.6-4.4 5.8 0C3.6 4.4-3.6 4.4-5.8 0z" fill="#000" stroke="#000" strokeWidth={2.6} />
+        <clipPath id={`${id}-shell`}>
+          <path d="M11 13a3 3 0 0 1 3-3h6.577c.632 0 1.107-.582.906-1.181A10 10 0 1 0 4.797 18.936 3.63 3.63 0 0 0 11 16.368z" />
+        </clipPath>
+        <mask id={`${id}-trim`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path stroke="#000" strokeWidth={1.8} d="M4.6 12.2A7.6 7.6 0 0 1 18.6 7.6" />
+          <path stroke="#000" strokeWidth={2.6} d="M7 14h.01" />
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-football-helmet__fx-cover" fill="#000" stroke="none" d="M2 0h20l3 24H-1z" />
         </mask>
       </defs>
-      <g mask={`url(#${haloId})`}>
-        <g className="la-football-helmet__helmet">
-          <path d="M11 13a3 3 0 0 1 3-3h6.577c.632 0 1.107-.582.906-1.181A10 10 0 1 0 4.797 18.936 3.63 3.63 0 0 0 11 16.368z" />
-          <path d="M11 14h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2 5 5 0 0 1-5-5v-3" />
-          <path d="M22 18H10.7" />
-          <path d="M7 14h.01" />
+      <g clipPath={`url(#${id}-shell)`}>
+        <g mask={`url(#${id}-trim)`}>
+          <path className="la-football-helmet__fx-ink" fill="currentColor" stroke="none" d="M2 0h20l3 24H-1z" />
         </g>
       </g>
-      <path className="la-football-helmet__fx-ball" fillRule="evenodd" fill="currentColor" stroke="none" d="M-5.8 0C-3.6-4.4 3.6-4.4 5.8 0C3.6 4.4-3.6 4.4-5.8 0zM-2.7-.5h1.2v-1h1v1h1v-1h1v1h1.2v1h-1.2v1h-1v-1h-1v1h-1v-1h-1.2z" />
+      <path d="M11 13a3 3 0 0 1 3-3h6.577c.632 0 1.107-.582.906-1.181A10 10 0 1 0 4.797 18.936 3.63 3.63 0 0 0 11 16.368z" />
+      <path d="M11 14h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2 5 5 0 0 1-5-5v-3" />
+      <path d="M22 18H10.7" />
+      <g mask={`url(#${id}-bare)`}>
+        <path d="M7 14h.01" />
+      </g>
     </svg>
   )
 }

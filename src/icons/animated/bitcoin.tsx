@@ -6,68 +6,53 @@ export interface BitcoinIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Mined: a pickaxe swings in from the top-right, winds up and strikes the coin's upper-right shoulder twice; each blow
-// knocks the coin back and tilts it away from the hit while sparks fly off to the right. The pickaxe swings away, and the
-// freshly mined coin hops out and lands back at rest as a glint flashes at its top-right.
+// Mined: a pickaxe swings in from the top right and strikes the coin twice, with sparks flying off the hit; then it
+// swings away and a glint twinkles where it struck.
 const css = `
 .la-bitcoin { overflow: visible; }
-.la-bitcoin__coin { transform-box: view-box; transform-origin: 12px 22px; }
-.la-bitcoin__knock { transform-box: fill-box; transform-origin: center; }
-.la-bitcoin__fx-pick, .la-bitcoin__fx-spark, .la-bitcoin__fx-glint { opacity: 0; }
-.la-bitcoin__fx-pick { transform-box: view-box; transform-origin: 24.83px 5.97px; }
-.la-bitcoin__fx-glint { transform-box: fill-box; transform-origin: center; }
-.la-bitcoin:hover .la-bitcoin__fx-pick, .la-bitcoin.la-on .la-bitcoin__fx-pick { animation: la-bitcoin-swing 1.25s both; }
-.la-bitcoin:hover .la-bitcoin__knock, .la-bitcoin.la-on .la-bitcoin__knock { animation: la-bitcoin-knock 1.25s both; }
-.la-bitcoin:hover .la-bitcoin__coin, .la-bitcoin.la-on .la-bitcoin__coin { animation: la-bitcoin-hop 1.25s both; }
-.la-bitcoin:hover .la-bitcoin__fx-spark, .la-bitcoin.la-on .la-bitcoin__fx-spark { animation: la-bitcoin-spark 1.25s ease-out both; }
-.la-bitcoin:hover .la-bitcoin__fx-glint, .la-bitcoin.la-on .la-bitcoin__fx-glint { animation: la-bitcoin-glint 1.25s both; }
-/* the pickaxe pivots on the hand (24.83 5.97); rotate(0) is the strike pose, with the lower point on the coin's shoulder */
-@keyframes la-bitcoin-swing {
-  0%   { opacity: 0; transform: rotate(66deg); animation-timing-function: ease-out; }
-  8%   { opacity: 1; transform: rotate(42deg); animation-timing-function: ease-in-out; }
-  18%  { opacity: 1; transform: rotate(56deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
-  26%  { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  35%  { opacity: 1; transform: rotate(34deg); animation-timing-function: cubic-bezier(.6, 0, 1, .7); }
-  43%  { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  48%  { opacity: 1; transform: rotate(8deg); animation-timing-function: ease-in; }
-  58%  { opacity: 1; transform: rotate(52deg); }
-  66%, 100% { opacity: 0; transform: rotate(68deg); }
+.la-bitcoin .la-bitcoin__fx-pick, .la-bitcoin .la-bitcoin__fx-spark { opacity: 0; }
+.la-bitcoin .la-bitcoin__fx-glint { transform: scale(0); }
+.la-bitcoin .la-bitcoin__knock { transform-box: fill-box; transform-origin: center; }
+.la-bitcoin .la-bitcoin__fx-pick { transform-box: view-box; transform-origin: 24.83px 5.97px; }
+.la-bitcoin .la-bitcoin__fx-glint { transform-box: view-box; transform-origin: 20.5px 3.5px; }
+.la-bitcoin:hover .la-bitcoin__fx-pick, .la-bitcoin.la-on .la-bitcoin__fx-pick { animation: la-bitcoin-pick 1.1s both; }
+.la-bitcoin:hover .la-bitcoin__knock, .la-bitcoin.la-on .la-bitcoin__knock { animation: la-bitcoin-knock 1.1s both; }
+.la-bitcoin:hover .la-bitcoin__fx-spark, .la-bitcoin.la-on .la-bitcoin__fx-spark { animation: la-bitcoin-spark 1.1s both; }
+.la-bitcoin:hover .la-bitcoin__fx-glint, .la-bitcoin.la-on .la-bitcoin__fx-glint { animation: la-bitcoin-glint 1.1s both; }
+@keyframes la-bitcoin-pick {
+  0% { opacity: 0; transform: rotate(66deg) scale(0); animation-timing-function: steps(1, end); }
+  0.91% { opacity: 1; transform: rotate(66deg) scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.36% { opacity: 1; transform: rotate(50deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27.27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39.09% { opacity: 1; transform: rotate(38deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  49.09% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  70.91% { opacity: 1; transform: rotate(60deg) scale(0); animation-timing-function: steps(1, end); }
+  71.36%, 100% { opacity: 0; transform: rotate(60deg) scale(0); }
 }
-/* each blow knocks the coin down-left and tilts it away from the hit, then it eases back */
 @keyframes la-bitcoin-knock {
-  0%, 26% { transform: none; animation-timing-function: ease-out; }
-  29%  { transform: translate(-.7px, .5px) rotate(-6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40%, 43% { transform: none; animation-timing-function: ease-out; }
-  46%  { transform: translate(-.8px, .6px) rotate(-7deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57%, 100% { transform: none; }
+  0%, 27.27% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30.91% { transform: translate(-.6px, .4px) rotate(-4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  39.09%, 49.09% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.73% { transform: translate(-.6px, .4px) rotate(-4deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  72.73%, 100% { transform: none; }
 }
-/* freshly mined, the coin hops out of the rock and lands back at rest */
-@keyframes la-bitcoin-hop {
-  0%, 58% { transform: none; animation-timing-function: ease-in-out; }
-  63%  { transform: translateY(.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  73%  { transform: translateY(-2.6px) scale(.9); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83%, 100% { transform: none; }
-}
-/* sparks shoot out from the hit point, once per blow */
 @keyframes la-bitcoin-spark {
-  0%, 25.5% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  27%  { opacity: 1; }
-  33%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  40%  { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
-  40.1%, 42.5% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
-  44%  { opacity: 1; }
-  50%  { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  57%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.05; }
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
+  27.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33.64% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
+  40.45% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
+  49.09% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  62.73% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
+  63.18%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; }
 }
-/* one bright glint at the coin's top-right, gone as it lands */
 @keyframes la-bitcoin-glint {
-  0%, 72% { opacity: 0; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%  { opacity: 1; }
-  80%  { opacity: 1; transform: scale(1.15) rotate(30deg); animation-timing-function: ease-in-out; }
-  86%  { opacity: 1; transform: scale(.85) rotate(55deg); animation-timing-function: ease-in; }
-  92%, 100% { opacity: 0; transform: scale(0) rotate(80deg); }
+  0%, 67.27% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  80.91% { transform: scale(1.1) rotate(45deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  97.27%, 100% { transform: scale(0) rotate(90deg); }
 }
-@media (prefers-reduced-motion: reduce) { .la-bitcoin .la-bitcoin__coin, .la-bitcoin .la-bitcoin__knock, .la-bitcoin .la-bitcoin__fx-pick, .la-bitcoin .la-bitcoin__fx-spark, .la-bitcoin .la-bitcoin__fx-glint { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bitcoin .la-bitcoin__fx-pick, .la-bitcoin .la-bitcoin__knock, .la-bitcoin .la-bitcoin__fx-spark, .la-bitcoin .la-bitcoin__fx-glint { animation: none !important; } }
 `
 
 export function BitcoinIcon({ size = 24, animate, className, ...props }: BitcoinIconProps) {
@@ -86,16 +71,13 @@ export function BitcoinIcon({ size = 24, animate, className, ...props }: Bitcoin
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bitcoin__coin">
-        <g className="la-bitcoin__knock">
-          <path d="M10 20v2" />
-          <path d="M10 2v2" />
-          <path d="M14 20v2" />
-          <path d="M14 2v2" />
-          <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
-        </g>
+      <g className="la-bitcoin__knock">
+        <path d="M10 20v2" />
+        <path d="M10 2v2" />
+        <path d="M14 20v2" />
+        <path d="M14 2v2" />
+        <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />
       </g>
-      {/* pickaxe, sparks and glint: only exist while animating */}
       <g className="la-bitcoin__fx-pick">
         <g transform="translate(18.77 2.47) rotate(30)">
           <path className="la-bitcoin__fx-pick-handle" d="M.3 0H7" />

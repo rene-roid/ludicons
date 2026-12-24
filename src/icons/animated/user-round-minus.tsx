@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface UserRoundMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,35 @@ export interface UserRoundMinusIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Removed: the minus is punched down and the floor goes from under the person, who drops straight out of the picture;
-// only the dashed outline of an empty seat is left for a beat, and then they pop back up into it.
+// Removed: the minus draws back and is struck again, and as it lands the outline of the person breaks up into dashes, an
+// empty seat; after a beat it closes up whole again.
 const css = `
-.la-user-round-minus .la-user-round-minus__fx-seat { opacity: 0; }
-.la-user-round-minus:hover .la-user-round-minus__bar, .la-user-round-minus.la-on .la-user-round-minus__bar { animation: la-user-round-minus-punch 1.2s both; }
-.la-user-round-minus:hover .la-user-round-minus__person, .la-user-round-minus.la-on .la-user-round-minus__person { animation: la-user-round-minus-drop 1.2s both; }
-.la-user-round-minus:hover .la-user-round-minus__fx-seat, .la-user-round-minus.la-on .la-user-round-minus__fx-seat { animation: la-user-round-minus-seat 1.2s steps(1, end) both; }
-@keyframes la-user-round-minus-punch {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10% { transform: translate(.8px, -2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  15.83% { transform: translate(1px, 2px); }
-  71.67% { transform: translate(1px, 2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88.33% { transform: none; }
-  100% { transform: none; }
+.la-user-round-minus:hover .la-user-round-minus__minus, .la-user-round-minus.la-on .la-user-round-minus__minus { animation: la-user-round-minus-minus 1s both; }
+.la-user-round-minus:hover .la-user-round-minus__shoulders, .la-user-round-minus.la-on .la-user-round-minus__shoulders { animation: la-user-round-minus-shoulders 1s both; }
+.la-user-round-minus:hover .la-user-round-minus__head, .la-user-round-minus.la-on .la-user-round-minus__head { animation: la-user-round-minus-head 1s both; }
+@keyframes la-user-round-minus-minus {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  17% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: .7; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  30%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-user-round-minus-drop {
-  0% { transform: none; }
-  15% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28.33% { transform: translateY(21px); }
-  63.33% { transform: translateY(21px); animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
-  78.33% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88.33% { transform: none; }
-  100% { transform: none; }
+@keyframes la-user-round-minus-shoulders {
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  29% { stroke-width: 2; stroke-dasharray: 4.622 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43%, 64% { stroke-width: 1.4; stroke-dasharray: 1.5 3.122; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { stroke-width: 2; stroke-dasharray: 4.622 0; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  96.1%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@keyframes la-user-round-minus-seat {
-  0% { opacity: 0; }
-  26.67% { opacity: 1; }
-  65.83% { opacity: 0; }
+@keyframes la-user-round-minus-head {
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  29% { stroke-width: 2; stroke-dasharray: 5.236 0; stroke-dashoffset: -1.309; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43%, 64% { stroke-width: 1.4; stroke-dasharray: 1.4 3.836; stroke-dashoffset: -3.227; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { stroke-width: 2; stroke-dasharray: 5.236 0; stroke-dashoffset: -1.309; animation-timing-function: steps(1, end); }
+  96.1%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-minus .la-user-round-minus__bar, .la-user-round-minus .la-user-round-minus__person, .la-user-round-minus .la-user-round-minus__fx-seat { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-round-minus .la-user-round-minus__minus, .la-user-round-minus .la-user-round-minus__shoulders, .la-user-round-minus .la-user-round-minus__head { animation: none !important; } }
 `
 
 export function UserRoundMinusIcon({ size = 24, animate, className, ...props }: UserRoundMinusIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const floorId = `la-user-round-minus-floor-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,22 +50,9 @@ export function UserRoundMinusIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={floorId}>
-          <rect x="0" y="0" width="24" height="22" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${floorId})`}>
-        <g className="la-user-round-minus__person">
-          <path d="M2 21a8 8 0 0 1 13.292-6" />
-          <circle cx="10" cy="8" r="5" />
-        </g>
-      </g>
-      <g className="la-user-round-minus__fx-seat">
-        <path className="la-user-round-minus__fx-seat-body" strokeWidth={1.5} strokeDasharray="1 3.338" d="M2 21a8 8 0 0 1 13.292-6" />
-        <circle className="la-user-round-minus__fx-seat-head" strokeWidth={1.5} strokeDasharray="1 3.488" strokeDashoffset={.5} cx="10" cy="8" r="5" />
-      </g>
-      <path className="la-user-round-minus__bar" d="M22 19h-6" />
+      <path className="la-user-round-minus__shoulders" d="M2 21a8 8 0 0 1 13.292-6" />
+      <circle className="la-user-round-minus__head" cx="10" cy="8" r="5" />
+      <path className="la-user-round-minus__minus" pathLength={1} d="M22 19h-6" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ChevronLastIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,52 +6,33 @@ export interface ChevronLastIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// On to the last page: two pages are leafed back, each one dealt off the bar while the chevron steps aside to make
-// room; then the chevron winds up and rushes all the way on, sweeping both pages up onto the last one and knocking it
-// on a little, and they ease home (chevron-first, mirrored).
+// All the way on to the end: the chevron draws back, then shoots up against the bar with a shaft streaming out behind
+// it and knocks the bar on a little; the shaft is reeled in and both come back to their places.
 const css = `
-.la-chevron-last .la-chevron-last__fx-page { opacity: 0; }
-.la-chevron-last:hover .la-chevron-last__bar, .la-chevron-last.la-on .la-chevron-last__bar { animation: la-chevron-last-bar 1.1s both; }
-.la-chevron-last:hover .la-chevron-last__chevron, .la-chevron-last.la-on .la-chevron-last__chevron { animation: la-chevron-last-chevron 1.1s both; }
-.la-chevron-last:hover .la-chevron-last__fx-page-1, .la-chevron-last.la-on .la-chevron-last__fx-page-1 { animation: la-chevron-last-page-1 1.1s both; }
-.la-chevron-last:hover .la-chevron-last__fx-page-2, .la-chevron-last.la-on .la-chevron-last__fx-page-2 { animation: la-chevron-last-page-2 1.1s both; }
+.la-chevron-last .la-chevron-last__fx-shaft { opacity: 0; }
+.la-chevron-last:hover .la-chevron-last__go, .la-chevron-last.la-on .la-chevron-last__go { animation: la-chevron-last-go 0.9s both; }
+.la-chevron-last:hover .la-chevron-last__bar, .la-chevron-last.la-on .la-chevron-last__bar { animation: la-chevron-last-bar 0.9s both; }
+.la-chevron-last:hover .la-chevron-last__fx-shaft, .la-chevron-last.la-on .la-chevron-last__fx-shaft { animation: la-chevron-last-shaft 0.9s both; }
+@keyframes la-chevron-last-go {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32.22% { transform: translate(2px, 0px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  42.22%, 62.22% { transform: translate(3.6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.67%, 100% { transform: none; }
+}
 @keyframes la-chevron-last-bar {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  5.45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17.27%, 22.73% { transform: translate(1.2px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  34.55%, 54.55% { transform: translate(2.5px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.73% { transform: translate(2.5px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.82% { transform: translate(4.5px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71.82% { transform: translate(4.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.55%, 100% { transform: none; }
+  0%, 32.22% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  42.22%, 62.22% { transform: translate(1.6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.67%, 100% { transform: none; }
 }
-@keyframes la-chevron-last-chevron {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  5.45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17.27%, 22.73% { transform: translate(-2.7px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  34.55%, 42.73% { transform: translate(-5.3px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.91% { transform: translate(-5.9px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.73% { transform: translate(4.1px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.82% { transform: translate(5.3px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71.82% { transform: translate(5.3px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.55%, 100% { transform: none; }
+@keyframes la-chevron-last-shaft {
+  0% { opacity: 0; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.98; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  43.33%, 54.44% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72.22% { opacity: 1; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.98; animation-timing-function: steps(1, end); }
+  73.33%, 100% { opacity: 0; stroke-dasharray: 0.02 2; stroke-dashoffset: -0.98; }
 }
-@keyframes la-chevron-last-page-1 {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  5.45% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17.27%, 22.73% { opacity: 1; transform: translate(-2.8px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  34.55%, 60.36% { opacity: 1; transform: translate(-1.4px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.73% { opacity: 1; transform: translate(2.5px, 0px); animation-timing-function: steps(1, end); }
-  62.82%, 100% { opacity: 0; transform: translate(2.5px, 0px); }
-}
-@keyframes la-chevron-last-page-2 {
-  0% { opacity: 0; transform: translate(-2.8px, 0px); animation-timing-function: steps(1, end); }
-  22.73% { opacity: 1; transform: translate(-2.8px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  34.55%, 57.45% { opacity: 1; transform: translate(-5.4px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.73% { opacity: 1; transform: translate(2.5px, 0px); animation-timing-function: steps(1, end); }
-  62.82%, 100% { opacity: 0; transform: translate(2.5px, 0px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-chevron-last .la-chevron-last__bar, .la-chevron-last .la-chevron-last__chevron, .la-chevron-last .la-chevron-last__fx-page-1, .la-chevron-last .la-chevron-last__fx-page-2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-chevron-last .la-chevron-last__go, .la-chevron-last .la-chevron-last__bar, .la-chevron-last .la-chevron-last__fx-shaft { animation: none !important; } }
 `
 
 export function ChevronLastIcon({ size = 24, animate, className, ...props }: ChevronLastIconProps) {
@@ -71,9 +52,10 @@ export function ChevronLastIcon({ size = 24, animate, className, ...props }: Che
     >
       <style>{css}</style>
       <path className="la-chevron-last__bar" d="M17 6v12" />
-      <path className="la-chevron-last__fx-page la-chevron-last__fx-page-1" d="M17 6v12" />
-      <path className="la-chevron-last__fx-page la-chevron-last__fx-page-2" d="M17 6v12" />
-      <path className="la-chevron-last__chevron" d="m7 18 6-6-6-6" />
+      <g className="la-chevron-last__go">
+        <path className="la-chevron-last__fx-shaft" pathLength={1} d="M1 12L13 12" />
+        <path d="m7 18 6-6-6-6" />
+      </g>
     </svg>
   )
 }

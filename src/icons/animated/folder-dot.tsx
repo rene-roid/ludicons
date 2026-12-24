@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface FolderDotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,39 @@ export interface FolderDotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Something lively inside: the folder pops open, the dot shoots out like a ball, hangs in the air, drops back in and the folder claps shut on it.
+// The current folder: the dot presses in, and from it ink spreads over the whole folder, leaving the dot white in the
+// middle: active; then the ink draws back into the dot.
 const css = `
-.la-folder-dot { overflow: visible; }
-.la-folder-dot__fx-flap { transform-box: view-box; transform-origin: 12px 20px; }
-.la-folder-dot__fx-flap, .la-folder-dot__fx-back, .la-folder-dot__fx-inside { opacity: 0; }
-.la-folder-dot__fx-inside-ball, .la-folder-dot__hole { transform-box: view-box; transform-origin: 12px 13px; }
-.la-folder-dot:hover .la-folder-dot__closed, .la-folder-dot.la-on .la-folder-dot__closed { animation: la-folder-dot-swap 1.05s steps(1, end) both; }
-.la-folder-dot:hover .la-folder-dot__fx-back, .la-folder-dot.la-on .la-folder-dot__fx-back { animation: la-folder-dot-show 1.05s steps(1, end) both; }
-.la-folder-dot:hover .la-folder-dot__fx-flap, .la-folder-dot.la-on .la-folder-dot__fx-flap { animation: la-folder-dot-flap 1.05s both; }
-.la-folder-dot:hover .la-folder-dot__folder, .la-folder-dot.la-on .la-folder-dot__folder { animation: la-folder-dot-thud 1.05s both; }
-.la-folder-dot:hover .la-folder-dot__fx-inside, .la-folder-dot.la-on .la-folder-dot__fx-inside { animation: la-folder-dot-inside 1.05s steps(1, end) both; }
-.la-folder-dot:hover .la-folder-dot__fx-inside-ball, .la-folder-dot.la-on .la-folder-dot__fx-inside-ball { animation: la-folder-dot-toss 1.05s both; }
-.la-folder-dot:hover .la-folder-dot__hole, .la-folder-dot.la-on .la-folder-dot__hole { animation: la-folder-dot-toss 1.05s both; }
-@keyframes la-folder-dot-swap {
-  0% { opacity: 1; }
-  3% { opacity: 0; }
-  70%, 100% { opacity: 1; }
+.la-folder-dot .la-folder-dot__fx-ink { opacity: 0; transform-box: view-box; transform-origin: 12px 13px; }
+.la-folder-dot .la-folder-dot__fx-hole { transform: scale(0); transform-box: view-box; transform-origin: 12px 13px; }
+.la-folder-dot .la-folder-dot__dot { transform-box: view-box; transform-origin: 12px 13px; }
+.la-folder-dot:hover .la-folder-dot__dot, .la-folder-dot.la-on .la-folder-dot__dot { animation: la-folder-dot-dot 0.95s both; }
+.la-folder-dot:hover .la-folder-dot__fx-ink, .la-folder-dot.la-on .la-folder-dot__fx-ink { animation: la-folder-dot-ink 0.95s both; }
+.la-folder-dot:hover .la-folder-dot__fx-hole, .la-folder-dot.la-on .la-folder-dot__fx-hole { animation: la-folder-dot-hole 0.95s both; }
+@keyframes la-folder-dot-dot {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  12.63% { opacity: 1; transform: scale(.5); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  23.16% { opacity: 1; transform: scale(1.3); animation-timing-function: steps(1, end); }
+  23.26% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  93.68%, 100% { opacity: 1; transform: none; }
 }
-@keyframes la-folder-dot-show {
-  0% { opacity: 0; }
-  3% { opacity: 1; }
-  70%, 100% { opacity: 0; }
+@keyframes la-folder-dot-ink {
+  0% { opacity: 0; transform: scale(.13); animation-timing-function: steps(1, end); }
+  19.05% { opacity: 1; transform: scale(.13); animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
+  45.26%, 67.37% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  93.68% { opacity: 1; transform: scale(.13); animation-timing-function: steps(1, end); }
+  93.89%, 100% { opacity: 0; transform: scale(.13); }
 }
-@keyframes la-folder-dot-flap {
-  0% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 0; animation-timing-function: steps(1, end); }
-  3% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14%, 63% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  69.9% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 1; animation-timing-function: steps(1, end); }
-  70%, 100% { transform: translateX(1px) skewX(8deg) scaleY(1.4); opacity: 0; }
+@keyframes la-folder-dot-hole {
+  0%, 23.16% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42.11%, 73.68% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89.47%, 100% { transform: scale(0); }
 }
-@keyframes la-folder-dot-thud {
-  0%, 69% { transform: none; animation-timing-function: steps(1, end); }
-  70% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88%, 100% { transform: none; }
-}
-@keyframes la-folder-dot-inside {
-  0% { opacity: 0; }
-  3% { opacity: 1; }
-  70%, 100% { opacity: 0; }
-}
-@keyframes la-folder-dot-toss {
-  0%, 3% { transform: none; animation-timing-function: cubic-bezier(.1, .7, .4, 1); }
-  33% { transform: translateY(-17px) scale(1.5); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
-  60%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-folder-dot .la-folder-dot__closed, .la-folder-dot .la-folder-dot__fx-back, .la-folder-dot .la-folder-dot__fx-flap, .la-folder-dot .la-folder-dot__folder, .la-folder-dot .la-folder-dot__fx-inside, .la-folder-dot .la-folder-dot__fx-inside-ball, .la-folder-dot .la-folder-dot__hole { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-folder-dot .la-folder-dot__dot, .la-folder-dot .la-folder-dot__fx-ink, .la-folder-dot .la-folder-dot__fx-hole { animation: none !important; } }
 `
 
 export function FolderDotIcon({ size = 24, animate, className, ...props }: FolderDotIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const behindId = `la-folder-dot-behind-${uid}`
-  const holeId = `la-folder-dot-hole-${uid}`
-
+  const id = `la-folder-dot-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -75,28 +55,20 @@ export function FolderDotIcon({ size = 24, animate, className, ...props }: Folde
     >
       <style>{css}</style>
       <defs>
-        <mask id={behindId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="25" fill="white" />
-        </mask>
-        <mask id={holeId} maskUnits="userSpaceOnUse" stroke="none" x="-14" y="-14" width="52" height="38">
-          <rect x="-14" y="-14" width="52" height="52" fill="white" />
-          <circle className="la-folder-dot__hole" cx="12" cy="13" r="3.4" fill="black" />
+        <clipPath id={`${id}-front`}>
+          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+        </clipPath>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-folder-dot__fx-hole" cx="12" cy="13" r="2.3" fill="#000" stroke="none" />
         </mask>
       </defs>
-      <g className="la-folder-dot__folder">
-        <g className="la-folder-dot__closed">
-          <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
-          <circle cx="12" cy="13" r="1" />
+      <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
+      <circle className="la-folder-dot__dot" cx="12" cy="13" r="1" />
+      <g mask={`url(#${id}-ink)`}>
+        <g clipPath={`url(#${id}-front)`}>
+          <circle className="la-folder-dot__fx-ink" cx="12" cy="13" r="15" fill="currentColor" stroke="none" />
         </g>
-        <g mask={`url(#${holeId})`}>
-          <path className="la-folder-dot__fx-back" d="M20 12V8a2 2 0 0 0-2-2h-5.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2" />
-        </g>
-        <g mask={`url(#${behindId})`}>
-          <g className="la-folder-dot__fx-inside">
-            <circle className="la-folder-dot__fx-inside-ball" cx="12" cy="13" r="1" />
-          </g>
-        </g>
-        <path className="la-folder-dot__fx-flap" d="M6 16.5l1.1-3.2A2 2 0 0 1 9 12H20a2 2 0 0 1 1.94 2.5l-1 4A2 2 0 0 1 19 20H4" />
       </g>
     </svg>
   )

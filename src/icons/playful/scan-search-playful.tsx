@@ -27,10 +27,8 @@ const css = `
 .la-scan-search-playful:hover .la-scan-search-playful__fx-leaf-4, .la-scan-search-playful.la-on .la-scan-search-playful__fx-leaf-4 { animation: la-scan-search-playful-show-leaf-4 1.48s both; }
 @keyframes la-scan-search-playful-frame {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.135% { transform: scale(1.1); animation-timing-function: linear; }
-  58.784% { transform: scale(1.1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.838% { transform: scale(0.98); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.324%, 100% { transform: none; }
+  10.135%, 55% { transform: scale(1.1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68%, 100% { transform: none; }
 }
 @keyframes la-scan-search-playful-lens {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -39,7 +37,6 @@ const css = `
   29.054% { transform: translate(1.2px, 1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   37.838% { transform: translate(-.8px, -.8px) scale(2.15); animation-timing-function: linear; }
   58.784% { transform: translate(-.8px, -.8px) scale(2.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.486% { transform: translate(-.8px, -.8px) scale(2.3); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   68.243% { transform: translate(-.8px, -.8px) scale(2.15); animation-timing-function: linear; }
   82.432% { transform: translate(-.8px, -.8px) scale(2.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   94.595%, 100% { transform: none; }
@@ -62,33 +59,29 @@ const css = `
   0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
   37.838% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   45.27% { opacity: 1; transform: none; animation-timing-function: linear; }
-  79.73% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.135% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
-  85.203%, 100% { opacity: 0; transform: none; }
+  77% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-scan-search-playful-show-leaf-2 {
   0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
   42.568% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   50% { opacity: 1; transform: none; animation-timing-function: linear; }
-  79.73% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.135% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
-  85.203%, 100% { opacity: 0; transform: none; }
+  77% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-scan-search-playful-show-leaf-3 {
   0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
   47.297% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   54.73% { opacity: 1; transform: none; animation-timing-function: linear; }
-  79.73% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.135% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
-  85.203%, 100% { opacity: 0; transform: none; }
+  77% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-scan-search-playful-show-leaf-4 {
   0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  58.108% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   65.541% { opacity: 1; transform: none; animation-timing-function: linear; }
-  79.73% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.135% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
-  85.203%, 100% { opacity: 0; transform: none; }
+  77% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { opacity: 1; transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-scan-search-playful .la-scan-search-playful__frame, .la-scan-search-playful .la-scan-search-playful__lens, .la-scan-search-playful .la-scan-search-playful__glass, .la-scan-search-playful .la-scan-search-playful__grip, .la-scan-search-playful .la-scan-search-playful__fx-leaf-1, .la-scan-search-playful .la-scan-search-playful__fx-leaf-2, .la-scan-search-playful .la-scan-search-playful__fx-leaf-3, .la-scan-search-playful .la-scan-search-playful__fx-leaf-4 { animation: none !important; } }
 `

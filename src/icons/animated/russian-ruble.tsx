@@ -13,8 +13,8 @@ const css = `
 .la-russian-ruble:hover .la-russian-ruble__letter, .la-russian-ruble.la-on .la-russian-ruble__letter { animation: la-russian-ruble-letter 0.9s both; }
 .la-russian-ruble:hover .la-russian-ruble__bar, .la-russian-ruble.la-on .la-russian-ruble__bar { animation: la-russian-ruble-bar 0.9s both; }
 @keyframes la-russian-ruble-weight {
-  0%, 24.44% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30%, 81.11% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 18.95% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 63% { stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.78%, 100% { stroke-width: 2px; }
 }
 @keyframes la-russian-ruble-letter {
@@ -26,8 +26,8 @@ const css = `
   0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   14.44% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
   14.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
-  55.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  68.89%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+  55.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-russian-ruble .la-russian-ruble__sign, .la-russian-ruble .la-russian-ruble__letter, .la-russian-ruble .la-russian-ruble__bar { animation: none !important; } }
 `

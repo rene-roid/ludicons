@@ -6,27 +6,23 @@ export interface LetterNIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Written afresh in bold: the far end reels in while the pen is already on its way, up, down the diagonal, up
-// again; it holds, bold, and slims back to normal weight.
+// The letter is written over in bold, in one sweep in the order a hand would write it, stands there bold for a
+// beat, and slims back down to its normal weight. The thin line stays whole underneath all the time.
 const css = `
 .la-letter-n .la-letter-n__fx-ink { opacity: 0; }
-.la-letter-n:hover .la-letter-n__thin, .la-letter-n.la-on .la-letter-n__thin { animation: la-letter-n-thin .91s both; }
-.la-letter-n:hover .la-letter-n__fx-ink, .la-letter-n.la-on .la-letter-n__fx-ink { animation: la-letter-n-ink .91s both; }
-@keyframes la-letter-n-thin {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  16.48% { stroke-dasharray: .6 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+.la-letter-n:hover .la-letter-n__fx-ink, .la-letter-n.la-on .la-letter-n__fx-ink { animation: la-letter-n-write 0.94s both, la-letter-n-weight 0.94s both; }
+@keyframes la-letter-n-write {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.26% { opacity: 1; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  45.74%, 95.74% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.76%, 100% { opacity: 0; }
 }
-@keyframes la-letter-n-ink {
-  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  23.47% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .305 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  44.66% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .695 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+@keyframes la-letter-n-weight {
+  0%, 4.26% { stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.83%, 65.96% { stroke-width: 4.2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95.74%, 100% { stroke-width: 1.7; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-n .la-letter-n__thin, .la-letter-n .la-letter-n__fx-ink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-n .la-letter-n__fx-ink { animation: none !important; } }
 `
 
 export function LetterNIcon({ size = 24, animate, className, ...props }: LetterNIconProps) {
@@ -45,7 +41,7 @@ export function LetterNIcon({ size = 24, animate, className, ...props }: LetterN
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-n__thin" pathLength={1} d="M6 20V4.25a.25.25 0 0 1 .455-.143l11.09 15.786a.25.25 0 0 0 .455-.144V4" />
+      <path d="M6 20V4.25a.25.25 0 0 1 .455-.143l11.09 15.786a.25.25 0 0 0 .455-.144V4" />
       <path className="la-letter-n__fx-ink" pathLength={1} d="M6 20V4.25a.25.25 0 0 1 .455-.143l11.09 15.786a.25.25 0 0 0 .455-.144V4" />
     </svg>
   )

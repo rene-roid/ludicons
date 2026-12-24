@@ -6,32 +6,31 @@ export interface TargetIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Bullseye: an arrow streaks in from the top right and thuds into the dead centre; the bull turns solid, the hit runs out
-// through the rings and the target lights up like a painted one. Then the arrow is pulled out and it all goes back to
-// plain rings.
+// Bullseye: an arrow comes in from the top right and sticks in the dead centre, the bull turns solid and the hit runs
+// out from the inner ring to the outer one; then the arrow is drawn out and the colour draws back into the rim.
 const css = `
 .la-target { overflow: visible; }
 .la-target .la-target__fx-arrow, .la-target .la-target__fx-gap { opacity: 0; }
 .la-target .la-target__bull, .la-target .la-target__ring { transform-box: view-box; transform-origin: 12px 12px; }
 .la-target .la-target__fx-band { opacity: 0; }
-.la-target:hover .la-target__fx-arrow, .la-target.la-on .la-target__fx-arrow { animation: la-target-fx-arrow 1.2s both; }
-.la-target:hover .la-target__fx-gap, .la-target.la-on .la-target__fx-gap { animation: la-target-fx-arrow 1.2s both; }
-.la-target:hover .la-target__bull, .la-target.la-on .la-target__bull { animation: la-target-bull 1.2s both; }
-.la-target:hover .la-target__ring, .la-target.la-on .la-target__ring { animation: la-target-ring 1.2s both; }
-.la-target:hover .la-target__fx-band, .la-target.la-on .la-target__fx-band { animation: la-target-fx-band 1.2s both; }
+.la-target .la-target__fx-band { transform-box: view-box; transform-origin: 12px 12px; }
+.la-target .la-target__fx-core { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
+.la-target:hover .la-target__fx-core, .la-target.la-on .la-target__fx-core { animation: la-target-fx-core 1.1s both; }
+.la-target:hover .la-target__fx-arrow, .la-target.la-on .la-target__fx-arrow { animation: la-target-fx-arrow 1.1s both; }
+.la-target:hover .la-target__fx-gap, .la-target.la-on .la-target__fx-gap { animation: la-target-fx-arrow 1.1s both; }
+.la-target:hover .la-target__bull, .la-target.la-on .la-target__bull { animation: la-target-bull 1.1s both; }
+.la-target:hover .la-target__ring, .la-target.la-on .la-target__ring { animation: la-target-ring 1.1s both; }
+.la-target:hover .la-target__fx-band, .la-target.la-on .la-target__fx-band { animation: la-target-fx-band 1.1s both; }
 @keyframes la-target-fx-arrow {
-  0% { opacity: 0; transform: translate(15px, -15px); animation-timing-function: steps(1, end); }
-  7.5% { opacity: 1; transform: translate(15px, -15px); animation-timing-function: linear; }
-  16.67%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.33% { opacity: 1; transform: translate(15px, -15px); animation-timing-function: steps(1, end); }
-  84.17%, 100% { opacity: 0; transform: translate(15px, -15px); }
+  0% { opacity: 0; transform: translate(13px, -13px); animation-timing-function: steps(1, end); }
+  6% { opacity: 1; transform: translate(13px, -13px); animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
+  18%, 58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  76%, 100% { opacity: 0; transform: translate(6px, -6px); }
 }
 @keyframes la-target-bull {
-  0%, 16.5% { transform: none; fill: transparent; animation-timing-function: steps(1, end); }
-  16.67% { transform: scale(1.7); fill: currentColor; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30%, 83.33% { transform: scale(1.25); fill: currentColor; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.33% { transform: none; fill: currentColor; animation-timing-function: steps(1, end); }
-  93.42%, 100% { transform: none; fill: transparent; }
+  0%, 17.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { transform: scale(1.3); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  60%, 100% { transform: none; }
 }
 @keyframes la-target-ring {
   0%, 17.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -39,13 +38,18 @@ const css = `
   36.67%, 100% { transform: none; }
 }
 @keyframes la-target-fx-band {
-  0% { opacity: 0; stroke-width: 0px; animation-timing-function: steps(1, end); }
-  22.5% { opacity: 1; stroke-width: .5px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.67%, 83.75% { opacity: 1; stroke-width: 4px; animation-timing-function: ease-in; }
-  89.17% { opacity: 1; stroke-width: 1px; animation-timing-function: steps(1, end); }
-  89.25%, 100% { opacity: 0; stroke-width: 0px; }
+  0% { opacity: 0; transform: scale(.75); stroke-width: 0px; animation-timing-function: steps(1, end); }
+  20% { opacity: 1; transform: scale(.75); stroke-width: 0px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  36%, 64% { opacity: 1; transform: scale(1); stroke-width: 4px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95% { opacity: 1; transform: scale(1.25); stroke-width: 0px; animation-timing-function: steps(1, end); }
+  95.1%, 100% { opacity: 0; transform: scale(1.25); stroke-width: 0px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-target .la-target__fx-arrow, .la-target .la-target__fx-gap, .la-target .la-target__bull, .la-target .la-target__ring, .la-target .la-target__fx-band { animation: none !important; } }
+@keyframes la-target-fx-core {
+  0%, 17.5% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  26%, 62% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  86%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-target .la-target__fx-core, .la-target .la-target__fx-arrow, .la-target .la-target__fx-gap, .la-target .la-target__bull, .la-target .la-target__ring, .la-target .la-target__fx-band { animation: none !important; } }
 `
 
 export function TargetIcon({ size = 24, animate, className, ...props }: TargetIconProps) {
@@ -79,6 +83,7 @@ export function TargetIcon({ size = 24, animate, className, ...props }: TargetIc
         <circle className="la-target__ring" cx="12" cy="12" r="6" />
       </g>
       <circle className="la-target__bull" cx="12" cy="12" r="2" />
+      <circle className="la-target__fx-core" cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
       <path className="la-target__fx-arrow" fill="currentColor" d="M12 12 18.6 5.4M17 7V4.2l3-3V4h2.8l-3 3Z" />
     </svg>
   )

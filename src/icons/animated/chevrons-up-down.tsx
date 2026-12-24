@@ -33,16 +33,16 @@ const css = `
 @keyframes la-chevrons-up-down-line-1 {
   0% { opacity: 0; transform: translate(0px, 1.75px) scaleX(.3); animation-timing-function: steps(1, end); }
   28.57% { opacity: 1; transform: translate(0px, 1.75px) scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41.9%, 68.57% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.95% { opacity: 1; transform: translate(0px, 1.75px) scaleX(.3); animation-timing-function: steps(1, end); }
-  81.05%, 100% { opacity: 0; transform: translate(0px, 1.75px) scaleX(.3); }
+  41.9%, 66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83% { opacity: 1; transform: translate(0px, 1.75px) scaleX(.03); animation-timing-function: steps(1, end); }
+  83.1%, 100% { opacity: 0; transform: translate(0px, 1.75px) scaleX(.03); }
 }
 @keyframes la-chevrons-up-down-line-2 {
   0% { opacity: 0; transform: translate(0px, -1.75px) scaleX(.3); animation-timing-function: steps(1, end); }
   28.57% { opacity: 1; transform: translate(0px, -1.75px) scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41.9%, 68.57% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.95% { opacity: 1; transform: translate(0px, -1.75px) scaleX(.3); animation-timing-function: steps(1, end); }
-  81.05%, 100% { opacity: 0; transform: translate(0px, -1.75px) scaleX(.3); }
+  41.9%, 66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83% { opacity: 1; transform: translate(0px, -1.75px) scaleX(.03); animation-timing-function: steps(1, end); }
+  83.1%, 100% { opacity: 0; transform: translate(0px, -1.75px) scaleX(.03); }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevrons-up-down .la-chevrons-up-down__first, .la-chevrons-up-down .la-chevrons-up-down__second, .la-chevrons-up-down .la-chevrons-up-down__fx-line-1, .la-chevrons-up-down .la-chevrons-up-down__fx-line-2 { animation: none !important; } }
 `

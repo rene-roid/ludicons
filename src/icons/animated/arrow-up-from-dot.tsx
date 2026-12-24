@@ -6,77 +6,44 @@ export interface ArrowUpFromDotIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Geyser: the jet sinks back into its vent while the vent rumbles and swells, then it erupts, spraying drops to the sides, shooting up to its full height and holding there.
+// Launched from the dot: the arrow coils down onto it and shoots back up to full height, and the push rings out from
+// the dot in ripples.
 const css = `
-.la-arrow-up-from-dot__vent { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-arrow-up-from-dot__fx-drop { opacity: 0; }
-.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__shaft, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__shaft { animation: la-arrow-up-from-dot-jet 1.15s both; }
-.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__head, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__head { animation: la-arrow-up-from-dot-head 1.15s both; }
-.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__vent, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__vent { animation: la-arrow-up-from-dot-rumble 1.15s both; }
-.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__fx-drop-l, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__fx-drop-l { animation: la-arrow-up-from-dot-drop-l .6s .54s ease-out both; }
-.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__fx-drop-r, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__fx-drop-r { animation: la-arrow-up-from-dot-drop-r .6s .56s ease-out both; }
-.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__fx-drop-l2, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__fx-drop-l2 { animation: la-arrow-up-from-dot-drop-l2 .55s .6s ease-out both; }
-.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__fx-drop-r2, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__fx-drop-r2 { animation: la-arrow-up-from-dot-drop-r2 .55s .62s ease-out both; }
-@keyframes la-arrow-up-from-dot-jet {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
-  2% { stroke-dasharray: 1 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  22% { stroke-dasharray: 0.42 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  26% { stroke-dasharray: 0.39 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  30% { stroke-dasharray: 0.43 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  34% { stroke-dasharray: 0.38 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  40% { stroke-dasharray: 0.42 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { stroke-dasharray: 1 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  88% { stroke-dasharray: 1 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
-  90% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+.la-arrow-up-from-dot .la-arrow-up-from-dot__shaft { transform-box: view-box; transform-origin: 12px 16px; }
+.la-arrow-up-from-dot .la-arrow-up-from-dot__dot { transform-box: fill-box; transform-origin: 50% 100%; }
+.la-arrow-up-from-dot .la-arrow-up-from-dot__fx-ripple { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__arrow, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__arrow { animation: la-arrow-up-from-dot-press .8s both; }
+.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__shaft, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__shaft { animation: la-arrow-up-from-dot-coil .8s both; }
+.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__head, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__head { animation: la-arrow-up-from-dot-head .8s both; }
+.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__dot, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__dot { animation: la-arrow-up-from-dot-squash .8s both; }
+.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__fx-ripple, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__fx-ripple { animation: la-arrow-up-from-dot-ripple .8s ease-out both; }
+.la-arrow-up-from-dot:hover .la-arrow-up-from-dot__fx-ripple-2, .la-arrow-up-from-dot.la-on .la-arrow-up-from-dot__fx-ripple-2 { animation-delay: .12s; }
+@keyframes la-arrow-up-from-dot-press {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  32%, 38% { transform: translateY(2px); animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
+  80%, 100% { transform: none; }
+}
+@keyframes la-arrow-up-from-dot-coil {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  32%, 38% { transform: scaleY(.64); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  74%, 100% { transform: none; }
 }
 @keyframes la-arrow-up-from-dot-head {
-  0% { transform: none; animation-timing-function: linear; }
-  2% { transform: none; animation-timing-function: ease-in-out; }
-  22% { transform: translateY(8.12px); animation-timing-function: ease-in-out; }
-  26% { transform: translateY(8.54px); animation-timing-function: ease-in-out; }
-  30% { transform: translateY(7.98px); animation-timing-function: ease-in-out; }
-  34% { transform: translateY(8.68px); animation-timing-function: ease-in-out; }
-  40% { transform: translateY(8.12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: none; animation-timing-function: ease-in-out; }
-  88% { transform: none; animation-timing-function: linear; }
-  90% { transform: none; }
-  100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  32%, 38% { transform: translateY(5px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  74%, 100% { transform: none; }
 }
-@keyframes la-arrow-up-from-dot-rumble {
-  0%, 20% { transform: none; animation-timing-function: ease-in-out; }
-  25% { transform: scale(1.35); }
-  29% { transform: scale(.9); }
-  33% { transform: scale(1.5); }
-  37% { transform: scale(.85); }
-  41% { transform: scale(1.8, .55); animation-timing-function: ease-out; }
-  58%, 100% { transform: none; }
+@keyframes la-arrow-up-from-dot-squash {
+  0%, 15% { transform: none; animation-timing-function: ease-in-out; }
+  32%, 38% { transform: scale(1.7, .5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  80%, 100% { transform: none; }
 }
-@keyframes la-arrow-up-from-dot-drop-l {
-  0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.2, .8, .5, 1); }
-  6% { opacity: 1; }
-  40% { opacity: 1; transform: translate(-3px, -1px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  100% { opacity: 0; transform: translate(-5px, 5px); }
+@keyframes la-arrow-up-from-dot-ripple {
+  0%, 37.5% { opacity: 0; transform: scale(.3); }
+  41.25% { opacity: 1; transform: scale(.45); }
+  87.5%, 100% { opacity: 0; transform: scale(1.15); }
 }
-@keyframes la-arrow-up-from-dot-drop-r {
-  0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.2, .8, .5, 1); }
-  6% { opacity: 1; }
-  40% { opacity: 1; transform: translate(3px, -1px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  100% { opacity: 0; transform: translate(5px, 5px); }
-}
-@keyframes la-arrow-up-from-dot-drop-l2 {
-  0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.2, .8, .5, 1); }
-  6% { opacity: 1; }
-  40% { opacity: 1; transform: translate(-1.5px, -.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  100% { opacity: 0; transform: translate(-2.5px, 4px); }
-}
-@keyframes la-arrow-up-from-dot-drop-r2 {
-  0% { opacity: 0; transform: none; animation-timing-function: cubic-bezier(.2, .8, .5, 1); }
-  6% { opacity: 1; }
-  40% { opacity: 1; transform: translate(1.5px, -.5px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  100% { opacity: 0; transform: translate(2.5px, 4px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-arrow-up-from-dot .la-arrow-up-from-dot__fx-drop-l, .la-arrow-up-from-dot .la-arrow-up-from-dot__fx-drop-l2, .la-arrow-up-from-dot .la-arrow-up-from-dot__fx-drop-r, .la-arrow-up-from-dot .la-arrow-up-from-dot__fx-drop-r2, .la-arrow-up-from-dot .la-arrow-up-from-dot__head, .la-arrow-up-from-dot .la-arrow-up-from-dot__shaft, .la-arrow-up-from-dot .la-arrow-up-from-dot__vent { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-arrow-up-from-dot .la-arrow-up-from-dot__arrow, .la-arrow-up-from-dot .la-arrow-up-from-dot__shaft, .la-arrow-up-from-dot .la-arrow-up-from-dot__head, .la-arrow-up-from-dot .la-arrow-up-from-dot__dot, .la-arrow-up-from-dot .la-arrow-up-from-dot__fx-ripple { animation: none !important; } }
 `
 
 export function ArrowUpFromDotIcon({ size = 24, animate, className, ...props }: ArrowUpFromDotIconProps) {
@@ -95,13 +62,13 @@ export function ArrowUpFromDotIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-arrow-up-from-dot__fx-drop la-arrow-up-from-dot__fx-drop-l" cx="9" cy="2.4" r=".9" fill="currentColor" stroke="none" />
-      <circle className="la-arrow-up-from-dot__fx-drop la-arrow-up-from-dot__fx-drop-r" cx="15" cy="2.4" r=".9" fill="currentColor" stroke="none" />
-      <circle className="la-arrow-up-from-dot__fx-drop la-arrow-up-from-dot__fx-drop-l2" cx="10.3" cy="1.4" r=".75" fill="currentColor" stroke="none" />
-      <circle className="la-arrow-up-from-dot__fx-drop la-arrow-up-from-dot__fx-drop-r2" cx="13.7" cy="1.4" r=".75" fill="currentColor" stroke="none" />
-      <path className="la-arrow-up-from-dot__shaft" pathLength={1} d="M12 16V2" />
-      <path className="la-arrow-up-from-dot__head" d="m5 9 7-7 7 7" />
-      <circle className="la-arrow-up-from-dot__vent" cx="12" cy="21" r="1" />
+      <ellipse className="la-arrow-up-from-dot__fx-ripple" cx="12" cy="21" rx="4.5" ry="1.4" strokeWidth={1} />
+      <ellipse className="la-arrow-up-from-dot__fx-ripple la-arrow-up-from-dot__fx-ripple-2" cx="12" cy="21" rx="4.5" ry="1.4" strokeWidth={1} />
+      <g className="la-arrow-up-from-dot__arrow">
+        <path className="la-arrow-up-from-dot__shaft" d="M12 16V2" />
+        <path className="la-arrow-up-from-dot__head" d="m5 9 7-7 7 7" />
+      </g>
+      <circle className="la-arrow-up-from-dot__dot" cx="12" cy="21" r="1" />
     </svg>
   )
 }

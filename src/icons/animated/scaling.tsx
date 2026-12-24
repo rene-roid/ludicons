@@ -6,17 +6,53 @@ export interface ScalingIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Resized: the arrow pushes the corner in and the whole square gets smaller with it, held by its opposite corner; then one long drag
-// pulls it out to full size again. The stroke width is counter-scaled, so the line keeps its weight.
+// Resized: the corner is pulled in along the arrow, so the box gets smaller, and then dragged out again a little
+// past its place before it eases home. The strokes keep their thickness: the box and the arrow are stand-ins, cut
+// to length by dash.
 const css = `
-.la-scaling .la-scaling__tile { transform-box: view-box; transform-origin: 3px 21px; }
-.la-scaling:hover .la-scaling__tile, .la-scaling.la-on .la-scaling__tile { animation: la-scaling-tile 0.8s both; }
-@keyframes la-scaling-tile {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  32.5%, 42.5% { transform: scale(.6); stroke-width: 3.33px; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
-  87.5%, 100% { transform: none; stroke-width: 2px; }
+.la-scaling .la-scaling__fx-top, .la-scaling .la-scaling__fx-right, .la-scaling .la-scaling__fx-fixed, .la-scaling .la-scaling__fx-shaft { opacity: 0; }
+.la-scaling:hover .la-scaling__real, .la-scaling.la-on .la-scaling__real { animation: la-scaling-real 0.85s both; }
+.la-scaling:hover .la-scaling__head, .la-scaling.la-on .la-scaling__head { animation: la-scaling-head 0.85s both; }
+.la-scaling:hover .la-scaling__fx-top, .la-scaling.la-on .la-scaling__fx-top { animation: la-scaling-fx-top 0.85s both; }
+.la-scaling:hover .la-scaling__fx-right, .la-scaling.la-on .la-scaling__fx-right { animation: la-scaling-fx-right 0.85s both; }
+.la-scaling:hover .la-scaling__fx-shaft, .la-scaling.la-on .la-scaling__fx-shaft { animation: la-scaling-fx-shaft 0.85s both; }
+.la-scaling:hover .la-scaling__fx-fixed, .la-scaling.la-on .la-scaling__fx-fixed { animation: la-scaling-fx-fixed 0.85s both; }
+@keyframes la-scaling-real {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  94.71%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-scaling .la-scaling__tile { animation: none !important; } }
+@keyframes la-scaling-head {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.06%, 34.12% { transform: translate(-4.2px, 4.2px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  58.82%, 63.53% { transform: translate(0.8px, -0.8px); animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  94.12%, 100% { transform: none; }
+}
+@keyframes la-scaling-fx-top {
+  0% { opacity: 1; transform: translateY(0px); stroke-dasharray: 30 60; stroke-dashoffset: -1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.06%, 34.12% { opacity: 1; transform: translateY(4.2px); stroke-dasharray: 30 60; stroke-dashoffset: -5.2; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  58.82%, 63.53% { opacity: 1; transform: translateY(-0.8px); stroke-dasharray: 30 60; stroke-dashoffset: -0.2; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  94.12% { opacity: 1; transform: translateY(0px); stroke-dasharray: 30 60; stroke-dashoffset: -1; animation-timing-function: steps(1, end); }
+  94.71%, 100% { opacity: 0; transform: translateY(0px); stroke-dasharray: 30 60; stroke-dashoffset: -1; }
+}
+@keyframes la-scaling-fx-right {
+  0% { opacity: 1; transform: translateX(0px); stroke-dasharray: 30 60; stroke-dashoffset: -1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.06%, 34.12% { opacity: 1; transform: translateX(-4.2px); stroke-dasharray: 30 60; stroke-dashoffset: -5.2; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  58.82%, 63.53% { opacity: 1; transform: translateX(0.8px); stroke-dasharray: 30 60; stroke-dashoffset: -0.2; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  94.12% { opacity: 1; transform: translateX(0px); stroke-dasharray: 30 60; stroke-dashoffset: -1; animation-timing-function: steps(1, end); }
+  94.71%, 100% { opacity: 0; transform: translateX(0px); stroke-dasharray: 30 60; stroke-dashoffset: -1; }
+}
+@keyframes la-scaling-fx-shaft {
+  0% { opacity: 1; stroke-dasharray: 30 60; stroke-dashoffset: -1.41; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.06%, 34.12% { opacity: 1; stroke-dasharray: 30 60; stroke-dashoffset: -7.35; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  58.82%, 63.53% { opacity: 1; stroke-dasharray: 30 60; stroke-dashoffset: -0.28; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  94.12% { opacity: 1; stroke-dasharray: 30 60; stroke-dashoffset: -1.41; animation-timing-function: steps(1, end); }
+  94.71%, 100% { opacity: 0; stroke-dasharray: 30 60; stroke-dashoffset: -1.41; }
+}
+@keyframes la-scaling-fx-fixed {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  94.71%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-scaling .la-scaling__real, .la-scaling .la-scaling__head, .la-scaling .la-scaling__fx-top, .la-scaling .la-scaling__fx-right, .la-scaling .la-scaling__fx-shaft, .la-scaling .la-scaling__fx-fixed { animation: none !important; } }
 `
 
 export function ScalingIcon({ size = 24, animate, className, ...props }: ScalingIconProps) {
@@ -35,12 +71,14 @@ export function ScalingIcon({ size = 24, animate, className, ...props }: Scaling
       {...props}
     >
       <style>{css}</style>
-      <g className="la-scaling__tile">
-        <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-        <path d="M14 15H9v-5" />
-        <path d="M16 3h5v5" />
-        <path d="M21 3 9 15" />
-      </g>
+      <path className="la-scaling__real" d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M14 15H9v-5" />
+      <path className="la-scaling__head" d="M16 3h5v5" />
+      <path className="la-scaling__real" d="M21 3 9 15" />
+      <path className="la-scaling__fx-top" d="M13 3H5a2 2 0 0 0-2 2v6" />
+      <path className="la-scaling__fx-right" d="M21 11v8a2 2 0 0 1-2 2h-6" />
+      <path className="la-scaling__fx-fixed" d="M3 10v9a2 2 0 0 0 2 2h9" />
+      <path className="la-scaling__fx-shaft" d="M22 2 9 15" />
     </svg>
   )
 }

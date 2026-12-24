@@ -6,8 +6,8 @@ export interface SquarePenIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// It writes: the pen reaches down to the left, writes a wavy line across the page, tipping upright as its hand travels,
-// its tip riding the ink all the way, then the line fades off the page as the pen swings back to its place.
+// It writes: the pen reaches down to the left, writes a wavy line across the page, tipping upright as its hand
+// travels, its tip riding the ink all the way; then the line runs off behind the pen as it swings back to its place.
 const css = `
 .la-square-pen .la-square-pen__pen { transform-box: view-box; transform-origin: 20.4px 3.6px; }
 .la-square-pen .la-square-pen__fx-ink { opacity: 0; }
@@ -44,8 +44,9 @@ const css = `
   42.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.250; animation-timing-function: linear; }
   45.7% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.175; animation-timing-function: linear; }
   48.8% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.100; animation-timing-function: linear; }
-  52%, 60% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.000; animation-timing-function: linear; }
-  68%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  52%, 60% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.97; animation-timing-function: steps(1, end); }
+  80.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.97; }
 }
 @media (prefers-reduced-motion: reduce) { .la-square-pen .la-square-pen__pen, .la-square-pen .la-square-pen__fx-ink { animation: none !important; } }
 `

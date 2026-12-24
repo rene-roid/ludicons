@@ -7,7 +7,7 @@ export interface BanknoteCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Payment accepted: the machine's slot opens above the note and draws it in smoothly, all the way; the check pulls
+// Payment accepted: the machine's slot opens above the note and draws it in half way; the check pulls
 // back and flicks out, and the note is handed back in one glide as the slot closes.
 const css = `
 .la-banknote-check .la-banknote-check__fx-slot { opacity: 0; }
@@ -18,8 +18,8 @@ const css = `
 @keyframes la-banknote-check-note {
   0% { transform: none; animation-timing-function: steps(1, end); }
   8.18% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  33.64% { transform: translate(0, -15px); animation-timing-function: steps(1, end); }
-  53.64% { transform: translate(0, -15px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  33.64% { transform: translate(0, -6px); animation-timing-function: steps(1, end); }
+  53.64% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   75.45% { transform: none; }
   100% { transform: none; }
 }
@@ -28,9 +28,9 @@ const css = `
   0.09% { opacity: 1; transform: scale(0.15, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   8.18% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   77.27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.45% { opacity: 1; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  85.55% { opacity: 0; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(0.1, 1); }
+  85.45% { opacity: 1; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  85.55% { opacity: 0; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(0, 1); }
 }
 @keyframes la-banknote-check-check {
   0% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }

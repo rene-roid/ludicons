@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ScaleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,87 +6,101 @@ export interface ScaleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// An apple for an apple: a big one drops into the left pan and tips the scale right over, then its twin drops into the
-// other pan and brings the beam back until it hangs dead level; both are lifted off again. The apples fall in from
-// above the frame, which is let show.
+// Weighing: the beam tips over to one side, swings to the other, a little less each time, and comes to rest dead
+// level, with both pans hanging straight down from its ends.
 const css = `
-.la-scale { overflow: visible; }
 .la-scale .la-scale__beam { transform-box: view-box; transform-origin: 12px 5px; }
-.la-scale .la-scale__fx-apple-1, .la-scale .la-scale__fx-apple-2 { opacity: 0; }
-.la-scale:hover .la-scale__beam, .la-scale.la-on .la-scale__beam { animation: la-scale-beam 1.25s both; }
-.la-scale:hover .la-scale__left, .la-scale.la-on .la-scale__left { animation: la-scale-left 1.25s both; }
-.la-scale:hover .la-scale__right, .la-scale.la-on .la-scale__right { animation: la-scale-right 1.25s both; }
-.la-scale:hover .la-scale__fx-apple-1, .la-scale.la-on .la-scale__fx-apple-1 { animation: la-scale-apple-1 1.25s both; }
-.la-scale:hover .la-scale__fx-apple-2, .la-scale.la-on .la-scale__fx-apple-2 { animation: la-scale-apple-2 1.25s both; }
+.la-scale:hover .la-scale__beam, .la-scale.la-on .la-scale__beam { animation: la-scale-beam 1.1s both; }
+.la-scale:hover .la-scale__left, .la-scale.la-on .la-scale__left { animation: la-scale-left 1.1s both; }
+.la-scale:hover .la-scale__right, .la-scale.la-on .la-scale__right { animation: la-scale-right 1.1s both; }
 @keyframes la-scale-beam {
   0% { transform: none; animation-timing-function: linear; }
-  16% { transform: none; animation-timing-function: linear; }
-  18.8% { transform: rotate(-9deg); animation-timing-function: linear; }
-  22% { transform: rotate(-14.5deg); animation-timing-function: linear; }
-  25.6% { transform: rotate(-16.6deg); animation-timing-function: linear; }
-  29.6% { transform: rotate(-17deg); animation-timing-function: linear; }
-  44.8% { transform: rotate(-17deg); animation-timing-function: linear; }
-  47.6% { transform: rotate(-12deg); animation-timing-function: linear; }
-  51.2% { transform: rotate(-3deg); animation-timing-function: linear; }
-  55.2% { transform: rotate(3.5deg); animation-timing-function: linear; }
-  59.2% { transform: rotate(4.5deg); animation-timing-function: linear; }
-  63.2% { transform: rotate(3deg); animation-timing-function: linear; }
-  68% { transform: rotate(0.8deg); animation-timing-function: linear; }
-  72%, 100% { transform: none; }
+  3.82% { transform: rotate(-1.34deg); animation-timing-function: linear; }
+  7.64% { transform: rotate(-4.84deg); animation-timing-function: linear; }
+  11.45% { transform: rotate(-9.16deg); animation-timing-function: linear; }
+  15.27% { transform: rotate(-12.66deg); animation-timing-function: linear; }
+  19.09% { transform: rotate(-14deg); animation-timing-function: linear; }
+  24% { transform: rotate(-11.61deg); animation-timing-function: linear; }
+  28.91% { transform: rotate(-5.36deg); animation-timing-function: linear; }
+  33.82% { transform: rotate(2.36deg); animation-timing-function: linear; }
+  38.73% { transform: rotate(8.61deg); animation-timing-function: linear; }
+  43.64% { transform: rotate(11deg); animation-timing-function: linear; }
+  47.82% { transform: rotate(9.33deg); animation-timing-function: linear; }
+  52% { transform: rotate(4.95deg); animation-timing-function: linear; }
+  56.18% { transform: rotate(-0.45deg); animation-timing-function: linear; }
+  60.36% { transform: rotate(-4.83deg); animation-timing-function: linear; }
+  64.55% { transform: rotate(-6.5deg); animation-timing-function: linear; }
+  68% { transform: rotate(-5.57deg); animation-timing-function: linear; }
+  71.45% { transform: rotate(-3.15deg); animation-timing-function: linear; }
+  74.91% { transform: rotate(-0.15deg); animation-timing-function: linear; }
+  78.36% { transform: rotate(2.27deg); animation-timing-function: linear; }
+  81.82% { transform: rotate(3.2deg); animation-timing-function: linear; }
+  85.18% { transform: rotate(2.89deg); animation-timing-function: linear; }
+  88.55% { transform: rotate(2.09deg); animation-timing-function: linear; }
+  91.91% { transform: rotate(1.11deg); animation-timing-function: linear; }
+  95.27% { transform: rotate(0.31deg); animation-timing-function: linear; }
+  98.64%, 100% { transform: none; }
 }
 @keyframes la-scale-left {
   0% { transform: none; animation-timing-function: linear; }
-  16% { transform: none; animation-timing-function: linear; }
-  18.8% { transform: translate(0.56px, 1.06px); animation-timing-function: linear; }
-  22% { transform: translate(0.97px, 1.66px); animation-timing-function: linear; }
-  25.6% { transform: translate(1.15px, 1.87px); animation-timing-function: linear; }
-  29.6% { transform: translate(1.18px, 1.92px); animation-timing-function: linear; }
-  44.8% { transform: translate(1.18px, 1.92px); animation-timing-function: linear; }
-  47.6% { transform: translate(0.78px, 1.39px); animation-timing-function: linear; }
-  51.2% { transform: translate(0.17px, 0.36px); animation-timing-function: linear; }
-  55.2% { transform: translate(-0.17px, -0.43px); animation-timing-function: linear; }
-  59.2% { transform: translate(-0.21px, -0.56px); animation-timing-function: linear; }
-  63.2% { transform: translate(-0.15px, -0.37px); animation-timing-function: linear; }
-  68% { transform: translate(-0.04px, -0.1px); animation-timing-function: linear; }
-  72%, 100% { transform: none; }
+  3.82% { transform: translate(0.05px, 0.16px); animation-timing-function: linear; }
+  7.64% { transform: translate(0.19px, 0.58px); animation-timing-function: linear; }
+  11.45% { transform: translate(0.41px, 1.09px); animation-timing-function: linear; }
+  15.27% { transform: translate(0.61px, 1.49px); animation-timing-function: linear; }
+  19.09% { transform: translate(0.69px, 1.63px); animation-timing-function: linear; }
+  24% { transform: translate(0.55px, 1.37px); animation-timing-function: linear; }
+  28.91% { transform: translate(0.22px, 0.65px); animation-timing-function: linear; }
+  33.82% { transform: translate(-0.08px, -0.29px); animation-timing-function: linear; }
+  38.73% { transform: translate(-0.22px, -1.07px); animation-timing-function: linear; }
+  43.64% { transform: translate(-0.25px, -1.37px); animation-timing-function: linear; }
+  47.82% { transform: translate(-0.23px, -1.16px); animation-timing-function: linear; }
+  52% { transform: translate(-0.15px, -0.61px); animation-timing-function: linear; }
+  56.18% { transform: translate(0.02px, 0.06px); animation-timing-function: linear; }
+  60.36% { transform: translate(0.19px, 0.58px); animation-timing-function: linear; }
+  64.55% { transform: translate(0.27px, 0.78px); animation-timing-function: linear; }
+  68% { transform: translate(0.23px, 0.67px); animation-timing-function: linear; }
+  71.45% { transform: translate(0.12px, 0.38px); animation-timing-function: linear; }
+  74.91% { transform: translate(0.01px, 0.02px); animation-timing-function: linear; }
+  78.36% { transform: translate(-0.07px, -0.28px); animation-timing-function: linear; }
+  81.82% { transform: translate(-0.1px, -0.39px); animation-timing-function: linear; }
+  85.18% { transform: translate(-0.09px, -0.36px); animation-timing-function: linear; }
+  88.55% { transform: translate(-0.07px, -0.26px); animation-timing-function: linear; }
+  91.91% { transform: translate(-0.04px, -0.14px); animation-timing-function: linear; }
+  95.27% { transform: translate(-0.01px, -0.04px); animation-timing-function: linear; }
+  98.64%, 100% { transform: none; }
 }
 @keyframes la-scale-right {
   0% { transform: none; animation-timing-function: linear; }
-  16% { transform: none; animation-timing-function: linear; }
-  18.8% { transform: translate(0.38px, -1.13px); animation-timing-function: linear; }
-  22% { transform: translate(0.53px, -1.85px); animation-timing-function: linear; }
-  25.6% { transform: translate(0.57px, -2.12px); animation-timing-function: linear; }
-  29.6% { transform: translate(0.57px, -2.18px); animation-timing-function: linear; }
-  44.8% { transform: translate(0.57px, -2.18px); animation-timing-function: linear; }
-  47.6% { transform: translate(0.47px, -1.52px); animation-timing-function: linear; }
-  51.2% { transform: translate(0.15px, -0.37px); animation-timing-function: linear; }
-  55.2% { transform: translate(-0.2px, 0.42px); animation-timing-function: linear; }
-  59.2% { transform: translate(-0.26px, 0.54px); animation-timing-function: linear; }
-  63.2% { transform: translate(-0.17px, 0.36px); animation-timing-function: linear; }
-  68% { transform: translate(-0.04px, 0.1px); animation-timing-function: linear; }
-  72%, 100% { transform: none; }
+  3.82% { transform: translate(0.04px, -0.16px); animation-timing-function: linear; }
+  7.64% { transform: translate(0.14px, -0.6px); animation-timing-function: linear; }
+  11.45% { transform: translate(0.23px, -1.14px); animation-timing-function: linear; }
+  15.27% { transform: translate(0.27px, -1.58px); animation-timing-function: linear; }
+  19.09% { transform: translate(0.28px, -1.75px); animation-timing-function: linear; }
+  24% { transform: translate(0.26px, -1.45px); animation-timing-function: linear; }
+  28.91% { transform: translate(0.16px, -0.66px); animation-timing-function: linear; }
+  33.82% { transform: translate(-0.09px, 0.29px); animation-timing-function: linear; }
+  38.73% { transform: translate(-0.38px, 1.03px); animation-timing-function: linear; }
+  43.64% { transform: translate(-0.51px, 1.3px); animation-timing-function: linear; }
+  47.82% { transform: translate(-0.42px, 1.11px); animation-timing-function: linear; }
+  52% { transform: translate(-0.2px, 0.6px); animation-timing-function: linear; }
+  56.18% { transform: translate(0.02px, -0.06px); animation-timing-function: linear; }
+  60.36% { transform: translate(0.14px, -0.6px); animation-timing-function: linear; }
+  64.55% { transform: translate(0.18px, -0.81px); animation-timing-function: linear; }
+  68% { transform: translate(0.16px, -0.69px); animation-timing-function: linear; }
+  71.45% { transform: translate(0.1px, -0.39px); animation-timing-function: linear; }
+  74.91% { transform: translate(0.01px, -0.02px); animation-timing-function: linear; }
+  78.36% { transform: translate(-0.08px, 0.28px); animation-timing-function: linear; }
+  81.82% { transform: translate(-0.12px, 0.39px); animation-timing-function: linear; }
+  85.18% { transform: translate(-0.11px, 0.35px); animation-timing-function: linear; }
+  88.55% { transform: translate(-0.08px, 0.25px); animation-timing-function: linear; }
+  91.91% { transform: translate(-0.04px, 0.13px); animation-timing-function: linear; }
+  95.27% { transform: translate(-0.01px, 0.04px); animation-timing-function: linear; }
+  98.64%, 100% { transform: none; }
 }
-@keyframes la-scale-apple-1 {
-  0% { opacity: 0; transform: translate(0px, -17px); animation-timing-function: steps(1, end); }
-  1.6% { opacity: 1; transform: translate(0px, -17px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16%, 74.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  88.8% { opacity: 1; transform: translate(0px, -17px); animation-timing-function: steps(1, end); }
-  88.88%, 100% { opacity: 0; transform: translate(0px, -17px); }
-}
-@keyframes la-scale-apple-2 {
-  0% { opacity: 0; transform: translate(0px, -17px); animation-timing-function: steps(1, end); }
-  30.4% { opacity: 1; transform: translate(0px, -17px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44.8%, 74.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  88.8% { opacity: 1; transform: translate(0px, -17px); animation-timing-function: steps(1, end); }
-  88.88%, 100% { opacity: 0; transform: translate(0px, -17px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-scale .la-scale__beam, .la-scale .la-scale__left, .la-scale .la-scale__right, .la-scale .la-scale__fx-apple-1, .la-scale .la-scale__fx-apple-2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-scale .la-scale__beam, .la-scale .la-scale__left, .la-scale .la-scale__right { animation: none !important; } }
 `
 
 export function ScaleIcon({ size = 24, animate, className, ...props }: ScaleIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const pansId = `la-scale-pans-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -102,30 +116,11 @@ export function ScaleIcon({ size = 24, animate, className, ...props }: ScaleIcon
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={pansId} maskUnits="userSpaceOnUse" x="-6" y="-14" width="36" height="42">
-          <rect x="-6" y="-14" width="36" height="42" fill="#fff" stroke="none" />
-          <g className="la-scale__left">
-            <path className="la-scale__fx-apple-1" fill="#000" stroke="#000" strokeWidth={1.4} d="M5 10.2C4 9.3 1.5 9.6 1.5 12.4C1.5 14.3 2.8 15.4 3.8 15.4C4.4 15.4 4.5 15.1 5 15.1C5.5 15.1 5.6 15.4 6.2 15.4C7.2 15.4 8.5 14.3 8.5 12.4C8.5 9.6 6 9.3 5 10.2zM5 9.2C5 7.5 6.2 6.5 7.7 6.5C7.7 8.1 6.6 9.2 5 9.2z" />
-          </g>
-          <g className="la-scale__right">
-            <path className="la-scale__fx-apple-2" fill="#000" stroke="#000" strokeWidth={1.4} d="M19 10.2C18 9.3 15.5 9.6 15.5 12.4C15.5 14.3 16.8 15.4 17.8 15.4C18.4 15.4 18.5 15.1 19 15.1C19.5 15.1 19.6 15.4 20.2 15.4C21.2 15.4 22.5 14.3 22.5 12.4C22.5 9.6 20 9.3 19 10.2zM19 9.2C19 7.5 20.2 6.5 21.7 6.5C21.7 8.1 20.6 9.2 19 9.2z" />
-          </g>
-        </mask>
-      </defs>
       <path d="M12 3v18" />
+      <path className="la-scale__right" d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+      <path className="la-scale__beam" d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+      <path className="la-scale__left" d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
       <path d="M7 21h10" />
-      <g mask={`url(#${pansId})`}>
-        <path className="la-scale__beam" d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
-        <path className="la-scale__right" d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
-        <path className="la-scale__left" d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
-      </g>
-      <g className="la-scale__left">
-        <path className="la-scale__fx-apple-1" fill="currentColor" stroke="none" d="M5 10.2C4 9.3 1.5 9.6 1.5 12.4C1.5 14.3 2.8 15.4 3.8 15.4C4.4 15.4 4.5 15.1 5 15.1C5.5 15.1 5.6 15.4 6.2 15.4C7.2 15.4 8.5 14.3 8.5 12.4C8.5 9.6 6 9.3 5 10.2zM5 9.2C5 7.5 6.2 6.5 7.7 6.5C7.7 8.1 6.6 9.2 5 9.2z" />
-      </g>
-      <g className="la-scale__right">
-        <path className="la-scale__fx-apple-2" fill="currentColor" stroke="none" d="M19 10.2C18 9.3 15.5 9.6 15.5 12.4C15.5 14.3 16.8 15.4 17.8 15.4C18.4 15.4 18.5 15.1 19 15.1C19.5 15.1 19.6 15.4 20.2 15.4C21.2 15.4 22.5 14.3 22.5 12.4C22.5 9.6 20 9.3 19 10.2zM19 9.2C19 7.5 20.2 6.5 21.7 6.5C21.7 8.1 20.6 9.2 19 9.2z" />
-      </g>
     </svg>
   )
 }

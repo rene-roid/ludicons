@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface MapPinnedIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,62 +6,43 @@ export interface MapPinnedIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Pinned down: the pin is plucked up, drops and goes in by its tip, the hit presses the map flat to the table and sends the
-// ink shooting up the pin until it is solid with a white eye; then it stands up straight and the ink runs out, like map-pin.
+// Pinned down. The pin is lifted off the map and set down again on its spot, and as it lands it fills with ink from
+// the edge inwards; it holds a moment, solid round its white middle, then the ink opens up again from the middle,
+// like all map-pin-* icons.
 const css = `
-.la-map-pinned .la-map-pinned__pin { transform-box: view-box; transform-origin: 12px 17.3px; }
-.la-map-pinned .la-map-pinned__sheet { transform-box: view-box; transform-origin: 12px 22px; }
+.la-map-pinned .la-map-pinned__pin { transform-box: view-box; transform-origin: 12px 17px; }
+.la-map-pinned .la-map-pinned__hole { transform-box: view-box; transform-origin: 12px 8px; }
 .la-map-pinned .la-map-pinned__fx-ink { opacity: 0; }
-.la-map-pinned:hover .la-map-pinned__level, .la-map-pinned.la-on .la-map-pinned__level { animation: la-map-pinned-level 1.05s both; }
-.la-map-pinned:hover .la-map-pinned__fx-ink, .la-map-pinned.la-on .la-map-pinned__fx-ink { animation: la-map-pinned-show-ink 1.05s both; }
-.la-map-pinned:hover .la-map-pinned__pin, .la-map-pinned.la-on .la-map-pinned__pin { animation: la-map-pinned-drop 1.05s both; }
-.la-map-pinned:hover .la-map-pinned__dot, .la-map-pinned.la-on .la-map-pinned__dot { animation: la-map-pinned-lag 1.05s both; }
-.la-map-pinned:hover .la-map-pinned__ring, .la-map-pinned.la-on .la-map-pinned__ring { animation: la-map-pinned-lag 1.05s both, la-map-pinned-eye 1.05s both; }
-.la-map-pinned:hover .la-map-pinned__sheet, .la-map-pinned.la-on .la-map-pinned__sheet { animation: la-map-pinned-flap 1.05s both; }
-@keyframes la-map-pinned-drop {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  16% { transform: translateY(-2.9px) rotate(-10deg) scale(.85); stroke-width: 2.35px; animation-timing-function: ease-in-out; }
-  40% { transform: translateY(-2.9px) rotate(-13deg) scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48%, 59.2% { transform: rotate(-13deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  84.8%, 100% { transform: none; stroke-width: 2px; }
+.la-map-pinned:hover .la-map-pinned__pin, .la-map-pinned.la-on .la-map-pinned__pin { animation: la-map-pinned-pin 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__hole, .la-map-pinned.la-on .la-map-pinned__hole { animation: la-map-pinned-hole 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__fx-ink, .la-map-pinned.la-on .la-map-pinned__fx-ink { animation: la-map-pinned-ink 1.05s both; }
+.la-map-pinned:hover .la-map-pinned__ring, .la-map-pinned.la-on .la-map-pinned__ring { animation: la-map-pinned-ring 1.05s both; }
+@keyframes la-map-pinned-pin {
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.1%, 25.71% { transform: translateY(-2.9px) scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  35.24%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-map-pinned-lag {
-  0%, 40% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47.2% { transform: translateY(-1.3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  59.2% { transform: translateY(1.3px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  81.95%, 100% { transform: none; }
+@keyframes la-map-pinned-hole {
+  0%, 33.33% { transform: scale(1.06); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  47.62%, 68.57% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.14% { transform: scale(1.06); animation-timing-function: steps(1, end); }
+  99.05%, 100% { transform: none; }
 }
-@keyframes la-map-pinned-flap {
-  0%, 47% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 59.2% { transform: translateY(.9px) scaleY(.8); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80%, 100% { transform: none; }
-}
-@keyframes la-map-pinned-eye {
-  0% { r: 2px; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  16%, 40% { r: 2px; stroke-width: 2.35px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  48% { r: 2px; stroke-width: 2px; animation-timing-function: linear; }
-  52% { r: 2px; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59.2%, 76% { r: 2.4px; stroke-width: .8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  85%, 100% { r: 2px; stroke-width: 2px; }
-}
-@keyframes la-map-pinned-level {
-  0% { transform: translateY(18px); animation-timing-function: linear; }
-  48% { transform: translateY(18px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.4% { transform: none; animation-timing-function: linear; }
-  76% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92% { transform: translateY(18px); animation-timing-function: steps(1, end); }
-  95%, 100% { transform: none; }
-}
-@keyframes la-map-pinned-show-ink {
+@keyframes la-map-pinned-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  48% { opacity: 1; animation-timing-function: steps(1, end); }
-  92%, 100% { opacity: 0; }
+  33.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.14%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-map-pinned .la-map-pinned__pin, .la-map-pinned .la-map-pinned__level, .la-map-pinned .la-map-pinned__fx-ink, .la-map-pinned .la-map-pinned__dot, .la-map-pinned .la-map-pinned__ring, .la-map-pinned .la-map-pinned__sheet { animation: none !important; } }
+@keyframes la-map-pinned-ring {
+  0%, 33.33% { stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  47.62%, 68.57% { stroke-width: 1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.14%, 100% { stroke-width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-map-pinned .la-map-pinned__pin, .la-map-pinned .la-map-pinned__hole, .la-map-pinned .la-map-pinned__fx-ink, .la-map-pinned .la-map-pinned__ring { animation: none !important; } }
 `
 
 export function MapPinnedIcon({ size = 24, animate, className, ...props }: MapPinnedIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-map-pinned-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,24 +59,20 @@ export function MapPinnedIcon({ size = 24, animate, className, ...props }: MapPi
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-map-pinned-level-${uid}`}>
-          <path className="la-map-pinned__level" d="M0-1h24v19H0z" />
-        </clipPath>
-        <mask id={`la-map-pinned-eye-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <circle className="la-map-pinned__dot" cx="12" cy="8" r="2.2" fill="#000" stroke="none" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle cx="12" cy="8" r="1.8" fill="#000" stroke="none" />
+          <path className="la-map-pinned__hole" fill="#000" stroke="#000" d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0z" />
         </mask>
       </defs>
       <g className="la-map-pinned__pin">
         <path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" />
         <circle className="la-map-pinned__ring" cx="12" cy="8" r="2" />
-        <g mask={`url(#la-map-pinned-eye-${uid})`}>
-          <g clipPath={`url(#la-map-pinned-level-${uid})`}>
-            <path className="la-map-pinned__fx-ink" fill="currentColor" d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0z" />
-          </g>
+        <g mask={`url(#${id}-ink)`}>
+          <path className="la-map-pinned__fx-ink" fill="currentColor" d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0z" />
         </g>
       </g>
-      <path className="la-map-pinned__sheet" d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" />
+      <path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" />
     </svg>
   )
 }

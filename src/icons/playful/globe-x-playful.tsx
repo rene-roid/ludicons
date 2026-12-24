@@ -33,12 +33,14 @@ const css = `
 @keyframes la-globe-x-playful-art-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   20.71% { opacity: 0; animation-timing-function: steps(1, end); }
-  88.57%, 100% { opacity: 1; }
+  84% { opacity: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  97%, 100% { opacity: 1; }
 }
 @keyframes la-globe-x-playful-sad-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   20.71% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.57%, 100% { opacity: 0; }
+  80% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  92%, 100% { opacity: 0; }
 }
 @keyframes la-globe-x-playful-look {
   0% { transform: none; animation-timing-function: linear; }

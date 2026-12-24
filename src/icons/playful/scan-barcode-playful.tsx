@@ -14,6 +14,7 @@ const css = `
 .la-scan-barcode-playful .la-scan-barcode-playful__fx-laser, .la-scan-barcode-playful .la-scan-barcode-playful__fx-zebra { opacity: 0; }
 .la-scan-barcode-playful .la-scan-barcode-playful__head { transform-box: view-box; transform-origin: 13.5px 10.5px; }
 .la-scan-barcode-playful .la-scan-barcode-playful__tail { transform-box: view-box; transform-origin: 5.8px 10.6px; }
+.la-scan-barcode-playful .la-scan-barcode-playful__fx-laser { transform-box: view-box; transform-origin: 12px 0px; }
 .la-scan-barcode-playful:hover .la-scan-barcode-playful__frame, .la-scan-barcode-playful.la-on .la-scan-barcode-playful__frame { animation: la-scan-barcode-playful-frame 1.6s both; }
 .la-scan-barcode-playful:hover .la-scan-barcode-playful__laser, .la-scan-barcode-playful.la-on .la-scan-barcode-playful__laser { animation: la-scan-barcode-playful-laser 1.6s both; }
 .la-scan-barcode-playful:hover .la-scan-barcode-playful__fx-laser, .la-scan-barcode-playful.la-on .la-scan-barcode-playful__fx-laser { animation: la-scan-barcode-playful-show-laser 1.6s both; }
@@ -29,22 +30,25 @@ const css = `
 }
 @keyframes la-scan-barcode-playful-laser {
   0% { transform: none; animation-timing-function: steps(1, end); }
-  10.63%, 11.25% { transform: translate(0px, 3.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35%, 67.5% { transform: translate(0px, 20.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.38% { transform: translate(0px, 3.8px); animation-timing-function: steps(1, end); }
-  90%, 100% { transform: none; }
+  4%, 11.25% { transform: translate(0px, 3.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  35%, 64% { transform: translate(0px, 20.2px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  85% { transform: translate(0px, 3.8px); animation-timing-function: linear; }
+  93% { transform: translate(0px, 3.8px); animation-timing-function: steps(1, end); }
+  93.1%, 100% { transform: none; }
 }
 @keyframes la-scan-barcode-playful-show-laser {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  11.25% { opacity: 1; animation-timing-function: steps(1, end); }
-  35.63% { opacity: 0; animation-timing-function: steps(1, end); }
-  67.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  89.38%, 100% { opacity: 0; }
+  0% { opacity: 0; transform: scaleX(0); animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  11.25%, 35% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43% { opacity: 1; transform: scaleX(0); animation-timing-function: steps(1, end); }
+  56% { opacity: 1; transform: scaleX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64%, 84% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.5%, 100% { opacity: 1; transform: scaleX(0); }
 }
 @keyframes la-scan-barcode-playful-show-zebra {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   11.25% { opacity: 1; animation-timing-function: steps(1, end); }
-  89.38%, 100% { opacity: 0; }
+  93%, 100% { opacity: 0; }
 }
 @keyframes la-scan-barcode-playful-head {
   0%, 41.25% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }

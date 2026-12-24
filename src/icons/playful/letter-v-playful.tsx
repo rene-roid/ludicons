@@ -6,49 +6,40 @@ export interface LetterVPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// V is for vanilla: the V is an ice cream cone, and a fat scoop drops, splat, onto it; it is licked down in two
+// V is for vanilla: the V is an ice cream cone, and a fat scoop drops, splat, onto it; it is licked down in two long
 // licks, the cone is empty again and ready for the next one.
 const css = `
 .la-letter-v-playful { overflow: visible; }
 .la-letter-v-playful .la-letter-v-playful__fx-scoop { opacity: 0; transform-box: view-box; transform-origin: 12px 9px; }
-.la-letter-v-playful .la-letter-v-playful__fx-lick-a { opacity: 0; }
-.la-letter-v-playful .la-letter-v-playful__fx-lick-b { opacity: 0; }
+.la-letter-v-playful .la-letter-v-playful__fx-lick { opacity: 0; }
 .la-letter-v-playful:hover .la-letter-v-playful__fx-scoop, .la-letter-v-playful.la-on .la-letter-v-playful__fx-scoop { animation: la-letter-v-playful-plop 1.25s both; }
 .la-letter-v-playful:hover .la-letter-v-playful__cone, .la-letter-v-playful.la-on .la-letter-v-playful__cone { animation: la-letter-v-playful-give 1.25s both; }
-.la-letter-v-playful:hover .la-letter-v-playful__fx-lick-a, .la-letter-v-playful.la-on .la-letter-v-playful__fx-lick-a { animation: la-letter-v-playful-lick-a 1.25s both; }
-.la-letter-v-playful:hover .la-letter-v-playful__fx-lick-b, .la-letter-v-playful.la-on .la-letter-v-playful__fx-lick-b { animation: la-letter-v-playful-lick-b 1.25s both; }
+.la-letter-v-playful:hover .la-letter-v-playful__fx-lick, .la-letter-v-playful.la-on .la-letter-v-playful__fx-lick { animation: la-letter-v-playful-lick 1.25s both; }
 @keyframes la-letter-v-playful-plop {
   0% { opacity: 0; transform: translate(0px, -15px); animation-timing-function: steps(1, end); }
   3.2% { opacity: 1; transform: translate(0px, -15px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   24% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   28% { opacity: 1; transform: scale(1.08, 0.86); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   38.4% { opacity: 1; transform: none; animation-timing-function: linear; }
-  84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  84.08%, 100% { opacity: 0; transform: none; }
+  83.2% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  83.28%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-letter-v-playful-give {
-  0% { transform: none; animation-timing-function: linear; }
-  23.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0%, 22.8% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   28% { transform: translate(0px, 1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.6% { transform: none; animation-timing-function: linear; }
-  54.4% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.4% { transform: translate(0px, 1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  68% { transform: none; animation-timing-function: linear; }
-  73.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77.6% { transform: translate(0px, 1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90.4%, 100% { transform: none; }
+  41.6%, 51.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57.6% { transform: translate(0px, .9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68%, 71.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78.4% { transform: translate(0px, .9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
-@keyframes la-letter-v-playful-lick-a {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  54.4% { opacity: 1; animation-timing-function: steps(1, end); }
-  84.8%, 100% { opacity: 0; }
+@keyframes la-letter-v-playful-lick {
+  0%, 49.6% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  62.4%, 68.8% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83.2% { opacity: 1; transform: translateY(16px); animation-timing-function: steps(1, end); }
+  83.28%, 100% { opacity: 0; transform: translateY(16px); }
 }
-@keyframes la-letter-v-playful-lick-b {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  73.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  84.8%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-letter-v-playful .la-letter-v-playful__fx-scoop, .la-letter-v-playful .la-letter-v-playful__cone, .la-letter-v-playful .la-letter-v-playful__fx-lick-a, .la-letter-v-playful .la-letter-v-playful__fx-lick-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-v-playful .la-letter-v-playful__fx-lick, .la-letter-v-playful .la-letter-v-playful__fx-scoop, .la-letter-v-playful .la-letter-v-playful__cone { animation: none !important; } }
 `
 
 export function LetterVPlayfulIcon({ size = 24, animate, className, ...props }: LetterVPlayfulIconProps) {
@@ -72,8 +63,7 @@ export function LetterVPlayfulIcon({ size = 24, animate, className, ...props }: 
         <mask id={`la-letter-v-playful-licked-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
           <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
           <g fill="#000" stroke="none">
-            <path className="la-letter-v-playful__fx-lick-a" fillRule="evenodd" d="M1-8h22v21H1zM7.7 7.6a4.3 4.3 0 1 0 8.6 0 4.3 4.3 0 1 0-8.6 0z" />
-            <path className="la-letter-v-playful__fx-lick-b" d="M1-8h22v20H1z" />
+            <path className="la-letter-v-playful__fx-lick" d="M-8-24h40V6H20.5A8.5 8 0 0 0 3.5 6H-8z" />
           </g>
         </mask>
       </defs>

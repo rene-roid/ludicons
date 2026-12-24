@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LampWallDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,35 +6,35 @@ export interface LampWallDownIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Switched on: the wall lamp flickers once, then catches: the shade glows solid and a broad beam pours straight down
-// out of it; then it is switched off and the light is drawn back up into the shade.
+// Switched on: the shade fills with light from its opening up and a solid beam pours out of it; it stays on for a
+// beat, then the light is drawn back up into the shade and the shade empties. The beam falls out of the bottom of
+// the frame.
 const css = `
 .la-lamp-wall-down { overflow: visible; }
-.la-lamp-wall-down .la-lamp-wall-down__fx-glow, .la-lamp-wall-down .la-lamp-wall-down__fx-beam { opacity: 0; }
-.la-lamp-wall-down .la-lamp-wall-down__fx-beam { transform-box: view-box; transform-origin: 14px 22.2px; }
-.la-lamp-wall-down:hover .la-lamp-wall-down__fx-glow, .la-lamp-wall-down.la-on .la-lamp-wall-down__fx-glow { animation: la-lamp-wall-down-glow 1.15s both; }
-.la-lamp-wall-down:hover .la-lamp-wall-down__fx-beam, .la-lamp-wall-down.la-on .la-lamp-wall-down__fx-beam { animation: la-lamp-wall-down-beam 1.15s both; }
-@keyframes la-lamp-wall-down-glow {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9% { opacity: 1; animation-timing-function: steps(1, end); }
-  15% { opacity: 0; animation-timing-function: steps(1, end); }
-  22% { opacity: 1; animation-timing-function: steps(1, end); }
-  82%, 100% { opacity: 0; }
+.la-lamp-wall-down .la-lamp-wall-down__fx-ink, .la-lamp-wall-down .la-lamp-wall-down__fx-beam { opacity: 0; }
+.la-lamp-wall-down:hover .la-lamp-wall-down__fx-ink, .la-lamp-wall-down.la-on .la-lamp-wall-down__fx-ink { animation: la-lamp-wall-down-ink 1s both; }
+.la-lamp-wall-down:hover .la-lamp-wall-down__fx-beam, .la-lamp-wall-down.la-on .la-lamp-wall-down__fx-beam { animation: la-lamp-wall-down-beam 1s both; }
+@keyframes la-lamp-wall-down-ink {
+  0% { opacity: 1; transform: translateY(9px); animation-timing-function: linear; }
+  10% { opacity: 1; transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { opacity: 1; transform: none; animation-timing-function: linear; }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  94% { opacity: 1; transform: translateY(9px); animation-timing-function: steps(1, end); }
+  95%, 100% { opacity: 0; transform: translateY(9px); }
 }
 @keyframes la-lamp-wall-down-beam {
-  0% { opacity: 0; transform: scaleY(0); animation-timing-function: steps(1, end); }
-  9% { opacity: 1; transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  15% { opacity: 0; transform: scaleY(0); animation-timing-function: steps(1, end); }
-  22% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38% { opacity: 1; transform: none; animation-timing-function: linear; }
-  66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
-  81% { opacity: 1; transform: scaleY(.05); animation-timing-function: steps(1, end); }
-  82%, 100% { opacity: 0; transform: scaleY(0); }
+  0% { opacity: 1; transform: translateY(-11px); animation-timing-function: linear; }
+  17% { opacity: 1; transform: translateY(-11px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  48%, 58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83% { opacity: 1; transform: translateY(-11px); animation-timing-function: steps(1, end); }
+  84%, 100% { opacity: 0; transform: translateY(-11px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-lamp-wall-down .la-lamp-wall-down__fx-glow, .la-lamp-wall-down .la-lamp-wall-down__fx-beam { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-lamp-wall-down .la-lamp-wall-down__fx-ink, .la-lamp-wall-down .la-lamp-wall-down__fx-beam { animation: none !important; } }
 `
 
 export function LampWallDownIcon({ size = 24, animate, className, ...props }: LampWallDownIconProps) {
+  const id = `la-lamp-wall-down-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -50,8 +50,20 @@ export function LampWallDownIcon({ size = 24, animate, className, ...props }: La
       {...props}
     >
       <style>{css}</style>
-      <path className="la-lamp-wall-down__fx-glow" fill="currentColor" d="M19.929 18.629A1 1 0 0 1 19 20H9a1 1 0 0 1-.928-1.371l2-5A1 1 0 0 1 11 13h6a1 1 0 0 1 .928.629z" />
-      <path className="la-lamp-wall-down__fx-beam" fill="currentColor" stroke="none" d="M8.6 22.4h10.8l3.4 7.6a.7.7 0 0 1-.6 1H5.8a.7.7 0 0 1-.6-1z" />
+      <defs>
+        <clipPath id={`${id}-shade`}>
+          <path d="M19.929 18.629A1 1 0 0 1 19 20H9a1 1 0 0 1-.928-1.371l2-5A1 1 0 0 1 11 13h6a1 1 0 0 1 .928.629z" />
+        </clipPath>
+        <clipPath id={`${id}-beam`}>
+          <path d="M8.6 22.4h10.8l3.4 7.6a.7.7 0 0 1-.6 1H5.8a.7.7 0 0 1-.6-1z" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id}-shade)`}>
+        <rect className="la-lamp-wall-down__fx-ink" x="7" y="12" width="14" height="9" fill="currentColor" stroke="none" />
+      </g>
+      <g clipPath={`url(#${id}-beam)`}>
+        <rect className="la-lamp-wall-down__fx-beam" x="0" y="22.4" width="24" height="10" fill="currentColor" stroke="none" />
+      </g>
       <path d="M19.929 18.629A1 1 0 0 1 19 20H9a1 1 0 0 1-.928-1.371l2-5A1 1 0 0 1 11 13h6a1 1 0 0 1 .928.629z" />
       <path d="M6 3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
       <path d="M8 6h4a2 2 0 0 1 2 2v5" />

@@ -12,8 +12,10 @@ const css = `
 .la-tree-pine-playful .la-tree-pine-playful__fx-dark { opacity: 0; }
 .la-tree-pine-playful .la-tree-pine-playful__fx-lights-a { opacity: 0; }
 .la-tree-pine-playful .la-tree-pine-playful__fx-lights-b { opacity: 0; }
-.la-tree-pine-playful .la-tree-pine-playful__fx-tip { opacity: 0; }
+.la-tree-pine-playful .la-tree-pine-playful__fx-tip { opacity: 0; transform-box: view-box; transform-origin: 12px 3.8px; }
 .la-tree-pine-playful .la-tree-pine-playful__fx-star { opacity: 0; transform-box: view-box; transform-origin: 12px 3.8px; }
+.la-tree-pine-playful .la-tree-pine-playful__fx-night { opacity: 0; }
+.la-tree-pine-playful:hover .la-tree-pine-playful__fx-night, .la-tree-pine-playful.la-on .la-tree-pine-playful__fx-night { animation: la-tree-pine-playful-fx-night 1.32s both; }
 .la-tree-pine-playful:hover .la-tree-pine-playful__fx-dark, .la-tree-pine-playful.la-on .la-tree-pine-playful__fx-dark { animation: la-tree-pine-playful-fx-dark 1.32s both; }
 .la-tree-pine-playful:hover .la-tree-pine-playful__fx-lights-a, .la-tree-pine-playful.la-on .la-tree-pine-playful__fx-lights-a { animation: la-tree-pine-playful-fx-lights-a 1.32s both; }
 .la-tree-pine-playful:hover .la-tree-pine-playful__fx-lights-b, .la-tree-pine-playful.la-on .la-tree-pine-playful__fx-lights-b { animation: la-tree-pine-playful-fx-lights-b 1.32s both; }
@@ -21,47 +23,42 @@ const css = `
 .la-tree-pine-playful:hover .la-tree-pine-playful__fx-star, .la-tree-pine-playful.la-on .la-tree-pine-playful__fx-star { animation: la-tree-pine-playful-fx-star 1.32s both; }
 @keyframes la-tree-pine-playful-fx-dark {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  4.55% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.61% { opacity: 1; animation-timing-function: ease-out; }
-  96.97% { opacity: 0; }
-  100% { opacity: 0; }
+  4.55%, 98% { opacity: 1; animation-timing-function: steps(1, end); }
+  98.1%, 100% { opacity: 0; }
 }
 @keyframes la-tree-pine-playful-fx-lights-a {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   21.97% { opacity: 1; animation-timing-function: steps(1, end); }
   32.58% { opacity: 0; animation-timing-function: steps(1, end); }
   43.18% { opacity: 1; animation-timing-function: steps(1, end); }
-  53.79% { opacity: 0; animation-timing-function: steps(1, end); }
-  64.39% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.61% { opacity: 1; animation-timing-function: steps(1, end); }
-  96.97% { opacity: 0; }
-  100% { opacity: 0; }
+  51% { opacity: 0; animation-timing-function: steps(1, end); }
+  58% { opacity: 1; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 0; }
 }
 @keyframes la-tree-pine-playful-fx-lights-b {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   32.58% { opacity: 1; animation-timing-function: steps(1, end); }
   43.18% { opacity: 0; animation-timing-function: steps(1, end); }
-  53.79% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.61% { opacity: 1; animation-timing-function: steps(1, end); }
-  96.97% { opacity: 0; }
-  100% { opacity: 0; }
+  51% { opacity: 1; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 0; }
 }
 @keyframes la-tree-pine-playful-fx-tip {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  11.36% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.64% { opacity: 0; }
-  100% { opacity: 0; }
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  11.36%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-tree-pine-playful-fx-star {
   0% { opacity: 0; transform: rotate(-72deg) scale(.2); animation-timing-function: steps(1, end); }
   10.61% { opacity: 1; transform: rotate(-72deg) scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   22.73% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  82.58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90.15% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  90.23% { opacity: 0; transform: rotate(-72deg) scale(.2); }
-  100% { opacity: 0; transform: rotate(-72deg) scale(.2); }
+  75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { opacity: 1; transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-tree-pine-playful .la-tree-pine-playful__fx-dark, .la-tree-pine-playful .la-tree-pine-playful__fx-lights-a, .la-tree-pine-playful .la-tree-pine-playful__fx-lights-b, .la-tree-pine-playful .la-tree-pine-playful__fx-tip, .la-tree-pine-playful .la-tree-pine-playful__fx-star { animation: none !important; } }
+@keyframes la-tree-pine-playful-fx-night {
+  0%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.5%, 100% { opacity: 1; transform: translateY(18px); }
+}
+@media (prefers-reduced-motion: reduce) { .la-tree-pine-playful .la-tree-pine-playful__fx-night, .la-tree-pine-playful .la-tree-pine-playful__fx-dark, .la-tree-pine-playful .la-tree-pine-playful__fx-lights-a, .la-tree-pine-playful .la-tree-pine-playful__fx-lights-b, .la-tree-pine-playful .la-tree-pine-playful__fx-tip, .la-tree-pine-playful .la-tree-pine-playful__fx-star { animation: none !important; } }
 `
 
 export function TreePinePlayfulIcon({ size = 24, animate, className, ...props }: TreePinePlayfulIconProps) {
@@ -103,11 +100,16 @@ export function TreePinePlayfulIcon({ size = 24, animate, className, ...props }:
           <rect x="-10" y="-14" width="44" height="50" fill="#fff" stroke="none" />
           <path className="la-tree-pine-playful__fx-tip" fill="#000" stroke="none" d="M7 0h10v6.9H7z" />
         </mask>
+        <clipPath id={`la-tree-pine-playful-night-${uid}`}>
+          <path className="la-tree-pine-playful__fx-night" d="M0 2h24v18H0z" />
+        </clipPath>
       </defs>
       <g mask={`url(#la-tree-pine-playful-star-${uid})`}>
         <g mask={`url(#la-tree-pine-playful-lights-${uid})`}>
           <path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z" />
-          <path className="la-tree-pine-playful__fx-dark" fill="currentColor" stroke="none" d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z" />
+          <g clipPath={`url(#la-tree-pine-playful-night-${uid})`}>
+            <path className="la-tree-pine-playful__fx-dark" fill="currentColor" stroke="none" d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z" />
+          </g>
         </g>
       </g>
       <path d="M12 22v-3" />

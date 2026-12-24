@@ -79,9 +79,7 @@ const css = `
   67% { opacity: 1; transform: translate(19px, 10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   72.5% { opacity: 1; transform: translate(11px, 14px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   80% { opacity: 1; transform: translate(19px, 14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89% { opacity: 1; transform: translate(21.5px, 10.5px) scale(.5); animation-timing-function: steps(1, end); }
-  89.1% { opacity: 0; transform: translate(21.5px, 10.5px) scale(.5); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(21.5px, 10.5px) scale(.5); }
+  95%, 100% { opacity: 1; transform: translate(21.5px, 10.5px) scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-armenian-dram .la-armenian-dram__arch, .la-armenian-dram .la-armenian-dram__bar1, .la-armenian-dram .la-armenian-dram__bar2, .la-armenian-dram .la-armenian-dram__fx-pen { animation: none !important; } }
 `

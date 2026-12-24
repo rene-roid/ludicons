@@ -7,7 +7,8 @@ export interface SquareOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 // Lights out: the slash is pulled back, the box closes up and comes on, solid from wall to wall; then the slash
-// strikes down across it, slicing the light in two, and it goes out along the cut.
+// strikes back down across it with a straight cut that travels with its tip, slicing the light in two, and it goes
+// out along the cut.
 const css = `
 .la-square-off .la-square-off__fx-gap-br { opacity: 0; }
 .la-square-off .la-square-off__fx-gap-tl { opacity: 0; }
@@ -23,31 +24,33 @@ const css = `
   1.74% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
   16.52% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.98; animation-timing-function: steps(1, end); }
   16.61% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
-  48.7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.98; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56.52%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  48.7% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.98; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  62%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-square-off-gap-br-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   8.7% { opacity: 1; animation-timing-function: steps(1, end); }
-  56.35%, 100% { opacity: 0; }
+  59%, 100% { opacity: 0; }
 }
 @keyframes la-square-off-gap-tl-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   16.09% { opacity: 1; animation-timing-function: steps(1, end); }
-  50.87%, 100% { opacity: 0; }
+  52.5%, 100% { opacity: 0; }
 }
 @keyframes la-square-off-light {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
   20% { transform: scale(0.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   34.78% { transform: none; animation-timing-function: steps(1, end); }
-  83.48%, 100% { transform: scale(0); }
+  92%, 100% { transform: scale(0); }
 }
 @keyframes la-square-off-dark {
-  0% { stroke-width: 5.4; opacity: 0; animation-timing-function: steps(1, end); }
-  56.52% { stroke-width: 5.4; opacity: 1; animation-timing-function: linear; }
-  64.35% { stroke-width: 5.4; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  82.61% { stroke-width: 24; opacity: 1; animation-timing-function: steps(1, end); }
-  83.91%, 100% { stroke-width: 5.4; opacity: 0; }
+  0% { stroke-width: 5.4; opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .819; animation-timing-function: steps(1, end); }
+  48.7% { stroke-width: 5.4; opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .819; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  62% { stroke-width: 5.4; opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .206; animation-timing-function: steps(1, end); }
+  62.1% { stroke-width: 5.4; opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  66% { stroke-width: 5.4; opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  92% { stroke-width: 24; opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  92.1%, 100% { stroke-width: 5.4; opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-square-off .la-square-off__slash, .la-square-off .la-square-off__fx-gap-br, .la-square-off .la-square-off__fx-gap-tl, .la-square-off .la-square-off__fx-light, .la-square-off .la-square-off__fx-dark { animation: none !important; } }
 `
@@ -72,7 +75,7 @@ export function SquareOffIcon({ size = 24, animate, className, ...props }: Squar
       <defs>
         <mask id={`la-square-off-cut-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
           <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
-          <path className="la-square-off__fx-dark" stroke="#000" d="m-4-4 32 32" />
+          <path className="la-square-off__fx-dark" pathLength={1} strokeLinecap="butt" stroke="#000" d="m-4-4 32 32" />
         </mask>
       </defs>
       <g mask={`url(#la-square-off-cut-${uid})`}>

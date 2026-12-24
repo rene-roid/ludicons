@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CircleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,27 @@ export interface CircleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Drawn with a compass: an arm reaches out from the centre to the rim, winds back most of a turn, taking the line up with it,
-// then swings round and draws the circle again in one sweep, and folds back into the centre. The arm and the line's end
-// are one thing, so they share their times and easing; both start at the top.
+// Switched on: ink closes in from the ring until the circle is one solid disc, stays lit for a beat, and opens up again
+// from the middle (as circle-off, which is cut off while it is lit).
 const css = `
-.la-circle .la-circle__swing { transform-box: view-box; transform-origin: 12px 12px; }
-.la-circle .la-circle__fx-arm { opacity: 0; }
-.la-circle:hover .la-circle__ring, .la-circle.la-on .la-circle__ring { animation: la-circle-draw 1.2s both; }
-.la-circle:hover .la-circle__swing, .la-circle.la-on .la-circle__swing { animation: la-circle-swing 1.2s both; }
-.la-circle:hover .la-circle__fx-arm, .la-circle.la-on .la-circle__fx-arm { animation: la-circle-reach 1.2s both; }
-.la-circle .la-circle__ring { transform-box: view-box; transform-origin: 12px 12px; }
-@keyframes la-circle-draw {
-  0% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: step-end; }
-  1%, 12% { transform: rotate(-90deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: .05; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  38%, 42% { transform: rotate(-90deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: .8833; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  84%, 98.9% { transform: rotate(-90deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: .05; animation-timing-function: step-end; }
-  99%, 100% { transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+.la-circle .la-circle__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-circle .la-circle__fx-ink { opacity: 0; }
+.la-circle:hover .la-circle__hole, .la-circle.la-on .la-circle__hole { animation: la-circle-hole 0.9s both; }
+.la-circle:hover .la-circle__fx-ink, .la-circle.la-on .la-circle__fx-ink { animation: la-circle-ink 0.9s both; }
+@keyframes la-circle-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .65, .8); }
+  24%, 48% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
-@keyframes la-circle-swing {
-  0%, 12% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  38%, 42% { transform: rotate(-300deg); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  84%, 100% { transform: none; }
+@keyframes la-circle-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  94.2%, 100% { opacity: 0; }
 }
-@keyframes la-circle-reach {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11%, 85% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .5); }
-  95% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: step-end; }
-  95.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; }
-}
-@media (prefers-reduced-motion: reduce) { .la-circle .la-circle__ring, .la-circle .la-circle__swing, .la-circle .la-circle__fx-arm { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-circle .la-circle__hole, .la-circle .la-circle__fx-ink { animation: none !important; } }
 `
 
 export function CircleIcon({ size = 24, animate, className, ...props }: CircleIconProps) {
+  const id = `la-circle-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,9 +42,15 @@ export function CircleIcon({ size = 24, animate, className, ...props }: CircleIc
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-circle__ring" pathLength={1} cx="12" cy="12" r="10" />
-      <g className="la-circle__swing">
-        <path className="la-circle__fx-arm" pathLength={1} d="M12 12V2" />
+      <defs>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-circle__hole" cx="12" cy="12" r="9.7" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <circle cx="12" cy="12" r="10" />
+      <g mask={`url(#${id}-ink)`}>
+        <circle className="la-circle__fx-ink" cx="12" cy="12" r="9.5" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

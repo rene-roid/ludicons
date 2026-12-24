@@ -6,38 +6,48 @@ export interface SmartphoneUserRoundIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// Signed in on the phone: the person in front drops out of view and comes back up, head first and shoulders just behind,
-// and a tick is flicked onto the screen for them.
+// Signed in on the phone: the outline of the person closes in on itself into a solid avatar and a tick is written on the
+// screen for them; then the tick runs off the way it came in and the avatar opens up again.
 const css = `
 .la-smartphone-user-round .la-smartphone-user-round__fx-tick { opacity: 0; }
-.la-smartphone-user-round:hover .la-smartphone-user-round__head, .la-smartphone-user-round.la-on .la-smartphone-user-round__head { animation: la-smartphone-user-round-head 1.05s both; }
-.la-smartphone-user-round:hover .la-smartphone-user-round__shoulders, .la-smartphone-user-round.la-on .la-smartphone-user-round__shoulders { animation: la-smartphone-user-round-shoulders 1.05s both; }
+.la-smartphone-user-round .la-smartphone-user-round__fx-solid { opacity: 0; }
+.la-smartphone-user-round .la-smartphone-user-round__hollow-body { transform-box: view-box; transform-origin: 17px 23px; }
+.la-smartphone-user-round .la-smartphone-user-round__hollow-head { transform-box: view-box; transform-origin: 17px 15px; }
+.la-smartphone-user-round:hover .la-smartphone-user-round__fx-solid, .la-smartphone-user-round.la-on .la-smartphone-user-round__fx-solid { animation: la-smartphone-user-round-fx-solid 1.05s both; }
+.la-smartphone-user-round:hover .la-smartphone-user-round__hollow-body, .la-smartphone-user-round.la-on .la-smartphone-user-round__hollow-body { animation: la-smartphone-user-round-hollow-body 1.05s both; }
+.la-smartphone-user-round:hover .la-smartphone-user-round__hollow-head, .la-smartphone-user-round.la-on .la-smartphone-user-round__hollow-head { animation: la-smartphone-user-round-hollow-head 1.05s both; }
 .la-smartphone-user-round:hover .la-smartphone-user-round__fx-tick, .la-smartphone-user-round.la-on .la-smartphone-user-round__fx-tick { animation: la-smartphone-user-round-fx-tick 1.05s both; }
-@keyframes la-smartphone-user-round-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  20% { transform: translateY(12px); animation-timing-function: steps(1, end); }
-  24.762% { transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.19%, 100% { transform: none; }
+@keyframes la-smartphone-user-round-fx-solid {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.05% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@keyframes la-smartphone-user-round-shoulders {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  20% { transform: translateY(12px); animation-timing-function: steps(1, end); }
-  29.524% { transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.905%, 100% { transform: none; }
+@keyframes la-smartphone-user-round-hollow-body {
+  0% { transform: scale(0.9); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  25.71%, 65.71% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  91.43%, 99.9% { transform: scale(0.9); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-smartphone-user-round-hollow-head {
+  0%, 5.71% { transform: scale(0.75); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  31.43%, 72.38% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  99.05%, 99.9% { transform: scale(0.75); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
 @keyframes la-smartphone-user-round-fx-tick {
-  0% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: .9; animation-timing-function: steps(1, end); }
-  47.619% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: .9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60.952% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: linear; }
-  80.952% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  93.333% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
-  93.429%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -.95; }
+  0% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  28.57% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  49.52%, 65.71% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85.71% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  85.81%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -.99; }
 }
-@media (prefers-reduced-motion: reduce) { .la-smartphone-user-round .la-smartphone-user-round__head, .la-smartphone-user-round .la-smartphone-user-round__shoulders, .la-smartphone-user-round .la-smartphone-user-round__fx-tick { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-smartphone-user-round .la-smartphone-user-round__fx-solid, .la-smartphone-user-round .la-smartphone-user-round__hollow-body, .la-smartphone-user-round .la-smartphone-user-round__hollow-head, .la-smartphone-user-round .la-smartphone-user-round__fx-tick { animation: none !important; } }
 `
 
 export function SmartphoneUserRoundIcon({ size = 24, animate, className, ...props }: SmartphoneUserRoundIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-smartphone-user-round-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,17 +64,23 @@ export function SmartphoneUserRoundIcon({ size = 24, animate, className, ...prop
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-smartphone-user-round-above-${uid}`}>
-          <path d="M0 0h24v23H0z" />
-        </clipPath>
+        <mask id={`${id}-hollow`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g fill="#000" stroke="none">
+            <path className="la-smartphone-user-round__hollow-body" d="M21 24v-2a4 4 0 0 0-8 0v2z" />
+            <circle className="la-smartphone-user-round__hollow-head" cx="17" cy="15" r="3" />
+          </g>
+        </mask>
       </defs>
-      <g clipPath={`url(#la-smartphone-user-round-above-${uid})`}>
-        <path className="la-smartphone-user-round__shoulders" d="M21 22a4 4 0 0 0-8 0" />
-        <circle className="la-smartphone-user-round__head" cx="17" cy="15" r="3" />
-      </g>
-      <path className="la-smartphone-user-round__fx-tick" d="m7.5 8.5 2 2 3.5-3.5" pathLength={1} />
-      <path d="M9 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
       <path d="M10 18h.01" />
+      <path d="M21 22a4 4 0 0 0-8 0" />
+      <path d="M9 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
+      <path className="la-smartphone-user-round__fx-tick" pathLength={1} d="m7.5 8.5 2 2 3.5-3.5" />
+      <circle cx="17" cy="15" r="3" />
+      <g className="la-smartphone-user-round__fx-solid" mask={`url(#${id}-hollow)`} fill="currentColor" stroke="none">
+        <path className="la-smartphone-user-round__fx-solid-body" d="M21 23v-1a4 4 0 0 0-8 0v1z" />
+        <circle className="la-smartphone-user-round__fx-solid-head" cx="17" cy="15" r="3" />
+      </g>
     </svg>
   )
 }

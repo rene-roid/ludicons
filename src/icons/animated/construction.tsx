@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ConstructionIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,45 +6,44 @@ export interface ConstructionIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Road works at night: a warning lamp lights up on each post in turn, left, right, left, right, while the hazard
-// stripes run through the board two places on.
+// Road works: a warning lamp swells up on the left post and goes down, then one on the right, while the hazard
+// stripes run one place along the board.
 const css = `
-.la-construction .la-construction__fx-band, .la-construction .la-construction__fx-l, .la-construction .la-construction__fx-r { opacity: 0; }
-.la-construction:hover .la-construction__stripes, .la-construction.la-on .la-construction__stripes { animation: la-construction-run-stripes 1.2s both; }
-.la-construction:hover .la-construction__fx-band, .la-construction.la-on .la-construction__fx-band { animation: la-construction-band 1.2s both; }
-.la-construction:hover .la-construction__fx-l, .la-construction.la-on .la-construction__fx-l { animation: la-construction-l 1.2s both; }
-.la-construction:hover .la-construction__fx-r, .la-construction.la-on .la-construction__fx-r { animation: la-construction-r 1.2s both; }
-@keyframes la-construction-run-stripes {
-  0% { opacity:1; animation-timing-function: steps(1, end); }
-  4% { opacity:0; animation-timing-function: steps(1, end); }
-  96%, 100% { opacity:1; }
+.la-construction .la-construction__fx-band, .la-construction .la-construction__fx-lamp-l, .la-construction .la-construction__fx-lamp-r { opacity: 0; }
+.la-construction:hover .la-construction__stripes, .la-construction.la-on .la-construction__stripes { animation: la-construction-stripes 1.08s both; }
+.la-construction:hover .la-construction__fx-band, .la-construction.la-on .la-construction__fx-band { animation: la-construction-band 1.08s both; }
+.la-construction:hover .la-construction__fx-lamp-l, .la-construction.la-on .la-construction__fx-lamp-l { animation: la-construction-lamp-l 1.08s both; }
+.la-construction:hover .la-construction__fx-lamp-r, .la-construction.la-on .la-construction__fx-lamp-r { animation: la-construction-lamp-r 1.08s both; }
+@keyframes la-construction-stripes {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  0.19% { opacity: 0; animation-timing-function: steps(1, end); }
+  92.78%, 100% { opacity: 1; }
 }
 @keyframes la-construction-band {
-  0% { opacity:0; transform:none; animation-timing-function: steps(1, end); }
-  4% { opacity:1; transform:none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  95.9% { opacity:1; transform:translate(12px); animation-timing-function: steps(1, end); }
-  96% { opacity:0; transform:translate(12px); animation-timing-function: steps(1, end); }
-  100% { opacity:0; transform:translate(12px); }
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  0.19% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  92.59% { opacity: 1; transform: translateX(6px); animation-timing-function: steps(1, end); }
+  92.78%, 100% { opacity: 0; transform: translateX(6px); }
 }
-@keyframes la-construction-l {
-  0% { opacity:0; animation-timing-function: steps(1, end); }
-  6% { opacity:1; animation-timing-function: steps(1, end); }
-  27% { opacity:0; animation-timing-function: steps(1, end); }
-  50% { opacity:1; animation-timing-function: steps(1, end); }
-  71%, 100% { opacity:0; }
+@keyframes la-construction-lamp-l {
+  0% { opacity: 0; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  5.56% { opacity: 1; stroke-width: 1.9px; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  16.67%, 28.7% { opacity: 1; stroke-width: 5.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.44% { opacity: 1; stroke-width: 1.9px; animation-timing-function: steps(1, end); }
+  44.63%, 100% { opacity: 0; stroke-width: 1.9px; }
 }
-@keyframes la-construction-r {
-  0% { opacity:0; animation-timing-function: steps(1, end); }
-  28% { opacity:1; animation-timing-function: steps(1, end); }
-  49% { opacity:0; animation-timing-function: steps(1, end); }
-  72% { opacity:1; animation-timing-function: steps(1, end); }
-  93%, 100% { opacity:0; }
+@keyframes la-construction-lamp-r {
+  0% { opacity: 0; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  44.44% { opacity: 1; stroke-width: 1.9px; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  55.56%, 67.59% { opacity: 1; stroke-width: 5.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83.33% { opacity: 1; stroke-width: 1.9px; animation-timing-function: steps(1, end); }
+  83.52%, 100% { opacity: 0; stroke-width: 1.9px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-construction .la-construction__stripes, .la-construction .la-construction__fx-band, .la-construction .la-construction__fx-l, .la-construction .la-construction__fx-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-construction .la-construction__stripes, .la-construction .la-construction__fx-band, .la-construction .la-construction__fx-lamp-l, .la-construction .la-construction__fx-lamp-r { animation: none !important; } }
 `
 
 export function ConstructionIcon({ size = 24, animate, className, ...props }: ConstructionIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-construction-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -61,7 +60,7 @@ export function ConstructionIcon({ size = 24, animate, className, ...props }: Co
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`${uid}-board`}>
+        <clipPath id={`${id}-board`}>
           <rect x="2" y="6" width="20" height="8" rx="1" />
         </clipPath>
       </defs>
@@ -74,15 +73,12 @@ export function ConstructionIcon({ size = 24, animate, className, ...props }: Co
         <path d="m14 6 7.7 7.7" />
         <path d="m8 6 8 8" />
       </g>
-      <g clipPath={`url(#${uid}-board)`}>
+      <g clipPath={`url(#${id}-board)`}>
         <path className="la-construction__fx-band" d="M-10 6l8 8M-4 6l8 8M2 6l8 8M8 6l8 8M14 6l8 8" />
       </g>
       <rect x="2" y="6" width="20" height="8" rx="1" />
-      {/* the warning lamps and their glare */}
-      <circle className="la-construction__fx-l" cx="7" cy="3.4" r="1.4" fill="currentColor" />
-      <path className="la-construction__fx-l" d="M2.9 3H1.8M11.1 3h1.1" />
-      <circle className="la-construction__fx-r" cx="17" cy="3.4" r="1.4" fill="currentColor" />
-      <path className="la-construction__fx-r" d="M12.9 3h-1.1M21.1 3h1.1" />
+      <path className="la-construction__fx-lamp-l" d="M7 3h.01" />
+      <path className="la-construction__fx-lamp-r" d="M17 3h.01" />
     </svg>
   )
 }

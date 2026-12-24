@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface RectangleCircleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,27 +6,22 @@ export interface RectangleCircleIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Intersect: the disc slides into the rectangle between its top and bottom rails until it meets the far wall, and what the
-// two shapes share lights up solid; then the disc slides back out.
+// Where the two shapes overlap: ink runs in from the edge of the circle up to the edge of the rectangle, which
+// marks out just the part they share, waits there, and then runs on through the rest of the circle and out.
 const css = `
-.la-rectangle-circle .la-rectangle-circle__fx-shared { opacity: 0; }
-.la-rectangle-circle:hover .la-rectangle-circle__disc, .la-rectangle-circle.la-on .la-rectangle-circle__disc { animation: la-rectangle-circle-slide 1s both; }
-.la-rectangle-circle:hover .la-rectangle-circle__fx-shared, .la-rectangle-circle.la-on .la-rectangle-circle__fx-shared { animation: la-rectangle-circle-light 1s both; }
-@keyframes la-rectangle-circle-slide {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .8, .7); }
-  34%, 62% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96%, 100% { transform: none; }
+.la-rectangle-circle .la-rectangle-circle__fx-ink { transform: translateX(-18px); }
+.la-rectangle-circle .la-rectangle-circle__fx-ink { opacity: 0; }
+.la-rectangle-circle:hover .la-rectangle-circle__fx-ink, .la-rectangle-circle.la-on .la-rectangle-circle__fx-ink { animation: la-rectangle-circle-fx-ink 0.9s both; }
+@keyframes la-rectangle-circle-fx-ink {
+  0%, 3.33% { opacity: 1; transform: translateX(-18px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  32.22%, 44.44% { opacity: 1; transform: translateX(-9px); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  93.33%, 100% { opacity: 1; transform: translateX(18px); }
 }
-@keyframes la-rectangle-circle-light {
-  0%, 33.9% { opacity: 0; animation-timing-function: step-end; }
-  34%, 61.9% { opacity: 1; animation-timing-function: step-end; }
-  62%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-rectangle-circle .la-rectangle-circle__disc, .la-rectangle-circle .la-rectangle-circle__fx-shared { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-rectangle-circle .la-rectangle-circle__fx-ink { animation: none !important; } }
 `
 
 export function RectangleCircleIcon({ size = 24, animate, className, ...props }: RectangleCircleIconProps) {
-  const uid = `la-rectangle-circle-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const id = `la-rectangle-circle-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,13 +38,15 @@ export function RectangleCircleIcon({ size = 24, animate, className, ...props }:
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={uid}>
-          <circle cx="10" cy="12" r="8" />
+        <clipPath id={`${id}-round`}>
+          <circle cx="14" cy="12" r="8" />
         </clipPath>
       </defs>
-      <rect className="la-rectangle-circle__fx-shared" clipPath={`url(#${uid})`} x="2" y="4" width="12" height="16" fill="currentColor" stroke="none" />
       <path d="M14 4v16H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" />
-      <circle className="la-rectangle-circle__disc" cx="14" cy="12" r="8" />
+      <circle cx="14" cy="12" r="8" />
+      <g clipPath={`url(#${id}-round)`}>
+        <path className="la-rectangle-circle__fx-ink" fill="currentColor" stroke="none" d="M5 3h18v18H5z" />
+      </g>
     </svg>
   )
 }

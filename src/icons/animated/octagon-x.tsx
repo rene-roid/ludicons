@@ -7,8 +7,9 @@ export interface OctagonXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // Rejected: the X lifts off the sign, tilted, and slams back down; the blow knocks the sign down a pixel and floods it
-// solid from under the X, which is left standing in white. The paint draws back to the middle.
+// solid from under the X, which is left standing in white. The paint clears from the middle out.
 const css = `
+.la-octagon-x__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
 .la-octagon-x__fx-paint { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
 .la-octagon-x__x { transform-box: view-box; transform-origin: 12px 12px; }
 .la-octagon-x:hover .la-octagon-x__x, .la-octagon-x.la-on .la-octagon-x__x { animation: la-octagon-x-slam 1.15s both; }
@@ -27,12 +28,16 @@ const css = `
 @keyframes la-octagon-x-paint {
 0%, 31.9% { opacity: 0; transform: scale(.15); }
 32% { opacity: 1; transform: scale(.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-39%, 79% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
-90% { opacity: 1; transform: scale(.15); }
-90.1%, 100% { opacity: 0; transform: scale(.15); }
+39%, 96% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+96.1%, 100% { opacity: 0; transform: none; }
 }
 .la-octagon-x:hover .la-octagon-x__fx-paint, .la-octagon-x.la-on .la-octagon-x__fx-paint { animation: la-octagon-x-paint 1.15s both; }
-@media (prefers-reduced-motion: reduce) { .la-octagon-x .la-octagon-x__x, .la-octagon-x .la-octagon-x__sign, .la-octagon-x .la-octagon-x__fx-paint { animation: none !important; } }
+@keyframes la-octagon-x-hole {
+0%, 69% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+95%, 100% { transform: none; }
+}
+.la-octagon-x:hover .la-octagon-x__hole, .la-octagon-x.la-on .la-octagon-x__hole { animation: la-octagon-x-hole 1.15s both; }
+@media (prefers-reduced-motion: reduce) { .la-octagon-x .la-octagon-x__x, .la-octagon-x .la-octagon-x__sign, .la-octagon-x .la-octagon-x__fx-paint, .la-octagon-x .la-octagon-x__hole { animation: none !important; } }
 `
 
 export function OctagonXIcon({ size = 24, animate, className, ...props }: OctagonXIconProps) {
@@ -59,10 +64,12 @@ export function OctagonXIcon({ size = 24, animate, className, ...props }: Octago
         <mask id={paperId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
           <g className="la-octagon-x__x"><path stroke="#000" d="m15 9-6 6" /><path stroke="#000" d="m9 9 6 6" /></g>
+          <path className="la-octagon-x__hole" d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" fill="#000" stroke="none" />
         </mask>
         <mask id={inkId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
           <path className="la-octagon-x__fx-paint" d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" fill="#000" stroke="none" />
+          <path className="la-octagon-x__hole" d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" fill="#fff" stroke="none" />
         </mask>
       </defs>
       <g mask={`url(#${paperId})`}>

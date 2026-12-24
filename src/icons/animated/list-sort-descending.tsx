@@ -7,34 +7,28 @@ export interface ListSortDescendingIconProps extends Omit<SVGProps<SVGSVGElement
 }
 
 // Sorting: the rows are shuffled, with the longest at the bottom; then it climbs one place at a time, changing
-// places with each shorter row it meets, until it knocks against the top.
+// places with each shorter row it meets, until it comes to rest at the top.
 const css = `
-.la-list-sort-descending:hover .la-list-sort-descending__list, .la-list-sort-descending.la-on .la-list-sort-descending__list { animation: la-list-sort-descending-list 1s both; }
 .la-list-sort-descending:hover .la-list-sort-descending__long, .la-list-sort-descending.la-on .la-list-sort-descending__long { animation: la-list-sort-descending-long 1s both; }
 .la-list-sort-descending:hover .la-list-sort-descending__short, .la-list-sort-descending.la-on .la-list-sort-descending__short { animation: la-list-sort-descending-short 1s both; }
 .la-list-sort-descending:hover .la-list-sort-descending__mid, .la-list-sort-descending.la-on .la-list-sort-descending__mid { animation: la-list-sort-descending-mid 1s both; }
-@keyframes la-list-sort-descending-list {
-  0%, 79.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  83.5% { transform: translateY(-1.3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98%, 100% { transform: none; }
-}
 @keyframes la-list-sort-descending-long {
-  0% { transform: none; animation-timing-function: cubic-bezier(.75, 0, .25, 1); }
-  26%, 35% { transform: translateY(14px); animation-timing-function: cubic-bezier(.75, 0, .25, 1); }
-  53%, 62% { transform: translateY(7px); animation-timing-function: cubic-bezier(.75, 0, .5, 1); }
-  79.5%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  26%, 32% { transform: translateY(14px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  55%, 61% { transform: translateY(7px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
 @keyframes la-list-sort-descending-short {
-  0% { transform: none; animation-timing-function: cubic-bezier(.75, 0, .25, 1); }
-  26%, 35% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.75, 0, .25, 1); }
-  53%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  26%, 32% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  55%, 100% { transform: none; }
 }
 @keyframes la-list-sort-descending-mid {
-  0% { transform: none; animation-timing-function: cubic-bezier(.75, 0, .25, 1); }
-  26%, 62% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.75, 0, .5, 1); }
-  79.5%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  26%, 61% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-list-sort-descending .la-list-sort-descending__list, .la-list-sort-descending .la-list-sort-descending__long, .la-list-sort-descending .la-list-sort-descending__short, .la-list-sort-descending .la-list-sort-descending__mid { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-list-sort-descending .la-list-sort-descending__long, .la-list-sort-descending .la-list-sort-descending__short, .la-list-sort-descending .la-list-sort-descending__mid { animation: none !important; } }
 `
 
 export function ListSortDescendingIcon({ size = 24, animate, className, ...props }: ListSortDescendingIconProps) {
@@ -53,11 +47,9 @@ export function ListSortDescendingIcon({ size = 24, animate, className, ...props
       {...props}
     >
       <style>{css}</style>
-      <g className="la-list-sort-descending__list">
-        <path className="la-list-sort-descending__mid" d="M15 12H3" />
-        <path className="la-list-sort-descending__long" d="M3 5h18" />
-        <path className="la-list-sort-descending__short" d="M9 19H3" />
-      </g>
+      <path className="la-list-sort-descending__mid" d="M15 12H3" />
+      <path className="la-list-sort-descending__long" d="M3 5h18" />
+      <path className="la-list-sort-descending__short" d="M9 19H3" />
     </svg>
   )
 }

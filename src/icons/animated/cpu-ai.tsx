@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CpuAiIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,60 +6,63 @@ export interface CpuAiIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Thinking: every other pin fires in turn as data goes in and out, and in the middle the letters AI turn into the AI
-// sparkle, a big star that flares with a small one beside it, before the letters are back.
+// Thinking: the pins pump in and out in turn, the letters AI run back and the AI star opens in their place; it closes
+// again and the letters are written back.
 const css = `
-.la-cpu-ai .la-cpu-ai__fx-star, .la-cpu-ai .la-cpu-ai__fx-mini { opacity: 0; }
-.la-cpu-ai .la-cpu-ai__fx-star { transform-box: view-box; transform-origin: 11.2px 12.8px; }
-.la-cpu-ai .la-cpu-ai__fx-mini { transform-box: view-box; transform-origin: 16.4px 7.8px; }
-.la-cpu-ai:hover .la-cpu-ai__pins-a, .la-cpu-ai.la-on .la-cpu-ai__pins-a { animation: la-cpu-ai-run-pins-a 1.2s both; }
-.la-cpu-ai:hover .la-cpu-ai__pins-b, .la-cpu-ai.la-on .la-cpu-ai__pins-b { animation: la-cpu-ai-run-pins-b 1.2s both; }
-.la-cpu-ai:hover .la-cpu-ai__ai, .la-cpu-ai.la-on .la-cpu-ai__ai { animation: la-cpu-ai-run-ai 1.2s both; }
-.la-cpu-ai:hover .la-cpu-ai__fx-star, .la-cpu-ai.la-on .la-cpu-ai__fx-star { animation: la-cpu-ai-star 1.2s both; }
-.la-cpu-ai:hover .la-cpu-ai__fx-mini, .la-cpu-ai.la-on .la-cpu-ai__fx-mini { animation: la-cpu-ai-mini 1.2s both; }
-@keyframes la-cpu-ai-run-pins-a {
-  0% { opacity:1; animation-timing-function: steps(1, end); }
-  6% { opacity:0; animation-timing-function: steps(1, end); }
-  22% { opacity:1; animation-timing-function: steps(1, end); }
-  38% { opacity:0; animation-timing-function: steps(1, end); }
-  54%, 100% { opacity:1; animation-timing-function: steps(1, end); }
+.la-cpu-ai .la-cpu-ai__pins-a, .la-cpu-ai .la-cpu-ai__pins-b { transform-box: view-box; transform-origin: 12px 12px; }
+.la-cpu-ai .la-cpu-ai__fx-star { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
+.la-cpu-ai:hover .la-cpu-ai__pins-a, .la-cpu-ai.la-on .la-cpu-ai__pins-a { animation: la-cpu-ai-pins-a 1.1s both; }
+.la-cpu-ai:hover .la-cpu-ai__pins-b, .la-cpu-ai.la-on .la-cpu-ai__pins-b { animation: la-cpu-ai-pins-b 1.1s both; }
+.la-cpu-ai:hover .la-cpu-ai__leg-1, .la-cpu-ai.la-on .la-cpu-ai__leg-1 { animation: la-cpu-ai-leg-1 1.1s both; }
+.la-cpu-ai:hover .la-cpu-ai__leg-2, .la-cpu-ai.la-on .la-cpu-ai__leg-2 { animation: la-cpu-ai-leg-2 1.1s both; }
+.la-cpu-ai:hover .la-cpu-ai__leg-3, .la-cpu-ai.la-on .la-cpu-ai__leg-3 { animation: la-cpu-ai-leg-3 1.1s both; }
+.la-cpu-ai:hover .la-cpu-ai__fx-star, .la-cpu-ai.la-on .la-cpu-ai__fx-star { animation: la-cpu-ai-fx-star 1.1s both; }
+@keyframes la-cpu-ai-pins-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  13.64% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28.18%, 39.09% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  52.73% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  67.27%, 100% { transform: none; }
 }
-@keyframes la-cpu-ai-run-pins-b {
-  0% { opacity:1; animation-timing-function: steps(1, end); }
-  22% { opacity:0; animation-timing-function: steps(1, end); }
-  38% { opacity:1; animation-timing-function: steps(1, end); }
-  54% { opacity:0; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity:1; animation-timing-function: steps(1, end); }
+@keyframes la-cpu-ai-pins-b {
+  0%, 13.64% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28.18% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  42.73%, 52.73% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  67.27% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  83.64%, 100% { transform: none; }
 }
-@keyframes la-cpu-ai-run-ai {
-  0% { opacity:1; animation-timing-function: steps(1, end); }
-  14% { opacity:0; animation-timing-function: steps(1, end); }
-  84%, 100% { opacity:1; }
+@keyframes la-cpu-ai-leg-1 {
+  0%, 2.73% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  15.45% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  15.55% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  71.82% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  89.09%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-cpu-ai-star {
-  0% { opacity:0; transform:scale(.4) rotate(-45deg); animation-timing-function: steps(1, end); }
-  14% { opacity:1; transform:scale(.4) rotate(-45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34%, 46% { opacity:1; transform:none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56% { opacity:1; transform:scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66%, 74% { opacity:1; transform:none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.9% { opacity:1; transform:scale(.4) rotate(45deg); animation-timing-function: steps(1, end); }
-  84% { opacity:0; transform:scale(.4) rotate(45deg); animation-timing-function: steps(1, end); }
-  100% { opacity:0; transform:scale(.4) rotate(45deg); }
+@keyframes la-cpu-ai-leg-2 {
+  0%, 0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  12.73% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  12.82% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  77.27% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  94.55%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-cpu-ai-mini {
-  0% { opacity:0; transform:scale(.3); animation-timing-function: steps(1, end); }
-  40% { opacity:1; transform:scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 58% { opacity:1; transform:none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  66% { opacity:1; transform:scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74% { opacity:1; transform:none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  81.9% { opacity:1; transform:scale(.3); animation-timing-function: steps(1, end); }
-  82% { opacity:0; transform:scale(.3); animation-timing-function: steps(1, end); }
-  100% { opacity:0; transform:scale(.3); }
+@keyframes la-cpu-ai-leg-3 {
+  0%, 0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  12.73% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  12.82% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  80.91% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 1.02; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  98.18%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cpu-ai .la-cpu-ai__pins-a, .la-cpu-ai .la-cpu-ai__pins-b, .la-cpu-ai .la-cpu-ai__ai, .la-cpu-ai .la-cpu-ai__fx-star, .la-cpu-ai .la-cpu-ai__fx-mini { animation: none !important; } }
+@keyframes la-cpu-ai-fx-star {
+  0%, 11.82% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  36.36%, 55.45% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  71.82%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-cpu-ai .la-cpu-ai__pins-a, .la-cpu-ai .la-cpu-ai__pins-b, .la-cpu-ai .la-cpu-ai__leg-1, .la-cpu-ai .la-cpu-ai__leg-2, .la-cpu-ai .la-cpu-ai__leg-3, .la-cpu-ai .la-cpu-ai__fx-star { animation: none !important; } }
 `
 
 export function CpuAiIcon({ size = 24, animate, className, ...props }: CpuAiIconProps) {
+  const id = `la-cpu-ai-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -75,31 +78,32 @@ export function CpuAiIcon({ size = 24, animate, className, ...props }: CpuAiIcon
       {...props}
     >
       <style>{css}</style>
-      <g className="la-cpu-ai__pins-a">
-        <path d="M12 20v2" />
-        <path d="M2 7h2" />
-        <path d="M17 2v2" />
-        <path d="M20 12h2" />
-        <path d="M2 17h2" />
-        <path d="M7 2v2" />
-      </g>
-      <g className="la-cpu-ai__pins-b">
-        <path d="M12 2v2" />
-        <path d="M17 20v2" />
-        <path d="M2 12h2" />
-        <path d="M20 7h2" />
-        <path d="M7 20v2" />
-        <path d="M20 17h2" />
+      <defs>
+        <clipPath id={`${id}-outside`}><path clipRule="evenodd" d="M0 0h24v24H0zM5 5v14h14V5z" /></clipPath>
+      </defs>
+      <g clipPath={`url(#${id}-outside)`}>
+        <g className="la-cpu-ai__pins-a">
+          <path d="M12 20v2" />
+          <path d="M2 7h2" />
+          <path d="M17 2v2" />
+          <path d="M20 12h2" />
+          <path d="M2 17h2" />
+          <path d="M7 2v2" />
+        </g>
+        <g className="la-cpu-ai__pins-b">
+          <path d="M12 2v2" />
+          <path d="M17 20v2" />
+          <path d="M2 12h2" />
+          <path d="M20 7h2" />
+          <path d="M7 20v2" />
+          <path d="M20 17h2" />
+        </g>
       </g>
       <rect x="4" y="4" width="16" height="16" rx="2" />
-      <g className="la-cpu-ai__ai">
-        <path d="M16 9v6" />
-        <path d="M8 13h4" />
-        <path d="M8 15v-4a2 2 0 0 1 4 0v4" />
-      </g>
-      {/* the sparkle */}
-      <path className="la-cpu-ai__fx-star" fill="currentColor" strokeWidth={1} d="M11.2 7.4C11.9 11 13 12.1 16.6 12.8C13 13.5 11.9 14.6 11.2 18.2C10.5 14.6 9.4 13.5 5.8 12.8C9.4 12.1 10.5 11 11.2 7.4z" />
-      <path className="la-cpu-ai__fx-mini" fill="currentColor" strokeWidth={1} d="M16.4 6.1C16.7 7.4 16.8 7.5 18.1 7.8C16.8 8.1 16.7 8.2 16.4 9.5C16.1 8.2 16 8.1 14.7 7.8C16 7.5 16.1 7.4 16.4 6.1z" />
+      <path className="la-cpu-ai__leg-3" pathLength={1} d="M16 9v6" />
+      <path className="la-cpu-ai__leg-2" pathLength={1} d="M8 13h4" />
+      <path className="la-cpu-ai__leg-1" pathLength={1} d="M8 15v-4a2 2 0 0 1 4 0v4" />
+      <path className="la-cpu-ai__fx-star" fill="currentColor" strokeWidth={1} d="M12 6.7C12.7 10.3 13.7 11.3 17.3 12C13.7 12.7 12.7 13.7 12 17.3C11.3 13.7 10.3 12.7 6.7 12C10.3 11.3 11.3 10.3 12 6.7z" />
     </svg>
   )
 }

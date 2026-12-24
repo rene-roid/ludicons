@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,67 +6,47 @@ export interface CodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Every kind of bracket there is: the two are squeezed together like a key being hit, and out jumps the next pair,
-// curly, round, square, and the angle brackets again, one keystroke each.
+// Code is written: the brackets close in and open up again, and three short lines are typed between them, one under
+// another; they stay for a beat and run off the way they were typed.
 const css = `
-.la-code .la-code__fx-curly { opacity: 0; }
-.la-code .la-code__fx-round { opacity: 0; }
-.la-code .la-code__fx-square { opacity: 0; }
-.la-code:hover .la-code__left, .la-code.la-on .la-code__left { animation: la-code-press-left 1.2s both; }
-.la-code:hover .la-code__right, .la-code.la-on .la-code__right { animation: la-code-press-right 1.2s both; }
-.la-code:hover .la-code__fx-curly, .la-code.la-on .la-code__fx-curly { animation: la-code-curly-show 1.2s both; }
-.la-code:hover .la-code__fx-round, .la-code.la-on .la-code__fx-round { animation: la-code-round-show 1.2s both; }
-.la-code:hover .la-code__fx-square, .la-code.la-on .la-code__fx-square { animation: la-code-square-show 1.2s both; }
-.la-code:hover .la-code__angle, .la-code.la-on .la-code__angle { animation: la-code-angle 1.2s both; }
-@keyframes la-code-press-left {
+.la-code .la-code__fx-line-1, .la-code .la-code__fx-line-2, .la-code .la-code__fx-line-3 { opacity: 0; }
+.la-code:hover .la-code__right, .la-code.la-on .la-code__right { animation: la-code-right 1.08s both; }
+.la-code:hover .la-code__left, .la-code.la-on .la-code__left { animation: la-code-left 1.08s both; }
+.la-code:hover .la-code__fx-line-1, .la-code.la-on .la-code__fx-line-1 { animation: la-code-line-1 1.08s both; }
+.la-code:hover .la-code__fx-line-2, .la-code.la-on .la-code__fx-line-2 { animation: la-code-line-2 1.08s both; }
+.la-code:hover .la-code__fx-line-3, .la-code.la-on .la-code__fx-line-3 { animation: la-code-line-3 1.08s both; }
+@keyframes la-code-right {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.33% { transform: none; animation-timing-function: linear; }
-  23.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29.17% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { transform: none; animation-timing-function: linear; }
-  45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.83% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.67% { transform: none; animation-timing-function: linear; }
-  66.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.5% { transform: translate(2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  85%, 100% { transform: none; }
+  16.67%, 18.52% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.74%, 100% { transform: none; }
 }
-@keyframes la-code-press-right {
+@keyframes la-code-left {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.33% { transform: none; animation-timing-function: linear; }
-  23.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29.17% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { transform: none; animation-timing-function: linear; }
-  45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.83% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.67% { transform: none; animation-timing-function: linear; }
-  66.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.5% { transform: translate(-2.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  85%, 100% { transform: none; }
+  16.67%, 18.52% { transform: translateX(2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.74%, 100% { transform: none; }
 }
-@keyframes la-code-curly-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  29.17%, 100% { opacity: 0; }
+@keyframes la-code-line-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: steps(1, end); }
+  24.07% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  36.11%, 66.67% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  81.48% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.95; animation-timing-function: steps(1, end); }
+  81.67%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.95; }
 }
-@keyframes la-code-round-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  29.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  50.83%, 100% { opacity: 0; }
+@keyframes la-code-line-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: steps(1, end); }
+  33.33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  48.15%, 72.22% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  88.89% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.95; animation-timing-function: steps(1, end); }
+  89.07%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.95; }
 }
-@keyframes la-code-square-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  50.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  72.5%, 100% { opacity: 0; }
+@keyframes la-code-line-3 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: steps(1, end); }
+  45.37% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  55.56%, 79.63% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  92.59% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.95; animation-timing-function: steps(1, end); }
+  92.78%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.95; }
 }
-@keyframes la-code-angle {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  7.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  72.5%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-code .la-code__left, .la-code .la-code__right, .la-code .la-code__fx-curly, .la-code .la-code__fx-round, .la-code .la-code__fx-square, .la-code .la-code__angle { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-code .la-code__right, .la-code .la-code__left, .la-code .la-code__fx-line-1, .la-code .la-code__fx-line-2, .la-code .la-code__fx-line-3 { animation: none !important; } }
 `
 
 export function CodeIcon({ size = 24, animate, className, ...props }: CodeIconProps) {
@@ -85,18 +65,11 @@ export function CodeIcon({ size = 24, animate, className, ...props }: CodeIconPr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-code__left">
-        <path className="la-code__angle" d="m8 6-6 6 6 6" />
-        <path className="la-code__fx-curly" d="M8.5 4.5H8a2.6 2.6 0 0 0-2.6 2.6v2.3A2.6 2.6 0 0 1 2.8 12a2.6 2.6 0 0 1 2.6 2.6v2.3A2.6 2.6 0 0 0 8 19.5h.5" />
-        <path className="la-code__fx-round" d="M7.5 4.5a11 11 0 0 0 0 15" />
-        <path className="la-code__fx-square" d="M8 4.5H3.5v15H8" />
-      </g>
-      <g className="la-code__right">
-        <path className="la-code__angle" d="m16 18 6-6-6-6" />
-        <path className="la-code__fx-curly" transform="matrix(-1 0 0 1 24 0)" d="M8.5 4.5H8a2.6 2.6 0 0 0-2.6 2.6v2.3A2.6 2.6 0 0 1 2.8 12a2.6 2.6 0 0 1 2.6 2.6v2.3A2.6 2.6 0 0 0 8 19.5h.5" />
-        <path className="la-code__fx-round" transform="matrix(-1 0 0 1 24 0)" d="M7.5 4.5a11 11 0 0 0 0 15" />
-        <path className="la-code__fx-square" transform="matrix(-1 0 0 1 24 0)" d="M8 4.5H3.5v15H8" />
-      </g>
+      <path className="la-code__right" d="m16 18 6-6-6-6" />
+      <path className="la-code__left" d="m8 6-6 6 6 6" />
+      <path className="la-code__fx-line-1" pathLength={1} d="M10.5 8H14" />
+      <path className="la-code__fx-line-2" pathLength={1} d="M9 12h6" />
+      <path className="la-code__fx-line-3" pathLength={1} d="M10.5 16H13" />
     </svg>
   )
 }

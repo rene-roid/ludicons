@@ -6,14 +6,13 @@ export interface FileCodeCornerIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Compiled, as in file-code: the two angle brackets draw apart, then slam together into one piece, a solid diamond, so hard
-// that sparks fly off it across the page; it holds a beat, then opens back into code.
+// Compiled, as in file-code: the two angle brackets draw apart, then close together into one piece, a solid diamond;
+// it holds a beat, then opens back into code.
 const css = `
-.la-file-code-corner__fx-core, .la-file-code-corner__fx-ray { opacity: 0; }
+.la-file-code-corner__fx-core { opacity: 0; }
 .la-file-code-corner:hover .la-file-code-corner__left, .la-file-code-corner.la-on .la-file-code-corner__left { animation: la-file-code-corner-left 1s both; }
 .la-file-code-corner:hover .la-file-code-corner__right, .la-file-code-corner.la-on .la-file-code-corner__right { animation: la-file-code-corner-right 1s both; }
 .la-file-code-corner:hover .la-file-code-corner__fx-core, .la-file-code-corner.la-on .la-file-code-corner__fx-core { animation: la-file-code-corner-core 1s both; }
-.la-file-code-corner:hover .la-file-code-corner__fx-ray, .la-file-code-corner.la-on .la-file-code-corner__fx-ray { animation: la-file-code-corner-ray 1s both; }
 @keyframes la-file-code-corner-left {
   0% { transform: none; animation-timing-function: ease-in-out; }
   16%, 22% { transform: translateX(-0.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -31,14 +30,7 @@ const css = `
   33.6%, 63% { opacity: 1; }
   63.1%, 100% { opacity: 0; }
 }
-@keyframes la-file-code-corner-ray {
-  0%, 34% { opacity: 0; stroke-dasharray: .01 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  34.1% { opacity: 1; stroke-dasharray: .3 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .8, .6); }
-  58% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: -.85; animation-timing-function: steps(1, end); }
-  58.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2; stroke-dashoffset: -.85; }
-}
-@media (prefers-reduced-motion: reduce) { .la-file-code-corner .la-file-code-corner__left, .la-file-code-corner .la-file-code-corner__right, .la-file-code-corner .la-file-code-corner__fx-core, .la-file-code-corner .la-file-code-corner__fx-ray { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-code-corner .la-file-code-corner__left, .la-file-code-corner .la-file-code-corner__right, .la-file-code-corner .la-file-code-corner__fx-core { animation: none !important; } }
 `
 
 export function FileCodeCornerIcon({ size = 24, animate, className, ...props }: FileCodeCornerIconProps) {
@@ -62,9 +54,6 @@ export function FileCodeCornerIcon({ size = 24, animate, className, ...props }: 
       <path className="la-file-code-corner__fx-core" d="M7 16 4 19l3 3 3-3z" fill="currentColor" />
       <path className="la-file-code-corner__left" d="m5 16-3 3 3 3" />
       <path className="la-file-code-corner__right" d="m9 22 3-3-3-3" />
-      <path className="la-file-code-corner__fx-ray" pathLength={1} d="M7.39 13.41L7.56 11.02" />
-      <path className="la-file-code-corner__fx-ray" pathLength={1} d="M10.96 15.04L12.66 13.34" />
-      <path className="la-file-code-corner__fx-ray" pathLength={1} d="M12.59 18.61L14.98 18.44" />
     </svg>
   )
 }

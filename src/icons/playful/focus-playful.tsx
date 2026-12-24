@@ -8,8 +8,10 @@ export interface FocusPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 
 // Macro shot: the brackets spread, the little ring turns out to be the heart of a flower and its petals pop open one
 // after another, the brackets lock on (as in the scan icons), and click, the picture is taken: the frame fills and
-// the flower is printed in it in white; then the petals fold away again.
+// the flower is printed in it in white; the print clears from the middle outwards and the petals fold away again.
 const css = `
+.la-focus-playful .la-focus-playful__fx-cover { opacity: 0; }
+.la-focus-playful .la-focus-playful__hole { transform: scale(0); transform-box: view-box; transform-origin: 12px 12px; }
 .la-focus-playful .la-focus-playful__tl { --x: -1; --y: -1; }
 .la-focus-playful .la-focus-playful__tr { --x: 1; --y: -1; }
 .la-focus-playful .la-focus-playful__br { --x: 1; --y: 1; }
@@ -23,28 +25,24 @@ const css = `
 .la-focus-playful .la-focus-playful__fx-p4 { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
 .la-focus-playful:hover .la-focus-playful__corner, .la-focus-playful.la-on .la-focus-playful__corner { animation: la-focus-playful-lock 1.35s both; }
 .la-focus-playful:hover .la-focus-playful__fx-photo, .la-focus-playful.la-on .la-focus-playful__fx-photo { animation: la-focus-playful-photo 1.35s steps(1, end) both; }
-.la-focus-playful:hover .la-focus-playful__live, .la-focus-playful.la-on .la-focus-playful__live { animation: la-focus-playful-live 1.35s steps(1, end) both; }
 .la-focus-playful:hover .la-focus-playful__ring, .la-focus-playful.la-on .la-focus-playful__ring { animation: la-focus-playful-thump 1.35s both; }
 .la-focus-playful:hover .la-focus-playful__fx-p0, .la-focus-playful.la-on .la-focus-playful__fx-p0 { animation: la-focus-playful-bloom-0 1.35s both; }
 .la-focus-playful:hover .la-focus-playful__fx-p1, .la-focus-playful.la-on .la-focus-playful__fx-p1 { animation: la-focus-playful-bloom-1 1.35s both; }
 .la-focus-playful:hover .la-focus-playful__fx-p2, .la-focus-playful.la-on .la-focus-playful__fx-p2 { animation: la-focus-playful-bloom-2 1.35s both; }
 .la-focus-playful:hover .la-focus-playful__fx-p3, .la-focus-playful.la-on .la-focus-playful__fx-p3 { animation: la-focus-playful-bloom-3 1.35s both; }
 .la-focus-playful:hover .la-focus-playful__fx-p4, .la-focus-playful.la-on .la-focus-playful__fx-p4 { animation: la-focus-playful-bloom-4 1.35s both; }
+.la-focus-playful:hover .la-focus-playful__fx-cover, .la-focus-playful.la-on .la-focus-playful__fx-cover { animation: la-focus-playful-photo 1.35s steps(1, end) both; }
+.la-focus-playful:hover .la-focus-playful__hole, .la-focus-playful.la-on .la-focus-playful__hole { animation: la-focus-playful-clear 1.35s both; }
 @keyframes la-focus-playful-lock {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  9.63%, 40% { transform: translate(calc(var(--x) * 1.6px), calc(var(--y) * 1.6px)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  45.93%, 68.89% { transform: translate(calc(var(--x) * .8px), calc(var(--y) * .8px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88.89%, 100% { transform: none; }
+  9.63%, 41.48% { transform: translate(calc(var(--x) * 1.6px), calc(var(--y) * 1.6px)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  47.41%, 72.96% { transform: translate(calc(var(--x) * .8px), calc(var(--y) * .8px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.11%, 100% { transform: none; }
 }
 @keyframes la-focus-playful-photo {
   0% { opacity: 0; }
-  53.33% { opacity: 1; }
-  66.67% { opacity: 0; }
-}
-@keyframes la-focus-playful-live {
-  0% { opacity: 1; }
-  53.33% { opacity: 0; }
-  66.67% { opacity: 1; }
+  51.11% { opacity: 1; }
+  73.33%, 100% { opacity: 0; }
 }
 @keyframes la-focus-playful-thump {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -54,45 +52,50 @@ const css = `
 @keyframes la-focus-playful-bloom-0 {
   0% { opacity: 0; transform: scale(.35); animation-timing-function: steps(1, end); }
   9.63% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.48%, 74.07% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.7% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
-  83.78%, 100% { opacity: 0; transform: scale(.35); }
+  21.48%, 74.07% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.15% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
+  88.22%, 100% { opacity: 0; transform: scale(.35); }
 }
 @keyframes la-focus-playful-bloom-1 {
   0% { opacity: 0; transform: scale(.35); animation-timing-function: steps(1, end); }
   13.7% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.56%, 75.93% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.56% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
-  85.63%, 100% { opacity: 0; transform: scale(.35); }
+  25.56%, 76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.07% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
+  90.15%, 100% { opacity: 0; transform: scale(.35); }
 }
 @keyframes la-focus-playful-bloom-2 {
   0% { opacity: 0; transform: scale(.35); animation-timing-function: steps(1, end); }
   17.78% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.63%, 77.78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.41% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
-  87.48%, 100% { opacity: 0; transform: scale(.35); }
+  29.63%, 77.93% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
+  92.07%, 100% { opacity: 0; transform: scale(.35); }
 }
 @keyframes la-focus-playful-bloom-3 {
   0% { opacity: 0; transform: scale(.35); animation-timing-function: steps(1, end); }
   21.85% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33.7%, 79.63% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  89.26% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
-  89.33%, 100% { opacity: 0; transform: scale(.35); }
+  33.7%, 79.85% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.93% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
+  94%, 100% { opacity: 0; transform: scale(.35); }
 }
 @keyframes la-focus-playful-bloom-4 {
   0% { opacity: 0; transform: scale(.35); animation-timing-function: steps(1, end); }
   25.93% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37.78%, 81.48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  91.11% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
-  91.19%, 100% { opacity: 0; transform: scale(.35); }
+  37.78%, 81.78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.85% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
+  95.93%, 100% { opacity: 0; transform: scale(.35); }
 }
-@media (prefers-reduced-motion: reduce) { .la-focus-playful .la-focus-playful__corner, .la-focus-playful .la-focus-playful__fx-photo, .la-focus-playful .la-focus-playful__live, .la-focus-playful .la-focus-playful__ring, .la-focus-playful .la-focus-playful__fx-p0, .la-focus-playful .la-focus-playful__fx-p1, .la-focus-playful .la-focus-playful__fx-p2, .la-focus-playful .la-focus-playful__fx-p3, .la-focus-playful .la-focus-playful__fx-p4 { animation: none !important; } }
+@keyframes la-focus-playful-clear {
+  0%, 58.52% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  72.96%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-focus-playful .la-focus-playful__hole, .la-focus-playful .la-focus-playful__fx-cover, .la-focus-playful .la-focus-playful__corner, .la-focus-playful .la-focus-playful__fx-photo, .la-focus-playful .la-focus-playful__ring, .la-focus-playful .la-focus-playful__fx-p0, .la-focus-playful .la-focus-playful__fx-p1, .la-focus-playful .la-focus-playful__fx-p2, .la-focus-playful .la-focus-playful__fx-p3, .la-focus-playful .la-focus-playful__fx-p4 { animation: none !important; } }
 `
 
 export function FocusPlayfulIcon({ size = 24, animate, className, ...props }: FocusPlayfulIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const printId = `la-focus-playful-print-${uid}`
   const heartId = `la-focus-playful-heart-${uid}`
+  const liveId = `la-focus-playful-live-${uid}`
 
   return (
     <svg
@@ -121,13 +124,19 @@ export function FocusPlayfulIcon({ size = 24, animate, className, ...props }: Fo
           </g>
           <circle cx="12" cy="12" r="4.900" fill="#fff" stroke="none" />
           <circle cx="12" cy="12" r="3" fill="none" stroke="#000" />
+          <circle className="la-focus-playful__hole" cx="12" cy="12" r="15" fill="#000" stroke="none" />
         </mask>
         <mask id={heartId} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
           <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
           <circle cx="12" cy="12" r="4.900" fill="#000" stroke="none" />
         </mask>
+        <mask id={liveId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <rect className="la-focus-playful__fx-cover" width="24" height="24" fill="#000" stroke="none" />
+          <circle className="la-focus-playful__hole" cx="12" cy="12" r="15" fill="#fff" stroke="none" />
+        </mask>
       </defs>
-      <g className="la-focus-playful__live">
+      <g mask={`url(#${liveId})`}>
         <circle className="la-focus-playful__ring" cx="12" cy="12" r="3" />
         <path className="la-focus-playful__corner la-focus-playful__tl" d="M3 7V5a2 2 0 0 1 2-2h2" />
         <path className="la-focus-playful__corner la-focus-playful__tr" d="M17 3h2a2 2 0 0 1 2 2v2" />

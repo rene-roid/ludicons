@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SquareChevronsLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,55 +6,41 @@ export interface SquareChevronsLeftIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// This way! A road sign lights up: ink floods the box to the left until it is solid, and in it the two chevrons flash
-// on in big white lamps, first the back one, then the front one, twice over; then the light runs out the same way and
-// the black pair is left as before. The chevrons are cut out of the ink wherever they overlap, so they are always
-// white on black or black on white.
+// This way: the front chevron leaves under the frame and the back one follows; the next pair comes in from the other
+// side in the same order and slows down into place, one after the other.
 const css = `
-.la-square-chevrons-left .la-square-chevrons-left__fx-ink, .la-square-chevrons-left .la-square-chevrons-left__fx-lit { opacity: 0; }
-.la-square-chevrons-left .la-square-chevrons-left__pair { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square-chevrons-left:hover .la-square-chevrons-left__pair, .la-square-chevrons-left.la-on .la-square-chevrons-left__pair { animation: la-square-chevrons-left-pair 1.12s both; }
-.la-square-chevrons-left:hover .la-square-chevrons-left__lamp-1, .la-square-chevrons-left.la-on .la-square-chevrons-left__lamp-1 { animation: la-square-chevrons-left-lamp-1 1.12s both; }
-.la-square-chevrons-left:hover .la-square-chevrons-left__lamp-2, .la-square-chevrons-left.la-on .la-square-chevrons-left__lamp-2 { animation: la-square-chevrons-left-lamp-2 1.12s both; }
-.la-square-chevrons-left:hover .la-square-chevrons-left__fx-ink, .la-square-chevrons-left.la-on .la-square-chevrons-left__fx-ink { animation: la-square-chevrons-left-ink 1.12s both; }
-@keyframes la-square-chevrons-left-pair {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  20.54% { transform: scale(1.3); animation-timing-function: steps(1, end); }
-  75.89% { transform: scale(1.3); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.36%, 100% { transform: none; }
+.la-square-chevrons-left .la-square-chevrons-left__fx-next-1, .la-square-chevrons-left .la-square-chevrons-left__fx-next-2 { opacity: 0; }
+.la-square-chevrons-left:hover .la-square-chevrons-left__front, .la-square-chevrons-left.la-on .la-square-chevrons-left__front { animation: la-square-chevrons-left-front 0.9s both; }
+.la-square-chevrons-left:hover .la-square-chevrons-left__back, .la-square-chevrons-left.la-on .la-square-chevrons-left__back { animation: la-square-chevrons-left-back 0.9s both; }
+.la-square-chevrons-left:hover .la-square-chevrons-left__fx-next-1, .la-square-chevrons-left.la-on .la-square-chevrons-left__fx-next-1 { animation: la-square-chevrons-left-next-1 0.9s both; }
+.la-square-chevrons-left:hover .la-square-chevrons-left__fx-next-2, .la-square-chevrons-left.la-on .la-square-chevrons-left__fx-next-2 { animation: la-square-chevrons-left-next-2 0.9s both; }
+@keyframes la-square-chevrons-left-front {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { transform: translate(1.2px, 0px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  88.89% { transform: translate(-21px, 0px); animation-timing-function: steps(1, end); }
+  89.11%, 100% { transform: none; }
 }
-@keyframes la-square-chevrons-left-lamp-1 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  20.54% { opacity: 0.28; animation-timing-function: steps(1, end); }
-  25.89% { opacity: 1; animation-timing-function: steps(1, end); }
-  45.54% { opacity: 0.28; animation-timing-function: steps(1, end); }
-  50.89% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+@keyframes la-square-chevrons-left-back {
+  0%, 7.78% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.44% { transform: translate(1.2px, 0px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  96.67% { transform: translate(-21px, 0px); animation-timing-function: steps(1, end); }
+  96.89%, 100% { transform: none; }
 }
-@keyframes la-square-chevrons-left-lamp-2 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  20.54% { opacity: 0.28; animation-timing-function: steps(1, end); }
-  34.82% { opacity: 1; animation-timing-function: steps(1, end); }
-  45.54% { opacity: 0.28; animation-timing-function: steps(1, end); }
-  59.82% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+@keyframes la-square-chevrons-left-next-1 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  16.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  89.11%, 100% { opacity: 0; }
 }
-@keyframes la-square-chevrons-left-ink {
-  0% { transform: translate(24px, 0px); opacity: 0; animation-timing-function: steps(1, end); }
-  0.09% { transform: translate(24px, 0px); opacity: 1; animation-timing-function: linear; }
-  1.79% { transform: translate(22px, 0px); opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19.64%, 80.36% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.43% { transform: translate(-22px, 0px); opacity: 1; animation-timing-function: steps(1, end); }
-  96.52%, 100% { opacity: 0; transform: none; }
+@keyframes la-square-chevrons-left-next-2 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  16.67% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.89%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-square-chevrons-left .la-square-chevrons-left__pair, .la-square-chevrons-left .la-square-chevrons-left__lamp-1, .la-square-chevrons-left .la-square-chevrons-left__lamp-2, .la-square-chevrons-left .la-square-chevrons-left__fx-ink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-chevrons-left .la-square-chevrons-left__front, .la-square-chevrons-left .la-square-chevrons-left__back, .la-square-chevrons-left .la-square-chevrons-left__fx-next-1, .la-square-chevrons-left .la-square-chevrons-left__fx-next-2 { animation: none !important; } }
 `
 
 export function SquareChevronsLeftIcon({ size = 24, animate, className, ...props }: SquareChevronsLeftIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const outsideId = `la-square-chevrons-left-outside-${uid}`
-  const cutoutId = `la-square-chevrons-left-cutout-${uid}`
-
+  const id = `la-square-chevrons-left-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,26 +57,19 @@ export function SquareChevronsLeftIcon({ size = 24, animate, className, ...props
     >
       <style>{css}</style>
       <defs>
-        <mask id={outsideId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="3" y="3" width="18" height="18" rx="2" fill="#fff" stroke="none" />
-          <rect className="la-square-chevrons-left__fx-ink" x="0" y="0" width="24" height="24" fill="#000" stroke="none" />
-        </mask>
-        <mask id={cutoutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="3" y="3" width="18" height="18" rx="2" fill="#fff" stroke="none" />
-          <g className="la-square-chevrons-left__pair" stroke="#000">
-            <path className="la-square-chevrons-left__lamp-1" d="m16 9-3 3 3 3" />
-            <path className="la-square-chevrons-left__lamp-2" d="m10 9-3 3 3 3" />
-          </g>
+        <mask id={`${id}-window`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="4" y="4" width="16" height="16" rx="1" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <g mask={`url(#${outsideId})`}>
-        <g className="la-square-chevrons-left__pair">
-          <path className="la-square-chevrons-left__lamp-1" d="m16 9-3 3 3 3" />
-          <path className="la-square-chevrons-left__lamp-2" d="m10 9-3 3 3 3" />
+      <g mask={`url(#${id}-window)`}>
+        <g className="la-square-chevrons-left__front">
+          <path d="m10 9-3 3 3 3" />
+          <path className="la-square-chevrons-left__fx-next-1" transform="translate(21 0)" d="m10 9-3 3 3 3" />
         </g>
-      </g>
-      <g mask={`url(#${cutoutId})`}>
-        <rect className="la-square-chevrons-left__fx-ink la-square-chevrons-left__fx-lit" x="0" y="0" width="24" height="24" fill="currentColor" stroke="none" />
+        <g className="la-square-chevrons-left__back">
+          <path d="m16 9-3 3 3 3" />
+          <path className="la-square-chevrons-left__fx-next-2" transform="translate(21 0)" d="m16 9-3 3 3 3" />
+        </g>
       </g>
       <rect width="18" height="18" x="3" y="3" rx="2" />
     </svg>

@@ -7,8 +7,9 @@ export interface IdCardLanyardPlayfulIconProps extends Omit<SVGProps<SVGSVGEleme
 }
 
 // Smile for the badge: the camera flashes and it is a bad one, only the eyes peep in at the bottom; it flashes again,
-// far too close, one big laughing face; the third flash gets the photo right.
+// far too close, nothing but eyes; the third flash gets the photo right. Each flash clears from the middle outwards.
 const css = `
+.la-id-card-lanyard-playful .la-id-card-lanyard-playful__hole { transform: scale(0); transform-box: view-box; transform-origin: 12px 13px; }
 .la-id-card-lanyard-playful { overflow: visible; }
 .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-low, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-close, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-flash { opacity: 0; }
 .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-close-in { transform-box: view-box; transform-origin: 12px 21px; }
@@ -23,71 +24,76 @@ const css = `
 .la-id-card-lanyard-playful:hover .la-id-card-lanyard-playful__fx-low-lid, .la-id-card-lanyard-playful.la-on .la-id-card-lanyard-playful__fx-low-lid { animation: la-id-card-lanyard-playful-fx-low-lid 1.15s steps(1, end) both; }
 .la-id-card-lanyard-playful:hover .la-id-card-lanyard-playful__fx-close, .la-id-card-lanyard-playful.la-on .la-id-card-lanyard-playful__fx-close { animation: la-id-card-lanyard-playful-fx-close 1.15s steps(1, end) both; }
 .la-id-card-lanyard-playful:hover .la-id-card-lanyard-playful__fx-close-in, .la-id-card-lanyard-playful.la-on .la-id-card-lanyard-playful__fx-close-in { animation: la-id-card-lanyard-playful-fx-close-in 1.15s both; }
-.la-id-card-lanyard-playful:hover .la-id-card-lanyard-playful__fx-close-jaw, .la-id-card-lanyard-playful.la-on .la-id-card-lanyard-playful__fx-close-jaw { animation: la-id-card-lanyard-playful-fx-close-jaw 1.15s both; }
+.la-id-card-lanyard-playful:hover .la-id-card-lanyard-playful__hole, .la-id-card-lanyard-playful.la-on .la-id-card-lanyard-playful__hole { animation: la-id-card-lanyard-playful-clear 1.15s both; }
 @keyframes la-id-card-lanyard-playful-person {
   0% { opacity: 1; }
   10.43% { opacity: 0; }
-  68.7%, 100% { opacity: 1; }
+  60.87%, 100% { opacity: 1; }
 }
 @keyframes la-id-card-lanyard-playful-person-in {
   0% { transform: none; animation-timing-function: steps(1, end); }
-  73.91% { transform: scale(.8); animation-timing-function: steps(1, end); }
-  74% { transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  85.22%, 100% { transform: none; }
+  60.87% { transform: scale(.7); animation-timing-function: cubic-bezier(.3, .2, .3, 1); }
+  86.96%, 100% { transform: none; }
 }
 @keyframes la-id-card-lanyard-playful-fx-flash {
   0% { opacity: 0; }
   10.43% { opacity: 1; }
-  15.65% { opacity: 0; }
-  39.13% { opacity: 1; }
-  44.35% { opacity: 0; }
-  68.7% { opacity: 1; }
-  73.91%, 100% { opacity: 0; }
+  18.7% { opacity: 0; }
+  36.52% { opacity: 1; }
+  44.78% { opacity: 0; }
+  60.87% { opacity: 1; }
+  77.39% { opacity: 0; }
+  100% { opacity: 0; }
 }
 @keyframes la-id-card-lanyard-playful-fx-star {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
   5.22% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   11.3% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   25.22% { transform: scale(0) rotate(45deg); animation-timing-function: steps(1, end); }
-  33.91% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53.91% { transform: scale(0) rotate(45deg); animation-timing-function: steps(1, end); }
-  63.48% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.57% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.48%, 100% { transform: scale(0) rotate(45deg); }
+  31.3% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  37.39% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  51.3% { transform: scale(0) rotate(45deg); animation-timing-function: steps(1, end); }
+  55.65% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  61.74% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.65%, 100% { transform: scale(0) rotate(45deg); }
 }
 @keyframes la-id-card-lanyard-playful-fx-low {
   0% { opacity: 0; }
-  15.65% { opacity: 1; }
-  39.13%, 100% { opacity: 0; }
+  10.43% { opacity: 1; }
+  36.52%, 100% { opacity: 0; }
 }
 @keyframes la-id-card-lanyard-playful-fx-low-in {
-  0% { transform: translateY(6px); animation-timing-function: steps(1, end); }
-  15.65% { transform: translateY(6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26.96%, 100% { transform: none; }
+  0%, 13.04% { transform: translateY(6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25.22%, 100% { transform: none; }
 }
 @keyframes la-id-card-lanyard-playful-fx-low-lid {
   0% { opacity: 0; }
-  30.43% { opacity: 1; }
-  34.78%, 100% { opacity: 0; }
+  28.7% { opacity: 1; }
+  33.04%, 100% { opacity: 0; }
 }
 @keyframes la-id-card-lanyard-playful-fx-close {
   0% { opacity: 0; }
-  44.35% { opacity: 1; }
-  68.7%, 100% { opacity: 0; }
+  36.52% { opacity: 1; }
+  60.87%, 100% { opacity: 0; }
 }
 @keyframes la-id-card-lanyard-playful-fx-close-in {
-  0% { transform: scale(.8); animation-timing-function: steps(1, end); }
-  44.35% { transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.91%, 100% { transform: none; }
+  0%, 38.26% { transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  48.7%, 100% { transform: none; }
 }
-@keyframes la-id-card-lanyard-playful-fx-close-jaw {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  55.65% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  60% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  64.35%, 100% { transform: none; }
+@keyframes la-id-card-lanyard-playful-clear {
+  0% { transform: scale(0); animation-timing-function: linear; }
+  10.43% { transform: scale(0); animation-timing-function: linear; }
+  13.04% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  18.7% { transform: none; animation-timing-function: steps(1, end); }
+  36.52% { transform: scale(0); animation-timing-function: linear; }
+  39.13% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  44.78% { transform: none; animation-timing-function: steps(1, end); }
+  60.87% { transform: scale(0); animation-timing-function: linear; }
+  65.22% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  77.39% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-id-card-lanyard-playful .la-id-card-lanyard-playful__person, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__person-in, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-flash, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-star, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-low, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-low-in, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-low-lid, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-close, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-close-in, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-close-jaw { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-id-card-lanyard-playful .la-id-card-lanyard-playful__hole, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__person, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__person-in, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-flash, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-star, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-low, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-low-in, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-low-lid, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-close, .la-id-card-lanyard-playful .la-id-card-lanyard-playful__fx-close-in { animation: none !important; } }
 `
 
 export function IdCardLanyardPlayfulIcon({ size = 24, animate, className, ...props }: IdCardLanyardPlayfulIconProps) {
@@ -116,7 +122,10 @@ export function IdCardLanyardPlayfulIcon({ size = 24, animate, className, ...pro
         <mask id={`${id}-close`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
           <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
           <path stroke="#000" strokeWidth={1.7} d="M9.6 14.2v.9M14.4 14.2v.9" />
-          <path className="la-id-card-lanyard-playful__fx-close-jaw" fill="#000" stroke="none" d="M8.4 17.2h7.2c0 2.4-1.5 3.6-3.6 3.6s-3.6-1.2-3.6-3.6z" />
+        </mask>
+        <mask id={`${id}-flash`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-id-card-lanyard-playful__hole" cx="12" cy="13" r="14" fill="#000" stroke="none" />
         </mask>
       </defs>
       <path d="M13.5 8h-3" />
@@ -137,7 +146,7 @@ export function IdCardLanyardPlayfulIcon({ size = 24, animate, className, ...pro
       <g className="la-id-card-lanyard-playful__fx-close" clipPath={`url(#${id}-photo)`}>
         <g className="la-id-card-lanyard-playful__fx-close-in"><circle className="la-id-card-lanyard-playful__fx-close-in-art" mask={`url(#${id}-close)`} cx="12" cy="17" r="6" fill="currentColor" stroke="none" /></g>
       </g>
-      <rect className="la-id-card-lanyard-playful__fx-flash" x="5" y="4" width="14" height="18" rx="2" fill="currentColor" />
+      <g mask={`url(#${id}-flash)`}><rect className="la-id-card-lanyard-playful__fx-flash" x="5" y="4" width="14" height="18" rx="2" fill="currentColor" /></g>
       <path className="la-id-card-lanyard-playful__fx-star" fill="currentColor" stroke="none" d="M21.5 -0.7000000000000002q0.55 3.65 4.2 4.2-3.65 0.55-4.2 4.2-0.55-3.65-4.2-4.2 3.65-0.55 4.2-4.2z" />
     </svg>
   )

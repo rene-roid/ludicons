@@ -7,25 +7,25 @@ export interface HardDriveDownloadIconProps extends Omit<SVGProps<SVGSVGElement>
 }
 
 // Downloading: the arrow lifts a little and plunges into the drive, its data floods out both ways from where it went
-// in until the drive is solid, the lights blink as it is written, and the next arrow comes down.
+// in until the drive is solid, and the next arrow is already coming down while the lights blink as it is written.
 const css = `
 .la-hard-drive-download .la-hard-drive-download__fx-full, .la-hard-drive-download .la-hard-drive-download__fx-level, .la-hard-drive-download .la-hard-drive-download__fx-led-1, .la-hard-drive-download .la-hard-drive-download__fx-led-2 { opacity: 0; }
 .la-hard-drive-download .la-hard-drive-download__fx-level { transform-box: fill-box; transform-origin: center; }
 .la-hard-drive-download .la-hard-drive-download__arrow { transform-box: view-box; transform-origin: 12px 2px; }
-.la-hard-drive-download:hover .la-hard-drive-download__arrow, .la-hard-drive-download.la-on .la-hard-drive-download__arrow { animation: la-hard-drive-download-run-arrow 1.2s both; }
-.la-hard-drive-download:hover .la-hard-drive-download__leds, .la-hard-drive-download.la-on .la-hard-drive-download__leds { animation: la-hard-drive-download-run-leds 1.2s both; }
-.la-hard-drive-download:hover .la-hard-drive-download__fx-full, .la-hard-drive-download.la-on .la-hard-drive-download__fx-full { animation: la-hard-drive-download-full 1.2s both; }
-.la-hard-drive-download:hover .la-hard-drive-download__drive, .la-hard-drive-download.la-on .la-hard-drive-download__drive { animation: la-hard-drive-download-run-drive 1.2s both; }
-.la-hard-drive-download:hover .la-hard-drive-download__fx-level, .la-hard-drive-download.la-on .la-hard-drive-download__fx-level { animation: la-hard-drive-download-level 1.2s both; }
-.la-hard-drive-download:hover .la-hard-drive-download__fx-led-1, .la-hard-drive-download.la-on .la-hard-drive-download__fx-led-1 { animation: la-hard-drive-download-led-1 1.2s both; }
-.la-hard-drive-download:hover .la-hard-drive-download__fx-led-2, .la-hard-drive-download.la-on .la-hard-drive-download__fx-led-2 { animation: la-hard-drive-download-led-2 1.2s both; }
+.la-hard-drive-download:hover .la-hard-drive-download__arrow, .la-hard-drive-download.la-on .la-hard-drive-download__arrow { animation: la-hard-drive-download-run-arrow 1.05s both; }
+.la-hard-drive-download:hover .la-hard-drive-download__leds, .la-hard-drive-download.la-on .la-hard-drive-download__leds { animation: la-hard-drive-download-run-leds 1.05s both; }
+.la-hard-drive-download:hover .la-hard-drive-download__fx-full, .la-hard-drive-download.la-on .la-hard-drive-download__fx-full { animation: la-hard-drive-download-full 1.05s both; }
+.la-hard-drive-download:hover .la-hard-drive-download__drive, .la-hard-drive-download.la-on .la-hard-drive-download__drive { animation: la-hard-drive-download-run-drive 1.05s both; }
+.la-hard-drive-download:hover .la-hard-drive-download__fx-level, .la-hard-drive-download.la-on .la-hard-drive-download__fx-level { animation: la-hard-drive-download-level 1.05s both; }
+.la-hard-drive-download:hover .la-hard-drive-download__fx-led-1, .la-hard-drive-download.la-on .la-hard-drive-download__fx-led-1 { animation: la-hard-drive-download-led-1 1.05s both; }
+.la-hard-drive-download:hover .la-hard-drive-download__fx-led-2, .la-hard-drive-download.la-on .la-hard-drive-download__fx-led-2 { animation: la-hard-drive-download-led-2 1.05s both; }
 @keyframes la-hard-drive-download-run-arrow {
   0% { transform:none; opacity:1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   12% { transform:translateY(-.9px); opacity:1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   29.9% { transform:translateY(13.5px); opacity:1; animation-timing-function: steps(1, end); }
   30% { transform:translateY(13.5px); opacity:0; animation-timing-function: steps(1, end); }
-  66% { transform:translateY(-.8px) scale(.3); opacity:1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86%, 100% { transform:none; opacity:1; }
+  36% { transform:translateY(-.8px) scale(.3); opacity:1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  62%, 100% { transform:none; opacity:1; }
 }
 @keyframes la-hard-drive-download-run-leds {
   0% { opacity:1; animation-timing-function: steps(1, end); }

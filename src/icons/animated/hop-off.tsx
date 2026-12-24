@@ -19,10 +19,9 @@ const css = `
 .la-hop-off:hover .la-hop-off__fx-hop-tier-3, .la-hop-off.la-on .la-hop-off__fx-hop-tier-3 { animation: la-hop-off-hop-tier-3 1.15s both; }
 .la-hop-off:hover .la-hop-off__fx-hop-tier-4, .la-hop-off.la-on .la-hop-off__fx-hop-tier-4 { animation: la-hop-off-hop-tier-4 1.15s both; }
 @keyframes la-hop-off-sign {
-  0%, 53% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56% { transform: translate(.9px, .9px); animation-timing-function: steps(1, end); }
-  69% { transform: translate(.9px, .9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  87%, 100% { transform: none; }
+  0%, 55% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64% { transform: translate(.6px, .6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { transform: none; }
 }
 @keyframes la-hop-off-cut {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -35,9 +34,9 @@ const css = `
   53%, 100% { opacity: 0; }
 }
 @keyframes la-hop-off-slash {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  9%, 47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  53%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  11%, 43% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  56%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-hop-off-hop-tier-1 {
   0% { opacity: 1; transform: none; fill: transparent; animation-timing-function: steps(1, end); }

@@ -6,50 +6,43 @@ export interface MessageSquareExclamationPointIconProps extends Omit<SVGProps<SV
   animate?: boolean
 }
 
-// SHOUTING: the bubble draws breath and bursts into the spiky balloon of a comic-book yell with the exclamation mark fat inside it,
-// then yells again, louder, white on solid ink, before it calms down.
-// The bubble pops up out of the tip of its tail, as if it had just come in (shared by message-*).
+// Attention: ink closes in from the outline until the message is one solid bubble, the stem of the exclamation
+// mark shoots down it in white and its dot lands under it, and after a beat the bubble opens up again from the
+// middle.
 const css = `
-.la-message-square-exclamation-point .la-message-square-exclamation-point__bubble { transform-box: view-box; transform-origin: 2.4px 21.6px; }
-.la-message-square-exclamation-point .la-message-square-exclamation-point__fx-yell, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-fat, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-loud { opacity: 0; }
-.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__bubble, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__bubble { animation: la-message-square-exclamation-point-bubble 1.2s both; }
-.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__calm, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__calm, .la-message-square-exclamation-point:hover .la-message-square-exclamation-point__mark, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__mark { animation: la-message-square-exclamation-point-calm 1.2s both; }
-.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__fx-yell, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__fx-yell { animation: la-message-square-exclamation-point-yell 1.2s both; }
-.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__fx-fat, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__fx-fat { animation: la-message-square-exclamation-point-fat 1.2s both; }
-.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__fx-loud, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__fx-loud { animation: la-message-square-exclamation-point-loud 1.2s both; }
-@keyframes la-message-square-exclamation-point-bubble {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 35% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.67% { transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 100% { transform: none; }
+.la-message-square-exclamation-point .la-message-square-exclamation-point__hole { transform-box: view-box; transform-origin: 12px 11px; }
+.la-message-square-exclamation-point .la-message-square-exclamation-point__fx-ink, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-stem, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-dot { opacity: 0; }
+.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__hole, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__hole { animation: la-message-square-exclamation-point-hole 1.05s both; }
+.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__fx-ink, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__fx-ink { animation: la-message-square-exclamation-point-ink 1.05s both; }
+.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__fx-stem, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__fx-stem { animation: la-message-square-exclamation-point-stem 1.05s both; }
+.la-message-square-exclamation-point:hover .la-message-square-exclamation-point__fx-dot, .la-message-square-exclamation-point.la-on .la-message-square-exclamation-point__fx-dot { animation: la-message-square-exclamation-point-dot 1.05s both; }
+@keyframes la-message-square-exclamation-point-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
+  16.19% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.95%, 100% { transform: none; }
 }
-@keyframes la-message-square-exclamation-point-calm {
+@keyframes la-message-square-exclamation-point-ink {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  7.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  80%, 100% { opacity: 1; }
+  97.05%, 100% { opacity: 0; }
 }
-@keyframes la-message-square-exclamation-point-yell {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  80%, 100% { opacity: 0; }
+@keyframes la-message-square-exclamation-point-stem {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; stroke-width: 2.4px; animation-timing-function: steps(1, end); }
+  12.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; stroke-width: 2.4px; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  25% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; stroke-width: 2px; }
 }
-@keyframes la-message-square-exclamation-point-fat {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  41.67%, 100% { opacity: 0; }
+@keyframes la-message-square-exclamation-point-dot {
+  0% { opacity: 0; transform: translateY(-3px); stroke-width: 0px; animation-timing-function: steps(1, end); }
+  23% { opacity: 1; transform: translateY(-3px); stroke-width: 0px; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  34.5% { opacity: 1; transform: none; stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 100% { opacity: 1; transform: none; stroke-width: 2px; }
 }
-@keyframes la-message-square-exclamation-point-loud {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  41.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  76.67%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-message-square-exclamation-point .la-message-square-exclamation-point__bubble, .la-message-square-exclamation-point .la-message-square-exclamation-point__calm, .la-message-square-exclamation-point .la-message-square-exclamation-point__mark, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-yell, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-fat, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-loud { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-message-square-exclamation-point .la-message-square-exclamation-point__hole, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-ink, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-stem, .la-message-square-exclamation-point .la-message-square-exclamation-point__fx-dot { animation: none !important; } }
 `
 
 export function MessageSquareExclamationPointIcon({ size = 24, animate, className, ...props }: MessageSquareExclamationPointIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const markId = `la-message-square-exclamation-point-mark-${uid}`
+  const id = `la-message-square-exclamation-point-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -67,22 +60,25 @@ export function MessageSquareExclamationPointIcon({ size = 24, animate, classNam
     >
       <style>{css}</style>
       <defs>
-        <mask id={markId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <path d="M12 6v5M12 14.9h.01" stroke="black" strokeWidth={3} />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-message-square-exclamation-point__fx-stem" pathLength={1} d="M12 7v4" />
+            <path className="la-message-square-exclamation-point__fx-dot" d="M12 15h.01" />
+            <path className="la-message-square-exclamation-point__hole" fill="#000" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <path className="la-message-square-exclamation-point__hole" fill="#fff" stroke="#fff" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
         </mask>
       </defs>
-      <g className="la-message-square-exclamation-point__bubble">
-        <path className="la-message-square-exclamation-point__calm" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
-        <g className="la-message-square-exclamation-point__mark">
-          <path d="M12 15h.01" />
-          <path d="M12 7v4" />
-        </g>
-        <path className="la-message-square-exclamation-point__fx-yell" d="M22.6 10.6 20.0 12.5 22.0 15.6 18.4 16.1 17.8 19.3 14.1 17.5 12.0 19.8 9.9 17.5 6.2 19.3 5.6 16.1 2.2 21.8 4.0 12.5 1.4 10.6 4.0 8.7 2.0 5.6 5.6 5.1 6.2 1.9 9.9 3.7 12.0 1.4 14.1 3.7 17.8 1.9 18.4 5.1 22.0 5.6 20.0 8.7z" />
-        <path className="la-message-square-exclamation-point__fx-fat" strokeWidth={2.9} d="M12 6.6v4.6M12 14.8h.01" />
-        <g mask={`url(#${markId})`}>
-          <path className="la-message-square-exclamation-point__fx-loud" fill="currentColor" d="M22.6 10.6 20.0 12.5 22.0 15.6 18.4 16.1 17.8 19.3 14.1 17.5 12.0 19.8 9.9 17.5 6.2 19.3 5.6 16.1 2.2 21.8 4.0 12.5 1.4 10.6 4.0 8.7 2.0 5.6 5.6 5.1 6.2 1.9 9.9 3.7 12.0 1.4 14.1 3.7 17.8 1.9 18.4 5.1 22.0 5.6 20.0 8.7z" />
-        </g>
+      <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+      <g mask={`url(#${id}-bare)`}>
+        <path d="M12 7v4" />
+        <path d="M12 15h.01" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-message-square-exclamation-point__fx-ink" fill="currentColor" stroke="none" d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
       </g>
     </svg>
   )

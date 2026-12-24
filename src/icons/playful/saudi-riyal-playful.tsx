@@ -27,25 +27,25 @@ const css = `
 @keyframes la-saudi-riyal-playful-sign {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   10.77% { transform: scale(.4); stroke-width: 3.6px; animation-timing-function: steps(1, end); }
-  83.08% { transform: scale(.4); stroke-width: 3.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.69%, 100% { transform: none; stroke-width: 2px; }
+  77% { transform: scale(.25); stroke-width: 3.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-saudi-riyal-playful-real {
   0% { opacity: 1; }
   10.77% { opacity: 0; }
-  83.08%, 100% { opacity: 1; }
+  77%, 100% { opacity: 1; }
 }
 @keyframes la-saudi-riyal-playful-fx-pot {
   0% { opacity: 0; }
   10.77% { opacity: 1; }
-  83.08%, 100% { opacity: 0; }
+  88%, 100% { opacity: 0; }
 }
 @keyframes la-saudi-riyal-playful-fx-pot-pop {
   0% { transform: scale(.6); animation-timing-function: steps(1, end); }
   10.77% { transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   19.23% { transform: none; animation-timing-function: steps(1, end); }
-  75.38% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.08%, 100% { transform: scale(.6); }
+  72% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { transform: scale(0); }
 }
 @keyframes la-saudi-riyal-playful-fx-pot-in {
   0% { transform: none; animation-timing-function: steps(1, end); }
@@ -74,12 +74,12 @@ const css = `
 @keyframes la-saudi-riyal-playful-fx-steam {
   0% { opacity: 0; }
   58.46% { opacity: 1; }
-  74.62%, 100% { opacity: 0; }
+  78%, 100% { opacity: 0; }
 }
 @keyframes la-saudi-riyal-playful-fx-steam-in {
-  0% { transform: translateY(1px); animation-timing-function: steps(1, end); }
-  58.46% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.62%, 100% { transform: translateY(-1.5px); }
+  0%, 58.46% { stroke-dasharray: 8.4 20; stroke-dashoffset: 8.4; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66% { stroke-dasharray: 8.4 20; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78%, 100% { stroke-dasharray: 8.4 20; stroke-dashoffset: -8.4; }
 }
 @media (prefers-reduced-motion: reduce) { .la-saudi-riyal-playful .la-saudi-riyal-playful__sign, .la-saudi-riyal-playful .la-saudi-riyal-playful__real, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-pot, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-pot-pop, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-pot-in, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-stream, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-stream-in, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-pot-coffee, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-steam, .la-saudi-riyal-playful .la-saudi-riyal-playful__fx-steam-in { animation: none !important; } }
 `

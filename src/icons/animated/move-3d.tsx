@@ -45,9 +45,9 @@ const css = `
 @keyframes la-move-3d-ink {
   0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
   5.81% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  24.42%, 74.42% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.35% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
-  95.93%, 100% { opacity: 0; transform: scale(0); }
+  24.42%, 68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  97% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-move-3d .la-move-3d__up, .la-move-3d .la-move-3d__right, .la-move-3d .la-move-3d__axes, .la-move-3d .la-move-3d__depth, .la-move-3d .la-move-3d__fx-ink-up, .la-move-3d .la-move-3d__fx-ink-right { animation: none !important; } }
 `

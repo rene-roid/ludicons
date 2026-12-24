@@ -21,9 +21,9 @@ const css = `
 .la-scan-text:hover .la-scan-text__fx-laser, .la-scan-text.la-on .la-scan-text__fx-laser { animation: la-scan-text-laser 0.96s both; }
 @keyframes la-scan-text-corner {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.54%, 68.75% { transform: translate(calc(var(--x) * 1.1px), calc(var(--y) * 1.1px)); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  75%, 78.13% { transform: translate(calc(var(--x) * -1.6px), calc(var(--y) * -1.6px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.88%, 100% { transform: none; }
+  13.54%, 64% { transform: translate(calc(var(--x) * 1.1px), calc(var(--y) * 1.1px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78%, 81% { transform: translate(calc(var(--x) * -1.6px), calc(var(--y) * -1.6px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: none; }
 }
 @keyframes la-scan-text-one {
   0%, 0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }

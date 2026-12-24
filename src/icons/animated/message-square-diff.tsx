@@ -13,15 +13,15 @@ const css = `
 .la-message-square-diff .la-message-square-diff__bubble { transform-box: view-box; transform-origin: 2.4px 21.6px; }
 .la-message-square-diff .la-message-square-diff__minus, .la-message-square-diff .la-message-square-diff__plus { transform-box: fill-box; transform-origin: center; }
 .la-message-square-diff .la-message-square-diff__fx-old, .la-message-square-diff .la-message-square-diff__fx-new { opacity: 0; }
-.la-message-square-diff:hover .la-message-square-diff__bubble, .la-message-square-diff.la-on .la-message-square-diff__bubble { animation: la-message-square-diff-bubble 1.2s both; }
-.la-message-square-diff:hover .la-message-square-diff__shift-a, .la-message-square-diff.la-on .la-message-square-diff__shift-a { animation: la-message-square-diff-shift-a 1.2s both; }
-.la-message-square-diff:hover .la-message-square-diff__minus, .la-message-square-diff.la-on .la-message-square-diff__minus { animation: la-message-square-diff-minus 1.2s both; }
-.la-message-square-diff:hover .la-message-square-diff__plus, .la-message-square-diff.la-on .la-message-square-diff__plus { animation: la-message-square-diff-plus 1.2s both; }
-.la-message-square-diff:hover .la-message-square-diff__fx-old, .la-message-square-diff.la-on .la-message-square-diff__fx-old { animation: la-message-square-diff-old 1.2s both; }
-.la-message-square-diff:hover .la-message-square-diff__fx-new, .la-message-square-diff.la-on .la-message-square-diff__fx-new { animation: la-message-square-diff-new 1.2s both; }
+.la-message-square-diff:hover .la-message-square-diff__bubble, .la-message-square-diff.la-on .la-message-square-diff__bubble { animation: la-message-square-diff-bubble 1.1s both; }
+.la-message-square-diff:hover .la-message-square-diff__shift-a, .la-message-square-diff.la-on .la-message-square-diff__shift-a { animation: la-message-square-diff-shift-a 1.1s both; }
+.la-message-square-diff:hover .la-message-square-diff__minus, .la-message-square-diff.la-on .la-message-square-diff__minus { animation: la-message-square-diff-minus 1.1s both; }
+.la-message-square-diff:hover .la-message-square-diff__plus, .la-message-square-diff.la-on .la-message-square-diff__plus { animation: la-message-square-diff-plus 1.1s both; }
+.la-message-square-diff:hover .la-message-square-diff__fx-old, .la-message-square-diff.la-on .la-message-square-diff__fx-old { animation: la-message-square-diff-old 1.1s both; }
+.la-message-square-diff:hover .la-message-square-diff__fx-new, .la-message-square-diff.la-on .la-message-square-diff__fx-new { animation: la-message-square-diff-new 1.1s both; }
 @keyframes la-message-square-diff-bubble {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.5% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  7.5% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   20%, 100% { transform: none; }
 }
 @keyframes la-message-square-diff-shift-a {

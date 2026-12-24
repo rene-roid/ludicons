@@ -6,31 +6,31 @@ export interface OctagonExclamationPointIconProps extends Omit<SVGProps<SVGSVGEl
   animate?: boolean
 }
 
-// Alarm: the mark crouches and jumps, and the sign flashes solid behind it; it goes out, the mark jumps again and the
-// sign flashes solid a second time and stays lit for a beat before the light draws back in.
+// Attention: the mark crouches and jumps up, and the sign floods solid around it from the middle; the mark comes
+// down again, the sign stays lit for a beat, and it clears from the middle out.
 const css = `
+.la-octagon-exclamation-point__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
 .la-octagon-exclamation-point__fx-paint { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
 .la-octagon-exclamation-point:hover .la-octagon-exclamation-point__mark, .la-octagon-exclamation-point.la-on .la-octagon-exclamation-point__mark { animation: la-octagon-exclamation-point-jump 1.15s both; }
 @keyframes la-octagon-exclamation-point-jump {
 0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-8% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-17%, 20% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-29%, 34% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-43%, 46% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-56%, 100% { transform: none; }
+13% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+30%, 42% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+64%, 100% { transform: none; }
 }
 @keyframes la-octagon-exclamation-point-paint {
-0%, 7.9% { opacity: 0; transform: scale(.15); }
-8% { opacity: 1; transform: scale(.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-15%, 27.9% { opacity: 1; transform: none; }
-28%, 33.9% { opacity: 0; transform: scale(.15); }
-34% { opacity: 1; transform: scale(.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-41%, 79% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
-90% { opacity: 1; transform: scale(.15); }
-90.1%, 100% { opacity: 0; transform: scale(.15); }
+0%, 23.9% { opacity: 0; transform: scale(.02); }
+24% { opacity: 1; transform: scale(.02); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+42%, 96% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+96.1%, 100% { opacity: 0; transform: none; }
 }
 .la-octagon-exclamation-point:hover .la-octagon-exclamation-point__fx-paint, .la-octagon-exclamation-point.la-on .la-octagon-exclamation-point__fx-paint { animation: la-octagon-exclamation-point-paint 1.15s both; }
-@media (prefers-reduced-motion: reduce) { .la-octagon-exclamation-point .la-octagon-exclamation-point__mark, .la-octagon-exclamation-point .la-octagon-exclamation-point__fx-paint { animation: none !important; } }
+@keyframes la-octagon-exclamation-point-hole {
+0%, 69% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+95%, 100% { transform: none; }
+}
+.la-octagon-exclamation-point:hover .la-octagon-exclamation-point__hole, .la-octagon-exclamation-point.la-on .la-octagon-exclamation-point__hole { animation: la-octagon-exclamation-point-hole 1.15s both; }
+@media (prefers-reduced-motion: reduce) { .la-octagon-exclamation-point .la-octagon-exclamation-point__mark, .la-octagon-exclamation-point .la-octagon-exclamation-point__fx-paint, .la-octagon-exclamation-point .la-octagon-exclamation-point__hole { animation: none !important; } }
 `
 
 export function OctagonExclamationPointIcon({ size = 24, animate, className, ...props }: OctagonExclamationPointIconProps) {
@@ -57,10 +57,12 @@ export function OctagonExclamationPointIcon({ size = 24, animate, className, ...
         <mask id={paperId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
           <g className="la-octagon-exclamation-point__mark"><path stroke="#000" d="M12 16h.01" /><path stroke="#000" d="M12 8v4" /></g>
+          <path className="la-octagon-exclamation-point__hole" d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" fill="#000" stroke="none" />
         </mask>
         <mask id={inkId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
           <path className="la-octagon-exclamation-point__fx-paint" d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" fill="#000" stroke="none" />
+          <path className="la-octagon-exclamation-point__hole" d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" fill="#fff" stroke="none" />
         </mask>
       </defs>
       <g mask={`url(#${paperId})`}>

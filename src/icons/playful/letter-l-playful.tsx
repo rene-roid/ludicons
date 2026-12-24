@@ -27,57 +27,47 @@ const css = `
 .la-letter-l-playful:hover .la-letter-l-playful__llama, .la-letter-l-playful.la-on .la-letter-l-playful__llama { animation: la-letter-l-playful-bob 1.3s both; }
 .la-letter-l-playful:hover .la-letter-l-playful__letter, .la-letter-l-playful.la-on .la-letter-l-playful__letter { animation: la-letter-l-playful-wool 1.3s both; }
 @keyframes la-letter-l-playful-head {
-  0% { opacity: 0; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  14.62% { opacity: 1; transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.85% { opacity: 1; transform: none; animation-timing-function: linear; }
-  76.15% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.08% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  83.15%, 100% { opacity: 0; transform: scale(0.2); }
+  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
+  14.62% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  23.85%, 73.85% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  83.85% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  83.92%, 100% { opacity: 0; transform: scale(0); }
 }
 @keyframes la-letter-l-playful-trot-a {
-  0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  11.54% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.54% { opacity: 1; transform: none; animation-timing-function: linear; }
-  29.23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.15% { opacity: 1; transform: rotate(17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45.38% { opacity: 1; transform: rotate(-17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  54.62% { opacity: 1; transform: rotate(17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.85% { opacity: 1; transform: rotate(-17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71.54% { opacity: 1; transform: none; animation-timing-function: linear; }
-  76.92% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.85% { opacity: 1; transform: translate(0px, -5px); animation-timing-function: steps(1, end); }
-  83.92%, 100% { opacity: 0; transform: translate(0px, -4px); }
+  0% { opacity: 0; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; animation-timing-function: steps(1, end); }
+  11.54% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.54%, 29.23% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36.15% { opacity: 1; transform: rotate(17deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.38% { opacity: 1; transform: rotate(-17deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54.62% { opacity: 1; transform: rotate(17deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.62%, 71.54% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  81.54% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; animation-timing-function: steps(1, end); }
+  81.62%, 100% { opacity: 0; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; }
 }
 @keyframes la-letter-l-playful-trot-b {
-  0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  11.54% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.54% { opacity: 1; transform: none; animation-timing-function: linear; }
-  29.23% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.15% { opacity: 1; transform: rotate(-17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45.38% { opacity: 1; transform: rotate(17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  54.62% { opacity: 1; transform: rotate(-17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.85% { opacity: 1; transform: rotate(17deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71.54% { opacity: 1; transform: none; animation-timing-function: linear; }
-  76.92% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.85% { opacity: 1; transform: translate(0px, -5px); animation-timing-function: steps(1, end); }
-  83.92%, 100% { opacity: 0; transform: translate(0px, -4px); }
+  0% { opacity: 0; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; animation-timing-function: steps(1, end); }
+  11.54% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  21.54%, 29.23% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36.15% { opacity: 1; transform: rotate(-17deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.38% { opacity: 1; transform: rotate(17deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54.62% { opacity: 1; transform: rotate(-17deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.62%, 71.54% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  81.54% { opacity: 1; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; animation-timing-function: steps(1, end); }
+  81.62%, 100% { opacity: 0; transform: rotate(0deg); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1; }
 }
 @keyframes la-letter-l-playful-bob {
-  0% { transform: none; animation-timing-function: linear; }
-  29.23% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  32.31% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.92% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.54% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  46.15% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50.77% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55.38% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60% { transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64.62%, 100% { transform: none; }
+  0%, 29.23% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33.08% { transform: translateY(-.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.46% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43.85% { transform: translateY(-.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  49.23% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.38% { transform: translateY(-.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.08%, 100% { transform: none; }
 }
 @keyframes la-letter-l-playful-wool {
   0% { transform: none; stroke-dasharray: 27.7 60; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.38%, 76.92% { transform: translate(.5px, -4.5px); stroke-dasharray: 21.1 60; stroke-dashoffset: -6; stroke-width: 4.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.85%, 100% { transform: none; stroke-dasharray: 27.7 60; stroke-dashoffset: 0; stroke-width: 2px; }
+  15.38%, 80% { transform: translate(.5px, -4.5px); stroke-dasharray: 21.1 60; stroke-dashoffset: -6; stroke-width: 4.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.69%, 100% { transform: none; stroke-dasharray: 27.7 60; stroke-dashoffset: 0; stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-letter-l-playful .la-letter-l-playful__fx-head, .la-letter-l-playful .la-letter-l-playful__fx-leg-a, .la-letter-l-playful .la-letter-l-playful__fx-leg-b, .la-letter-l-playful .la-letter-l-playful__fx-leg-c, .la-letter-l-playful .la-letter-l-playful__fx-leg-d, .la-letter-l-playful .la-letter-l-playful__llama, .la-letter-l-playful .la-letter-l-playful__letter { animation: none !important; } }
 `
@@ -106,10 +96,10 @@ export function LetterLPlayfulIcon({ size = 24, animate, className, ...props }: 
         </mask>
       </defs>
       <g className="la-letter-l-playful__llama">
-        <path className="la-letter-l-playful__fx-leg-a" strokeWidth={2.4} d="M7.2 15v6.2" />
-        <path className="la-letter-l-playful__fx-leg-b" strokeWidth={2.4} d="M10.4 15v6.2" />
-        <path className="la-letter-l-playful__fx-leg-c" strokeWidth={2.4} d="M15.6 15v6.2" />
-        <path className="la-letter-l-playful__fx-leg-d" strokeWidth={2.4} d="M18.8 15v6.2" />
+        <path className="la-letter-l-playful__fx-leg-a" strokeWidth={2.4} pathLength={1} d="M7.2 15v6.2" />
+        <path className="la-letter-l-playful__fx-leg-b" strokeWidth={2.4} pathLength={1} d="M10.4 15v6.2" />
+        <path className="la-letter-l-playful__fx-leg-c" strokeWidth={2.4} pathLength={1} d="M15.6 15v6.2" />
+        <path className="la-letter-l-playful__fx-leg-d" strokeWidth={2.4} pathLength={1} d="M18.8 15v6.2" />
         <path className="la-letter-l-playful__letter" d="M6 4v15a1 1 0 0 0 1 1h11" />
         <g mask={`url(#la-letter-l-playful-eye-${uid})`}>
           <path className="la-letter-l-playful__fx-head" fill="currentColor" stroke="none" d="M4.9 3.2 4.9 1.6a.7.7 0 0 1 1.3-.4l.9 1.6.4-1.6a.7.7 0 0 1 1.3.1l.4 2.7V8H4.5L2.9 7.7a1.8 1.8 0 0 1-.2-3.5z" />

@@ -30,7 +30,8 @@ const css = `
 @keyframes la-letter-b-playful-wing-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   20.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  76%, 100% { opacity: 1; }
+  76% { opacity: 0; animation-timing-function: ease-in; }
+  87%, 100% { opacity: 1; }
 }
 @keyframes la-letter-b-playful-twin {
   0% { transform: translateX(6px) scaleX(-.01); animation-timing-function: steps(1, end); }
@@ -43,13 +44,15 @@ const css = `
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   8% { opacity: 1; animation-timing-function: steps(1, end); }
   20.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  76% { opacity: 1; animation-timing-function: steps(1, end); }
+  76% { opacity: 0; animation-timing-function: linear; }
+  81% { opacity: 1; animation-timing-function: steps(1, end); }
   85.6%, 100% { opacity: 0; }
 }
 @keyframes la-letter-b-playful-fly-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   20.8% { opacity: 1; animation-timing-function: steps(1, end); }
-  76%, 100% { opacity: 0; }
+  76.0% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  89%, 100% { opacity: 0; }
 }
 @keyframes la-letter-b-playful-flap-r {
   0% { transform: none; animation-timing-function: linear; }

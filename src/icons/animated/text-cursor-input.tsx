@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface TextCursorInputIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,50 +6,51 @@ export interface TextCursorInputIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Typing into the field: the cursor blinks, then jumps along the field a letter at a time with the text appearing
-// behind it, blinks at the end of the word, and the word is sent: it vanishes and the cursor is home. While it types,
-// a whole field stands in for the two halves, so the word sits in a closed box and the outline does not read as an E
-// with the text.
+// Typing: the cursor moves along the field in three short steps, leaving a line of text behind it, waits a moment,
+// and runs back over the text to where it was. The field stays open around it.
 const css = `
-.la-text-cursor-input .la-text-cursor-input__fx-field, .la-text-cursor-input .la-text-cursor-input__fx-text { opacity: 0; }
-.la-text-cursor-input:hover .la-text-cursor-input__halves, .la-text-cursor-input.la-on .la-text-cursor-input__halves { animation: la-text-cursor-input-halves 1.3s steps(1, end) both; }
-.la-text-cursor-input:hover .la-text-cursor-input__fx-field, .la-text-cursor-input.la-on .la-text-cursor-input__fx-field { animation: la-text-cursor-input-field 1.3s steps(1, end) both; }
-.la-text-cursor-input:hover .la-text-cursor-input__cursor, .la-text-cursor-input.la-on .la-text-cursor-input__cursor { animation: la-text-cursor-input-move 1.3s both, la-text-cursor-input-blink 1.3s steps(1, end) both; }
-.la-text-cursor-input:hover .la-text-cursor-input__fx-text, .la-text-cursor-input.la-on .la-text-cursor-input__fx-text { animation: la-text-cursor-input-text 1.3s steps(1, end) both, la-text-cursor-input-type 1.3s both; }
-@keyframes la-text-cursor-input-halves {
-  0% { opacity: 1; }
-  16% { opacity: 0; }
-  78%, 100% { opacity: 1; }
+.la-text-cursor-input .la-text-cursor-input__fx-edge-a, .la-text-cursor-input .la-text-cursor-input__fx-edge-b, .la-text-cursor-input .la-text-cursor-input__fx-text { opacity: 0; }
+.la-text-cursor-input:hover .la-text-cursor-input__cursor, .la-text-cursor-input.la-on .la-text-cursor-input__cursor { animation: la-text-cursor-input-cursor 1s both; }
+.la-text-cursor-input:hover .la-text-cursor-input__right, .la-text-cursor-input.la-on .la-text-cursor-input__right { animation: la-text-cursor-input-right 1s both; }
+.la-text-cursor-input:hover .la-text-cursor-input__fx-edge-a, .la-text-cursor-input.la-on .la-text-cursor-input__fx-edge-a, .la-text-cursor-input:hover .la-text-cursor-input__fx-edge-b, .la-text-cursor-input.la-on .la-text-cursor-input__fx-edge-b { animation: la-text-cursor-input-edge-a 1s both; }
+.la-text-cursor-input:hover .la-text-cursor-input__type, .la-text-cursor-input.la-on .la-text-cursor-input__type { animation: la-text-cursor-input-type 1s both; }
+.la-text-cursor-input:hover .la-text-cursor-input__fx-text, .la-text-cursor-input.la-on .la-text-cursor-input__fx-text { animation: la-text-cursor-input-text 1s both; }
+@keyframes la-text-cursor-input-cursor {
+  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  15%, 21% { transform: translate(2px, 0px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30%, 36% { transform: translate(4px, 0px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  45%, 62% { transform: translate(6px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-text-cursor-input-field {
-  0% { opacity: 0; }
-  16% { opacity: 1; }
-  78%, 100% { opacity: 0; }
+@keyframes la-text-cursor-input-right {
+  0%, 6% { stroke-dasharray: 24.38 99; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  15%, 21% { stroke-dasharray: 20.38 99; stroke-dashoffset: -2; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30%, 36% { stroke-dasharray: 16.38 99; stroke-dashoffset: -4; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  45%, 62% { stroke-dasharray: 12.38 99; stroke-dashoffset: -6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { stroke-dasharray: 24.38 99; stroke-dashoffset: 0; }
 }
-@keyframes la-text-cursor-input-move {
-  0%, 16% { transform: none; animation-timing-function: steps(4, start); }
-  52%, 78% { transform: translateX(8px); animation-timing-function: steps(1, start); }
-  78.1%, 100% { transform: none; }
-}
-@keyframes la-text-cursor-input-blink {
-  0% { opacity: 1; }
-  5% { opacity: 0; }
-  12% { opacity: 1; }
-  61% { opacity: 0; }
-  68% { opacity: 1; }
-  86% { opacity: 0; }
-  93%, 100% { opacity: 1; }
-}
-@keyframes la-text-cursor-input-text {
-  0% { opacity: 0; }
-  16% { opacity: 1; }
-  78%, 100% { opacity: 0; }
+@keyframes la-text-cursor-input-edge-a {
+  0%, 6% { opacity: 1; stroke-dasharray: 0.01 99; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  15%, 21% { opacity: 1; stroke-dasharray: 2 99; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30%, 36% { opacity: 1; stroke-dasharray: 4 99; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  45%, 62% { opacity: 1; stroke-dasharray: 6 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { opacity: 1; stroke-dasharray: 0.01 99; }
 }
 @keyframes la-text-cursor-input-type {
-  0%, 16% { stroke-dasharray: 9 20; stroke-dashoffset: 8; animation-timing-function: steps(4, start); }
-  52%, 100% { stroke-dasharray: 9 20; stroke-dashoffset: 0; }
+  0%, 6% { stroke-width: 0px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15%, 79% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93% { stroke-width: 0px; animation-timing-function: steps(1, end); }
+  96.2%, 100% { stroke-width: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-text-cursor-input .la-text-cursor-input__halves, .la-text-cursor-input .la-text-cursor-input__fx-field, .la-text-cursor-input .la-text-cursor-input__cursor, .la-text-cursor-input .la-text-cursor-input__fx-text { animation: none !important; } }
+@keyframes la-text-cursor-input-text {
+  0%, 6% { opacity: 1; stroke-dasharray: 0.01 99; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  15%, 21% { opacity: 1; stroke-dasharray: 1.6 99; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30%, 36% { opacity: 1; stroke-dasharray: 3.6 99; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  45%, 62% { opacity: 1; stroke-dasharray: 5.6 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { opacity: 1; stroke-dasharray: 0.01 99; animation-timing-function: steps(1, end); }
+  96.1%, 100% { opacity: 0; stroke-dasharray: .01 99; }
+}
+@media (prefers-reduced-motion: reduce) { .la-text-cursor-input .la-text-cursor-input__cursor, .la-text-cursor-input .la-text-cursor-input__right, .la-text-cursor-input .la-text-cursor-input__fx-edge-a, .la-text-cursor-input .la-text-cursor-input__fx-edge-b, .la-text-cursor-input .la-text-cursor-input__type, .la-text-cursor-input .la-text-cursor-input__fx-text { animation: none !important; } }
 `
 
 export function TextCursorInputIcon({ size = 24, animate, className, ...props }: TextCursorInputIconProps) {
@@ -68,12 +69,13 @@ export function TextCursorInputIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
-      <g className="la-text-cursor-input__halves">
-        <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" />
-        <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" />
+      <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" />
+      <path className="la-text-cursor-input__right" d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" />
+      <path className="la-text-cursor-input__fx-edge-a" d="M5 8h7" />
+      <path className="la-text-cursor-input__fx-edge-b" d="M5 16h7" />
+      <g className="la-text-cursor-input__type">
+        <path className="la-text-cursor-input__fx-text" d="M6.2 12h6" />
       </g>
-      <rect className="la-text-cursor-input__fx-field" x="2" y="8" width="20" height="8" rx="2" />
-      <path className="la-text-cursor-input__fx-text" strokeWidth={2.5} strokeLinecap="butt" d="M5 12h9" />
       <g className="la-text-cursor-input__cursor">
         <path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" />
         <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" />

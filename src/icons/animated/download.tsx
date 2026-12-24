@@ -1,4 +1,5 @@
-import { useId, type SVGProps } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface DownloadIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,76 +7,43 @@ export interface DownloadIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Downloaded: the arrow winds up and dives into the tray, the tray fills up with what it brought until it is solid,
-// and a tick is drawn over it, done; then the tray empties and the next arrow comes down.
+// Down it comes: the arrow draws back and dives into the tray, which dips and fills with what it brought, while the
+// next arrow is already coming down; then the tray empties.
 const css = `
-.la-download .la-download__fx-full, .la-download .la-download__fx-tick { opacity: 0; }
-.la-download .la-download__fx-next-shaft, .la-download .la-download__fx-next-head { opacity: 0; }
-.la-download:hover .la-download__arrow, .la-download.la-on .la-download__arrow { animation: la-download-arrow 1.2s both; }
-.la-download:hover .la-download__tray, .la-download.la-on .la-download__tray { animation: la-download-tray 1.2s both; }
-.la-download:hover .la-download__fx-full, .la-download.la-on .la-download__fx-full { animation: la-download-fx-full 1.2s both; }
-.la-download:hover .la-download__level, .la-download.la-on .la-download__level { animation: la-download-level 1.2s both; }
-.la-download:hover .la-download__fx-tick, .la-download.la-on .la-download__fx-tick { animation: la-download-fx-tick 1.2s both; }
-.la-download:hover .la-download__fx-next-shaft, .la-download.la-on .la-download__fx-next-shaft { animation: la-download-fx-next-shaft 1.2s both; }
-.la-download:hover .la-download__fx-next-head, .la-download.la-on .la-download__fx-next-head { animation: la-download-fx-next-head 1.2s both; }
-@keyframes la-download-arrow {
+.la-download .la-download__fx-first { opacity: 0; }
+.la-download .la-download__arrow { transform-box: view-box; transform-origin: 12px 2px; }
+.la-download .la-download__fx-ink { opacity: 0; }
+.la-download:hover .la-download__fx-first, .la-download.la-on .la-download__fx-first { animation: la-download-fx-first 0.9s both; }
+.la-download:hover .la-download__arrow, .la-download.la-on .la-download__arrow { animation: la-download-arrow 0.9s both; }
+.la-download:hover .la-download__tray, .la-download.la-on .la-download__tray { animation: la-download-tray 0.9s both; }
+.la-download:hover .la-download__fx-ink, .la-download.la-on .la-download__fx-ink { animation: la-download-fx-ink 0.9s both; }
+@keyframes la-download-fx-first {
   0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  9.17% { opacity: 1; transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  24.17% { opacity: 1; transform: translateY(18px); animation-timing-function: steps(1, end); }
-  24.25% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  95.83% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+  12.22% { opacity: 1; transform: translate(0px, -1.5px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  28.89% { opacity: 1; transform: translate(0px, 19px); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(0px, 19px); }
+}
+@keyframes la-download-arrow {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  26.67% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.25, .5, .2, 1); }
+  66.67%, 100% { opacity: 1; transform: none; }
 }
 @keyframes la-download-tray {
   0% { transform: none; animation-timing-function: linear; }
-  19.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.33% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35% { transform: none; }
-  100% { transform: none; }
+  25% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  32.22% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47.78%, 100% { transform: none; }
 }
-@keyframes la-download-fx-full {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  18.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  84.17% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-download-fx-ink {
+  0%, 24.44% { opacity: 1; transform: translate(0px, 5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40%, 62.22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.56%, 100% { opacity: 1; transform: translate(0px, 5px); }
 }
-@keyframes la-download-level {
-  0% { transform: translateY(9px); animation-timing-function: linear; }
-  18.33% { transform: translateY(9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.67% { transform: none; animation-timing-function: linear; }
-  73.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.17% { transform: translateY(9px); animation-timing-function: steps(1, end); }
-  85% { transform: none; }
-  100% { transform: none; }
-}
-@keyframes la-download-fx-tick {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.6; stroke-dashoffset: .95; animation-timing-function: steps(1, end); }
-  37.5% { opacity: 1; stroke-dasharray: 1.05 1.6; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  52.5% { opacity: 1; stroke-dasharray: 1.05 1.6; stroke-dashoffset: 0; animation-timing-function: linear; }
-  69.17% { opacity: 1; stroke-dasharray: 1.05 1.6; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77.5% { opacity: 1; stroke-dasharray: 1.05 1.6; stroke-dashoffset: -.95; animation-timing-function: steps(1, end); }
-  77.58% { opacity: 0; stroke-dasharray: 1.05 1.6; stroke-dashoffset: -.95; }
-  100% { opacity: 0; stroke-dasharray: 1.05 1.6; stroke-dashoffset: -.95; }
-}
-@keyframes la-download-fx-next-shaft {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.6; stroke-dashoffset: -.708; animation-timing-function: steps(1, end); }
-  78.33% { opacity: 1; stroke-dasharray: 1.05 1.6; stroke-dashoffset: -.708; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  95% { opacity: 1; stroke-dasharray: 1.05 1.6; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  95.83% { opacity: 0; stroke-dasharray: 1.05 1.6; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: 1.05 1.6; stroke-dashoffset: 0; }
-}
-@keyframes la-download-fx-next-head {
-  0% { opacity: 0; transform: translateY(-8.5px); animation-timing-function: steps(1, end); }
-  78.33% { opacity: 1; transform: translateY(-8.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  95% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  95.83% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-download .la-download__arrow, .la-download .la-download__tray, .la-download .la-download__fx-full, .la-download .la-download__level, .la-download .la-download__fx-tick, .la-download .la-download__fx-next-shaft, .la-download .la-download__fx-next-head { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-download .la-download__fx-first, .la-download .la-download__arrow, .la-download .la-download__tray, .la-download .la-download__fx-ink { animation: none !important; } }
 `
 
 export function DownloadIcon({ size = 24, animate, className, ...props }: DownloadIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const id = `la-download-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -92,24 +60,26 @@ export function DownloadIcon({ size = 24, animate, className, ...props }: Downlo
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-download-floor-${uid}`}><path d="M0 0h24v20.5H0z" /></clipPath>
-        <clipPath id={`la-download-fill-${uid}`}><rect className="la-download__level" x="0" y="14" width="24" height="10" /></clipPath>
+        <clipPath id={`${id}-floor`}>
+          <path d="M0 0h24v20.5H0z" />
+        </clipPath>
+        <clipPath id={`${id}-inside`}>
+          <path d="M3 15h18v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </clipPath>
       </defs>
-      <g clipPath={`url(#la-download-floor-${uid})`}>
-        <g className="la-download__arrow">
-          <path d="M12 15V3" />
-          <path d="m7 10 5 5 5-5" />
-        </g>
+      <g clipPath={`url(#${id}-floor)`}>
+        <path className="la-download__fx-first" d="M12 3v12M7 10l5 5 5-5" />
       </g>
-      <path className="la-download__fx-next-shaft" pathLength={1} d="M12 15V3" />
-      <path className="la-download__fx-next-head" d="m7 10 5 5 5-5" />
+      <g className="la-download__arrow">
+        <path d="M12 15V3" />
+        <path d="m7 10 5 5 5-5" />
+      </g>
       <g className="la-download__tray">
-        <g clipPath={`url(#la-download-fill-${uid})`}>
-          <path className="la-download__fx-full" fill="currentColor" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4z" />
-        </g>
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <g clipPath={`url(#${id}-inside)`}>
+          <path className="la-download__fx-ink" fill="currentColor" stroke="none" d="M2 17.7h20v5H2z" />
+        </g>
       </g>
-      <path className="la-download__fx-tick" pathLength={1} d="m7 7.2 3.6 3.6L17.2 3.6" />
     </svg>
   )
 }

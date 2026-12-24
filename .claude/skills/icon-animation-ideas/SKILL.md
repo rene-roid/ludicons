@@ -28,9 +28,12 @@ small reaction or punchline), not into inventing a surprising premise.
 niche readings on interface icons. Read "it has to fit a real web page" in the `animate-lucide-icon` skill. Jokes go in
 the Playful variant.
 
+**Second rule, the newest:** calm, one main movement, and a way home that flows (see "And it has to be calm" there). No smiling
+mouths, crude arms or faces on things that have none; eyes only rarely.
+
 **The user's latest feedback raises the bar above the levels described below.** An idea that comes down to "it
 leans / sways / tilts / slides over / nods" is rejected at any level: they called it lazy. They want something custom to
-each piece (headphones play notes, a user tries on a hat, a fingerprint scan opens a padlock). So a Crisp icon
+each piece (headphones play notes, a shield closes over the user, a brush paints). So a Crisp icon
 still needs an event (it lights up solid, turns into something, is stamped, is used), and a small gag is welcome far
 more often than 1 icon in 5, as long as it's obvious at 24px.
 
@@ -90,7 +93,7 @@ Score every candidate from 0 to 2 on each question. Keep only candidates with no
 | **True** | Is it something this object really does, or has done to it, with its own material's physics? | A metaphor or a lookalike. | Its literal job. |
 | **Visible** | Does the main beat clearly change the silhouette at 24px? | A symmetric spin, a 1px nudge, a fade. | A swing, a pop, a squash, a hinge. |
 | **Clean** | Can it be done with the icon's own parts and at most one prop, inside the frame, without fake 3D? | Needs stand-ins for everything, or a flip through zero. | Uses the existing paths. |
-| **Charming** | Is there a small moment of character (a wind-up, a recoil, a punchline)? | Mechanical. | Makes you smile. |
+| **Charming** | Is there a small moment of character (a wind-up, a recoil, a punchline)? | Mechanical. | Alive. |
 
 **Automatic rejects**, whatever the score:
 

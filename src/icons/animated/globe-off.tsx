@@ -6,9 +6,9 @@ export interface GlobeOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Offline: the slash pulls back up into its top-left end and the globe heals whole behind it, leans over and spins; the
-// slash swipes back down across it, cutting it again, and the globe is stopped dead, back upright.
-// The healed globe is a stand-in whose mask line runs along the slash.
+// Offline: the slash pulls back up into its top-left end and the globe heals whole behind it, leans over and spins;
+// it comes back upright as the slash is drawn down across it again and stops it. The healed globe is a stand-in whose
+// mask line runs along the slash.
 const css = `
 .la-globe-off .la-globe-off__fx-globe, .la-globe-off .la-globe-off__fx-line, .la-globe-off .la-globe-off__fx-meridian-1, .la-globe-off .la-globe-off__fx-meridian-2, .la-globe-off .la-globe-off__fx-meridian-3 { opacity: 0; }
 .la-globe-off .la-globe-off__axis { transform-box: view-box; transform-origin: 12px 12px; }
@@ -33,9 +33,9 @@ const css = `
   73%, 100% { opacity: 0; }
 }
 @keyframes la-globe-off-tilt {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  42%, 70% { transform: rotate(18deg); animation-timing-function: linear; }
-  73%, 100% { transform: none; }
+  0%, 8% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34%, 42% { transform: rotate(18deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72%, 100% { transform: none; }
 }
 @keyframes la-globe-off-meridian-1 {
   0% { opacity: 1; rx: 4px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.75; }
@@ -88,18 +88,18 @@ const css = `
   65.27% { opacity: 0; rx: 7.27px; stroke-dasharray: 0.5 0.5; stroke-dashoffset: -0.75; }
 }
 @keyframes la-globe-off-jolt {
-  0%, 71% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: translate(.9px, .9px); animation-timing-function: steps(1, end); }
-  80%, 100% { transform: none; }
+  0%, 72% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { transform: translate(.6px, .6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-globe-off-slash {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  17%, 60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  17%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
   72%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-globe-off-cut {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  17%, 60% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  17%, 50% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
   72%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-globe-off .la-globe-off__art, .la-globe-off .la-globe-off__fx-globe, .la-globe-off .la-globe-off__fx-line, .la-globe-off .la-globe-off__axis, .la-globe-off .la-globe-off__fx-meridian-1, .la-globe-off .la-globe-off__fx-meridian-2, .la-globe-off .la-globe-off__fx-meridian-3, .la-globe-off .la-globe-off__body, .la-globe-off .la-globe-off__slash, .la-globe-off .la-globe-off__cut { animation: none !important; } }

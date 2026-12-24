@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface GapHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,32 +6,42 @@ export interface GapHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// The two boxes slam together until they share one wall (gap: 0), then the gap forces them apart again and its dashed line shows between them.
+// A wider gap: the two boxes on either side close in a little on the dashed line, then move well apart, so the space
+// between them grows; it stays wide for a beat and settles back. Their outer ends stay where they are: longer stand-ins
+// slide behind a window, whose edge is finished with round caps.
 const css = `
-.la-gap-horizontal:hover .la-gap-horizontal__a, .la-gap-horizontal.la-on .la-gap-horizontal__a { animation: la-gap-horizontal-a 1s linear both; }
-.la-gap-horizontal:hover .la-gap-horizontal__b, .la-gap-horizontal.la-on .la-gap-horizontal__b { animation: la-gap-horizontal-b 1s linear both; }
+.la-gap-horizontal .la-gap-horizontal__fx-caps, .la-gap-horizontal .la-gap-horizontal__fx-a, .la-gap-horizontal .la-gap-horizontal__fx-b { opacity: 0; }
+.la-gap-horizontal:hover .la-gap-horizontal__rest, .la-gap-horizontal.la-on .la-gap-horizontal__rest { animation: la-gap-horizontal-rest .95s steps(1, end) both; }
+.la-gap-horizontal:hover .la-gap-horizontal__fx-caps, .la-gap-horizontal.la-on .la-gap-horizontal__fx-caps { animation: la-gap-horizontal-moving .95s steps(1, end) both; }
+.la-gap-horizontal:hover .la-gap-horizontal__fx-a, .la-gap-horizontal.la-on .la-gap-horizontal__fx-a { animation: la-gap-horizontal-a .95s both, la-gap-horizontal-moving .95s steps(1, end) both; }
+.la-gap-horizontal:hover .la-gap-horizontal__fx-b, .la-gap-horizontal.la-on .la-gap-horizontal__fx-b { animation: la-gap-horizontal-b .95s both, la-gap-horizontal-moving .95s steps(1, end) both; }
+@keyframes la-gap-horizontal-rest {
+  0% { opacity: 1; }
+  .1% { opacity: 0; }
+  96%, 100% { opacity: 1; }
+}
+@keyframes la-gap-horizontal-moving {
+  0% { opacity: 0; }
+  .1% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
 @keyframes la-gap-horizontal-a {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  16% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  32% { transform: translateX(1.4px); animation-timing-function: steps(1, end); }
-  33%, 54% { transform: translateX(4px); animation-timing-function: steps(1, end); }
-  55% { transform: translateX(1.4px); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  70%, 78% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  96%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  16% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  46%, 60% { transform: translateX(3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95%, 100% { transform: none; }
 }
 @keyframes la-gap-horizontal-b {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  16% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6,0,1,.6); }
-  32% { transform: translateX(-1.4px); animation-timing-function: steps(1, end); }
-  33%, 54% { transform: translateX(-4px); animation-timing-function: steps(1, end); }
-  55% { transform: translateX(-1.4px); animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-  70%, 78% { transform: translateX(1px); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  96%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  16% { transform: translateX(1px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  46%, 60% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-gap-horizontal .la-gap-horizontal__a, .la-gap-horizontal .la-gap-horizontal__b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-gap-horizontal .la-gap-horizontal__rest, .la-gap-horizontal .la-gap-horizontal__fx-caps, .la-gap-horizontal .la-gap-horizontal__fx-a, .la-gap-horizontal .la-gap-horizontal__fx-b { animation: none !important; } }
 `
 
 export function GapHorizontalIcon({ size = 24, animate, className, ...props }: GapHorizontalIconProps) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -47,12 +57,24 @@ export function GapHorizontalIcon({ size = 24, animate, className, ...props }: G
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`la-gap-horizontal-window-${id}`}>
+          <rect x="3" y="0" width="18" height="24" />
+        </clipPath>
+      </defs>
       <path d="M12 2v2" />
       <path d="M12 8v2" />
       <path d="M12 14v2" />
       <path d="M12 20v2" />
-      <path className="la-gap-horizontal__b" d="M21 3h-3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
-      <path className="la-gap-horizontal__a" d="M3 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3" />
+      <g className="la-gap-horizontal__rest">
+        <path d="M21 3h-3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
+        <path d="M3 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3" />
+      </g>
+      <path className="la-gap-horizontal__fx-caps" d="M3 3h0M21 3h0M3 21h0M21 21h0" />
+      <g clipPath={`url(#la-gap-horizontal-window-${id})`}>
+        <path className="la-gap-horizontal__fx-a" d="M25 3h-7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7" />
+        <path className="la-gap-horizontal__fx-b" d="M-1 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
+      </g>
     </svg>
   )
 }

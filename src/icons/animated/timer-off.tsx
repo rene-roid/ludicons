@@ -7,7 +7,7 @@ export interface TimerOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // The slash pulls out, the button is pressed and the hand runs round filling the dial as in timer, and the slash
-// strikes: the time is cut and gone, and the timer stops dead.
+// strikes: the timer is cut and stops, and the time on the dial runs back out.
 const css = `
 .la-timer-off .la-timer-off__fx-on-hand { transform-box: view-box; transform-origin: 12px 14px; }
 .la-timer-off .la-timer-off__fx-dial { opacity: 0; }
@@ -45,29 +45,29 @@ const css = `
 @keyframes la-timer-off-run {
   0% { transform: none; animation-timing-function: linear; }
   17.59% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  63.89% { transform: rotate(288deg); animation-timing-function: linear; }
-  78.7%, 100% { transform: rotate(288deg); }
+  63.89%, 71% { transform: rotate(288deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
 @keyframes la-timer-off-dial-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   0.09% { opacity: 1; animation-timing-function: steps(1, end); }
-  78.7%, 100% { opacity: 0; }
+  95%, 100% { opacity: 0; }
 }
 @keyframes la-timer-off-time {
   0% { stroke-dasharray: 0 3; stroke-dashoffset: 0; animation-timing-function: linear; }
   17.59% { stroke-dasharray: 0 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  63.89% { stroke-dasharray: 0.82 3; stroke-dashoffset: 0; animation-timing-function: linear; }
-  78.7%, 100% { stroke-dasharray: 0.82 3; stroke-dashoffset: 0; }
+  63.89%, 71% { stroke-dasharray: 0.82 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { stroke-dasharray: 0 3; stroke-dashoffset: 0; }
 }
 @keyframes la-timer-off-on-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   0.09% { opacity: 1; animation-timing-function: steps(1, end); }
-  78.7%, 100% { opacity: 0; }
+  95%, 100% { opacity: 0; }
 }
 @keyframes la-timer-off-off-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   0.09% { opacity: 0; animation-timing-function: steps(1, end); }
-  78.7%, 100% { opacity: 1; }
+  95%, 100% { opacity: 1; }
 }
 @keyframes la-timer-off-jolt {
   0% { transform: none; animation-timing-function: linear; }

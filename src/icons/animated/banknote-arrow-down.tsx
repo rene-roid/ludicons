@@ -7,8 +7,8 @@ export interface BanknoteArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Withdrawal: the slot of a cash machine opens above the note and takes it in; the arrow winds up under the slot,
-// then pulls down hard and the note comes out after it in one go, and the slot closes.
+// Withdrawal: the slot of a cash machine opens above the note and takes it in half way; the arrow winds up after it, then
+// pulls down hard and the note comes out with it in one go, and the slot closes.
 const css = `
 .la-banknote-arrow-down .la-banknote-arrow-down__fx-slot { opacity: 0; }
 .la-banknote-arrow-down .la-banknote-arrow-down__fx-slot { transform-box: fill-box; transform-origin: center; }
@@ -18,8 +18,8 @@ const css = `
 @keyframes la-banknote-arrow-down-note {
   0% { transform: none; animation-timing-function: steps(1, end); }
   8.33% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25.93% { transform: translate(0, -15px); animation-timing-function: steps(1, end); }
-  43.52% { transform: translate(0, -15px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  25.93% { transform: translate(0, -6px); animation-timing-function: steps(1, end); }
+  43.52% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   57.41% { transform: translate(0, 0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   68.52% { transform: none; }
   100% { transform: none; }
@@ -29,15 +29,15 @@ const css = `
   0.09% { opacity: 1; transform: scale(0.15, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   8.33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   72.22% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  81.48% { opacity: 1; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  81.57% { opacity: 0; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(0.1, 1); }
+  81.48% { opacity: 1; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  81.57% { opacity: 0; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(0, 1); }
 }
 @keyframes la-banknote-arrow-down-arrow {
   0% { transform: none; animation-timing-function: steps(1, end); }
   18.52% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  37.04% { transform: translate(0, -9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  43.52% { transform: translate(0, -9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  37.04% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  43.52% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   57.41% { transform: translate(0, 0.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   68.52% { transform: none; }
   100% { transform: none; }

@@ -6,15 +6,14 @@ export interface ContactRoundPlayfulIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// Contact us: a headset drops onto their head and they are on the line, a cheerful face talking away into the
+// Contact us: a headset drops onto their head and they are on the line, talking away into the
 // microphone, bla bla, before it is taken off again.
 const css = `
-.la-contact-round-playful .la-contact-round-playful__fx-headset, .la-contact-round-playful .la-contact-round-playful__fx-face, .la-contact-round-playful .la-contact-round-playful__fx-face-smile, .la-contact-round-playful .la-contact-round-playful__fx-face-talk { opacity: 0; }
+.la-contact-round-playful .la-contact-round-playful__fx-headset, .la-contact-round-playful .la-contact-round-playful__fx-face, .la-contact-round-playful .la-contact-round-playful__fx-face-talk { opacity: 0; }
 .la-contact-round-playful:hover .la-contact-round-playful__body, .la-contact-round-playful.la-on .la-contact-round-playful__body { animation: la-contact-round-playful-body 1.2s both; }
 .la-contact-round-playful:hover .la-contact-round-playful__head, .la-contact-round-playful.la-on .la-contact-round-playful__head { animation: la-contact-round-playful-head 1.2s both; }
 .la-contact-round-playful:hover .la-contact-round-playful__fx-headset, .la-contact-round-playful.la-on .la-contact-round-playful__fx-headset { animation: la-contact-round-playful-fx-headset 1.2s both; }
 .la-contact-round-playful:hover .la-contact-round-playful__fx-face, .la-contact-round-playful.la-on .la-contact-round-playful__fx-face { animation: la-contact-round-playful-fx-face 1.2s both; }
-.la-contact-round-playful:hover .la-contact-round-playful__fx-face-smile, .la-contact-round-playful.la-on .la-contact-round-playful__fx-face-smile { animation: la-contact-round-playful-fx-face-smile 1.2s both; }
 .la-contact-round-playful:hover .la-contact-round-playful__fx-face-talk, .la-contact-round-playful.la-on .la-contact-round-playful__fx-face-talk { animation: la-contact-round-playful-fx-face-talk 1.2s both; }
 @keyframes la-contact-round-playful-body {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -45,14 +44,6 @@ const css = `
   75% { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes la-contact-round-playful-fx-face-smile {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  35.83% { opacity: 0; animation-timing-function: steps(1, end); }
-  42.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  49.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  55.83% { opacity: 1; }
-  100% { opacity: 1; }
-}
 @keyframes la-contact-round-playful-fx-face-talk {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   35.83% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -61,7 +52,7 @@ const css = `
   55.83% { opacity: 0; }
   100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-contact-round-playful .la-contact-round-playful__body, .la-contact-round-playful .la-contact-round-playful__head, .la-contact-round-playful .la-contact-round-playful__fx-headset, .la-contact-round-playful .la-contact-round-playful__fx-face, .la-contact-round-playful .la-contact-round-playful__fx-face-smile, .la-contact-round-playful .la-contact-round-playful__fx-face-talk { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-contact-round-playful .la-contact-round-playful__body, .la-contact-round-playful .la-contact-round-playful__head, .la-contact-round-playful .la-contact-round-playful__fx-headset, .la-contact-round-playful .la-contact-round-playful__fx-face, .la-contact-round-playful .la-contact-round-playful__fx-face-talk { animation: none !important; } }
 `
 
 export function ContactRoundPlayfulIcon({ size = 24, animate, className, ...props }: ContactRoundPlayfulIconProps) {
@@ -93,7 +84,6 @@ export function ContactRoundPlayfulIcon({ size = 24, animate, className, ...prop
           <circle cx="12" cy="11" r="4" />
           <g className="la-contact-round-playful__fx-face">
             <path className="la-contact-round-playful__fx-face-eyes" strokeWidth={1.6} d="M10.6 10.2h.01M13.4 10.2h.01" />
-            <path className="la-contact-round-playful__fx-face-smile" strokeWidth={1.3} d="M10.6 12q1.4 1.2 2.8 0" />
             <ellipse className="la-contact-round-playful__fx-face-talk" cx="12" cy="12.4" rx="1.3" ry="1.1" fill="currentColor" stroke="none" />
           </g>
           <g className="la-contact-round-playful__fx-headset">

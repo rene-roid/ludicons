@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface FileTypeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,25 @@ export interface FileTypeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Trying on typefaces: the T is struck again in a fat slab serif, then in a flourish of handwriting, then as a hollow outline, and is
-// itself again.
+// Typing a letter: the arms of the T draw in until it is a text cursor standing on the page, the cursor blinks once,
+// and the T is typed as its arms run back out.
 const css = `
-.la-file-type__tee { transform-box: view-box; transform-origin: 12px 15px; }
-.la-file-type__fx-slab, .la-file-type__fx-hand, .la-file-type__fx-line { transform-box: view-box; transform-origin: 12px 15px; }
-.la-file-type__fx-slab, .la-file-type__fx-hand, .la-file-type__fx-line { opacity: 0; }
-.la-file-type:hover .la-file-type__tee, .la-file-type.la-on .la-file-type__tee { animation: la-file-type-plain 1.15s both; }
-.la-file-type:hover .la-file-type__fx-slab, .la-file-type.la-on .la-file-type__fx-slab { animation: la-file-type-slab 1.15s both; }
-.la-file-type:hover .la-file-type__fx-hand, .la-file-type.la-on .la-file-type__fx-hand { animation: la-file-type-hand 1.15s both; }
-.la-file-type:hover .la-file-type__fx-line, .la-file-type.la-on .la-file-type__fx-line { animation: la-file-type-line 1.15s both; }
-@keyframes la-file-type-slab {
-  0% { opacity: 0; transform: scale(.86); animation-timing-function: steps(1, end); }
-  10% { opacity: 1; transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19%, 32.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  33%, 100% { opacity: 0; transform: none; }
+.la-file-type:hover .la-file-type__arms, .la-file-type.la-on .la-file-type__arms { animation: la-file-type-arms 0.95s both; }
+.la-file-type:hover .la-file-type__stem, .la-file-type.la-on .la-file-type__stem { animation: la-file-type-stem 0.95s both; }
+@keyframes la-file-type-arms {
+  0%, 4.21% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34.74% { stroke-dasharray: 0.24 2.1; stroke-dashoffset: -0.38; opacity: 1; animation-timing-function: steps(1, end); }
+  42.11% { stroke-dasharray: 0.24 2.1; stroke-dashoffset: -0.38; opacity: 0; animation-timing-function: steps(1, end); }
+  53.68% { stroke-dasharray: 0.24 2.1; stroke-dashoffset: -0.38; opacity: 1; animation-timing-function: steps(1, end); }
+  63.16% { stroke-dasharray: 0.24 2.1; stroke-dashoffset: -0.38; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.74%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-file-type-hand {
-  0% { opacity: 0; transform: scale(.86); animation-timing-function: steps(1, end); }
-  33% { opacity: 1; transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42%, 55.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  56%, 100% { opacity: 0; transform: none; }
+@keyframes la-file-type-stem {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  42.11% { opacity: 0; animation-timing-function: steps(1, end); }
+  53.68%, 100% { opacity: 1; }
 }
-@keyframes la-file-type-line {
-  0% { opacity: 0; transform: scale(.86); animation-timing-function: steps(1, end); }
-  56% { opacity: 1; transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65%, 78.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  79%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-file-type-plain {
-  0% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  9.9% { opacity: 1; transform: scale(.86); animation-timing-function: steps(1, end); }
-  10%, 78.9% { opacity: 0; transform: scale(.86); animation-timing-function: steps(1, end); }
-  79% { opacity: 1; transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92%, 100% { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-file-type .la-file-type__tee, .la-file-type .la-file-type__fx-slab, .la-file-type .la-file-type__fx-hand, .la-file-type .la-file-type__fx-line { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-type .la-file-type__arms, .la-file-type .la-file-type__stem { animation: none !important; } }
 `
 
 export function FileTypeIcon({ size = 24, animate, className, ...props }: FileTypeIconProps) {
@@ -62,16 +45,11 @@ export function FileTypeIcon({ size = 24, animate, className, ...props }: FileTy
       <style>{css}</style>
       <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
       <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-      <g className="la-file-type__tee">
+      <g className="la-file-type__stem">
         <path d="M11 18h2" />
         <path d="M12 12v6" />
-        <path d="M9 13v-.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v.5" />
       </g>
-      <g transform="translate(0 0)">
-        <path className="la-file-type__fx-slab" d="M6.4 9.9h11.2v4.3h-2.1v-1.5h-1.7v5.3h1.1v2.4H9.1V18h1.1v-5.3H8.5v1.5H6.4z" fill="currentColor" stroke="none" />
-        <path className="la-file-type__fx-hand" strokeWidth={2.2} d="M6.9 13.2c.4-2.2 2-2.9 4.4-2.3s4.4.9 6-.9M13.4 11.4c-.5 3.4-1.4 8-3.8 8-1.3 0-1.9-.8-1.7-1.9" />
-        <path className="la-file-type__fx-line" strokeWidth={1.7} d="M7.2 10.6h9.6v3.6h-2.9v5.4h-3.8v-5.4H7.2z" />
-      </g>
+      <path className="la-file-type__arms" pathLength={1} d="M9 13v-.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v.5" />
     </svg>
   )
 }

@@ -13,9 +13,9 @@ export interface SquarePlayIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 const css = `
 .la-square-play .la-square-play__fx-fill { opacity: 0; }
 .la-square-play .la-square-play__fx-track { opacity: 0; stroke-linecap: butt; }
-.la-square-play:hover .la-square-play__play, .la-square-play.la-on .la-square-play__play { animation: la-square-play-kick 1.25s both; }
-.la-square-play:hover .la-square-play__fx-fill, .la-square-play.la-on .la-square-play__fx-fill { animation: la-square-play-run 1.25s both; }
-.la-square-play:hover .la-square-play__fx-track, .la-square-play.la-on .la-square-play__fx-track { animation: la-square-play-track 1.25s both; }
+.la-square-play:hover .la-square-play__play, .la-square-play.la-on .la-square-play__play { animation: la-square-play-kick 1.1s both; }
+.la-square-play:hover .la-square-play__fx-fill, .la-square-play.la-on .la-square-play__fx-fill { animation: la-square-play-run 1.1s both; }
+.la-square-play:hover .la-square-play__fx-track, .la-square-play.la-on .la-square-play__fx-track { animation: la-square-play-track 1.1s both; }
 @keyframes la-square-play-kick {
   0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   24%, 27% { transform: translateX(1px); animation-timing-function: ease-in-out; }

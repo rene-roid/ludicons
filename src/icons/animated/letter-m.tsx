@@ -6,28 +6,23 @@ export interface LetterMIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Written afresh in bold: the far end reels in while the pen is already on its way, up, down, up, down, each
-// stroke landing before the next; it holds, bold, and slims back to normal weight.
+// The letter is written over in bold, in one sweep in the order a hand would write it, stands there bold for a
+// beat, and slims back down to its normal weight. The thin line stays whole underneath all the time.
 const css = `
 .la-letter-m .la-letter-m__fx-ink { opacity: 0; }
-.la-letter-m:hover .la-letter-m__thin, .la-letter-m.la-on .la-letter-m__thin { animation: la-letter-m-thin .91s both; }
-.la-letter-m:hover .la-letter-m__fx-ink, .la-letter-m.la-on .la-letter-m__fx-ink { animation: la-letter-m-ink .91s both; }
-@keyframes la-letter-m-thin {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  16.48% { stroke-dasharray: .6 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+.la-letter-m:hover .la-letter-m__fx-ink, .la-letter-m.la-on .la-letter-m__fx-ink { animation: la-letter-m-write 0.94s both, la-letter-m-weight 0.94s both; }
+@keyframes la-letter-m-write {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.26% { opacity: 1; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  45.74%, 95.74% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.76%, 100% { opacity: 0; }
 }
-@keyframes la-letter-m-ink {
-  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  19.85% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .275 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  34.07% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .5 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  48.29% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .725 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+@keyframes la-letter-m-weight {
+  0%, 4.26% { stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.83%, 65.96% { stroke-width: 4.2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95.74%, 100% { stroke-width: 1.7; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-m .la-letter-m__thin, .la-letter-m .la-letter-m__fx-ink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-m .la-letter-m__fx-ink { animation: none !important; } }
 `
 
 export function LetterMIcon({ size = 24, animate, className, ...props }: LetterMIconProps) {
@@ -46,7 +41,7 @@ export function LetterMIcon({ size = 24, animate, className, ...props }: LetterM
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-m__thin" pathLength={1} d="M4 20V4.253a.25.25 0 0 1 .454-.144l6.727 9.467a1 1 0 0 0 1.63 0l6.735-9.468a.25.25 0 0 1 .454.145V20" />
+      <path d="M4 20V4.253a.25.25 0 0 1 .454-.144l6.727 9.467a1 1 0 0 0 1.63 0l6.735-9.468a.25.25 0 0 1 .454.145V20" />
       <path className="la-letter-m__fx-ink" pathLength={1} d="M4 20V4.253a.25.25 0 0 1 .454-.144l6.727 9.467a1 1 0 0 0 1.63 0l6.735-9.468a.25.25 0 0 1 .454.145V20" />
     </svg>
   )

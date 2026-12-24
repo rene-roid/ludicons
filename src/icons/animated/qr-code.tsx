@@ -10,6 +10,7 @@ export interface QrCodeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // it: read. They hold for a moment and open from their middle.
 const css = `
 .la-qr-code .la-qr-code__fx-beam, .la-qr-code .la-qr-code__fx-ink { opacity: 0; }
+.la-qr-code .la-qr-code__fx-beam { transform-box: view-box; transform-origin: 12px 0; }
 .la-qr-code .la-qr-code__hole { transform-box: fill-box; transform-origin: center; transform: scale(0); }
 .la-qr-code:hover .la-qr-code__fx-beam, .la-qr-code.la-on .la-qr-code__fx-beam { animation: la-qr-code-beam .95s both; }
 .la-qr-code:hover .la-qr-code__level, .la-qr-code.la-on .la-qr-code__level { animation: la-qr-code-level .95s both; }
@@ -18,8 +19,9 @@ const css = `
 @keyframes la-qr-code-beam {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   3.16% { opacity: 1; transform: translateY(1.8px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
-  58.95% { opacity: 1; transform: translateY(22.4px); animation-timing-function: steps(1, end); }
-  59.05%, 100% { opacity: 0; transform: translateY(24px); }
+  58.95% { opacity: 1; transform: translateY(22.4px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  73% { opacity: 1; transform: translateY(22.4px) scaleX(0); animation-timing-function: steps(1, end); }
+  73.1%, 100% { opacity: 0; transform: translateY(22.4px) scaleX(0); }
 }
 @keyframes la-qr-code-level {
   0% { transform: none; animation-timing-function: steps(1, end); }

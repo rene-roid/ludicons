@@ -7,9 +7,8 @@ export interface GuitarElectricIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Power chord: a pick winds up above the guitar and slams down across the strings in one hard stroke; the strings ring
-// on and the amp answers: a lightning bolt cracks out of them, flickers once and is gone.
-// The pick cuts a gap round itself as it crosses the lines.
+// Power chord: a pick sweeps down across the strings, which ring, and the amp answers with a lightning bolt above the
+// guitar that stands for a beat and draws in again. The pick cuts a gap round itself as it crosses the lines.
 const css = `
 .la-guitar-electric .la-guitar-electric__fx-pick, .la-guitar-electric .la-guitar-electric__fx-bolt { transform-box: view-box; transform-origin: 0 0; transform: scale(0); }
 .la-guitar-electric .la-guitar-electric__fx-bow, .la-guitar-electric .la-guitar-electric__fx-bend { opacity: 0; }
@@ -21,52 +20,46 @@ const css = `
 .la-guitar-electric:hover .la-guitar-electric__fx-bend, .la-guitar-electric.la-on .la-guitar-electric__fx-bend { animation: la-guitar-electric-bend 1.15s steps(1, end) both; }
 .la-guitar-electric:hover .la-guitar-electric__fx-bolt, .la-guitar-electric.la-on .la-guitar-electric__fx-bolt { animation: la-guitar-electric-bolt 1.15s both; }
 @keyframes la-guitar-electric-strum {
-  0% { transform: translate(4.6px, 5.6px) rotate(45deg) scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0% { transform: translate(4.6px, 5.6px) rotate(45deg) scale(0); animation-timing-function: cubic-bezier(.3, .6, .3, 1); }
   12% { transform: translate(4.6px, 5.6px) rotate(45deg) scale(1); animation-timing-function: ease-in-out; }
-  28% { transform: translate(3.8px, 4.8px) rotate(60deg) scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .5); }
-  40%, 62% { transform: translate(20px, 20px) rotate(20deg) scale(1); animation-timing-function: ease-in; }
-  74%, 100% { transform: translate(20px, 20px) rotate(20deg) scale(0); }
+  20% { transform: translate(3.8px, 4.8px) rotate(52deg) scale(1); animation-timing-function: cubic-bezier(.6, 0, .5, 1); }
+  42%, 54% { transform: translate(20px, 20px) rotate(20deg) scale(1); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  72%, 100% { transform: translate(20px, 20px) rotate(20deg) scale(0); }
 }
 @keyframes la-guitar-electric-kick {
-  0%, 35% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42%, 68% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
-  94%, 100% { transform: none; }
+  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46%, 58% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
 @keyframes la-guitar-electric-bolt {
-  0%, 40% { transform: translate(8px, 9px) rotate(0deg) scale(0); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47%, 53% { transform: translate(5px, 5.8px) rotate(0deg) scale(1); opacity: 1; animation-timing-function: steps(1, end); }
-  53.1%, 58% { transform: translate(5px, 5.8px) rotate(0deg) scale(1); opacity: 0; animation-timing-function: steps(1, end); }
-  58.1%, 80% { transform: translate(5px, 5.8px) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-in; }
-  90%, 100% { transform: translate(3.6px, 4px) rotate(0deg) scale(0); opacity: 1; }
+  0%, 36% { transform: translate(8px, 9px) scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  48%, 74% { transform: translate(5px, 5.8px) scale(1); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  95%, 100% { transform: translate(5px, 5.8px) scale(0); }
 }
 @keyframes la-guitar-electric-neck {
   0% { opacity: 1; }
-  37% { opacity: 0; }
-  77% { opacity: 1; }
+  33% { opacity: 0; }
+  58% { opacity: 1; }
   100% { opacity: 1; }
 }
 @keyframes la-guitar-electric-bow {
   0% { opacity: 0; }
-  37% { opacity: 1; }
-  42% { opacity: 0; }
-  47% { opacity: 1; }
-  52% { opacity: 0; }
-  57% { opacity: 1; }
-  62% { opacity: 0; }
-  67% { opacity: 1; }
-  72% { opacity: 0; }
+  33% { opacity: 1; }
+  38% { opacity: 0; }
+  43% { opacity: 1; }
+  48% { opacity: 0; }
+  53% { opacity: 1; }
+  58% { opacity: 0; }
   100% { opacity: 0; }
 }
 @keyframes la-guitar-electric-bend {
   0% { opacity: 0; }
-  42% { opacity: 1; }
-  47% { opacity: 0; }
-  52% { opacity: 1; }
-  57% { opacity: 0; }
-  62% { opacity: 1; }
-  67% { opacity: 0; }
-  72% { opacity: 1; }
-  77% { opacity: 0; }
+  33% { opacity: 0; }
+  38% { opacity: 1; }
+  43% { opacity: 0; }
+  48% { opacity: 1; }
+  53% { opacity: 0; }
+  58% { opacity: 0; }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-guitar-electric .la-guitar-electric__fx-pick, .la-guitar-electric .la-guitar-electric__guitar, .la-guitar-electric .la-guitar-electric__neck, .la-guitar-electric .la-guitar-electric__fx-bow, .la-guitar-electric .la-guitar-electric__fx-bend, .la-guitar-electric .la-guitar-electric__fx-bolt { animation: none !important; } }

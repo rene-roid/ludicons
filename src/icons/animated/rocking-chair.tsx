@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface RockingChairIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,46 +6,20 @@ export interface RockingChairIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The best seat in the house: a cat hops up onto the seat, the chair tips back under it and rocks it to and fro with its
-// tail swinging along, then the cat hops off and the chair comes to rest.
+// It rocks: the chair leans back on its curved runners, rolls forward, back and forward again, a little less each
+// time, and comes to rest. The pivot is the centre of the runners' curve, so they stay on the floor.
 const css = `
 .la-rocking-chair .la-rocking-chair__chair { transform-box: view-box; transform-origin: 12px 7px; }
-.la-rocking-chair .la-rocking-chair__fx-cat { opacity: 0; transform-box: view-box; transform-origin: 13.5px 12px; }
-.la-rocking-chair .la-rocking-chair__fx-cat-tail { transform-box: view-box; transform-origin: 15.6px 11px; }
-.la-rocking-chair:hover .la-rocking-chair__chair, .la-rocking-chair.la-on .la-rocking-chair__chair { animation: la-rocking-chair-chair 1.4s both; }
-.la-rocking-chair:hover .la-rocking-chair__fx-cat, .la-rocking-chair.la-on .la-rocking-chair__fx-cat { animation: la-rocking-chair-cat 1.4s both; }
-.la-rocking-chair:hover .la-rocking-chair__fx-cat-tail, .la-rocking-chair.la-on .la-rocking-chair__fx-cat-tail { animation: la-rocking-chair-cat-tail 1.4s both; }
+.la-rocking-chair:hover .la-rocking-chair__chair, .la-rocking-chair.la-on .la-rocking-chair__chair { animation: la-rocking-chair-chair 1.15s both; }
 @keyframes la-rocking-chair-chair {
-  0% { transform: rotate(0deg); animation-timing-function: linear; }
-  13.57% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.71% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  42.86% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75.71% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.39% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  39.13% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  60% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  78.26% { transform: rotate(2.2deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  96.52%, 100% { transform: none; }
 }
-@keyframes la-rocking-chair-cat {
-  0% { opacity: 0; transform: translate(5px, -1px) scale(.35); animation-timing-function: steps(1, end); }
-  2.86% { opacity: 1; transform: translate(5px, -1px) scale(.35); animation-timing-function: ease-out; }
-  8.57% { opacity: 1; transform: translate(2px, -1.6px) scale(.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  14.29% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: linear; }
-  71.43% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: ease-out; }
-  77.14% { opacity: 1; transform: translate(2px, -1.6px) scale(.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.86% { opacity: 1; transform: translate(5.5px, 1px) scale(.35); animation-timing-function: steps(1, end); }
-  82.93% { opacity: 0; transform: translate(5.5px, 1px) scale(.35); }
-  100% { opacity: 0; transform: translate(5.5px, 1px) scale(.35); }
-}
-@keyframes la-rocking-chair-cat-tail {
-  0% { transform: rotate(0deg); animation-timing-function: linear; }
-  14.29% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30% { transform: rotate(28deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  47.14% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64.29% { transform: rotate(28deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  77.14% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-rocking-chair .la-rocking-chair__chair, .la-rocking-chair .la-rocking-chair__fx-cat, .la-rocking-chair .la-rocking-chair__fx-cat-tail { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-rocking-chair .la-rocking-chair__chair { animation: none !important; } }
 `
 
 export function RockingChairIcon({ size = 24, animate, className, ...props }: RockingChairIconProps) {
@@ -69,11 +43,6 @@ export function RockingChairIcon({ size = 24, animate, className, ...props }: Ro
         <path d="M3 19a15 15 0 0 0 18 0" />
         <path d="m3 2 3.21 9.633A2 2 0 0 0 8.109 13H18" />
         <path d="m9 13-3.708 7.416" />
-        {/* the cat */}
-        <g className="la-rocking-chair__fx-cat">
-          <path className="la-rocking-chair__fx-cat-body" fill="currentColor" strokeWidth={0.8} d="M10.6 11.8C9.8 9.9 10.6 8.4 11.6 7.6 10.7 6.4 10.8 4.8 11 2.8l1.6 1.1h1.8L16 2.8c.2 2 .3 3.6-.6 4.8 1 .8 1.8 2.3 1 4.2z" />
-          <path className="la-rocking-chair__fx-cat-tail" strokeWidth={1.6} d="M15.6 11c2 .2 3.4-.6 3.3-2.2" />
-        </g>
       </g>
     </svg>
   )

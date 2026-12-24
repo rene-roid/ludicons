@@ -15,6 +15,8 @@ const css = `
 .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-bloom { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
 .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-leaf { opacity: 0; transform-box: view-box; transform-origin: 12px 15.4px; }
 .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-stem-j { transform-box: view-box; }
+.la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-flower { transform: scale(0); transform-box: view-box; transform-origin: 12px 15.6px; }
+.la-refresh-cw-off-playful:hover .la-refresh-cw-off-playful__fx-flower, .la-refresh-cw-off-playful.la-on .la-refresh-cw-off-playful__fx-flower { animation: la-refresh-cw-off-playful-flower 1.09s both; }
 .la-refresh-cw-off-playful:hover .la-refresh-cw-off-playful__knock, .la-refresh-cw-off-playful.la-on .la-refresh-cw-off-playful__knock { animation: la-refresh-cw-off-playful-knock 1.09s both; }
 .la-refresh-cw-off-playful:hover .la-refresh-cw-off-playful__fx-heal, .la-refresh-cw-off-playful.la-on .la-refresh-cw-off-playful__fx-heal { animation: la-refresh-cw-off-playful-heal 1.09s both; }
 .la-refresh-cw-off-playful:hover .la-refresh-cw-off-playful__fit, .la-refresh-cw-off-playful.la-on .la-refresh-cw-off-playful__fit { animation: la-refresh-cw-off-playful-fit 1.09s both; }
@@ -25,9 +27,9 @@ const css = `
 .la-refresh-cw-off-playful:hover .la-refresh-cw-off-playful__slash, .la-refresh-cw-off-playful.la-on .la-refresh-cw-off-playful__slash { animation: la-refresh-cw-off-playful-slash 1.09s both; }
 .la-refresh-cw-off-playful:hover .la-refresh-cw-off-playful__fx-stem-j, .la-refresh-cw-off-playful.la-on .la-refresh-cw-off-playful__fx-stem-j { animation: la-refresh-cw-off-playful-wilt 1.09s both; }
 @keyframes la-refresh-cw-off-playful-knock {
-  0%, 68.72% { transform: none; animation-timing-function: steps(1, end); }
-  68.81% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.24%, 100% { transform: none; }
+  0%, 67% { transform: none; animation-timing-function: linear; }
+  72% { transform: translate(.8px, .8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88%, 100% { transform: none; }
 }
 @keyframes la-refresh-cw-off-playful-heal {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -76,7 +78,11 @@ const css = `
   0%, 23.85% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   41.28%, 100% { transform: rotate(33deg); }
 }
-@media (prefers-reduced-motion: reduce) { .la-refresh-cw-off-playful .la-refresh-cw-off-playful__knock, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-heal, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fit, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__spin, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-stem, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-bloom, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-leaf, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__slash, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-stem-j { animation: none !important; } }
+@keyframes la-refresh-cw-off-playful-flower {
+  0%, 53% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-flower, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__knock, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-heal, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fit, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__spin, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-stem, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-bloom, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-leaf, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__slash, .la-refresh-cw-off-playful .la-refresh-cw-off-playful__fx-stem-j { animation: none !important; } }
 `
 
 export function RefreshCwOffPlayfulIcon({ size = 24, animate, className, ...props }: RefreshCwOffPlayfulIconProps) {
@@ -116,7 +122,7 @@ export function RefreshCwOffPlayfulIcon({ size = 24, animate, className, ...prop
             <path className="la-refresh-cw-off-playful__fx-heal" d="M5.64 5.64A9 9 0 0 1 9.13 3.47M18.36 18.36A9 9 0 0 0 20.53 14.87" />
           </g>
         </g>
-        <g mask={`url(#${flowerId})`}>
+        <g className="la-refresh-cw-off-playful__fx-flower" mask={`url(#${flowerId})`}>
         <g className="la-refresh-cw-off-playful__fx-stem" strokeWidth={1.5}>
           <path className="la-refresh-cw-off-playful__fx-stem-s" d="M12 15.6v-3" />
           <g className="la-refresh-cw-off-playful__fx-stem-j" style={{ transformOrigin: '12px 12.6px' }}>

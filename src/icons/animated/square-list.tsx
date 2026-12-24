@@ -6,30 +6,24 @@ export interface SquareListIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Picking from the list: a selection bar comes on over the first row and steps down, row by row, to the last one; that is the one,
-// and it is clicked, so the bar blinks twice, like a menu does. The rows turn white where the bar is over them.
+// Browsing: a highlight comes in at the top of the list, moves down it row by row, each row turning white under it,
+// and leaves at the bottom.
 const css = `
-.la-square-list .la-square-list__fx-bar, .la-square-list .la-square-list__fx-lit { opacity: 0; }
-.la-square-list:hover .la-square-list__fx-bar, .la-square-list.la-on .la-square-list__fx-bar { animation: la-square-list-bar 1.08s both; }
-@keyframes la-square-list-bar {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  8.33% { opacity: 1; transform: translateY(0px); animation-timing-function: steps(1, end); }
-  21.3% { opacity: 1; transform: translateY(4px); animation-timing-function: steps(1, end); }
-  34.26% { opacity: 1; transform: translateY(8px); animation-timing-function: steps(1, end); }
-  51.85% { opacity: 0; transform: translateY(8px); animation-timing-function: steps(1, end); }
-  58.33% { opacity: 1; transform: translateY(8px); animation-timing-function: steps(1, end); }
-  66.67% { opacity: 0; transform: translateY(8px); animation-timing-function: steps(1, end); }
-  73.15% { opacity: 1; transform: translateY(8px); animation-timing-function: steps(1, end); }
-  89.81%, 100% { opacity: 0; transform: translateY(8px); }
+.la-square-list .la-square-list__fx-pick { opacity: 0; }
+.la-square-list:hover .la-square-list__fx-pick, .la-square-list.la-on .la-square-list__fx-pick { animation: la-square-list-pick 1.05s both; }
+@keyframes la-square-list-pick {
+  0% { opacity: 1; transform: translate(0px, -6.5px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  19.05%, 24.76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  40.95%, 46.67% { opacity: 1; transform: translate(0px, 4px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  62.86%, 70.48% { opacity: 1; transform: translate(0px, 8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.24% { opacity: 1; transform: translate(0px, 14.6px); animation-timing-function: steps(1, end); }
+  95.43%, 100% { opacity: 0; transform: translate(0px, 14.6px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-square-list .la-square-list__fx-bar { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-list .la-square-list__fx-pick { animation: none !important; } }
 `
 
 export function SquareListIcon({ size = 24, animate, className, ...props }: SquareListIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const outId = `la-square-list-out-${uid}`
-  const cutId = `la-square-list-cut-${uid}`
-
+  const id = `la-square-list-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -46,28 +40,31 @@ export function SquareListIcon({ size = 24, animate, className, ...props }: Squa
     >
       <style>{css}</style>
       <defs>
-        <mask id={outId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <rect className="la-square-list__fx-bar" x="3" y="6" width="18" height="4" fill="black" stroke="none" />
+        <mask id={`${id}-pick`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path stroke="#000" d="M8 8h.01M12 8h4M8 12h.01M12 12h4M8 16h.01M12 16h4" />
         </mask>
-        <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g stroke="black">
-            <path d="M8 8h.01M12 8h4M8 12h.01M12 12h4M8 16h.01M12 16h4" />
-          </g>
+        <mask id={`${id}-rest`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-square-list__fx-pick" d="M3.5 6h17v4h-17z" fill="#000" stroke="none" />
         </mask>
+        <clipPath id={`${id}-inside`}>
+          <path d="M3.5 3.5h17v17h-17z" />
+        </clipPath>
       </defs>
       <rect width="18" height="18" x="3" y="3" rx="2" />
-      <g mask={`url(#${outId})`}>
-        <path d="M8 8h.01" />
+      <g mask={`url(#${id}-rest)`}>
+        <path d="M12 12h4" />
+        <path d="M12 16h4" />
         <path d="M12 8h4" />
         <path d="M8 12h.01" />
-        <path d="M12 12h4" />
         <path d="M8 16h.01" />
-        <path d="M12 16h4" />
+        <path d="M8 8h.01" />
       </g>
-      <g mask={`url(#${cutId})`}>
-        <rect className="la-square-list__fx-bar la-square-list__fx-lit" x="3" y="6" width="18" height="4" fill="currentColor" stroke="none" />
+      <g clipPath={`url(#${id}-inside)`}>
+        <g mask={`url(#${id}-pick)`}>
+          <path className="la-square-list__fx-pick" d="M3.5 6h17v4h-17z" fill="currentColor" stroke="none" />
+        </g>
       </g>
     </svg>
   )

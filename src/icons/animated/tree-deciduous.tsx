@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface TreeDeciduousIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -21,19 +21,21 @@ const css = `
 .la-tree-deciduous .la-tree-deciduous__fx-fall-3 { opacity: 0; transform-box: view-box; transform-origin: 15.3px 7.5px; }
 .la-tree-deciduous .la-tree-deciduous__fx-full { opacity: 0; }
 .la-tree-deciduous .la-tree-deciduous__fx-twigs { opacity: 0; }
-.la-tree-deciduous:hover .la-tree-deciduous__crown, .la-tree-deciduous.la-on .la-tree-deciduous__crown { animation: la-tree-deciduous-crown 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-0, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-0 { animation: la-tree-deciduous-fx-lobe-0 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-1, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-1 { animation: la-tree-deciduous-fx-lobe-1 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-2, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-2 { animation: la-tree-deciduous-fx-lobe-2 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-3, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-3 { animation: la-tree-deciduous-fx-lobe-3 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-4, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-4 { animation: la-tree-deciduous-fx-lobe-4 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-5, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-5 { animation: la-tree-deciduous-fx-lobe-5 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-0, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-0 { animation: la-tree-deciduous-fx-fall-0 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-1, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-1 { animation: la-tree-deciduous-fx-fall-1 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-2, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-2 { animation: la-tree-deciduous-fx-fall-2 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-3, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-3 { animation: la-tree-deciduous-fx-fall-3 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-full, .la-tree-deciduous.la-on .la-tree-deciduous__fx-full { animation: la-tree-deciduous-fx-full 1.26s both; }
-.la-tree-deciduous:hover .la-tree-deciduous__fx-twigs, .la-tree-deciduous.la-on .la-tree-deciduous__fx-twigs { animation: la-tree-deciduous-fx-twigs 1.26s both; }
+.la-tree-deciduous .la-tree-deciduous__hole { transform-box: view-box; transform-origin: 12px 12.5px; }
+.la-tree-deciduous:hover .la-tree-deciduous__hole, .la-tree-deciduous.la-on .la-tree-deciduous__hole { animation: la-tree-deciduous-hole 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__crown, .la-tree-deciduous.la-on .la-tree-deciduous__crown { animation: la-tree-deciduous-crown 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-0, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-0 { animation: la-tree-deciduous-fx-lobe-0 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-1, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-1 { animation: la-tree-deciduous-fx-lobe-1 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-2, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-2 { animation: la-tree-deciduous-fx-lobe-2 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-3, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-3 { animation: la-tree-deciduous-fx-lobe-3 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-4, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-4 { animation: la-tree-deciduous-fx-lobe-4 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-lobe-5, .la-tree-deciduous.la-on .la-tree-deciduous__fx-lobe-5 { animation: la-tree-deciduous-fx-lobe-5 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-0, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-0 { animation: la-tree-deciduous-fx-fall-0 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-1, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-1 { animation: la-tree-deciduous-fx-fall-1 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-2, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-2 { animation: la-tree-deciduous-fx-fall-2 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-fall-3, .la-tree-deciduous.la-on .la-tree-deciduous__fx-fall-3 { animation: la-tree-deciduous-fx-fall-3 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-full, .la-tree-deciduous.la-on .la-tree-deciduous__fx-full { animation: la-tree-deciduous-fx-full 1.1s both; }
+.la-tree-deciduous:hover .la-tree-deciduous__fx-twigs, .la-tree-deciduous.la-on .la-tree-deciduous__fx-twigs { animation: la-tree-deciduous-fx-twigs 1.1s both; }
 @keyframes la-tree-deciduous-crown {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   5.56% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -145,9 +147,12 @@ const css = `
 @keyframes la-tree-deciduous-fx-full {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   82.54% { opacity: 1; animation-timing-function: steps(1, end); }
-  85.71% { opacity: 1; animation-timing-function: ease-out; }
-  96.83% { opacity: 0; }
+  97.5% { opacity: 0; }
   100% { opacity: 0; }
+}
+@keyframes la-tree-deciduous-hole {
+  0%, 84.92% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.4%, 100% { transform: none; }
 }
 @keyframes la-tree-deciduous-fx-twigs {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -155,10 +160,11 @@ const css = `
   83.33% { opacity: 0; }
   100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-tree-deciduous .la-tree-deciduous__crown, .la-tree-deciduous .la-tree-deciduous__fx-lobe-0, .la-tree-deciduous .la-tree-deciduous__fx-lobe-1, .la-tree-deciduous .la-tree-deciduous__fx-lobe-2, .la-tree-deciduous .la-tree-deciduous__fx-lobe-3, .la-tree-deciduous .la-tree-deciduous__fx-lobe-4, .la-tree-deciduous .la-tree-deciduous__fx-lobe-5, .la-tree-deciduous .la-tree-deciduous__fx-fall-0, .la-tree-deciduous .la-tree-deciduous__fx-fall-1, .la-tree-deciduous .la-tree-deciduous__fx-fall-2, .la-tree-deciduous .la-tree-deciduous__fx-fall-3, .la-tree-deciduous .la-tree-deciduous__fx-full, .la-tree-deciduous .la-tree-deciduous__fx-twigs { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-tree-deciduous .la-tree-deciduous__hole, .la-tree-deciduous .la-tree-deciduous__crown, .la-tree-deciduous .la-tree-deciduous__fx-lobe-0, .la-tree-deciduous .la-tree-deciduous__fx-lobe-1, .la-tree-deciduous .la-tree-deciduous__fx-lobe-2, .la-tree-deciduous .la-tree-deciduous__fx-lobe-3, .la-tree-deciduous .la-tree-deciduous__fx-lobe-4, .la-tree-deciduous .la-tree-deciduous__fx-lobe-5, .la-tree-deciduous .la-tree-deciduous__fx-fall-0, .la-tree-deciduous .la-tree-deciduous__fx-fall-1, .la-tree-deciduous .la-tree-deciduous__fx-fall-2, .la-tree-deciduous .la-tree-deciduous__fx-fall-3, .la-tree-deciduous .la-tree-deciduous__fx-full, .la-tree-deciduous .la-tree-deciduous__fx-twigs { animation: none !important; } }
 `
 
 export function TreeDeciduousIcon({ size = 24, animate, className, ...props }: TreeDeciduousIconProps) {
+  const id = `la-tree-deciduous-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -174,6 +180,12 @@ export function TreeDeciduousIcon({ size = 24, animate, className, ...props }: T
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-tree-deciduous__hole" fill="#000" stroke="none" d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z" />
+        </mask>
+      </defs>
       <path className="la-tree-deciduous__crown" d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z" />
       <path d="M12 19v3" />
       <path className="la-tree-deciduous__fx-twigs" d="M12 19.5V6M12 17 6.5 12.5M12 14l5.5-4M12 11 8.8 7.8" />
@@ -189,7 +201,9 @@ export function TreeDeciduousIcon({ size = 24, animate, className, ...props }: T
         <path className="la-tree-deciduous__fx-fall-2" d="M8.7 5.6q3 2.4 0 4.8q-3-2.4 0-4.8z" />
         <path className="la-tree-deciduous__fx-fall-3" d="M15.3 5.1q3 2.4 0 4.8q-3-2.4 0-4.8z" />
       </g>
-      <path className="la-tree-deciduous__fx-full" fill="currentColor" d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z" />
+      <g mask={`url(#${id})`}>
+        <path className="la-tree-deciduous__fx-full" fill="currentColor" d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z" />
+      </g>
     </svg>
   )
 }

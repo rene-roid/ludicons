@@ -7,13 +7,13 @@ export interface MonitorPausePlayfulIconProps extends Omit<SVGProps<SVGSVGElemen
 }
 
 // Coffee break: the screen goes black, a hot mug comes up from below, and the two pause bars float up and turn into
-// the steam curling off it; then the mug is empty, the steam straightens out into two bars again and the picture
-// comes back. Mug and steam are cut out of the black screen with a mask.
+// the steam curling off it; then the mug is empty, the steam straightens out into two bars again and the black closes
+// to a line and is gone. Mug and steam are cut out of the black with a mask; the real bars are masked where it is black,
+// so each bar changes colour just where the edge of the black passes over it.
 const css = `
 .la-monitor-pause-playful .la-monitor-pause-playful__fx-dark { opacity: 0; transform-box: view-box; transform-origin: 12px 10px; }
 .la-monitor-pause-playful .la-monitor-pause-playful__fx-mug { opacity: 0; }
 .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam0, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam1, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam2, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam3, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam4, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam5, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam6, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam7, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam8, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam9, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam10 { opacity: 0; }
-.la-monitor-pause-playful:hover .la-monitor-pause-playful__bars, .la-monitor-pause-playful.la-on .la-monitor-pause-playful__bars { animation: la-monitor-pause-playful-bars 1.4s both; }
 .la-monitor-pause-playful:hover .la-monitor-pause-playful__fx-dark, .la-monitor-pause-playful.la-on .la-monitor-pause-playful__fx-dark { animation: la-monitor-pause-playful-dark 1.4s both; }
 .la-monitor-pause-playful:hover .la-monitor-pause-playful__fx-mug, .la-monitor-pause-playful.la-on .la-monitor-pause-playful__fx-mug { animation: la-monitor-pause-playful-mug 1.4s both; }
 .la-monitor-pause-playful:hover .la-monitor-pause-playful__fx-steam0, .la-monitor-pause-playful.la-on .la-monitor-pause-playful__fx-steam0 { animation: la-monitor-pause-playful-steam0 1.4s steps(1, end) both; }
@@ -27,17 +27,11 @@ const css = `
 .la-monitor-pause-playful:hover .la-monitor-pause-playful__fx-steam8, .la-monitor-pause-playful.la-on .la-monitor-pause-playful__fx-steam8 { animation: la-monitor-pause-playful-steam8 1.4s steps(1, end) both; }
 .la-monitor-pause-playful:hover .la-monitor-pause-playful__fx-steam9, .la-monitor-pause-playful.la-on .la-monitor-pause-playful__fx-steam9 { animation: la-monitor-pause-playful-steam9 1.4s steps(1, end) both; }
 .la-monitor-pause-playful:hover .la-monitor-pause-playful__fx-steam10, .la-monitor-pause-playful.la-on .la-monitor-pause-playful__fx-steam10 { animation: la-monitor-pause-playful-steam10 1.4s steps(1, end) both; }
-@keyframes la-monitor-pause-playful-bars {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  10.36% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.86%, 100% { opacity: 1; }
-}
 @keyframes la-monitor-pause-playful-dark {
-  0% { opacity: 0; transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  2.14% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10%, 92.14% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  99.29% { opacity: 1; transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  99.36%, 100% { opacity: 0; transform: scaleY(.1); }
+  0% { opacity: 0; transform: scaleY(0); animation-timing-function: steps(1, end); }
+  1% { opacity: 1; transform: scaleY(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  12%, 84% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  99%, 100% { opacity: 1; transform: scaleY(0); }
 }
 @keyframes la-monitor-pause-playful-mug {
   0%, 13.57% { opacity: 1; transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -133,12 +127,13 @@ const css = `
   53.56% { opacity: 1; }
   59.96% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-monitor-pause-playful .la-monitor-pause-playful__bars, .la-monitor-pause-playful .la-monitor-pause-playful__fx-dark, .la-monitor-pause-playful .la-monitor-pause-playful__fx-mug, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam0, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam1, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam2, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam3, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam4, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam5, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam6, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam7, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam8, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam9, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam10 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-monitor-pause-playful .la-monitor-pause-playful__fx-dark, .la-monitor-pause-playful .la-monitor-pause-playful__fx-mug, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam0, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam1, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam2, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam3, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam4, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam5, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam6, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam7, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam8, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam9, .la-monitor-pause-playful .la-monitor-pause-playful__fx-steam10 { animation: none !important; } }
 `
 
 export function MonitorPausePlayfulIcon({ size = 24, animate, className, ...props }: MonitorPausePlayfulIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const breakId = `la-monitor-pause-playful-break-${uid}`
+  const lightId = `la-monitor-pause-playful-light-${uid}`
 
   return (
     <svg
@@ -176,8 +171,12 @@ export function MonitorPausePlayfulIcon({ size = 24, animate, className, ...prop
             </g>
           </g>
         </mask>
+        <mask id={lightId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <rect className="la-monitor-pause-playful__fx-dark" x="2" y="3" width="20" height="14" fill="black" stroke="none" />
+        </mask>
       </defs>
-      <g className="la-monitor-pause-playful__bars">
+      <g mask={`url(#${lightId})`}>
         <path d="M10 13V7" />
         <path d="M14 13V7" />
       </g>

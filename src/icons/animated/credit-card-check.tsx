@@ -27,15 +27,15 @@ const css = `
   100% { transform: none; }
 }
 @keyframes la-credit-card-check-pad {
-  0% { opacity: 0; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  6% { opacity: 1; transform: scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0% { opacity: 0; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  6% { opacity: 1; transform: scaleX(.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   15% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   29% { opacity: 1; transform: translateY(1px); }
   38% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56% { opacity: 1; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  56.1% { opacity: 0; transform: scaleX(.3); }
-  100% { opacity: 0; transform: scaleX(.3); }
+  56% { opacity: 1; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  56.1% { opacity: 0; transform: scaleX(.05); }
+  100% { opacity: 0; transform: scaleX(.05); }
 }
 @keyframes la-credit-card-check-check {
   0% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }

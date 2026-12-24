@@ -7,8 +7,8 @@ export interface BanknoteIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Hot off the press: the slot of a cash machine opens above the note and swallows it, then prints it back out, line
-// by line, in four chattering jerks, and the slot snaps shut.
+// Fed out: a slot opens above the note and draws it in half way, then feeds it back out in three even pulls, and the
+// slot closes.
 const css = `
 .la-banknote .la-banknote__fx-slot { opacity: 0; }
 .la-banknote .la-banknote__fx-slot { transform-box: fill-box; transform-origin: center; }
@@ -16,35 +16,20 @@ const css = `
 .la-banknote:hover .la-banknote__fx-slot, .la-banknote.la-on .la-banknote__fx-slot { animation: la-banknote-fx-slot 1150ms both; }
 @keyframes la-banknote-note {
   0% { transform: none; animation-timing-function: steps(1, end); }
-  7.83% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23.48% { transform: translate(0, -15px); animation-timing-function: steps(1, end); }
-  30.43% { transform: translate(0, -15px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.52% { transform: translate(0, -11.2px); animation-timing-function: steps(1, end); }
-  40.87% { transform: translate(0, -11.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.96% { transform: translate(0, -7.5px); animation-timing-function: steps(1, end); }
-  51.3% { transform: translate(0, -7.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.39% { transform: translate(0, -3.8px); animation-timing-function: steps(1, end); }
-  61.74% { transform: translate(0, -3.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.57% { transform: translate(0, 0.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80% { transform: none; }
-  100% { transform: none; }
+  8% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30% { transform: translate(0, -6px); animation-timing-function: steps(1, end); }
+  34% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48% { transform: translate(0, -4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63% { transform: translate(0, -2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-banknote-fx-slot {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  0.09% { opacity: 1; transform: scale(0.15, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  7.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  30.43% { opacity: 1; transform: translate(0, -0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.52% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  40.87% { opacity: 1; transform: translate(0, -0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.96% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  51.3% { opacity: 1; transform: translate(0, -0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.39% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  61.74% { opacity: 1; transform: translate(0, -0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.22% { opacity: 1; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  85.3% { opacity: 0; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(0.1, 1); }
+  0.1% { opacity: 1; transform: scale(.15, 1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  8% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { opacity: 1; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; transform: scale(0, 1); }
 }
 @media (prefers-reduced-motion: reduce) { .la-banknote .la-banknote__note, .la-banknote .la-banknote__fx-slot { animation: none !important; } }
 `

@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BookUp2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,35 +8,32 @@ export interface BookUp2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). Sent
-// up and out: the arrow crouches deep into the book and shoots out through the gap in the cover, away over the top,
-// and a new one rises out of the pages into its place.
+// up and out: the arrow crouches deep into the book, shoots out through the gap in the cover and vanishes into the
+// distance, and a new one rises out of the pages into its place.
 const css = `
-.la-book-up-2 { overflow: visible; }
 .la-book-up-2 .la-book-up-2__fx-bar { opacity: 0; }
 .la-book-up-2 .la-book-up-2__lift { transform-box: view-box; transform-origin: 12px 8px; }
-.la-book-up-2:hover .la-book-up-2__dip, .la-book-up-2.la-on .la-book-up-2__dip { animation: la-book-up-2-dip 1.2s both; }
-.la-book-up-2:hover .la-book-up-2__lift, .la-book-up-2.la-on .la-book-up-2__lift { animation: la-book-up-2-lift 1.2s both; }
-.la-book-up-2:hover .la-book-up-2__fx-bar, .la-book-up-2.la-on .la-book-up-2__fx-bar { animation: la-book-up-2-bar 1.2s both; }
+.la-book-up-2:hover .la-book-up-2__dip, .la-book-up-2.la-on .la-book-up-2__dip { animation: la-book-up-2-dip 1s both; }
+.la-book-up-2:hover .la-book-up-2__lift, .la-book-up-2.la-on .la-book-up-2__lift { animation: la-book-up-2-lift 1s both; }
+.la-book-up-2:hover .la-book-up-2__fx-bar, .la-book-up-2.la-on .la-book-up-2__fx-bar { animation: la-book-up-2-bar 1s both; }
 @keyframes la-book-up-2-dip {
-  0%, 15.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.58% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31.67%, 63.33% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67.08% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  79.17%, 100% { transform: none; }
+  0%, 15% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20.5% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34%, 100% { transform: none; }
 }
 @keyframes la-book-up-2-lift {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.83%, 20% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.5, 0, .7, .5); }
-  35.83% { transform: translateY(-13px) scale(.8); animation-timing-function: steps(1, end); }
-  36%, 43.33% { transform: translateY(16px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68.33%, 100% { transform: none; }
+  15% { transform: translateY(2.4px); animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  38% { transform: translateY(-7px) scale(0); animation-timing-function: steps(1, end); }
+  38.5% { transform: translateY(16px); animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  79%, 100% { transform: none; }
 }
 @keyframes la-book-up-2-bar {
   0% { opacity: 0; transform: translateX(-16px); animation-timing-function: steps(1, end); }
-  20.83% { opacity: 1; transform: translateX(-16px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.33% { opacity: 1; transform: translateX(16px); animation-timing-function: steps(1, end); }
-  88.75%, 100% { opacity: 0; transform: translateX(16px); }
+  20% { opacity: 1; transform: translateX(-16px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  52%, 64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  95% { opacity: 1; transform: translateX(16px); animation-timing-function: steps(1, end); }
+  95.5%, 100% { opacity: 0; transform: translateX(16px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-book-up-2 .la-book-up-2__dip, .la-book-up-2 .la-book-up-2__lift, .la-book-up-2 .la-book-up-2__fx-bar { animation: none !important; } }
 `
@@ -62,7 +60,7 @@ export function BookUp2Icon({ size = 24, animate, className, ...props }: BookUp2
       <style>{css}</style>
       <defs>
         <clipPath id={openId}>
-          <path d="M0-20h24v36H0z" />
+          <path d="M0 0h24v16H0z" />
         </clipPath>
         <clipPath id={pagesId}>
           <path d="M20 17H6.5a2.5 2.5 0 0 0 0 5H20z" />
@@ -77,8 +75,8 @@ export function BookUp2Icon({ size = 24, animate, className, ...props }: BookUp2
           </g>
         </g>
         <g clipPath={`url(#${pagesId})`}>
-        <path className="la-book-up-2__fx-bar" fill="currentColor" stroke="none" d="M4 17h16v5H4z" />
-      </g>
+          <path className="la-book-up-2__fx-bar" fill="currentColor" stroke="none" d="M4 17h16v5H4z" />
+        </g>
         <path d="M18 2h1a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2" />
       </g>

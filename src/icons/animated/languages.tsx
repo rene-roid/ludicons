@@ -6,65 +6,58 @@ export interface LanguagesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// The translator flicks through the languages, each side answering the other: the Chinese character turns Korean, the
-// A turns Cyrillic, then Japanese, then Greek, and round again to the two it started with.
+// Translated: the Chinese character is rubbed out and written again stroke by stroke, and as soon as it is there
+// the A answers it in the same way, down one leg, down the other and across.
 const css = `
-.la-languages .la-languages__han, .la-languages .la-languages__fx-ga, .la-languages .la-languages__fx-no { transform-box: view-box; transform-origin: 8px 8px; }
-.la-languages .la-languages__latin, .la-languages .la-languages__fx-zhe, .la-languages .la-languages__fx-omega { transform-box: view-box; transform-origin: 17px 17px; }
-.la-languages .la-languages__fx-ga, .la-languages .la-languages__fx-no, .la-languages .la-languages__fx-zhe, .la-languages .la-languages__fx-omega { opacity: 0; }
-.la-languages:hover .la-languages__han, .la-languages.la-on .la-languages__han { animation: la-languages-han 1.24s both; }
-.la-languages:hover .la-languages__latin, .la-languages.la-on .la-languages__latin { animation: la-languages-latin 1.24s both; }
-.la-languages:hover .la-languages__fx-ga, .la-languages.la-on .la-languages__fx-ga { animation: la-languages-ga 1.24s both; }
-.la-languages:hover .la-languages__fx-no, .la-languages.la-on .la-languages__fx-no { animation: la-languages-no 1.24s both; }
-.la-languages:hover .la-languages__fx-zhe, .la-languages.la-on .la-languages__fx-zhe { animation: la-languages-zhe 1.24s both; }
-.la-languages:hover .la-languages__fx-omega, .la-languages.la-on .la-languages__fx-omega { animation: la-languages-omega 1.24s both; }
-@keyframes la-languages-han {
-  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  6.45% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  66.13% { opacity: 1; transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  76.61% { opacity: 1; transform: none; animation-timing-function: linear; }
-  100% { opacity: 1; transform: none; }
+.la-languages:hover .la-languages__zh-dot, .la-languages.la-on .la-languages__zh-dot { animation: la-languages-zh-dot 1.05s both; }
+.la-languages:hover .la-languages__zh-bar, .la-languages.la-on .la-languages__zh-bar { animation: la-languages-zh-bar 1.05s both; }
+.la-languages:hover .la-languages__zh-left, .la-languages.la-on .la-languages__zh-left { animation: la-languages-zh-left 1.05s both; }
+.la-languages:hover .la-languages__zh-right, .la-languages.la-on .la-languages__zh-right { animation: la-languages-zh-right 1.05s both; }
+.la-languages:hover .la-languages__a-legs, .la-languages.la-on .la-languages__a-legs { animation: la-languages-a-legs 1.05s both; }
+.la-languages:hover .la-languages__a-bar, .la-languages.la-on .la-languages__a-bar { animation: la-languages-a-bar 1.05s both; }
+@keyframes la-languages-zh-dot {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  5.71% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  5.81% { opacity: 0; animation-timing-function: steps(1, end); }
+  14.29% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  18.1%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-languages-latin {
-  0% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  20.97% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  80.65% { opacity: 1; transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91.13% { opacity: 1; transform: none; animation-timing-function: linear; }
-  100% { opacity: 1; transform: none; }
+@keyframes la-languages-zh-bar {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  14.29% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  14.38% { opacity: 0; animation-timing-function: steps(1, end); }
+  19.05% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  28.57%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-languages-ga {
-  0% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  6.45% { opacity: 1; transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16.13% { opacity: 1; transform: none; animation-timing-function: linear; }
-  36.29% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  36.37% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.72); }
+@keyframes la-languages-zh-left {
+  0%, 3.81% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  18.1% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  18.19% { opacity: 0; animation-timing-function: steps(1, end); }
+  28.57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.95; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  40.95%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-languages-zhe {
-  0% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  20.97% { opacity: 1; transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.65% { opacity: 1; transform: none; animation-timing-function: linear; }
-  50.81% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  50.89% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.72); }
+@keyframes la-languages-zh-right {
+  0%, 3.81% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  16.19% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  16.29% { opacity: 0; animation-timing-function: steps(1, end); }
+  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  49.52%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-languages-no {
-  0% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  36.29% { opacity: 1; transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45.97% { opacity: 1; transform: none; animation-timing-function: linear; }
-  66.13% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  66.21% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.72); }
+@keyframes la-languages-a-legs {
+  0%, 34.29% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  51.43% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  51.52% { opacity: 0; animation-timing-function: steps(1, end); }
+  56.19% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  77.14%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-languages-omega {
-  0% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  50.81% { opacity: 1; transform: scale(.72); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60.48% { opacity: 1; transform: none; animation-timing-function: linear; }
-  80.65% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  80.73% { opacity: 0; transform: scale(.72); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.72); }
+@keyframes la-languages-a-bar {
+  0%, 31.43% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  42.86% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  42.95% { opacity: 0; animation-timing-function: steps(1, end); }
+  76.19% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .95; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  87.62%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-languages .la-languages__han, .la-languages .la-languages__latin, .la-languages .la-languages__fx-ga, .la-languages .la-languages__fx-no, .la-languages .la-languages__fx-zhe, .la-languages .la-languages__fx-omega { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-languages .la-languages__zh-dot, .la-languages .la-languages__zh-bar, .la-languages .la-languages__zh-left, .la-languages .la-languages__zh-right, .la-languages .la-languages__a-legs, .la-languages .la-languages__a-bar { animation: none !important; } }
 `
 
 export function LanguagesIcon({ size = 24, animate, className, ...props }: LanguagesIconProps) {
@@ -83,20 +76,12 @@ export function LanguagesIcon({ size = 24, animate, className, ...props }: Langu
       {...props}
     >
       <style>{css}</style>
-      <g className="la-languages__han">
-        <path d="m5 8 6 6" />
-        <path d="m4 14 6-6 2-3" />
-        <path d="M2 5h12" />
-        <path d="M7 2h1" />
-      </g>
-      <g className="la-languages__latin">
-        <path d="m22 22-5-10-5 10" />
-        <path d="M14 18h6" />
-      </g>
-      <path className="la-languages__fx-ga" d="M2 3.6h5.4c0 4-1.8 7-5 8.8M10.6 2v11M10.6 7.2h3" />
-      <path className="la-languages__fx-no" d="M8.2 3.2C8 7.6 6.4 12 4.4 12 3 12 2.2 10.4 2.2 8.6 2.2 5.4 4.9 3 8.2 3s5.6 2.2 5.6 5.2-2 4.8-4.6 5.2" />
-      <path className="la-languages__fx-zhe" d="M17 12v10M12.8 12q.8 5 4.2 5t4.2-5M12.8 22q.8-5 4.2-5t4.2 5" />
-      <path className="la-languages__fx-omega" d="M12.4 22h2.7v-1.4a4.6 4.6 0 1 1 3.8 0V22h2.7" />
+      <path className="la-languages__zh-right" pathLength={1} d="m5 8 6 6" />
+      <path className="la-languages__zh-left" pathLength={1} d="m4 14 6-6 2-3" />
+      <path className="la-languages__zh-bar" pathLength={1} d="M2 5h12" />
+      <path className="la-languages__zh-dot" pathLength={1} d="M7 2h1" />
+      <path className="la-languages__a-legs" pathLength={1} d="m22 22-5-10-5 10" />
+      <path className="la-languages__a-bar" pathLength={1} d="M14 18h6" />
     </svg>
   )
 }

@@ -33,9 +33,8 @@ const css = `
   22.22% { opacity: 1; transform: translate(4px, 4px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
   43.33% { opacity: 1; transform: translate(4px, 20px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   55.56% { opacity: 1; transform: translate(9px, 4px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  76.67% { opacity: 1; transform: translate(9px, 20px); animation-timing-function: ease-out; }
-  88.89% { opacity: 1; transform: translate(11.5px, 17.5px); animation-timing-function: steps(1, start); }
-  89.56%, 100% { opacity: 0; transform: translate(11.5px, 17.5px); }
+  76.67% { opacity: 1; transform: translate(9px, 20px); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
+  95.56%, 100% { opacity: 0; transform: translate(11.5px, 17.5px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-tally-2 .la-tally-2__mark-1, .la-tally-2 .la-tally-2__mark-2, .la-tally-2 .la-tally-2__fx-pencil { animation: none !important; } }
 `

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ChessKnightIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,41 +6,42 @@ export interface ChessKnightIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Secretly a unicorn: the horse ducks its head, tosses it up and a big horn shoots out of its forehead; a star
-// twinkles at the point, it holds the pose proudly, and then the horn slips back in and it is an ordinary knight
-// again. The twinkle is allowed to leave the frame.
+// Changes sides: ink moves through the knight in an L, up his back and then across to his nose, until he is the black
+// one; after a beat it leaves by the same two steps.
 const css = `
-.la-chess-knight { overflow: visible; }
-.la-chess-knight .la-chess-knight__head { transform-box: view-box; transform-origin: 14px 18px; }
-.la-chess-knight .la-chess-knight__fx-horn { opacity: 0; transform-box: view-box; transform-origin: 6px 7.8px; }
-.la-chess-knight .la-chess-knight__fx-star { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-chess-knight:hover .la-chess-knight__head, .la-chess-knight.la-on .la-chess-knight__head { animation: la-chess-knight-toss 1.25s both; }
-.la-chess-knight:hover .la-chess-knight__fx-horn, .la-chess-knight.la-on .la-chess-knight__fx-horn { animation: la-chess-knight-horn 1.25s both; }
-.la-chess-knight:hover .la-chess-knight__fx-star, .la-chess-knight.la-on .la-chess-knight__fx-star { animation: la-chess-knight-twinkle 1.25s both; }
-@keyframes la-chess-knight-toss {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.4%, 17.6% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32%, 65.6% { transform: rotate(3deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86.4%, 100% { transform: none; }
+.la-chess-knight .la-chess-knight__fx-ink { opacity: 0; }
+.la-chess-knight .la-chess-knight__across { transform-box: view-box; transform-origin: 11.5px 12px; }
+.la-chess-knight:hover .la-chess-knight__fx-ink, .la-chess-knight.la-on .la-chess-knight__fx-ink { animation: la-chess-knight-ink 1.1s both; }
+.la-chess-knight:hover .la-chess-knight__up, .la-chess-knight.la-on .la-chess-knight__up { animation: la-chess-knight-up 1.1s both; }
+.la-chess-knight:hover .la-chess-knight__mane, .la-chess-knight.la-on .la-chess-knight__mane { animation: la-chess-knight-mane 1.1s both; }
+.la-chess-knight:hover .la-chess-knight__across, .la-chess-knight.la-on .la-chess-knight__across { animation: la-chess-knight-across 1.1s both; }
+@keyframes la-chess-knight-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.55%, 100% { opacity: 0; }
 }
-@keyframes la-chess-knight-horn {
-  0% { opacity: 0; transform: scale(.15); animation-timing-function: steps(1, end); }
-  17.6% { opacity: 1; transform: scale(.15); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32%, 68.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80.8% { opacity: 1; transform: scale(.15); animation-timing-function: steps(1, end); }
-  80.88%, 100% { opacity: 0; transform: scale(.15); }
+@keyframes la-chess-knight-up {
+  0% { transform: translate(0px, 24px); animation-timing-function: linear; }
+  1.82% { transform: translate(0px, 22.5px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  26.36%, 60% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  81.82% { transform: translate(0px, -24px); animation-timing-function: steps(1, end); }
+  96.55%, 100% { transform: none; }
 }
-@keyframes la-chess-knight-twinkle {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  31.2% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  53.6% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  53.68%, 100% { opacity: 0; transform: scale(.2); }
+@keyframes la-chess-knight-mane {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  23.82% { opacity: 0; animation-timing-function: steps(1, end); }
+  75.64%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-chess-knight .la-chess-knight__head, .la-chess-knight .la-chess-knight__fx-horn, .la-chess-knight .la-chess-knight__fx-star { animation: none !important; } }
+@keyframes la-chess-knight-across {
+  0%, 22.73% { transform: scaleX(0); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  40.91%, 77.27% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  96.36% { transform: translate(-10px, 0px); animation-timing-function: steps(1, end); }
+  96.55%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-chess-knight .la-chess-knight__fx-ink, .la-chess-knight .la-chess-knight__up, .la-chess-knight .la-chess-knight__mane, .la-chess-knight .la-chess-knight__across { animation: none !important; } }
 `
 
 export function ChessKnightIcon({ size = 24, animate, className, ...props }: ChessKnightIconProps) {
+  const id = `la-chess-knight-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -56,15 +57,27 @@ export function ChessKnightIcon({ size = 24, animate, className, ...props }: Che
       {...props}
     >
       <style>{css}</style>
-      <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
-      <g className="la-chess-knight__head">
-        <path className="la-chess-knight__fx-horn" fill="currentColor" strokeWidth={1.2} d="M6.4 6.5 5.2 9.5-1 1.6z" />
-        <path d="M16.5 18c1-2 2.5-5 2.5-9a7 7 0 0 0-7-7H6.635a1 1 0 0 0-.768 1.64L7 5l-2.32 5.802a2 2 0 0 0 .95 2.526l2.87 1.456" />
-        <path d="m15 5 1.425-1.425" />
-        <path d="m17 8 1.53-1.53" />
-        <path d="M9.713 12.185 7 18" />
+      <defs>
+        <clipPath id={`${id}-run`}>
+          <path className="la-chess-knight__up" d="M11.4 0H24v24H11.4z" />
+          <path className="la-chess-knight__across" d="M1.5 0h10v24h-10z" />
+        </clipPath>
+        <mask id={`${id}-seams`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path stroke="#000" strokeWidth="1.2" d="M5 16.4H19" />
+          <path stroke="#000" strokeWidth="1.8" d="m14.8 5.2 3-3M16.8 8.2l3-3" />
+        </mask>
+      </defs>
+      <g clipPath={`url(#${id}-run)`}>
+        <g mask={`url(#${id}-seams)`}>
+          <path className="la-chess-knight__fx-ink" fill="currentColor" stroke="none" d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM16.5 18c1-2 2.5-5 2.5-9a7 7 0 0 0-7-7H6.635a1 1 0 0 0-.768 1.64L7 5l-2.32 5.802a2 2 0 0 0 .95 2.526l2.87 1.456L7 18z" />
+        </g>
       </g>
-      <path className="la-chess-knight__fx-star" fill="currentColor" strokeWidth={.8} d="M-2.4 -6.2L-1.65 -3.55 1 -2.8 -1.65 -2.05 -2.4 0.6 -3.15 -2.05 -5.8 -2.8 -3.15 -3.55z" />
+      <path d="M5 20a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" />
+      <path d="M16.5 18c1-2 2.5-5 2.5-9a7 7 0 0 0-7-7H6.635a1 1 0 0 0-.768 1.64L7 5l-2.32 5.802a2 2 0 0 0 .95 2.526l2.87 1.456" />
+      <path className="la-chess-knight__mane" d="m15 5 1.425-1.425" />
+      <path className="la-chess-knight__mane" d="m17 8 1.53-1.53" />
+      <path d="M9.713 12.185 7 18" />
     </svg>
   )
 }

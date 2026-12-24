@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SquareAxisHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,32 @@ export interface SquareAxisHorizontalIconProps extends Omit<SVGProps<SVGSVGEleme
   animate?: boolean
 }
 
-// Cut in two: the axis draws back to its left end while the two halves reach out to each other and close into one whole square;
-// then the axis slices across through it like a blade and the halves spring apart, jump clear of it and ease back.
-// The missing stretches of the square are stand-in arms, each hidden inside its half's round cap when short.
+// Mirrored: the axis is drawn off and the two halves close up into one shape; then the axis is drawn across it again
+// and the halves part evenly to both sides of the line.
 const css = `
-.la-square-axis-horizontal .la-square-axis-horizontal__fx-arm { opacity: 0; }
-.la-square-axis-horizontal:hover .la-square-axis-horizontal__a, .la-square-axis-horizontal.la-on .la-square-axis-horizontal__a { animation: la-square-axis-horizontal-part-a 1.1s both; }
-.la-square-axis-horizontal:hover .la-square-axis-horizontal__b, .la-square-axis-horizontal.la-on .la-square-axis-horizontal__b { animation: la-square-axis-horizontal-part-b 1.1s both; }
-.la-square-axis-horizontal:hover .la-square-axis-horizontal__fx-arm, .la-square-axis-horizontal.la-on .la-square-axis-horizontal__fx-arm { animation: la-square-axis-horizontal-close 1.1s both; }
-.la-square-axis-horizontal:hover .la-square-axis-horizontal__axis, .la-square-axis-horizontal.la-on .la-square-axis-horizontal__axis { animation: la-square-axis-horizontal-cut 1.1s both; }
-@keyframes la-square-axis-horizontal-part-a {
-  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 64% { transform: translateY(-2px); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+.la-square-axis-horizontal:hover .la-square-axis-horizontal__first, .la-square-axis-horizontal.la-on .la-square-axis-horizontal__first { animation: la-square-axis-horizontal-first 0.96s both; }
+.la-square-axis-horizontal:hover .la-square-axis-horizontal__second, .la-square-axis-horizontal.la-on .la-square-axis-horizontal__second { animation: la-square-axis-horizontal-second 0.96s both; }
+.la-square-axis-horizontal:hover .la-square-axis-horizontal__wipe, .la-square-axis-horizontal.la-on .la-square-axis-horizontal__wipe { animation: la-square-axis-horizontal-wipe 0.96s both; }
+@keyframes la-square-axis-horizontal-first {
+  0%, 7.29% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.38%, 44.79% { transform: translate(0px, 4px); animation-timing-function: cubic-bezier(.4, 0, .15, 1); }
+  95.83%, 100% { transform: none; }
 }
-@keyframes la-square-axis-horizontal-part-b {
-  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 64% { transform: translateY(2px); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+@keyframes la-square-axis-horizontal-second {
+  0%, 7.29% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.38%, 44.79% { transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.4, 0, .15, 1); }
+  95.83%, 100% { transform: none; }
 }
-@keyframes la-square-axis-horizontal-close {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  5% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  26%, 48% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
-  58%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+@keyframes la-square-axis-horizontal-wipe {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 40.63% { transform: translate(-23px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.67%, 100% { transform: none; }
 }
-@keyframes la-square-axis-horizontal-cut {
-  0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  20% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.93; animation-timing-function: steps(1, end); }
-  21% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.93; animation-timing-function: steps(1, end); }
-  38% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -0.85; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  49%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-axis-horizontal .la-square-axis-horizontal__a, .la-square-axis-horizontal .la-square-axis-horizontal__b, .la-square-axis-horizontal .la-square-axis-horizontal__fx-arm, .la-square-axis-horizontal .la-square-axis-horizontal__axis { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-axis-horizontal .la-square-axis-horizontal__first, .la-square-axis-horizontal .la-square-axis-horizontal__second, .la-square-axis-horizontal .la-square-axis-horizontal__wipe { animation: none !important; } }
 `
 
 export function SquareAxisHorizontalIcon({ size = 24, animate, className, ...props }: SquareAxisHorizontalIconProps) {
+  const id = `la-square-axis-horizontal-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,16 +47,15 @@ export function SquareAxisHorizontalIcon({ size = 24, animate, className, ...pro
       {...props}
     >
       <style>{css}</style>
-      <path className="la-square-axis-horizontal__axis" pathLength={1} d="M22 12H2" />
-      <g className="la-square-axis-horizontal__a">
-        <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
-        <path className="la-square-axis-horizontal__fx-arm" pathLength={1} d="M3 8V12" />
-        <path className="la-square-axis-horizontal__fx-arm" pathLength={1} d="M21 8V12" />
-      </g>
-      <g className="la-square-axis-horizontal__b">
-        <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
-        <path className="la-square-axis-horizontal__fx-arm" pathLength={1} d="M3 16V12" />
-        <path className="la-square-axis-horizontal__fx-arm" pathLength={1} d="M21 16V12" />
+      <defs>
+        <clipPath id={`${id}-drawn`}>
+          <path className="la-square-axis-horizontal__wipe" d="M.5.5h23v23H.5z" />
+        </clipPath>
+      </defs>
+      <path className="la-square-axis-horizontal__first" d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
+      <path className="la-square-axis-horizontal__second" d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
+      <g clipPath={`url(#${id}-drawn)`}>
+        <path d="M22 12H2" />
       </g>
     </svg>
   )

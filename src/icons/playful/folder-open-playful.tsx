@@ -22,9 +22,9 @@ const css = `
 @keyframes la-folder-open-playful-kick {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   9% { transform: translateY(1.4px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  26%, 71% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92%, 100% { transform: none; }
+  26%, 70.83% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78.33% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.33%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-folder-open-playful .la-folder-open-playful__fx-plane, .la-folder-open-playful .la-folder-open-playful__folder { animation: none !important; } }
 `

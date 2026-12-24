@@ -6,8 +6,8 @@ export interface HeadsetIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Answering a call: the mic boom slides up out of the way while the caller talks in both earcups, then the boom slides
-// out and the reply pops up from it as a speech bubble.
+// Answering a call: the mic boom slides up out of the way while the caller is heard in both earcups, solid for a
+// beat, then the boom slides out and the reply opens from it as a speech bubble and draws back in.
 const css = `
 .la-headset .la-headset__fx-cup { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .la-headset .la-headset__fx-bubble { opacity: 0; transform-box: view-box; transform-origin: 12px 19px; }
@@ -15,16 +15,12 @@ const css = `
 .la-headset:hover .la-headset__boom, .la-headset.la-on .la-headset__boom { animation: la-headset-boom 1.2s both; }
 .la-headset:hover .la-headset__fx-bubble, .la-headset.la-on .la-headset__fx-bubble { animation: la-headset-bubble 1.2s both; }
 @keyframes la-headset-cup {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  8% { opacity: 1; transform: scale(1.104); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  19.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  22% { opacity: 1; transform: scale(1.104); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  33.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+  0% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  5% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15% { opacity: 1; transform: scale(1.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-headset-boom {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -32,11 +28,9 @@ const css = `
   42%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-headset-bubble {
-  0%, 40.9% { opacity: 0; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  41% { opacity: 1; transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 0; transform: scale(0.2); }
+  0%, 38% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.3, .3, .2, 1); }
+  52%, 76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  93%, 100% { opacity: 1; transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-headset .la-headset__fx-cup, .la-headset .la-headset__boom, .la-headset .la-headset__fx-bubble { animation: none !important; } }
 `

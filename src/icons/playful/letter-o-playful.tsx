@@ -6,10 +6,10 @@ export interface LetterOPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// O is for owl: the O goes dark, two feathery ears prick up and two enormous eyes open; it looks left, looks right,
-// blinks slowly, and closes them for the night.
+// O is for owl: the O fills up from its edge, two feathery ears prick up and two enormous eyes open; it looks left, looks
+// right, closes them for the night, and the ink opens up from the middle again.
 const css = `
-.la-letter-o-playful .la-letter-o-playful__fx-ink { transform-box: view-box; transform-origin: 12px 12px; }
+.la-letter-o-playful .la-letter-o-playful__hole { transform: scale(0); transform-box: view-box; transform-origin: 12px 12px; }
 .la-letter-o-playful .la-letter-o-playful__fx-ink { opacity: 0; }
 .la-letter-o-playful .la-letter-o-playful__fx-ear-a { transform-box: view-box; transform-origin: 6.6px 8px; }
 .la-letter-o-playful .la-letter-o-playful__fx-ear-a { opacity: 0; }
@@ -17,63 +17,47 @@ const css = `
 .la-letter-o-playful .la-letter-o-playful__fx-ear-b { opacity: 0; }
 .la-letter-o-playful .la-letter-o-playful__lid { transform-box: view-box; transform-origin: 12px 11.5px; }
 .la-letter-o-playful .la-letter-o-playful__fx-beak { opacity: 0; }
-.la-letter-o-playful:hover .la-letter-o-playful__fx-ink, .la-letter-o-playful.la-on .la-letter-o-playful__fx-ink { animation: la-letter-o-playful-ink 1.25s both; }
 .la-letter-o-playful:hover .la-letter-o-playful__fx-ear-a, .la-letter-o-playful.la-on .la-letter-o-playful__fx-ear-a { animation: la-letter-o-playful-ears 1.25s both; }
 .la-letter-o-playful:hover .la-letter-o-playful__fx-ear-b, .la-letter-o-playful.la-on .la-letter-o-playful__fx-ear-b { animation: la-letter-o-playful-ears 1.25s both; }
 .la-letter-o-playful:hover .la-letter-o-playful__lid, .la-letter-o-playful.la-on .la-letter-o-playful__lid { animation: la-letter-o-playful-blink 1.25s both; }
 .la-letter-o-playful:hover .la-letter-o-playful__pupils, .la-letter-o-playful.la-on .la-letter-o-playful__pupils { animation: la-letter-o-playful-look 1.25s both; }
 .la-letter-o-playful:hover .la-letter-o-playful__fx-beak, .la-letter-o-playful.la-on .la-letter-o-playful__fx-beak { animation: la-letter-o-playful-beak-show 1.25s both; }
-@keyframes la-letter-o-playful-ink {
-  0% { opacity: 0; transform: scale(0.1); animation-timing-function: steps(1, end); }
-  1.6% { opacity: 1; transform: scale(0.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.4% { opacity: 1; transform: scale(0.7); animation-timing-function: steps(1, end); }
-  12% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  87.2% { opacity: 1; transform: scale(0.7); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  96% { opacity: 1; transform: scale(0.1); animation-timing-function: steps(1, end); }
-  96.08%, 100% { opacity: 0; transform: scale(0.1); }
-}
+.la-letter-o-playful:hover .la-letter-o-playful__hole, .la-letter-o-playful.la-on .la-letter-o-playful__hole { animation: la-letter-o-playful-hole 1.25s both; }
+.la-letter-o-playful:hover .la-letter-o-playful__fx-ink, .la-letter-o-playful.la-on .la-letter-o-playful__fx-ink { animation: la-letter-o-playful-ink 1.25s steps(1, end) both; }
 @keyframes la-letter-o-playful-ears {
-  0% { opacity: 0; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  8.8% { opacity: 1; transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.2% { opacity: 1; transform: none; animation-timing-function: linear; }
-  82.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  89.6% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  89.68%, 100% { opacity: 0; transform: scale(0.2); }
-}
-@keyframes la-letter-o-playful-ears {
-  0% { opacity: 0; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  8.8% { opacity: 1; transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.2% { opacity: 1; transform: none; animation-timing-function: linear; }
-  82.4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  89.6% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  89.68%, 100% { opacity: 0; transform: scale(0.2); }
+  0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
+  8.8% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  19.2%, 72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  84% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  84.08%, 100% { opacity: 0; transform: scale(0); }
 }
 @keyframes la-letter-o-playful-blink {
-  0% { transform: scaleY(0); animation-timing-function: linear; }
-  16% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.6% { transform: scaleY(1); animation-timing-function: linear; }
-  64% { transform: scaleY(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.8% { transform: scaleY(0.12); animation-timing-function: linear; }
-  72.8% { transform: scaleY(0.12); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78.4% { transform: scaleY(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84% { transform: scaleY(0); animation-timing-function: steps(1, end); }
-  96.8%, 100% { transform: none; }
+  0%, 16% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25.6%, 61.6% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  74.4% { transform: scaleY(0); animation-timing-function: steps(1, end); }
+  96.08%, 100% { transform: none; }
 }
 @keyframes la-letter-o-playful-look {
-  0% { transform: none; animation-timing-function: linear; }
-  28% { transform: translate(-1.4px, 0px); animation-timing-function: linear; }
-  40% { transform: translate(-1.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47.2% { transform: translate(1.4px, 0px); animation-timing-function: linear; }
-  58.4% { transform: translate(1.4px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64% { transform: none; animation-timing-function: linear; }
-  100% { transform: none; }
+  0%, 22.4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.6%, 40% { transform: translate(-1.4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48.8%, 58.4% { transform: translate(1.4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.4%, 100% { transform: none; }
 }
 @keyframes la-letter-o-playful-beak-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   12% { opacity: 1; animation-timing-function: steps(1, end); }
-  87.2%, 100% { opacity: 0; }
+  96.08%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-o-playful .la-letter-o-playful__fx-ink, .la-letter-o-playful .la-letter-o-playful__fx-ear-a, .la-letter-o-playful .la-letter-o-playful__fx-ear-b, .la-letter-o-playful .la-letter-o-playful__lid, .la-letter-o-playful .la-letter-o-playful__pupils, .la-letter-o-playful .la-letter-o-playful__fx-beak { animation: none !important; } }
+@keyframes la-letter-o-playful-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.25, .5, .3, 1); }
+  12%, 76.8% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
+}
+@keyframes la-letter-o-playful-ink {
+  0% { opacity: 1; }
+  96.08%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-letter-o-playful .la-letter-o-playful__fx-ink, .la-letter-o-playful .la-letter-o-playful__hole, .la-letter-o-playful .la-letter-o-playful__fx-ear-a, .la-letter-o-playful .la-letter-o-playful__fx-ear-b, .la-letter-o-playful .la-letter-o-playful__lid, .la-letter-o-playful .la-letter-o-playful__pupils, .la-letter-o-playful .la-letter-o-playful__fx-beak { animation: none !important; } }
 `
 
 export function LetterOPlayfulIcon({ size = 24, animate, className, ...props }: LetterOPlayfulIconProps) {
@@ -107,6 +91,7 @@ export function LetterOPlayfulIcon({ size = 24, animate, className, ...props }: 
             </g>
           </g>
           <path className="la-letter-o-playful__fx-beak" fill="#000" stroke="none" d="M10.7 14.8h2.6L12 17.6z" />
+          <circle className="la-letter-o-playful__hole" cx="12" cy="12" r="7" fill="#000" stroke="none" />
         </mask>
       </defs>
       <circle cx="12" cy="12" r="8" />

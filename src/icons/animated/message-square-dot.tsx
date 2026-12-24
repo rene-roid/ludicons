@@ -6,65 +6,56 @@ export interface MessageSquareDotIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// They keep coming: the dot swells into a solid badge that counts the unread messages, one, two, three, and every new one knocks
-// the bubble; then they are read and it is only a dot again.
-// The badge, drawn bigger in a mask, keeps a clear edge round it.
+// Unread: the dot is pressed in and comes back solid, two lines of the message run out of it across the bubble and
+// stay to be read, then run back in, and the dot opens again from the middle (as in monitor-dot).
 const css = `
-.la-message-square-dot .la-message-square-dot__fx-badge { opacity: 0; transform-box: view-box; transform-origin: 18.3px 6px; }
-.la-message-square-dot .la-message-square-dot__fx-n1, .la-message-square-dot .la-message-square-dot__fx-n2, .la-message-square-dot .la-message-square-dot__fx-n3 { opacity: 0; }
-.la-message-square-dot:hover .la-message-square-dot__jolt, .la-message-square-dot.la-on .la-message-square-dot__jolt { animation: la-message-square-dot-jolt 1.2s both; }
-.la-message-square-dot:hover .la-message-square-dot__dot, .la-message-square-dot.la-on .la-message-square-dot__dot { animation: la-message-square-dot-dot 1.2s both; }
-.la-message-square-dot:hover .la-message-square-dot__fx-badge, .la-message-square-dot.la-on .la-message-square-dot__fx-badge { animation: la-message-square-dot-badge 1.2s both; }
-.la-message-square-dot:hover .la-message-square-dot__fx-n1, .la-message-square-dot.la-on .la-message-square-dot__fx-n1 { animation: la-message-square-dot-n1 1.2s both; }
-.la-message-square-dot:hover .la-message-square-dot__fx-n2, .la-message-square-dot.la-on .la-message-square-dot__fx-n2 { animation: la-message-square-dot-n2 1.2s both; }
-.la-message-square-dot:hover .la-message-square-dot__fx-n3, .la-message-square-dot.la-on .la-message-square-dot__fx-n3 { animation: la-message-square-dot-n3 1.2s both; }
-@keyframes la-message-square-dot-jolt {
-  0%, 10.75% { transform: none; animation-timing-function: steps(1, end); }
-  10.83% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.33%, 32.42% { transform: none; animation-timing-function: steps(1, end); }
-  32.5% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45%, 54.08% { transform: none; animation-timing-function: steps(1, end); }
-  54.17% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.67%, 100% { transform: none; }
-}
+.la-message-square-dot .la-message-square-dot__dot, .la-message-square-dot .la-message-square-dot__fx-ink, .la-message-square-dot .la-message-square-dot__hole { transform-box: view-box; transform-origin: 19px 6px; }
+.la-message-square-dot .la-message-square-dot__fx-ink, .la-message-square-dot .la-message-square-dot__fx-one, .la-message-square-dot .la-message-square-dot__fx-two { opacity: 0; }
+.la-message-square-dot .la-message-square-dot__hole { transform: scale(0); }
+.la-message-square-dot:hover .la-message-square-dot__dot, .la-message-square-dot.la-on .la-message-square-dot__dot { animation: la-message-square-dot-dot 0.98s both; }
+.la-message-square-dot:hover .la-message-square-dot__fx-ink, .la-message-square-dot.la-on .la-message-square-dot__fx-ink { animation: la-message-square-dot-ink 0.98s both; }
+.la-message-square-dot:hover .la-message-square-dot__hole, .la-message-square-dot.la-on .la-message-square-dot__hole { animation: la-message-square-dot-hole 0.98s both; }
+.la-message-square-dot:hover .la-message-square-dot__fx-one, .la-message-square-dot.la-on .la-message-square-dot__fx-one { animation: la-message-square-dot-one 0.98s both; }
+.la-message-square-dot:hover .la-message-square-dot__fx-two, .la-message-square-dot.la-on .la-message-square-dot__fx-two { animation: la-message-square-dot-two 0.98s both; }
 @keyframes la-message-square-dot-dot {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  9.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  90%, 100% { opacity: 1; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13.27% { transform: scale(.45); animation-timing-function: linear; }
+  16.33% { transform: scale(.45); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  30.61%, 100% { transform: none; }
 }
-@keyframes la-message-square-dot-badge {
-  0% { opacity: 0; transform: scale(.68); animation-timing-function: steps(1, end); }
-  9.17% { opacity: 1; transform: scale(.68); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.17%, 32.42% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  32.5% { opacity: 1; transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41.67%, 54.08% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  54.17% { opacity: 1; transform: scale(.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63.33%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90% { opacity: 1; transform: translate(.7px, 0) scale(.68); animation-timing-function: steps(1, end); }
-  90.08%, 100% { opacity: 0; transform: translate(.7px, 0) scale(.68); }
+@keyframes la-message-square-dot-ink {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  7.14% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  97.96%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-message-square-dot-n1 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  32.5%, 100% { opacity: 0; }
+@keyframes la-message-square-dot-hole {
+  0% { transform: scale(0); animation-timing-function: linear; }
+  78.57% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.96% { transform: none; animation-timing-function: steps(1, end); }
+  98.06%, 100% { transform: scale(0); }
 }
-@keyframes la-message-square-dot-n2 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  32.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  54.17%, 100% { opacity: 0; }
+@keyframes la-message-square-dot-one {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  22.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  40.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  65.31% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  81.63% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  81.73%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; }
 }
-@keyframes la-message-square-dot-n3 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  54.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  90%, 100% { opacity: 0; }
+@keyframes la-message-square-dot-two {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
+  29.59% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  50% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  70.41% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.76% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  87.86%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; }
 }
-@media (prefers-reduced-motion: reduce) { .la-message-square-dot .la-message-square-dot__jolt, .la-message-square-dot .la-message-square-dot__dot, .la-message-square-dot .la-message-square-dot__fx-badge, .la-message-square-dot .la-message-square-dot__fx-n1, .la-message-square-dot .la-message-square-dot__fx-n2, .la-message-square-dot .la-message-square-dot__fx-n3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-message-square-dot .la-message-square-dot__dot, .la-message-square-dot .la-message-square-dot__fx-ink, .la-message-square-dot .la-message-square-dot__hole, .la-message-square-dot .la-message-square-dot__fx-one, .la-message-square-dot .la-message-square-dot__fx-two { animation: none !important; } }
 `
 
 export function MessageSquareDotIcon({ size = 24, animate, className, ...props }: MessageSquareDotIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const haloId = `la-message-square-dot-halo-${uid}`
-  const numberId = `la-message-square-dot-number-${uid}`
+  const id = `la-message-square-dot-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -82,27 +73,19 @@ export function MessageSquareDotIcon({ size = 24, animate, className, ...props }
     >
       <style>{css}</style>
       <defs>
-        <mask id={haloId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <circle className="la-message-square-dot__fx-badge" cx="18.3" cy="6" r="7" fill="black" stroke="none" />
-        </mask>
-        <mask id={numberId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g transform="translate(18.2 6)" stroke="black" strokeWidth={1.7}>
-            <path className="la-message-square-dot__fx-n1" d="M-1.6-1.7.4-3.2V3.2" />
-            <path className="la-message-square-dot__fx-n2" d="M-2.1-1.6C-2.1-4.2 2.1-4.1 2.1-1.3 2.1.5-2.1 1.6-2.1 3.1H2.3" />
-            <path className="la-message-square-dot__fx-n3" d="M-1.9-2.5C-.9-3.8 2-3.5 2-1.6 2-.4.8-.1-.2-.1.9-.1 2.3.4 2.3 1.6 2.3 3.8-1.1 3.8-2.1 2.4" />
-          </g>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-message-square-dot__hole" cx="19" cy="6" r="3" fill="#000" stroke="none" />
         </mask>
       </defs>
-      <g mask={`url(#${haloId})`}>
-        <g className="la-message-square-dot__jolt">
-          <path d="M12.7 3H4a2 2 0 0 0-2 2v16.286a.71.71 0 0 0 1.212.502l2.202-2.202A2 2 0 0 1 6.828 19H20a2 2 0 0 0 2-2v-4.7" />
+      <path d="M12.7 3H4a2 2 0 0 0-2 2v16.286a.71.71 0 0 0 1.212.502l2.202-2.202A2 2 0 0 1 6.828 19H20a2 2 0 0 0 2-2v-4.7" />
+      <path className="la-message-square-dot__fx-one" pathLength={1} d="M12 9H7" />
+      <path className="la-message-square-dot__fx-two" pathLength={1} d="M17 13H7" />
+      <g className="la-message-square-dot__dot">
+        <circle cx="19" cy="6" r="3" />
+        <g mask={`url(#${id}-ink)`}>
+          <circle className="la-message-square-dot__fx-ink" cx="19" cy="6" r="3" fill="currentColor" stroke="none" />
         </g>
-      </g>
-      <circle className="la-message-square-dot__dot" cx="19" cy="6" r="3" />
-      <g className="la-message-square-dot__fx-badge">
-        <circle className="la-message-square-dot__fx-badge-disc" cx="18.3" cy="6" r="5.6" fill="currentColor" stroke="none" mask={`url(#${numberId})`} />
       </g>
     </svg>
   )

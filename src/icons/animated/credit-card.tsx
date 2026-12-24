@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface CreditCardIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,46 +7,34 @@ export interface CreditCardIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Paid: the card hops up and dives into the slot of a card machine, the receipt is printed out of it in three jerks
-// and torn off, and the card comes back.
+// Tap to pay: a terminal slides in under the card, the card is lifted and tapped on it, and at the touch ink rises
+// through the card, leaving its stripe and number bare; then it drains and the terminal goes.
 const css = `
-.la-credit-card { overflow: visible; }
-.la-credit-card__fx-slot { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-credit-card__fx-receipt { opacity: 0; }
-.la-credit-card:hover .la-credit-card__card, .la-credit-card.la-on .la-credit-card__card { animation: la-credit-card-card 1.3s both; }
-.la-credit-card:hover .la-credit-card__fx-slot, .la-credit-card.la-on .la-credit-card__fx-slot { animation: la-credit-card-slot 1.3s both; }
-.la-credit-card:hover .la-credit-card__fx-receipt, .la-credit-card.la-on .la-credit-card__fx-receipt { animation: la-credit-card-receipt 1.3s both; }
+.la-credit-card .la-credit-card__fx-terminal { opacity: 0; }
+.la-credit-card .la-credit-card__fx-ink { opacity: 0; }
+.la-credit-card:hover .la-credit-card__card, .la-credit-card.la-on .la-credit-card__card { animation: la-credit-card-card 1s both; }
+.la-credit-card:hover .la-credit-card__fx-terminal, .la-credit-card.la-on .la-credit-card__fx-terminal { animation: la-credit-card-fx-terminal 1s both; }
+.la-credit-card:hover .la-credit-card__fx-ink, .la-credit-card.la-on .la-credit-card__fx-ink { animation: la-credit-card-fx-ink 1s both; }
 @keyframes la-credit-card-card {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  8% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  22% { transform: translateY(17px); }
-  74% { transform: translateY(17px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  93% { transform: none; }
-  100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19%, 22% { transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
+  34%, 58% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  86%, 100% { transform: none; }
 }
-@keyframes la-credit-card-slot {
-  0% { opacity: 0; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  2% { opacity: 1; transform: scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10% { opacity: 1; transform: none; }
-  90% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  97% { opacity: 1; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  97.1% { opacity: 0; transform: scaleX(.3); }
-  100% { opacity: 0; transform: scaleX(.3); }
+@keyframes la-credit-card-fx-terminal {
+  0% { opacity: 0; stroke-dasharray: .01 3; stroke-dashoffset: -.495; animation-timing-function: steps(1, end); }
+  6% { opacity: 1; stroke-dasharray: .01 3; stroke-dashoffset: -.495; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  22%, 60% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .025; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84% { opacity: 1; stroke-dasharray: .01 3; stroke-dashoffset: -.495; animation-timing-function: steps(1, end); }
+  84.1% { opacity: 0; stroke-dasharray: .01 3; stroke-dashoffset: -.495; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: .01 3; stroke-dashoffset: -.495; }
 }
-@keyframes la-credit-card-receipt {
-  0% { opacity: 0; transform: translateY(19px); animation-timing-function: steps(1, end); }
-  26% { opacity: 1; transform: translateY(19px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32% { opacity: 1; transform: translateY(13.5px); }
-  35% { opacity: 1; transform: translateY(13.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { opacity: 1; transform: translateY(7px); }
-  44% { opacity: 1; transform: translateY(7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { opacity: 1; transform: translateY(0px); }
-  62% { opacity: 1; transform: translateY(0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  69% { opacity: 1; transform: translateY(-7px); }
-  74% { opacity: 0; transform: translateY(-14px); }
-  100% { opacity: 0; transform: translateY(-14px); }
+@keyframes la-credit-card-fx-ink {
+  0%, 33.5% { opacity: 1; transform: translate(0px, 16px); animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  52%, 66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { opacity: 1; transform: translate(0px, 16px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-credit-card .la-credit-card__card, .la-credit-card .la-credit-card__fx-slot, .la-credit-card .la-credit-card__fx-receipt { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-credit-card .la-credit-card__card, .la-credit-card .la-credit-card__fx-terminal, .la-credit-card .la-credit-card__fx-ink { animation: none !important; } }
 `
 
 export function CreditCardIcon({ size = 24, animate, className, ...props }: CreditCardIconProps) {
@@ -66,17 +55,26 @@ export function CreditCardIcon({ size = 24, animate, className, ...props }: Cred
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`${id}-above`}><rect x="-12" y="-24" width="48" height="45" /></clipPath>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect x="2" y="5" width="20" height="14" rx="2" fill="#fff" stroke="none" />
+          <path d="M2 10h20M6 14h2" stroke="#000" />
+        </mask>
+        <mask id={`${id}-dry`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-credit-card__fx-ink" fill="#000" stroke="none" d="M3 4h18v16H3z" />
+        </mask>
       </defs>
-      <g clipPath={`url(#${id}-above)`}>
-        <g className="la-credit-card__card">
-          <rect width="20" height="14" x="2" y="5" rx="2" />
+      <path className="la-credit-card__fx-terminal" pathLength={1} d="M4 22h16" />
+      <g className="la-credit-card__card">
+        <rect width="20" height="14" x="2" y="5" rx="2" />
+        <g mask={`url(#${id}-dry)`}>
           <line x1="2" x2="22" y1="10" y2="10" />
           <path d="M6 14h2" />
         </g>
-        <path className="la-credit-card__fx-receipt" d="M7 3l1.7 1.6L10.3 3 12 4.6 13.7 3l1.6 1.6L17 3V22l-1.7-1.6L13.7 22 12 20.4 10.3 22l-1.6-1.6L7 22zM10.5 9h3M10.5 13h3" />
+        <g mask={`url(#${id}-bare)`}>
+          <path className="la-credit-card__fx-ink" fill="currentColor" stroke="none" d="M2 4h20v16H2z" />
+        </g>
       </g>
-      <path className="la-credit-card__fx-slot" d="M2 22h20" />
     </svg>
   )
 }

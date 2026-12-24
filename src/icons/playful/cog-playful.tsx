@@ -6,10 +6,11 @@ export interface CogPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// So that is who turns it: the hub makes room and a hamster hops into the cog and runs it like a wheel, faster and
-// faster, until it cannot keep up and is carried right round over the top; it lands on its feet, hops out, and the
-// cog stands still.
+// So that is who turns it: the spokes draw back into the rim and a hamster hops into the cog and runs it like a wheel, faster
+// and faster, until it cannot keep up and is carried right round over the top; it lands on its feet, hops out, and the spokes
+// grow back to the hub.
 const css = `
+.la-cog-playful .la-cog-playful__hub { transform-box: view-box; transform-origin: 12px 12px; }
 .la-cog-playful .la-cog-playful__wheel, .la-cog-playful .la-cog-playful__fx-ham, .la-cog-playful .la-cog-playful__loop { transform-box: view-box; transform-origin: 12px 12px; }
 .la-cog-playful .la-cog-playful__fx-ham { opacity: 0; }
 .la-cog-playful .la-cog-playful__pop { transform-box: view-box; transform-origin: 12px 18px; }
@@ -20,8 +21,9 @@ const css = `
 .la-cog-playful:hover .la-cog-playful__pop, .la-cog-playful.la-on .la-cog-playful__pop { animation: la-cog-playful-pop 1.45s both; }
 .la-cog-playful:hover .la-cog-playful__fx-ham-stride, .la-cog-playful.la-on .la-cog-playful__fx-ham-stride { animation: la-cog-playful-stride 1.45s both; }
 .la-cog-playful:hover .la-cog-playful__fx-ham-gather, .la-cog-playful.la-on .la-cog-playful__fx-ham-gather { animation: la-cog-playful-gather 1.45s both; }
-.la-cog-playful:hover .la-cog-playful__spokes, .la-cog-playful.la-on .la-cog-playful__spokes { animation: la-cog-playful-spokes-hide 1.45s both; }
 .la-cog-playful:hover .la-cog-playful__fx-teeth, .la-cog-playful.la-on .la-cog-playful__fx-teeth { animation: la-cog-playful-teeth-show 1.45s both; }
+.la-cog-playful:hover .la-cog-playful__spoke, .la-cog-playful.la-on .la-cog-playful__spoke { animation: la-cog-playful-spoke 1.45s both; }
+.la-cog-playful:hover .la-cog-playful__hub, .la-cog-playful.la-on .la-cog-playful__hub { animation: la-cog-playful-hub 1.45s both; }
 @keyframes la-cog-playful-turn {
   0% { transform: none; animation-timing-function: linear; }
   12.41% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .8, .75); }
@@ -37,16 +39,14 @@ const css = `
 }
 @keyframes la-cog-playful-hop {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  2.76% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.41%, 100% { opacity: 0; }
+  4.14% { opacity: 1; animation-timing-function: steps(1, end); }
+  89.1%, 100% { opacity: 0; }
 }
 @keyframes la-cog-playful-pop {
-  0% { transform: scale(0.3); animation-timing-function: linear; }
-  2.76% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.72% { transform: none; animation-timing-function: linear; }
-  82.07% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .5); }
-  92.41% { transform: scale(0.3); animation-timing-function: steps(1, end); }
-  92.48%, 100% { transform: none; }
+  0%, 4.14% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.1%, 79.31% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  88.97% { transform: scale(0); animation-timing-function: steps(1, end); }
+  89.1%, 100% { transform: none; }
 }
 @keyframes la-cog-playful-stride {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -74,17 +74,24 @@ const css = `
   48% { opacity: 1; animation-timing-function: steps(1, end); }
   52.41%, 100% { opacity: 0; }
 }
-@keyframes la-cog-playful-spokes-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  2.76% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.41%, 100% { opacity: 1; }
-}
 @keyframes la-cog-playful-teeth-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  2.76% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.41%, 100% { opacity: 0; }
+  5.93% { opacity: 1; animation-timing-function: steps(1, end); }
+  86.21%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-cog-playful .la-cog-playful__wheel, .la-cog-playful .la-cog-playful__loop, .la-cog-playful .la-cog-playful__fx-ham, .la-cog-playful .la-cog-playful__pop, .la-cog-playful .la-cog-playful__fx-ham-stride, .la-cog-playful .la-cog-playful__fx-ham-gather, .la-cog-playful .la-cog-playful__spokes, .la-cog-playful .la-cog-playful__fx-teeth { animation: none !important; } }
+@keyframes la-cog-playful-spoke {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  5.86% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.74; animation-timing-function: steps(1, end); }
+  5.93% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.74; animation-timing-function: steps(1, end); }
+  86.21% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.74; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.93%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-cog-playful-hub {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  5.86%, 85.17% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.55%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-cog-playful .la-cog-playful__hub, .la-cog-playful .la-cog-playful__spoke, .la-cog-playful .la-cog-playful__wheel, .la-cog-playful .la-cog-playful__loop, .la-cog-playful .la-cog-playful__fx-ham, .la-cog-playful .la-cog-playful__pop, .la-cog-playful .la-cog-playful__fx-ham-stride, .la-cog-playful .la-cog-playful__fx-ham-gather, .la-cog-playful .la-cog-playful__fx-teeth { animation: none !important; } }
 `
 
 export function CogPlayfulIcon({ size = 24, animate, className, ...props }: CogPlayfulIconProps) {
@@ -123,11 +130,11 @@ export function CogPlayfulIcon({ size = 24, animate, className, ...props }: CogP
         <circle cx="12" cy="12" r="8" />
         <path className="la-cog-playful__fx-teeth" d="M20 12h2M8 5.07 7 3.34M8 18.93l-1 1.73" />
       </g>
-      <g className="la-cog-playful__spokes">
-        <path d="M11 10.27 7 3.34" />
-        <path d="m11 13.73-4 6.93" />
-        <circle cx="12" cy="12" r="2" />
-        <path d="M14 12h8" />
+      <g>
+        <path className="la-cog-playful__spoke" pathLength={1} d="M11 10.27 7 3.34" />
+        <path className="la-cog-playful__spoke" pathLength={1} d="m11 13.73-4 6.93" />
+        <circle className="la-cog-playful__hub" cx="12" cy="12" r="2" />
+        <path className="la-cog-playful__spoke" pathLength={1} d="M14 12h8" />
       </g>
       <g className="la-cog-playful__fx-ham">
         <g className="la-cog-playful__loop">

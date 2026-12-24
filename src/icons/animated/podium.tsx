@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PodiumIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,74 +6,38 @@ export interface PodiumIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Medal ceremony: the 1 drops onto the front of the tallest block and turns it solid gold, then the winners step up behind their
-// blocks: bronze, silver, and the champion with both arms in the air; they step down and the 1 floats back up.
+// First place: the 1 is wiped off and the middle block sinks level with the others, then it rises over them again, the 1 is written
+// above it and the block fills up solid from the floor and drains.
 const css = `
-.la-podium .la-podium__fx-gold, .la-podium .la-podium__fx-bronze, .la-podium .la-podium__fx-silver, .la-podium .la-podium__fx-champion { opacity: 0; }
-.la-podium .la-podium__fx-champion-arms { transform-box: view-box; transform-origin: 12px 6.6px; }
-.la-podium:hover .la-podium__one, .la-podium.la-on .la-podium__one { animation: la-podium-one 1.2s both, la-podium-one-ink 1.2s steps(1, end) both; }
-.la-podium:hover .la-podium__stage, .la-podium.la-on .la-podium__stage { animation: la-podium-jolt 1.2s both; }
-.la-podium:hover .la-podium__fx-gold, .la-podium.la-on .la-podium__fx-gold { animation: la-podium-gold 1.2s steps(1, end) both; }
-.la-podium:hover .la-podium__fx-bronze, .la-podium.la-on .la-podium__fx-bronze, .la-podium:hover .la-podium__fx-silver, .la-podium.la-on .la-podium__fx-silver, .la-podium:hover .la-podium__fx-champion, .la-podium.la-on .la-podium__fx-champion { animation: la-podium-cast 1.2s steps(1, end) both; }
-.la-podium:hover .la-podium__fx-bronze-body, .la-podium.la-on .la-podium__fx-bronze-body { animation: la-podium-bronze 1.2s both; }
-.la-podium:hover .la-podium__fx-silver-body, .la-podium.la-on .la-podium__fx-silver-body { animation: la-podium-silver 1.2s both; }
-.la-podium:hover .la-podium__fx-champion-body, .la-podium.la-on .la-podium__fx-champion-body { animation: la-podium-champion 1.2s both; }
-.la-podium:hover .la-podium__fx-champion-arms, .la-podium.la-on .la-podium__fx-champion-arms { animation: la-podium-arms 1.2s both; }
+.la-podium .la-podium__fx-ink { opacity: 0; }
+.la-podium:hover .la-podium__one, .la-podium.la-on .la-podium__one { animation: la-podium-one 1.05s both; }
+.la-podium:hover .la-podium__block, .la-podium.la-on .la-podium__block { animation: la-podium-block 1.05s both; }
+.la-podium:hover .la-podium__fx-ink, .la-podium.la-on .la-podium__fx-ink { animation: la-podium-fx-ink 1.05s both; }
 @keyframes la-podium-one {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  13.33%, 85.83% { transform: translate(.5px, 11.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  98.33%, 100% { transform: none; }
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  12.38% { opacity: 1; stroke-dasharray: 0.03 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  12.48% { opacity: 0; stroke-dasharray: 0.03 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  49.52% { opacity: 1; stroke-dasharray: 0.05 3; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  64.76%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-podium-one-ink {
-  0% { opacity: 1; }
-  13.33% { opacity: 0; }
-  85.83%, 100% { opacity: 1; }
+@keyframes la-podium-block {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  5.71% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.71%, 29.52% { transform: translateY(4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.33%, 100% { transform: none; }
 }
-@keyframes la-podium-jolt {
-  0%, 12.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  25% { transform: none; }
-  100% { transform: none; }
+@keyframes la-podium-fx-ink {
+  0% { opacity: 1; transform: translateY(12px); animation-timing-function: steps(1, end); }
+  45.71% { opacity: 1; transform: translateY(12px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.57%, 75.24% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  96.19% { opacity: 1; transform: translateY(12px); animation-timing-function: steps(1, end); }
+  96.29%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-podium-gold {
-  0% { opacity: 0; }
-  13.33% { opacity: 1; }
-  85.83%, 100% { opacity: 0; }
-}
-@keyframes la-podium-cast {
-  0% { opacity: 0; }
-  16.67% { opacity: 1; }
-  87.08%, 100% { opacity: 0; }
-}
-@keyframes la-podium-bronze {
-  0%, 19.17% { transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30%, 77.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  86.67%, 100% { transform: translateY(9px); }
-}
-@keyframes la-podium-silver {
-  0%, 29.17% { transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40%, 77.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  86.67%, 100% { transform: translateY(9px); }
-}
-@keyframes la-podium-champion {
-  0%, 39.17% { transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 77.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  86.67%, 100% { transform: translateY(9px); }
-}
-@keyframes la-podium-arms {
-  0%, 48.33% { transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.67% { transform: none; }
-  100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-podium .la-podium__one, .la-podium .la-podium__stage, .la-podium .la-podium__fx-gold, .la-podium .la-podium__fx-bronze, .la-podium .la-podium__fx-silver, .la-podium .la-podium__fx-champion, .la-podium .la-podium__fx-bronze-body, .la-podium .la-podium__fx-silver-body, .la-podium .la-podium__fx-champion-body, .la-podium .la-podium__fx-champion-arms { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-podium .la-podium__one, .la-podium .la-podium__block, .la-podium .la-podium__fx-ink { animation: none !important; } }
 `
 
 export function PodiumIcon({ size = 24, animate, className, ...props }: PodiumIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const cutId = `la-podium-cut-${uid}`
-  const leftId = `la-podium-left-${uid}`
-  const rightId = `la-podium-right-${uid}`
-  const topId = `la-podium-top-${uid}`
+  const id = `la-podium-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -91,40 +55,20 @@ export function PodiumIcon({ size = 24, animate, className, ...props }: PodiumIc
     >
       <style>{css}</style>
       <defs>
-        <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <path transform="translate(.5 11.5)" stroke="black" d="M12 6V2h-1" />
-        </mask>
-        <clipPath id={leftId}><path d="M0-4h9v17H0z" /></clipPath>
-        <clipPath id={rightId}><path d="M15-4h9v19h-9z" /></clipPath>
-        <clipPath id={topId}><path d="M4-4h16V9H4z" /></clipPath>
+        <clipPath id={`${id}-floor`}>
+          <path d="M0 0h24v21H0z" />
+        </clipPath>
+        <clipPath id={`${id}-column`}>
+          <path d="M9 21V11a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10z" />
+        </clipPath>
       </defs>
-      <path className="la-podium__one" d="M12 6V2h-1" />
-      <g className="la-podium__stage">
-        <path d="M9 15a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1" />
-        <path d="M9 21V11a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10" />
-        <g mask={`url(#${cutId})`}>
-          <path className="la-podium__fx-gold" fill="currentColor" d="M9 21V11a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10z" />
-        </g>
+      <path className="la-podium__one" pathLength={1} d="M12 6V2h-1" />
+      <path d="M9 15a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1" />
+      <g clipPath={`url(#${id}-floor)`}>
+        <path className="la-podium__block" d="M9 21V11a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10" />
       </g>
-      <g className="la-podium__fx-silver" clipPath={`url(#${leftId})`} fill="currentColor" stroke="none">
-        <g className="la-podium__fx-silver-body">
-          <circle className="la-podium__fx-silver-head" cx="4.5" cy="6.8" r="1.8" />
-          <path className="la-podium__fx-silver-bust" d="M1.9 13v-1a2.6 2.6 0 0 1 5.2 0v1z" />
-        </g>
-      </g>
-      <g className="la-podium__fx-bronze" clipPath={`url(#${rightId})`} fill="currentColor" stroke="none">
-        <g className="la-podium__fx-bronze-body">
-          <circle className="la-podium__fx-bronze-head" cx="19.5" cy="8.8" r="1.8" />
-          <path className="la-podium__fx-bronze-bust" d="M16.9 15v-1a2.6 2.6 0 0 1 5.2 0v1z" />
-        </g>
-      </g>
-      <g className="la-podium__fx-champion" clipPath={`url(#${topId})`} fill="currentColor" stroke="none">
-        <g className="la-podium__fx-champion-body">
-          <circle className="la-podium__fx-champion-head" cx="12" cy="2.8" r="1.8" />
-          <path className="la-podium__fx-champion-bust" d="M9.4 9v-1a2.6 2.6 0 0 1 5.2 0v1z" />
-          <path className="la-podium__fx-champion-arms" fill="none" stroke="currentColor" strokeWidth={1.8} d="M10.4 7 7.6 2.6M13.6 7l2.8-4.4" />
-        </g>
+      <g clipPath={`url(#${id}-column)`}>
+        <path className="la-podium__fx-ink" fill="currentColor" stroke="none" d="M8 9h8v13H8z" />
       </g>
     </svg>
   )

@@ -7,7 +7,7 @@ export interface BatteryFullPlayfulIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// Fully charged: the charge surges from bar to bar until the whole battery is solid, a happy face beams out of it
+// Fully charged: the charge surges from bar to bar until the whole battery is solid, two happy eyes light up in it
 // and it jumps for joy, twice; then the glow runs back and leaves the three bars.
 const css = `
 .la-battery-full-playful .la-battery-full-playful__fx-charge, .la-battery-full-playful .la-battery-full-playful__fx-face { opacity: 0; }
@@ -37,7 +37,9 @@ const css = `
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   24.8% { opacity: 1; transform: scale(0.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   30.4% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  75.6% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  76% { opacity: 1; transform: scale(.05); animation-timing-function: steps(1, end); }
+  76.1% { opacity: 0; transform: none; }
   100% { opacity: 0; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-battery-full-playful .la-battery-full-playful__cell, .la-battery-full-playful .la-battery-full-playful__fx-charge, .la-battery-full-playful .la-battery-full-playful__fx-face { animation: none !important; } }
@@ -62,7 +64,7 @@ export function BatteryFullPlayfulIcon({ size = 24, animate, className, ...props
       <style>{css}</style>
       <defs>
         <clipPath id={`la-battery-full-playful-cell-${id}`}><rect x="2.4" y="6.4" width="15.2" height="11.2" rx="1.6" fill="#fff" stroke="none" /></clipPath>
-        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-battery-full-playful-face-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><path className="la-battery-full-playful__fx-face" stroke="#000" strokeWidth={1.7} d="m5.2 11.3 1.7-1.9 1.7 1.9M11.4 11.3l1.7-1.9 1.7 1.9M7.6 13.5q2.4 2.8 4.8 0" /></mask>
+        <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-battery-full-playful-face-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><path className="la-battery-full-playful__fx-face" stroke="#000" strokeWidth={1.7} d="m4.8 13.3 2.1-2.5 2.1 2.5M11 13.3l2.1-2.5 2.1 2.5" /></mask>
       </defs>
       <g className="la-battery-full-playful__cell">
         <g mask={`url(#la-battery-full-playful-face-${id})`}>

@@ -34,14 +34,15 @@ const css = `
 @keyframes la-scan-qr-code-level {
   0% { transform: translate(0px, -20px); animation-timing-function: steps(1, end); }
   11% { transform: translate(0px, -18.5px); animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
-  48%, 69% { transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90% { transform: translate(0px, 19px); animation-timing-function: steps(1, end); }
-  90.5%, 100% { transform: none; }
+  48% { transform: translate(0px, -5.5px); animation-timing-function: steps(1, end); }
+  69% { transform: translate(0px, 5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { transform: translate(0px, 19px); animation-timing-function: steps(1, end); }
+  94.5%, 100% { transform: none; }
 }
 @keyframes la-scan-qr-code-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   11% { opacity: 1; animation-timing-function: steps(1, end); }
-  90%, 100% { opacity: 0; }
+  94%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-scan-qr-code .la-scan-qr-code__corner, .la-scan-qr-code .la-scan-qr-code__fx-laser, .la-scan-qr-code .la-scan-qr-code__level, .la-scan-qr-code .la-scan-qr-code__fx-ink { animation: none !important; } }
 `

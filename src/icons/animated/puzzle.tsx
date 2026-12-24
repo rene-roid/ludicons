@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PuzzleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,41 +6,33 @@ export interface PuzzleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The missing piece: two big pieces of the puzzle fly in from opposite corners and lock on to it, one after the other; with
-// the last corners it clicks in solid and the picture is complete; then the puzzle is taken apart again.
+// It fits: a neighbouring piece grows in from one corner and locks on to it, another one from the corner across, and
+// after a beat they draw back out.
 const css = `
-.la-puzzle { overflow: visible; }
-.la-puzzle .la-puzzle__fx-nw, .la-puzzle .la-puzzle__fx-se, .la-puzzle .la-puzzle__fx-solid { opacity: 0; }
-.la-puzzle:hover .la-puzzle__fx-nw, .la-puzzle.la-on .la-puzzle__fx-nw { animation: la-puzzle-nw 1.15s both; }
-.la-puzzle:hover .la-puzzle__fx-se, .la-puzzle.la-on .la-puzzle__fx-se { animation: la-puzzle-se 1.15s both; }
-.la-puzzle:hover .la-puzzle__fx-solid, .la-puzzle.la-on .la-puzzle__fx-solid { animation: la-puzzle-solid 1.15s steps(1, end) both; }
-@keyframes la-puzzle-nw {
-  0%, 2.61% { opacity: 0; transform: translate(-6.5px, -6.5px); animation-timing-function: steps(1, end); }
-  2.7% { opacity: 1; transform: translate(-6.5px, -6.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  13.04% { opacity: 1; transform: translate(-2px, -2px); animation-timing-function: steps(1, end); }
-  13.91%, 74.78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  86.09% { opacity: 1; transform: translate(-6.5px, -6.5px); animation-timing-function: steps(1, end); }
-  86.17%, 100% { opacity: 0; transform: translate(-6.5px, -6.5px); }
+.la-puzzle .la-puzzle__fx-nw, .la-puzzle .la-puzzle__fx-se { opacity: 0; }
+.la-puzzle .la-puzzle__fx-nw { transform-box: view-box; transform-origin: .5px .5px; }
+.la-puzzle .la-puzzle__fx-se { transform-box: view-box; transform-origin: 23.5px 23.5px; }
+.la-puzzle:hover .la-puzzle__fx-nw, .la-puzzle.la-on .la-puzzle__fx-nw { animation: la-puzzle-fx-nw .95s both; }
+.la-puzzle:hover .la-puzzle__fx-se, .la-puzzle.la-on .la-puzzle__fx-se { animation: la-puzzle-fx-se .95s both; }
+@keyframes la-puzzle-fx-nw {
+  0% { opacity: 0; transform: scale(.05); animation-timing-function: steps(1, end); }
+  1.9% { opacity: 1; transform: scale(.05); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  32%, 62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  95% { opacity: 1; transform: scale(.05); animation-timing-function: steps(1, end); }
+  95.1%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-puzzle-se {
-  0%, 15.65% { opacity: 0; transform: translate(6.5px, 6.5px); animation-timing-function: steps(1, end); }
-  15.74% { opacity: 1; transform: translate(6.5px, 6.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  26.09% { opacity: 1; transform: translate(2px, 2px); animation-timing-function: steps(1, end); }
-  26.96%, 77.39% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.7% { opacity: 1; transform: translate(6.5px, 6.5px); animation-timing-function: steps(1, end); }
-  88.78%, 100% { opacity: 0; transform: translate(6.5px, 6.5px); }
+@keyframes la-puzzle-fx-se {
+  0% { opacity: 0; transform: scale(.05); animation-timing-function: steps(1, end); }
+  18% { opacity: 1; transform: scale(.05); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  48%, 66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  98% { opacity: 1; transform: scale(.05); animation-timing-function: steps(1, end); }
+  98.1%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-puzzle-solid {
-  0% { opacity: 0; }
-  38.26% { opacity: 1; }
-  74.78%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-puzzle .la-puzzle__fx-nw, .la-puzzle .la-puzzle__fx-se, .la-puzzle .la-puzzle__fx-solid { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-puzzle .la-puzzle__fx-nw, .la-puzzle .la-puzzle__fx-se { animation: none !important; } }
 `
 
 export function PuzzleIcon({ size = 24, animate, className, ...props }: PuzzleIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const socketId = `la-puzzle-socket-${uid}`
+  const id = `la-puzzle-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -58,17 +50,15 @@ export function PuzzleIcon({ size = 24, animate, className, ...props }: PuzzleIc
     >
       <style>{css}</style>
       <defs>
-        <mask id={socketId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <path fill="black" stroke="black" strokeWidth={4} d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+        <mask id={`${id}-socket`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path fill="#000" stroke="#000" strokeWidth={4} d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
         </mask>
       </defs>
       <g fill="currentColor" stroke="none">
-        <g className="la-puzzle__fx-nw"><path className="la-puzzle__fx-nw-piece" mask={`url(#${socketId})`} d="M.5 11.6V3A2.5 2.5 0 0 1 3 .5h8.6l-4.1 7z" /></g>
-        <g className="la-puzzle__fx-se"><path className="la-puzzle__fx-se-piece" mask={`url(#${socketId})`} d="M23.5 12.4V21a2.5 2.5 0 0 1-2.5 2.5h-8.6l4.1-7z" /></g>
-        <path className="la-puzzle__fx-solid" mask={`url(#${socketId})`} d="M12.4.5H21A2.5 2.5 0 0 1 23.5 3v8.6H12.4zM11.6 23.5H3A2.5 2.5 0 0 1 .5 21v-8.6h11.1z" />
+        <g className="la-puzzle__fx-nw"><path className="la-puzzle__fx-nw-piece" mask={`url(#${id}-socket)`} d="M.5 11.6V3A2.5 2.5 0 0 1 3 .5h8.6l-4.1 7z" /></g>
+        <g className="la-puzzle__fx-se"><path className="la-puzzle__fx-se-piece" mask={`url(#${id}-socket)`} d="M23.5 12.4V21a2.5 2.5 0 0 1-2.5 2.5h-8.6l4.1-7z" /></g>
       </g>
-      <path className="la-puzzle__fx-solid" fill="currentColor" d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
       <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
     </svg>
   )

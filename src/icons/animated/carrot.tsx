@@ -6,8 +6,8 @@ export interface CarrotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Crunch, crunch: two bites come off the tip, each one jerking the carrot and flicking its leaves, until half the root
-// is gone; then it grows back out to its point. One round bite cuts the root and its edge is drawn with an __fx arc.
+// Two bites are taken off the tip, each one flicking the leaves a little, until half the root is gone; then it grows
+// back out to its point. One round bite cuts the root and its edge is drawn with an __fx arc.
 const css = `
 .la-carrot__carrot, .la-carrot__leaves { transform-box: view-box; transform-origin: 15px 9px; }
 .la-carrot__fx-bite { transform-box: view-box; opacity: 0; }
@@ -33,16 +33,16 @@ const css = `
 }
 @keyframes la-carrot-jerk {
   0%, 13.9% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  18% { transform: translate(-1.2px, 1.2px) rotate(-5deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  18% { transform: translate(-.5px, .5px) rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
   32%, 35.9% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  40% { transform: translate(-1.6px, 1.6px) rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  40% { transform: translate(-.6px, .6px) rotate(2deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
   58%, 100% { transform: none; }
 }
 @keyframes la-carrot-flick {
   0%, 13.9% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  20% { transform: rotate(16deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  20% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   34%, 35.9% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  42% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  42% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
   66%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-carrot .la-carrot__carrot, .la-carrot .la-carrot__leaves, .la-carrot .la-carrot__fx-bite, .la-carrot .la-carrot__notch { animation: none !important; } }

@@ -6,38 +6,43 @@ export interface UserExclamationPointIconProps extends Omit<SVGProps<SVGSVGEleme
   animate?: boolean
 }
 
-// Needs attention: the ! pulls up and hammers down on its dot twice, and each blow flashes the person solid like an
-// alert light; then the ink drains away.
+// Startled: the exclamation mark leaps up, and the person ducks into their collar with wide eyes and their hair standing on
+// end; as the mark comes down they calm down, the hair settles and they straighten up.
 const css = `
-.la-user-exclamation-point .la-user-exclamation-point__fx-solid { opacity: 0; }
-.la-user-exclamation-point:hover .la-user-exclamation-point__stem, .la-user-exclamation-point.la-on .la-user-exclamation-point__stem { animation: la-user-exclamation-point-stem 1s both; }
-.la-user-exclamation-point:hover .la-user-exclamation-point__fx-solid, .la-user-exclamation-point.la-on .la-user-exclamation-point__fx-solid { animation: la-user-exclamation-point-fx-solid 1s steps(1, end) both; }
-.la-user-exclamation-point:hover .la-user-exclamation-point__fx-solid-level, .la-user-exclamation-point.la-on .la-user-exclamation-point__fx-solid-level { animation: la-user-exclamation-point-fx-solid-level 1s both; }
+.la-user-exclamation-point .la-user-exclamation-point__fx-hair { transform-box: view-box; transform-origin: 12px 7px; opacity: 0; transform: scale(0.57); }
+.la-user-exclamation-point .la-user-exclamation-point__fx-eye { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-user-exclamation-point:hover .la-user-exclamation-point__stem, .la-user-exclamation-point.la-on .la-user-exclamation-point__stem { animation: la-user-exclamation-point-stem 1.08s both; }
+.la-user-exclamation-point:hover .la-user-exclamation-point__person, .la-user-exclamation-point.la-on .la-user-exclamation-point__person { animation: la-user-exclamation-point-person 1.08s both; }
+.la-user-exclamation-point:hover .la-user-exclamation-point__fx-hair, .la-user-exclamation-point.la-on .la-user-exclamation-point__fx-hair { animation: la-user-exclamation-point-fx-hair 1.08s both; }
+.la-user-exclamation-point:hover .la-user-exclamation-point__fx-eye, .la-user-exclamation-point.la-on .la-user-exclamation-point__fx-eye { animation: la-user-exclamation-point-fx-eye 1.08s both; }
 @keyframes la-user-exclamation-point-stem {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23%, 27% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50%, 54% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  66%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  8.33% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  21.3%, 33.33% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  46.3%, 100% { transform: none; }
 }
-@keyframes la-user-exclamation-point-fx-solid {
-  0% { opacity: 0; }
-  23% { opacity: 1; }
-  35% { opacity: 0; }
-  50% { opacity: 1; }
-  93% { opacity: 0; }
+@keyframes la-user-exclamation-point-person {
+  0%, 10.19% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  22.22%, 59.26% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  92.59%, 100% { transform: none; }
 }
-@keyframes la-user-exclamation-point-fx-solid-level {
-  0%, 72% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93%, 100% { transform: translateY(22px); }
+@keyframes la-user-exclamation-point-fx-hair {
+  0% { opacity: 0; transform: scale(0.57); animation-timing-function: steps(1, end); }
+  11.11% { opacity: 1; transform: scale(0.57); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  26.85%, 57.41% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  88.89% { opacity: 1; transform: scale(0.57); animation-timing-function: steps(1, end); }
+  88.98%, 100% { opacity: 0; transform: scale(0.57); }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-exclamation-point .la-user-exclamation-point__stem, .la-user-exclamation-point .la-user-exclamation-point__fx-solid, .la-user-exclamation-point .la-user-exclamation-point__fx-solid-level { animation: none !important; } }
+@keyframes la-user-exclamation-point-fx-eye {
+  0%, 11.11% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  25%, 62.96% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  83.33%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-exclamation-point .la-user-exclamation-point__stem, .la-user-exclamation-point .la-user-exclamation-point__person, .la-user-exclamation-point .la-user-exclamation-point__fx-hair, .la-user-exclamation-point .la-user-exclamation-point__fx-eye { animation: none !important; } }
 `
 
 export function UserExclamationPointIcon({ size = 24, animate, className, ...props }: UserExclamationPointIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const levelId = `la-user-exclamation-point-level-${uid}`
+  const id = `la-user-exclamation-point-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -55,18 +60,22 @@ export function UserExclamationPointIcon({ size = 24, animate, className, ...pro
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={levelId}>
-          <rect className="la-user-exclamation-point__fx-solid-level" x="0" y="1" width="24" height="22" />
-        </clipPath>
+        <mask id={`${id}-crown`} maskUnits="userSpaceOnUse" x="0" y="-3" width="24" height="24">
+          <rect y="-3" width="24" height="24" fill="#fff" stroke="none" />
+          <circle cx="12" cy="7" r="4" fill="#000" stroke="none" />
+        </mask>
       </defs>
-      <path d="M15 15H9a4 4 0 0 0-4 4v2" />
+      <g className="la-user-exclamation-point__person">
+        <path d="M15 15H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+        <g mask={`url(#${id}-crown)`}>
+          <path className="la-user-exclamation-point__fx-hair" d="M9.3 5.68L7.69 4.9L6.91 1.91L9.6 2.84L9.96 -0.63L12 2.2L14.04 -0.63L14.4 2.84L17.09 1.91L16.31 4.9L14.7 5.68z" fill="currentColor" strokeWidth={.6} />
+        </g>
+        <circle className="la-user-exclamation-point__fx-eye" cx="10.68" cy="6.8" r="0.93" fill="currentColor" stroke="none" />
+        <circle className="la-user-exclamation-point__fx-eye" cx="13.32" cy="6.8" r="0.93" fill="currentColor" stroke="none" />
+      </g>
       <path className="la-user-exclamation-point__stem" d="M18.988 13v4" />
       <path d="M18.988 21h.01" />
-      <circle cx="12" cy="7" r="4" />
-      <g className="la-user-exclamation-point__fx-solid" clipPath={`url(#${levelId})`} fill="currentColor">
-        <path className="la-user-exclamation-point__fx-solid-body" d="M15 15H9a4 4 0 0 0-4 4v2h10z" />
-        <circle className="la-user-exclamation-point__fx-solid-head" cx="12" cy="7" r="4" />
-      </g>
     </svg>
   )
 }

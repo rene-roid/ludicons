@@ -6,56 +6,47 @@ export interface QrCodePlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Scanned: the beam runs down the code and decodes it line by line, and the message inside turns out to be a big pixel smile
-// that winks at you; the beam runs back up and turns it into a code again.
+// Scanned: the beam runs down the code and decodes it line by line, and the message inside turns out to be a big pixel
+// heart; the beam runs back up and turns it into a code again.
 const css = `
-.la-qr-code-playful .la-qr-code-playful__fx-beam, .la-qr-code-playful .la-qr-code-playful__fx-smile { opacity: 0; }
-.la-qr-code-playful:hover .la-qr-code-playful__below, .la-qr-code-playful.la-on .la-qr-code-playful__below { animation: la-qr-code-playful-below 1.2s both; }
-.la-qr-code-playful:hover .la-qr-code-playful__above, .la-qr-code-playful.la-on .la-qr-code-playful__above { animation: la-qr-code-playful-below 1.2s both; }
-.la-qr-code-playful:hover .la-qr-code-playful__fx-beam, .la-qr-code-playful.la-on .la-qr-code-playful__fx-beam { animation: la-qr-code-playful-beam 1.2s both, la-qr-code-playful-beam-on 1.2s steps(1, end) both; }
-.la-qr-code-playful:hover .la-qr-code-playful__code, .la-qr-code-playful.la-on .la-qr-code-playful__code { animation: la-qr-code-playful-code 1.2s steps(1, end) both; }
-.la-qr-code-playful:hover .la-qr-code-playful__fx-smile, .la-qr-code-playful.la-on .la-qr-code-playful__fx-smile { animation: la-qr-code-playful-smile 1.2s steps(1, end) both; }
-.la-qr-code-playful:hover .la-qr-code-playful__fx-smile-eye, .la-qr-code-playful.la-on .la-qr-code-playful__fx-smile-eye { animation: la-qr-code-playful-eye 1.2s steps(1, end) both; }
-.la-qr-code-playful:hover .la-qr-code-playful__fx-smile-wink, .la-qr-code-playful.la-on .la-qr-code-playful__fx-smile-wink { animation: la-qr-code-playful-wink 1.2s steps(1, end) both; }
+.la-qr-code-playful .la-qr-code-playful__fx-beam, .la-qr-code-playful .la-qr-code-playful__fx-heart { opacity: 0; }
+.la-qr-code-playful .la-qr-code-playful__fx-beam { transform-box: view-box; transform-origin: 12px 0px; }
+.la-qr-code-playful:hover .la-qr-code-playful__below, .la-qr-code-playful.la-on .la-qr-code-playful__below { animation: la-qr-code-playful-below 1.3s both; }
+.la-qr-code-playful:hover .la-qr-code-playful__above, .la-qr-code-playful.la-on .la-qr-code-playful__above { animation: la-qr-code-playful-below 1.3s both; }
+.la-qr-code-playful:hover .la-qr-code-playful__fx-beam, .la-qr-code-playful.la-on .la-qr-code-playful__fx-beam { animation: la-qr-code-playful-beam 1.3s both, la-qr-code-playful-beam-on 1.3s steps(1, end) both; }
+.la-qr-code-playful:hover .la-qr-code-playful__code, .la-qr-code-playful.la-on .la-qr-code-playful__code { animation: la-qr-code-playful-code 1.3s steps(1, end) both; }
+.la-qr-code-playful:hover .la-qr-code-playful__fx-heart, .la-qr-code-playful.la-on .la-qr-code-playful__fx-heart { animation: la-qr-code-playful-heart 1.3s steps(1, end) both; }
 @keyframes la-qr-code-playful-below {
-  0%, 2.5% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  31.67%, 67.5% { transform: translateY(24.4px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  97.5%, 100% { transform: none; }
+  0%, 4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  31.67%, 62% { transform: translateY(24.4px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  90%, 100% { transform: none; }
 }
 @keyframes la-qr-code-playful-beam {
-  0%, 2.5% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  31.67%, 67.5% { transform: translateY(23px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  97.5%, 100% { transform: translateY(1px); }
+  0% { transform: translateY(1px) scaleX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  6% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  31.67% { transform: translateY(23px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40% { transform: translateY(23px) scaleX(0); animation-timing-function: linear; }
+  52% { transform: translateY(23px) scaleX(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  62% { transform: translateY(23px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  88% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  99%, 100% { transform: translateY(1px) scaleX(0); }
 }
 @keyframes la-qr-code-playful-beam-on {
   0% { opacity: 0; }
-  2.5% { opacity: 1; }
-  31.67% { opacity: 0; }
-  67.5% { opacity: 1; }
-  97.5%, 100% { opacity: 0; }
+  .5% { opacity: 1; }
+  99%, 100% { opacity: 0; }
 }
 @keyframes la-qr-code-playful-code {
   0% { opacity: 1; }
   31.67% { opacity: 0; }
-  67.5%, 100% { opacity: 1; }
+  62%, 100% { opacity: 1; }
 }
-@keyframes la-qr-code-playful-smile {
+@keyframes la-qr-code-playful-heart {
   0% { opacity: 0; }
-  2.5% { opacity: 1; }
-  97.5%, 100% { opacity: 0; }
+  4% { opacity: 1; }
+  90%, 100% { opacity: 0; }
 }
-@keyframes la-qr-code-playful-eye {
-  0% { opacity: 1; }
-  41.67% { opacity: 0; }
-  58.33% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@keyframes la-qr-code-playful-wink {
-  0% { opacity: 0; }
-  41.67% { opacity: 1; }
-  58.33%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-qr-code-playful .la-qr-code-playful__below, .la-qr-code-playful .la-qr-code-playful__above, .la-qr-code-playful .la-qr-code-playful__fx-beam, .la-qr-code-playful .la-qr-code-playful__code, .la-qr-code-playful .la-qr-code-playful__fx-smile, .la-qr-code-playful .la-qr-code-playful__fx-smile-eye, .la-qr-code-playful .la-qr-code-playful__fx-smile-wink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-qr-code-playful .la-qr-code-playful__below, .la-qr-code-playful .la-qr-code-playful__above, .la-qr-code-playful .la-qr-code-playful__fx-beam, .la-qr-code-playful .la-qr-code-playful__code, .la-qr-code-playful .la-qr-code-playful__fx-heart { animation: none !important; } }
 `
 
 export function QrCodePlayfulIcon({ size = 24, animate, className, ...props }: QrCodePlayfulIconProps) {
@@ -103,11 +94,8 @@ export function QrCodePlayfulIcon({ size = 24, animate, className, ...props }: Q
         </g>
       </g>
       <g mask={`url(#${readId})`}>
-        <g className="la-qr-code-playful__fx-smile" fill="currentColor" stroke="none">
-          <path className="la-qr-code-playful__fx-smile-left" d="M5 4h3v6H5z" />
-          <path className="la-qr-code-playful__fx-smile-eye" d="M16 4h3v6h-3z" />
-          <path className="la-qr-code-playful__fx-smile-wink" d="M14.5 7H20.5v3h-6z" />
-          <path className="la-qr-code-playful__fx-smile-mouth" d="M3 13h3v3h12v-3h3v3h-3v3H6v-3H3z" />
+        <g className="la-qr-code-playful__fx-heart" fill="currentColor" stroke="none">
+          <path className="la-qr-code-playful__fx-heart-pixels" d="M5.5 4.2h5.2v2.65h-5.2zM13.3 4.2h5.2v2.65h-5.2zM2.9 6.8h18.2v2.65h-18.2zM2.9 9.4h18.2v2.65h-18.2zM5.5 12h13v2.65h-13zM8.1 14.6h7.8v2.65h-7.8zM10.7 17.2h2.6v2.6h-2.6z" />
         </g>
       </g>
       <path className="la-qr-code-playful__fx-beam" d="M1.5 0h21" />

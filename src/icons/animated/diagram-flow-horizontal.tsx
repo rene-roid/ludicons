@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface DiagramFlowHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,108 +6,36 @@ export interface DiagramFlowHorizontalIconProps extends Omit<SVGProps<SVGSVGElem
   animate?: boolean
 }
 
-// The sorting office: the first box fires off a ball with a kick, to the top; the next one goes to the bottom; then one
-// for each at once. Every box lights up solid as its ball lands in it.
+// Passed on: the first box fills up, sends a ball down each branch at the same time, and both boxes at the end fill up
+// as it reaches them; then they clear again.
 const css = `
-.la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-src, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-solid-u, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-solid-d, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-up, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-down { opacity: 0; }
-.la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-up-in { offset-path: path("M5 12h3.5A3.5 3.5 0 0 0 12 8.5 3.5 3.5 0 0 1 15.5 5H17.5"); offset-rotate: 0deg; }
-.la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-down-in { offset-path: path("M5 12h3.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 0 3.5 3.5H17.5"); offset-rotate: 0deg; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__source, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__source { animation: la-diagram-flow-horizontal-source 1.15s both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-src, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-src { animation: la-diagram-flow-horizontal-fx-src 1.15s steps(1, end) both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-up, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-up { animation: la-diagram-flow-horizontal-fx-up 1.15s steps(1, end) both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-up-in, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-up-in { animation: la-diagram-flow-horizontal-fx-up-in 1.15s both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-down, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-down { animation: la-diagram-flow-horizontal-fx-down 1.15s steps(1, end) both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-down-in, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-down-in { animation: la-diagram-flow-horizontal-fx-down-in 1.15s both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__top, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__top { animation: la-diagram-flow-horizontal-top 1.15s both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__bottom, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__bottom { animation: la-diagram-flow-horizontal-bottom 1.15s both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-solid-u, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-solid-u { animation: la-diagram-flow-horizontal-fx-solid-u 1.15s steps(1, end) both; }
-.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-solid-d, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-solid-d { animation: la-diagram-flow-horizontal-fx-solid-d 1.15s steps(1, end) both; }
-@keyframes la-diagram-flow-horizontal-source {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  6.09% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.43% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.87% { transform: none; animation-timing-function: steps(1, end); }
-  24.35% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.7% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  39.13% { transform: none; animation-timing-function: steps(1, end); }
-  42.61% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.96% { transform: translateX(-1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  57.39%, 100% { transform: none; }
-}
+.la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-src, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-top, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-low { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-up { offset-path: path('M5 12h3.5A3.5 3.5 0 0 0 12 8.5 3.5 3.5 0 0 1 15.5 5H19'); offset-rotate: 0deg; opacity: 0; }
+.la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-down { offset-path: path('M5 12h3.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 0 3.5 3.5H19'); offset-rotate: 0deg; opacity: 0; }
+.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-src, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-src { animation: la-diagram-flow-horizontal-fx-src 1.05s both; }
+.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-up, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-up { animation: la-diagram-flow-horizontal-fx-up 1.05s both; }
+.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-down, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-down { animation: la-diagram-flow-horizontal-fx-up 1.05s both; }
+.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-top, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-top { animation: la-diagram-flow-horizontal-fx-top 1.05s both; }
+.la-diagram-flow-horizontal:hover .la-diagram-flow-horizontal__fx-low, .la-diagram-flow-horizontal.la-on .la-diagram-flow-horizontal__fx-low { animation: la-diagram-flow-horizontal-fx-top 1.05s both; }
 @keyframes la-diagram-flow-horizontal-fx-src {
-  0% { opacity: 0; }
-  2.61% { opacity: 1; }
-  17.39% { opacity: 0; }
-  20.87% { opacity: 1; }
-  35.65% { opacity: 0; }
-  39.13% { opacity: 1; }
-  53.91%, 100% { opacity: 0; }
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  13.33%, 24.76% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46.67%, 100% { transform: scale(0); }
 }
 @keyframes la-diagram-flow-horizontal-fx-up {
-  0% { opacity: 0; }
-  8.7% { opacity: 1; }
-  29.57% { opacity: 0; }
-  45.22% { opacity: 1; }
-  66.09%, 100% { opacity: 0; }
+  0% { opacity: 0; offset-distance: 0%; animation-timing-function: steps(1, end); }
+  12.38% { opacity: 1; offset-distance: 0%; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  49.52% { opacity: 1; offset-distance: 100%; animation-timing-function: steps(1, end); }
+  64.76%, 100% { opacity: 0; offset-distance: 100%; }
 }
-@keyframes la-diagram-flow-horizontal-fx-up-in {
-  0% { offset-distance: 0%; animation-timing-function: steps(1, end); }
-  6.09% { offset-distance: 0%; animation-timing-function: cubic-bezier(.45, 0, .7, .7); }
-  29.57% { offset-distance: 100%; animation-timing-function: steps(1, end); }
-  29.65% { offset-distance: 0%; animation-timing-function: steps(1, end); }
-  42.61% { offset-distance: 0%; animation-timing-function: cubic-bezier(.45, 0, .7, .7); }
-  66.09% { offset-distance: 100%; animation-timing-function: steps(1, end); }
-  66.17%, 100% { offset-distance: 0%; }
+@keyframes la-diagram-flow-horizontal-fx-top {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  42.86% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  56.19%, 70.48% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.38%, 100% { transform: scale(0); }
 }
-@keyframes la-diagram-flow-horizontal-fx-down {
-  0% { opacity: 0; }
-  26.96% { opacity: 1; }
-  47.83% { opacity: 0; }
-  45.22% { opacity: 1; }
-  66.09%, 100% { opacity: 0; }
-}
-@keyframes la-diagram-flow-horizontal-fx-down-in {
-  0% { offset-distance: 0%; animation-timing-function: steps(1, end); }
-  24.35% { offset-distance: 0%; animation-timing-function: cubic-bezier(.45, 0, .7, .7); }
-  47.83% { offset-distance: 100%; animation-timing-function: steps(1, end); }
-  47.91% { offset-distance: 0%; animation-timing-function: steps(1, end); }
-  42.61% { offset-distance: 0%; animation-timing-function: cubic-bezier(.45, 0, .7, .7); }
-  66.09% { offset-distance: 100%; animation-timing-function: steps(1, end); }
-  66.17%, 100% { offset-distance: 0%; }
-}
-@keyframes la-diagram-flow-horizontal-top {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  27.39% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.74% { transform: translateX(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  40.43% { transform: none; animation-timing-function: steps(1, end); }
-  63.91% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68.26% { transform: translateX(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.91%, 100% { transform: none; }
-}
-@keyframes la-diagram-flow-horizontal-bottom {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  45.65% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50% { transform: translateX(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  58.7% { transform: none; animation-timing-function: steps(1, end); }
-  63.91% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68.26% { transform: translateX(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.91%, 100% { transform: none; }
-}
-@keyframes la-diagram-flow-horizontal-fx-solid-u {
-  0% { opacity: 0; }
-  27.39% { opacity: 1; }
-  40.43% { opacity: 0; }
-  63.91% { opacity: 1; }
-  83.91%, 100% { opacity: 0; }
-}
-@keyframes la-diagram-flow-horizontal-fx-solid-d {
-  0% { opacity: 0; }
-  45.65% { opacity: 1; }
-  58.7% { opacity: 0; }
-  63.91% { opacity: 1; }
-  83.91%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-diagram-flow-horizontal .la-diagram-flow-horizontal__source, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-src, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-up, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-up-in, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-down, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-down-in, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__top, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__bottom, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-solid-u, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-solid-d { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-src, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-up, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-down, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-top, .la-diagram-flow-horizontal .la-diagram-flow-horizontal__fx-low { animation: none !important; } }
 `
 
 export function DiagramFlowHorizontalIcon({ size = 24, animate, className, ...props }: DiagramFlowHorizontalIconProps) {
@@ -128,21 +56,15 @@ export function DiagramFlowHorizontalIcon({ size = 24, animate, className, ...pr
       <style>{css}</style>
       <path d="M8 12h.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 0 3.5 3.5h.5" />
       <path d="M8.5 12A3.5 3.5 0 0 0 12 8.5 3.5 3.5 0 0 1 15.5 5h.5" />
+      <rect x="16" y="16" width="6" height="6" rx="1" />
+      <rect x="16" y="2" width="6" height="6" rx="1" />
+      <rect x="2" y="9" width="6" height="6" rx="1" />
       <g fill="currentColor" stroke="none">
-        <g className="la-diagram-flow-horizontal__fx-up"><circle className="la-diagram-flow-horizontal__fx-up-in" r="2.7" /></g>
-        <g className="la-diagram-flow-horizontal__fx-down"><circle className="la-diagram-flow-horizontal__fx-down-in" r="2.7" /></g>
-      </g>
-      <g className="la-diagram-flow-horizontal__bottom">
-        <rect x="16" y="16" width="6" height="6" rx="1" />
-        <rect className="la-diagram-flow-horizontal__fx-solid-d" x="16" y="16" width="6" height="6" rx="1" fill="currentColor" />
-      </g>
-      <g className="la-diagram-flow-horizontal__top">
-        <rect x="16" y="2" width="6" height="6" rx="1" />
-        <rect className="la-diagram-flow-horizontal__fx-solid-u" x="16" y="2" width="6" height="6" rx="1" fill="currentColor" />
-      </g>
-      <g className="la-diagram-flow-horizontal__source">
-        <rect x="2" y="9" width="6" height="6" rx="1" />
-        <rect className="la-diagram-flow-horizontal__fx-src" x="2" y="9" width="6" height="6" rx="1" fill="currentColor" />
+        <circle className="la-diagram-flow-horizontal__fx-up" r="2.4" />
+        <circle className="la-diagram-flow-horizontal__fx-down" r="2.4" />
+        <rect className="la-diagram-flow-horizontal__fx-src" x="2.4" y="9.4" width="5.2" height="5.2" />
+        <rect className="la-diagram-flow-horizontal__fx-top" x="16.4" y="2.4" width="5.2" height="5.2" />
+        <rect className="la-diagram-flow-horizontal__fx-low" x="16.4" y="16.4" width="5.2" height="5.2" />
       </g>
     </svg>
   )

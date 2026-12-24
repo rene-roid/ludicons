@@ -13,11 +13,11 @@ const css = `
 .la-circle-ellipsis .la-circle-ellipsis__dots { transform-box: view-box; transform-origin: 12px 12px; }
 .la-circle-ellipsis .la-circle-ellipsis__fx-line-0, .la-circle-ellipsis .la-circle-ellipsis__fx-line-1, .la-circle-ellipsis .la-circle-ellipsis__fx-line-2 { opacity: 0; }
 .la-circle-ellipsis .la-circle-ellipsis__fx-pick { opacity: 0; }
-.la-circle-ellipsis:hover .la-circle-ellipsis__dots, .la-circle-ellipsis.la-on .la-circle-ellipsis__dots { animation: la-circle-ellipsis-swing 1.15s both; }
-.la-circle-ellipsis:hover .la-circle-ellipsis__fx-line-0, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-line-0 { animation: la-circle-ellipsis-line-0 1.15s both, la-circle-ellipsis-line-0-show 1.15s both; }
-.la-circle-ellipsis:hover .la-circle-ellipsis__fx-line-1, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-line-1 { animation: la-circle-ellipsis-line-1 1.15s both, la-circle-ellipsis-line-0-show 1.15s both; }
-.la-circle-ellipsis:hover .la-circle-ellipsis__fx-line-2, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-line-2 { animation: la-circle-ellipsis-line-2 1.15s both, la-circle-ellipsis-line-0-show 1.15s both; }
-.la-circle-ellipsis:hover .la-circle-ellipsis__fx-pick, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-pick { animation: la-circle-ellipsis-pick-show 1.15s both; }
+.la-circle-ellipsis:hover .la-circle-ellipsis__dots, .la-circle-ellipsis.la-on .la-circle-ellipsis__dots { animation: la-circle-ellipsis-swing 1.1s both; }
+.la-circle-ellipsis:hover .la-circle-ellipsis__fx-line-0, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-line-0 { animation: la-circle-ellipsis-line-0 1.1s both, la-circle-ellipsis-line-0-show 1.1s both; }
+.la-circle-ellipsis:hover .la-circle-ellipsis__fx-line-1, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-line-1 { animation: la-circle-ellipsis-line-1 1.1s both, la-circle-ellipsis-line-0-show 1.1s both; }
+.la-circle-ellipsis:hover .la-circle-ellipsis__fx-line-2, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-line-2 { animation: la-circle-ellipsis-line-2 1.1s both, la-circle-ellipsis-line-0-show 1.1s both; }
+.la-circle-ellipsis:hover .la-circle-ellipsis__fx-pick, .la-circle-ellipsis.la-on .la-circle-ellipsis__fx-pick { animation: la-circle-ellipsis-pick-show 1.1s both; }
 @keyframes la-circle-ellipsis-swing {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   5.22% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
@@ -53,9 +53,11 @@ const css = `
   73.04%, 100% { opacity: 0; }
 }
 @keyframes la-circle-ellipsis-pick-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.48% { opacity: 1; animation-timing-function: steps(1, end); }
-  59.13%, 100% { opacity: 0; }
+  0% { opacity: 0; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  38.7% { opacity: 1; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50% { opacity: 1; stroke-width: 4.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.04% { opacity: 1; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  63.14%, 100% { opacity: 0; stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-ellipsis .la-circle-ellipsis__dots, .la-circle-ellipsis .la-circle-ellipsis__fx-line-0, .la-circle-ellipsis .la-circle-ellipsis__fx-line-1, .la-circle-ellipsis .la-circle-ellipsis__fx-line-2, .la-circle-ellipsis .la-circle-ellipsis__fx-pick { animation: none !important; } }
 `

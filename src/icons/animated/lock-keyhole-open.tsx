@@ -24,16 +24,14 @@ const css = `
   20.833% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   24.167% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   37.5% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.333% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.667% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80%, 100% { transform: none; }
+  100% { transform: none; }
 }
 @keyframes la-lock-keyhole-open-shackle {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   11.667% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   21.667% { transform: rotate(30deg); animation-timing-function: linear; }
-  61.667% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  76.667%, 100% { transform: none; }
+  61.667% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  82%, 100% { transform: none; }
 }
 @keyframes la-lock-keyhole-open-show-ink {
   0% { opacity: 0; transform: scale(.1); animation-timing-function: steps(1, end); }

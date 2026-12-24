@@ -21,8 +21,9 @@ const css = `
   30% { opacity: 1; transform: translate(0.57px, 0px) scale(1.19); stroke-width: 1.68px; animation-timing-function: linear; }
   36.67% { opacity: 1; transform: translate(0.71px, 0px) scale(1.38); stroke-width: 1.45px; animation-timing-function: linear; }
   43.33% { opacity: 1; transform: translate(0.78px, 0px) scale(1.48); stroke-width: 1.35px; animation-timing-function: linear; }
-  50% { opacity: 1; transform: translate(0.8px, 0px) scale(1.5); stroke-width: 1.33px; animation-timing-function: steps(1, end); }
-  65.38%, 100% { opacity: 0; transform: none; stroke-width: 2px; }
+  50%, 56% { opacity: 1; transform: translate(0.8px, 0px) scale(1.5); stroke-width: 1.33px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78% { opacity: 1; transform: translate(0.8px, 0px) scale(1.5); stroke-width: 0px; animation-timing-function: steps(1, end); }
+  78.1%, 100% { opacity: 0; transform: none; stroke-width: 2px; }
 }
 @keyframes la-volume-x-down {
   0%, 5.13% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }

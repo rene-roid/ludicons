@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ToyBrickIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,45 +6,53 @@ export interface ToyBrickIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Building time: a small brick drops and clicks onto the left stud, a second one clicks onto the right, the big brick gives a
-// little under each, and then they are pulled off again, ready for the next build.
+// Building: the brick turns out to be two flat ones, the top one is lifted off the studs of the one below, clicked back
+// onto it, and the joint between them closes.
 const css = `
 .la-toy-brick { overflow: visible; }
-.la-toy-brick .la-toy-brick__fx-brick-1, .la-toy-brick .la-toy-brick__fx-brick-2 { opacity: 0; }
-.la-toy-brick:hover .la-toy-brick__brick, .la-toy-brick.la-on .la-toy-brick__brick { animation: la-toy-brick-brick 1.2s both; }
-.la-toy-brick:hover .la-toy-brick__fx-brick-1, .la-toy-brick.la-on .la-toy-brick__fx-brick-1 { animation: la-toy-brick-fx-brick-1 1.2s both; }
-.la-toy-brick:hover .la-toy-brick__fx-brick-2, .la-toy-brick.la-on .la-toy-brick__fx-brick-2 { animation: la-toy-brick-fx-brick-2 1.2s both; }
-@keyframes la-toy-brick-brick {
-  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29%, 42% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53%, 100% { transform: none; }
+.la-toy-brick .la-toy-brick__fx-upper, .la-toy-brick .la-toy-brick__fx-lower, .la-toy-brick .la-toy-brick__fx-joint, .la-toy-brick .la-toy-brick__fx-studs { opacity: 0; }
+.la-toy-brick:hover .la-toy-brick__top, .la-toy-brick.la-on .la-toy-brick__top, .la-toy-brick:hover .la-toy-brick__hole, .la-toy-brick.la-on .la-toy-brick__hole { animation: la-toy-brick-top 1s both; }
+.la-toy-brick:hover .la-toy-brick__base, .la-toy-brick.la-on .la-toy-brick__base { animation: la-toy-brick-base 1s both; }
+.la-toy-brick:hover .la-toy-brick__fx-joint, .la-toy-brick.la-on .la-toy-brick__fx-joint { animation: la-toy-brick-fx-joint 1s both; }
+.la-toy-brick:hover .la-toy-brick__fx-studs, .la-toy-brick.la-on .la-toy-brick__fx-studs { animation: la-toy-brick-fx-studs 1s both; }
+.la-toy-brick:hover .la-toy-brick__whole, .la-toy-brick.la-on .la-toy-brick__whole { animation: la-toy-brick-whole 1s both; }
+.la-toy-brick:hover .la-toy-brick__fx-upper, .la-toy-brick.la-on .la-toy-brick__fx-upper, .la-toy-brick:hover .la-toy-brick__fx-lower, .la-toy-brick.la-on .la-toy-brick__fx-lower { animation: la-toy-brick-fx-halves 1s both; }
+@keyframes la-toy-brick-whole {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  14% { opacity: 0; animation-timing-function: steps(1, end); }
+  62%, 100% { opacity: 1; }
 }
-@keyframes la-toy-brick-fx-brick-1 {
-  0% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  4% { opacity: 1; transform: translateY(-12px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  18% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29%, 42% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53%, 74% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88% { opacity: 1; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 0; transform: translateY(-12px); }
+@keyframes la-toy-brick-fx-halves {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  14% { opacity: 1; animation-timing-function: steps(1, end); }
+  62.1%, 100% { opacity: 0; }
 }
-@keyframes la-toy-brick-fx-brick-2 {
-  0% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  28% { opacity: 1; transform: translateY(-12px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  42% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53%, 78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  92% { opacity: 1; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  92.1%, 100% { opacity: 0; transform: translateY(-12px); }
+@keyframes la-toy-brick-top {
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  62%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-toy-brick .la-toy-brick__brick, .la-toy-brick .la-toy-brick__fx-brick-1, .la-toy-brick .la-toy-brick__fx-brick-2 { animation: none !important; } }
+@keyframes la-toy-brick-base {
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
+  62%, 100% { transform: none; }
+}
+@keyframes la-toy-brick-fx-joint {
+  0% { opacity: 1; stroke-dasharray: 0.01 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14%, 68% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: -1.01; animation-timing-function: steps(1, end); }
+  95.1%, 100% { opacity: 0; stroke-dasharray: 1.02 3; stroke-dashoffset: -1.01; }
+}
+@keyframes la-toy-brick-fx-studs {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  14.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  61.9%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-toy-brick .la-toy-brick__whole, .la-toy-brick .la-toy-brick__fx-upper, .la-toy-brick .la-toy-brick__fx-lower, .la-toy-brick .la-toy-brick__top, .la-toy-brick .la-toy-brick__hole, .la-toy-brick .la-toy-brick__base, .la-toy-brick .la-toy-brick__fx-joint, .la-toy-brick .la-toy-brick__fx-studs { animation: none !important; } }
 `
 
 export function ToyBrickIcon({ size = 24, animate, className, ...props }: ToyBrickIconProps) {
+  const id = `la-toy-brick-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -60,14 +68,27 @@ export function ToyBrickIcon({ size = 24, animate, className, ...props }: ToyBri
       {...props}
     >
       <style>{css}</style>
-      <g className="la-toy-brick__brick">
-        <rect width="18" height="12" x="3" y="8" rx="1" />
+      <defs>
+        <clipPath id={`${id}-under`}>
+          <path className="la-toy-brick__hole" d="M0 14h24v24H0z" />
+        </clipPath>
+      </defs>
+      <rect className="la-toy-brick__whole" width="18" height="12" x="3" y="8" rx="1" />
+      <g className="la-toy-brick__top">
         <path d="M10 8V5c0-.6-.4-1-1-1H6a1 1 0 0 0-1 1v3" />
         <path d="M19 8V5c0-.6-.4-1-1-1h-3a1 1 0 0 0-1 1v3" />
+        <path className="la-toy-brick__fx-upper" d="M3 14V9a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v5" />
+        <path className="la-toy-brick__fx-joint" pathLength={1} d="M3 14h18" />
       </g>
-      {/* the small bricks that click on over the studs */}
-      <path className="la-toy-brick__fx-brick-1" fill="currentColor" strokeWidth={1} d="M4 2.7h7v4.8h-7zM6 .7h3v2h-3z" />
-      <path className="la-toy-brick__fx-brick-2" fill="currentColor" strokeWidth={1} d="M13 2.7h7v4.8h-7zM15 .7h3v2h-3z" />
+      <g clipPath={`url(#${id}-under)`}>
+        <g className="la-toy-brick__base">
+          <path className="la-toy-brick__fx-studs" d="M10 14v-2c0-.6-.4-1-1-1H6a1 1 0 0 0-1 1v2M19 14v-2c0-.6-.4-1-1-1h-3a1 1 0 0 0-1 1v2" />
+        </g>
+      </g>
+      <g className="la-toy-brick__base">
+        <path className="la-toy-brick__fx-lower" d="M3 14v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5" />
+        <path className="la-toy-brick__fx-joint" pathLength={1} d="M3 14h18" />
+      </g>
     </svg>
   )
 }

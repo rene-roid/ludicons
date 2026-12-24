@@ -32,23 +32,25 @@ const css = `
 @keyframes la-layout-arrow-down-a {
   0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
   26% { opacity: 1; transform: scale(.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33%, 78% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  78.1%, 100% { opacity: 0; transform: scale(.3); }
+  33%, 68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  88% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  88.1%, 100% { opacity: 0; transform: scale(.3); }
 }
 @keyframes la-layout-arrow-down-tile-a {
   0%, 26% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33% { transform: translate(0px, 1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  33% { transform: translate(0px, .7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   50%, 100% { transform: none; }
 }
 @keyframes la-layout-arrow-down-b {
   0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
   46% { opacity: 1; transform: scale(.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53%, 88% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 0; transform: scale(.3); }
+  53%, 78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  98% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  98.1%, 100% { opacity: 0; transform: scale(.3); }
 }
 @keyframes la-layout-arrow-down-tile-b {
   0%, 46% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53% { transform: translate(0px, 1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53% { transform: translate(0px, .7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   70%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-layout-arrow-down .la-layout-arrow-down__shaft, .la-layout-arrow-down .la-layout-arrow-down__head, .la-layout-arrow-down .la-layout-arrow-down__fx-a, .la-layout-arrow-down .la-layout-arrow-down__tile-a, .la-layout-arrow-down .la-layout-arrow-down__fx-b, .la-layout-arrow-down .la-layout-arrow-down__tile-b { animation: none !important; } }

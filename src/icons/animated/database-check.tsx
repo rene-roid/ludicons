@@ -10,15 +10,8 @@ export interface DatabaseCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // top.
 const css = `
 .la-database-check__fx-level { opacity: 0; }
-.la-database-check:hover .la-database-check__mid, .la-database-check.la-on .la-database-check__mid { animation: la-database-check-mid 1.05s both; }
 .la-database-check:hover .la-database-check__fx-level, .la-database-check.la-on .la-database-check__fx-level { animation: la-database-check-level 1.05s both; }
 .la-database-check:hover .la-database-check__check, .la-database-check.la-on .la-database-check__check { animation: la-database-check-check 1.05s both; }
-@keyframes la-database-check-mid {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  44% { opacity: 0; animation-timing-function: steps(1, end); }
-  80.8% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
 @keyframes la-database-check-level {
   0% { opacity: 0; transform: translateY(14px); animation-timing-function: steps(1, end); }
   28% { opacity: 1; transform: translateY(14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -36,7 +29,7 @@ const css = `
   33% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; transform: none; }
   100% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-database-check .la-database-check__mid, .la-database-check .la-database-check__fx-level, .la-database-check .la-database-check__check { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-database-check .la-database-check__fx-level, .la-database-check .la-database-check__check { animation: none !important; } }
 `
 
 export function DatabaseCheckIcon({ size = 24, animate, className, ...props }: DatabaseCheckIconProps) {
@@ -62,10 +55,16 @@ export function DatabaseCheckIcon({ size = 24, animate, className, ...props }: D
           <path d="M3 12a9 3 0 0 0 18 0" stroke="#000" />
           <path d="m16 19 2 2 4-4" stroke="#000" strokeWidth={6} />
         </mask>
+        <mask id={`${id}-dry`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
+          <rect x="-12" y="-24" width="48" height="60" fill="#fff" stroke="none" />
+          <path className="la-database-check__fx-level" fill="#000" stroke="none" d="M3 5a9 3 0 0 0 18 0V36H3z" />
+        </mask>
         <clipPath id={`${id}-body`}><path d="M3 5a9 3 0 0 0 18 0V19a9 3 0 0 1-18 0z" /></clipPath>
       </defs>
       <path d="M21 13.127V5" />
-      <path className="la-database-check__mid" d="M3 12a9 3 0 0 0 18 0" />
+      <g mask={`url(#${id}-dry)`}>
+        <path d="M3 12a9 3 0 0 0 18 0" />
+      </g>
       <path d="M3 5v14a9 3 0 0 0 10.318 2.968" />
       <ellipse cx="12" cy="5" rx="9" ry="3" />
       <g mask={`url(#${id}-cut)`}>

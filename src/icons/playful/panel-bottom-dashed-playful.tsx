@@ -40,8 +40,9 @@ const css = `
   92.31%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-panel-bottom-dashed-playful-strip-ink {
-  0% { opacity: 1; fill: currentColor; animation-timing-function: steps(1, end); }
-  84.62%, 100% { opacity: 1; fill: transparent; }
+  0% { opacity: 1; fill: currentColor; animation-timing-function: linear; }
+  74% { opacity: 1; fill: currentColor; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  91%, 100% { opacity: 1; fill: transparent; }
 }
 @keyframes la-panel-bottom-dashed-playful-scissors {
   0% { opacity: 0; transform: translate(-4.76px, 15px) rotate(-90deg); animation-timing-function: steps(1, end); }

@@ -35,58 +35,40 @@ const css = `
 }
 @keyframes la-person-wheelchair-playful-arm {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.07% { opacity: 0; animation-timing-function: steps(1, end); }
-  99.86%, 100% { opacity: 1; }
+  .07% { opacity: 0; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 1; }
 }
 @keyframes la-person-wheelchair-playful-fx-arm {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.07% { opacity: 1; animation-timing-function: steps(1, end); }
-  99.86%, 100% { opacity: 0; }
+  .07% { opacity: 1; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 0; }
 }
 @keyframes la-person-wheelchair-playful-arm-s {
-  0%, 6.9% { transform: none; }
+  0% { transform: rotate(-46.4deg); }
   11.03% { transform: rotate(20deg); }
   15.86% { transform: rotate(25deg); }
   17.93% { transform: rotate(-46deg); }
   20.69% { transform: rotate(-77deg); }
-  24.83%, 55.17% { transform: rotate(-86deg); }
-  57.93% { transform: rotate(-50deg); }
-  60.69% { transform: rotate(-40deg); }
-  62.07% { transform: rotate(-87deg); }
-  63.45% { transform: rotate(-107deg); }
-  66.21% { transform: rotate(-108deg); }
-  67.59% { transform: rotate(-87deg); }
-  68.97% { transform: rotate(-52deg); }
-  71.72% { transform: rotate(-40deg); }
-  73.1% { transform: rotate(-87deg); }
-  74.48% { transform: rotate(-107deg); }
-  84.14% { transform: rotate(-101deg); }
-  86.9% { transform: rotate(-48deg); }
-  89.66% { transform: rotate(-15deg); }
-  93.79%, 100% { transform: none; }
+  24.83%, 55.17% { transform: rotate(-86deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60% { transform: rotate(-40deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.5% { transform: rotate(-107deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { transform: rotate(-46deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.5%, 82% { transform: rotate(-104deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: rotate(-46.4deg); }
 }
 @keyframes la-person-wheelchair-playful-arm-s2 {
-  0%, 6.9% { transform: none; }
-  11.03% { transform: rotate(-4deg); }
-  15.86% { transform: rotate(-1deg); }
-  16.55% { transform: rotate(-10deg); }
-  17.93% { transform: rotate(17deg); }
-  20.69% { transform: rotate(56deg); }
-  24.83%, 55.17% { transform: rotate(70deg); }
-  57.93% { transform: rotate(17deg); }
-  60.69% { transform: rotate(7deg); }
-  62.07% { transform: rotate(56deg); }
-  63.45% { transform: rotate(88deg); }
-  66.21% { transform: rotate(87deg); }
-  67.59% { transform: rotate(56deg); }
-  68.97% { transform: rotate(15deg); }
-  71.72% { transform: rotate(7deg); }
-  73.1% { transform: rotate(56deg); }
-  74.48% { transform: rotate(88deg); }
-  84.14% { transform: rotate(78deg); }
-  86.9% { transform: rotate(11deg); }
-  89.66% { transform: rotate(-3deg); }
-  100% { transform: none; }
+  0% { transform: translate(-1.24px, -1.3px) rotate(92.8deg); }
+  11.03% { transform: translate(0px, 0px) rotate(-4deg); }
+  15.86% { transform: translate(0px, 0px) rotate(-1deg); }
+  16.55% { transform: translate(0px, 0px) rotate(-10deg); }
+  17.93% { transform: translate(0px, 0px) rotate(17deg); }
+  20.69% { transform: translate(0px, 0px) rotate(56deg); }
+  24.83%, 55.17% { transform: translate(0px, 0px) rotate(70deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60% { transform: translate(0px, 0px) rotate(7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.5% { transform: translate(0px, 0px) rotate(88deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { transform: translate(0px, 0px) rotate(14deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.5%, 82% { transform: translate(0px, 0px) rotate(84deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: translate(-1.24px, -1.3px) rotate(92.8deg); }
 }
 @keyframes la-person-wheelchair-playful-ball {
   0% { opacity: 0; transform: translate(14.6px, 10.6px) scale(.2); animation-timing-function: steps(1, end); }
@@ -103,16 +85,14 @@ const css = `
   56% { opacity: 1; transform: translate(20.4px, 13.6px); animation-timing-function: cubic-bezier(.4, .2, .9, .7); }
   63.59% { opacity: 1; transform: translate(20.6px, 20px); animation-timing-function: cubic-bezier(.1, .5, .5, 1); }
   71.17% { opacity: 1; transform: translate(20.9px, 17px); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  78.76% { opacity: 1; transform: translate(21px, 20px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  85.66% { opacity: 1; transform: translate(21px, 20.8px) scale(.2); animation-timing-function: steps(1, end); }
-  85.72%, 100% { opacity: 0; transform: none; }
+  78.76% { opacity: 1; transform: translate(21px, 20px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89%, 100% { opacity: 1; transform: translate(21px, 21.6px) scale(0); }
 }
 @keyframes la-person-wheelchair-playful-hoop {
   0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
   7.59% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.93%, 81.38% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.97% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  89.03%, 100% { opacity: 0; transform: none; }
+  17.93%, 78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-person-wheelchair-playful-hoop-net {
   0%, 50.48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

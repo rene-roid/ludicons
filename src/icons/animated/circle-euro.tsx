@@ -6,22 +6,21 @@ export interface CircleEuroIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Struck like a coin: the bar is pulled out and the curve runs off and is written again right behind itself in
-// one bold sweep, the bar strikes across it, and the rim of the coin takes the blow and stands out thick with
-// it before both settle.
+// Struck like a coin: the bar is pulled out and the curve runs off and is written again right behind itself in one
+// bold sweep, the bar strikes across it, and the rim of the coin swells with the blow and eases back to its line.
 const css = `
 .la-circle-euro:hover .la-circle-euro__sign, .la-circle-euro.la-on .la-circle-euro__sign { animation: la-circle-euro-weight 0.95s both; }
 .la-circle-euro:hover .la-circle-euro__rim, .la-circle-euro.la-on .la-circle-euro__rim { animation: la-circle-euro-rim 0.95s both; }
 .la-circle-euro:hover .la-circle-euro__curve, .la-circle-euro.la-on .la-circle-euro__curve { animation: la-circle-euro-curve 0.95s both; }
 .la-circle-euro:hover .la-circle-euro__bar, .la-circle-euro.la-on .la-circle-euro__bar { animation: la-circle-euro-bar 0.95s both; }
 @keyframes la-circle-euro-weight {
-  0%, 21.05% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26.32%, 77.89% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 18% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34%, 58% { stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.89%, 100% { stroke-width: 2px; }
 }
 @keyframes la-circle-euro-rim {
-  0%, 63.16% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.47%, 77.89% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 54% { stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.89%, 100% { stroke-width: 2px; }
 }
 @keyframes la-circle-euro-curve {

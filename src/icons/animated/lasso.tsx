@@ -6,18 +6,18 @@ export interface LassoIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Freehand selection: the loop is pulled in to the knot, then swept round again in one stroke; as it closes it
+// Freehand selection: the loop is pulled half in, then swept round again in one stroke; as it closes it
 // turns into the marching dashes of a selection, which run round it for a beat before they join up into the
 // loop again.
 const css = `
 .la-lasso:hover .la-lasso__loop, .la-lasso.la-on .la-lasso__loop { animation: la-lasso-loop 0.98s both; }
 @keyframes la-lasso-loop {
   0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.41%, 22.45% { stroke-dasharray: .13 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  20.41%, 22.45% { stroke-dasharray: .4 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
   53.06% { stroke-dasharray: .999 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
   53.16% { stroke-dasharray: .125 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   61.22% { stroke-dasharray: .037 .088; stroke-dashoffset: -.06; animation-timing-function: linear; }
-  85.71% { stroke-dasharray: .037 .088; stroke-dashoffset: -.3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77% { stroke-dasharray: .037 .088; stroke-dashoffset: -.24; animation-timing-function: cubic-bezier(.2, .2, .5, 1); }
   96.94% { stroke-dasharray: .125 0; stroke-dashoffset: -.375; animation-timing-function: steps(1, end); }
   97.04%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }

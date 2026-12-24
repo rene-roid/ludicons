@@ -6,9 +6,8 @@ export interface CalculatorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Doing a sum: the readout is cleared, then three keys are pressed one after another, each lighting up fat under the
-// finger and putting a digit on the readout from the right; the tall equals key is punched, the calculator is knocked down
-// by it, and the long answer runs out across the readout.
+// Doing a sum: the readout is cleared, three keys are pressed one after another, each putting a digit on the readout
+// from the right, then the tall equals key, and the answer runs out across the readout.
 const css = `
 .la-calculator .la-calculator__tap-1 { transform-box: fill-box; transform-origin: center; }
 .la-calculator .la-calculator__tap-2 { transform-box: fill-box; transform-origin: center; }
@@ -18,7 +17,6 @@ const css = `
 .la-calculator:hover .la-calculator__tap-2, .la-calculator.la-on .la-calculator__tap-2 { animation: la-calculator-tap .26s .36s both; }
 .la-calculator:hover .la-calculator__tap-3, .la-calculator.la-on .la-calculator__tap-3 { animation: la-calculator-tap .26s .52s both; }
 .la-calculator:hover .la-calculator__equals, .la-calculator.la-on .la-calculator__equals { animation: la-calculator-punch 1.1s both; }
-.la-calculator:hover .la-calculator__body, .la-calculator.la-on .la-calculator__body { animation: la-calculator-knock 1.1s both; }
 .la-calculator:hover .la-calculator__display, .la-calculator.la-on .la-calculator__display { animation: la-calculator-display 1.1s both; }
 @keyframes la-calculator-tap {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -26,25 +24,20 @@ const css = `
   100% { transform: none; }
 }
 @keyframes la-calculator-punch {
-  0%, 66% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71%, 79% { transform: scale(1.6, 1.15); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  0%, 62% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 76% { transform: scale(1.6, 1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97%, 100% { transform: none; }
 }
-@keyframes la-calculator-knock {
-  0%, 68% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72%, 77% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  95%, 100% { transform: none; }
-}
 @keyframes la-calculator-display {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  10% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.1; animation-timing-function: steps(1, end); }
-  22% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.8; animation-timing-function: steps(1, end); }
-  36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.62; animation-timing-function: steps(1, end); }
-  51% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.44; animation-timing-function: steps(1, end); }
-  71% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.44; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  90%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.98; animation-timing-function: steps(1, end); }
+  20% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.98; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  27%, 34% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  41%, 48% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.6; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  55%, 68% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-calculator .la-calculator__tap-1, .la-calculator .la-calculator__tap-2, .la-calculator .la-calculator__tap-3, .la-calculator .la-calculator__equals, .la-calculator .la-calculator__body, .la-calculator .la-calculator__display { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-calculator .la-calculator__tap-1, .la-calculator .la-calculator__tap-2, .la-calculator .la-calculator__tap-3, .la-calculator .la-calculator__equals, .la-calculator .la-calculator__display { animation: none !important; } }
 `
 
 export function CalculatorIcon({ size = 24, animate, className, ...props }: CalculatorIconProps) {
@@ -63,7 +56,7 @@ export function CalculatorIcon({ size = 24, animate, className, ...props }: Calc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-calculator__body">
+      <g>
         <rect width="16" height="20" x="4" y="2" rx="2" />
         <line className="la-calculator__display" pathLength={1} x1="8" x2="16" y1="6" y2="6" />
         <line className="la-calculator__equals" x1="16" x2="16" y1="14" y2="18" />

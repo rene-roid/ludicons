@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface ClefBassIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,62 +6,65 @@ export interface ClefBassIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Low notes: the head of the bass clef booms like a speaker cone, twice, and each boom blows its two dots out into
-// sound waves that roll off to the right; then the dots are back.
+// Written in one line: a note head swells out of the head of the clef and runs along it down to the tail, taking up
+// the old line ahead of it and laying the new one behind it; the two dots swell as it goes past them, the upper one
+// first.
 const css = `
-.la-clef-bass .la-clef-bass__fx-cone { transform-box: view-box; transform-origin: 7px 8px; transform: scale(0); }
-.la-clef-bass .la-clef-bass__fx-wave-1, .la-clef-bass .la-clef-bass__fx-wave-2 { opacity: 0; }
-.la-clef-bass:hover .la-clef-bass__clef, .la-clef-bass.la-on .la-clef-bass__clef { animation: la-clef-bass-kick 1.1s both; }
-.la-clef-bass:hover .la-clef-bass__dots, .la-clef-bass.la-on .la-clef-bass__dots { animation: la-clef-bass-dots 1.1s steps(1, end) both; }
-.la-clef-bass:hover .la-clef-bass__fx-cone, .la-clef-bass.la-on .la-clef-bass__fx-cone { animation: la-clef-bass-cone 1.1s both; }
-.la-clef-bass:hover .la-clef-bass__fx-wave-1, .la-clef-bass.la-on .la-clef-bass__fx-wave-1 { animation: la-clef-bass-w1 1.1s steps(1, end) both; }
-.la-clef-bass:hover .la-clef-bass__fx-wave-2, .la-clef-bass.la-on .la-clef-bass__fx-wave-2 { animation: la-clef-bass-w2 1.1s steps(1, end) both; }
-@keyframes la-clef-bass-cone {
-  0% { transform: scale(0); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8.18% { transform: scale(.4); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11.82% { transform: scale(1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16.36% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.18% { transform: scale(.4); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  47.27% { transform: scale(.4); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50.91% { transform: scale(1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.45% { transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  77.27% { transform: scale(.4); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86.36% { transform: scale(0); }
-  100% { transform: scale(0); }
+.la-clef-bass .la-clef-bass__fx-note { opacity: 0; }
+.la-clef-bass:hover .la-clef-bass__line, .la-clef-bass.la-on .la-clef-bass__line { animation: la-clef-bass-line 1s both; }
+.la-clef-bass:hover .la-clef-bass__fx-note, .la-clef-bass.la-on .la-clef-bass__fx-note { animation: la-clef-bass-note 1s both; }
+.la-clef-bass:hover .la-clef-bass__dot-1, .la-clef-bass.la-on .la-clef-bass__dot-1 { animation: la-clef-bass-dot-1 1s both; }
+.la-clef-bass:hover .la-clef-bass__dot-2, .la-clef-bass.la-on .la-clef-bass__dot-2 { animation: la-clef-bass-dot-2 1s both; }
+@keyframes la-clef-bass-line {
+  0% { stroke-dasharray: 0.000 0.000 1.05 2; animation-timing-function: linear; }
+  5.88% { stroke-dasharray: 0.007 0.050 1.05 2; animation-timing-function: linear; }
+  11.75% { stroke-dasharray: 0.031 0.100 1.05 2; animation-timing-function: linear; }
+  17.63% { stroke-dasharray: 0.076 0.150 1.05 2; animation-timing-function: linear; }
+  23.5% { stroke-dasharray: 0.149 0.200 1.05 2; animation-timing-function: linear; }
+  29.38% { stroke-dasharray: 0.255 0.200 1.05 2; animation-timing-function: linear; }
+  35.25% { stroke-dasharray: 0.387 0.200 1.05 2; animation-timing-function: linear; }
+  41.13% { stroke-dasharray: 0.528 0.200 1.05 2; animation-timing-function: linear; }
+  47% { stroke-dasharray: 0.654 0.200 1.05 2; animation-timing-function: linear; }
+  52.88% { stroke-dasharray: 0.756 0.200 1.05 2; animation-timing-function: linear; }
+  58.75% { stroke-dasharray: 0.835 0.165 1.05 2; animation-timing-function: linear; }
+  64.63% { stroke-dasharray: 0.894 0.106 1.05 2; animation-timing-function: linear; }
+  70.5% { stroke-dasharray: 0.937 0.063 1.05 2; animation-timing-function: linear; }
+  76.38% { stroke-dasharray: 0.967 0.033 1.05 2; animation-timing-function: linear; }
+  82.25% { stroke-dasharray: 0.986 0.014 1.05 2; animation-timing-function: linear; }
+  88.13% { stroke-dasharray: 0.997 0.003 1.05 2; animation-timing-function: linear; }
+  94%, 100% { stroke-dasharray: 1.05 0 1.05 2; }
 }
-@keyframes la-clef-bass-kick {
-  0% { transform: none; }
-  6.36% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11.82% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16.36% { transform: translate(-1.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.18% { transform: none; }
-  45.45% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50.91% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.45% { transform: translate(-1.5px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  77.27% { transform: none; }
-  100% { transform: none; }
+@keyframes la-clef-bass-note {
+  0% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 2.00px; stroke-dashoffset: 0.000; animation-timing-function: linear; }
+  5.88% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 2.93px; stroke-dashoffset: -0.007; animation-timing-function: linear; }
+  11.75% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 3.87px; stroke-dashoffset: -0.031; animation-timing-function: linear; }
+  17.63% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.076; animation-timing-function: linear; }
+  23.5% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.149; animation-timing-function: linear; }
+  29.38% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.255; animation-timing-function: linear; }
+  35.25% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.387; animation-timing-function: linear; }
+  41.13% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.528; animation-timing-function: linear; }
+  47% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.654; animation-timing-function: linear; }
+  52.88% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.756; animation-timing-function: linear; }
+  58.75% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.835; animation-timing-function: linear; }
+  64.63% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.894; animation-timing-function: linear; }
+  70.5% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.937; animation-timing-function: linear; }
+  76.38% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 4.80px; stroke-dashoffset: -0.967; animation-timing-function: linear; }
+  82.25% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 3.87px; stroke-dashoffset: -0.986; animation-timing-function: linear; }
+  88.13% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 2.93px; stroke-dashoffset: -0.997; animation-timing-function: linear; }
+  94% { opacity: 1; stroke-dasharray: 0 2; stroke-width: 2.00px; stroke-dashoffset: -0.999; animation-timing-function: linear; }
+  94.2%, 100% { opacity: 0; stroke-dasharray: 0 2; stroke-width: 2px; stroke-dashoffset: -1.01; }
 }
-@keyframes la-clef-bass-dots {
-  0% { opacity: 1; }
-  11.82% { opacity: 0; }
-  80.91% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-clef-bass-dot-1 {
+  0%, 30% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  43%, 49% { stroke-width: 4.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77%, 100% { stroke-width: 2px; }
 }
-@keyframes la-clef-bass-w1 {
-  0% { opacity: 0; }
-  11.82% { opacity: 1; }
-  30% { opacity: 0; }
-  50.91% { opacity: 1; }
-  69.09% { opacity: 0; }
+@keyframes la-clef-bass-dot-2 {
+  0%, 40% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  53%, 59% { stroke-width: 4.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87%, 100% { stroke-width: 2px; }
 }
-@keyframes la-clef-bass-w2 {
-  0% { opacity: 0; }
-  19.09% { opacity: 1; }
-  39.09% { opacity: 0; }
-  58.18% { opacity: 1; }
-  78.18% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-clef-bass .la-clef-bass__clef, .la-clef-bass .la-clef-bass__dots, .la-clef-bass .la-clef-bass__fx-cone, .la-clef-bass .la-clef-bass__fx-wave-1, .la-clef-bass .la-clef-bass__fx-wave-2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-clef-bass .la-clef-bass__line, .la-clef-bass .la-clef-bass__fx-note, .la-clef-bass .la-clef-bass__dot-1, .la-clef-bass .la-clef-bass__dot-2 { animation: none !important; } }
 `
 
 export function ClefBassIcon({ size = 24, animate, className, ...props }: ClefBassIconProps) {
@@ -80,17 +83,11 @@ export function ClefBassIcon({ size = 24, animate, className, ...props }: ClefBa
       {...props}
     >
       <style>{css}</style>
-      <g className="la-clef-bass__dots">
-        <path d="M19 11h.01" />
-        <path d="M19 6h.01" />
-      </g>
-      <g className="la-clef-bass__clef">
-        <path d="M5 8c0-4 4-4 4-4 6 0 6 6 6 6 0 7-10 11-10 11" />
-        <circle cx="7" cy="8" r="2" />
-        <circle className="la-clef-bass__fx-cone" cx="7" cy="8" r="3.3" fill="currentColor" stroke="none" />
-      </g>
-      <path className="la-clef-bass__fx-wave-1" d="M18.3 5.5q1.3 3 0 6" />
-      <path className="la-clef-bass__fx-wave-2" d="M21.3 3q2.7 5.5 0 11" />
+      <path className="la-clef-bass__dot-2" d="M19 11h.01" />
+      <path className="la-clef-bass__dot-1" d="M19 6h.01" />
+      <path className="la-clef-bass__line" pathLength={1} d="M5 8c0-4 4-4 4-4 6 0 6 6 6 6 0 7-10 11-10 11" />
+      <path className="la-clef-bass__fx-note" pathLength={1} d="M5 8c0-4 4-4 4-4 6 0 6 6 6 6 0 7-10 11-10 11" />
+      <circle cx="7" cy="8" r="2" />
     </svg>
   )
 }

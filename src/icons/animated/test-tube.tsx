@@ -6,80 +6,48 @@ export interface TestTubeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Elephant toothpaste: the liquid turns dark, fizzes and shoots up the tube, a big head of foam swells out of the
-// mouth and runs down both sides, drips off, and the rest sinks back and clears.
+// A reaction: dark liquid wells up past the line, fizzes with a few bubbles, and sinks back down to the line and out
+// of sight (as flask-conical).
 const css = `
-.la-test-tube { overflow: visible; }
-.la-test-tube__fx-brew, .la-test-tube__fx-foam, .la-test-tube__fx-run-l, .la-test-tube__fx-run-r { opacity: 0; }
-.la-test-tube__fx-foam { transform-box: view-box; transform-origin: 12px 1px; }
-.la-test-tube__fx-bub-a, .la-test-tube__fx-bub-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-test-tube:hover .la-test-tube__line, .la-test-tube.la-on .la-test-tube__line { animation: la-test-tube-line 1.2s both; }
-.la-test-tube:hover .la-test-tube__fx-brew, .la-test-tube.la-on .la-test-tube__fx-brew { animation: la-test-tube-brew 1.2s both; }
-.la-test-tube:hover .la-test-tube__fx-bub-a, .la-test-tube.la-on .la-test-tube__fx-bub-a { animation: la-test-tube-bub-a 1.2s both; }
-.la-test-tube:hover .la-test-tube__fx-bub-b, .la-test-tube.la-on .la-test-tube__fx-bub-b { animation: la-test-tube-bub-b 1.2s both; }
-.la-test-tube:hover .la-test-tube__fx-foam, .la-test-tube.la-on .la-test-tube__fx-foam { animation: la-test-tube-foam 1.2s both; }
-.la-test-tube:hover .la-test-tube__fx-run-l, .la-test-tube.la-on .la-test-tube__fx-run-l { animation: la-test-tube-run-l 1.2s both; }
-.la-test-tube:hover .la-test-tube__fx-run-r, .la-test-tube.la-on .la-test-tube__fx-run-r { animation: la-test-tube-run-r 1.2s both; }
-@keyframes la-test-tube-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  9.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  86.67%, 100% { opacity: 1; }
+.la-test-tube .la-test-tube__fx-ink, .la-test-tube .la-test-tube__fx-bubble-1, .la-test-tube .la-test-tube__fx-bubble-2 { opacity: 0; }
+.la-test-tube .la-test-tube__fx-bubble-1 { transform-box: view-box; transform-origin: 11.5px 19px; }
+.la-test-tube .la-test-tube__fx-bubble-2 { transform-box: view-box; transform-origin: 12.6px 18px; }
+.la-test-tube:hover .la-test-tube__level, .la-test-tube.la-on .la-test-tube__level { animation: la-test-tube-level 1.05s both; }
+.la-test-tube:hover .la-test-tube__fx-ink, .la-test-tube.la-on .la-test-tube__fx-ink { animation: la-test-tube-ink 1.05s both; }
+.la-test-tube:hover .la-test-tube__fx-bubble-1, .la-test-tube.la-on .la-test-tube__fx-bubble-1 { animation: la-test-tube-bubble-1 1.05s both; }
+.la-test-tube:hover .la-test-tube__fx-bubble-2, .la-test-tube.la-on .la-test-tube__fx-bubble-2 { animation: la-test-tube-bubble-2 1.05s both; }
+@keyframes la-test-tube-level {
+  0%, 16.19% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.76%, 57.14% { transform: translate(0px, -10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  81.9%, 100% { transform: none; }
 }
-@keyframes la-test-tube-brew {
-  0% { opacity: 0; transform: translateY(23px); animation-timing-function: steps(1, end); }
-  1.67% { opacity: 1; transform: translateY(23px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  11.67% { opacity: 1; transform: translateY(15px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.67% { opacity: 1; transform: translateY(13px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  33.33% { opacity: 1; transform: none; }
-  65% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.33% { opacity: 1; transform: translateY(24px); animation-timing-function: steps(1, end); }
-  93.42%, 100% { opacity: 0; transform: translateY(24px); }
+@keyframes la-test-tube-ink {
+  0% { opacity: 1; transform: translate(0px, 7px); animation-timing-function: cubic-bezier(.3, 0, .5, 1); }
+  16.19% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.76%, 57.14% { opacity: 1; transform: translate(0px, -10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  81.9% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  98.1% { opacity: 1; transform: translate(0px, 7px); animation-timing-function: steps(1, end); }
+  98.19%, 100% { opacity: 0; transform: translate(0px, 7px); }
 }
-@keyframes la-test-tube-bub-a {
+@keyframes la-test-tube-bubble-1 {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  12.5% { opacity: 1; transform: scale(0.7); animation-timing-function: linear; }
-  28.33% { opacity: 1; transform: translateY(-9px) scale(1.1); animation-timing-function: steps(1, end); }
-  28.42% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  27.5% { opacity: 1; transform: scale(0.7); animation-timing-function: linear; }
-  43.33% { opacity: 1; transform: translateY(-9px) scale(1.1); animation-timing-function: steps(1, end); }
-  43.42%, 100% { opacity: 0; transform: none; }
+  21.9% { opacity: 1; transform: scale(.4); animation-timing-function: ease-out; }
+  30.48% { opacity: 1; transform: translate(0px, -2.38px); animation-timing-function: linear; }
+  53.33% { opacity: 1; transform: translate(0px, -9.5px); animation-timing-function: steps(1, end); }
+  53.43%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-test-tube-bub-b {
+@keyframes la-test-tube-bubble-2 {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  19.17% { opacity: 1; transform: scale(0.7); animation-timing-function: linear; }
-  35.83% { opacity: 1; transform: translateY(-8px) scale(1.1); animation-timing-function: steps(1, end); }
-  35.92% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  58.33% { opacity: 1; transform: scale(0.7); animation-timing-function: linear; }
-  75% { opacity: 1; transform: translateY(-8px) scale(1.1); animation-timing-function: steps(1, end); }
-  75.08%, 100% { opacity: 0; transform: none; }
+  37.14% { opacity: 1; transform: scale(.4); animation-timing-function: ease-out; }
+  45.71% { opacity: 1; transform: translate(0px, -2px); animation-timing-function: linear; }
+  68.57% { opacity: 1; transform: translate(0px, -8px); animation-timing-function: steps(1, end); }
+  68.67%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-test-tube-foam {
-  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  32.08% { opacity: 1; transform: scale(.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.67% { opacity: 1; transform: scale(1); }
-  61.67% { opacity: 1; transform: scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  76.67% { opacity: 1; transform: scale(.35); animation-timing-function: steps(1, end); }
-  76.75%, 100% { opacity: 0; transform: scale(.35); }
-}
-@keyframes la-test-tube-run-l {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
-  39.17% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60.83% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  81.67% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; animation-timing-function: steps(1, end); }
-  81.75%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.1; }
-}
-@keyframes la-test-tube-run-r {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
-  41.67% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  63.33% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.17% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; animation-timing-function: steps(1, end); }
-  84.25%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-test-tube .la-test-tube__line, .la-test-tube .la-test-tube__fx-brew, .la-test-tube .la-test-tube__fx-bub-a, .la-test-tube .la-test-tube__fx-bub-b, .la-test-tube .la-test-tube__fx-foam, .la-test-tube .la-test-tube__fx-run-l, .la-test-tube .la-test-tube__fx-run-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-test-tube .la-test-tube__level, .la-test-tube .la-test-tube__fx-ink, .la-test-tube .la-test-tube__fx-bubble-1, .la-test-tube .la-test-tube__fx-bubble-2 { animation: none !important; } }
 `
 
 export function TestTubeIcon({ size = 24, animate, className, ...props }: TestTubeIconProps) {
-  const id = `la-test-tube-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const id = `la-test-tube-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -96,24 +64,23 @@ export function TestTubeIcon({ size = 24, animate, className, ...props }: TestTu
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`${id}-glass`}><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2z" /></clipPath>
-        <mask id={`${id}-fizz`} maskUnits="userSpaceOnUse" x="-12" y="-24" width="48" height="60">
-          <rect x="-12" y="-24" width="48" height="60" fill="#fff" stroke="none" />
-          <circle className="la-test-tube__fx-bub-a" cx="11.4" cy="19.4" r="1" fill="#000" stroke="none" />
-          <circle className="la-test-tube__fx-bub-b" cx="12.6" cy="19" r="1.1" fill="#000" stroke="none" />
+        <clipPath id={`${id}-glass`}>
+          <path d="M9.5 2v17.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5V2z" />
+        </clipPath>
+        <mask id={`${id}-fizz`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-test-tube__fx-bubble-1" cx="11.5" cy="19" r="1" fill="#000" stroke="none" />
+          <circle className="la-test-tube__fx-bubble-2" cx="12.6" cy="18" r=".9" fill="#000" stroke="none" />
         </mask>
       </defs>
-      <path className="la-test-tube__line" d="M14.5 16h-5" />
-      <path className="la-test-tube__fx-run-l" pathLength={1} strokeWidth={3.4} d="M5.6 0V15.5" />
-      <path className="la-test-tube__fx-run-r" pathLength={1} strokeWidth={3.4} d="M18.2 0V9" />
-      <path className="la-test-tube__fx-foam" fill="currentColor" stroke="none" d="M7 3A3.2 3.2 0 0 1 4.6-2 3.2 3.2 0 0 1 8.2-5.4 4 4 0 0 1 15-6.2 3.4 3.4 0 0 1 19.4-2.4 3 3 0 0 1 17.4 3z" />
       <g clipPath={`url(#${id}-glass)`}>
         <g mask={`url(#${id}-fizz)`}>
-          <path className="la-test-tube__fx-brew" fill="currentColor" stroke="none" d="M0 0c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0 4 1.5 6 0V26H0z" />
+          <path className="la-test-tube__fx-ink" fill="currentColor" stroke="none" d="M8 16h8v20H8z" />
         </g>
       </g>
       <path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2" />
       <path d="M8.5 2h7" />
+      <path className="la-test-tube__level" d="M14.5 16h-5" />
     </svg>
   )
 }

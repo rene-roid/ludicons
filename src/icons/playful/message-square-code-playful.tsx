@@ -11,6 +11,7 @@ export interface MessageSquareCodePlayfulIconProps extends Omit<SVGProps<SVGSVGE
 // A clip on the bubble's own outline hides the brackets while they are outside.
 // The bubble pops up out of the tip of its tail, as if it had just come in (shared by message-*).
 const css = `
+.la-message-square-code-playful .la-message-square-code-playful__fx-solid { transform-box: view-box; transform-origin: 12px 11px; }
 .la-message-square-code-playful .la-message-square-code-playful__bubble { transform-box: view-box; transform-origin: 2.4px 21.6px; }
 .la-message-square-code-playful .la-message-square-code-playful__fx-bug { opacity: 0; transform-box: view-box; transform-origin: 12px 11px; }
 .la-message-square-code-playful .la-message-square-code-playful__fx-bug-legs-b, .la-message-square-code-playful .la-message-square-code-playful__fx-solid, .la-message-square-code-playful .la-message-square-code-playful__fx-sparks { opacity: 0; }
@@ -38,14 +39,14 @@ const css = `
   7.2% { transform: translateX(0.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   18.4%, 48% { transform: translateX(-9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   56%, 70.4% { transform: translateX(2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  84.8%, 100% { transform: none; }
+  90.4%, 100% { transform: none; }
 }
 @keyframes la-message-square-code-playful-right {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   7.2% { transform: translateX(-0.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   18.4%, 48% { transform: translateX(9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   56%, 70.4% { transform: translateX(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  84.8%, 100% { transform: none; }
+  90.4%, 100% { transform: none; }
 }
 @keyframes la-message-square-code-playful-bug {
   0% { opacity: 0; transform: translateY(5px) scale(0.3); animation-timing-function: steps(1, end); }
@@ -73,16 +74,18 @@ const css = `
   54%, 100% { opacity: 0; }
 }
 @keyframes la-message-square-code-playful-solid {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  56% { opacity: 1; animation-timing-function: steps(1, end); }
-  70.4%, 100% { opacity: 0; }
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  56% { opacity: 1; transform: none; animation-timing-function: linear; }
+  64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  76% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  76.08%, 100% { opacity: 0; transform: scale(0); }
 }
 @keyframes la-message-square-code-playful-sparks {
-  0% { opacity: 0; stroke-dasharray: 0.6 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  56% { opacity: 1; stroke-dasharray: 0.6 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64.8% { opacity: 1; stroke-dasharray: 0.6 3; stroke-dashoffset: -0.4; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: -.8; animation-timing-function: steps(1, end); }
-  72.08%, 100% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: -.8; }
+  0% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: steps(1, end); }
+  56% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  64% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.4; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  76% { opacity: 1; stroke-dasharray: .6 3; stroke-dashoffset: -0.6; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  76.08%, 100% { opacity: 0; stroke-dasharray: .6 3; stroke-dashoffset: -0.6; stroke-width: 0px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-message-square-code-playful .la-message-square-code-playful__bubble, .la-message-square-code-playful .la-message-square-code-playful__jolt, .la-message-square-code-playful .la-message-square-code-playful__left, .la-message-square-code-playful .la-message-square-code-playful__right, .la-message-square-code-playful .la-message-square-code-playful__fx-bug, .la-message-square-code-playful .la-message-square-code-playful__fx-bug-legs-a, .la-message-square-code-playful .la-message-square-code-playful__fx-bug-legs-b, .la-message-square-code-playful .la-message-square-code-playful__fx-solid, .la-message-square-code-playful .la-message-square-code-playful__fx-sparks { animation: none !important; } }
 `
@@ -126,7 +129,7 @@ export function MessageSquareCodePlayfulIcon({ size = 24, animate, className, ..
             <path className="la-message-square-code-playful__fx-bug-legs-b" d="M-2.8-1.6-5-2.4M-3.2 1l-2.6 1M-2.6 3.2-4 5.4M2.8-1.6 5-3.4M3.2 1h2.6M2.6 3.2 4.6 5" />
           </g>
         </g>
-        <path className="la-message-square-code-playful__fx-solid" fill="currentColor" d="m12 8-3 3 3 3 3-3z" />
+        <path className="la-message-square-code-playful__fx-solid" fill="currentColor" stroke="none" d="m12 8-3 3 3 3 3-3z" />
         <path className="la-message-square-code-playful__fx-sparks" pathLength={1} d="M12 5.8 12 3.8" />
         <path className="la-message-square-code-playful__fx-sparks" pathLength={1} d="M15.68 7.32 17.44 5.56" />
         <path className="la-message-square-code-playful__fx-sparks" pathLength={1} d="M17.2 11 20.4 11" />

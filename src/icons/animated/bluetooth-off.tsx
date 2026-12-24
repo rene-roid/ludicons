@@ -6,62 +6,47 @@ export interface BluetoothOffIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Bluetooth off: the slash pulls back and the cuts in the rune heal (__fx patches); the rune rocks like a
-// transmitter and the first radio waves (__fx arcs) start to roll out, but the slash slices back down: the waves
-// vanish at once and the rune is knocked over, held leaning under the blow, then eases back
-// upright and only then is cut again (so its cut ends never leave the slash's line).
+// Switched off: the slash pulls back and the rune heals, a signal starts to go out from it on both sides, but the
+// slash strikes down again, cuts the rune and the waves die away.
 const css = `
-.la-bluetooth-off .la-bluetooth-off__knock { transform-box: view-box; transform-origin: 12px 22px; }
-.la-bluetooth-off .la-bluetooth-off__rock { transform-box: view-box; transform-origin: 12px 12px; }
-.la-bluetooth-off .la-bluetooth-off__fx-patch-cross, .la-bluetooth-off .la-bluetooth-off__fx-patch-gap { opacity: 0; }
-.la-bluetooth-off .la-bluetooth-off__fx-wave-l, .la-bluetooth-off .la-bluetooth-off__fx-wave-r { opacity: 0; }
-.la-bluetooth-off:hover .la-bluetooth-off__knock, .la-bluetooth-off.la-on .la-bluetooth-off__knock { animation: la-bluetooth-off-knock 1s both; }
-.la-bluetooth-off:hover .la-bluetooth-off__rock, .la-bluetooth-off.la-on .la-bluetooth-off__rock { animation: la-bluetooth-off-rock 1s both; }
-.la-bluetooth-off:hover .la-bluetooth-off__slash, .la-bluetooth-off.la-on .la-bluetooth-off__slash { animation: la-bluetooth-off-slash 1s both; }
-.la-bluetooth-off:hover .la-bluetooth-off__fx-patch-cross, .la-bluetooth-off.la-on .la-bluetooth-off__fx-patch-cross { animation: la-bluetooth-off-patch-cross 1s steps(1, end) both; }
-.la-bluetooth-off:hover .la-bluetooth-off__fx-patch-gap, .la-bluetooth-off.la-on .la-bluetooth-off__fx-patch-gap { animation: la-bluetooth-off-patch-gap 1s steps(1, end) both; }
-.la-bluetooth-off:hover .la-bluetooth-off__fx-wave-l, .la-bluetooth-off.la-on .la-bluetooth-off__fx-wave-l { animation: la-bluetooth-off-wave-l 1s both; }
-.la-bluetooth-off:hover .la-bluetooth-off__fx-wave-r, .la-bluetooth-off.la-on .la-bluetooth-off__fx-wave-r { animation: la-bluetooth-off-wave-r 1s both; }
+.la-bluetooth-off .la-bluetooth-off__fx-cross, .la-bluetooth-off .la-bluetooth-off__fx-gap, .la-bluetooth-off .la-bluetooth-off__fx-near-l, .la-bluetooth-off .la-bluetooth-off__fx-near-r, .la-bluetooth-off .la-bluetooth-off__fx-far-l, .la-bluetooth-off .la-bluetooth-off__fx-far-r { opacity: 0; }
+.la-bluetooth-off:hover .la-bluetooth-off__slash, .la-bluetooth-off.la-on .la-bluetooth-off__slash { animation: la-bluetooth-off-slash 0.95s both; }
+.la-bluetooth-off:hover .la-bluetooth-off__fx-cross, .la-bluetooth-off.la-on .la-bluetooth-off__fx-cross { animation: la-bluetooth-off-cross 0.95s both; }
+.la-bluetooth-off:hover .la-bluetooth-off__fx-gap, .la-bluetooth-off.la-on .la-bluetooth-off__fx-gap { animation: la-bluetooth-off-gap 0.95s both; }
+.la-bluetooth-off:hover .la-bluetooth-off__fx-near-l, .la-bluetooth-off.la-on .la-bluetooth-off__fx-near-l, .la-bluetooth-off:hover .la-bluetooth-off__fx-near-r, .la-bluetooth-off.la-on .la-bluetooth-off__fx-near-r { animation: la-bluetooth-off-near-l 0.95s both; }
+.la-bluetooth-off:hover .la-bluetooth-off__fx-far-l, .la-bluetooth-off.la-on .la-bluetooth-off__fx-far-l, .la-bluetooth-off:hover .la-bluetooth-off__fx-far-r, .la-bluetooth-off.la-on .la-bluetooth-off__fx-far-r { animation: la-bluetooth-off-far-l 0.95s both; }
 @keyframes la-bluetooth-off-slash {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  10%, 40% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  13.68%, 48.42% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58.95%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-bluetooth-off-patch-cross {
-  0% { opacity: 0; }
-  1% { opacity: 1; }
-  82%, 100% { opacity: 0; }
+@keyframes la-bluetooth-off-cross {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.53% { opacity: 1; animation-timing-function: steps(1, end); }
+  63.16%, 100% { opacity: 0; }
 }
-@keyframes la-bluetooth-off-patch-gap {
-  0% { opacity: 0; }
-  7.5% { opacity: 1; }
-  82%, 100% { opacity: 0; }
+@keyframes la-bluetooth-off-gap {
+  0% { opacity: 0; stroke-dasharray: .01 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  6.32% { opacity: 1; stroke-dasharray: .01 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  15.79%, 55.79% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  72.63% { opacity: 1; stroke-dasharray: .01 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  73.68%, 100% { opacity: 0; stroke-dasharray: .01 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-bluetooth-off-rock {
-  0%, 11% { transform: none; animation-timing-function: ease-in-out; }
-  21% { transform: rotate(-6deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  28% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
-  38% { transform: rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47%, 100% { transform: none; }
+@keyframes la-bluetooth-off-near-l {
+  0% { opacity: 0; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  16.84% { opacity: 1; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  31.58%, 55.79% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.025; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  73.68% { opacity: 1; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  74.21%, 100% { opacity: 0; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; }
 }
-@keyframes la-bluetooth-off-wave-l {
-  0%, 25.9% { opacity: 0; transform: none; }
-  26% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.25, .8, .4, 1); }
-  46.9% { opacity: 1; transform: translateX(-1.6px); animation-timing-function: steps(1, end); }
-  47%, 100% { opacity: 0; transform: none; }
+@keyframes la-bluetooth-off-far-l {
+  0% { opacity: 0; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  27.37% { opacity: 1; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42.11%, 58.95% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.025; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  80% { opacity: 1; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  80.53%, 100% { opacity: 0; stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; }
 }
-@keyframes la-bluetooth-off-wave-r {
-  0%, 25.9% { opacity: 0; transform: none; }
-  26% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.25, .8, .4, 1); }
-  46.9% { opacity: 1; transform: translateX(1.6px); animation-timing-function: steps(1, end); }
-  47%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-bluetooth-off-knock {
-  0%, 47% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52%, 62% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-bluetooth-off .la-bluetooth-off__knock, .la-bluetooth-off .la-bluetooth-off__rock, .la-bluetooth-off .la-bluetooth-off__slash, .la-bluetooth-off .la-bluetooth-off__fx-patch-cross, .la-bluetooth-off .la-bluetooth-off__fx-patch-gap, .la-bluetooth-off .la-bluetooth-off__fx-wave-l, .la-bluetooth-off .la-bluetooth-off__fx-wave-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bluetooth-off .la-bluetooth-off__slash, .la-bluetooth-off .la-bluetooth-off__fx-cross, .la-bluetooth-off .la-bluetooth-off__fx-gap, .la-bluetooth-off .la-bluetooth-off__fx-near-l, .la-bluetooth-off .la-bluetooth-off__fx-near-r, .la-bluetooth-off .la-bluetooth-off__fx-far-l, .la-bluetooth-off .la-bluetooth-off__fx-far-r { animation: none !important; } }
 `
 
 export function BluetoothOffIcon({ size = 24, animate, className, ...props }: BluetoothOffIconProps) {
@@ -80,16 +65,15 @@ export function BluetoothOffIcon({ size = 24, animate, className, ...props }: Bl
       {...props}
     >
       <style>{css}</style>
-      <g className="la-bluetooth-off__knock">
-        <g className="la-bluetooth-off__rock">
-          <path d="m17 17-5 5V12l-5 5" />
-          <path d="M14.5 9.5 17 7l-5-5v4.5" />
-          <path className="la-bluetooth-off__fx-patch-cross" d="m7 7 10 10" />
-          <path className="la-bluetooth-off__fx-patch-gap" d="M12 6.5V12M14.5 9.5 12 12" />
-        </g>
-      </g>
-      <path className="la-bluetooth-off__fx-wave-l" d="M5.51 9.38a7 7 0 0 0 0 5.24" />
-      <path className="la-bluetooth-off__fx-wave-r" d="M18.49 14.62a7 7 0 0 0 0-5.24" />
+      <path d="m17 17-5 5V12l-5 5" />
+      <path d="M14.5 9.5 17 7l-5-5v4.5" />
+      <path className="la-bluetooth-off__fx-cross" d="m7 7 10 10" />
+      <path className="la-bluetooth-off__fx-gap" pathLength={1} d="M12 6.5V12" />
+      <path className="la-bluetooth-off__fx-gap" pathLength={1} d="M14.5 9.5 12 12" />
+      <path className="la-bluetooth-off__fx-near-l" pathLength={1} d="M5.51 9.38a7 7 0 0 0 0 5.24" />
+      <path className="la-bluetooth-off__fx-near-r" pathLength={1} d="M18.49 14.62a7 7 0 0 0 0-5.24" />
+      <path className="la-bluetooth-off__fx-far-l" pathLength={1} d="M3.01 7.62a10 10 0 0 0 0 8.76" />
+      <path className="la-bluetooth-off__fx-far-r" pathLength={1} d="M20.99 16.38a10 10 0 0 0 0-8.76" />
       <path className="la-bluetooth-off__slash" pathLength={1} d="m2 2 20 20" />
     </svg>
   )

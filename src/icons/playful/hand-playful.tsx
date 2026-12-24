@@ -28,49 +28,29 @@ const css = `
   95%, 100% { opacity: 1; }
 }
 @keyframes la-hand-playful-index {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  3.08% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.62% { transform: translate(0px, 4.7px); animation-timing-function: steps(1, end); }
-  33.08% { transform: translate(0px, 4.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.08%, 100% { transform: none; }
+  0%, 3.08% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.62%, 33.08% { transform: translate(0px, 4.7px); animation-timing-function: cubic-bezier(.25, .5, .3, 1); }
+  46.15%, 100% { transform: none; }
 }
 @keyframes la-hand-playful-middle {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  4.23% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.77% { transform: translate(0px, 6.2px); animation-timing-function: steps(1, end); }
-  48.46% { transform: translate(0px, 6.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.46%, 100% { transform: none; }
+  0%, 4.23% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.77%, 47.69% { transform: translate(0px, 6.2px); animation-timing-function: cubic-bezier(.25, .5, .3, 1); }
+  60.77%, 100% { transform: none; }
 }
 @keyframes la-hand-playful-ring {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  5.38% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16.92% { transform: translate(0px, 4.7px); animation-timing-function: steps(1, end); }
-  63.85% { transform: translate(0px, 4.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  73.85%, 100% { transform: none; }
+  0%, 5.38% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.92%, 62.31% { transform: translate(0px, 4.7px); animation-timing-function: cubic-bezier(.25, .5, .3, 1); }
+  75.38%, 100% { transform: none; }
 }
 @keyframes la-hand-playful-pinky {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  6.54% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.08% { transform: translate(0px, 2.9px); animation-timing-function: steps(1, end); }
-  79.23% { transform: translate(0px, 2.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  89.23%, 100% { transform: none; }
+  0%, 6.54% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.08%, 76.92% { transform: translate(0px, 2.9px); animation-timing-function: cubic-bezier(.25, .5, .3, 1); }
+  90%, 100% { transform: none; }
 }
 @keyframes la-hand-playful-nod {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  11.54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16.15% { transform: translate(0px, 0.9px); animation-timing-function: steps(1, end); }
-  33.08% { transform: translate(0px, 0.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.46% { transform: translate(0px, -0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  46.92% { transform: translate(0px, 0.9px); animation-timing-function: steps(1, end); }
-  48.46% { transform: translate(0px, 0.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.85% { transform: translate(0px, -0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  62.31% { transform: translate(0px, 0.9px); animation-timing-function: steps(1, end); }
-  63.85% { transform: translate(0px, 0.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.23% { transform: translate(0px, -0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  77.69% { transform: translate(0px, 0.9px); animation-timing-function: steps(1, end); }
-  79.23% { transform: translate(0px, 0.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  84.62% { transform: translate(0px, -0.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.08%, 100% { transform: none; }
+  0%, 11.54% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.69%, 75.38% { transform: translate(0px, .9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.31%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-hand-playful .la-hand-playful__fx-fingers, .la-hand-playful .la-hand-playful__art, .la-hand-playful .la-hand-playful__fx-fingers-index, .la-hand-playful .la-hand-playful__fx-fingers-middle, .la-hand-playful .la-hand-playful__fx-fingers-ring, .la-hand-playful .la-hand-playful__fx-fingers-pinky, .la-hand-playful .la-hand-playful__hand { animation: none !important; } }
 `

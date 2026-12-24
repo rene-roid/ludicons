@@ -7,7 +7,8 @@ export interface MouseOffPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 
 }
 
 // Mousetrap: the slash pulls out, the mouse heals, and like in mouse two ears and a pair of eyes pop up and the wheel becomes a
-// twitching nose; then the slash snaps shut like a trap, the ears are gone in a flash and it is only a computer mouse, switched off.
+// twitching nose; then the slash strikes like a trap, ears and eyes duck back in, the nose runs up again and is the wheel: only a
+// computer mouse, switched off.
 const css = `
 .la-mouse-off-playful .la-mouse-off-playful__fx-whole, .la-mouse-off-playful .la-mouse-off-playful__fx-wheel { opacity: 0; }
 .la-mouse-off-playful .la-mouse-off-playful__fx-ear-l, .la-mouse-off-playful .la-mouse-off-playful__fx-ear-r, .la-mouse-off-playful .la-mouse-off-playful__fx-eyes { opacity: 0; transform-box: fill-box; transform-origin: center; }
@@ -22,9 +23,9 @@ const css = `
 .la-mouse-off-playful:hover .la-mouse-off-playful__fx-eyes, .la-mouse-off-playful.la-on .la-mouse-off-playful__fx-eyes { animation: la-mouse-off-playful-eyes 1.13s both; }
 .la-mouse-off-playful:hover .la-mouse-off-playful__slash, .la-mouse-off-playful.la-on .la-mouse-off-playful__slash { animation: la-mouse-off-playful-slash 1.13s both; }
 @keyframes la-mouse-off-playful-knock {
-  0%, 75.13% { transform: none; animation-timing-function: steps(1, end); }
-  75.22% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  92.04%, 100% { transform: none; }
+  0%, 72% { transform: none; animation-timing-function: linear; }
+  79% { transform: translate(.8px, .8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { transform: none; }
 }
 @keyframes la-mouse-off-playful-cut {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -37,22 +38,23 @@ const css = `
   72.57%, 100% { opacity: 0; }
 }
 @keyframes la-mouse-off-playful-ear-l {
-  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  15.04% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.66%, 68.58% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  68.67%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: translate(3px, 3px) scale(.3); animation-timing-function: steps(1, end); }
+  15.04% { opacity: 1; transform: translate(3px, 3px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25.66%, 60% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75%, 100% { opacity: 1; transform: translate(3px, 3px) scale(.3); }
 }
 @keyframes la-mouse-off-playful-ear-r {
-  0% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  19.47% { opacity: 1; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.09%, 69.91% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: translate(-3px, 3px) scale(.3); animation-timing-function: steps(1, end); }
+  19.47% { opacity: 1; transform: translate(-3px, 3px) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30.09%, 60% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75%, 100% { opacity: 1; transform: translate(-3px, 3px) scale(.3); }
 }
 @keyframes la-mouse-off-playful-wheel {
   0% { opacity: 0; transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; animation-timing-function: steps(1, end); }
   9.73% { opacity: 1; transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25.66%, 69.91% { opacity: 1; transform: translateY(8.4px); stroke-dasharray: .6 9; stroke-width: 2.8; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; transform: none; stroke-dasharray: 4.2 9; stroke-width: 2; }
+  25.66%, 61% { opacity: 1; transform: translateY(8.4px); stroke-dasharray: .6 9; stroke-width: 2.8; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; transform: none; stroke-dasharray: .35 9; stroke-width: 2; animation-timing-function: steps(1, end); }
+  80.1%, 100% { opacity: 0; transform: none; stroke-dasharray: .35 9; stroke-width: 2; }
 }
 @keyframes la-mouse-off-playful-nose {
   0%, 33.63% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -70,9 +72,9 @@ const css = `
 @keyframes la-mouse-off-playful-eyes {
   0% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
   22.12% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.97%, 56.64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.95%, 70.35% { opacity: 1; transform: scale(1.25); animation-timing-function: steps(1, end); }
-  70.44%, 100% { opacity: 0; transform: none; }
+  30.97%, 50% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  56%, 61% { opacity: 1; transform: scale(1.25); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-mouse-off-playful-slash {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }

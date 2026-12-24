@@ -17,16 +17,16 @@ const css = `
 .la-credit-card-x:hover .la-credit-card-x__two, .la-credit-card-x.la-on .la-credit-card-x__two { animation: la-credit-card-x-two 1s both; }
 .la-credit-card-x:hover .la-credit-card-x__sign, .la-credit-card-x.la-on .la-credit-card-x__sign { animation: la-credit-card-x-sign 1s both; }
 @keyframes la-credit-card-x-slot {
-  0% { opacity: 0; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  1% { opacity: 1; transform: scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10%, 76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85% { opacity: 1; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  85.2%, 100% { opacity: 0; transform: scaleX(.3); }
+  0% { opacity: 0; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  1% { opacity: 1; transform: scaleX(.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  10%, 68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  85% { opacity: 1; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  85.2%, 100% { opacity: 0; transform: scaleX(.05); }
 }
 @keyframes la-credit-card-x-card {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   9% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25%, 52% { transform: translateY(8.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25%, 52% { transform: translateY(5.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   72%, 100% { transform: none; }
 }
 @keyframes la-credit-card-x-one {

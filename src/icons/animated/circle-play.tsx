@@ -13,9 +13,9 @@ export interface CirclePlayIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 const css = `
 .la-circle-play .la-circle-play__fx-fill { opacity: 0; }
 .la-circle-play .la-circle-play__fx-track { opacity: 0; stroke-linecap: butt; }
-.la-circle-play:hover .la-circle-play__play, .la-circle-play.la-on .la-circle-play__play { animation: la-circle-play-kick 1.25s both; }
-.la-circle-play:hover .la-circle-play__fx-fill, .la-circle-play.la-on .la-circle-play__fx-fill { animation: la-circle-play-run 1.25s both; }
-.la-circle-play:hover .la-circle-play__fx-track, .la-circle-play.la-on .la-circle-play__fx-track { animation: la-circle-play-track 1.25s both; }
+.la-circle-play:hover .la-circle-play__play, .la-circle-play.la-on .la-circle-play__play { animation: la-circle-play-kick 1.1s both; }
+.la-circle-play:hover .la-circle-play__fx-fill, .la-circle-play.la-on .la-circle-play__fx-fill { animation: la-circle-play-run 1.1s both; }
+.la-circle-play:hover .la-circle-play__fx-track, .la-circle-play.la-on .la-circle-play__fx-track { animation: la-circle-play-track 1.1s both; }
 @keyframes la-circle-play-kick {
   0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   24%, 27% { transform: translateX(2px); animation-timing-function: ease-in-out; }

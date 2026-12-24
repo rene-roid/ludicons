@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CpuIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,64 +6,45 @@ export interface CpuIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Computing: every other pin fires in turn as data goes in and out, and with each tick the core counts on in binary,
-// 01, 10, 11; then it has the answer and lights up solid.
+// Working: the pins pump in and out in turn as data goes through them, and the core lights up solid, holds, and opens
+// again from the middle.
 const css = `
-.la-cpu .la-cpu__fx-01, .la-cpu .la-cpu__fx-10, .la-cpu .la-cpu__fx-11, .la-cpu .la-cpu__fx-answer { opacity: 0; }
-.la-cpu .la-cpu__fx-answer { transform-box: fill-box; transform-origin: center; }
-.la-cpu:hover .la-cpu__pins-a, .la-cpu.la-on .la-cpu__pins-a { animation: la-cpu-run-pins-a 1.2s both; }
-.la-cpu:hover .la-cpu__pins-b, .la-cpu.la-on .la-cpu__pins-b { animation: la-cpu-run-pins-b 1.2s both; }
-.la-cpu:hover .la-cpu__core, .la-cpu.la-on .la-cpu__core { animation: la-cpu-run-core 1.2s both; }
-.la-cpu:hover .la-cpu__fx-01, .la-cpu.la-on .la-cpu__fx-01 { animation: la-cpu-01 1.2s both; }
-.la-cpu:hover .la-cpu__fx-10, .la-cpu.la-on .la-cpu__fx-10 { animation: la-cpu-10 1.2s both; }
-.la-cpu:hover .la-cpu__fx-11, .la-cpu.la-on .la-cpu__fx-11 { animation: la-cpu-11 1.2s both; }
-.la-cpu:hover .la-cpu__fx-answer, .la-cpu.la-on .la-cpu__fx-answer { animation: la-cpu-answer 1.2s both; }
-@keyframes la-cpu-run-pins-a {
-  0% { opacity:1; animation-timing-function: steps(1, end); }
-  6% { opacity:0; animation-timing-function: steps(1, end); }
-  22% { opacity:1; animation-timing-function: steps(1, end); }
-  38% { opacity:0; animation-timing-function: steps(1, end); }
-  54%, 100% { opacity:1; animation-timing-function: steps(1, end); }
+.la-cpu .la-cpu__pins-a, .la-cpu .la-cpu__pins-b { transform-box: view-box; transform-origin: 12px 12px; }
+.la-cpu .la-cpu__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-cpu .la-cpu__fx-ink { opacity: 0; }
+.la-cpu:hover .la-cpu__pins-a, .la-cpu.la-on .la-cpu__pins-a { animation: la-cpu-pins-a 1.05s both; }
+.la-cpu:hover .la-cpu__pins-b, .la-cpu.la-on .la-cpu__pins-b { animation: la-cpu-pins-b 1.05s both; }
+.la-cpu:hover .la-cpu__hole, .la-cpu.la-on .la-cpu__hole { animation: la-cpu-hole 1.05s both; }
+.la-cpu:hover .la-cpu__fx-ink, .la-cpu.la-on .la-cpu__fx-ink { animation: la-cpu-fx-ink 1.05s both; }
+@keyframes la-cpu-pins-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  14.29% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  29.52%, 40.95% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  55.24% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  70.48%, 100% { transform: none; }
 }
-@keyframes la-cpu-run-pins-b {
-  0% { opacity:1; animation-timing-function: steps(1, end); }
-  22% { opacity:0; animation-timing-function: steps(1, end); }
-  38% { opacity:1; animation-timing-function: steps(1, end); }
-  54% { opacity:0; animation-timing-function: steps(1, end); }
-  70%, 100% { opacity:1; animation-timing-function: steps(1, end); }
+@keyframes la-cpu-pins-b {
+  0%, 14.29% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  29.52% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  44.76%, 55.24% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  70.48% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  87.62%, 100% { transform: none; }
 }
-@keyframes la-cpu-run-core {
-  0% { opacity:1; animation-timing-function: steps(1, end); }
-  6% { opacity:0; animation-timing-function: steps(1, end); }
-  86%, 100% { opacity:1; }
+@keyframes la-cpu-hole {
+  0%, 11.43% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34.29%, 60.95% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.24%, 100% { transform: none; }
 }
-@keyframes la-cpu-01 {
-  0% { opacity:0; animation-timing-function: steps(1, end); }
-  6% { opacity:1; animation-timing-function: steps(1, end); }
-  22%, 100% { opacity:0; }
+@keyframes la-cpu-fx-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.14%, 100% { opacity: 0; }
 }
-@keyframes la-cpu-10 {
-  0% { opacity:0; animation-timing-function: steps(1, end); }
-  22% { opacity:1; animation-timing-function: steps(1, end); }
-  38%, 100% { opacity:0; }
-}
-@keyframes la-cpu-11 {
-  0% { opacity:0; animation-timing-function: steps(1, end); }
-  38% { opacity:1; animation-timing-function: steps(1, end); }
-  54%, 100% { opacity:0; }
-}
-@keyframes la-cpu-answer {
-  0% { opacity:0; transform:scale(.7); animation-timing-function: steps(1, end); }
-  54% { opacity:1; transform:scale(.7); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62%, 74% { opacity:1; transform:scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  85.9% { opacity:1; transform:none; animation-timing-function: steps(1, end); }
-  86% { opacity:0; transform:none; animation-timing-function: steps(1, end); }
-  100% { opacity:0; transform:none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-cpu .la-cpu__pins-a, .la-cpu .la-cpu__pins-b, .la-cpu .la-cpu__core, .la-cpu .la-cpu__fx-01, .la-cpu .la-cpu__fx-10, .la-cpu .la-cpu__fx-11, .la-cpu .la-cpu__fx-answer { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-cpu .la-cpu__pins-a, .la-cpu .la-cpu__pins-b, .la-cpu .la-cpu__hole, .la-cpu .la-cpu__fx-ink { animation: none !important; } }
 `
 
 export function CpuIcon({ size = 24, animate, className, ...props }: CpuIconProps) {
+  const id = `la-cpu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -79,29 +60,36 @@ export function CpuIcon({ size = 24, animate, className, ...props }: CpuIconProp
       {...props}
     >
       <style>{css}</style>
-      <g className="la-cpu__pins-a">
-        <path d="M12 20v2" />
-        <path d="M2 7h2" />
-        <path d="M17 2v2" />
-        <path d="M20 12h2" />
-        <path d="M2 17h2" />
-        <path d="M7 2v2" />
-      </g>
-      <g className="la-cpu__pins-b">
-        <path d="M12 2v2" />
-        <path d="M17 20v2" />
-        <path d="M2 12h2" />
-        <path d="M20 7h2" />
-        <path d="M7 20v2" />
-        <path d="M20 17h2" />
+      <defs>
+        <clipPath id={`${id}-outside`}><path clipRule="evenodd" d="M0 0h24v24H0zM5 5v14h14V5z" /></clipPath>
+        <mask id={`${id}-open`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <rect className="la-cpu__hole" x="8.8" y="8.8" width="6.4" height="6.4" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <g clipPath={`url(#${id}-outside)`}>
+        <g className="la-cpu__pins-a">
+          <path d="M12 20v2" />
+          <path d="M2 7h2" />
+          <path d="M17 2v2" />
+          <path d="M20 12h2" />
+          <path d="M2 17h2" />
+          <path d="M7 2v2" />
+        </g>
+        <g className="la-cpu__pins-b">
+          <path d="M12 2v2" />
+          <path d="M17 20v2" />
+          <path d="M2 12h2" />
+          <path d="M20 7h2" />
+          <path d="M7 20v2" />
+          <path d="M20 17h2" />
+        </g>
       </g>
       <rect x="4" y="4" width="16" height="16" rx="2" />
-      <rect className="la-cpu__core" x="8" y="8" width="8" height="8" rx="1" />
-      {/* the count, and the core lit up with the answer */}
-      <path className="la-cpu__fx-01" d="M10 8.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 10 8.5zM13.7 9.8 15 8.5v7" />
-      <path className="la-cpu__fx-10" d="M7.9 9.8 9.2 8.5v7M14 8.5a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 14 8.5z" />
-      <path className="la-cpu__fx-11" d="M8 9.8 9.3 8.5v7M13.2 9.8 14.5 8.5v7" />
-      <rect className="la-cpu__fx-answer" fill="currentColor" x="8" y="8" width="8" height="8" rx="1" />
+      <rect x="8" y="8" width="8" height="8" rx="1" />
+      <g mask={`url(#${id}-open)`}>
+        <rect className="la-cpu__fx-ink" x="8.8" y="8.8" width="6.4" height="6.4" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

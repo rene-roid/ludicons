@@ -7,9 +7,10 @@ export interface FileSymlinkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 }
 
 // A shortcut: the arrow draws back and a solid little file pops up at its point, the one it stands for; the arrow taps it, and it
-// opens, growing until it fills the whole page with the arrow white on it; then the ink clears.
+// opens, growing until it fills the whole page with the arrow white on it; then it opens up from the middle until only the outline is left.
 // Fold and arrow swap from ink to paper at the edge of the growing file: two masks share it.
 const css = `
+.la-file-symlink .la-file-symlink__hole { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
 .la-file-symlink__fx-open-file { transform-box: view-box; transform-origin: 15.3px 14.7px; }
 .la-file-symlink__fx-page, .la-file-symlink__fx-shaft, .la-file-symlink__fx-open { opacity: 0; }
 .la-file-symlink:hover .la-file-symlink__page, .la-file-symlink.la-on .la-file-symlink__page { animation: la-file-symlink-page-gone 1.2s both; }
@@ -18,6 +19,13 @@ const css = `
 .la-file-symlink:hover .la-file-symlink__fx-shaft, .la-file-symlink.la-on .la-file-symlink__fx-shaft { animation: la-file-symlink-shaft 1.2s both, la-file-symlink-page-show 1.2s both; }
 .la-file-symlink:hover .la-file-symlink__fx-open, .la-file-symlink.la-on .la-file-symlink__fx-open { animation: la-file-symlink-show 1.2s both; }
 .la-file-symlink:hover .la-file-symlink__fx-open-file, .la-file-symlink.la-on .la-file-symlink__fx-open-file { animation: la-file-symlink-open 1.2s both; }
+.la-file-symlink:hover .la-file-symlink__hole, .la-file-symlink.la-on .la-file-symlink__hole { animation: la-file-symlink-hole 1.2s both; }
+@keyframes la-file-symlink-hole {
+  0% { transform: scale(0); animation-timing-function: steps(1, end); }
+  70% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 99.9% { transform: none; animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
 @keyframes la-file-symlink-page-gone {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   2% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -42,9 +50,9 @@ const css = `
   60%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-file-symlink-show {
-  0%, 12% { opacity: 0; animation-timing-function: steps(1, end); }
-  12.1%, 76% { opacity: 1; animation-timing-function: linear; }
-  86%, 100% { opacity: 0; }
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  12.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  97%, 100% { opacity: 0; }
 }
 @keyframes la-file-symlink-open {
   0%, 12% { transform: scale(.14); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -52,7 +60,7 @@ const css = `
   36.1% { transform: translateX(.7px) scale(.36); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
   58%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-file-symlink .la-file-symlink__page, .la-file-symlink .la-file-symlink__head, .la-file-symlink .la-file-symlink__fx-page, .la-file-symlink .la-file-symlink__fx-shaft, .la-file-symlink .la-file-symlink__fx-open, .la-file-symlink .la-file-symlink__fx-open-file { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-symlink .la-file-symlink__page, .la-file-symlink .la-file-symlink__head, .la-file-symlink .la-file-symlink__fx-page, .la-file-symlink .la-file-symlink__fx-shaft, .la-file-symlink .la-file-symlink__fx-open, .la-file-symlink .la-file-symlink__fx-open-file, .la-file-symlink .la-file-symlink__hole { animation: none !important; } }
 `
 
 export function FileSymlinkIcon({ size = 24, animate, className, ...props }: FileSymlinkIconProps) {
@@ -79,6 +87,7 @@ export function FileSymlinkIcon({ size = 24, animate, className, ...props }: Fil
             <path d="M14 2v5a1 1 0 0 0 1 1h5" />
             <path className="la-file-symlink__fx-shaft" pathLength={1} d="M6 15h7" />
             <path className="la-file-symlink__head" d="m10 18 3-3-3-3" />
+            <path className="la-file-symlink__hole" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" fill="#000" />
           </g>
         </mask>
         <mask id={`la-file-symlink-line-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
@@ -86,6 +95,7 @@ export function FileSymlinkIcon({ size = 24, animate, className, ...props }: Fil
           <g className="la-file-symlink__fx-open">
             <path className="la-file-symlink__fx-open-file" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" fill="#000" stroke="#000" />
           </g>
+          <path className="la-file-symlink__hole" d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" fill="#fff" stroke="#fff" />
         </mask>
       </defs>
       <path className="la-file-symlink__page" d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7" />

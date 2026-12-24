@@ -6,8 +6,8 @@ export interface HandGrabIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Grab: the fingers stretch up into an open hand, reach for a beat, then snap shut one just behind the other and
-// the closed fist is tugged down with its catch. The __fx legs lengthen the fingers in step with their tips.
+// Grab: the fingers stretch up into an open hand, reach for a beat, then close one just behind the other and the
+// closed hand gives a small pull. The __fx legs lengthen the fingers in step with their tips.
 const css = `
 .la-hand-grab .la-hand-grab__fx-leg-a { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
 .la-hand-grab .la-hand-grab__fx-leg-b { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
@@ -20,39 +20,39 @@ const css = `
 .la-hand-grab:hover .la-hand-grab__fx-leg-b, .la-hand-grab.la-on .la-hand-grab__fx-leg-b { animation: la-hand-grab-leg-b 1s both; }
 .la-hand-grab:hover .la-hand-grab__fx-leg-c, .la-hand-grab.la-on .la-hand-grab__fx-leg-c { animation: la-hand-grab-leg-c 1s both; }
 @keyframes la-hand-grab-tug {
-  0%, 60% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66%, 74% { transform: translateY(1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  92%, 100% { transform: none; }
+  0%, 56% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
 @keyframes la-hand-grab-reach-a {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  30%, 46% { transform: translateY(-4.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  57%, 100% { transform: none; }
+  28%, 38% { transform: translateY(-4.4px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  60%, 100% { transform: none; }
 }
 @keyframes la-hand-grab-reach-b {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  26%, 48% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  59%, 100% { transform: none; }
+  25%, 41% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  63%, 100% { transform: none; }
 }
 @keyframes la-hand-grab-reach-c {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  22%, 50% { transform: translateY(-4.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61%, 100% { transform: none; }
+  22%, 44% { transform: translateY(-4.4px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  66%, 100% { transform: none; }
 }
 @keyframes la-hand-grab-leg-a {
   0% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  30%, 46% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  57%, 100% { transform: scaleY(0); opacity: 1; }
+  28%, 38% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  60%, 100% { transform: scaleY(0); opacity: 1; }
 }
 @keyframes la-hand-grab-leg-b {
   0% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  26%, 48% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  59%, 100% { transform: scaleY(0); opacity: 1; }
+  25%, 41% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  63%, 100% { transform: scaleY(0); opacity: 1; }
 }
 @keyframes la-hand-grab-leg-c {
   0% { transform: scaleY(0); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  22%, 50% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61%, 100% { transform: scaleY(0); opacity: 1; }
+  22%, 44% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  66%, 100% { transform: scaleY(0); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-hand-grab .la-hand-grab__hand, .la-hand-grab .la-hand-grab__finger-a, .la-hand-grab .la-hand-grab__finger-b, .la-hand-grab .la-hand-grab__finger-c, .la-hand-grab .la-hand-grab__fx-leg-a, .la-hand-grab .la-hand-grab__fx-leg-b, .la-hand-grab .la-hand-grab__fx-leg-c { animation: none !important; } }
 `

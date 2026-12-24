@@ -6,25 +6,25 @@ export interface ArrowDownIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Thwack! It is drawn back like a bow, flies the way it points and sticks in an unseen target, quivering on the spot, then is tugged loose and slides back into place.
+// Drawn in and sent off: the shaft shortens as the arrow pulls back, stretches as the tip shoots off the way it
+// points, and the whole arrow glides home.
 const css = `
-.la-arrow-down__quiver { transform-box: view-box; transform-origin: 12px 19px; }
-.la-arrow-down:hover .la-arrow-down__arrow, .la-arrow-down.la-on .la-arrow-down__arrow { animation: la-arrow-down-thwack 1s both; }
-.la-arrow-down:hover .la-arrow-down__quiver, .la-arrow-down.la-on .la-arrow-down__quiver { animation: la-arrow-down-quiver 1s both; }
-@keyframes la-arrow-down-thwack {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  17%  { transform: translate(0px, -2px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  27%  { transform: translate(0px, 3.8px); animation-timing-function: ease-out; }
-  31%, 70% { transform: translate(0px, 3.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
+.la-arrow-down .la-arrow-down__shaft { transform-box: view-box; transform-origin: 12px 20px; }
+.la-arrow-down:hover .la-arrow-down__arrow, .la-arrow-down.la-on .la-arrow-down__arrow { animation: la-arrow-down-fly .8s both; }
+.la-arrow-down:hover .la-arrow-down__shaft, .la-arrow-down.la-on .la-arrow-down__shaft { animation: la-arrow-down-shaft .8s both; }
+@keyframes la-arrow-down-fly {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24% { transform: translate(0px, -2px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  46%, 52% { transform: translate(0px, 3.2px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  97%, 100% { transform: none; }
 }
-@keyframes la-arrow-down-quiver {
-  0%, 27% { transform: none; animation-timing-function: ease-out; }
-  31%  { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  37%  { transform: rotate(-5deg); animation-timing-function: ease-out; }
-  48%, 100% { transform: none; }
+@keyframes la-arrow-down-shaft {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24% { transform: scaleY(0.7); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  34% { transform: scaleY(1.2); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  50%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrow-down .la-arrow-down__arrow, .la-arrow-down .la-arrow-down__quiver { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-arrow-down .la-arrow-down__arrow, .la-arrow-down .la-arrow-down__shaft { animation: none !important; } }
 `
 
 export function ArrowDownIcon({ size = 24, animate, className, ...props }: ArrowDownIconProps) {
@@ -44,10 +44,8 @@ export function ArrowDownIcon({ size = 24, animate, className, ...props }: Arrow
     >
       <style>{css}</style>
       <g className="la-arrow-down__arrow">
-        <g className="la-arrow-down__quiver">
-          <path d="M12 5v14" />
-          <path d="m19 12-7 7-7-7" />
-        </g>
+        <path className="la-arrow-down__shaft" d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
       </g>
     </svg>
   )

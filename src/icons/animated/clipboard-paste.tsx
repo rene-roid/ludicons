@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ClipboardPasteIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,45 +6,34 @@ export interface ClipboardPasteIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Pasted: a block of text drops from above and is slapped down on the board, which dips under it. Then the arrow
-// fires and pushes the block out through the gap in the side.
+// Pasted: ink fills the board from the left as the arrow draws back into it, then the arrow shoots out of the side
+// and the ink pours out after it, and the arrow glides home.
 const css = `
-.la-clipboard-paste { overflow: visible; }
-.la-clipboard-paste .la-clipboard-paste__fx-block { opacity: 0; transform-box: view-box; transform-origin: 12px 14px; }
-.la-clipboard-paste .la-clipboard-paste__fx-gap { opacity: 0; transform-box: view-box; transform-origin: 12px 14px; }
-.la-clipboard-paste:hover .la-clipboard-paste__all, .la-clipboard-paste.la-on .la-clipboard-paste__all { animation: la-clipboard-paste-all 1.15s both; }
-.la-clipboard-paste:hover .la-clipboard-paste__arrow, .la-clipboard-paste.la-on .la-clipboard-paste__arrow { animation: la-clipboard-paste-arrow 1.15s both; }
-.la-clipboard-paste:hover .la-clipboard-paste__fx-block, .la-clipboard-paste.la-on .la-clipboard-paste__fx-block { animation: la-clipboard-paste-block 1.15s both; }
-.la-clipboard-paste:hover .la-clipboard-paste__fx-gap, .la-clipboard-paste.la-on .la-clipboard-paste__fx-gap { animation: la-clipboard-paste-gap 1.15s both; }
-@keyframes la-clipboard-paste-all {
-  0%, 32% { transform: none; animation-timing-function: ease-out; }
-  36%, 42% { transform: translateY(1px); animation-timing-function: ease-out; }
-  50%, 100% { transform: none; }
-}
+.la-clipboard-paste .la-clipboard-paste__fx-ink, .la-clipboard-paste .la-clipboard-paste__fx-wipe { opacity: 0; }
+.la-clipboard-paste:hover .la-clipboard-paste__arrow, .la-clipboard-paste.la-on .la-clipboard-paste__arrow { animation: la-clipboard-paste-arrow 1.05s both; }
+.la-clipboard-paste:hover .la-clipboard-paste__fx-wipe, .la-clipboard-paste.la-on .la-clipboard-paste__fx-wipe { animation: la-clipboard-paste-wipe 1.05s both; }
+.la-clipboard-paste:hover .la-clipboard-paste__fx-ink, .la-clipboard-paste.la-on .la-clipboard-paste__fx-ink { animation: la-clipboard-paste-ink 1.05s both; }
 @keyframes la-clipboard-paste-arrow {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  14%, 56% { transform: translateX(-5px); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  76%, 100% { transform: none; }
+  0%, 5.71% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.29%, 43.81% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  60.95%, 64.76% { transform: translateX(2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.33%, 100% { transform: none; }
 }
-@keyframes la-clipboard-paste-block {
-  0%, 9.9% { opacity: 0; transform: translate(7px, -9px) rotate(16deg); animation-timing-function: steps(1, end); }
-  10%, 14% { opacity: 1; transform: translate(7px, -9px) rotate(16deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  34%, 54% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
-  74% { opacity: 1; transform: translate(16px, 0); animation-timing-function: linear; }
-  79%, 100% { opacity: 0; transform: translate(18px, 0); }
+@keyframes la-clipboard-paste-wipe {
+  0% { opacity: 1; transform: translateX(-18.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  28.57%, 45.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  74.29% { opacity: 1; transform: translateX(18.5px); animation-timing-function: steps(1, end); }
+  74.48%, 100% { opacity: 0; transform: translateX(18.5px); }
 }
-@keyframes la-clipboard-paste-gap {
-  0%, 9.9% { opacity: 0; transform: translate(7px, -9px) rotate(16deg); animation-timing-function: steps(1, end); }
-  10%, 14% { opacity: 1; transform: translate(7px, -9px) rotate(16deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  34%, 54% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
-  74% { opacity: 1; transform: translate(16px, 0); animation-timing-function: linear; }
-  79%, 100% { opacity: 0; transform: translate(18px, 0); }
+@keyframes la-clipboard-paste-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  91.43%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-clipboard-paste .la-clipboard-paste__all, .la-clipboard-paste .la-clipboard-paste__arrow, .la-clipboard-paste .la-clipboard-paste__fx-block, .la-clipboard-paste .la-clipboard-paste__fx-gap { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-clipboard-paste .la-clipboard-paste__arrow, .la-clipboard-paste .la-clipboard-paste__fx-wipe, .la-clipboard-paste .la-clipboard-paste__fx-ink { animation: none !important; } }
 `
 
 export function ClipboardPasteIcon({ size = 24, animate, className, ...props }: ClipboardPasteIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const id = `la-clipboard-paste-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -61,26 +50,35 @@ export function ClipboardPasteIcon({ size = 24, animate, className, ...props }: 
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-clipboard-paste-behind-${id}`} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
-          <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
-          <rect className="la-clipboard-paste__fx-gap" x="5.5" y="7" width="13" height="13.5" rx="2" fill="#000" stroke="none" />
-        </mask>
-        <mask id={`la-clipboard-paste-text-${id}`} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
-          <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
-          <path d="M9.6 10.8h4.8M9.6 13.5h4.8M9.6 16.2h2" stroke="#000" strokeWidth={1.3} />
-        </mask>
-      </defs>
-      <g className="la-clipboard-paste__all">
-        <g mask={`url(#la-clipboard-paste-behind-${id})`}>
-          <g className="la-clipboard-paste__arrow">
+        <clipPath id={`${id}-board`}>
+          <rect x="4" y="4" width="16" height="18" rx="2" />
+        </clipPath>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect className="la-clipboard-paste__fx-wipe" x="3" y="3" width="18" height="20" fill="#fff" stroke="none" />
+          <rect x="7" y="1" width="10" height="7" rx="2" fill="#000" stroke="none" />
+          <g className="la-clipboard-paste__arrow" stroke="#000">
             <path d="M12 14h8" />
             <path d="m17 17 3-3-3-3" />
           </g>
-          <path d="M16 4h2a2 2 0 0 1 2 2v2.37" />
-          <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" />
-          <rect x="8" y="2" width="8" height="4" rx="1" />
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g clipPath={`url(#${id}-board)`}>
+            <rect className="la-clipboard-paste__fx-wipe" x="3" y="3" width="18" height="20" fill="#000" stroke="none" />
+          </g>
+        </mask>
+      </defs>
+      <path d="M16 4h2a2 2 0 0 1 2 2v2.37" />
+      <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" />
+      <rect x="8" y="2" width="8" height="4" rx="1" />
+      <g mask={`url(#${id}-bare)`}>
+        <g className="la-clipboard-paste__arrow">
+          <path d="M12 14h8" />
+          <path d="m17 17 3-3-3-3" />
         </g>
-        <rect className="la-clipboard-paste__fx-block" mask={`url(#la-clipboard-paste-text-${id})`} x="7" y="8" width="10" height="11" rx="1" fill="currentColor" stroke="none" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <rect className="la-clipboard-paste__fx-ink" x="4" y="4" width="16" height="18" rx="2" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

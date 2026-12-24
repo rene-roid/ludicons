@@ -7,19 +7,17 @@ export interface FaucetIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Turning on the tap: the handle is twisted open, water rushes through the pipe from the wall and fills it solid,
-// gushes out of the spout and splashes, then the handle is twisted shut, the pipe runs dry and one last drop falls.
+// Turning on the tap: the handle is twisted open, water rushes through the pipe from the wall and fills it solid and
+// runs out of the spout, then the handle is twisted shut and the pipe runs dry.
 const css = `
 .la-faucet { overflow: visible; }
 .la-faucet .la-faucet__handle { transform-box: view-box; transform-origin: 12px 6px; }
-.la-faucet .la-faucet__fx-water, .la-faucet .la-faucet__fx-stream, .la-faucet .la-faucet__fx-splash, .la-faucet .la-faucet__fx-drop { opacity: 0; }
+.la-faucet .la-faucet__fx-water, .la-faucet .la-faucet__fx-stream { opacity: 0; }
 .la-faucet .la-faucet__level { transform: translateX(24px); }
-.la-faucet:hover .la-faucet__handle, .la-faucet.la-on .la-faucet__handle { animation: la-faucet-handle 1.3s both; }
-.la-faucet:hover .la-faucet__fx-water, .la-faucet.la-on .la-faucet__fx-water { animation: la-faucet-water 1.3s both; }
-.la-faucet:hover .la-faucet__level, .la-faucet.la-on .la-faucet__level { animation: la-faucet-level 1.3s both; }
-.la-faucet:hover .la-faucet__fx-stream, .la-faucet.la-on .la-faucet__fx-stream { animation: la-faucet-stream 1.3s both; }
-.la-faucet:hover .la-faucet__fx-splash, .la-faucet.la-on .la-faucet__fx-splash { animation: la-faucet-splash 1.3s both; }
-.la-faucet:hover .la-faucet__fx-drop, .la-faucet.la-on .la-faucet__fx-drop { animation: la-faucet-drop 1.3s both; }
+.la-faucet:hover .la-faucet__handle, .la-faucet.la-on .la-faucet__handle { animation: la-faucet-handle 1.15s both; }
+.la-faucet:hover .la-faucet__fx-water, .la-faucet.la-on .la-faucet__fx-water { animation: la-faucet-water 1.15s both; }
+.la-faucet:hover .la-faucet__level, .la-faucet.la-on .la-faucet__level { animation: la-faucet-level 1.15s both; }
+.la-faucet:hover .la-faucet__fx-stream, .la-faucet.la-on .la-faucet__fx-stream { animation: la-faucet-stream 1.15s both; }
 @keyframes la-faucet-handle {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   14% { transform: rotate(-20deg); animation-timing-function: linear; }
@@ -46,23 +44,7 @@ const css = `
   82% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: -.96; animation-timing-function: steps(1, end); }
   82.1%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: -.96; }
 }
-@keyframes la-faucet-splash {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  36% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  44% { opacity: 1; transform: translateY(-1.4px); animation-timing-function: steps(1, end); }
-  52% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  60% { opacity: 1; transform: translateY(-1.4px); animation-timing-function: steps(1, end); }
-  68% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76% { opacity: 1; transform: translateY(-1.4px); animation-timing-function: steps(1, end); }
-  82%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-faucet-drop {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  84% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  97% { opacity: 1; transform: translateY(5px); animation-timing-function: steps(1, end); }
-  97.1%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-faucet .la-faucet__handle, .la-faucet .la-faucet__fx-water, .la-faucet .la-faucet__level, .la-faucet .la-faucet__fx-stream, .la-faucet .la-faucet__fx-splash, .la-faucet .la-faucet__fx-drop { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-faucet .la-faucet__handle, .la-faucet .la-faucet__fx-water, .la-faucet .la-faucet__level, .la-faucet .la-faucet__fx-stream { animation: none !important; } }
 `
 
 export function FaucetIcon({ size = 24, animate, className, ...props }: FaucetIconProps) {
@@ -97,9 +79,7 @@ export function FaucetIcon({ size = 24, animate, className, ...props }: FaucetIc
       <g clipPath={`url(#${id}-level)`}>
         <path className="la-faucet__fx-water" fill="currentColor" d="M22 12h-3a1 1 0 0 0-1 .994h-2.539a4 4 0 0 0-6.915-.012L7 13a5 5 0 0 0-5 5v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1a1 1 0 0 1 .995-1l1.552.018a4 4 0 0 0 6.907 0L18 17a1 1 0 0 0 1 1h3" />
       </g>
-      <path className="la-faucet__fx-stream" pathLength={1} strokeWidth={3} d="M4 21v7" />
-      <path className="la-faucet__fx-splash" d="M.4 27.4l-1.2-1.2M7.6 27.4l1.2-1.2" />
-      <path className="la-faucet__fx-drop" fill="currentColor" stroke="none" d="M4 21.4c1 1.4 1.7 2.2 1.7 3.2a1.7 1.7 0 0 1-3.4 0c0-1 .7-1.8 1.7-3.2z" />
+      <path className="la-faucet__fx-stream" pathLength={1} strokeWidth={3} d="M4 21v5" />
     </svg>
   )
 }

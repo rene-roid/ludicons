@@ -6,8 +6,8 @@ export interface MoveDiagonalIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Resize handle: the two arrowheads are pulled in close together and turn solid, then
-// shoot apart to opposite corners, stretching the line between them, and open out again.
+// Resize handle: the two arrowheads are pulled in close together, then
+// shoot apart to opposite corners, stretching the line between them and turning solid, and open out again.
 const css = `
 .la-move-diagonal .la-move-diagonal__fx-ink-a, .la-move-diagonal .la-move-diagonal__fx-ink-b { opacity: 0; }
 .la-move-diagonal .la-move-diagonal__fx-ink-a { transform-box: view-box; transform-origin: 5px 19px; }
@@ -35,10 +35,10 @@ const css = `
 }
 @keyframes la-move-diagonal-ink {
   0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
-  6.94% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29.17%, 75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.83% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
-  96.53%, 100% { opacity: 0; transform: scale(0); }
+  36% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54%, 66% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  97% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-move-diagonal .la-move-diagonal__head-a, .la-move-diagonal .la-move-diagonal__head-b, .la-move-diagonal .la-move-diagonal__shaft, .la-move-diagonal .la-move-diagonal__fx-ink-a, .la-move-diagonal .la-move-diagonal__fx-ink-b { animation: none !important; } }
 `

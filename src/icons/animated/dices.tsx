@@ -6,162 +6,114 @@ export interface DicesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A pair of dice: both are thrown at once and tumble over and over, the back one a beat behind, their faces going
-// by; each hangs on its last corner and drops, and the lucky pair lights up solid with white pips before the ink
-// fades out of it again.
+// Thrown: both dice tumble once right over, the back one a beat behind, with other faces showing on the way; as they
+// come to rest the pair closes in solid with light pips, and opens up again.
 const css = `
-.la-dices .la-dices__front { transform-box: view-box; transform-origin: 8px 16px; }
-.la-dices .la-dices__back { transform-box: view-box; transform-origin: 14.94px 9.03px; }
-.la-dices .la-dices__fx-front-1 { opacity: 0; }
-.la-dices .la-dices__fx-back-1 { opacity: 0; }
-.la-dices .la-dices__fx-front-2 { opacity: 0; }
-.la-dices .la-dices__fx-back-2 { opacity: 0; }
-.la-dices .la-dices__fx-front-3 { opacity: 0; }
-.la-dices .la-dices__fx-back-3 { opacity: 0; }
-.la-dices .la-dices__fx-back { opacity: 0; }
-.la-dices .la-dices__fx-ink { opacity: 0; }
-.la-dices .la-dices__fx-ink { opacity: 0; }
-.la-dices:hover .la-dices__front, .la-dices.la-on .la-dices__front { animation: la-dices-tumble-front 1.25s both; }
-.la-dices:hover .la-dices__back, .la-dices.la-on .la-dices__back { animation: la-dices-tumble-back 1.25s both; }
-.la-dices:hover .la-dices__fx-front-1, .la-dices.la-on .la-dices__fx-front-1 { animation: la-dices-front-1-show 1.25s both; }
-.la-dices:hover .la-dices__fx-back-1, .la-dices.la-on .la-dices__fx-back-1 { animation: la-dices-back-1-show 1.25s both; }
-.la-dices:hover .la-dices__fx-front-2, .la-dices.la-on .la-dices__fx-front-2 { animation: la-dices-front-2-show 1.25s both; }
-.la-dices:hover .la-dices__fx-back-2, .la-dices.la-on .la-dices__fx-back-2 { animation: la-dices-back-2-show 1.25s both; }
-.la-dices:hover .la-dices__fx-front-3, .la-dices.la-on .la-dices__fx-front-3 { animation: la-dices-front-3-show 1.25s both; }
-.la-dices:hover .la-dices__fx-back-3, .la-dices.la-on .la-dices__fx-back-3 { animation: la-dices-back-3-show 1.25s both; }
-.la-dices:hover .la-dices__own-front, .la-dices.la-on .la-dices__own-front { animation: la-dices-own-front-hide 1.25s both; }
-.la-dices:hover .la-dices__own-back, .la-dices.la-on .la-dices__own-back { animation: la-dices-own-back-hide 1.25s both; }
-.la-dices:hover .la-dices__real-back, .la-dices.la-on .la-dices__real-back { animation: la-dices-swap 1.25s both; }
-.la-dices:hover .la-dices__fx-back, .la-dices.la-on .la-dices__fx-back { animation: la-dices-back-show 1.25s both; }
-.la-dices:hover .la-dices__fx-ink, .la-dices.la-on .la-dices__fx-ink { animation: la-dices-glow 1.25s both; }
-@keyframes la-dices-tumble-front {
+.la-dices .la-dices__front, .la-dices .la-dices__hole-front { transform-box: view-box; transform-origin: 8px 16px; }
+.la-dices .la-dices__back, .la-dices .la-dices__hole-back { transform-box: view-box; transform-origin: 14.94px 9.03px; }
+.la-dices .la-dices__fx-back, .la-dices .la-dices__fx-ink, .la-dices .la-dices__fx-face-front, .la-dices .la-dices__fx-face-back { opacity: 0; }
+.la-dices:hover .la-dices__front, .la-dices.la-on .la-dices__front { animation: la-dices-front 1.2s both; }
+.la-dices:hover .la-dices__back, .la-dices.la-on .la-dices__back { animation: la-dices-back 1.2s both; }
+.la-dices:hover .la-dices__pips-front, .la-dices.la-on .la-dices__pips-front { animation: la-dices-pips-front 1.2s both; }
+.la-dices:hover .la-dices__pips-back, .la-dices.la-on .la-dices__pips-back { animation: la-dices-pips-back 1.2s both; }
+.la-dices:hover .la-dices__fx-face-front, .la-dices.la-on .la-dices__fx-face-front { animation: la-dices-fx-face-front 1.2s both; }
+.la-dices:hover .la-dices__fx-face-back, .la-dices.la-on .la-dices__fx-face-back { animation: la-dices-fx-face-back 1.2s both; }
+.la-dices:hover .la-dices__hole-front, .la-dices.la-on .la-dices__hole-front { animation: la-dices-hole-front 1.2s both; }
+.la-dices:hover .la-dices__hole-back, .la-dices.la-on .la-dices__hole-back { animation: la-dices-hole-back 1.2s both; }
+.la-dices:hover .la-dices__fx-ink, .la-dices.la-on .la-dices__fx-ink { animation: la-dices-fx-ink 1.2s both; }
+.la-dices:hover .la-dices__real-back, .la-dices.la-on .la-dices__real-back { animation: la-dices-real-back 1.2s both; }
+.la-dices:hover .la-dices__fx-back, .la-dices.la-on .la-dices__fx-back { animation: la-dices-fx-back 1.2s both; }
+@keyframes la-dices-front {
   0% { transform: none; animation-timing-function: linear; }
-  1.72% { transform: translate(0.22px, -0.22px) rotate(1.25deg); animation-timing-function: linear; }
-  3.45% { transform: translate(0.43px, -0.43px) rotate(4.52deg); animation-timing-function: linear; }
-  5.17% { transform: translate(0.65px, -0.65px) rotate(9.34deg); animation-timing-function: linear; }
-  6.89% { transform: translate(0.86px, -0.86px) rotate(22.78deg); animation-timing-function: linear; }
-  8.62% { transform: translate(0.9px, -0.9px) rotate(44.25deg); animation-timing-function: linear; }
-  10.34% { transform: translate(0.9px, -0.9px) rotate(68.6deg); animation-timing-function: linear; }
-  12.06% { transform: translate(0.9px, -0.9px) rotate(90.7deg); animation-timing-function: linear; }
-  13.78% { transform: translate(0.9px, -0.9px) rotate(110.15deg); animation-timing-function: linear; }
-  15.51% { transform: translate(0.9px, -0.9px) rotate(129.54deg); animation-timing-function: linear; }
-  17.23% { transform: translate(0.9px, -0.9px) rotate(148.89deg); animation-timing-function: linear; }
-  18.95% { transform: translate(0.9px, -0.9px) rotate(168.24deg); animation-timing-function: linear; }
-  20.68% { transform: translate(0.9px, -0.9px) rotate(187.8deg); animation-timing-function: linear; }
-  22.4% { transform: translate(0.9px, -0.9px) rotate(208.8deg); animation-timing-function: linear; }
-  24.12% { transform: translate(0.9px, -0.9px) rotate(230.06deg); animation-timing-function: linear; }
-  25.85% { transform: translate(0.9px, -0.9px) rotate(249.87deg); animation-timing-function: linear; }
-  27.57% { transform: translate(0.9px, -0.9px) rotate(266.53deg); animation-timing-function: linear; }
-  29.29% { transform: translate(0.9px, -0.9px) rotate(279.75deg); animation-timing-function: linear; }
-  31.02% { transform: translate(0.9px, -0.9px) rotate(291.67deg); animation-timing-function: linear; }
-  32.74% { transform: translate(0.9px, -0.9px) rotate(301.48deg); animation-timing-function: linear; }
-  34.46% { transform: translate(0.9px, -0.9px) rotate(308.17deg); animation-timing-function: linear; }
-  36.18% { transform: translate(0.88px, -0.88px) rotate(311.62deg); animation-timing-function: linear; }
-  37.91% { transform: translate(0.7px, -0.7px) rotate(314.69deg); animation-timing-function: linear; }
-  39.63% { transform: translate(0.53px, -0.53px) rotate(322.64deg); animation-timing-function: linear; }
-  41.35% { transform: translate(0.35px, -0.35px) rotate(338.01deg); animation-timing-function: linear; }
-  43.08% { transform: translate(0.18px, -0.18px) rotate(353.16deg); animation-timing-function: linear; }
-  44.8%, 100% { transform: none; }
+  3% { transform: translate(0.23px, -0.23px) rotate(4.6deg); animation-timing-function: linear; }
+  6% { transform: translate(0.67px, -0.67px) rotate(17.5deg); animation-timing-function: linear; }
+  9% { transform: translate(0.9px, -0.9px) rotate(37.4deg); animation-timing-function: linear; }
+  12% { transform: translate(0.9px, -0.9px) rotate(63.1deg); animation-timing-function: linear; }
+  15% { transform: translate(0.9px, -0.9px) rotate(93.3deg); animation-timing-function: linear; }
+  18% { transform: translate(0.9px, -0.9px) rotate(126.7deg); animation-timing-function: linear; }
+  21% { transform: translate(0.9px, -0.9px) rotate(162deg); animation-timing-function: linear; }
+  24% { transform: translate(0.9px, -0.9px) rotate(198deg); animation-timing-function: linear; }
+  27% { transform: translate(0.9px, -0.9px) rotate(233.3deg); animation-timing-function: linear; }
+  30% { transform: translate(0.9px, -0.9px) rotate(266.7deg); animation-timing-function: linear; }
+  33% { transform: translate(0.9px, -0.9px) rotate(296.9deg); animation-timing-function: linear; }
+  36% { transform: translate(0.9px, -0.9px) rotate(322.6deg); animation-timing-function: linear; }
+  39% { transform: translate(0.67px, -0.67px) rotate(342.5deg); animation-timing-function: linear; }
+  42% { transform: translate(0.23px, -0.23px) rotate(355.4deg); animation-timing-function: linear; }
+  44.92% { transform: translate(0px, 0px) rotate(360deg); animation-timing-function: steps(1, end); }
+  45%, 100% { transform: none; }
 }
-@keyframes la-dices-tumble-back {
-  0% { transform: none; animation-timing-function: linear; }
-  1.94% { transform: none; animation-timing-function: linear; }
-  3.88% { transform: none; animation-timing-function: linear; }
-  5.82% { transform: rotate(-0.02deg); animation-timing-function: linear; }
-  7.75% { transform: rotate(-1.91deg); animation-timing-function: linear; }
-  9.69% { transform: rotate(-6.1deg); animation-timing-function: linear; }
-  11.63% { transform: rotate(-14.74deg); animation-timing-function: linear; }
-  13.57% { transform: rotate(-35.59deg); animation-timing-function: linear; }
-  15.51% { transform: rotate(-62.53deg); animation-timing-function: linear; }
-  17.45% { transform: rotate(-88.23deg); animation-timing-function: linear; }
-  19.38% { transform: rotate(-110.15deg); animation-timing-function: linear; }
-  21.32% { transform: rotate(-131.96deg); animation-timing-function: linear; }
-  23.26% { transform: rotate(-153.73deg); animation-timing-function: linear; }
-  25.2% { transform: rotate(-175.5deg); animation-timing-function: linear; }
-  27.14% { transform: rotate(-198.16deg); animation-timing-function: linear; }
-  29.08% { transform: rotate(-222.16deg); animation-timing-function: linear; }
-  31.02% { transform: rotate(-245.15deg); animation-timing-function: linear; }
-  32.95% { transform: rotate(-264.68deg); animation-timing-function: linear; }
-  34.89% { transform: rotate(-279.75deg); animation-timing-function: linear; }
-  36.83% { transform: rotate(-293.03deg); animation-timing-function: linear; }
-  38.77% { transform: rotate(-303.48deg); animation-timing-function: linear; }
-  40.71% { transform: rotate(-309.74deg); animation-timing-function: linear; }
-  42.65% { transform: rotate(-312.98deg); animation-timing-function: linear; }
-  44.58% { transform: rotate(-318.47deg); animation-timing-function: linear; }
-  46.52% { transform: rotate(-333.88deg); animation-timing-function: linear; }
-  48.46% { transform: rotate(-351.55deg); animation-timing-function: linear; }
-  50.4%, 100% { transform: none; }
+@keyframes la-dices-back {
+  0%, 5.83% { transform: none; animation-timing-function: linear; }
+  8.75% { transform: translate(0px, 0px) rotate(-4deg); animation-timing-function: linear; }
+  11.67% { transform: translate(0px, 0px) rotate(-15.5deg); animation-timing-function: linear; }
+  14.58% { transform: translate(0px, 0px) rotate(-33.2deg); animation-timing-function: linear; }
+  17.5% { transform: translate(0px, 0px) rotate(-56.3deg); animation-timing-function: linear; }
+  20.42% { transform: translate(0px, 0px) rotate(-83.5deg); animation-timing-function: linear; }
+  23.33% { transform: translate(0px, 0px) rotate(-113.9deg); animation-timing-function: linear; }
+  26.25% { transform: translate(0px, 0px) rotate(-146.4deg); animation-timing-function: linear; }
+  29.17% { transform: translate(0px, 0px) rotate(-180deg); animation-timing-function: linear; }
+  32.08% { transform: translate(0px, 0px) rotate(-213.6deg); animation-timing-function: linear; }
+  35% { transform: translate(0px, 0px) rotate(-246.1deg); animation-timing-function: linear; }
+  37.92% { transform: translate(0px, 0px) rotate(-276.5deg); animation-timing-function: linear; }
+  40.83% { transform: translate(0px, 0px) rotate(-303.8deg); animation-timing-function: linear; }
+  43.75% { transform: translate(0px, 0px) rotate(-326.8deg); animation-timing-function: linear; }
+  46.67% { transform: translate(0px, 0px) rotate(-344.5deg); animation-timing-function: linear; }
+  49.58% { transform: translate(0px, 0px) rotate(-356deg); animation-timing-function: linear; }
+  52.42% { transform: translate(0px, 0px) rotate(-360deg); animation-timing-function: steps(1, end); }
+  52.5%, 100% { transform: none; }
 }
-@keyframes la-dices-front-1-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  8.64% { opacity: 1; animation-timing-function: steps(1, end); }
-  16%, 100% { opacity: 0; }
+@keyframes la-dices-pips-front {
+  0%, 2.5% { stroke-width: 2; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  10.83% { stroke-width: 0; animation-timing-function: steps(1, end); }
+  30% { stroke-width: 0; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  38.33%, 100% { stroke-width: 2; }
 }
-@keyframes la-dices-back-1-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  14.24% { opacity: 1; animation-timing-function: steps(1, end); }
-  21.6%, 100% { opacity: 0; }
+@keyframes la-dices-pips-back {
+  0%, 9.17% { stroke-width: 2; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  17.5% { stroke-width: 0; animation-timing-function: steps(1, end); }
+  37.5% { stroke-width: 0; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  45.83%, 100% { stroke-width: 2; }
 }
-@keyframes la-dices-front-2-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  16% { opacity: 1; animation-timing-function: steps(1, end); }
-  23.68%, 100% { opacity: 0; }
+@keyframes la-dices-fx-face-front {
+  0%, 8.33% { opacity: 1; stroke-width: 0; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  16.67%, 21.67% { opacity: 1; stroke-width: 2; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  30%, 100% { opacity: 1; stroke-width: 0; }
 }
-@keyframes la-dices-back-2-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  21.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  29.28%, 100% { opacity: 0; }
+@keyframes la-dices-fx-face-back {
+  0%, 15% { opacity: 1; stroke-width: 0; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  23.33%, 29.17% { opacity: 1; stroke-width: 2; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  37.5%, 100% { opacity: 1; stroke-width: 0; }
 }
-@keyframes la-dices-front-3-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  23.68% { opacity: 1; animation-timing-function: steps(1, end); }
-  38%, 100% { opacity: 0; }
+@keyframes la-dices-hole-front {
+  0%, 46.67% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  61.67%, 74.17% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.83%, 100% { transform: none; }
 }
-@keyframes la-dices-back-3-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  29.28% { opacity: 1; animation-timing-function: steps(1, end); }
-  43.6%, 100% { opacity: 0; }
+@keyframes la-dices-hole-back {
+  0%, 50% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  65%, 74.17% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.83%, 100% { transform: none; }
 }
-@keyframes la-dices-own-front-hide {
+@keyframes la-dices-fx-ink {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8.64% { opacity: 0; animation-timing-function: steps(1, end); }
-  38% { opacity: 1; animation-timing-function: steps(1, end); }
-  55.2% { opacity: 0; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; animation-timing-function: steps(1, end); }
-  69.6% { opacity: 0; animation-timing-function: steps(1, end); }
-  86.4%, 100% { opacity: 1; }
+  96.67%, 100% { opacity: 0; }
 }
-@keyframes la-dices-own-back-hide {
+@keyframes la-dices-real-back {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  14.24% { opacity: 0; animation-timing-function: steps(1, end); }
-  43.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  55.2% { opacity: 0; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; animation-timing-function: steps(1, end); }
-  69.6% { opacity: 0; animation-timing-function: steps(1, end); }
-  86.4%, 100% { opacity: 1; }
+  1% { opacity: 0; animation-timing-function: steps(1, end); }
+  97.08%, 100% { opacity: 1; }
 }
-@keyframes la-dices-swap {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.2% { opacity: 0; animation-timing-function: steps(1, end); }
-  96%, 100% { opacity: 1; }
-}
-@keyframes la-dices-back-show {
+@keyframes la-dices-fx-back {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  1.2% { opacity: 1; animation-timing-function: steps(1, end); }
-  96%, 100% { opacity: 0; }
+  1% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.08%, 100% { opacity: 0; }
 }
-@keyframes la-dices-glow {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  55.2% { opacity: 1; animation-timing-function: steps(1, end); }
-  64% { opacity: 0; animation-timing-function: steps(1, end); }
-  69.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  86.4%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-dices .la-dices__front, .la-dices .la-dices__back, .la-dices .la-dices__fx-front-1, .la-dices .la-dices__fx-back-1, .la-dices .la-dices__fx-front-2, .la-dices .la-dices__fx-back-2, .la-dices .la-dices__fx-front-3, .la-dices .la-dices__fx-back-3, .la-dices .la-dices__own-front, .la-dices .la-dices__own-back, .la-dices .la-dices__real-back, .la-dices .la-dices__fx-back, .la-dices .la-dices__fx-ink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-dices .la-dices__front, .la-dices .la-dices__back, .la-dices .la-dices__pips-front, .la-dices .la-dices__pips-back, .la-dices .la-dices__fx-face-front, .la-dices .la-dices__fx-face-back, .la-dices .la-dices__hole-front, .la-dices .la-dices__hole-back, .la-dices .la-dices__fx-ink, .la-dices .la-dices__real-back, .la-dices .la-dices__fx-back { animation: none !important; } }
 `
 
 export function DicesIcon({ size = 24, animate, className, ...props }: DicesIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-dices-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -178,39 +130,51 @@ export function DicesIcon({ size = 24, animate, className, ...props }: DicesIcon
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-dices-behind-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
+        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
           <rect className="la-dices__front" width="12" height="12" x="2" y="10" rx="2" ry="2" fill="#000" stroke="#000" strokeWidth={5.8} />
         </mask>
-        <mask id={`la-dices-pips-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
-          <path stroke="#000" strokeWidth={2.4} d="M6 18h.01M10 14h.01M15 6h.01M18 9h.01" />
+        <mask id={`${id}-front`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <rect className="la-dices__hole-front" width="12" height="12" x="2" y="10" fill="#000" stroke="none" />
+          <path stroke="#000" strokeWidth={2.4} d="M6 18h.01M10 14h.01" />
+        </mask>
+        <mask id={`${id}-front-dry`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect className="la-dices__hole-front" width="12" height="12" x="2" y="10" fill="#fff" stroke="none" />
+        </mask>
+        <mask id={`${id}-back`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-dices__hole-back" fill="#000" stroke="none" d="M21.42 10.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L8.46 7.56a2.24 2.24 0 0 0 0 3l5 4.92a2.24 2.24 0 0 0 3 0z" />
+          <path stroke="#000" strokeWidth={2.4} d="M15 6h.01M18 9h.01" />
+        </mask>
+        <mask id={`${id}-back-dry`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path className="la-dices__hole-back" fill="#fff" stroke="none" d="M21.42 10.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L8.46 7.56a2.24 2.24 0 0 0 0 3l5 4.92a2.24 2.24 0 0 0 3 0z" />
         </mask>
       </defs>
       <path className="la-dices__real-back" d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" />
-      <g mask={`url(#la-dices-behind-${uid})`}>
+      <g mask={`url(#${id}-behind)`}>
         <g className="la-dices__back">
           <path className="la-dices__fx-back" d="M21.42 10.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L8.46 7.56a2.24 2.24 0 0 0 0 3l5 4.92a2.24 2.24 0 0 0 3 0z" />
-          <path className="la-dices__fx-back-1" d="M14.94 9.03h.01" />
-          <path className="la-dices__fx-back-2" d="M10.84 9.03h.01M14.94 9.03h.01M19.04 9.03h.01" />
-          <path className="la-dices__fx-back-3" d="M14.94 4.93h.01M19.04 9.03h.01M14.94 9.03h.01M10.84 9.03h.01M14.94 13.13h.01" />
-          <g className="la-dices__own-back">
-            <path d="M15 6h.01" />
-            <path d="M18 9h.01" />
+          <path className="la-dices__fx-face-back" d="M10.84 9.03h.01M14.94 9.03h.01M19.04 9.03h.01" />
+          <g mask={`url(#${id}-back-dry)`}>
+            <g className="la-dices__pips-back">
+              <path d="M15 6h.01" />
+              <path d="M18 9h.01" />
+            </g>
           </g>
-          <path className="la-dices__fx-ink" fill="currentColor" stroke="none" mask={`url(#la-dices-pips-${uid})`} d="M21.42 10.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L8.46 7.56a2.24 2.24 0 0 0 0 3l5 4.92a2.24 2.24 0 0 0 3 0z" />
+          <path className="la-dices__fx-ink" mask={`url(#${id}-back)`} fill="currentColor" stroke="none" d="M21.42 10.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L8.46 7.56a2.24 2.24 0 0 0 0 3l5 4.92a2.24 2.24 0 0 0 3 0z" />
         </g>
       </g>
       <g className="la-dices__front">
         <rect width="12" height="12" x="2" y="10" rx="2" ry="2" />
-        <path className="la-dices__fx-front-1" d="M5.1 13.1h.01M10.9 13.1h.01M8 16h.01M5.1 18.9h.01M10.9 18.9h.01" />
-        <path className="la-dices__fx-front-2" d="M8 16h.01" />
-        <path className="la-dices__fx-front-3" d="M5.1 13.1h.01M10.9 13.1h.01M5.1 18.9h.01M10.9 18.9h.01" />
-        <g className="la-dices__own-front">
-          <path d="M6 18h.01" />
-          <path d="M10 14h.01" />
+        <path className="la-dices__fx-face-front" d="M5.1 13.1h.01M10.9 13.1h.01M8 16h.01M5.1 18.9h.01M10.9 18.9h.01" />
+        <g mask={`url(#${id}-front-dry)`}>
+          <g className="la-dices__pips-front">
+            <path d="M6 18h.01" />
+            <path d="M10 14h.01" />
+          </g>
         </g>
-        <rect className="la-dices__fx-ink" width="12" height="12" x="2" y="10" rx="2" ry="2" fill="currentColor" stroke="none" mask={`url(#la-dices-pips-${uid})`} />
+        <rect className="la-dices__fx-ink" mask={`url(#${id}-front)`} width="12" height="12" x="2" y="10" rx="2" ry="2" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

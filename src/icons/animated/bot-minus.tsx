@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BotMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,47 +7,30 @@ export interface BotMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Curious robot (shared by the bots): it cocks its head to one side with a servo jerk, the bent antenna whipping
-// after it, blinks, and straightens up. Something is taken away: the minus is pressed down like a button and the
-// antenna sinks into the head until it is gone; the robot rolls its eyes up to look for it, and it pops back out as
-// the button is let go.
+// Something is taken away: the minus is pressed down like a button and the antenna sinks into the head until it
+// is gone; the robot looks up for it, and it comes back out as the button is let go.
 const css = `
-.la-bot-minus .la-bot-minus__head { transform-box: view-box; transform-origin: 12px 14px; }
 .la-bot-minus .la-bot-minus__antenna { transform-box: view-box; transform-origin: 12px 8px; }
-.la-bot-minus .la-bot-minus__eye { transform-box: fill-box; transform-origin: center; }
-.la-bot-minus:hover .la-bot-minus__head, .la-bot-minus.la-on .la-bot-minus__head { animation: la-bot-minus-cock 1.25s both; }
-.la-bot-minus:hover .la-bot-minus__antenna, .la-bot-minus.la-on .la-bot-minus__antenna { animation: la-bot-minus-sink 1.25s both; }
-.la-bot-minus:hover .la-bot-minus__eye, .la-bot-minus.la-on .la-bot-minus__eye { animation: la-bot-minus-look 1.25s both; }
-.la-bot-minus:hover .la-bot-minus__minus, .la-bot-minus.la-on .la-bot-minus__minus { animation: la-bot-minus-press 1.25s both; }
-@keyframes la-bot-minus-cock {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  8.8% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  17.6% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
-  32.8% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  44.8%, 100% { transform: none; }
+.la-bot-minus:hover .la-bot-minus__antenna, .la-bot-minus.la-on .la-bot-minus__antenna { animation: la-bot-minus-antenna 0.78s both; }
+.la-bot-minus:hover .la-bot-minus__eye, .la-bot-minus.la-on .la-bot-minus__eye { animation: la-bot-minus-eye 0.78s both; }
+.la-bot-minus:hover .la-bot-minus__minus, .la-bot-minus.la-on .la-bot-minus__minus { animation: la-bot-minus-minus 0.78s both; }
+@keyframes la-bot-minus-antenna {
+  0%, 28.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48.72%, 61.54% { transform: translateY(4.2px); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  89.74%, 100% { transform: none; }
 }
-@keyframes la-bot-minus-sink {
-  0%, 8.8% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  18.4% { transform: rotate(26deg); animation-timing-function: ease-in-out; }
-  25.6% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  32.8%, 53.6% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63.2%, 78.4% { transform: translateY(4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88.8%, 100% { transform: none; }
+@keyframes la-bot-minus-eye {
+  0%, 41.03% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  56.42%, 65.38% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  91.03%, 100% { transform: none; }
 }
-@keyframes la-bot-minus-look {
-  0%, 20.8% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23.2%, 27.2% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.6%, 63.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68%, 80% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.6%, 100% { transform: none; }
+@keyframes la-bot-minus-minus {
+  0%, 5.12% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16.66% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  28.2%, 58.97% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  83.34%, 100% { transform: none; }
 }
-@keyframes la-bot-minus-press {
-  0%, 41.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  48.8% { transform: translateY(-1.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  53.6%, 76.8% { transform: translateY(2.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.4%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-bot-minus .la-bot-minus__head, .la-bot-minus .la-bot-minus__antenna, .la-bot-minus .la-bot-minus__eye, .la-bot-minus .la-bot-minus__minus { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bot-minus .la-bot-minus__antenna, .la-bot-minus .la-bot-minus__eye, .la-bot-minus .la-bot-minus__minus { animation: none !important; } }
 `
 
 export function BotMinusIcon({ size = 24, animate, className, ...props }: BotMinusIconProps) {
@@ -73,7 +57,7 @@ export function BotMinusIcon({ size = 24, animate, className, ...props }: BotMin
           <rect x="0" y="-4" width="24" height="12" />
         </clipPath>
       </defs>
-      <g className="la-bot-minus__head">
+      <g>
         <g clipPath={`url(#${slotId})`}>
           <path className="la-bot-minus__antenna" d="M12 8V4H8" />
         </g>

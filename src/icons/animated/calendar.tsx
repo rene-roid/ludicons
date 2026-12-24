@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CalendarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,43 +6,31 @@ export interface CalendarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// The months fly by: a corner of the page is picked up and the leaf swings up over the rings, then the
-// next one after it; each new page's header shows where the last leaf went, and the calendar is tugged up.
+// On to the next page: a corner is picked up, the leaf is turned up over the rings, giving the calendar a small tug,
+// and a fresh page lies there.
 const css = `
-.la-calendar__fx-leaf { opacity: 0; transform-box: view-box; transform-origin: 12px 21px; }
-.la-calendar:hover .la-calendar__page, .la-calendar.la-on .la-calendar__page { animation: la-calendar-jolt 1s both; }
-.la-calendar:hover .la-calendar__head, .la-calendar.la-on .la-calendar__head { animation: la-calendar-head 1s both; }
-.la-calendar:hover .la-calendar__fx-leaf, .la-calendar.la-on .la-calendar__fx-leaf { animation: la-calendar-leaf 1s both; }
-@keyframes la-calendar-leaf {
-  0% { opacity: 0; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: steps(1, end); }
-  3% { opacity: 1; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: ease-out; }
-  14.28% { opacity: 1; transform: translateY(-6.2px) skewY(-13deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  34% { opacity: 1; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  35% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  38% { opacity: 1; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: ease-out; }
-  49.28% { opacity: 1; transform: translateY(-6.2px) skewY(-13deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  69% { opacity: 1; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  70%, 100% { opacity: 0; transform: translateY(-12px); }
+.la-calendar .la-calendar__head { transform-box: view-box; transform-origin: 12px 9px; }
+.la-calendar .la-calendar__fx-leaf { opacity: 0; transform-box: view-box; transform-origin: 12px 21px; }
+.la-calendar:hover .la-calendar__page, .la-calendar.la-on .la-calendar__page { animation: la-calendar-page 0.85s both; }
+.la-calendar:hover .la-calendar__head, .la-calendar.la-on .la-calendar__head { animation: la-calendar-head 0.85s both; }
+.la-calendar:hover .la-calendar__fx-leaf, .la-calendar.la-on .la-calendar__fx-leaf { animation: la-calendar-fx-leaf 0.85s both; }
+@keyframes la-calendar-page {
+  0%, 61.18% { transform: none; animation-timing-function: ease-out; }
+  67.06% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
+  88.24%, 100% { transform: none; }
 }
 @keyframes la-calendar-head {
-  0% { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  14.28% { opacity: 1; transform: translateY(-1px); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  29.24% { opacity: 1; transform: translateY(-2.8px); animation-timing-function: steps(1, end); }
-  29.64% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  34% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  35% { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  49.28% { opacity: 1; transform: translateY(-1px); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  64.24% { opacity: 1; transform: translateY(-2.8px); animation-timing-function: steps(1, end); }
-  64.64% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  69%, 100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: ease-out; }
+  22.02% { transform: translateY(-1px) scaleX(1); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  61.18% { transform: translateY(-6px) scaleX(.86); animation-timing-function: steps(1, end); }
+  61.29%, 100% { transform: none; }
 }
-@keyframes la-calendar-jolt {
-  0%, 34% { transform: none; animation-timing-function: ease-out; }
-  38.5% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
-  49% { transform: none; }
-  69% { transform: none; animation-timing-function: ease-out; }
-  73.5% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+@keyframes la-calendar-fx-leaf {
+  0% { opacity: 0; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: steps(1, end); }
+  2.35% { opacity: 1; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: ease-out; }
+  22.02% { opacity: 1; transform: translateY(-6.2px) skewY(-13deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  61.18% { opacity: 1; transform: translateY(-12px); animation-timing-function: steps(1, end); }
+  62.35%, 100% { opacity: 0; transform: translateY(-12px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-calendar .la-calendar__page, .la-calendar .la-calendar__head, .la-calendar .la-calendar__fx-leaf { animation: none !important; } }
 `

@@ -6,9 +6,9 @@ export interface CirclePoundSterlingIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// Struck like a coin: the bars are pulled out and the hook runs off and is written again right behind itself in
-// one bold sweep, the base and then the bar strike across it, and the rim of the coin takes the blow and stands
-// out thick with it before both settle.
+// Struck like a coin: the bars are pulled out and the hook runs off and is written again right behind itself in one
+// bold sweep, the base and then the bar strike across it, and the rim of the coin swells with the blow and eases back
+// to its line.
 const css = `
 .la-circle-pound-sterling:hover .la-circle-pound-sterling__sign, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__sign { animation: la-circle-pound-sterling-weight 0.95s both; }
 .la-circle-pound-sterling:hover .la-circle-pound-sterling__rim, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__rim { animation: la-circle-pound-sterling-rim 0.95s both; }
@@ -16,13 +16,13 @@ const css = `
 .la-circle-pound-sterling:hover .la-circle-pound-sterling__base, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__base { animation: la-circle-pound-sterling-base 0.95s both; }
 .la-circle-pound-sterling:hover .la-circle-pound-sterling__bar, .la-circle-pound-sterling.la-on .la-circle-pound-sterling__bar { animation: la-circle-pound-sterling-bar 0.95s both; }
 @keyframes la-circle-pound-sterling-weight {
-  0%, 21.05% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26.32%, 77.89% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 18% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34%, 58% { stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.89%, 100% { stroke-width: 2px; }
 }
 @keyframes la-circle-pound-sterling-rim {
-  0%, 63.16% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.47%, 77.89% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 54% { stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.89%, 100% { stroke-width: 2px; }
 }
 @keyframes la-circle-pound-sterling-hook {

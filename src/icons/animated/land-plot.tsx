@@ -6,34 +6,35 @@ export interface LandPlotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Claiming the land: the flag is lowered to the ground on its foot, hoisted up and planted with a jolt of the plot,
-// and the boundary lines shoot out from under it to the edges.
+// Claiming the land: the flag is lowered on its pole and the boundary lines draw in to the middle of the plot;
+// then the flag is hoisted again and the lines run out from under it to the edges.
 const css = `
-.la-land-plot .la-land-plot__flag { transform-box: view-box; transform-origin: 12px 12px; }
-.la-land-plot .la-land-plot__line { transform-box: view-box; }
-.la-land-plot:hover .la-land-plot__flag, .la-land-plot.la-on .la-land-plot__flag { animation: la-land-plot-hoist .88s both; }
-.la-land-plot:hover .la-land-plot__line, .la-land-plot.la-on .la-land-plot__line { animation: la-land-plot-stake .88s both; }
-.la-land-plot:hover .la-land-plot__land, .la-land-plot.la-on .la-land-plot__land { animation: la-land-plot-jolt .88s both; }
+.la-land-plot .la-land-plot__fx-pole, .la-land-plot .la-land-plot__fx-flag { opacity: 0; }
+.la-land-plot:hover .la-land-plot__line, .la-land-plot.la-on .la-land-plot__line { animation: la-land-plot-line 0.9s both; }
+.la-land-plot:hover .la-land-plot__whole, .la-land-plot.la-on .la-land-plot__whole { animation: la-land-plot-whole 0.9s both; }
+.la-land-plot:hover .la-land-plot__fx-pole, .la-land-plot.la-on .la-land-plot__fx-pole { animation: la-land-plot-parts 0.9s both; }
+.la-land-plot:hover .la-land-plot__fx-flag, .la-land-plot.la-on .la-land-plot__fx-flag { animation: la-land-plot-parts 0.9s both, la-land-plot-hoist 0.9s both; }
+@keyframes la-land-plot-line {
+  0%, 3.33% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  32.22% { stroke-dasharray: 0.04 3; stroke-dashoffset: -0.48; opacity: 1; animation-timing-function: steps(1, end); }
+  32.33% { stroke-dasharray: 0.04 3; stroke-dashoffset: -0.48; opacity: 0; animation-timing-function: steps(1, end); }
+  47.78% { stroke-dasharray: 0.04 3; stroke-dashoffset: -0.48; opacity: 1; animation-timing-function: cubic-bezier(.2, .6, .2, 1); }
+  95.56%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes la-land-plot-whole {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  84.44%, 100% { opacity: 1; }
+}
+@keyframes la-land-plot-parts {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  84.44%, 100% { opacity: 0; }
+}
 @keyframes la-land-plot-hoist {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  28% { transform: rotate(-58deg); animation-timing-function: ease-in-out; }
-  36% { transform: rotate(-62deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-  54%, 100% { transform: none; }
+  0%, 3.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.44%, 42.22% { transform: translateY(3.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82.22%, 100% { transform: none; }
 }
-@keyframes la-land-plot-stake {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
-  22% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; opacity: 1; animation-timing-function: steps(1, end); }
-  22.1%, 54% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; opacity: 0; animation-timing-function: steps(1, end); }
-  54.1% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; opacity: 1; animation-timing-function: cubic-bezier(.4, .2, .4, 1); }
-  94%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; opacity: 1; }
-}
-@keyframes la-land-plot-jolt {
-  0%, 54% { transform: none; animation-timing-function: steps(1, end); }
-  54.1% { transform: translateY(1px); animation-timing-function: linear; }
-  60% { transform: translateY(1px); animation-timing-function: ease-out; }
-  80%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-land-plot .la-land-plot__flag, .la-land-plot .la-land-plot__line, .la-land-plot .la-land-plot__land { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-land-plot .la-land-plot__line, .la-land-plot .la-land-plot__whole, .la-land-plot .la-land-plot__fx-pole, .la-land-plot .la-land-plot__fx-flag { animation: none !important; } }
 `
 
 export function LandPlotIcon({ size = 24, animate, className, ...props }: LandPlotIconProps) {
@@ -52,12 +53,12 @@ export function LandPlotIcon({ size = 24, animate, className, ...props }: LandPl
       {...props}
     >
       <style>{css}</style>
-      <g className="la-land-plot__land">
-        <path d="m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16 12" />
-        <path className="la-land-plot__line" pathLength={1} d="m6.49 12.85 11.02 6.3" />
-        <path className="la-land-plot__line" pathLength={1} d="M17.51 12.85 6.5 19.15" />
-      </g>
-      <path className="la-land-plot__flag" d="m12 8 6-3-6-3v10" />
+      <path d="m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16 12" />
+      <path className="la-land-plot__line" pathLength={1} d="m6.49 12.85 11.02 6.3" />
+      <path className="la-land-plot__line" pathLength={1} d="M17.51 12.85 6.5 19.15" />
+      <path className="la-land-plot__whole" d="m12 8 6-3-6-3v10" />
+      <path className="la-land-plot__fx-pole" d="M12 2v10" />
+      <path className="la-land-plot__fx-flag" d="m12 8 6-3-6-3" />
     </svg>
   )
 }

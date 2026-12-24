@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface IceSkateIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,72 +6,35 @@ export interface IceSkateIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Thin ice: the skate lands a jump, the ice cracks under it, it stands dead still, and then goes straight through with a splash,
-// right up to its cuff, before it shoots back out of the water.
+// On the ice: the boot fills up solid from the sole to the cuff with its laces showing white, the runner glides, a
+// cut running along it from the toe to the heel, and the boot empties again.
 const css = `
-.la-ice-skate { overflow: visible; }
-.la-ice-skate .la-ice-skate__fx-crack, .la-ice-skate .la-ice-skate__fx-water, .la-ice-skate .la-ice-skate__fx-drop-a, .la-ice-skate .la-ice-skate__fx-drop-b, .la-ice-skate .la-ice-skate__fx-drop-c { opacity: 0; }
-.la-ice-skate:hover .la-ice-skate__skate, .la-ice-skate.la-on .la-ice-skate__skate { animation: la-ice-skate-skate 1.4s both; }
-.la-ice-skate:hover .la-ice-skate__fx-crack, .la-ice-skate.la-on .la-ice-skate__fx-crack { animation: la-ice-skate-fx-crack 1.4s both; }
-.la-ice-skate:hover .la-ice-skate__fx-water, .la-ice-skate.la-on .la-ice-skate__fx-water { animation: la-ice-skate-fx-water 1.4s both; }
-.la-ice-skate:hover .la-ice-skate__fx-drop-a, .la-ice-skate.la-on .la-ice-skate__fx-drop-a { animation: la-ice-skate-fx-drop-a 1.4s both; }
-.la-ice-skate:hover .la-ice-skate__fx-drop-b, .la-ice-skate.la-on .la-ice-skate__fx-drop-b { animation: la-ice-skate-fx-drop-b 1.4s both; }
-.la-ice-skate:hover .la-ice-skate__fx-drop-c, .la-ice-skate.la-on .la-ice-skate__fx-drop-c { animation: la-ice-skate-fx-drop-c 1.4s both; }
-@keyframes la-ice-skate-skate {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  8.57% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  15.71% { transform: none; animation-timing-function: linear; }
-  31.43% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.71% { transform: translateY(14px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  51.43% { transform: translateY(12.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64.29% { transform: translateY(14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  77.14% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.86% { transform: none; }
-  100% { transform: none; }
+.la-ice-skate .la-ice-skate__fx-on, .la-ice-skate .la-ice-skate__fx-ink { opacity: 0; }
+.la-ice-skate:hover .la-ice-skate__fx-ink, .la-ice-skate.la-on .la-ice-skate__fx-ink { animation: la-ice-skate-ink 1s both; }
+.la-ice-skate:hover .la-ice-skate__fx-on, .la-ice-skate.la-on .la-ice-skate__fx-on { animation: la-ice-skate-on 1s both; }
+.la-ice-skate:hover .la-ice-skate__runner, .la-ice-skate.la-on .la-ice-skate__runner { animation: la-ice-skate-runner 1s both; }
+@keyframes la-ice-skate-ink {
+  0% { opacity: 1; transform: translateY(17px); animation-timing-function: linear; }
+  3% { opacity: 1; transform: translateY(17px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  34%, 62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { opacity: 1; transform: translateY(17px); }
 }
-@keyframes la-ice-skate-fx-crack {
-  0% { opacity: 0; stroke-dasharray: .2 2; animation-timing-function: steps(1, end); }
-  15.71% { opacity: 1; stroke-dasharray: .2 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { opacity: 1; stroke-dasharray: 1.05 2; animation-timing-function: steps(1, end); }
-  35.71% { opacity: 0; stroke-dasharray: 1.05 2; }
-  100% { opacity: 0; stroke-dasharray: 1.05 2; }
+@keyframes la-ice-skate-on {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  3% { opacity: 1; animation-timing-function: steps(1, end); }
+  94%, 100% { opacity: 0; }
 }
-@keyframes la-ice-skate-fx-water {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  35.71% { opacity: 1; transform: none; animation-timing-function: linear; }
-  77.86% { opacity: 1; transform: translateX(-8px); animation-timing-function: steps(1, end); }
-  78.21% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-ice-skate-runner {
+  0%, 23% { stroke-dasharray: 1.05 .24; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  76% { stroke-dasharray: 1.05 .24; stroke-dashoffset: 1.29; animation-timing-function: steps(1, end); }
+  76.5%, 100% { stroke-dasharray: 1.05 .24; stroke-dashoffset: 0; }
 }
-@keyframes la-ice-skate-fx-drop-a {
-  0% { opacity: 0; transform: translate(1px, 9px); animation-timing-function: steps(1, end); }
-  37.14% { opacity: 1; transform: translate(1px, 9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.29% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  62.14% { opacity: 1; transform: translate(-1.5px, 9px); animation-timing-function: steps(1, end); }
-  62.86% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-ice-skate-fx-drop-b {
-  0% { opacity: 0; transform: translate(-1px, 10px); animation-timing-function: steps(1, end); }
-  37.14% { opacity: 1; transform: translate(-1px, 10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63.57% { opacity: 1; transform: translate(1.5px, 9px); animation-timing-function: steps(1, end); }
-  64.29% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-ice-skate-fx-drop-c {
-  0% { opacity: 0; transform: translateY(9px); animation-timing-function: steps(1, end); }
-  41.07% { opacity: 1; transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.86% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64.29% { opacity: 1; transform: translate(1px, 12px); animation-timing-function: steps(1, end); }
-  65% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-ice-skate .la-ice-skate__skate, .la-ice-skate .la-ice-skate__fx-crack, .la-ice-skate .la-ice-skate__fx-water, .la-ice-skate .la-ice-skate__fx-drop-a, .la-ice-skate .la-ice-skate__fx-drop-b, .la-ice-skate .la-ice-skate__fx-drop-c { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-ice-skate .la-ice-skate__fx-ink, .la-ice-skate .la-ice-skate__fx-on, .la-ice-skate .la-ice-skate__runner { animation: none !important; } }
 `
 
 export function IceSkateIcon({ size = 24, animate, className, ...props }: IceSkateIconProps) {
-  const uid = `la-ice-skate-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const id = `la-ice-skate-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -88,30 +51,38 @@ export function IceSkateIcon({ size = 24, animate, className, ...props }: IceSka
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`${uid}-surface`}><path d="M-6-12h36v35.3H-6z" /></clipPath>
-        <clipPath id={`${uid}-pool`}><path d="M-1 19h26v7H-1z" /></clipPath>
+        <clipPath id={`${id}-boot`}>
+          <path d="M12 3 6.45 4.585A2 2 0 0 0 5 6.51V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2 3 3 0 0 0-1.8-2.8L12 11z" />
+        </clipPath>
+        <mask id={`${id}-inked`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" />
+          <path d="M12 11l-3 1M12 7 9 8" stroke="#000" strokeWidth={1.8} />
+        </mask>
+        <mask id={`${id}-lace`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" />
+          <g className="la-ice-skate__fx-on" clipPath={`url(#${id}-boot)`}>
+            <g mask={`url(#${id}-strokes)`}>
+              <rect className="la-ice-skate__fx-ink" x="4" y="2" width="16" height="17" fill="#000" stroke="none" />
+            </g>
+          </g>
+        </mask>
+        <mask id={`${id}-strokes`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path d="M12 11l-3 1M12 7 9 8" stroke="#fff" strokeWidth={2.2} />
+        </mask>
       </defs>
-      <path className="la-ice-skate__fx-crack" pathLength={1} strokeWidth={1.6} d="M11 25l-2 2 2.5 1.5L10 31" />
-      <path className="la-ice-skate__fx-crack" pathLength={1} strokeWidth={1.6} d="M8 25l-4 1.5.5 2.5-4 1" />
-      <path className="la-ice-skate__fx-crack" pathLength={1} strokeWidth={1.6} d="M14 25l3.5 1.5-.5 2.5 4.5 1" />
-      <g fill="currentColor" stroke="none">
-        <path className="la-ice-skate__fx-drop-a" d="M3.5 10.5c1.3 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .7-2 2-3.7z" />
-        <path className="la-ice-skate__fx-drop-b" d="M20.5 9.5c1.3 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .7-2 2-3.7z" />
-        <path className="la-ice-skate__fx-drop-c" d="M15.5 5.5c1.2 1.5 1.8 2.5 1.8 3.4a1.8 1.8 0 0 1-3.6 0c0-.9.6-1.9 1.8-3.4z" />
+      <g mask={`url(#${id}-lace)`}>
+        <path d="M12 3 6.45 4.585A2 2 0 0 0 5 6.51V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2 3 3 0 0 0-1.8-2.8L12 11l-3 1" />
+        <path d="M12 7 9 8" />
       </g>
-      <g clipPath={`url(#${uid}-surface)`}>
-        <g className="la-ice-skate__skate">
-          <path d="M12 3 6.45 4.585A2 2 0 0 0 5 6.51V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2 3 3 0 0 0-1.8-2.8L12 11l-3 1" />
-          <path d="M12 2v9" />
-          <path d="M12 7 9 8" />
-          <path d="M16 18v4" />
-          <path d="M3 22h14c2.1 0 3.9-1.1 5-2.7" />
-          <path d="M8 18v4" />
+      <g className="la-ice-skate__fx-on" mask={`url(#${id}-inked)`}>
+        <g clipPath={`url(#${id}-boot)`}>
+          <rect className="la-ice-skate__fx-ink" x="4" y="2" width="16" height="17" fill="currentColor" stroke="none" />
         </g>
       </g>
-      <g clipPath={`url(#${uid}-pool)`}>
-        <path className="la-ice-skate__fx-water" d="M-3 22.5q2-1.6 4 0t4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0" />
-      </g>
+      <path d="M12 2v9" />
+      <path d="M16 18v4" />
+      <path className="la-ice-skate__runner" pathLength={1} d="M3 22h14c2.1 0 3.9-1.1 5-2.7" />
+      <path d="M8 18v4" />
     </svg>
   )
 }

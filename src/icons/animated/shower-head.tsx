@@ -11,9 +11,9 @@ export interface ShowerHeadIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 const css = `
 .la-shower-head .la-shower-head__fx-jet-a { opacity: 0; }
 .la-shower-head .la-shower-head__fx-jet-b { opacity: 0; }
-.la-shower-head:hover .la-shower-head__drops, .la-shower-head.la-on .la-shower-head__drops { animation: la-shower-head-drops 1.2s both; }
-.la-shower-head:hover .la-shower-head__fx-jet-a, .la-shower-head.la-on .la-shower-head__fx-jet-a { animation: la-shower-head-jet-a 1.2s both; }
-.la-shower-head:hover .la-shower-head__fx-jet-b, .la-shower-head.la-on .la-shower-head__fx-jet-b { animation: la-shower-head-jet-b 1.2s both; }
+.la-shower-head:hover .la-shower-head__drops, .la-shower-head.la-on .la-shower-head__drops { animation: la-shower-head-drops 1.1s both; }
+.la-shower-head:hover .la-shower-head__fx-jet-a, .la-shower-head.la-on .la-shower-head__fx-jet-a { animation: la-shower-head-jet-a 1.1s both; }
+.la-shower-head:hover .la-shower-head__fx-jet-b, .la-shower-head.la-on .la-shower-head__fx-jet-b { animation: la-shower-head-jet-b 1.1s both; }
 @keyframes la-shower-head-drops {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   5% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -24,7 +24,7 @@ const css = `
   0% { opacity: 0; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -1.84; animation-timing-function: steps(1, end); }
   5% { opacity: 1; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -1.84; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   18.33% { opacity: 1; stroke-width: 1.6; stroke-dasharray: 3.5 3.57; stroke-dashoffset: -6.08; animation-timing-function: linear; }
-  71.67% { opacity: 1; stroke-width: 1.6; stroke-dasharray: 3.5 3.57; stroke-dashoffset: -31.54; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71.67% { opacity: 1; stroke-width: 1.6; stroke-dasharray: 3.5 3.57; stroke-dashoffset: -31.54; animation-timing-function: cubic-bezier(.3, .55, .55, 1); }
   94.17% { opacity: 1; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -37.19; animation-timing-function: steps(1, end); }
   94.25% { opacity: 0; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -37.19; }
   100% { opacity: 0; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -37.19; }
@@ -33,7 +33,7 @@ const css = `
   0% { opacity: 0; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -5.37; animation-timing-function: steps(1, end); }
   5% { opacity: 1; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -5.37; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   18.33% { opacity: 1; stroke-width: 1.6; stroke-dasharray: 3.5 3.57; stroke-dashoffset: -9.62; animation-timing-function: linear; }
-  71.67% { opacity: 1; stroke-width: 1.6; stroke-dasharray: 3.5 3.57; stroke-dashoffset: -35.07; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  71.67% { opacity: 1; stroke-width: 1.6; stroke-dasharray: 3.5 3.57; stroke-dashoffset: -35.07; animation-timing-function: cubic-bezier(.3, .55, .55, 1); }
   94.17% { opacity: 1; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -40.73; animation-timing-function: steps(1, end); }
   94.25% { opacity: 0; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -40.73; }
   100% { opacity: 0; stroke-width: 2; stroke-dasharray: 0.01 7.06; stroke-dashoffset: -40.73; }

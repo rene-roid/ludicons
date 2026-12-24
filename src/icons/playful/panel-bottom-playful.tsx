@@ -7,10 +7,10 @@ export interface PanelBottomPlayfulIconProps extends Omit<SVGProps<SVGSVGElement
 }
 
 // Hello, world: ink runs through the bottom panel and it is a terminal with a white prompt; a command is typed, enter, and the program starts up in
-// the window above: two eyes, a big smile and a wink; then it is stopped and the ink runs back.
+// the window above: two eyes, and a wink; then it is stopped and the ink runs back.
 // Prompt and command are cut out of the solid panel with a mask.
 const css = `
-.la-panel-bottom-playful .la-panel-bottom-playful__fx-side, .la-panel-bottom-playful .la-panel-bottom-playful__fx-type, .la-panel-bottom-playful .la-panel-bottom-playful__fx-eye, .la-panel-bottom-playful .la-panel-bottom-playful__fx-wink, .la-panel-bottom-playful .la-panel-bottom-playful__fx-smile { opacity: 0; }
+.la-panel-bottom-playful .la-panel-bottom-playful__fx-side, .la-panel-bottom-playful .la-panel-bottom-playful__fx-type, .la-panel-bottom-playful .la-panel-bottom-playful__fx-eye, .la-panel-bottom-playful .la-panel-bottom-playful__fx-wink { opacity: 0; }
 .la-panel-bottom-playful .la-panel-bottom-playful__fx-eyes { opacity: 0; transform-box: view-box; transform-origin: 12px 8px; }
 .la-panel-bottom-playful .la-panel-bottom-playful__fx-side { transform-box: view-box; transform-origin: 3px 18px; }
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-side, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-side { animation: la-panel-bottom-playful-side 1.4s both; }
@@ -19,7 +19,6 @@ const css = `
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-eyes, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-eyes { animation: la-panel-bottom-playful-eyes 1.4s both; }
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-eye, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-eye { animation: la-panel-bottom-playful-eye 1.4s both; }
 .la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-wink, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-wink { animation: la-panel-bottom-playful-wink 1.4s both; }
-.la-panel-bottom-playful:hover .la-panel-bottom-playful__fx-smile, .la-panel-bottom-playful.la-on .la-panel-bottom-playful__fx-smile { animation: la-panel-bottom-playful-smile 1.4s both; }
 @keyframes la-panel-bottom-playful-side {
   0% { opacity: 0; transform: scaleX(.01); animation-timing-function: steps(1, end); }
   2.14% { opacity: 1; transform: scaleX(.01); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -56,14 +55,7 @@ const css = `
   62.86% { opacity: 1; animation-timing-function: steps(1, end); }
   72.14%, 100% { opacity: 0; }
 }
-@keyframes la-panel-bottom-playful-smile {
-  0% { opacity: 0; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: steps(1, end); }
-  45.71% { opacity: 1; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.71%, 79.29% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .025; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.71% { opacity: 1; stroke-dasharray: .04 3; stroke-dashoffset: -.48; animation-timing-function: steps(1, end); }
-  85.79%, 100% { opacity: 0; stroke-dasharray: .04 3; stroke-dashoffset: -.48; }
-}
-@media (prefers-reduced-motion: reduce) { .la-panel-bottom-playful .la-panel-bottom-playful__fx-side, .la-panel-bottom-playful .la-panel-bottom-playful__fx-type, .la-panel-bottom-playful .la-panel-bottom-playful__knock, .la-panel-bottom-playful .la-panel-bottom-playful__fx-eyes, .la-panel-bottom-playful .la-panel-bottom-playful__fx-eye, .la-panel-bottom-playful .la-panel-bottom-playful__fx-wink, .la-panel-bottom-playful .la-panel-bottom-playful__fx-smile { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-panel-bottom-playful .la-panel-bottom-playful__fx-side, .la-panel-bottom-playful .la-panel-bottom-playful__fx-type, .la-panel-bottom-playful .la-panel-bottom-playful__knock, .la-panel-bottom-playful .la-panel-bottom-playful__fx-eyes, .la-panel-bottom-playful .la-panel-bottom-playful__fx-eye, .la-panel-bottom-playful .la-panel-bottom-playful__fx-wink { animation: none !important; } }
 `
 
 export function PanelBottomPlayfulIcon({ size = 24, animate, className, ...props }: PanelBottomPlayfulIconProps) {
@@ -105,11 +97,10 @@ export function PanelBottomPlayfulIcon({ size = 24, animate, className, ...props
           </g>
         </g>
         <g className="la-panel-bottom-playful__fx-eyes">
-          <path className="la-panel-bottom-playful__fx-eyes-l" strokeWidth={2.2} d="M9 6.6v.6" />
-          <path className="la-panel-bottom-playful__fx-eye" strokeWidth={2.2} d="M15 6.6v.6" />
-          <path className="la-panel-bottom-playful__fx-wink" d="M13.7 7h2.6" />
+          <path className="la-panel-bottom-playful__fx-eyes-l" strokeWidth={2.2} d="M9 8.7v.9" />
+          <path className="la-panel-bottom-playful__fx-eye" strokeWidth={2.2} d="M15 8.7v.9" />
+          <path className="la-panel-bottom-playful__fx-wink" d="M13.7 9.15h2.6" />
         </g>
-        <path className="la-panel-bottom-playful__fx-smile" pathLength={1} d="M8.4 9.9q3.6 3.2 7.2 0" />
         <rect width="18" height="18" x="3" y="3" rx="2" />
         <path d="M3 15h18" />
       </g>

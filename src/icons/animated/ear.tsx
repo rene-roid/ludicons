@@ -24,16 +24,20 @@ const css = `
   36.1%, 100% { opacity: 0; transform: translate(9px, 13px) scale(0.35); }
 }
 @keyframes la-ear-gulp-in {
-  0%, 34.9% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: -87; animation-timing-function: steps(1, end); }
-  35% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: -87; animation-timing-function: linear; }
-  51% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  51.1%, 100% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: 0; }
+  0%, 34.83% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: -87; stroke-width: 2; animation-timing-function: steps(1, end); }
+  34.92% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: -87; stroke-width: 2; animation-timing-function: linear; }
+  40% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: -55; stroke-width: 4; animation-timing-function: linear; }
+  49.17% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: 0; stroke-width: 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: steps(1, end); }
+  55.08%, 100% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: 0; stroke-width: 2; }
 }
 @keyframes la-ear-gulp-out {
-  0%, 49.9% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .7, 1); }
-  84% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: -87; animation-timing-function: steps(1, end); }
-  84.1%, 100% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: -87; }
+  0%, 48.25% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: steps(1, end); }
+  48.33% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: linear; }
+  55% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: -14; stroke-width: 4; animation-timing-function: linear; }
+  79.17% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: -76; stroke-width: 4; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  94.17% { opacity: 1; stroke-dasharray: 13 200; stroke-dashoffset: -87; stroke-width: 2; animation-timing-function: steps(1, end); }
+  94.25%, 100% { opacity: 0; stroke-dasharray: 13 200; stroke-dashoffset: -87; stroke-width: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .la-ear .la-ear__fx-note, .la-ear .la-ear__fx-gulp-in, .la-ear .la-ear__fx-gulp-out { animation: none !important; } }
 `

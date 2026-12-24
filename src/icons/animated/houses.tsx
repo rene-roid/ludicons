@@ -6,35 +6,31 @@ export interface HousesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Good night, neighbour: night comes down over both houses, a light goes on in the front one and winks across, the
-// house behind winks back, once more each, and they sleep; then day breaks from the ground up, as in house.
+// Evening: night comes down over both houses, a light goes on in the front one and then in the one behind; they stay
+// lit for a beat, and day breaks from the ground up, as in house.
 const css = `
 .la-houses .la-houses__fx-night { opacity: 0; transform: translate(0px, -21px); }
 .la-houses .la-houses__fx-near { opacity: 0; }
 .la-houses .la-houses__fx-far { opacity: 0; }
-.la-houses:hover .la-houses__fx-night, .la-houses.la-on .la-houses__fx-night { animation: la-houses-night 1.35s both; }
-.la-houses:hover .la-houses__fx-near, .la-houses.la-on .la-houses__fx-near { animation: la-houses-near-show 1.35s both; }
-.la-houses:hover .la-houses__fx-far, .la-houses.la-on .la-houses__fx-far { animation: la-houses-far-show 1.35s both; }
+.la-houses:hover .la-houses__fx-night, .la-houses.la-on .la-houses__fx-night { animation: la-houses-night 1.1s both; }
+.la-houses:hover .la-houses__fx-near, .la-houses.la-on .la-houses__fx-near { animation: la-houses-near-show 1.1s both; }
+.la-houses:hover .la-houses__fx-far, .la-houses.la-on .la-houses__fx-far { animation: la-houses-far-show 1.1s both; }
 @keyframes la-houses-night {
   0% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: linear; }
   1.48% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   20% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: linear; }
-  72.59% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.35, 0, .6, .9); }
   91.85%, 100% { opacity: 1; transform: translate(0px, -21px); }
 }
 @keyframes la-houses-near-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  24.44% { opacity: 1; animation-timing-function: steps(1, end); }
-  34.81% { opacity: 0; animation-timing-function: steps(1, end); }
-  46.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  58.52%, 100% { opacity: 0; }
+  26% { opacity: 1; animation-timing-function: steps(1, end); }
+  92%, 100% { opacity: 0; }
 }
 @keyframes la-houses-far-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  35.56% { opacity: 1; animation-timing-function: steps(1, end); }
-  45.93% { opacity: 0; animation-timing-function: steps(1, end); }
-  59.26% { opacity: 1; animation-timing-function: steps(1, end); }
-  70.37%, 100% { opacity: 0; }
+  40% { opacity: 1; animation-timing-function: steps(1, end); }
+  92%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-houses .la-houses__fx-night, .la-houses .la-houses__fx-near, .la-houses .la-houses__fx-far { animation: none !important; } }
 `

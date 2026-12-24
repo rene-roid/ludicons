@@ -7,8 +7,8 @@ export interface TableCellsMergeIconProps extends Omit<SVGProps<SVGSVGElement>, 
 }
 
 // Two cells become one: the divider closes, so the middle row is two cells again; the left one is picked, then the
-// right one, and with a clap they shut on the divider between them, one wide solid cell that bulges for a moment
-// before it goes out.
+// right one, and they shut on the divider between them into one wide solid cell, which draws in to the middle and
+// leaves the row clear.
 const css = `
 .la-table-cells-merge .la-table-cells-merge__fx-div, .la-table-cells-merge .la-table-cells-merge__fx-left, .la-table-cells-merge .la-table-cells-merge__fx-right, .la-table-cells-merge .la-table-cells-merge__fx-one { opacity: 0; }
 .la-table-cells-merge .la-table-cells-merge__fx-left { transform-box: view-box; transform-origin: 4px 12px; }
@@ -43,18 +43,19 @@ const css = `
 @keyframes la-table-cells-merge-one {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   48.18% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.73%, 58.18% { opacity: 1; transform: scaleY(1.85); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  69.09%, 81.82% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  81.91%, 100% { opacity: 0; transform: none; }
+  52.73%, 58.18% { opacity: 1; transform: scale(1, 1.5); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  69.09%, 71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  96% { opacity: 1; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  96.1%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-table-cells-merge-up {
   0%, 48.18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.73%, 58.18% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  52.73%, 58.18% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   69.09%, 100% { transform: none; }
 }
 @keyframes la-table-cells-merge-low {
   0%, 48.18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.73%, 58.18% { transform: translateY(2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  52.73%, 58.18% { transform: translateY(1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   69.09%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-table-cells-merge .la-table-cells-merge__fx-div, .la-table-cells-merge .la-table-cells-merge__fx-left, .la-table-cells-merge .la-table-cells-merge__fx-right, .la-table-cells-merge .la-table-cells-merge__fx-one, .la-table-cells-merge .la-table-cells-merge__up, .la-table-cells-merge .la-table-cells-merge__low { animation: none !important; } }

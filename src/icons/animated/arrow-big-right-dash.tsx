@@ -6,28 +6,24 @@ export interface ArrowBigRightDashIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Pumped up: the dash is the handle of a pump. It is pulled out and rammed home twice, and each stroke pushes ink into
-// the hollow arrow, half full, then full to the tip; the second one sends it off right solid and kicks the handle
-// back, and the ink runs out through the tip as both come home.
+// One stroke of the pump: the dash is pulled out and pushed home, driving ink into the hollow arrow until it is full to
+// the tip; the push carries the arrow right, and the ink runs out through the tip as both ease back.
 const css = `
 .la-arrow-big-right-dash .la-arrow-big-right-dash__fx-full { opacity: 0; }
-.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__arrow, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__arrow { animation: la-arrow-big-right-dash-shot 1.15s both; }
-.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__dash, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__dash { animation: la-arrow-big-right-dash-pump 1.15s both; }
-.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__fx-full, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__fx-full { animation: la-arrow-big-right-dash-show 1.15s steps(1, end) both; }
-.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__ink, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__ink { animation: la-arrow-big-right-dash-ink 1.15s both; }
+.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__arrow, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__arrow { animation: la-arrow-big-right-dash-shot 1s both; }
+.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__dash, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__dash { animation: la-arrow-big-right-dash-pump 1s both; }
+.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__fx-full, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__fx-full { animation: la-arrow-big-right-dash-show 1s steps(1, end) both; }
+.la-arrow-big-right-dash:hover .la-arrow-big-right-dash__ink, .la-arrow-big-right-dash.la-on .la-arrow-big-right-dash__ink { animation: la-arrow-big-right-dash-ink 1s both; }
 @keyframes la-arrow-big-right-dash-pump {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  13%, 15% { transform: translateX(-1.9px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  22%, 26% { transform: translateX(2px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  38%, 40% { transform: translateX(-1.9px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  47%, 54% { transform: translateX(2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64%, 70% { transform: translateX(-1.9px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  18% { transform: translateX(-1.9px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  34%, 42% { transform: translateX(2px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
   94%, 100% { transform: none; }
 }
 @keyframes la-arrow-big-right-dash-shot {
-  0%, 54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61%, 70% { transform: translateX(2.1px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  95%, 100% { transform: none; }
+  0%, 34% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  52%, 58% { transform: translateX(2.1px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-arrow-big-right-dash-show {
   0% { opacity: 0; }
@@ -35,10 +31,9 @@ const css = `
   95%, 100% { opacity: 0; }
 }
 @keyframes la-arrow-big-right-dash-ink {
-  0%, 16% { transform: translateX(3px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  24%, 41% { transform: translateX(11.5px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  49%, 66% { transform: translateX(19px); animation-timing-function: linear; }
-  93%, 95.5% { transform: translateX(38px); animation-timing-function: steps(1, end); }
+  0%, 20% { transform: translateX(3px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  46%, 56% { transform: translateX(19px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  90%, 95.5% { transform: translateX(38px); animation-timing-function: steps(1, end); }
   96%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-right-dash .la-arrow-big-right-dash__arrow, .la-arrow-big-right-dash .la-arrow-big-right-dash__dash, .la-arrow-big-right-dash .la-arrow-big-right-dash__fx-full, .la-arrow-big-right-dash .la-arrow-big-right-dash__ink { animation: none !important; } }

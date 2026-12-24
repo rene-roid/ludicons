@@ -6,25 +6,18 @@ export interface ZoomOutIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Further away: the minus stretches wide across the glass, then the magnifier falls back into the distance and comes
-// home at its own size.
+// Zooming out: the lens draws back into the distance and gets small, minus and all; held for a moment, then it comes
+// back.
 const css = `
-.la-zoom-out .la-zoom-out__glass { transform-box: view-box; transform-origin: 12px 12px; }
-.la-zoom-out .la-zoom-out__mark { transform-box: view-box; transform-origin: 11px 11px; }
-.la-zoom-out:hover .la-zoom-out__glass, .la-zoom-out.la-on .la-zoom-out__glass { animation: la-zoom-out-glass 0.85s both; }
-.la-zoom-out:hover .la-zoom-out__mark, .la-zoom-out.la-on .la-zoom-out__mark { animation: la-zoom-out-mark 0.85s both; }
-@keyframes la-zoom-out-glass {
-  0%, 28% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56%, 66% { transform: scale(.55); stroke-width: 2.8; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94%, 100% { transform: none; stroke-width: 2; }
+.la-zoom-out .la-zoom-out__lens { transform-box: view-box; transform-origin: 12px 12px; }
+.la-zoom-out:hover .la-zoom-out__lens, .la-zoom-out.la-on .la-zoom-out__lens { animation: la-zoom-out-lens 0.85s both; }
+@keyframes la-zoom-out-lens {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14.12% { transform: scale(1.06); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  42.35%, 61.18% { transform: scale(0.62); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  97.65%, 100% { transform: none; }
 }
-@keyframes la-zoom-out-mark {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-  22%, 30% { transform: scale(1.6); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56%, 66% { transform: scale(.85); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-zoom-out .la-zoom-out__glass, .la-zoom-out .la-zoom-out__mark { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-zoom-out .la-zoom-out__lens { animation: none !important; } }
 `
 
 export function ZoomOutIcon({ size = 24, animate, className, ...props }: ZoomOutIconProps) {
@@ -43,12 +36,10 @@ export function ZoomOutIcon({ size = 24, animate, className, ...props }: ZoomOut
       {...props}
     >
       <style>{css}</style>
-      <g className="la-zoom-out__glass">
+      <g className="la-zoom-out__lens">
         <circle cx="11" cy="11" r="8" />
         <line x1="21" x2="16.65" y1="21" y2="16.65" />
-        <g className="la-zoom-out__mark">
-          <line x1="8" x2="14" y1="11" y2="11" />
-        </g>
+        <line x1="8" x2="14" y1="11" y2="11" />
       </g>
     </svg>
   )

@@ -6,34 +6,23 @@ export interface DroneIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Flat spin: the four rotors go solid as their propellers whirl up to speed, the drone winds up a little one way and
-// then whips a full turn on the spot, settles, and the propellers run down.
+// Taking off: the four rotors whirl up to speed as solid discs, the drone turns once on the spot, and the rotors
+// run down and are gone.
 const css = `
-.la-drone .la-drone__fx-prop { opacity: 0; }
 .la-drone .la-drone__craft { transform-box: view-box; transform-origin: 12px 12px; }
-.la-drone .la-drone__fx-prop { transform-box: fill-box; transform-origin: center; }
+.la-drone .la-drone__fx-prop { transform-box: fill-box; transform-origin: center; transform: scale(0); }
 .la-drone:hover .la-drone__craft, .la-drone.la-on .la-drone__craft { animation: la-drone-craft 1.15s both; }
-.la-drone:hover .la-drone__fx-prop, .la-drone.la-on .la-drone__fx-prop { animation: la-drone-fx-prop-show 1.15s steps(1, end) both, la-drone-fx-prop 1.15s both; }
+.la-drone:hover .la-drone__fx-prop, .la-drone.la-on .la-drone__fx-prop { animation: la-drone-fx-prop 1.15s both; }
 @keyframes la-drone-craft {
-  0% { transform: none; }
-  13.04% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  28.7% { transform: rotate(-28deg) scale(.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71.3% { transform: rotate(360deg) scale(.95); animation-timing-function: steps(1, end); }
-  72.17% { transform: scale(.95); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.48% { transform: none; }
+  0%, 10.43% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  73.04%, 99.91% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
-@keyframes la-drone-fx-prop-show {
-  0% { opacity: 0; }
-  2.61% { opacity: 1; }
-  96.52% { opacity: 0; }
-}
 @keyframes la-drone-fx-prop {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .8, .7); }
-  17.39% { transform: rotate(230deg); animation-timing-function: linear; }
-  73.91% { transform: rotate(1330deg); animation-timing-function: cubic-bezier(.2, .5, .5, 1); }
-  96.52% { transform: rotate(1620deg); }
-  100% { transform: rotate(1620deg); }
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  19.13% { transform: rotate(240deg); animation-timing-function: linear; }
+  62.61% { transform: rotate(990deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.52%, 100% { transform: rotate(1260deg) scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-drone .la-drone__craft, .la-drone .la-drone__fx-prop { animation: none !important; } }
 `

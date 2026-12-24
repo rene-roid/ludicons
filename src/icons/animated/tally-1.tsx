@@ -23,9 +23,8 @@ const css = `
   0%, 14.75% { opacity: 0; transform: translate(8px, 8px); animation-timing-function: steps(1, start); }
   15% { opacity: 1; transform: translate(8px, 8px); animation-timing-function: ease-out; }
   25% { opacity: 1; transform: translate(4px, 4px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
-  70% { opacity: 1; transform: translate(4px, 20px); animation-timing-function: ease-out; }
-  83.75% { opacity: 1; transform: translate(6.5px, 17.5px); animation-timing-function: steps(1, start); }
-  84.5%, 100% { opacity: 0; transform: translate(6.5px, 17.5px); }
+  70% { opacity: 1; transform: translate(4px, 20px); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
+  91.25%, 100% { opacity: 0; transform: translate(6.5px, 17.5px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-tally-1 .la-tally-1__mark-1, .la-tally-1 .la-tally-1__fx-pencil { animation: none !important; } }
 `

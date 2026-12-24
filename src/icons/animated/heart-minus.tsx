@@ -15,13 +15,12 @@ const css = `
 .la-heart-minus:hover .la-heart-minus__fx-love, .la-heart-minus.la-on .la-heart-minus__fx-love { animation: la-heart-minus-love 1.2s both; }
 .la-heart-minus:hover .la-heart-minus__heart, .la-heart-minus.la-on .la-heart-minus__heart { animation: la-heart-minus-beat 1.2s both; }
 @keyframes la-heart-minus-pull {
-  0% { transform: none; animation-timing-function: linear; }
-  41.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  47.5% { transform: translate(-3px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56.67% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  65.83% { transform: translate(-3px, 0px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  75% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88.33%, 100% { transform: none; }
+  0%, 41.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47.5% { transform: translate(-3px, 0px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  57.5% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66% { transform: translate(-3px, 0px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  78% { transform: translate(1px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95%, 100% { transform: none; }
 }
 @keyframes la-heart-minus-love {
   0% { transform: translate(0px, 21px); opacity: 1; animation-timing-function: linear; }
@@ -29,8 +28,8 @@ const css = `
   20.83% { transform: translate(6px, 0px); opacity: 1; animation-timing-function: linear; }
   50.83% { transform: translate(6px, 0px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   61.67% { transform: translate(0px, 10.08px); opacity: 1; animation-timing-function: linear; }
-  69.17% { transform: translate(0px, 10.08px); opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  83.33%, 100% { transform: translate(6px, 21px); opacity: 1; }
+  67% { transform: translate(0px, 10.08px); opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  90%, 100% { transform: translate(6px, 21px); opacity: 1; }
 }
 @keyframes la-heart-minus-beat {
   14.17% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -40,10 +39,9 @@ const css = `
   42.5% { transform: scale(1.07); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   55.83% { transform: none; }
   57.5% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  61.67% { transform: scale(0.95); animation-timing-function: linear; }
-  75.83% { transform: scale(0.95); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80% { transform: scale(0.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.17%, 100% { transform: none; }
+  63% { transform: scale(0.95); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  74% { transform: scale(0.95); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-heart-minus .la-heart-minus__minus, .la-heart-minus .la-heart-minus__fx-love, .la-heart-minus .la-heart-minus__heart { animation: none !important; } }
 `

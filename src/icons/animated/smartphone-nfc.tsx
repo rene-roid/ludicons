@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SmartphoneNfcIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,84 +6,52 @@ export interface SmartphoneNfcIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Tap to pay: the waves are drawn in and a card reader comes up in their place; the phone, screen lit, is tapped on it,
-// beep, the reader shows a big tick, and the phone sends out its waves again, one, two, three.
+// Contactless: the waves close up one after another towards the phone, which fills solid from the side they came
+// in; after a beat the phone opens up again and sends the waves out, from near to far.
 const css = `
-.la-smartphone-nfc .la-smartphone-nfc__fx-reader, .la-smartphone-nfc .la-smartphone-nfc__fx-lit, .la-smartphone-nfc .la-smartphone-nfc__fx-tick { opacity: 0; }
-.la-smartphone-nfc .la-smartphone-nfc__fx-reader-in { transform-box: view-box; transform-origin: 18.2px 14px; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__w1, .la-smartphone-nfc.la-on .la-smartphone-nfc__w1 { animation: la-smartphone-nfc-w1 1.2s steps(1, end) both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__w2, .la-smartphone-nfc.la-on .la-smartphone-nfc__w2 { animation: la-smartphone-nfc-w2 1.2s steps(1, end) both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__w3, .la-smartphone-nfc.la-on .la-smartphone-nfc__w3 { animation: la-smartphone-nfc-w3 1.2s steps(1, end) both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__fx-lit, .la-smartphone-nfc.la-on .la-smartphone-nfc__fx-lit { animation: la-smartphone-nfc-fx-lit 1.2s steps(1, end) both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__phone, .la-smartphone-nfc.la-on .la-smartphone-nfc__phone { animation: la-smartphone-nfc-phone 1.2s both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__fx-reader, .la-smartphone-nfc.la-on .la-smartphone-nfc__fx-reader { animation: la-smartphone-nfc-fx-reader 1.2s steps(1, end) both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__fx-reader-in, .la-smartphone-nfc.la-on .la-smartphone-nfc__fx-reader-in { animation: la-smartphone-nfc-fx-reader-in 1.2s both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__keys, .la-smartphone-nfc.la-on .la-smartphone-nfc__keys { animation: la-smartphone-nfc-keys 1.2s steps(1, end) both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__fx-tick, .la-smartphone-nfc.la-on .la-smartphone-nfc__fx-tick { animation: la-smartphone-nfc-fx-tick 1.2s steps(1, end) both; }
-.la-smartphone-nfc:hover .la-smartphone-nfc__fx-tick-in, .la-smartphone-nfc.la-on .la-smartphone-nfc__fx-tick-in { animation: la-smartphone-nfc-fx-tick-in 1.2s both; }
-@keyframes la-smartphone-nfc-w1 {
-  0% { opacity: 1; }
-  10% { opacity: 0; }
-  80%, 100% { opacity: 1; }
+.la-smartphone-nfc .la-smartphone-nfc__fx-paid { opacity: 0; }
+.la-smartphone-nfc:hover .la-smartphone-nfc__near, .la-smartphone-nfc.la-on .la-smartphone-nfc__near { animation: la-smartphone-nfc-near 1.05s both; }
+.la-smartphone-nfc:hover .la-smartphone-nfc__mid, .la-smartphone-nfc.la-on .la-smartphone-nfc__mid { animation: la-smartphone-nfc-mid 1.05s both; }
+.la-smartphone-nfc:hover .la-smartphone-nfc__far, .la-smartphone-nfc.la-on .la-smartphone-nfc__far { animation: la-smartphone-nfc-far 1.05s both; }
+.la-smartphone-nfc:hover .la-smartphone-nfc__fx-paid, .la-smartphone-nfc.la-on .la-smartphone-nfc__fx-paid { animation: la-smartphone-nfc-fx-paid 1.05s both; }
+.la-smartphone-nfc:hover .la-smartphone-nfc__fill, .la-smartphone-nfc.la-on .la-smartphone-nfc__fill { animation: la-smartphone-nfc-fill 1.05s both; }
+@keyframes la-smartphone-nfc-near {
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  27.62% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  27.71% { opacity: 0; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  53.33% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  74.29%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-smartphone-nfc-w2 {
-  0% { opacity: 1; }
-  6.67% { opacity: 0; }
-  85.83%, 100% { opacity: 1; }
+@keyframes la-smartphone-nfc-mid {
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  20.95% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  21.05% { opacity: 0; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  62.86% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  83.81%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-smartphone-nfc-w3 {
-  0% { opacity: 1; }
-  3.33% { opacity: 0; }
-  91.67%, 100% { opacity: 1; }
+@keyframes la-smartphone-nfc-far {
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  14.29% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  14.38% { opacity: 0; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: steps(1, end); }
+  72.38% { opacity: 1; stroke-dasharray: 0.02 3; stroke-dashoffset: -0.49; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  93.33%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-smartphone-nfc-fx-lit {
-  0% { opacity: 0; }
-  16.67% { opacity: 1; }
-  75%, 100% { opacity: 0; }
+@keyframes la-smartphone-nfc-fx-paid {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  19.05% { opacity: 1; animation-timing-function: steps(1, end); }
+  76.19%, 100% { opacity: 0; }
 }
-@keyframes la-smartphone-nfc-phone {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  19.17% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  25.83% { transform: translateX(-.9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  35.83% { transform: translateX(2.6px); animation-timing-function: steps(1, end); }
-  53.33% { transform: translateX(2.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  71.67%, 100% { transform: none; }
+@keyframes la-smartphone-nfc-fill {
+  0%, 19.05% { transform: translate(8px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.95%, 51.43% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.24% { transform: translate(8px, 0px); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-smartphone-nfc-fx-reader {
-  0% { opacity: 0; }
-  10.83% { opacity: 1; }
-  78.33%, 100% { opacity: 0; }
-}
-@keyframes la-smartphone-nfc-fx-reader-in {
-  0% { transform: scale(.5); animation-timing-function: steps(1, end); }
-  10.83% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20% { transform: none; animation-timing-function: steps(1, end); }
-  35.83% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.17% { transform: translateX(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  49.17% { transform: none; animation-timing-function: steps(1, end); }
-  71.67% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  78.33%, 100% { transform: scale(.4); }
-}
-@keyframes la-smartphone-nfc-keys {
-  0% { opacity: 1; }
-  35.83% { opacity: 0; }
-  100% { opacity: 1; }
-}
-@keyframes la-smartphone-nfc-fx-tick {
-  0% { opacity: 0; }
-  37.5% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes la-smartphone-nfc-fx-tick-in {
-  0% { stroke-dashoffset: .75; animation-timing-function: steps(1, end); }
-  37.5% { stroke-dashoffset: .75; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  50%, 100% { stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-smartphone-nfc .la-smartphone-nfc__w1, .la-smartphone-nfc .la-smartphone-nfc__w2, .la-smartphone-nfc .la-smartphone-nfc__w3, .la-smartphone-nfc .la-smartphone-nfc__fx-lit, .la-smartphone-nfc .la-smartphone-nfc__phone, .la-smartphone-nfc .la-smartphone-nfc__fx-reader, .la-smartphone-nfc .la-smartphone-nfc__fx-reader-in, .la-smartphone-nfc .la-smartphone-nfc__keys, .la-smartphone-nfc .la-smartphone-nfc__fx-tick, .la-smartphone-nfc .la-smartphone-nfc__fx-tick-in { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-smartphone-nfc .la-smartphone-nfc__near, .la-smartphone-nfc .la-smartphone-nfc__mid, .la-smartphone-nfc .la-smartphone-nfc__far, .la-smartphone-nfc .la-smartphone-nfc__fx-paid, .la-smartphone-nfc .la-smartphone-nfc__fill { animation: none !important; } }
 `
 
 export function SmartphoneNfcIcon({ size = 24, animate, className, ...props }: SmartphoneNfcIconProps) {
-  const id = `la-smartphone-nfc-${useId().replace(/\W/g, '')}`
+  const id = `la-smartphone-nfc-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -100,29 +68,17 @@ export function SmartphoneNfcIcon({ size = 24, animate, className, ...props }: S
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-face`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <g className="la-smartphone-nfc__keys" fill="#000" stroke="none">
-            <path d="M16.2 5.8h4.4v4.4h-4.4z" />
-            <path d="M15.7 12.6h1.7v1.7h-1.7zM19.4 12.6h1.7v1.7h-1.7zM15.7 16.2h1.7v1.7h-1.7zM19.4 16.2h1.7v1.7h-1.7z" />
-          </g>
-          <g className="la-smartphone-nfc__fx-tick" stroke="#000" strokeWidth={2.2}>
-            <path className="la-smartphone-nfc__fx-tick-in" pathLength={1} strokeDasharray="1.05 1.05" d="m15.6 12.4 2 2.2 3.4-4.6" />
-          </g>
-        </mask>
+        <clipPath id={`${id}-fill`}>
+          <rect className="la-smartphone-nfc__fill" x="1.5" y="5" width="8" height="14" />
+        </clipPath>
       </defs>
-      <g className="la-smartphone-nfc__phone">
-        <rect width="7" height="12" x="2" y="6" rx="2" />
-        <path className="la-smartphone-nfc__fx-lit" fill="currentColor" stroke="none" fillRule="evenodd" d="M4 6h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM3.6 8.4v3h3.8v-3z" />
+      <rect width="7" height="12" x="2" y="6" rx="2" />
+      <g clipPath={`url(#${id}-fill)`}>
+        <rect className="la-smartphone-nfc__fx-paid" fill="currentColor" stroke="none" x="2" y="6" width="7" height="12" rx="2" />
       </g>
-      <g className="la-smartphone-nfc__w1"><path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" /></g>
-      <g className="la-smartphone-nfc__w2"><path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" /></g>
-      <g className="la-smartphone-nfc__w3"><path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" /></g>
-      <g className="la-smartphone-nfc__fx-reader" fill="currentColor" stroke="none">
-        <g className="la-smartphone-nfc__fx-reader-in">
-          <rect className="la-smartphone-nfc__fx-reader-in-art" mask={`url(#${id}-face)`} x="13.2" y="3" width="9.8" height="18" rx="2" />
-        </g>
-      </g>
+      <path className="la-smartphone-nfc__near" pathLength={1} d="M13 8.32a7.43 7.43 0 0 1 0 7.36" />
+      <path className="la-smartphone-nfc__mid" pathLength={1} d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" />
+      <path className="la-smartphone-nfc__far" pathLength={1} d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
     </svg>
   )
 }

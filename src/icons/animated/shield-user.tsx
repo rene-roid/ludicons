@@ -16,8 +16,8 @@ const css = `
   31.579% { stroke-dasharray: .36 .64; stroke-dashoffset: -.042; stroke-width: 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   58.947% { stroke-dasharray: 1 0; stroke-dashoffset: .278; stroke-width: 2; animation-timing-function: steps(1, end); }
   59.053% { stroke-dasharray: 1.05 1; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64.211% { stroke-dasharray: 1.05 1; stroke-dashoffset: 0; stroke-width: 3.6; animation-timing-function: linear; }
-  77.895% { stroke-dasharray: 1.05 1; stroke-dashoffset: 0; stroke-width: 3.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70% { stroke-dasharray: 1.05 1; stroke-dashoffset: 0; stroke-width: 3.6; animation-timing-function: linear; }
+  79% { stroke-dasharray: 1.05 1; stroke-dashoffset: 0; stroke-width: 3.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.895%, 100% { stroke-dasharray: 1.05 1; stroke-dashoffset: 0; stroke-width: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .la-shield-user .la-shield-user__rim { animation: none !important; } }

@@ -6,114 +6,48 @@ export interface VenetianMaskIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Carnival: somebody is behind the mask. It turns to black silk with two eyes in it, a big fan of peacock feathers
-// opens up over it (out of the frame on purpose), the eyes look left and right to see who is watching, blink, and
-// the feathers fold away.
+// Put on: the ink closes in from the rim until the mask is solid and only the eyes are left open; they widen for a
+// beat, and the mask opens up again.
 const css = `
-.la-venetian-mask { overflow: visible; }
-.la-venetian-mask .la-venetian-mask__fx-silk { opacity: 0; }
-.la-venetian-mask .la-venetian-mask__fx-fan-a { transform-box: view-box; transform-origin: 12px 12px; }
-.la-venetian-mask .la-venetian-mask__fx-fan-b { transform-box: view-box; transform-origin: 12px 12px; }
-.la-venetian-mask .la-venetian-mask__fx-fan-c { transform-box: view-box; transform-origin: 12px 12px; }
-.la-venetian-mask .la-venetian-mask__fx-fan-d { transform-box: view-box; transform-origin: 12px 12px; }
-.la-venetian-mask .la-venetian-mask__fx-fan-e { transform-box: view-box; transform-origin: 12px 12px; }
-.la-venetian-mask .la-venetian-mask__fx-fan { opacity: 0; }
-.la-venetian-mask:hover .la-venetian-mask__mask, .la-venetian-mask.la-on .la-venetian-mask__mask { animation: la-venetian-mask-dip 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__fx-silk, .la-venetian-mask.la-on .la-venetian-mask__fx-silk { animation: la-venetian-mask-silk-show 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__slits, .la-venetian-mask.la-on .la-venetian-mask__slits { animation: la-venetian-mask-slits-hide 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__fx-fan-a, .la-venetian-mask.la-on .la-venetian-mask__fx-fan-a { animation: la-venetian-mask-fan-a 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__fx-fan-b, .la-venetian-mask.la-on .la-venetian-mask__fx-fan-b { animation: la-venetian-mask-fan-b 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__fx-fan-c, .la-venetian-mask.la-on .la-venetian-mask__fx-fan-c { animation: la-venetian-mask-fan-c 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__fx-fan-d, .la-venetian-mask.la-on .la-venetian-mask__fx-fan-d { animation: la-venetian-mask-fan-d 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__fx-fan-e, .la-venetian-mask.la-on .la-venetian-mask__fx-fan-e { animation: la-venetian-mask-fan-e 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__fx-fan, .la-venetian-mask.la-on .la-venetian-mask__fx-fan { animation: la-venetian-mask-fan-show 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__pupils, .la-venetian-mask.la-on .la-venetian-mask__pupils { animation: la-venetian-mask-look 1.25s both; }
-.la-venetian-mask:hover .la-venetian-mask__eyes, .la-venetian-mask.la-on .la-venetian-mask__eyes { animation: la-venetian-mask-blink 1.25s both; }
-@keyframes la-venetian-mask-dip {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.2% { transform: translate(0px, 3px); animation-timing-function: linear; }
-  80% { transform: translate(0px, 3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.8%, 100% { transform: none; }
+.la-venetian-mask .la-venetian-mask__hole, .la-venetian-mask .la-venetian-mask__hollow { transform-box: view-box; transform-origin: 12px 12px; }
+.la-venetian-mask .la-venetian-mask__fx-lines, .la-venetian-mask .la-venetian-mask__fx-ink { opacity: 0; }
+.la-venetian-mask:hover .la-venetian-mask__hole, .la-venetian-mask.la-on .la-venetian-mask__hole, .la-venetian-mask:hover .la-venetian-mask__hollow, .la-venetian-mask.la-on .la-venetian-mask__hollow { animation: la-venetian-mask-hole 0.95s both; }
+.la-venetian-mask:hover .la-venetian-mask__slit, .la-venetian-mask.la-on .la-venetian-mask__slit { animation: la-venetian-mask-slit 0.95s both; }
+.la-venetian-mask:hover .la-venetian-mask__lines, .la-venetian-mask.la-on .la-venetian-mask__lines { animation: la-venetian-mask-lines 0.95s both; }
+.la-venetian-mask:hover .la-venetian-mask__fx-lines, .la-venetian-mask.la-on .la-venetian-mask__fx-lines { animation: la-venetian-mask-fx-lines 0.95s both; }
+.la-venetian-mask:hover .la-venetian-mask__fx-ink, .la-venetian-mask.la-on .la-venetian-mask__fx-ink { animation: la-venetian-mask-fx-ink 0.95s both; }
+@keyframes la-venetian-mask-hole {
+  0%, 3.16% { transform: scale(.86); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34.74%, 58.95% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.79%, 99.89% { transform: scale(.86); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-venetian-mask-silk-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10.4% { opacity: 1; animation-timing-function: steps(1, end); }
-  87.2%, 100% { opacity: 0; }
+@keyframes la-venetian-mask-slit {
+  0%, 29.47% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.21%, 54.74% { stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73.68%, 100% { stroke-width: 2px; }
 }
-@keyframes la-venetian-mask-slits-hide {
+@keyframes la-venetian-mask-lines {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  10.4% { opacity: 0; animation-timing-function: steps(1, end); }
-  87.2%, 100% { opacity: 1; }
+  0.11% { opacity: 0; animation-timing-function: steps(1, end); }
+  99.79%, 100% { opacity: 1; }
 }
-@keyframes la-venetian-mask-fan-a {
-  0% { transform: scale(0.2); animation-timing-function: linear; }
-  13.6% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.2% { transform: rotate(-5.16deg) scale(0.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.4% { transform: rotate(-43deg) scale(0.94); animation-timing-function: linear; }
-  72% { transform: rotate(-43deg) scale(0.94); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.8% { transform: rotate(-5.16deg) scale(0.75); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.2%, 100% { transform: scale(0.2); }
-}
-@keyframes la-venetian-mask-fan-b {
-  0% { transform: scale(0.2); animation-timing-function: linear; }
-  13.6% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.2% { transform: rotate(-2.64deg) scale(0.78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.4% { transform: rotate(-22deg) scale(0.98); animation-timing-function: linear; }
-  72% { transform: rotate(-22deg) scale(0.98); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.8% { transform: rotate(-2.64deg) scale(0.78); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.2%, 100% { transform: scale(0.2); }
-}
-@keyframes la-venetian-mask-fan-c {
-  0% { transform: scale(0.2); animation-timing-function: linear; }
-  13.6% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.2% { transform: scale(0.8); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.4% { transform: none; animation-timing-function: linear; }
-  72% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.8% { transform: scale(0.8); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.2%, 100% { transform: scale(0.2); }
-}
-@keyframes la-venetian-mask-fan-d {
-  0% { transform: scale(0.2); animation-timing-function: linear; }
-  13.6% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.2% { transform: rotate(2.64deg) scale(0.78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  36.4% { transform: rotate(22deg) scale(0.98); animation-timing-function: linear; }
-  72% { transform: rotate(22deg) scale(0.98); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.8% { transform: rotate(2.64deg) scale(0.78); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.2%, 100% { transform: scale(0.2); }
-}
-@keyframes la-venetian-mask-fan-e {
-  0% { transform: scale(0.2); animation-timing-function: linear; }
-  13.6% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.2% { transform: rotate(5.16deg) scale(0.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.4% { transform: rotate(43deg) scale(0.94); animation-timing-function: linear; }
-  72% { transform: rotate(43deg) scale(0.94); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80.8% { transform: rotate(5.16deg) scale(0.75); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  87.2%, 100% { transform: scale(0.2); }
-}
-@keyframes la-venetian-mask-fan-show {
+@keyframes la-venetian-mask-fx-lines {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  13.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  87.2%, 100% { opacity: 0; }
+  0.11% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.79%, 100% { opacity: 0; }
 }
-@keyframes la-venetian-mask-look {
-  0% { transform: none; animation-timing-function: linear; }
-  32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37.6% { transform: translate(-1.1px, 0px); animation-timing-function: linear; }
-  48% { transform: translate(-1.1px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54.4% { transform: translate(1.1px, 0px); animation-timing-function: linear; }
-  64.8% { transform: translate(1.1px, 0px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.6%, 100% { transform: none; }
+@keyframes la-venetian-mask-fx-ink {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.11% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.79%, 100% { opacity: 0; }
 }
-@keyframes la-venetian-mask-blink {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  72% { opacity: 0; animation-timing-function: steps(1, end); }
-  78.4%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-venetian-mask .la-venetian-mask__mask, .la-venetian-mask .la-venetian-mask__fx-silk, .la-venetian-mask .la-venetian-mask__slits, .la-venetian-mask .la-venetian-mask__fx-fan-a, .la-venetian-mask .la-venetian-mask__fx-fan-b, .la-venetian-mask .la-venetian-mask__fx-fan-c, .la-venetian-mask .la-venetian-mask__fx-fan-d, .la-venetian-mask .la-venetian-mask__fx-fan-e, .la-venetian-mask .la-venetian-mask__fx-fan, .la-venetian-mask .la-venetian-mask__pupils, .la-venetian-mask .la-venetian-mask__eyes { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-venetian-mask .la-venetian-mask__hole, .la-venetian-mask .la-venetian-mask__hollow, .la-venetian-mask .la-venetian-mask__slit, .la-venetian-mask .la-venetian-mask__lines, .la-venetian-mask .la-venetian-mask__fx-lines, .la-venetian-mask .la-venetian-mask__fx-ink { animation: none !important; } }
 `
 
 export function VenetianMaskIcon({ size = 24, animate, className, ...props }: VenetianMaskIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-venetian-mask-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -130,36 +64,27 @@ export function VenetianMaskIcon({ size = 24, animate, className, ...props }: Ve
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-venetian-mask-silk-${uid}`} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <path fill="#fff" stroke="none" d="M-6-6h36v36h-36z" />
-          <g className="la-venetian-mask__eyes">
-            <path fill="#000" stroke="#000" strokeWidth={.8} d="M5 10.7q3.6-.6 5.2 3-3.6.8-5.2-3zM19 10.7q-3.6-.6-5.2 3 3.6.8 5.2-3z" />
-            <path className="la-venetian-mask__pupils" stroke="#fff" strokeWidth={2.1} d="M7.6 12.2h.01M16.4 12.2h.01" />
-          </g>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" />
+          <path className="la-venetian-mask__hole" fill="#000" stroke="none" d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
+          <path className="la-venetian-mask__slit" stroke="#000" d="M18 11c-1.5 0-2.5.5-3 2" />
+          <path className="la-venetian-mask__slit" stroke="#000" d="M6 11c1.5 0 2.5.5 3 2" />
         </mask>
-        <mask id={`la-venetian-mask-back-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <path fill="#000" stroke="#000" strokeWidth={4.2} d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
-        </mask>
-        <mask id={`la-venetian-mask-eyelets-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <circle cx="12" cy="-1.6" r=".9" fill="#000" stroke="none" />
+        <mask id={`${id}-eyes`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path className="la-venetian-mask__hollow" fill="#fff" stroke="none" d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
         </mask>
       </defs>
-      <g className="la-venetian-mask__mask">
-        <g className="la-venetian-mask__fx-fan" mask={`url(#la-venetian-mask-back-${uid})`}>
-          <path className="la-venetian-mask__fx-fan-a" mask={`url(#la-venetian-mask-eyelets-${uid})`} fill="currentColor" stroke="none" d="M12 12C11.4 7 9.6 2.6 9.6-.9 9.6-3 10.7-4.8 12-6 13.3-4.8 14.4-3 14.4-.9 14.4 2.6 12.6 7 12 12z" />
-          <path className="la-venetian-mask__fx-fan-b" mask={`url(#la-venetian-mask-eyelets-${uid})`} fill="currentColor" stroke="none" d="M12 12C11.4 7 9.6 2.6 9.6-.9 9.6-3 10.7-4.8 12-6 13.3-4.8 14.4-3 14.4-.9 14.4 2.6 12.6 7 12 12z" />
-          <path className="la-venetian-mask__fx-fan-c" mask={`url(#la-venetian-mask-eyelets-${uid})`} fill="currentColor" stroke="none" d="M12 12C11.4 7 9.6 2.6 9.6-.9 9.6-3 10.7-4.8 12-6 13.3-4.8 14.4-3 14.4-.9 14.4 2.6 12.6 7 12 12z" />
-          <path className="la-venetian-mask__fx-fan-d" mask={`url(#la-venetian-mask-eyelets-${uid})`} fill="currentColor" stroke="none" d="M12 12C11.4 7 9.6 2.6 9.6-.9 9.6-3 10.7-4.8 12-6 13.3-4.8 14.4-3 14.4-.9 14.4 2.6 12.6 7 12 12z" />
-          <path className="la-venetian-mask__fx-fan-e" mask={`url(#la-venetian-mask-eyelets-${uid})`} fill="currentColor" stroke="none" d="M12 12C11.4 7 9.6 2.6 9.6-.9 9.6-3 10.7-4.8 12-6 13.3-4.8 14.4-3 14.4-.9 14.4 2.6 12.6 7 12 12z" />
-        </g>
-        <path d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
-        <path className="la-venetian-mask__fx-silk" mask={`url(#la-venetian-mask-silk-${uid})`} fill="currentColor" d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
-        <g className="la-venetian-mask__slits">
-          <path d="M18 11c-1.5 0-2.5.5-3 2" />
-          <path d="M6 11c1.5 0 2.5.5 3 2" />
-        </g>
+      <path d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
+      <g className="la-venetian-mask__lines">
+        <path d="M18 11c-1.5 0-2.5.5-3 2" />
+        <path d="M6 11c1.5 0 2.5.5 3 2" />
+      </g>
+      <g className="la-venetian-mask__fx-lines" mask={`url(#${id}-eyes)`}>
+        <path className="la-venetian-mask__fx-lines-p" d="M18 11c-1.5 0-2.5.5-3 2" />
+        <path className="la-venetian-mask__fx-lines-p" d="M6 11c1.5 0 2.5.5 3 2" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-venetian-mask__fx-ink" fill="currentColor" stroke="none" d="M4 6a2 2 0 0 0-2 2v4a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V8a2 2 0 0 0-2-2h-3a8 8 0 0 0-5 2 8 8 0 0 0-5-2z" />
       </g>
     </svg>
   )

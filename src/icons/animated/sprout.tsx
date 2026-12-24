@@ -6,77 +6,46 @@ export interface SproutIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Surprise harvest: somebody tugs at the sprout once, twice, and on the third pull it pops out of the ground with
-// a fat carrot on the end, crumbs of earth flying. It is admired and planted back (it leaves the frame on
-// purpose).
+// Growing: the seedling folds its leaves and draws down into the soil until only the bud shows, then the stem grows
+// up again and the leaves open, the left one first and the right one after it. The stem and right leaf are one Lucide
+// path, so stand-ins cut at the joint play the growth.
 const css = `
-.la-sprout { overflow: visible; }
-.la-sprout .la-sprout__fx-root { opacity: 0; }
-.la-sprout .la-sprout__ground { transform-box: view-box; transform-origin: 12px 21px; }
-.la-sprout .la-sprout__fx-crumb-1 { opacity: 0; }
-.la-sprout .la-sprout__fx-crumb-2 { opacity: 0; }
-.la-sprout .la-sprout__fx-crumb-3 { opacity: 0; }
-.la-sprout:hover .la-sprout__plant, .la-sprout.la-on .la-sprout__plant { animation: la-sprout-plant 1.16s both; }
-.la-sprout:hover .la-sprout__fx-root, .la-sprout.la-on .la-sprout__fx-root { animation: la-sprout-fx-root 1.16s both; }
-.la-sprout:hover .la-sprout__ground, .la-sprout.la-on .la-sprout__ground { animation: la-sprout-ground 1.16s both; }
-.la-sprout:hover .la-sprout__fx-crumb-1, .la-sprout.la-on .la-sprout__fx-crumb-1 { animation: la-sprout-fx-crumb-1 1.16s both; }
-.la-sprout:hover .la-sprout__fx-crumb-2, .la-sprout.la-on .la-sprout__fx-crumb-2 { animation: la-sprout-fx-crumb-2 1.16s both; }
-.la-sprout:hover .la-sprout__fx-crumb-3, .la-sprout.la-on .la-sprout__fx-crumb-3 { animation: la-sprout-fx-crumb-3 1.16s both; }
-@keyframes la-sprout-plant {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.76% { transform: translateY(-1.2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.66% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  23.28% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30.17% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  41.38% { transform: translateY(-9.6px); animation-timing-function: ease-out; }
-  46.55% { transform: translateY(-10.2px); animation-timing-function: steps(1, end); }
-  74.14% { transform: translateY(-10.2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.79% { transform: none; }
-  100% { transform: none; }
-}
-@keyframes la-sprout-fx-root {
+.la-sprout .la-sprout__fx-plant { opacity: 0; }
+.la-sprout .la-sprout__left { transform-box: view-box; transform-origin: 12px 13px; }
+.la-sprout .la-sprout__right { transform-box: view-box; transform-origin: 15px 9.3px; }
+.la-sprout:hover .la-sprout__whole, .la-sprout.la-on .la-sprout__whole { animation: la-sprout-whole 1.08s both; }
+.la-sprout:hover .la-sprout__fx-plant, .la-sprout.la-on .la-sprout__fx-plant { animation: la-sprout-plant 1.08s both; }
+.la-sprout:hover .la-sprout__grow, .la-sprout.la-on .la-sprout__grow { animation: la-sprout-grow 1.08s both; }
+.la-sprout:hover .la-sprout__left, .la-sprout.la-on .la-sprout__left { animation: la-sprout-left 1.08s both; }
+.la-sprout:hover .la-sprout__right, .la-sprout.la-on .la-sprout__right { animation: la-sprout-right 1.08s both; }
+@keyframes la-sprout-whole {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  30.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.79% { opacity: 0; }
-  100% { opacity: 0; }
+  97.41%, 100% { opacity: 1; }
 }
-@keyframes la-sprout-ground {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  87.07% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  90.52% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  99.14% { transform: none; }
-  100% { transform: none; }
+@keyframes la-sprout-plant {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.41%, 100% { opacity: 0; }
 }
-@keyframes la-sprout-fx-crumb-1 {
-  0% { opacity: 0; transform: translate(0px, 0px); animation-timing-function: steps(1, end); }
-  37.93% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.2, .8, .6, 1); }
-  46.55% { opacity: 1; transform: translate(-3px, -5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60.34% { opacity: 1; transform: translate(-5px, 1px); animation-timing-function: steps(1, end); }
-  60.43% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-sprout-grow {
+  0%, 5.56% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30.56%, 36.11% { transform: translate(0px, 7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.93%, 100% { transform: none; }
 }
-@keyframes la-sprout-fx-crumb-2 {
-  0% { opacity: 0; transform: translate(0px, 0px); animation-timing-function: steps(1, end); }
-  37.93% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.2, .8, .6, 1); }
-  46.55% { opacity: 1; transform: translate(3.3px, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60.34% { opacity: 1; transform: translate(5.5px, 1px); animation-timing-function: steps(1, end); }
-  60.43% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-sprout-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.3%, 51.85% { transform: scale(0.35); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  85.19%, 100% { transform: none; }
 }
-@keyframes la-sprout-fx-crumb-3 {
-  0% { opacity: 0; transform: translate(0px, 0px); animation-timing-function: steps(1, end); }
-  37.93% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.2, .8, .6, 1); }
-  46.55% { opacity: 1; transform: translate(4.8px, -2.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60.34% { opacity: 1; transform: translate(8px, 1px); animation-timing-function: steps(1, end); }
-  60.43% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-sprout-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.3%, 62.96% { transform: scale(0.35); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  97.22%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-sprout .la-sprout__plant, .la-sprout .la-sprout__fx-root, .la-sprout .la-sprout__ground, .la-sprout .la-sprout__fx-crumb-1, .la-sprout .la-sprout__fx-crumb-2, .la-sprout .la-sprout__fx-crumb-3 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sprout .la-sprout__whole, .la-sprout .la-sprout__fx-plant, .la-sprout .la-sprout__grow, .la-sprout .la-sprout__left, .la-sprout .la-sprout__right { animation: none !important; } }
 `
 
 export function SproutIcon({ size = 24, animate, className, ...props }: SproutIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-
+  const id = `la-sprout-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -93,28 +62,20 @@ export function SproutIcon({ size = 24, animate, className, ...props }: SproutIc
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-sprout-above-${uid}`}>
-          <path d="M-4-14h32v34H-4z" />
+        <clipPath id={`${id}-air`}>
+          <path d="M0 0h24v21H0z" />
         </clipPath>
-        <mask id={`la-sprout-rings-${uid}`} maskUnits="userSpaceOnUse" x="-10" y="-14" width="44" height="50">
-          <rect x="-10" y="-14" width="44" height="50" fill="#fff" stroke="none" />
-          <path stroke="#000" strokeWidth={1.1} d="M7 23.2h3.2M17 25h-3.6M7 26.7h3.4" />
-        </mask>
       </defs>
-      <path className="la-sprout__plant" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
-      <path className="la-sprout__plant" d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
-      <path className="la-sprout__ground" d="M5 21h14" />
-      <g clipPath={`url(#la-sprout-above-${uid})`}>
-        <g className="la-sprout__fx-root">
-          <g className="la-sprout__plant" mask={`url(#la-sprout-rings-${uid})`}>
-            <path className="la-sprout__fx-root-carrot" fill="currentColor" stroke="none" d="M12 20.3c2.7-1 5 .2 4.6 2.5-.5 2.9-2.3 5.5-3.7 7.2-.5.6-1.3.6-1.8 0-1.4-1.7-3.2-4.3-3.7-7.2-.4-2.3 1.9-3.5 4.6-2.5z" />
+      <path d="M5 21h14" />
+      <g clipPath={`url(#${id}-air)`}>
+        <g className="la-sprout__grow">
+          <path className="la-sprout__whole" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
+          <path className="la-sprout__left" d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" />
+          <g className="la-sprout__fx-plant">
+            <path className="la-sprout__fx-plant-stem" d="M16 9a4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" />
+            <path className="la-sprout__right la-sprout__fx-plant-right" d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4" />
           </g>
         </g>
-      </g>
-      <g fill="currentColor" stroke="none">
-        <circle className="la-sprout__fx-crumb-1" cx="8.5" cy="19" r="1.3" />
-        <circle className="la-sprout__fx-crumb-2" cx="15.5" cy="19" r="1.3" />
-        <circle className="la-sprout__fx-crumb-3" cx="16" cy="19.2" r="1" />
       </g>
     </svg>
   )

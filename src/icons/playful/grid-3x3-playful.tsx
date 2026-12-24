@@ -12,9 +12,20 @@ const css = `
 .la-grid-3x3-playful .la-grid-3x3-playful__fx-snake { opacity: 0; }
 .la-grid-3x3-playful:hover .la-grid-3x3-playful__fx-snake, .la-grid-3x3-playful.la-on .la-grid-3x3-playful__fx-snake { animation: la-grid-3x3-playful-snake 1.1s both; }
 @keyframes la-grid-3x3-playful-snake {
-  0% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: 18; animation-timing-function: steps(12, end); }
+  0% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: 18; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  8% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: 12; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: 6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  32% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -12; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -18; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -24; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -30; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -36; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -42; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -48; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   96% { opacity: 1; stroke-dasharray: 18 100; stroke-dashoffset: -54; animation-timing-function: steps(1, end); }
-  96.1%, 100% { opacity: 0; stroke-dasharray: 18 100; stroke-dashoffset: -54; }
+  96.09%, 100% { opacity: 0; stroke-dasharray: 18 100; stroke-dashoffset: -54; }
 }
 @media (prefers-reduced-motion: reduce) { .la-grid-3x3-playful .la-grid-3x3-playful__fx-snake { animation: none !important; } }
 `

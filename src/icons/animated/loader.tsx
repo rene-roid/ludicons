@@ -6,8 +6,8 @@ export interface LoaderIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Keys on a carousel: a beat runs round the clock twice, plunging one spoke after another toward the middle, fat as it
-// is struck and thin once it has passed; the second lap fills them all back in. Round and round without a seam.
+// Keys on a carousel: a beat runs round the clock twice, drawing one spoke after another toward the middle, bold as it
+// comes by and thin once it has passed; the second lap fills them all back in. Round and round without a seam.
 const css = `
 .la-loader .la-loader__s0 { --x: 0; --y: 1; --n: 0; }
 .la-loader .la-loader__s1 { --x: -.707; --y: .707; --n: 1; }
@@ -19,11 +19,10 @@ const css = `
 .la-loader .la-loader__s7 { --x: .707; --y: .707; --n: 7; }
 .la-loader:hover .la-loader__spoke, .la-loader.la-on .la-loader__spoke { animation: la-loader-spoke .78s calc(var(--n) * 60ms) both; }
 @keyframes la-loader-spoke {
-  0% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  6.41% { transform: translate(calc(var(--x) * 1.8px), calc(var(--y) * 1.8px)); stroke-width: 3.3; animation-timing-function: ease-in-out; }
-  51.28% { transform: none; stroke-width: 1; animation-timing-function: linear; }
-  61.54% { transform: none; stroke-width: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67.95% { transform: translate(calc(var(--x) * 1.8px), calc(var(--y) * 1.8px)); stroke-width: 3.3; animation-timing-function: ease-in-out; }
+  0% { transform: none; stroke-width: 2; animation-timing-function: ease-in-out; }
+  16% { transform: translate(calc(var(--x) * 1.6px), calc(var(--y) * 1.6px)); stroke-width: 3; animation-timing-function: ease-in-out; }
+  46%, 52% { transform: none; stroke-width: 1.2; animation-timing-function: ease-in-out; }
+  68% { transform: translate(calc(var(--x) * 1.6px), calc(var(--y) * 1.6px)); stroke-width: 3; animation-timing-function: ease-in-out; }
   100% { transform: none; stroke-width: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .la-loader .la-loader__spoke { animation: none !important; } }

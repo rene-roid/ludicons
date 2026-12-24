@@ -10,12 +10,12 @@ export interface BridgeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 // drop from it one after the other, and the two halves of the deck shoot out from the banks and lock together in the middle.
 const css = `
 .la-bridge .la-bridge__fx-deck-w, .la-bridge .la-bridge__fx-deck-e { opacity: 0; }
-.la-bridge:hover .la-bridge__cable, .la-bridge.la-on .la-bridge__cable { animation: la-bridge-cable 1s both; }
-.la-bridge:hover .la-bridge__deck, .la-bridge.la-on .la-bridge__deck { animation: la-bridge-deck 1s both; }
-.la-bridge:hover .la-bridge__fx-deck-w, .la-bridge.la-on .la-bridge__fx-deck-w { animation: la-bridge-deck-w 1s both; }
-.la-bridge:hover .la-bridge__fx-deck-e, .la-bridge.la-on .la-bridge__fx-deck-e { animation: la-bridge-deck-w 1s both; }
-.la-bridge:hover .la-bridge__hang-e, .la-bridge.la-on .la-bridge__hang-e { animation: la-bridge-hang-e 1s both; }
-.la-bridge:hover .la-bridge__hang-w, .la-bridge.la-on .la-bridge__hang-w { animation: la-bridge-hang-w 1s both; }
+.la-bridge:hover .la-bridge__cable, .la-bridge.la-on .la-bridge__cable { animation: la-bridge-cable .95s both; }
+.la-bridge:hover .la-bridge__deck, .la-bridge.la-on .la-bridge__deck { animation: la-bridge-deck .95s both; }
+.la-bridge:hover .la-bridge__fx-deck-w, .la-bridge.la-on .la-bridge__fx-deck-w { animation: la-bridge-deck-w .95s both; }
+.la-bridge:hover .la-bridge__fx-deck-e, .la-bridge.la-on .la-bridge__fx-deck-e { animation: la-bridge-deck-w .95s both; }
+.la-bridge:hover .la-bridge__hang-e, .la-bridge.la-on .la-bridge__hang-e { animation: la-bridge-hang-e .95s both; }
+.la-bridge:hover .la-bridge__hang-w, .la-bridge.la-on .la-bridge__hang-w { animation: la-bridge-hang-w .95s both; }
 @keyframes la-bridge-cable {
   0% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   22%, 27% { stroke-dasharray: 1.05 1.05; stroke-dashoffset: .84; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -23,14 +23,13 @@ const css = `
 }
 @keyframes la-bridge-deck {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  73% { opacity: 1; stroke-width: 3.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96%, 100% { opacity: 1; stroke-width: 2; }
+  86%, 100% { opacity: 1; }
 }
 @keyframes la-bridge-deck-w {
   0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  22%, 58% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .88; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  73% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  73.5%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  22%, 54% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .88; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  86% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  86.5%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @keyframes la-bridge-hang-e {
   0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }

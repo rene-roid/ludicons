@@ -45,7 +45,7 @@ const css = `
 @keyframes la-person-sitting-playful-tackle {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   2.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  89.67%, 100% { opacity: 0; }
+  99%, 100% { opacity: 0; }
 }
 @keyframes la-person-sitting-playful-tackle-rod {
   0%, 4% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 2 30; }
@@ -58,8 +58,7 @@ const css = `
   81.33% { opacity: 1; transform: rotate(-2deg); stroke-dasharray: 8.1 30; }
   82.67% { opacity: 1; transform: rotate(-4deg); stroke-dasharray: 5.3 30; }
   84% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 3.5 30; }
-  85.33% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 2.7 30; }
-  88%, 100% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: 2 30; }
+  89%, 100% { opacity: 1; transform: rotate(-5deg); stroke-dasharray: .01 30; }
 }
 @keyframes la-person-sitting-playful-tackle-line {
   0%, 4% { opacity: 1; transform: none; stroke-dasharray: 1 30; }
@@ -92,23 +91,22 @@ const css = `
   81.33% { opacity: 1; transform: translate(3.9px, -5.3px) rotate(-23deg); stroke-dasharray: 3.3 30; }
   82.67% { opacity: 1; transform: translate(2.1px, -2.9px) rotate(-74deg); stroke-dasharray: 2.9 30; }
   84% { opacity: 1; transform: translate(1px, -1.4px) rotate(-97deg); stroke-dasharray: 3.5 30; }
-  85.33% { opacity: 1; transform: translate(0.4px, -0.6px) rotate(-103deg); stroke-dasharray: 3.5 30; }
-  88% { opacity: 1; transform: rotate(-93deg); stroke-dasharray: 1.7 30; }
-  88.67%, 100% { opacity: 1; transform: none; stroke-dasharray: 1 30; }
+  88.9% { opacity: 1; transform: translate(-1.4px, 1.4px) rotate(-97deg); stroke-dasharray: .01 30; animation-timing-function: steps(1, end); }
+  89%, 100% { opacity: 0; transform: translate(-1.4px, 1.4px) rotate(-97deg); stroke-dasharray: .01 30; }
 }
 @keyframes la-person-sitting-playful-tackle-arm {
   0%, 41.33% { transform: none; }
   44% { transform: rotate(-25deg); }
   50.67%, 78.67% { transform: rotate(-31deg); }
-  85.33% { transform: rotate(-2deg); }
-  100% { transform: none; }
+  85.33% { transform: rotate(-2deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: rotate(70deg); }
 }
 @keyframes la-person-sitting-playful-tackle-arm2 {
   0%, 41.33% { transform: none; }
   44% { transform: rotate(35deg); }
   50.67%, 78.67% { transform: rotate(43deg); }
-  85.33% { transform: rotate(4deg); }
-  100% { transform: none; }
+  85.33% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: rotate(-76deg); }
 }
 @keyframes la-person-sitting-playful-fish {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
@@ -120,8 +118,7 @@ const css = `
   72.67% { opacity: 1; transform: translate(20px, 8.2px) rotate(10deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   77.33% { opacity: 1; transform: translate(20px, 8.2px) rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   84% { opacity: 1; transform: translate(20.4px, 13px) rotate(0deg); animation-timing-function: linear; }
-  88.67% { opacity: 1; transform: translate(20.4px, 20px) scale(.2); animation-timing-function: steps(1, end); }
-  88.73%, 100% { opacity: 0; transform: none; }
+  91%, 100% { opacity: 1; transform: translate(20.4px, 21px) rotate(0deg) scale(0); }
 }
 @keyframes la-person-sitting-playful-tackle-hold {
   0%, 41.33% { opacity: 1; transform: none; }
@@ -134,7 +131,8 @@ const css = `
   82.67% { opacity: 1; transform: translate(-0.3px, -0.6px); }
   84% { opacity: 1; transform: translate(-0.1px, -0.3px); }
   85.33% { opacity: 1; transform: translate(-0.1px, -0.1px); }
-  88.67%, 100% { opacity: 1; transform: none; }
+  88.9% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  89%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-person-sitting-playful-tackle-out {
   0% { opacity: 1; animation-timing-function: steps(1, end); }

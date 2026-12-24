@@ -63,9 +63,8 @@ const css = `
   70.98%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @keyframes la-webcam-off-playful-jolt {
-  0% { transform: none; animation-timing-function: linear; }
-  70.54% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 69% { transform: none; animation-timing-function: linear; }
+  75% { transform: translate(.8px, .8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   91.52%, 100% { transform: none; }
 }
 @keyframes la-webcam-off-playful-parts-hide {

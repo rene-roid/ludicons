@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface TabletIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,66 +6,47 @@ export interface TabletIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// The drawing tablet: a stylus comes in and draws a star on the screen in one go, stroke by stroke, without lifting;
-// as it leaves, the star fills up and gives a little leap, and then it is wiped away.
+// Swiped awake: the home mark widens into a handle and is swiped up the screen, uncovering six app tiles behind it;
+// then it comes back down over them to the home mark (as smartphone).
 const css = `
-.la-tablet { overflow: visible; }
-.la-tablet .la-tablet__fx-star, .la-tablet .la-tablet__fx-pen, .la-tablet .la-tablet__fx-star-fill { opacity: 0; }
-.la-tablet .la-tablet__fx-pen-in { offset-path: path("M9.06 13.95L12.00 4.90L14.94 13.95L7.24 8.35L16.76 8.35L9.06 13.95"); offset-rotate: 0deg; transform-box: view-box; transform-origin: 0px 0px; }
-.la-tablet .la-tablet__fx-star-pop { transform-box: view-box; transform-origin: 12px 10.5px; }
-.la-tablet:hover .la-tablet__fx-star, .la-tablet.la-on .la-tablet__fx-star { animation: la-tablet-fx-star 1.25s steps(1, end) both; }
-.la-tablet:hover .la-tablet__fx-star-line, .la-tablet.la-on .la-tablet__fx-star-line { animation: la-tablet-fx-star-line 1.25s both; }
-.la-tablet:hover .la-tablet__fx-pen, .la-tablet.la-on .la-tablet__fx-pen { animation: la-tablet-fx-pen 1.25s steps(1, end) both; }
-.la-tablet:hover .la-tablet__fx-pen-in, .la-tablet.la-on .la-tablet__fx-pen-in { animation: la-tablet-fx-pen-in 1.25s both; }
-.la-tablet:hover .la-tablet__fx-star-fill, .la-tablet.la-on .la-tablet__fx-star-fill { animation: la-tablet-fx-star-fill 1.25s steps(1, end) both; }
-.la-tablet:hover .la-tablet__fx-star-pop, .la-tablet.la-on .la-tablet__fx-star-pop { animation: la-tablet-fx-star-pop 1.25s both; }
-@keyframes la-tablet-fx-star {
-  0% { opacity: 0; }
-  15.2% { opacity: 1; }
-  94.4%, 100% { opacity: 0; }
+.la-tablet .la-tablet__fx-tiles, .la-tablet .la-tablet__fx-handle { opacity: 0; }
+.la-tablet .la-tablet__fx-handle { transform-box: view-box; transform-origin: 12px 18px; }
+.la-tablet:hover .la-tablet__home, .la-tablet.la-on .la-tablet__home { animation: la-tablet-home 1s both; }
+.la-tablet:hover .la-tablet__fx-handle, .la-tablet.la-on .la-tablet__fx-handle { animation: la-tablet-fx-handle 1s both; }
+.la-tablet:hover .la-tablet__fx-tiles, .la-tablet.la-on .la-tablet__fx-tiles { animation: la-tablet-fx-tiles 1s both; }
+.la-tablet:hover .la-tablet__cover, .la-tablet.la-on .la-tablet__cover { animation: la-tablet-cover 1s both; }
+@keyframes la-tablet-home {
+  0% { transform: none; animation-timing-function: linear; }
+  7% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36% { transform: translateY(-12.5px); animation-timing-function: linear; }
+  64% { transform: translateY(-12.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93% { transform: none; animation-timing-function: steps(1, end); }
+  93.1%, 100% { transform: none; }
 }
-@keyframes la-tablet-fx-star-line {
-  0% { stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  13.6% { stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  23.04% { stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  32.48% { stroke-dashoffset: 0.6; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.92% { stroke-dashoffset: 0.4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  51.36% { stroke-dashoffset: 0.2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60.8%, 100% { stroke-dashoffset: 0.0; }
+@keyframes la-tablet-fx-handle {
+  0% { opacity: 1; transform: scaleX(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  14% { opacity: 1; transform: none; animation-timing-function: linear; }
+  82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { opacity: 1; transform: scaleX(0); animation-timing-function: steps(1, end); }
+  96.1%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-tablet-fx-pen {
-  0% { opacity: 0; }
-  4% { opacity: 1; }
-  69.6%, 100% { opacity: 0; }
+@keyframes la-tablet-fx-tiles {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  93%, 100% { opacity: 0; }
 }
-@keyframes la-tablet-fx-pen-in {
-  0% { offset-distance: 0%; transform: translate(7px, -5px) scale(.5); animation-timing-function: steps(1, end); }
-  4% { offset-distance: 0%; transform: translate(7px, -5px) scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.6% { offset-distance: 0%; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  23.04% { offset-distance: 20%; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  32.48% { offset-distance: 40%; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.92% { offset-distance: 60%; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  51.36% { offset-distance: 80%; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60.8% { offset-distance: 100%; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.6%, 100% { offset-distance: 100%; transform: translate(8px, -7px) scale(.5); }
+@keyframes la-tablet-cover {
+  0% { transform: translateY(12.5px); animation-timing-function: linear; }
+  7% { transform: translateY(12.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36% { transform: none; animation-timing-function: linear; }
+  64% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93% { transform: translateY(12.5px); animation-timing-function: steps(1, end); }
+  93.1%, 100% { transform: none; }
 }
-@keyframes la-tablet-fx-star-fill {
-  0% { opacity: 0; }
-  61.6% { opacity: 1; }
-  94.4%, 100% { opacity: 0; }
-}
-@keyframes la-tablet-fx-star-pop {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  61.6% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67.2% { transform: scale(1.18); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  77.6% { transform: none; animation-timing-function: steps(1, end); }
-  85.6% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  94.4%, 100% { transform: scale(.15); }
-}
-@media (prefers-reduced-motion: reduce) { .la-tablet .la-tablet__fx-star, .la-tablet .la-tablet__fx-star-line, .la-tablet .la-tablet__fx-pen, .la-tablet .la-tablet__fx-pen-in, .la-tablet .la-tablet__fx-star-fill, .la-tablet .la-tablet__fx-star-pop { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-tablet .la-tablet__home, .la-tablet .la-tablet__fx-handle, .la-tablet .la-tablet__fx-tiles, .la-tablet .la-tablet__cover { animation: none !important; } }
 `
 
 export function TabletIcon({ size = 24, animate, className, ...props }: TabletIconProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -81,17 +62,19 @@ export function TabletIcon({ size = 24, animate, className, ...props }: TabletIc
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`la-tablet-shown-${uid}`}>
+          <path className="la-tablet__cover" d="M5 7.3h14v13H5z" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#la-tablet-shown-${uid})`}>
+        <path className="la-tablet__fx-tiles" fill="currentColor" stroke="none" d="M6.9 8.6h1.6a0.7 0.7 0 0 1 0.7 0.7v1.6a0.7 0.7 0 0 1-0.7 0.7h-1.6a0.7 0.7 0 0 1-0.7-0.7v-1.6a0.7 0.7 0 0 1 0.7-0.7zM6.9 12.9h1.6a0.7 0.7 0 0 1 0.7 0.7v1.6a0.7 0.7 0 0 1-0.7 0.7h-1.6a0.7 0.7 0 0 1-0.7-0.7v-1.6a0.7 0.7 0 0 1 0.7-0.7zM11.2 8.6h1.6a0.7 0.7 0 0 1 0.7 0.7v1.6a0.7 0.7 0 0 1-0.7 0.7h-1.6a0.7 0.7 0 0 1-0.7-0.7v-1.6a0.7 0.7 0 0 1 0.7-0.7zM11.2 12.9h1.6a0.7 0.7 0 0 1 0.7 0.7v1.6a0.7 0.7 0 0 1-0.7 0.7h-1.6a0.7 0.7 0 0 1-0.7-0.7v-1.6a0.7 0.7 0 0 1 0.7-0.7zM15.5 8.6h1.6a0.7 0.7 0 0 1 0.7 0.7v1.6a0.7 0.7 0 0 1-0.7 0.7h-1.6a0.7 0.7 0 0 1-0.7-0.7v-1.6a0.7 0.7 0 0 1 0.7-0.7zM15.5 12.9h1.6a0.7 0.7 0 0 1 0.7 0.7v1.6a0.7 0.7 0 0 1-0.7 0.7h-1.6a0.7 0.7 0 0 1-0.7-0.7v-1.6a0.7 0.7 0 0 1 0.7-0.7z" />
+      </g>
+      <g className="la-tablet__home">
+        <line x1="12" x2="12.01" y1="18" y2="18" />
+        <path className="la-tablet__fx-handle" d="M10.2 18h3.6" />
+      </g>
       <rect width="16" height="20" x="4" y="2" rx="2" ry="2" />
-      <line x1="12" x2="12.01" y1="18" y2="18" />
-      <g className="la-tablet__fx-star" strokeWidth={1.6}>
-        <g className="la-tablet__fx-star-pop">
-          <path className="la-tablet__fx-star-fill" fill="currentColor" d="M9.06 13.95L12.00 4.90L14.94 13.95L7.24 8.35L16.76 8.35L9.06 13.95z" />
-          <path className="la-tablet__fx-star-line" pathLength={1} strokeDasharray="1.05 1.1" d="M9.06 13.95L12.00 4.90L14.94 13.95L7.24 8.35L16.76 8.35L9.06 13.95" />
-        </g>
-      </g>
-      <g className="la-tablet__fx-pen" fill="currentColor" stroke="none">
-        <path className="la-tablet__fx-pen-in" d="M0 0 1-3.4 6.6-9a1.5 1.5 0 0 1 2.4 2.4L3.4-1z" />
-      </g>
     </svg>
   )
 }

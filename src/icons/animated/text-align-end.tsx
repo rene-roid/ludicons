@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface TextAlignEndIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,55 +6,40 @@ export interface TextAlignEndIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Typing right-aligned text: the lines are cleared to the right edge, and a caret that stays put there types them out
-// again, each keystroke pushing the line further to the left.
+// New words, same setting: the three lines change length twice as the text flows, always flush right, and end at
+// their own lengths. Stand-ins of the lines are cut to length by dash.
 const css = `
-.la-text-align-end .la-text-align-end__fx-caret { opacity: 0; }
-.la-text-align-end:hover .la-text-align-end__line-1, .la-text-align-end.la-on .la-text-align-end__line-1 { animation: la-text-align-end-line-1 1.15s both; }
-.la-text-align-end:hover .la-text-align-end__line-2, .la-text-align-end.la-on .la-text-align-end__line-2 { animation: la-text-align-end-line-2 1.15s both; }
-.la-text-align-end:hover .la-text-align-end__line-3, .la-text-align-end.la-on .la-text-align-end__line-3 { animation: la-text-align-end-line-3 1.15s both; }
-.la-text-align-end:hover .la-text-align-end__fx-caret, .la-text-align-end.la-on .la-text-align-end__fx-caret { animation: la-text-align-end-caret 1.15s steps(1, end) both; }
+.la-text-align-end .la-text-align-end__fx-line-1, .la-text-align-end .la-text-align-end__fx-line-2, .la-text-align-end .la-text-align-end__fx-line-3 { opacity: 0; }
+.la-text-align-end:hover .la-text-align-end__lines, .la-text-align-end.la-on .la-text-align-end__lines { animation: la-text-align-end-lines 1s both; }
+.la-text-align-end:hover .la-text-align-end__fx-line-1, .la-text-align-end.la-on .la-text-align-end__fx-line-1 { animation: la-text-align-end-line-1 1s both; }
+.la-text-align-end:hover .la-text-align-end__fx-line-2, .la-text-align-end.la-on .la-text-align-end__fx-line-2 { animation: la-text-align-end-line-2 1s both; }
+.la-text-align-end:hover .la-text-align-end__fx-line-3, .la-text-align-end.la-on .la-text-align-end__fx-line-3 { animation: la-text-align-end-line-3 1s both; }
+@keyframes la-text-align-end-lines {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  98.5%, 100% { opacity: 1; }
+}
 @keyframes la-text-align-end-line-1 {
-  0% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  14.1%, 19.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  20% { opacity: 1; stroke-dasharray: 5.94 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  26% { opacity: 1; stroke-dasharray: 12.06 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  32%, 100% { opacity: 1; stroke-dasharray: 19 60; stroke-dashoffset: 0; }
+  0%, 1% { opacity: 1; stroke-dasharray: 18.1 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27%, 33% { opacity: 1; stroke-dasharray: 10 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  57%, 64% { opacity: 1; stroke-dasharray: 14 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { opacity: 1; stroke-dasharray: 18.1 99; animation-timing-function: steps(1, end); }
+  98.5%, 100% { opacity: 0; stroke-dasharray: 18.1 99; }
 }
 @keyframes la-text-align-end-line-2 {
-  0% { opacity: 1; stroke-dasharray: 13 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  14.1%, 39.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  40% { opacity: 1; stroke-dasharray: 3.96 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  46% { opacity: 1; stroke-dasharray: 8.04 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  52%, 100% { opacity: 1; stroke-dasharray: 13 60; stroke-dashoffset: 0; }
+  0%, 3.5% { opacity: 1; stroke-dasharray: 12 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  30.5%, 36.5% { opacity: 1; stroke-dasharray: 18.1 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60.5%, 67.5% { opacity: 1; stroke-dasharray: 8 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.5% { opacity: 1; stroke-dasharray: 12 99; animation-timing-function: steps(1, end); }
+  98.5%, 100% { opacity: 0; stroke-dasharray: 12 99; }
 }
 @keyframes la-text-align-end-line-3 {
-  0% { opacity: 1; stroke-dasharray: 15 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  14% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  14.1%, 59.9% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  60% { opacity: 1; stroke-dasharray: 4.62 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  66% { opacity: 1; stroke-dasharray: 9.38 60; stroke-dashoffset: -0; animation-timing-function: steps(1, end); }
-  72%, 100% { opacity: 1; stroke-dasharray: 15 60; stroke-dashoffset: 0; }
+  0%, 7% { opacity: 1; stroke-dasharray: 14 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34%, 40% { opacity: 1; stroke-dasharray: 8 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64%, 71% { opacity: 1; stroke-dasharray: 18.1 99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97% { opacity: 1; stroke-dasharray: 14 99; animation-timing-function: steps(1, end); }
+  98.5%, 100% { opacity: 0; stroke-dasharray: 14 99; }
 }
-@keyframes la-text-align-end-caret {
-  0%, 13.9% { opacity: 0; transform: translate(21px, 5px); }
-  14% { opacity: 1; transform: translate(21px, 5px); }
-  20% { opacity: 1; transform: translate(21px, 5px); }
-  26% { opacity: 1; transform: translate(21px, 5px); }
-  32% { opacity: 1; transform: translate(21px, 5px); }
-  36% { opacity: 1; transform: translate(21px, 12px); }
-  40% { opacity: 1; transform: translate(21px, 12px); }
-  46% { opacity: 1; transform: translate(21px, 12px); }
-  52% { opacity: 1; transform: translate(21px, 12px); }
-  56% { opacity: 1; transform: translate(21px, 19px); }
-  60% { opacity: 1; transform: translate(21px, 19px); }
-  66% { opacity: 1; transform: translate(21px, 19px); }
-  72% { opacity: 1; transform: translate(21px, 19px); }
-  80%, 100% { opacity: 0; transform: translate(21px, 19px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-text-align-end .la-text-align-end__line-1, .la-text-align-end .la-text-align-end__line-2, .la-text-align-end .la-text-align-end__line-3, .la-text-align-end .la-text-align-end__fx-caret { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-text-align-end .la-text-align-end__lines, .la-text-align-end .la-text-align-end__fx-line-1, .la-text-align-end .la-text-align-end__fx-line-2, .la-text-align-end .la-text-align-end__fx-line-3 { animation: none !important; } }
 `
 
 export function TextAlignEndIcon({ size = 24, animate, className, ...props }: TextAlignEndIconProps) {
@@ -73,10 +58,14 @@ export function TextAlignEndIcon({ size = 24, animate, className, ...props }: Te
       {...props}
     >
       <style>{css}</style>
-      <path className="la-text-align-end__line-1" d="M21 5H3" />
-      <path className="la-text-align-end__line-2" d="M21 12H9" />
-      <path className="la-text-align-end__line-3" d="M21 19H7" />
-      <path className="la-text-align-end__fx-caret" d="M0-2.8v5.6" />
+      <g className="la-text-align-end__lines">
+        <path d="M21 5H3" />
+        <path d="M21 12H9" />
+        <path d="M21 19H7" />
+      </g>
+      <path className="la-text-align-end__fx-line-1" d="M21 5H3" />
+      <path className="la-text-align-end__fx-line-2" d="M21 12H3" />
+      <path className="la-text-align-end__fx-line-3" d="M21 19H3" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface MessageCircleOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,65 +6,66 @@ export interface MessageCircleOffIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Muted: the slash pulls out, the bubble heals and starts to say hi, like message-circle, an H, an i, but the slash strikes through it
-// and shuts it up in the middle of the word.
-// A whole bubble stands in for the cut one while it talks.
-// The bubble pops up out of the tip of its tail, as if it had just come in (shared by message-*).
+// Muted: the slash draws back, the gaps in the outline close and two lines are written, one after the other; then
+// the slash comes down through them, wiping them away as it goes and opening the gaps again. The gaps have their
+// own fillers, which grow out of the line that is really there.
 const css = `
-.la-message-circle-off .la-message-circle-off__bubble { transform-box: view-box; transform-origin: 2.3px 21.7px; }
-.la-message-circle-off .la-message-circle-off__fx-whole { opacity: 0; }
-.la-message-circle-off .la-message-circle-off__fx-h { opacity: 0; transform-box: view-box; transform-origin: 8.5px 16px; }
-.la-message-circle-off .la-message-circle-off__fx-i { opacity: 0; transform-box: view-box; transform-origin: 14.2px 16px; }
-.la-message-circle-off:hover .la-message-circle-off__jolt, .la-message-circle-off.la-on .la-message-circle-off__jolt { animation: la-message-circle-off-jolt 1.15s both; }
-.la-message-circle-off:hover .la-message-circle-off__bubble, .la-message-circle-off.la-on .la-message-circle-off__bubble { animation: la-message-circle-off-bubble 1.15s both; }
-.la-message-circle-off:hover .la-message-circle-off__cut, .la-message-circle-off.la-on .la-message-circle-off__cut { animation: la-message-circle-off-cut 1.15s both; }
-.la-message-circle-off:hover .la-message-circle-off__fx-whole, .la-message-circle-off.la-on .la-message-circle-off__fx-whole { animation: la-message-circle-off-whole 1.15s both; }
-.la-message-circle-off:hover .la-message-circle-off__fx-h, .la-message-circle-off.la-on .la-message-circle-off__fx-h { animation: la-message-circle-off-h 1.15s both; }
-.la-message-circle-off:hover .la-message-circle-off__fx-i, .la-message-circle-off.la-on .la-message-circle-off__fx-i { animation: la-message-circle-off-i 1.15s both; }
-.la-message-circle-off:hover .la-message-circle-off__slash, .la-message-circle-off.la-on .la-message-circle-off__slash { animation: la-message-circle-off-slash 1.15s both; }
-@keyframes la-message-circle-off-jolt {
-  0%, 69.48% { transform: none; animation-timing-function: steps(1, end); }
-  69.57% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.09%, 100% { transform: none; }
-}
-@keyframes la-message-circle-off-bubble {
-  0%, 11.3% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19.13% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.17%, 100% { transform: none; }
-}
-@keyframes la-message-circle-off-cut {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  9.57% { opacity: 0; animation-timing-function: steps(1, end); }
-  67.83%, 100% { opacity: 1; }
-}
-@keyframes la-message-circle-off-whole {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  9.57% { opacity: 1; animation-timing-function: steps(1, end); }
-  67.83%, 100% { opacity: 0; }
-}
-@keyframes la-message-circle-off-h {
-  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  20% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.43%, 64.7% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  64.78%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-message-circle-off-i {
-  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  35.65% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.09%, 67.3% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  67.39%, 100% { opacity: 0; transform: none; }
-}
+.la-message-circle-off .la-message-circle-off__fx-one { transform-box: view-box; transform-origin: 7.5px 10px; }
+.la-message-circle-off .la-message-circle-off__fx-two { transform-box: view-box; transform-origin: 7.5px 14px; }
+.la-message-circle-off .la-message-circle-off__fx-gap-1, .la-message-circle-off .la-message-circle-off__fx-gap-2, .la-message-circle-off .la-message-circle-off__fx-one, .la-message-circle-off .la-message-circle-off__fx-two { opacity: 0; }
+.la-message-circle-off:hover .la-message-circle-off__slash, .la-message-circle-off.la-on .la-message-circle-off__slash { animation: la-message-circle-off-slash 0.96s both; }
+.la-message-circle-off:hover .la-message-circle-off__fx-gap-1, .la-message-circle-off.la-on .la-message-circle-off__fx-gap-1 { animation: la-message-circle-off-gap-1 0.96s both; }
+.la-message-circle-off:hover .la-message-circle-off__fx-gap-2, .la-message-circle-off.la-on .la-message-circle-off__fx-gap-2 { animation: la-message-circle-off-gap-2 0.96s both; }
+.la-message-circle-off:hover .la-message-circle-off__fx-one, .la-message-circle-off.la-on .la-message-circle-off__fx-one { animation: la-message-circle-off-one 0.96s both; }
+.la-message-circle-off:hover .la-message-circle-off__fx-two, .la-message-circle-off.la-on .la-message-circle-off__fx-two { animation: la-message-circle-off-two 0.96s both; }
+.la-message-circle-off:hover .la-message-circle-off__wipe, .la-message-circle-off.la-on .la-message-circle-off__wipe { animation: la-message-circle-off-wipe 0.96s both; }
 @keyframes la-message-circle-off-slash {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11.3% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  11.39% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
-  60% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  69.57%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.88% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  21.98% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  64.58% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  93.75%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-message-circle-off .la-message-circle-off__jolt, .la-message-circle-off .la-message-circle-off__bubble, .la-message-circle-off .la-message-circle-off__cut, .la-message-circle-off .la-message-circle-off__fx-whole, .la-message-circle-off .la-message-circle-off__fx-h, .la-message-circle-off .la-message-circle-off__fx-i, .la-message-circle-off .la-message-circle-off__slash { animation: none !important; } }
+@keyframes la-message-circle-off-gap-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  15.63% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  68.75% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82.29% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  82.4%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; }
+}
+@keyframes la-message-circle-off-gap-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  3.13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  16.67% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  79.17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.71% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  92.81%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; }
+}
+@keyframes la-message-circle-off-one {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  20.83% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  36.46% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  90.5%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-message-circle-off-two {
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  33.33% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  47.92% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  90.5%, 100% { opacity: 0; transform: none; }
+}
+@keyframes la-message-circle-off-wipe {
+  0% { transform: none; animation-timing-function: linear; }
+  66.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  91% { transform: translate(17px, 17px); animation-timing-function: steps(1, end); }
+  91.1%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-message-circle-off .la-message-circle-off__slash, .la-message-circle-off .la-message-circle-off__fx-gap-1, .la-message-circle-off .la-message-circle-off__fx-gap-2, .la-message-circle-off .la-message-circle-off__fx-one, .la-message-circle-off .la-message-circle-off__fx-two, .la-message-circle-off .la-message-circle-off__wipe { animation: none !important; } }
 `
 
 export function MessageCircleOffIcon({ size = 24, animate, className, ...props }: MessageCircleOffIconProps) {
+  const id = `la-message-circle-off-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -80,18 +81,20 @@ export function MessageCircleOffIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <g className="la-message-circle-off__jolt">
-        <g className="la-message-circle-off__cut">
-          <path d="M4.93 4.929a10 10 0 0 0-1.938 11.412 2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 0 0 11.302-1.989" />
-          <path d="M8.35 2.69A10 10 0 0 1 21.3 15.65" />
-        </g>
-        <g className="la-message-circle-off__bubble">
-          <path className="la-message-circle-off__fx-whole" d="M3.086 17.509a2 2 0 0 0-.094-1.167 10 10 0 1 1 4.777 4.719 2 2 0 0 0-1.099-.092l-3.413.998a1 1 0 0 1-1.236-1.168z" />
-          <path className="la-message-circle-off__fx-h" d="M6.4 8v8M6.4 12h4.2M10.6 8v8" />
-          <path className="la-message-circle-off__fx-i" d="M14.2 11.8V16M14.2 8h.01" />
-        </g>
-        <path className="la-message-circle-off__slash" pathLength={1} d="m2 2 20 20" />
+      <defs>
+        <mask id={`${id}-said`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <path className="la-message-circle-off__wipe" fill="#fff" stroke="none" d="M14 -10 48 24 24 48 -10 14z" />
+        </mask>
+      </defs>
+      <path d="M4.93 4.929a10 10 0 0 0-1.938 11.412 2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 0 0 11.302-1.989" />
+      <path d="M8.35 2.69A10 10 0 0 1 21.3 15.65" />
+      <path className="la-message-circle-off__fx-gap-1" pathLength={1} d="M4.93 4.929A10 10 0 0 1 8.35 2.69" />
+      <path className="la-message-circle-off__fx-gap-2" pathLength={1} d="M19.071 19.072A10 10 0 0 0 21.3 15.65" />
+      <g mask={`url(#${id}-said)`}>
+        <path className="la-message-circle-off__fx-one" d="M7.5 10h9" />
+        <path className="la-message-circle-off__fx-two" d="M7.5 14h5" />
       </g>
+      <path className="la-message-circle-off__slash" pathLength={1} d="m2 2 20 20" />
     </svg>
   )
 }

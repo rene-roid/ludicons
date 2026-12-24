@@ -53,9 +53,9 @@ const css = `
   63.91% { opacity: 1; transform: translate(14px, 15.9px); animation-timing-function: linear; }
   67.6% { opacity: 1; transform: translate(16.59px, 17px); animation-timing-function: linear; }
   71.3% { opacity: 1; transform: translate(18.48px, 15px); animation-timing-function: linear; }
-  75% { opacity: 1; transform: translate(21px, 17px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  85.83% { opacity: 1; transform: translate(24px, 11px); animation-timing-function: steps(1, end); }
-  85.92%, 100% { opacity: 0; transform: translate(24px, 11px); }
+  75% { opacity: 1; transform: translate(21px, 17px); animation-timing-function: linear; }
+  80% { opacity: 1; transform: translate(23px, 13px); animation-timing-function: linear; }
+  94%, 100% { opacity: 0; transform: translate(24.6px, 9.8px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-signature .la-signature__ink, .la-signature .la-signature__fx-pen { animation: none !important; } }
 `

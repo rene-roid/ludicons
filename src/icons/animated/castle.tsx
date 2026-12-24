@@ -6,9 +6,8 @@ export interface CastleIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Evening at the castle: night comes down over the towers until it is one dark silhouette, somebody goes round and
-// the windows light up one after another, and last of all the gate; then day breaks from the ground up and the walls
-// are plain again.
+// Evening at the castle: as dusk comes down over the towers the windows light up one after another, last of all the
+// gate, and then day breaks from the ground up.
 const css = `
 .la-castle .la-castle__fx-night { opacity: 0; }
 .la-castle .la-castle__w0 { transform-box: view-box; transform-origin: 9.6px 8px; }
@@ -16,48 +15,47 @@ const css = `
 .la-castle .la-castle__w2 { transform-box: view-box; transform-origin: 5.8px 15.5px; }
 .la-castle .la-castle__w3 { transform-box: view-box; transform-origin: 18.2px 15.5px; }
 .la-castle .la-castle__gate { transform-box: view-box; transform-origin: 12px 21px; }
-.la-castle:hover .la-castle__fx-night, .la-castle.la-on .la-castle__fx-night { animation: la-castle-night 1.35s both, la-castle-night-show 1.35s both; }
-.la-castle:hover .la-castle__w0, .la-castle.la-on .la-castle__w0 { animation: la-castle-window-0 1.35s both; }
-.la-castle:hover .la-castle__w1, .la-castle.la-on .la-castle__w1 { animation: la-castle-window-1 1.35s both; }
-.la-castle:hover .la-castle__w2, .la-castle.la-on .la-castle__w2 { animation: la-castle-window-2 1.35s both; }
-.la-castle:hover .la-castle__w3, .la-castle.la-on .la-castle__w3 { animation: la-castle-window-3 1.35s both; }
-.la-castle:hover .la-castle__gate, .la-castle.la-on .la-castle__gate { animation: la-castle-gate 1.35s both; }
+.la-castle:hover .la-castle__fx-night, .la-castle.la-on .la-castle__fx-night { animation: la-castle-night 1s both, la-castle-night-show 1s both; }
+.la-castle:hover .la-castle__w0, .la-castle.la-on .la-castle__w0 { animation: la-castle-window-0 1s both; }
+.la-castle:hover .la-castle__w1, .la-castle.la-on .la-castle__w1 { animation: la-castle-window-1 1s both; }
+.la-castle:hover .la-castle__w2, .la-castle.la-on .la-castle__w2 { animation: la-castle-window-2 1s both; }
+.la-castle:hover .la-castle__w3, .la-castle.la-on .la-castle__w3 { animation: la-castle-window-3 1s both; }
+.la-castle:hover .la-castle__gate, .la-castle.la-on .la-castle__gate { animation: la-castle-gate 1s both; }
 @keyframes la-castle-night {
-  0% { transform: translate(0px, -20px); animation-timing-function: linear; }
-  1.48% { transform: translate(0px, -20px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  22.22% { transform: none; animation-timing-function: linear; }
-  74.81% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.56%, 100% { transform: translate(0px, -20px); }
+  0%, 1.48% { transform: translate(0px, -20px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  26% { transform: none; animation-timing-function: linear; }
+  54% { transform: none; animation-timing-function: cubic-bezier(.35, .15, .65, .9); }
+  97%, 100% { transform: translate(0px, -20px); }
 }
 @keyframes la-castle-night-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   1.11% { opacity: 1; animation-timing-function: steps(1, end); }
-  95.93%, 100% { opacity: 0; }
+  98%, 100% { opacity: 0; }
 }
 @keyframes la-castle-window-0 {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  28.15% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.07%, 100% { transform: none; }
+  9% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  16%, 100% { transform: none; }
 }
 @keyframes la-castle-window-1 {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  34.81% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.74%, 100% { transform: none; }
+  13% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  20%, 100% { transform: none; }
 }
 @keyframes la-castle-window-2 {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  41.48% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47.41%, 100% { transform: none; }
+  18% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  25%, 100% { transform: none; }
 }
 @keyframes la-castle-window-3 {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  48.15% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54.07%, 100% { transform: none; }
+  23% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 100% { transform: none; }
 }
 @keyframes la-castle-gate {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  55.56% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64.44%, 100% { transform: none; }
+  29% { transform: scale(0.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  42%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-castle .la-castle__fx-night, .la-castle .la-castle__w0, .la-castle .la-castle__w1, .la-castle .la-castle__w2, .la-castle .la-castle__w3, .la-castle .la-castle__gate { animation: none !important; } }
 `

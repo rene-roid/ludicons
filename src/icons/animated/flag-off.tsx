@@ -6,49 +6,44 @@ export interface FlagOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Flag removed: the slash pulls out, the flag closes up and turns solid from the pole outward; then the slash
-// strikes through it and it drops to an empty, cut outline at once.
+// Flag removed: the slash pulls out, the flag closes up and turns solid from the pole outward; then the slash is
+// drawn through it again and the ink runs out through the free edge. The gap beside the slash is cut by a mask that
+// runs with it.
 const css = `
-.la-flag-off .la-flag-off__fx-whole { opacity: 0; }
-.la-flag-off:hover .la-flag-off__cut, .la-flag-off.la-on .la-flag-off__cut { animation: la-flag-off-cut 0.9s both; }
-.la-flag-off:hover .la-flag-off__fx-whole, .la-flag-off.la-on .la-flag-off__fx-whole { animation: la-flag-off-whole 0.9s both; }
-.la-flag-off:hover .la-flag-off__fx-whole-ink, .la-flag-off.la-on .la-flag-off__fx-whole-ink { animation: la-flag-off-ink 0.9s both; }
-.la-flag-off:hover .la-flag-off__slash, .la-flag-off.la-on .la-flag-off__slash { animation: la-flag-off-slash 0.9s both; }
-.la-flag-off:hover .la-flag-off__swell, .la-flag-off.la-on .la-flag-off__swell { animation: la-flag-off-swell 0.9s both; }
+.la-flag-off .la-flag-off__fx-whole, .la-flag-off .la-flag-off__fx-ink { opacity: 0; }
+.la-flag-off:hover .la-flag-off__cut, .la-flag-off.la-on .la-flag-off__cut { animation: la-flag-off-cut 1.05s both; }
+.la-flag-off:hover .la-flag-off__fx-whole, .la-flag-off.la-on .la-flag-off__fx-whole { animation: la-flag-off-whole 1.05s both; }
+.la-flag-off:hover .la-flag-off__slash, .la-flag-off.la-on .la-flag-off__slash { animation: la-flag-off-slash 1.05s both; }
+.la-flag-off:hover .la-flag-off__fx-ink, .la-flag-off.la-on .la-flag-off__fx-ink { animation: la-flag-off-ink 1.05s both; }
 @keyframes la-flag-off-cut {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  12.22% { opacity: 0; animation-timing-function: steps(1, end); }
-  73.33%, 100% { opacity: 1; }
+  17.24% { opacity: 0; animation-timing-function: steps(1, end); }
+  47.62%, 100% { opacity: 1; }
 }
 @keyframes la-flag-off-whole {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  12.22% { opacity: 1; animation-timing-function: steps(1, end); }
-  73.33%, 100% { opacity: 0; }
-}
-@keyframes la-flag-off-ink {
-  0%, 14.44% { transform: translate(-18px, 0px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  41.11%, 100% { transform: none; }
+  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.19%, 100% { opacity: 0; }
 }
 @keyframes la-flag-off-slash {
-  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.89% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
-  19% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
-  61.11% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  73.33%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17.14% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  17.24% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  47.62% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.45, 0, .6, 1); }
+  61.9%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-flag-off-swell {
-  0%, 61.11% { stroke-width: 2px; animation-timing-function: steps(1, end); }
-  73.33%, 82.22% { stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.78%, 100% { stroke-width: 2px; }
+@keyframes la-flag-off-ink {
+  0% { opacity: 0; transform: translateX(-18px); animation-timing-function: steps(1, end); }
+  11.43% { opacity: 1; transform: translateX(-18px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  35.24%, 62.86% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  91.43% { opacity: 1; transform: translateX(18px); animation-timing-function: steps(1, end); }
+  91.62%, 100% { opacity: 0; transform: translateX(18px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-flag-off .la-flag-off__cut, .la-flag-off .la-flag-off__fx-whole, .la-flag-off .la-flag-off__fx-whole-ink, .la-flag-off .la-flag-off__slash, .la-flag-off .la-flag-off__swell { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-flag-off .la-flag-off__cut, .la-flag-off .la-flag-off__fx-whole, .la-flag-off .la-flag-off__slash, .la-flag-off .la-flag-off__fx-ink { animation: none !important; } }
 `
 
 export function FlagOffIcon({ size = 24, animate, className, ...props }: FlagOffIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const clothId = `la-flag-off-cloth-${uid}`
-  const gapId = `la-flag-off-gap-${uid}`
-
+  const id = `la-flag-off-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -65,12 +60,12 @@ export function FlagOffIcon({ size = 24, animate, className, ...props }: FlagOff
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={clothId}>
+        <clipPath id={`${id}-cloth`}>
           <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
         </clipPath>
-        <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={gapId}>
-          <path d="M0 0h24v24H0z" fill="#fff" stroke="none" />
-          <path className="la-flag-off__slash" pathLength={1} d="m2 2 20 20" stroke="#000" strokeWidth={6} />
+        <mask id={`${id}-gap`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-flag-off__slash" pathLength={1} stroke="#000" strokeWidth={5} d="m3.77 .23 20 20" />
         </mask>
       </defs>
       <g className="la-flag-off__cut">
@@ -78,15 +73,13 @@ export function FlagOffIcon({ size = 24, animate, className, ...props }: FlagOff
         <path d="M4 22V4" />
         <path d="M7.656 2H8c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10.347" />
       </g>
-      <g className="la-flag-off__fx-whole" mask={`url(#${gapId})`}>
-        <path className="la-flag-off__fx-whole-in" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
-        <g clipPath={`url(#${clothId})`}>
-          <path className="la-flag-off__fx-whole-ink" fill="currentColor" stroke="none" d="M3 0h18v18H3z" />
+      <g mask={`url(#${id}-gap)`}>
+        <path className="la-flag-off__fx-whole" d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
+        <g clipPath={`url(#${id}-cloth)`}>
+          <path className="la-flag-off__fx-ink" fill="currentColor" stroke="none" d="M3 0h18v18H3z" />
         </g>
       </g>
-      <g className="la-flag-off__swell">
-        <path className="la-flag-off__slash" pathLength={1} d="m2 2 20 20" />
-      </g>
+      <path className="la-flag-off__slash" pathLength={1} d="m2 2 20 20" />
     </svg>
   )
 }

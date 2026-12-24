@@ -6,36 +6,50 @@ export interface ContactIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Next contact: a new page comes down from the rings and pushes the person out at the bottom, and then the next person
-// comes up on it, head first and shoulders just behind.
+// Next contact: a new page comes down over the person, and behind it the next one is there, a solid avatar; then their
+// outline opens up, shoulders first and the head just behind.
 const css = `
 .la-contact .la-contact__fx-page { opacity: 0; }
-.la-contact:hover .la-contact__head, .la-contact.la-on .la-contact__head { animation: la-contact-head .75s both; }
-.la-contact:hover .la-contact__shoulders, .la-contact.la-on .la-contact__shoulders { animation: la-contact-shoulders .75s both; }
-.la-contact:hover .la-contact__fx-page, .la-contact.la-on .la-contact__fx-page { animation: la-contact-fx-page .75s both; }
-@keyframes la-contact-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28% { transform: translateY(17px); animation-timing-function: steps(1, end); }
-  34.667% { transform: translateY(17px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  78.667%, 100% { transform: none; }
-}
-@keyframes la-contact-shoulders {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28% { transform: translateY(17px); animation-timing-function: steps(1, end); }
-  41.333% { transform: translateY(6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  86.667%, 100% { transform: none; }
+.la-contact .la-contact__wipe { transform: translateY(-19px); }
+.la-contact .la-contact__fx-solid { opacity: 0; }
+.la-contact .la-contact__hollow-body { transform-box: view-box; transform-origin: 12px 21px; }
+.la-contact .la-contact__hollow-head { transform-box: view-box; transform-origin: 12px 10px; }
+.la-contact:hover .la-contact__fx-solid, .la-contact.la-on .la-contact__fx-solid { animation: la-contact-fx-solid 0.85s both; }
+.la-contact:hover .la-contact__fx-page, .la-contact.la-on .la-contact__fx-page { animation: la-contact-fx-page 0.85s both; }
+.la-contact:hover .la-contact__wipe, .la-contact.la-on .la-contact__wipe { animation: la-contact-wipe 0.85s both; }
+.la-contact:hover .la-contact__hollow-body, .la-contact.la-on .la-contact__hollow-body { animation: la-contact-hollow-body 0.85s both; }
+.la-contact:hover .la-contact__hollow-head, .la-contact.la-on .la-contact__hollow-head { animation: la-contact-hollow-head 0.85s both; }
+@keyframes la-contact-fx-solid {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.12% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.88% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
 @keyframes la-contact-fx-page {
-  0% { opacity: 0; transform: translateY(3.5px); animation-timing-function: steps(1, end); }
-  6.667% { opacity: 1; transform: translateY(3.5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28.667% { opacity: 1; transform: translateY(18px); animation-timing-function: steps(1, end); }
-  28.8%, 100% { opacity: 0; transform: translateY(18px); }
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40% { opacity: 1; transform: translateY(18px); animation-timing-function: steps(1, end); }
+  40.12%, 100% { opacity: 0; transform: translateY(18px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-contact .la-contact__head, .la-contact .la-contact__shoulders, .la-contact .la-contact__fx-page { animation: none !important; } }
+@keyframes la-contact-wipe {
+  0% { transform: translateY(-18px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40%, 100% { transform: none; }
+}
+@keyframes la-contact-hollow-body {
+  0%, 55.29% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  90.59%, 99.88% { transform: scale(0.9); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@keyframes la-contact-hollow-head {
+  0%, 63.53% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  98.82%, 99.88% { transform: scale(0.75); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-contact .la-contact__fx-solid, .la-contact .la-contact__fx-page, .la-contact .la-contact__wipe, .la-contact .la-contact__hollow-body, .la-contact .la-contact__hollow-head { animation: none !important; } }
 `
 
 export function ContactIcon({ size = 24, animate, className, ...props }: ContactIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-contact-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -52,17 +66,28 @@ export function ContactIcon({ size = 24, animate, className, ...props }: Contact
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-contact-page-${uid}`}>
-          <rect x="3" y="3" width="18" height="18" rx="2" />
+        <mask id={`${id}-hollow`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g fill="#000" stroke="none">
+            <path className="la-contact__hollow-body" d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2z" />
+            <circle className="la-contact__hollow-head" cx="12" cy="10" r="3" />
+          </g>
+        </mask>
+        <clipPath id={`${id}-page`}>
+          <path className="la-contact__wipe" d="M3 3h18v18H3z" />
         </clipPath>
       </defs>
-      <g clipPath={`url(#la-contact-page-${uid})`}>
-        <path className="la-contact__shoulders" d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
-        <circle className="la-contact__head" cx="12" cy="10" r="3" />
+      <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
+      <circle cx="12" cy="10" r="3" />
+      <g clipPath={`url(#${id}-page)`}>
+        <g className="la-contact__fx-solid" mask={`url(#${id}-hollow)`} fill="currentColor" stroke="none">
+          <path className="la-contact__fx-solid-body" d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2z" />
+          <circle className="la-contact__fx-solid-head" cx="12" cy="10" r="3" />
+        </g>
       </g>
+      <path className="la-contact__fx-page" d="M5 3h14" />
       <path d="M8 2v2" />
       <path d="M16 2v2" />
-      <path className="la-contact__fx-page" d="M4 3h16" />
       <rect x="3" y="3" width="18" height="18" rx="2" />
     </svg>
   )

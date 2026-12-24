@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface IceCreamConeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,63 +6,24 @@ export interface IceCreamConeIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Tossed and caught: the cone flips its scoop up into the air, where it turns a somersault, and catches it with a
-// splat; the ice cream runs down the sides in drips, a drop falls, and the drips are licked back up. The toss
-// leaves the frame.
+// Dipped: chocolate runs down over the scoop, dripping, until it is coated solid; it sets for a beat and is licked
+// off again.
 const css = `
-.la-ice-cream-cone { overflow: visible; }
-.la-ice-cream-cone .la-ice-cream-cone__scoop { transform-box: view-box; transform-origin: 12px 7px; }
-.la-ice-cream-cone .la-ice-cream-cone__fx-drip-a { opacity: 0; }
-.la-ice-cream-cone .la-ice-cream-cone__fx-drip-b { opacity: 0; }
-.la-ice-cream-cone .la-ice-cream-cone__fx-drop { opacity: 0; }
-.la-ice-cream-cone:hover .la-ice-cream-cone__cone, .la-ice-cream-cone.la-on .la-ice-cream-cone__cone { animation: la-ice-cream-cone-cone 1.2s both; }
-.la-ice-cream-cone:hover .la-ice-cream-cone__scoop, .la-ice-cream-cone.la-on .la-ice-cream-cone__scoop { animation: la-ice-cream-cone-scoop 1.2s both; }
-.la-ice-cream-cone:hover .la-ice-cream-cone__fx-drip-a, .la-ice-cream-cone.la-on .la-ice-cream-cone__fx-drip-a { animation: la-ice-cream-cone-drip-a 1.2s both; }
-.la-ice-cream-cone:hover .la-ice-cream-cone__fx-drip-b, .la-ice-cream-cone.la-on .la-ice-cream-cone__fx-drip-b { animation: la-ice-cream-cone-drip-b 1.2s both; }
-.la-ice-cream-cone:hover .la-ice-cream-cone__fx-drop, .la-ice-cream-cone.la-on .la-ice-cream-cone__fx-drop { animation: la-ice-cream-cone-drop 1.2s both; }
-@keyframes la-ice-cream-cone-cone {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  9% { transform: translateY(0.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15% { transform: none; animation-timing-function: steps(1, end); }
-  48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52% { transform: translateY(0.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64%, 100% { transform: none; }
+.la-ice-cream-cone .la-ice-cream-cone__fx-sauce { opacity: 0; }
+.la-ice-cream-cone:hover .la-ice-cream-cone__fx-sauce, .la-ice-cream-cone.la-on .la-ice-cream-cone__fx-sauce { animation: la-ice-cream-cone-sauce 1s both; }
+@keyframes la-ice-cream-cone-sauce {
+  0% { opacity: 1; transform: translateY(-11.5px); animation-timing-function: linear; }
+  4% { opacity: 1; transform: translateY(-11.5px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  43%, 60% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { opacity: 1; transform: translateY(-11.5px); animation-timing-function: steps(1, end); }
+  95%, 100% { opacity: 0; transform: translateY(-11.5px); }
 }
-@keyframes la-ice-cream-cone-scoop {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  9% { transform: translateY(0.9px); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
-  28% { transform: translateY(-7px) rotate(190deg); animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
-  48% { transform: rotate(360deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52% { transform: translateY(.9px) rotate(360deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  64% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
-  64.1%, 100% { transform: none; }
-}
-@keyframes la-ice-cream-cone-drip-a {
-  0% { opacity: 0; stroke-dasharray: .01 30; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  50% { opacity: 1; stroke-dasharray: .01 30; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  70% { opacity: 1; stroke-dasharray: 3.4 30; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; stroke-dasharray: 3.4 30; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92% { opacity: 1; stroke-dasharray: .01 30; animation-timing-function: steps(1, end); }
-  92.1%, 100% { opacity: 0; stroke-dasharray: .01 30; }
-}
-@keyframes la-ice-cream-cone-drip-b {
-  0% { opacity: 0; stroke-dasharray: .01 30; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  52% { opacity: 1; stroke-dasharray: .01 30; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  72% { opacity: 1; stroke-dasharray: 6 30; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; stroke-dasharray: 6 30; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92% { opacity: 1; stroke-dasharray: .01 30; animation-timing-function: steps(1, end); }
-  92.1%, 100% { opacity: 0; stroke-dasharray: .01 30; }
-}
-@keyframes la-ice-cream-cone-drop {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  86% { opacity: 1; transform: translateY(5px); animation-timing-function: steps(1, end); }
-  86.1%, 100% { opacity: 0; transform: translateY(5px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-ice-cream-cone .la-ice-cream-cone__cone, .la-ice-cream-cone .la-ice-cream-cone__scoop, .la-ice-cream-cone .la-ice-cream-cone__fx-drip-a, .la-ice-cream-cone .la-ice-cream-cone__fx-drip-b, .la-ice-cream-cone .la-ice-cream-cone__fx-drop { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-ice-cream-cone .la-ice-cream-cone__fx-sauce { animation: none !important; } }
 `
 
 export function IceCreamConeIcon({ size = 24, animate, className, ...props }: IceCreamConeIconProps) {
+  const id = `la-ice-cream-cone-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -78,14 +39,17 @@ export function IceCreamConeIcon({ size = 24, animate, className, ...props }: Ic
       {...props}
     >
       <style>{css}</style>
-      <path className="la-ice-cream-cone__fx-drip-a" d="M6 10.5v8" />
-      <path className="la-ice-cream-cone__fx-drip-b" d="M18 10.5v8" />
-      <circle className="la-ice-cream-cone__fx-drop" cx="18" cy="17" r="1.5" fill="currentColor" stroke="none" />
-      <path className="la-ice-cream-cone__cone" d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11" />
-      <g className="la-ice-cream-cone__scoop">
-        <path d="M17 7A5 5 0 0 0 7 7" />
-        <path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4" />
+      <defs>
+        <clipPath id={`${id}-scoop`}>
+          <path d="M7 7A5 5 0 0 1 17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4z" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id}-scoop)`}>
+        <path className="la-ice-cream-cone__fx-sauce" fill="currentColor" stroke="none" d="M4-9h16V11.8c-.6 0-.9.5-1.2 1-.7 1.2-1.9 1.2-2.4 0-.4-.9-1.6-.9-1.9 0-.4 1-1.7 1-2 0-.3-.8-1.5-.8-1.8 0-.4 1.6-2.4 1.6-2.7 0-.2-.9-1.2-.9-1.6-.2-.5.8-1.6.6-1.9-.2C4.7 12 4.3 11.8 4 11.8z" />
       </g>
+      <path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11" />
+      <path d="M17 7A5 5 0 0 0 7 7" />
+      <path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4" />
     </svg>
   )
 }

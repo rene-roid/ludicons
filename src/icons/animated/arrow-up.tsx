@@ -6,25 +6,25 @@ export interface ArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Thwack! It is drawn back like a bow, flies the way it points and sticks in an unseen target, quivering on the spot, then is tugged loose and slides back into place.
+// Drawn in and sent off: the shaft shortens as the arrow pulls back, stretches as the tip shoots off the way it
+// points, and the whole arrow glides home.
 const css = `
-.la-arrow-up__quiver { transform-box: view-box; transform-origin: 12px 5px; }
-.la-arrow-up:hover .la-arrow-up__arrow, .la-arrow-up.la-on .la-arrow-up__arrow { animation: la-arrow-up-thwack 1s both; }
-.la-arrow-up:hover .la-arrow-up__quiver, .la-arrow-up.la-on .la-arrow-up__quiver { animation: la-arrow-up-quiver 1s both; }
-@keyframes la-arrow-up-thwack {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  17%  { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  27%  { transform: translate(0px, -3.8px); animation-timing-function: ease-out; }
-  31%, 70% { transform: translate(0px, -3.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
+.la-arrow-up .la-arrow-up__shaft { transform-box: view-box; transform-origin: 12px 4px; }
+.la-arrow-up:hover .la-arrow-up__arrow, .la-arrow-up.la-on .la-arrow-up__arrow { animation: la-arrow-up-fly .8s both; }
+.la-arrow-up:hover .la-arrow-up__shaft, .la-arrow-up.la-on .la-arrow-up__shaft { animation: la-arrow-up-shaft .8s both; }
+@keyframes la-arrow-up-fly {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  46%, 52% { transform: translate(0px, -3.2px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  97%, 100% { transform: none; }
 }
-@keyframes la-arrow-up-quiver {
-  0%, 27% { transform: none; animation-timing-function: ease-out; }
-  31%  { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  37%  { transform: rotate(-5deg); animation-timing-function: ease-out; }
-  48%, 100% { transform: none; }
+@keyframes la-arrow-up-shaft {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24% { transform: scaleY(0.7); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  34% { transform: scaleY(1.2); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  50%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrow-up .la-arrow-up__arrow, .la-arrow-up .la-arrow-up__quiver { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-arrow-up .la-arrow-up__arrow, .la-arrow-up .la-arrow-up__shaft { animation: none !important; } }
 `
 
 export function ArrowUpIcon({ size = 24, animate, className, ...props }: ArrowUpIconProps) {
@@ -44,10 +44,8 @@ export function ArrowUpIcon({ size = 24, animate, className, ...props }: ArrowUp
     >
       <style>{css}</style>
       <g className="la-arrow-up__arrow">
-        <g className="la-arrow-up__quiver">
-          <path d="m5 12 7-7 7 7" />
-          <path d="M12 19V5" />
-        </g>
+        <path className="la-arrow-up__shaft" d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
       </g>
     </svg>
   )

@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CreativeCommonsIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,44 +6,40 @@ export interface CreativeCommonsIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// The terms of the licence, told by its own badges: use it, but credit the person (the BY figure hops into the
-// ring), and share it alike (the SA arrow runs a full lap round); then it is signed CC again.
+// Free to share: ink closes in from the ring until it is one solid seal, the two Cs are written on it in white, one
+// after the other, and the seal opens up again from the middle (as copyleft).
 const css = `
-.la-creative-commons .la-creative-commons__fx-by, .la-creative-commons .la-creative-commons__fx-share { opacity: 0; }
-.la-creative-commons .la-creative-commons__cc, .la-creative-commons .la-creative-commons__fx-share { transform-box: view-box; transform-origin: 12px 12px; }
-.la-creative-commons .la-creative-commons__fx-by { transform-box: view-box; transform-origin: 12px 20px; }
-.la-creative-commons:hover .la-creative-commons__cc, .la-creative-commons.la-on .la-creative-commons__cc { animation: la-creative-commons-cc 1.2s both; }
-.la-creative-commons:hover .la-creative-commons__fx-by, .la-creative-commons.la-on .la-creative-commons__fx-by { animation: la-creative-commons-fx-by 1.2s both; }
-.la-creative-commons:hover .la-creative-commons__fx-share, .la-creative-commons.la-on .la-creative-commons__fx-share { animation: la-creative-commons-fx-share 1.2s both; }
-@keyframes la-creative-commons-cc {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  9.17% { opacity: 1; transform: scale(.6); animation-timing-function: steps(1, end); }
-  9.25% { opacity: 0; transform: scale(.6); animation-timing-function: steps(1, end); }
-  80% { opacity: 1; transform: scale(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94.17% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+.la-creative-commons .la-creative-commons__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-creative-commons .la-creative-commons__fx-ink { opacity: 0; }
+.la-creative-commons .la-creative-commons__fx-cut-1, .la-creative-commons .la-creative-commons__fx-cut-2 { opacity: 0; }
+.la-creative-commons:hover .la-creative-commons__hole, .la-creative-commons.la-on .la-creative-commons__hole { animation: la-creative-commons-hole 1.05s both; }
+.la-creative-commons:hover .la-creative-commons__fx-ink, .la-creative-commons.la-on .la-creative-commons__fx-ink { animation: la-creative-commons-ink 1.05s both; }
+.la-creative-commons:hover .la-creative-commons__fx-cut-1, .la-creative-commons.la-on .la-creative-commons__fx-cut-1 { animation: la-creative-commons-cut-1 1.05s both; }
+.la-creative-commons:hover .la-creative-commons__fx-cut-2, .la-creative-commons.la-on .la-creative-commons__fx-cut-2 { animation: la-creative-commons-cut-2 1.05s both; }
+@keyframes la-creative-commons-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
+  16.19%, 70.48% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.14%, 100% { transform: none; }
 }
-@keyframes la-creative-commons-fx-by {
-  0% { opacity: 0; transform: scale(.5); animation-timing-function: steps(1, end); }
-  9.17% { opacity: 1; transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25.83% { opacity: 1; transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  32.5% { opacity: 1; transform: none; animation-timing-function: linear; }
-  41.67% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  41.75% { opacity: 0; transform: none; }
-  100% { opacity: 0; transform: none; }
+@keyframes la-creative-commons-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.33%, 100% { opacity: 0; }
 }
-@keyframes la-creative-commons-fx-share {
-  0% { opacity: 0; transform: rotate(70deg) scale(.7); animation-timing-function: steps(1, end); }
-  41.67% { opacity: 1; transform: rotate(70deg) scale(.7); animation-timing-function: cubic-bezier(.3, .3, .2, 1); }
-  73.33% { opacity: 1; transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  80% { opacity: 0; transform: rotate(-360deg); }
-  100% { opacity: 0; transform: rotate(-360deg); }
+@keyframes la-creative-commons-cut-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.35, .2, .4, 1); }
+  31%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-creative-commons .la-creative-commons__cc, .la-creative-commons .la-creative-commons__fx-by, .la-creative-commons .la-creative-commons__fx-share { animation: none !important; } }
+@keyframes la-creative-commons-cut-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  23% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.35, .2, .4, 1); }
+  45%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-creative-commons .la-creative-commons__hole, .la-creative-commons .la-creative-commons__fx-ink, .la-creative-commons .la-creative-commons__fx-cut-1, .la-creative-commons .la-creative-commons__fx-cut-2 { animation: none !important; } }
 `
 
 export function CreativeCommonsIcon({ size = 24, animate, className, ...props }: CreativeCommonsIconProps) {
+  const id = `la-creative-commons-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -59,15 +55,26 @@ export function CreativeCommonsIcon({ size = 24, animate, className, ...props }:
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-creative-commons__fx-cut-1" pathLength={1} d="M10 9.3a2.8 2.8 0 0 0-3.5 1 3.1 3.1 0 0 0 0 3.4 2.7 2.7 0 0 0 3.5 1" />
+            <path className="la-creative-commons__fx-cut-2" pathLength={1} d="M17 9.3a2.8 2.8 0 0 0-3.5 1 3.1 3.1 0 0 0 0 3.4 2.7 2.7 0 0 0 3.5 1" />
+            <circle className="la-creative-commons__hole" cx="12" cy="12" r="10" fill="#000" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle className="la-creative-commons__hole" cx="12" cy="12" r="10" fill="#fff" stroke="#fff" />
+        </mask>
+      </defs>
       <circle cx="12" cy="12" r="10" />
-      <g className="la-creative-commons__cc">
+      <g mask={`url(#${id}-bare)`}>
         <path d="M10 9.3a2.8 2.8 0 0 0-3.5 1 3.1 3.1 0 0 0 0 3.4 2.7 2.7 0 0 0 3.5 1" />
         <path d="M17 9.3a2.8 2.8 0 0 0-3.5 1 3.1 3.1 0 0 0 0 3.4 2.7 2.7 0 0 0 3.5 1" />
       </g>
-      <path className="la-creative-commons__fx-by" fill="currentColor" stroke="none" d="M9.9 7.2a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0-4.2 0zM10 10.2h4a1.6 1.6 0 0 1 1.6 1.6v3a.6.6 0 0 1-.6.6h-.8v3.2a.8.8 0 0 1-.8.8h-2.8a.8.8 0 0 1-.8-.8v-3.2H9a.6.6 0 0 1-.6-.6v-3a1.6 1.6 0 0 1 1.6-1.6z" />
-      <g className="la-creative-commons__fx-share">
-        <path className="la-creative-commons__fx-share-loop" strokeWidth={2.2} d="M8.3 15.4a5 5 0 1 0-1.2-4.4" />
-        <path className="la-creative-commons__fx-share-head" fill="currentColor" strokeWidth={1.4} d="M4.9 10.2h4.4L7.1 12.8z" />
+      <g mask={`url(#${id}-ink)`}>
+        <circle className="la-creative-commons__fx-ink" cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

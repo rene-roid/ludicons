@@ -11,8 +11,9 @@ export interface SearchPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 // cheep, and ducks away again.
 const css = `
 .la-search-playful .la-search-playful__eyes { transform-box: view-box; transform-origin: 11px 9.6px; }
-.la-search-playful .la-search-playful__fx-beak { transform-box: view-box; transform-origin: 11px 12.6px; }
-.la-search-playful .la-search-playful__fx-print-1, .la-search-playful .la-search-playful__fx-print-2, .la-search-playful .la-search-playful__fx-print-3, .la-search-playful .la-search-playful__fx-bird, .la-search-playful .la-search-playful__fx-shut, .la-search-playful .la-search-playful__fx-open { opacity: 0; }
+.la-search-playful .la-search-playful__fx-print-1, .la-search-playful .la-search-playful__fx-print-2, .la-search-playful .la-search-playful__fx-print-3, .la-search-playful .la-search-playful__fx-bird { opacity: 0; }
+.la-search-playful:hover .la-search-playful__lower, .la-search-playful.la-on .la-search-playful__lower { animation: la-search-playful-lower 1.5s both; }
+.la-search-playful:hover .la-search-playful__upper, .la-search-playful.la-on .la-search-playful__upper { animation: la-search-playful-upper 1.5s both; }
 .la-search-playful:hover .la-search-playful__lens, .la-search-playful.la-on .la-search-playful__lens { animation: la-search-playful-lens 1.5s both; }
 .la-search-playful:hover .la-search-playful__trail, .la-search-playful.la-on .la-search-playful__trail { animation: la-search-playful-trail 1.5s both; }
 .la-search-playful:hover .la-search-playful__fx-print-1, .la-search-playful.la-on .la-search-playful__fx-print-1 { animation: la-search-playful-show-print-1 1.5s both; }
@@ -21,8 +22,6 @@ const css = `
 .la-search-playful:hover .la-search-playful__bird, .la-search-playful.la-on .la-search-playful__bird { animation: la-search-playful-bird 1.5s both; }
 .la-search-playful:hover .la-search-playful__fx-bird, .la-search-playful.la-on .la-search-playful__fx-bird { animation: la-search-playful-show-bird 1.5s both; }
 .la-search-playful:hover .la-search-playful__eyes, .la-search-playful.la-on .la-search-playful__eyes { animation: la-search-playful-eyes 1.5s both; }
-.la-search-playful:hover .la-search-playful__fx-shut, .la-search-playful.la-on .la-search-playful__fx-shut { animation: la-search-playful-show-shut 1.5s both; }
-.la-search-playful:hover .la-search-playful__fx-open, .la-search-playful.la-on .la-search-playful__fx-open { animation: la-search-playful-show-open 1.5s both; }
 @keyframes la-search-playful-lens {
   0% { transform: none; animation-timing-function: linear; }
   41.333% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -54,14 +53,14 @@ const css = `
   0% { transform: translateY(15px); animation-timing-function: linear; }
   31.333% { transform: translateY(15px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   43.333% { transform: none; animation-timing-function: linear; }
-  82.667% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  91.333% { transform: translateY(15px); animation-timing-function: steps(1, end); }
-  94%, 100% { transform: none; }
+  82.667% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97% { transform: translateY(15px); animation-timing-function: steps(1, end); }
+  98%, 100% { transform: none; }
 }
 @keyframes la-search-playful-show-bird {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   31.333% { opacity: 1; animation-timing-function: steps(1, end); }
-  91.333%, 100% { opacity: 0; }
+  97%, 100% { opacity: 0; }
 }
 @keyframes la-search-playful-eyes {
   0% { transform: none; animation-timing-function: linear; }
@@ -70,23 +69,21 @@ const css = `
   56.667% { transform: scale(1, .12); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   60%, 100% { transform: none; }
 }
-@keyframes la-search-playful-show-shut {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.333% { opacity: 1; animation-timing-function: steps(1, end); }
-  64% { opacity: 0; animation-timing-function: steps(1, end); }
-  69.333% { opacity: 1; animation-timing-function: steps(1, end); }
-  73.333% { opacity: 0; animation-timing-function: steps(1, end); }
-  78.667% { opacity: 1; animation-timing-function: steps(1, end); }
-  91.333%, 100% { opacity: 0; }
+@keyframes la-search-playful-upper {
+  0%, 61% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  65.5% { transform: translateY(-.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 71% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.5% { transform: translateY(-.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
-@keyframes la-search-playful-show-open {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; animation-timing-function: steps(1, end); }
-  69.333% { opacity: 0; animation-timing-function: steps(1, end); }
-  73.333% { opacity: 1; animation-timing-function: steps(1, end); }
-  78.667%, 100% { opacity: 0; }
+@keyframes la-search-playful-lower {
+  0%, 61% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  65.5% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 71% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.5% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  80%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-search-playful .la-search-playful__lens, .la-search-playful .la-search-playful__trail, .la-search-playful .la-search-playful__fx-print-1, .la-search-playful .la-search-playful__fx-print-2, .la-search-playful .la-search-playful__fx-print-3, .la-search-playful .la-search-playful__bird, .la-search-playful .la-search-playful__fx-bird, .la-search-playful .la-search-playful__eyes, .la-search-playful .la-search-playful__fx-shut, .la-search-playful .la-search-playful__fx-open { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-search-playful .la-search-playful__lower, .la-search-playful .la-search-playful__upper, .la-search-playful .la-search-playful__lens, .la-search-playful .la-search-playful__trail, .la-search-playful .la-search-playful__fx-print-1, .la-search-playful .la-search-playful__fx-print-2, .la-search-playful .la-search-playful__fx-print-3, .la-search-playful .la-search-playful__bird, .la-search-playful .la-search-playful__fx-bird, .la-search-playful .la-search-playful__eyes { animation: none !important; } }
 `
 
 export function SearchPlayfulIcon({ size = 24, animate, className, ...props }: SearchPlayfulIconProps) {
@@ -127,8 +124,12 @@ export function SearchPlayfulIcon({ size = 24, animate, className, ...props }: S
               <circle className="la-search-playful__fx-bird" cx="7.7" cy="9.6" r="1.4" />
               <circle className="la-search-playful__fx-bird" cx="14.3" cy="9.6" r="1.4" />
             </g>
-            <path className="la-search-playful__fx-shut" d="m11 10.9 2.4 1.7L11 15.2l-2.4-2.6z" />
-            <path className="la-search-playful__fx-open" d="m11 9.9 2.6 2.1H8.4zM8.4 13.4h5.2L11 16.6z" />
+            <g className="la-search-playful__upper">
+              <path className="la-search-playful__fx-bird" d="M11 10.3 13.6 12.7H8.4z" />
+            </g>
+            <g className="la-search-playful__lower">
+              <path className="la-search-playful__fx-bird" d="M8.4 12.6h5.2L11 15.6z" />
+            </g>
           </g>
         </g>
       </g>

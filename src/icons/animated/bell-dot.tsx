@@ -6,23 +6,20 @@ export interface BellDotIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// A notification lands: the dot crouches, hops up and drops back onto the bell with a squash, and the jolt sets it ringing: it swings hard from the top of its dome, the trailing clapper whacks the side at every turn and the bell shivers with each blow until it hangs still.
+// A notification lands: the dot hops up and drops back onto the bell, and the knock sets it ringing: it swings from the top of its
+// dome with the clapper trailing behind, less with every swing, until it hangs still.
 const css = `
 .la-bell-dot { overflow: visible; }
-.la-bell-dot .la-bell-dot__swing, .la-bell-dot .la-bell-dot__shiver { transform-box: view-box; transform-origin: 12px 3px; }
+.la-bell-dot .la-bell-dot__swing { transform-box: view-box; transform-origin: 12px 3px; }
 .la-bell-dot .la-bell-dot__clapper { transform-box: view-box; transform-origin: 12px 5px; }
 .la-bell-dot:hover .la-bell-dot__swing, .la-bell-dot.la-on .la-bell-dot__swing { animation: la-bell-dot-swing 1.2s both; }
-.la-bell-dot:hover .la-bell-dot__shiver, .la-bell-dot.la-on .la-bell-dot__shiver { animation: la-bell-dot-shiver 1.2s linear both; }
 .la-bell-dot:hover .la-bell-dot__clapper, .la-bell-dot.la-on .la-bell-dot__clapper { animation: la-bell-dot-clapper 1.2s linear both; }
-.la-bell-dot .la-bell-dot__dot { transform-box: fill-box; transform-origin: 50% 100%; }
+.la-bell-dot .la-bell-dot__dot { transform-box: fill-box; }
 .la-bell-dot:hover .la-bell-dot__dot, .la-bell-dot.la-on .la-bell-dot__dot { animation: la-bell-dot-dot 1.2s both; }
 @keyframes la-bell-dot-dot {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  9.17% { transform: scale(1.2, .78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.17% { transform: translateY(-2.4px) scale(.88, 1.14); animation-timing-function: ease-out; }
-  20% { transform: translateY(-3.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  27.5% { transform: scale(1.24, .74); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  44.17%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
+  15% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  28%, 100% { transform: none; }
 }
 @keyframes la-bell-dot-swing {
   0%, 27.5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
@@ -31,18 +28,6 @@ const css = `
   64.17% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   74.17% { transform: rotate(4.5deg); animation-timing-function: cubic-bezier(.25, .55, .45, 1); }
   86.67%, 100% { transform: none; }
-}
-@keyframes la-bell-dot-shiver {
-  0% { transform: none; }
-  54.17% { transform: none; }
-  56% { transform: rotate(2.4deg); }
-  57.83% { transform: rotate(-1.8deg); animation-timing-function: ease-out; }
-  60.67% { transform: none; }
-  64.17% { transform: none; }
-  66% { transform: rotate(1.8deg); }
-  67.83% { transform: rotate(-1.35deg); animation-timing-function: ease-out; }
-  70.67% { transform: none; }
-  100% { transform: none; }
 }
 @keyframes la-bell-dot-clapper {
   0%, 27.5% { transform: none; }
@@ -68,7 +53,7 @@ const css = `
   77.5% { transform: rotate(7.16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   90%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bell-dot .la-bell-dot__swing, .la-bell-dot .la-bell-dot__shiver, .la-bell-dot .la-bell-dot__clapper, .la-bell-dot .la-bell-dot__dot { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bell-dot .la-bell-dot__swing, .la-bell-dot .la-bell-dot__clapper, .la-bell-dot .la-bell-dot__dot { animation: none !important; } }
 `
 
 export function BellDotIcon({ size = 24, animate, className, ...props }: BellDotIconProps) {
@@ -88,11 +73,9 @@ export function BellDotIcon({ size = 24, animate, className, ...props }: BellDot
     >
       <style>{css}</style>
       <g className="la-bell-dot__swing">
-        <g className="la-bell-dot__shiver">
-          <path d="M11.68 2.009A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673c-.824-.85-1.678-1.731-2.21-3.348" />
-          <circle className="la-bell-dot__dot" cx="18" cy="5" r="3" />
-          <path className="la-bell-dot__clapper" d="M10.268 21a2 2 0 0 0 3.464 0" />
-        </g>
+        <path d="M11.68 2.009A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673c-.824-.85-1.678-1.731-2.21-3.348" />
+        <circle className="la-bell-dot__dot" cx="18" cy="5" r="3" />
+        <path className="la-bell-dot__clapper" d="M10.268 21a2 2 0 0 0 3.464 0" />
       </g>
     </svg>
   )

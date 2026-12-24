@@ -58,10 +58,10 @@ const css = `
 @keyframes la-kanban-tick {
   0% { opacity: 0; stroke-dasharray: 2 40; animation-timing-function: steps(1, end); }
   63.33% { opacity: 1; stroke-dasharray: 2 40; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  73.33% { opacity: 1; stroke-dasharray: 11 40; animation-timing-function: linear; }
-  90% { opacity: 1; stroke-dasharray: 11 40; animation-timing-function: steps(1, end); }
-  90.08% { opacity: 0; stroke-dasharray: 11 40; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-dasharray: 2 40; }
+  73.33% { opacity: 1; stroke-dasharray: 11 40; stroke-dashoffset: 0; animation-timing-function: linear; }
+  82% { opacity: 1; stroke-dasharray: 11 40; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  97% { opacity: 1; stroke-dasharray: 11 40; stroke-dashoffset: -11; animation-timing-function: steps(1, end); }
+  97.08%, 100% { opacity: 0; stroke-dasharray: 2 40; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-kanban .la-kanban__todo, .la-kanban .la-kanban__done, .la-kanban .la-kanban__fx-card, .la-kanban .la-kanban__fx-card-lift, .la-kanban .la-kanban__fx-tick { animation: none !important; } }
 `

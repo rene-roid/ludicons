@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface RectangleEllipsisIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,72 +6,50 @@ export interface RectangleEllipsisIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// A password is typed again: the three dots are selected one by one from the right, turning white on solid ink, and
-// deleted at a stroke; a text cursor stands in the empty field, and then every key that is pressed shows its
-// character for a moment, 7, x, o, before it hides behind a dot.
+// Typed into a field: the dots are deleted from the right, a text cursor opens where the first one stood, steps
+// along and leaves the dots behind it one after another, and closes into the last one.
 const css = `
-.la-rectangle-ellipsis .la-rectangle-ellipsis__fx-select { opacity: 0; }
+.la-rectangle-ellipsis .la-rectangle-ellipsis__one { transform-box: view-box; transform-origin: 7px 12px; }
+.la-rectangle-ellipsis .la-rectangle-ellipsis__two { transform-box: view-box; transform-origin: 12px 12px; }
+.la-rectangle-ellipsis .la-rectangle-ellipsis__three { transform-box: view-box; transform-origin: 17px 12px; }
 .la-rectangle-ellipsis .la-rectangle-ellipsis__fx-caret { opacity: 0; }
-.la-rectangle-ellipsis .la-rectangle-ellipsis__fx-key-1 { opacity: 0; }
-.la-rectangle-ellipsis .la-rectangle-ellipsis__fx-key-2 { opacity: 0; }
-.la-rectangle-ellipsis .la-rectangle-ellipsis__fx-key-3 { opacity: 0; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__l, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__l { animation: la-rectangle-ellipsis-dot-l 1.35s both; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__m, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__m { animation: la-rectangle-ellipsis-dot-m 1.35s both; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__r, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__r { animation: la-rectangle-ellipsis-dot-r 1.35s both; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__fx-select, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__fx-select { animation: la-rectangle-ellipsis-select 1.35s both; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__fx-key-1, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__fx-key-1 { animation: la-rectangle-ellipsis-key-1 1.35s both; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__fx-key-2, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__fx-key-2 { animation: la-rectangle-ellipsis-key-2 1.35s both; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__fx-key-3, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__fx-key-3 { animation: la-rectangle-ellipsis-key-3 1.35s both; }
-.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__fx-caret, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__fx-caret { animation: la-rectangle-ellipsis-caret 1.35s both; }
-@keyframes la-rectangle-ellipsis-dot-l {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  17% { opacity: 0; animation-timing-function: steps(1, end); }
-  52%, 100% { opacity: 1; }
+.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__three, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__three { animation: la-rectangle-ellipsis-three 0.9s both; }
+.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__two, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__two { animation: la-rectangle-ellipsis-two 0.9s both; }
+.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__one, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__one { animation: la-rectangle-ellipsis-one 0.9s both; }
+.la-rectangle-ellipsis:hover .la-rectangle-ellipsis__fx-caret, .la-rectangle-ellipsis.la-on .la-rectangle-ellipsis__fx-caret { animation: la-rectangle-ellipsis-fx-caret 0.9s both; }
+@keyframes la-rectangle-ellipsis-three {
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  12.22% { transform: scale(0); animation-timing-function: steps(1, end); }
+  93.33%, 100% { transform: none; }
 }
-@keyframes la-rectangle-ellipsis-dot-m {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  11% { opacity: 0; animation-timing-function: steps(1, end); }
-  66%, 100% { opacity: 1; }
+@keyframes la-rectangle-ellipsis-two {
+  0%, 6.67% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  18.89% { transform: scale(0); animation-timing-function: steps(1, end); }
+  55.56% { transform: scale(.2); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  66.67%, 100% { transform: none; }
 }
-@keyframes la-rectangle-ellipsis-dot-r {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  5% { opacity: 0; animation-timing-function: steps(1, end); }
-  80%, 100% { opacity: 1; }
+@keyframes la-rectangle-ellipsis-one {
+  0%, 13.33% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  25.56% { transform: scale(0); animation-timing-function: steps(1, end); }
+  40% { transform: scale(.2); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  51.11%, 100% { transform: none; }
 }
-@keyframes la-rectangle-ellipsis-select {
-  0% { opacity: 0; transform: translateX(11.5px); animation-timing-function: steps(1, end); }
-  5% { opacity: 1; transform: translateX(11.5px); animation-timing-function: steps(1, end); }
-  11% { opacity: 1; transform: translateX(6.5px); animation-timing-function: steps(1, end); }
-  17% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  28%, 100% { opacity: 0; transform: none; }
+@keyframes la-rectangle-ellipsis-fx-caret {
+  0% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: -.5; transform: none; animation-timing-function: steps(1, end); }
+  25.56% { opacity: 1; stroke-dasharray: 0 2; stroke-dashoffset: -.5; transform: none; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  34.44% { opacity: 1; stroke-dasharray: 1.02 2; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38.89% { opacity: 1; stroke-dasharray: 1.02 2; stroke-dashoffset: 0; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  47.78% { opacity: 1; stroke-dasharray: 1.02 2; stroke-dashoffset: 0; transform: translateX(5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54.44% { opacity: 1; stroke-dasharray: 1.02 2; stroke-dashoffset: 0; transform: translateX(5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.33% { opacity: 1; stroke-dasharray: 1.02 2; stroke-dashoffset: 0; transform: translateX(10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72.22% { opacity: 1; stroke-dasharray: 1.02 2; stroke-dashoffset: 0; transform: translateX(10px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.33% { opacity: 1; stroke-dasharray: 0 2; stroke-dashoffset: -.5; transform: translateX(10px); animation-timing-function: steps(1, end); }
+  93.56%, 100% { opacity: 0; stroke-dasharray: 0 2; stroke-dashoffset: -.5; transform: translateX(10px); }
 }
-@keyframes la-rectangle-ellipsis-key-1 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  38% { opacity: 1; animation-timing-function: steps(1, end); }
-  52%, 100% { opacity: 0; }
-}
-@keyframes la-rectangle-ellipsis-key-2 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  52% { opacity: 1; animation-timing-function: steps(1, end); }
-  66%, 100% { opacity: 0; }
-}
-@keyframes la-rectangle-ellipsis-key-3 {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  66% { opacity: 1; animation-timing-function: steps(1, end); }
-  80%, 100% { opacity: 0; }
-}
-@keyframes la-rectangle-ellipsis-caret {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  28% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  38% { opacity: 1; transform: translateX(5px); animation-timing-function: steps(1, end); }
-  52% { opacity: 1; transform: translateX(10px); animation-timing-function: steps(1, end); }
-  66%, 100% { opacity: 0; transform: translateX(10px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-rectangle-ellipsis .la-rectangle-ellipsis__l, .la-rectangle-ellipsis .la-rectangle-ellipsis__m, .la-rectangle-ellipsis .la-rectangle-ellipsis__r, .la-rectangle-ellipsis .la-rectangle-ellipsis__fx-select, .la-rectangle-ellipsis .la-rectangle-ellipsis__fx-key-1, .la-rectangle-ellipsis .la-rectangle-ellipsis__fx-key-2, .la-rectangle-ellipsis .la-rectangle-ellipsis__fx-key-3, .la-rectangle-ellipsis .la-rectangle-ellipsis__fx-caret { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-rectangle-ellipsis .la-rectangle-ellipsis__three, .la-rectangle-ellipsis .la-rectangle-ellipsis__two, .la-rectangle-ellipsis .la-rectangle-ellipsis__one, .la-rectangle-ellipsis .la-rectangle-ellipsis__fx-caret { animation: none !important; } }
 `
 
 export function RectangleEllipsisIcon({ size = 24, animate, className, ...props }: RectangleEllipsisIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -88,23 +65,11 @@ export function RectangleEllipsisIcon({ size = 24, animate, className, ...props 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-rectangle-ellipsis-dots-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="2.5" y="6.5" width="19" height="11" rx="1.5" fill="#fff" stroke="none" />
-          <path d="M7 12h.01M12 12h.01M17 12h.01" stroke="#000" strokeWidth={2.4} />
-        </mask>
-      </defs>
-      <g mask={`url(#la-rectangle-ellipsis-dots-${uid})`}>
-        <rect className="la-rectangle-ellipsis__fx-select" x="3" y="6" width="19" height="12" fill="currentColor" stroke="none" />
-      </g>
       <rect width="20" height="12" x="2" y="6" rx="2" />
-      <path className="la-rectangle-ellipsis__m" d="M12 12h.01" />
-      <path className="la-rectangle-ellipsis__r" d="M17 12h.01" />
-      <path className="la-rectangle-ellipsis__l" d="M7 12h.01" />
-      <path className="la-rectangle-ellipsis__fx-key-1" d="M5.4 9.3h3.2l-2 5.4" />
-      <path className="la-rectangle-ellipsis__fx-key-2" d="m10.3 9.3 3.4 5.4M13.7 9.3l-3.4 5.4" />
-      <path className="la-rectangle-ellipsis__fx-key-3" d="M17 9.2c2.4 0 2.4 5.6 0 5.6s-2.4-5.6 0-5.6" />
-      <path className="la-rectangle-ellipsis__fx-caret" d="M7 9.2v5.6" />
+      <path className="la-rectangle-ellipsis__one" d="M7 12h.01" />
+      <path className="la-rectangle-ellipsis__two" d="M12 12h.01" />
+      <path className="la-rectangle-ellipsis__three" d="M17 12h.01" />
+      <path className="la-rectangle-ellipsis__fx-caret" pathLength={1} d="M7 9.6v4.8" />
     </svg>
   )
 }

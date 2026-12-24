@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface TextCursorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,29 +6,28 @@ export interface TextCursorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Selecting text: the I-beam glides to the left, then drags across to the right with a solid selection growing behind
-// it; the selection is dropped in one step and the I-beam glides back to the middle. The selection is one bar that
-// grows from its left edge on the same keyframes as the beam.
+// Waiting for text: the curls of the I-beam draw in until only the bar is left, it blinks once like a caret, and the
+// curls run out again.
 const css = `
-.la-text-cursor .la-text-cursor__fx-selection { transform-box: view-box; transform-origin: 2px 12px; opacity: 0; }
-.la-text-cursor:hover .la-text-cursor__beam, .la-text-cursor.la-on .la-text-cursor__beam { animation: la-text-cursor-drag 1.2s both; }
-.la-text-cursor:hover .la-text-cursor__fx-selection, .la-text-cursor.la-on .la-text-cursor__fx-selection { animation: la-text-cursor-select 1.2s both, la-text-cursor-shown 1.2s steps(1, end) both; }
-@keyframes la-text-cursor-drag {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  22%, 26% { transform: translateX(-5.5px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  60%, 72% { transform: translateX(5.5px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  96%, 100% { transform: none; }
+.la-text-cursor:hover .la-text-cursor__bar, .la-text-cursor.la-on .la-text-cursor__bar { animation: la-text-cursor-bar 0.9s both; }
+.la-text-cursor:hover .la-text-cursor__foot, .la-text-cursor.la-on .la-text-cursor__foot, .la-text-cursor:hover .la-text-cursor__head, .la-text-cursor.la-on .la-text-cursor__head { animation: la-text-cursor-foot 0.9s both; }
+.la-text-cursor:hover .la-text-cursor__caret, .la-text-cursor.la-on .la-text-cursor__caret { animation: la-text-cursor-caret 0.9s both; }
+@keyframes la-text-cursor-bar {
+  0% { stroke-dasharray: 26.67 99; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28.89%, 62.22% { stroke-dasharray: 12 99; stroke-dashoffset: -7.283; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  96.67%, 100% { stroke-dasharray: 26.67 99; stroke-dashoffset: 0; }
 }
-@keyframes la-text-cursor-select {
-  0%, 26% { transform: scaleX(0.1); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
-  60%, 100% { transform: scaleX(1); }
+@keyframes la-text-cursor-foot {
+  0% { stroke-dasharray: 7.4 99; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28.89%, 62.22% { stroke-dasharray: 7.4 99; stroke-dashoffset: -7.25; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  96.67%, 100% { stroke-dasharray: 7.4 99; stroke-dashoffset: 0; }
 }
-@keyframes la-text-cursor-shown {
-  0% { opacity: 0; }
-  30% { opacity: 1; }
-  73%, 100% { opacity: 0; }
+@keyframes la-text-cursor-caret {
+  0%, 35.56% { opacity: 1; animation-timing-function: linear; }
+  41.11%, 48.89% { opacity: .2; animation-timing-function: linear; }
+  54.44%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-text-cursor .la-text-cursor__beam, .la-text-cursor .la-text-cursor__fx-selection { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-text-cursor .la-text-cursor__bar, .la-text-cursor .la-text-cursor__foot, .la-text-cursor .la-text-cursor__head, .la-text-cursor .la-text-cursor__caret { animation: none !important; } }
 `
 
 export function TextCursorIcon({ size = 24, animate, className, ...props }: TextCursorIconProps) {
@@ -47,11 +46,10 @@ export function TextCursorIcon({ size = 24, animate, className, ...props }: Text
       {...props}
     >
       <style>{css}</style>
-      <rect className="la-text-cursor__fx-selection" x="2" y="7" width="13" height="10" fill="currentColor" stroke="none" />
-      <g className="la-text-cursor__beam">
-        <path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" />
-        <path d="M7 22h1a4 4 0 0 0 4-4" />
-        <path d="M7 2h1a4 4 0 0 1 4 4" />
+      <g className="la-text-cursor__caret">
+        <path className="la-text-cursor__bar" d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" />
+        <path className="la-text-cursor__foot" d="M7 22h1a4 4 0 0 0 4-4" />
+        <path className="la-text-cursor__head" d="M7 2h1a4 4 0 0 1 4 4" />
       </g>
     </svg>
   )

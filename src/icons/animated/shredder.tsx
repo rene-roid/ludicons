@@ -25,9 +25,9 @@ const css = `
   0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   5.83% { opacity: 1; transform: translateY(-1px); animation-timing-function: cubic-bezier(.4, 0, .8, .9); }
   57.5% { opacity: 1; transform: translateY(12.5px); animation-timing-function: steps(1, end); }
-  57.58% { opacity: 0; transform: translateY(-13px); animation-timing-function: steps(1, end); }
-  62.5% { opacity: 1; transform: translateY(-13px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77.5%, 100% { opacity: 1; transform: none; }
+  57.58%, 60% { opacity: 0; transform: translateY(-7px); animation-timing-function: linear; }
+  72% { opacity: 1; transform: translateY(-3.6px); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  90%, 100% { opacity: 1; transform: none; }
 }
 @keyframes la-shredder-slot {
   0% { transform: none; animation-timing-function: linear; }

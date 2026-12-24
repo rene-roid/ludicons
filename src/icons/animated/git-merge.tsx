@@ -13,10 +13,10 @@ const css = `
 .la-git-merge .la-git-merge__fx-load { offset-path: path('M6 6V9A9 9 0 0 0 15 18H18'); offset-rotate: 0deg; }
 .la-git-merge .la-git-merge__fx-solid { opacity: 0; }
 .la-git-merge .la-git-merge__fx-tick { opacity: 0; }
-.la-git-merge:hover .la-git-merge__fx-load, .la-git-merge.la-on .la-git-merge__fx-load { animation: la-git-merge-drop 1.3s both, la-git-merge-load-show 1.3s both; }
-.la-git-merge:hover .la-git-merge__goal, .la-git-merge.la-on .la-git-merge__goal { animation: la-git-merge-swell 1.3s both; }
-.la-git-merge:hover .la-git-merge__fx-solid, .la-git-merge.la-on .la-git-merge__fx-solid { animation: la-git-merge-solid 1.3s both, la-git-merge-solid-show 1.3s both; }
-.la-git-merge:hover .la-git-merge__fx-tick, .la-git-merge.la-on .la-git-merge__fx-tick { animation: la-git-merge-fx-tick 1.3s both; }
+.la-git-merge:hover .la-git-merge__fx-load, .la-git-merge.la-on .la-git-merge__fx-load { animation: la-git-merge-drop 1.1s both, la-git-merge-load-show 1.1s both; }
+.la-git-merge:hover .la-git-merge__goal, .la-git-merge.la-on .la-git-merge__goal { animation: la-git-merge-swell 1.1s both; }
+.la-git-merge:hover .la-git-merge__fx-solid, .la-git-merge.la-on .la-git-merge__fx-solid { animation: la-git-merge-solid 1.1s both, la-git-merge-solid-show 1.1s both; }
+.la-git-merge:hover .la-git-merge__fx-tick, .la-git-merge.la-on .la-git-merge__fx-tick { animation: la-git-merge-fx-tick 1.1s both; }
 @keyframes la-git-merge-drop {
   0% { offset-distance: 0%; r: .1px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   11.54% { offset-distance: 0%; r: 3.9px; animation-timing-function: linear; }
@@ -33,27 +33,28 @@ const css = `
   32.31% { r: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   43.08% { r: 4.9px; animation-timing-function: linear; }
   75.38% { r: 4.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  87.69%, 100% { r: 3px; }
+  90%, 100% { r: 3px; }
 }
 @keyframes la-git-merge-solid {
   0% { r: 3px; animation-timing-function: steps(1, end); }
   32.31% { r: 3px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   43.08% { r: 4.9px; animation-timing-function: linear; }
   75.38% { r: 4.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  87.69% { r: 3px; animation-timing-function: linear; }
-  87.77% { r: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.15%, 100% { r: 0.1px; }
+  90% { r: 3px; animation-timing-function: linear; }
+  90.1% { r: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98.5%, 100% { r: 0.1px; }
 }
 @keyframes la-git-merge-solid-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   32.31% { opacity: 1; animation-timing-function: steps(1, end); }
-  96.15%, 100% { opacity: 0; }
+  98.6%, 100% { opacity: 0; }
 }
 @keyframes la-git-merge-fx-tick {
   0% { opacity: 0; stroke-dasharray: 0.1 3; animation-timing-function: steps(1, end); }
-  43.08% { opacity: 1; stroke-dasharray: 0.1 3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.38% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: steps(1, end); }
-  75.38%, 100% { opacity: 0; stroke-dasharray: 1.05 3; }
+  43.08% { opacity: 1; stroke-dasharray: 0.1 3; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  55.38%, 65% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76% { opacity: 1; stroke-dasharray: 0.05 3; animation-timing-function: steps(1, end); }
+  76.1%, 100% { opacity: 0; stroke-dasharray: 0.05 3; }
 }
 @media (prefers-reduced-motion: reduce) { .la-git-merge .la-git-merge__fx-load, .la-git-merge .la-git-merge__goal, .la-git-merge .la-git-merge__fx-solid, .la-git-merge .la-git-merge__fx-tick { animation: none !important; } }
 `

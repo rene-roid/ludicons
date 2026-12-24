@@ -21,25 +21,22 @@ const css = `
 @keyframes la-ticket-slash-hide-whole {
   0% { opacity: 1; }
   29.09% { opacity: 0; }
-  89.09% { opacity: 1; }
-  100% { opacity: 1; }
+  83.7%, 100% { opacity: 1; }
 }
 @keyframes la-ticket-slash-hide-mark {
   0% { opacity: 1; }
   5.45% { opacity: 0; }
-  92.73% { opacity: 1; }
-  100% { opacity: 1; }
+  98.5%, 100% { opacity: 1; }
 }
 @keyframes la-ticket-slash-cut {
   0%, 5.45% { stroke-dasharray: .357 2; stroke-dashoffset: -.3215; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  22.73%, 81.82% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92.73%, 100% { stroke-dasharray: .357 2; stroke-dashoffset: -.3215; }
+  22.73%, 83.7% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { stroke-dasharray: .357 2; stroke-dashoffset: -.3215; }
 }
 @keyframes la-ticket-slash-show-cut {
   0% { opacity: 0; }
   5.45% { opacity: 1; }
-  92.73% { opacity: 0; }
-  100% { opacity: 0; }
+  98.5%, 100% { opacity: 0; }
 }
 @keyframes la-ticket-slash-a {
   0%, 29.09% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -49,8 +46,7 @@ const css = `
 @keyframes la-ticket-slash-show-a {
   0% { opacity: 0; }
   29.09% { opacity: 1; }
-  89.09% { opacity: 0; }
-  100% { opacity: 0; }
+  83.7%, 100% { opacity: 0; }
 }
 @keyframes la-ticket-slash-b {
   0%, 29.09% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
@@ -60,14 +56,12 @@ const css = `
 @keyframes la-ticket-slash-show-b {
   0% { opacity: 0; }
   29.09% { opacity: 1; }
-  89.09% { opacity: 0; }
-  100% { opacity: 0; }
+  83.7%, 100% { opacity: 0; }
 }
 @keyframes la-ticket-slash-hide-line {
   0% { opacity: 1; }
   29.09% { opacity: 0; }
-  83.64% { opacity: 1; }
-  100% { opacity: 1; }
+  82%, 100% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-ticket-slash .la-ticket-slash__whole, .la-ticket-slash .la-ticket-slash__mark, .la-ticket-slash .la-ticket-slash__fx-cut, .la-ticket-slash .la-ticket-slash__fx-a, .la-ticket-slash .la-ticket-slash__fx-b, .la-ticket-slash .la-ticket-slash__line { animation: none !important; } }
 `

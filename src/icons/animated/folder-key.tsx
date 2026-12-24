@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface FolderKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,33 +6,27 @@ export interface FolderKeyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Unlocked: the key is wound back and turned hard over, and with the click the front of the folder drops wide open; it stays open a
-// beat, then the folder shuts and the key turns home again.
+// Unlocked: the key is wound back and turned hard over, and the front of the folder comes loose and leans open; it
+// stays open for a beat, then it leans shut into the outline while the key turns home.
 const css = `
-.la-folder-key__key { transform-box: view-box; transform-origin: 19px 20px; }
-.la-folder-key__fx-front { transform-box: view-box; transform-origin: 4px 19px; opacity: 0; }
-.la-folder-key:hover .la-folder-key__key, .la-folder-key.la-on .la-folder-key__key { animation: la-folder-key-key .95s both; }
-.la-folder-key:hover .la-folder-key__folder, .la-folder-key.la-on .la-folder-key__folder { animation: la-folder-key-folder .95s both; }
-.la-folder-key:hover .la-folder-key__fx-front, .la-folder-key.la-on .la-folder-key__fx-front { animation: la-folder-key-front .95s both; }
+.la-folder-key .la-folder-key__key { transform-box: view-box; transform-origin: 19px 20px; }
+.la-folder-key .la-folder-key__fx-front { opacity: 0; transform-box: view-box; transform-origin: 0px 20px; }
+.la-folder-key:hover .la-folder-key__key, .la-folder-key.la-on .la-folder-key__key { animation: la-folder-key-key 0.95s both; }
+.la-folder-key:hover .la-folder-key__fx-front, .la-folder-key.la-on .la-folder-key__fx-front { animation: la-folder-key-front 0.95s both; }
 @keyframes la-folder-key-key {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  10.53% { transform: rotate(10deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  26.32%, 70.53% { transform: rotate(-62deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.74%, 100% { transform: none; }
-}
-@keyframes la-folder-key-folder {
-  0%, 26.32% { transform: none; animation-timing-function: steps(1, end); }
-  26.42% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45.26%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  10.53% { transform: rotate(10deg); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  27.37%, 62.11% { transform: rotate(-62deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.68%, 100% { transform: none; }
 }
 @keyframes la-folder-key-front {
-  0%, 26.32% { opacity: 0; transform: translate(-1.5px, -4px) skewX(16deg); animation-timing-function: steps(1, end); }
-  26.42% { opacity: 1; transform: translate(-1.5px, -4px) skewX(16deg); animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
-  45.26%, 67.37% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  84.21% { opacity: 1; transform: translate(-1.5px, -4px) skewX(16deg); animation-timing-function: steps(1, end); }
-  84.32%, 100% { opacity: 0; transform: translate(-1.5px, -4px) skewX(16deg); }
+  0% { opacity: 0; x: 2px; y: 6px; width: 20px; height: 14px; transform: skewX(0deg); stroke-dasharray: 0.1 0.9; stroke-dashoffset: -0.14; animation-timing-function: steps(1, end); }
+  23.16% { opacity: 1; x: 2px; y: 6px; width: 20px; height: 14px; transform: skewX(0deg); stroke-dasharray: 0.1 0.9; stroke-dashoffset: -0.14; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.26%, 62.11% { opacity: 1; x: 5px; y: 10.4px; width: 14.5px; height: 9.6px; transform: skewX(-15deg); stroke-dasharray: 0.39 0.61; stroke-dashoffset: 0.2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  89.47% { opacity: 1; x: 2px; y: 6px; width: 20px; height: 14px; transform: skewX(0deg); stroke-dasharray: 0.1 0.9; stroke-dashoffset: -0.14; animation-timing-function: steps(1, end); }
+  90%, 100% { opacity: 0; x: 2px; y: 6px; width: 20px; height: 14px; transform: skewX(0deg); stroke-dasharray: 0.1 0.9; stroke-dashoffset: -0.14; }
 }
-@media (prefers-reduced-motion: reduce) { .la-folder-key .la-folder-key__key, .la-folder-key .la-folder-key__folder, .la-folder-key .la-folder-key__fx-front { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-folder-key .la-folder-key__key, .la-folder-key .la-folder-key__fx-front { animation: none !important; } }
 `
 
 export function FolderKeyIcon({ size = 24, animate, className, ...props }: FolderKeyIconProps) {
@@ -51,8 +45,8 @@ export function FolderKeyIcon({ size = 24, animate, className, ...props }: Folde
       {...props}
     >
       <style>{css}</style>
-      <path className="la-folder-key__folder" d="M13 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.36" />
-      <path className="la-folder-key__fx-front" d="M4 19l3-7.7A2 2 0 0 1 8.9 10H19" />
+      <path d="M13 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.36" />
+      <rect className="la-folder-key__fx-front" pathLength={1} x="2" y="6" width="20" height="14" rx="2" />
       <g className="la-folder-key__key">
         <path d="M19 12v6" />
         <path d="M19 14h2" />

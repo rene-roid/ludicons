@@ -6,18 +6,15 @@ export interface SquarePercentIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Counting up to a hundred: the square fills in solid like a pie chart, a quarter at a time, 25, 50, 75, 100 percent,
-// with the sign showing white where the ink covers it; it stands there full, and then the ink runs out the way it came
-// in.
+// Counting up to a hundred: ink sweeps once round the square like a pie chart filling, with the sign showing white
+// where the ink covers it; it stands there full for a beat, and then the ink runs out the way it came in.
 const css = `
 .la-square-percent .la-square-percent__fx-share, .la-square-percent .la-square-percent__fx-share-cut { opacity: 0; }
-.la-square-percent:hover .la-square-percent__fx-share, .la-square-percent.la-on .la-square-percent__fx-share, .la-square-percent:hover .la-square-percent__fx-share-cut, .la-square-percent.la-on .la-square-percent__fx-share-cut { animation: la-square-percent-show-share 1.25s both; }
+.la-square-percent:hover .la-square-percent__fx-share, .la-square-percent.la-on .la-square-percent__fx-share, .la-square-percent:hover .la-square-percent__fx-share-cut, .la-square-percent.la-on .la-square-percent__fx-share-cut { animation: la-square-percent-show-share 1.05s both; }
 @keyframes la-square-percent-show-share {
-  0%, 4% { opacity: 1; stroke-dasharray: 0 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.2%, 20.8% { opacity: 1; stroke-dasharray: 0.25 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.2%, 36.8% { opacity: 1; stroke-dasharray: 0.5 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  47.2%, 52.8% { opacity: 1; stroke-dasharray: 0.75 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  63.2%, 76.8% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0% { opacity: 1; stroke-dasharray: 0 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  3% { opacity: 1; stroke-dasharray: 0 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  50%, 60% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   96% { opacity: 1; stroke-dasharray: 1.02 3; stroke-dashoffset: -1.02; animation-timing-function: steps(1, end); }
   96.08%, 100% { opacity: 0; stroke-dasharray: 0 3; stroke-dashoffset: 0; }
 }

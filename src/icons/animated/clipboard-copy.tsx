@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ClipboardCopyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,34 @@ export interface ClipboardCopyIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Copied: the arrow draws back out of the board and darts in, the board turns solid as it hits, and that solid
-// duplicate lifts off, leaving the original behind; the two are held apart, then stacked square again.
+// Copied: the arrow draws back out of the board and drives in, and ink pours in behind it from the side it came from
+// until the board is full; it is held for a beat and runs off the far side as the arrow settles.
 const css = `
-.la-clipboard-copy { overflow: visible; }
-.la-clipboard-copy .la-clipboard-copy__fx-dup { opacity: 0; }
-.la-clipboard-copy .la-clipboard-copy__fx-gap { opacity: 0; }
-.la-clipboard-copy:hover .la-clipboard-copy__arrow, .la-clipboard-copy.la-on .la-clipboard-copy__arrow { animation: la-clipboard-copy-arrow 1.15s both; }
-.la-clipboard-copy:hover .la-clipboard-copy__fx-dup, .la-clipboard-copy.la-on .la-clipboard-copy__fx-dup { animation: la-clipboard-copy-dup 1.15s both; }
-.la-clipboard-copy:hover .la-clipboard-copy__fx-gap, .la-clipboard-copy.la-on .la-clipboard-copy__fx-gap { animation: la-clipboard-copy-gap 1.15s both; }
+.la-clipboard-copy .la-clipboard-copy__fx-ink, .la-clipboard-copy .la-clipboard-copy__fx-wipe { opacity: 0; }
+.la-clipboard-copy:hover .la-clipboard-copy__arrow, .la-clipboard-copy.la-on .la-clipboard-copy__arrow { animation: la-clipboard-copy-arrow 1.05s both; }
+.la-clipboard-copy:hover .la-clipboard-copy__fx-wipe, .la-clipboard-copy.la-on .la-clipboard-copy__fx-wipe { animation: la-clipboard-copy-wipe 1.05s both; }
+.la-clipboard-copy:hover .la-clipboard-copy__fx-ink, .la-clipboard-copy.la-on .la-clipboard-copy__fx-ink { animation: la-clipboard-copy-ink 1.05s both; }
 @keyframes la-clipboard-copy-arrow {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  14%, 17% { transform: translateX(2.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  24%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.95% { transform: translateX(2.8px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  40%, 45.71% { transform: translateX(-1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  76.19%, 100% { transform: none; }
 }
-@keyframes la-clipboard-copy-dup {
-  0%, 23.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  24%, 30% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  50%, 68% { opacity: 1; transform: translate(-6px, -4px); animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
-  84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  88%, 100% { opacity: 0; transform: none; }
+@keyframes la-clipboard-copy-wipe {
+  0%, 24.76% { opacity: 1; transform: translateX(18.5px); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
+  47.62%, 60.95% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.48% { opacity: 1; transform: translateX(-18.5px); animation-timing-function: steps(1, end); }
+  90.67%, 100% { opacity: 0; transform: translateX(-18.5px); }
 }
-@keyframes la-clipboard-copy-gap {
-  0%, 23.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  24%, 30% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  50%, 68% { opacity: 1; transform: translate(-6px, -4px); animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
-  84% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  88%, 100% { opacity: 0; transform: none; }
+@keyframes la-clipboard-copy-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  91.43%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-clipboard-copy .la-clipboard-copy__arrow, .la-clipboard-copy .la-clipboard-copy__fx-dup, .la-clipboard-copy .la-clipboard-copy__fx-gap { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-clipboard-copy .la-clipboard-copy__arrow, .la-clipboard-copy .la-clipboard-copy__fx-wipe, .la-clipboard-copy .la-clipboard-copy__fx-ink { animation: none !important; } }
 `
 
 export function ClipboardCopyIcon({ size = 24, animate, className, ...props }: ClipboardCopyIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const id = `la-clipboard-copy-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -55,27 +50,36 @@ export function ClipboardCopyIcon({ size = 24, animate, className, ...props }: C
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-clipboard-copy-behind-${id}`} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
-          <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
-          <rect className="la-clipboard-copy__fx-gap" x="1.5" y=".5" width="21" height="24" rx="4" fill="#000" stroke="none" />
+        <clipPath id={`${id}-board`}>
+          <rect x="4" y="4" width="16" height="18" rx="2" />
+        </clipPath>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect className="la-clipboard-copy__fx-wipe" x="3" y="3" width="18" height="20" fill="#fff" stroke="none" />
+          <rect x="7" y="1" width="10" height="7" rx="2" fill="#000" stroke="none" />
+          <g className="la-clipboard-copy__arrow" stroke="#000">
+            <path d="M20 14h-8" />
+            <path d="m15 11-3 3 3 3" />
+          </g>
         </mask>
-        <mask id={`la-clipboard-copy-cut-${id}`} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
-          <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
-          <path d="M21.5 14H12m3-3-3 3 3 3" stroke="#000" />
-          <rect x="8" y="1" width="8" height="5" rx="1" fill="#000" stroke="none" />
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g clipPath={`url(#${id}-board)`}>
+            <rect className="la-clipboard-copy__fx-wipe" x="3" y="3" width="18" height="20" fill="#000" stroke="none" />
+          </g>
         </mask>
       </defs>
-      <g mask={`url(#la-clipboard-copy-behind-${id})`}>
+      <path d="M16 4h2a2 2 0 0 1 2 2v4" />
+      <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+      <rect x="8" y="2" width="8" height="4" rx="1" />
+      <g mask={`url(#${id}-bare)`}>
         <g className="la-clipboard-copy__arrow">
-          <path d="m15 11-3 3 3 3" />
           <path d="M20 14h-8" />
+          <path d="m15 11-3 3 3 3" />
         </g>
-        <path d="M16 4h2a2 2 0 0 1 2 2v4" />
-        <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-        <rect x="8" y="2" width="8" height="4" rx="1" />
       </g>
-      <rect className="la-clipboard-copy__fx-dup" mask={`url(#la-clipboard-copy-cut-${id})`} x="3" y="3" width="18" height="20" rx="3" fill="currentColor" stroke="none" />
-      <rect className="la-clipboard-copy__fx-dup" x="8" y="2" width="8" height="4" rx="1" />
+      <g mask={`url(#${id}-ink)`}>
+        <rect className="la-clipboard-copy__fx-ink" x="4" y="4" width="16" height="18" rx="2" fill="currentColor" stroke="none" />
+      </g>
     </svg>
   )
 }

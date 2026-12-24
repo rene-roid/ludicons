@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface SquareDashedXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,65 +6,40 @@ export interface SquareDashedXIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Rejected: the X lifts off the page, tilted, and slams back down flat. The dashed box is only loose dashes, so the
-// blow knocks every piece of it straight outward at once; they hang a beat, then draw back into the box.
+// Clear the selection: the X pulls out and the dashes stretch until they join into one whole box; then the X is
+// struck again, stroke by stroke, and the outline breaks back into dashes. The outline is one stand-in line with the
+// same dash pattern, whose gaps close.
 const css = `
-.la-square-dashed-x .la-square-dashed-x__x { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square-dashed-x:hover .la-square-dashed-x__x, .la-square-dashed-x.la-on .la-square-dashed-x__x { animation: la-square-dashed-x-slam .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__tl, .la-square-dashed-x.la-on .la-square-dashed-x__tl { animation: la-square-dashed-x-burst-tl .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__t, .la-square-dashed-x.la-on .la-square-dashed-x__t { animation: la-square-dashed-x-burst-t .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__tr, .la-square-dashed-x.la-on .la-square-dashed-x__tr { animation: la-square-dashed-x-burst-tr .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__r, .la-square-dashed-x.la-on .la-square-dashed-x__r { animation: la-square-dashed-x-burst-r .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__br, .la-square-dashed-x.la-on .la-square-dashed-x__br { animation: la-square-dashed-x-burst-br .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__b, .la-square-dashed-x.la-on .la-square-dashed-x__b { animation: la-square-dashed-x-burst-b .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__bl, .la-square-dashed-x.la-on .la-square-dashed-x__bl { animation: la-square-dashed-x-burst-bl .95s both; }
-.la-square-dashed-x:hover .la-square-dashed-x__l, .la-square-dashed-x.la-on .la-square-dashed-x__l { animation: la-square-dashed-x-burst-l .95s both; }
-@keyframes la-square-dashed-x-slam {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  28%, 34% { transform: translate(-.6px, -2px) rotate(-32deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44%, 100% { transform: none; }
+.la-square-dashed-x .la-square-dashed-x__fx-dash { opacity: 0; }
+.la-square-dashed-x:hover .la-square-dashed-x__dashes, .la-square-dashed-x.la-on .la-square-dashed-x__dashes { animation: la-square-dashed-x-dashes 1s both; }
+.la-square-dashed-x:hover .la-square-dashed-x__fx-dash, .la-square-dashed-x.la-on .la-square-dashed-x__fx-dash { animation: la-square-dashed-x-dash 1s both; }
+.la-square-dashed-x:hover .la-square-dashed-x__a, .la-square-dashed-x.la-on .la-square-dashed-x__a { animation: la-square-dashed-x-a 1s both; }
+.la-square-dashed-x:hover .la-square-dashed-x__b, .la-square-dashed-x.la-on .la-square-dashed-x__b { animation: la-square-dashed-x-b 1s both; }
+@keyframes la-square-dashed-x-dashes {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  96.2%, 100% { opacity: 1; }
 }
-@keyframes la-square-dashed-x-burst-tl {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(-1.5px, -1.5px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+@keyframes la-square-dashed-x-dash {
+  0% { opacity: 1; stroke-dasharray: 1 4 3.135 4 1 4 1 4 3.135 4 1 4 1 4 3.135 4 1 4 1 4 3.135 4 1 4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 58% { opacity: 1; stroke-dasharray: 5 0 7.135 0 5 0 5 0 7.135 0 5 0 5 0 7.135 0 5 0 5 0 7.135 0 5 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { opacity: 1; stroke-dasharray: 1 4 3.135 4 1 4 1 4 3.135 4 1 4 1 4 3.135 4 1 4 1 4 3.135 4 1 4; animation-timing-function: steps(1, end); }
+  96.2%, 100% { opacity: 0; stroke-dasharray: 1 4 3.135 4 1 4 1 4 3.135 4 1 4 1 4 3.135 4 1 4 1 4 3.135 4 1 4; }
 }
-@keyframes la-square-dashed-x-burst-t {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(0px, -1.5px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+@keyframes la-square-dashed-x-a {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  13.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  47% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  58%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-square-dashed-x-burst-tr {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(1.5px, -1.5px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
+@keyframes la-square-dashed-x-b {
+  0%, 6% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  19% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  19.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+  68%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-square-dashed-x-burst-r {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(1.5px, 0px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
-}
-@keyframes la-square-dashed-x-burst-br {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(1.5px, 1.5px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
-}
-@keyframes la-square-dashed-x-burst-b {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(0px, 1.5px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
-}
-@keyframes la-square-dashed-x-burst-bl {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(-1.5px, 1.5px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
-}
-@keyframes la-square-dashed-x-burst-l {
-  0%, 43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 56% { transform: translate(-1.5px, 0px); animation-timing-function: ease-in-out; }
-  84%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-dashed-x .la-square-dashed-x__x, .la-square-dashed-x .la-square-dashed-x__tl, .la-square-dashed-x .la-square-dashed-x__t, .la-square-dashed-x .la-square-dashed-x__tr, .la-square-dashed-x .la-square-dashed-x__r, .la-square-dashed-x .la-square-dashed-x__br, .la-square-dashed-x .la-square-dashed-x__b, .la-square-dashed-x .la-square-dashed-x__bl, .la-square-dashed-x .la-square-dashed-x__l { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-dashed-x .la-square-dashed-x__dashes, .la-square-dashed-x .la-square-dashed-x__fx-dash, .la-square-dashed-x .la-square-dashed-x__a, .la-square-dashed-x .la-square-dashed-x__b { animation: none !important; } }
 `
 
 export function SquareDashedXIcon({ size = 24, animate, className, ...props }: SquareDashedXIconProps) {
@@ -83,38 +58,23 @@ export function SquareDashedXIcon({ size = 24, animate, className, ...props }: S
       {...props}
     >
       <style>{css}</style>
-      <g className="la-square-dashed-x__tl">
-        <path d="M5 3a2 2 0 0 0-2 2" />
-      </g>
-      <g className="la-square-dashed-x__t">
-        <path d="M9 3h1" />
-        <path d="M14 3h1" />
-      </g>
-      <g className="la-square-dashed-x__tr">
-        <path d="M19 3a2 2 0 0 1 2 2" />
-      </g>
-      <g className="la-square-dashed-x__r">
-        <path d="M21 9v1" />
-        <path d="M21 14v1" />
-      </g>
-      <g className="la-square-dashed-x__br">
-        <path d="M21 19a2 2 0 0 1-2 2" />
-      </g>
-      <g className="la-square-dashed-x__b">
-        <path d="M9 21h1" />
+      <g className="la-square-dashed-x__dashes">
         <path d="M14 21h1" />
-      </g>
-      <g className="la-square-dashed-x__bl">
-        <path d="M5 21a2 2 0 0 1-2-2" />
-      </g>
-      <g className="la-square-dashed-x__l">
-        <path d="M3 9v1" />
+        <path d="M14 3h1" />
+        <path d="M19 3a2 2 0 0 1 2 2" />
+        <path d="M21 14v1" />
+        <path d="M21 19a2 2 0 0 1-2 2" />
+        <path d="M21 9v1" />
         <path d="M3 14v1" />
+        <path d="M3 9v1" />
+        <path d="M5 21a2 2 0 0 1-2-2" />
+        <path d="M5 3a2 2 0 0 0-2 2" />
+        <path d="M9 21h1" />
+        <path d="M9 3h1" />
       </g>
-      <g className="la-square-dashed-x__x">
-        <path d="m9 9 6 6" />
-        <path d="m9 15 6-6" />
-      </g>
+      <path className="la-square-dashed-x__fx-dash" d="M21 10V5L20.950 4.555L20.802 4.132L20.564 3.753L20.247 3.436L19.868 3.198L19.445 3.050L19 3H5L4.555 3.050L4.132 3.198L3.753 3.436L3.436 3.753L3.198 4.132L3.050 4.555L3 5V19L3.050 19.445L3.198 19.868L3.436 20.247L3.753 20.564L4.132 20.802L4.555 20.950L5 21H19L19.445 20.950L19.868 20.802L20.247 20.564L20.564 20.247L20.802 19.868L20.950 19.445L21 19V10" />
+      <path className="la-square-dashed-x__a" pathLength={1} d="m9 9 6 6" />
+      <path className="la-square-dashed-x__b" pathLength={1} d="m9 15 6-6" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SliceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,46 +6,43 @@ export interface SliceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Clean cut: the knife is drawn right back, an apple is tossed up in front of it, and it slashes down through the
-// middle: the two halves fly apart and tumble away.
+// Clean cut: the knife is drawn back along its edge and slashes down, and what it cuts falls open in two halves, one on
+// either side of the blade; they close up again behind it.
 const css = `
-.la-slice .la-slice__knife { transform-box: view-box; transform-origin: 20.6px 3.4px; }
-.la-slice .la-slice__fx-fruit, .la-slice .la-slice__fx-half-a, .la-slice .la-slice__fx-half-b { opacity: 0; transform-box: view-box; transform-origin: 8px 15.5px; }
-.la-slice:hover .la-slice__knife, .la-slice.la-on .la-slice__knife { animation: la-slice-knife 1.05s both; }
-.la-slice:hover .la-slice__fx-fruit, .la-slice.la-on .la-slice__fx-fruit { animation: la-slice-fruit 1.05s both; }
-.la-slice:hover .la-slice__fx-half-a, .la-slice.la-on .la-slice__fx-half-a { animation: la-slice-half-a 1.05s both; }
-.la-slice:hover .la-slice__fx-half-b, .la-slice.la-on .la-slice__fx-half-b { animation: la-slice-half-b 1.05s both; }
+.la-slice { overflow: visible; }
+.la-slice .la-slice__fx-half { opacity: 0; }
+.la-slice:hover .la-slice__knife, .la-slice.la-on .la-slice__knife { animation: la-slice-knife 1.0s both; }
+.la-slice:hover .la-slice__fx-half, .la-slice.la-on .la-slice__fx-half { animation: la-slice-piece 1.0s both; }
+.la-slice:hover .la-slice__upper, .la-slice.la-on .la-slice__upper { animation: la-slice-upper 1.0s both; }
+.la-slice:hover .la-slice__lower, .la-slice.la-on .la-slice__lower { animation: la-slice-lower 1.0s both; }
 @keyframes la-slice-knife {
-  0% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.1% { transform: scale(.45); stroke-width: 3.4; animation-timing-function: linear; }
-  30.48% { transform: scale(.4); stroke-width: 3.4; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  37.14%, 100% { transform: none; stroke-width: 2; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  20%, 25% { transform: translate(3px, -3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  36% { transform: translate(-.8px, .8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 100% { transform: none; }
 }
-@keyframes la-slice-fruit {
+@keyframes la-slice-piece {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10.48% { opacity: 1; transform: translateY(5px) scale(.25); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.43% { opacity: 1; transform: none; animation-timing-function: linear; }
-  35.24% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  35.33%, 100% { opacity: 0; transform: none; }
+  31% { opacity: 1; animation-timing-function: steps(1, end); }
+  97%, 100% { opacity: 0; }
 }
-@keyframes la-slice-half-a {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  35.24% { opacity: 1; transform: translate(-1px, -1px) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.24% { opacity: 1; transform: translate(-1.4px, -7.5px) rotate(-14deg) scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.86% { opacity: 1; transform: translate(-3px, -1px) rotate(-60deg) scale(0.2); animation-timing-function: steps(1, end); }
-  82.95%, 100% { opacity: 0; transform: none; }
+@keyframes la-slice-upper {
+  0%, 31% { transform: translate(6.5px, 6.5px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  50%, 66% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  96% { transform: translate(6.5px, 6.5px); animation-timing-function: steps(1, end); }
+  97%, 100% { transform: none; }
 }
-@keyframes la-slice-half-b {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  35.24% { opacity: 1; transform: translate(1px, 1px) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55.24% { opacity: 1; transform: translate(9.6px, 0.6px) rotate(14deg) scale(1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  82.86% { opacity: 1; transform: translate(12px, 5px) rotate(60deg) scale(0.2); animation-timing-function: steps(1, end); }
-  82.95%, 100% { opacity: 0; transform: none; }
+@keyframes la-slice-lower {
+  0%, 31% { transform: translate(-6.5px, -6.5px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  50%, 66% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  96% { transform: translate(-6.5px, -6.5px); animation-timing-function: steps(1, end); }
+  97%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-slice .la-slice__knife, .la-slice .la-slice__fx-fruit, .la-slice .la-slice__fx-half-a, .la-slice .la-slice__fx-half-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-slice .la-slice__knife, .la-slice .la-slice__fx-half, .la-slice .la-slice__upper, .la-slice .la-slice__lower { animation: none !important; } }
 `
 
 export function SliceIcon({ size = 24, animate, className, ...props }: SliceIconProps) {
+  const id = `la-slice-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -61,9 +58,26 @@ export function SliceIcon({ size = 24, animate, className, ...props }: SliceIcon
       {...props}
     >
       <style>{css}</style>
-      <path className="la-slice__fx-fruit" fill="currentColor" stroke="none" d="M3.4 15.5a4.6 4.6 0 0 1 9.2 0 4.6 4.6 0 0 1-9.2 0M8 11.4c-.1-2.4 1.3-3.9 3.7-3.9.1 2.3-1.3 3.8-3.7 3.9" />
-      <path className="la-slice__fx-half-a" fill="currentColor" stroke="none" d="M4.75 18.75A4.6 4.6 0 0 1 11.25 12.25z" />
-      <path className="la-slice__fx-half-b" fill="currentColor" stroke="none" d="M4.75 18.75A4.6 4.6 0 0 0 11.25 12.25z" />
+      <defs>
+        <clipPath id={`${id}-above`}>
+          <path d="M-1 -1H19.6L-1 19.6z" />
+        </clipPath>
+        <clipPath id={`${id}-below`}>
+          <path d="M25 25V7L7 25z" />
+        </clipPath>
+      </defs>
+      <g fill="currentColor" stroke="none">
+        <g clipPath={`url(#${id}-above)`}>
+          <g className="la-slice__upper">
+            <path className="la-slice__fx-half" d="M4.5 3H15.6L3 15.6V4.5A1.5 1.5 0 0 1 4.5 3" />
+          </g>
+        </g>
+        <g clipPath={`url(#${id}-below)`}>
+          <g className="la-slice__lower">
+            <path className="la-slice__fx-half" d="M19.5 21H11L21 11v8.5a1.5 1.5 0 0 1-1.5 1.5" />
+          </g>
+        </g>
+      </g>
       <path className="la-slice__knife" d="M11 16.586V19a1 1 0 0 1-1 1H2L18.37 3.63a1 1 0 1 1 3 3l-9.663 9.663a1 1 0 0 1-1.414 0L8 14" />
     </svg>
   )

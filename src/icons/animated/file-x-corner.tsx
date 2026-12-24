@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface FileXCornerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,46 +6,42 @@ export interface FileXCornerIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Bin it, as in file-x: the X is wound up in its corner and lunges at the page, which buckles and is screwed up into a ball, and given
-// one more squeeze; then it is smoothed out flat again.
+// Removed: the X is struck again, one stroke after the other, and on the second the outline of the page breaks up
+// into dashes, an empty place; after a beat it closes up whole again.
 const css = `
-.la-file-x-corner__cross { transform-box: view-box; transform-origin: 17.5px 19.5px; }
-.la-file-x-corner__fx-ball { transform-box: view-box; transform-origin: 10px 10px; }
-.la-file-x-corner__fx-dent, .la-file-x-corner__fx-ball { opacity: 0; }
-.la-file-x-corner:hover .la-file-x-corner__page, .la-file-x-corner.la-on .la-file-x-corner__page { animation: la-file-x-corner-page 1.15s both; }
-.la-file-x-corner:hover .la-file-x-corner__cross, .la-file-x-corner.la-on .la-file-x-corner__cross { animation: la-file-x-corner-cross 1.15s both; }
-.la-file-x-corner:hover .la-file-x-corner__fx-dent, .la-file-x-corner.la-on .la-file-x-corner__fx-dent { animation: la-file-x-corner-dent 1.15s both; }
-.la-file-x-corner:hover .la-file-x-corner__fx-ball, .la-file-x-corner.la-on .la-file-x-corner__fx-ball { animation: la-file-x-corner-ball 1.15s both; }
+.la-file-x-corner:hover .la-file-x-corner__one, .la-file-x-corner.la-on .la-file-x-corner__one { animation: la-file-x-corner-one 1s both; }
+.la-file-x-corner:hover .la-file-x-corner__two, .la-file-x-corner.la-on .la-file-x-corner__two { animation: la-file-x-corner-two 1s both; }
+.la-file-x-corner:hover .la-file-x-corner__page, .la-file-x-corner.la-on .la-file-x-corner__page { animation: la-file-x-corner-page 1s both; }
+.la-file-x-corner:hover .la-file-x-corner__fold, .la-file-x-corner.la-on .la-file-x-corner__fold { animation: la-file-x-corner-fold 1s both; }
+@keyframes la-file-x-corner-one {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  9.5% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; opacity: 1; animation-timing-function: steps(1, end); }
+  9.6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; opacity: 0; animation-timing-function: steps(1, end); }
+  13% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.98; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes la-file-x-corner-two {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  9.5% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -1.02; opacity: 1; animation-timing-function: steps(1, end); }
+  9.6% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; opacity: 0; animation-timing-function: steps(1, end); }
+  26% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.98; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
+}
 @keyframes la-file-x-corner-page {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  25% { opacity: 0; animation-timing-function: steps(1, end); }
-  79% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
+  0% { stroke-width: 2px; stroke-dasharray: none; animation-timing-function: steps(1, end); }
+  35% { stroke-width: 2px; stroke-dasharray: 4.468 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48%, 64% { stroke-width: 1.5px; stroke-dasharray: 1.8 2.668; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { stroke-width: 2px; stroke-dasharray: 4.468 0; animation-timing-function: steps(1, end); }
+  96.1%, 100% { stroke-width: 2px; stroke-dasharray: none; }
 }
-@keyframes la-file-x-corner-cross {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  14%, 17% { transform: translate(-.6px, -.6px) rotate(-24deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  25% { transform: translate(-2.6px, -2.6px) scale(1.3); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  44%, 100% { transform: none; }
+@keyframes la-file-x-corner-fold {
+  0% { stroke-width: 2px; stroke-dasharray: none; animation-timing-function: steps(1, end); }
+  35% { stroke-width: 2px; stroke-dasharray: 3.857 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  48%, 64% { stroke-width: 1.5px; stroke-dasharray: 1.6 2.257; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { stroke-width: 2px; stroke-dasharray: 3.857 0; animation-timing-function: steps(1, end); }
+  96.1%, 100% { stroke-width: 2px; stroke-dasharray: none; }
 }
-@keyframes la-file-x-corner-dent {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  25% { opacity: 1; animation-timing-function: steps(1, end); }
-  32% { opacity: 0; animation-timing-function: steps(1, end); }
-  72% { opacity: 1; animation-timing-function: steps(1, end); }
-  79% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@keyframes la-file-x-corner-ball {
-  0%, 32% { opacity: 0; transform: scale(1.1); animation-timing-function: steps(1, end); }
-  32.1% { opacity: 1; transform: scale(1.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42%, 46% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51% { opacity: 1; transform: rotate(14deg) scale(.88); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  62%, 65% { opacity: 1; transform: rotate(14deg) scale(.96); animation-timing-function: ease-in-out; }
-  71.9% { opacity: 1; transform: scale(1.1); animation-timing-function: steps(1, end); }
-  72%, 100% { opacity: 0; transform: scale(1.1); }
-}
-@media (prefers-reduced-motion: reduce) { .la-file-x-corner .la-file-x-corner__page, .la-file-x-corner .la-file-x-corner__cross, .la-file-x-corner .la-file-x-corner__fx-dent, .la-file-x-corner .la-file-x-corner__fx-ball { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-file-x-corner .la-file-x-corner__one, .la-file-x-corner .la-file-x-corner__two, .la-file-x-corner .la-file-x-corner__page, .la-file-x-corner .la-file-x-corner__fold { animation: none !important; } }
 `
 
 export function FileXCornerIcon({ size = 24, animate, className, ...props }: FileXCornerIconProps) {
@@ -64,21 +60,10 @@ export function FileXCornerIcon({ size = 24, animate, className, ...props }: Fil
       {...props}
     >
       <style>{css}</style>
-      <g className="la-file-x-corner__page">
-        <path d="M11 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5" />
-        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-      </g>
-      <path className="la-file-x-corner__fx-dent" d="M9.6 20.4 5.6 21 4.2 16.6 6 12.4 4.2 7 6.4 3.2 10.4 4 14.2 2.6 18.8 7.4 17.2 10.6 18.6 13.2M14.2 2.6 13.4 7.6 18.8 7.4" />
-      <g className="la-file-x-corner__fx-ball">
-        <g transform="translate(-2 -3)">
-          <path className="la-file-x-corner__fx-ball-rim" d="M7.4 7.8 10.6 5.6 13.4 7 17.2 6 17.6 10 19.6 13.2 17 15.6 16.4 19.2 12.6 18.4 9 20.2 7.6 16.8 4.6 14.4 6.6 11.4z" />
-          <path className="la-file-x-corner__fx-ball-folds" strokeWidth={1.8} d="M13.4 7 11.8 10.8 17.6 10M11.8 10.8 9.6 13.4 6.6 11.4M17 15.6 13.4 14.6 12.6 18.4" />
-        </g>
-      </g>
-      <g className="la-file-x-corner__cross">
-        <path d="m15 17 5 5" />
-        <path d="m20 17-5 5" />
-      </g>
+      <path className="la-file-x-corner__page" d="M11 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5" />
+      <path className="la-file-x-corner__fold" d="M14 2v5a1 1 0 0 0 1 1h5" />
+      <path className="la-file-x-corner__one" pathLength={1} d="m20 17-5 5" />
+      <path className="la-file-x-corner__two" pathLength={1} d="m15 17 5 5" />
     </svg>
   )
 }

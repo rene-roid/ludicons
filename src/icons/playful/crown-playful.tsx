@@ -41,8 +41,8 @@ const css = `
 @keyframes la-crown-playful-fx-gold {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   10.43% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.48% { opacity: 0; }
-  100% { opacity: 0; }
+  78.0% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  94%, 100% { opacity: 0; }
 }
 @keyframes la-crown-playful-shade {
   0% { transform: translate(0, 0) scale(1); stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }

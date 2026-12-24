@@ -8,7 +8,7 @@ export interface SquareTerminalIconProps extends Omit<SVGProps<SVGSVGElement>, '
 
 // Command run: the cursor blinks, a line of output prints out under the prompt, and the screen scrolls: prompt and
 // output run up under the top of the window while a fresh prompt comes up from below, ready for the next command.
-// The screen is masked to the frame's centre line; the fresh prompt is an `__fx` copy one scroll (14 units) below.
+// The screen is masked to the inside of the frame; the fresh prompt is an `__fx` copy one scroll (14 units) below.
 const css = `
 .la-square-terminal .la-square-terminal__fx-output { opacity: 0; }
 .la-square-terminal .la-square-terminal__fx-next { opacity: 0; }
@@ -61,7 +61,7 @@ export function SquareTerminalIcon({ size = 24, animate, className, ...props }: 
       <style>{css}</style>
       <defs>
         <mask id={windowId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect x="3" y="3" width="18" height="18" rx="2" fill="white" />
+          <rect x="4" y="5" width="16" height="14" fill="white" stroke="none" />
         </mask>
       </defs>
       <g mask={`url(#${windowId})`}>

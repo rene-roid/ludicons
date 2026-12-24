@@ -6,81 +6,75 @@ export interface MicrochipIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Data runs through it: a fat pulse shoots in at a left pin, along the line inside and out at the right, the next one runs
-// back the other way, the third across again, each leaving its line lit; then the whole chip lights up and every pin fires.
+// Working: data comes in through the pins on the left, row by row, the chip lights up solid from the edges, and it
+// goes out through the pins on the right; then the chip opens up again from the middle.
 const css = `
-.la-microchip .la-microchip__fx-pulse-1, .la-microchip .la-microchip__fx-pulse-2, .la-microchip .la-microchip__fx-pulse-3, .la-microchip .la-microchip__fx-lit, .la-microchip .la-microchip__fx-fire { opacity: 0; }
-.la-microchip:hover .la-microchip__fx-pulse-1, .la-microchip.la-on .la-microchip__fx-pulse-1 { animation: la-microchip-pulse-1 1.05s both; }
-.la-microchip:hover .la-microchip__fx-pulse-2, .la-microchip.la-on .la-microchip__fx-pulse-2 { animation: la-microchip-pulse-2 1.05s both; }
-.la-microchip:hover .la-microchip__fx-pulse-3, .la-microchip.la-on .la-microchip__fx-pulse-3 { animation: la-microchip-pulse-3 1.05s both; }
-.la-microchip:hover .la-microchip__line-1, .la-microchip.la-on .la-microchip__line-1 { animation: la-microchip-line-1 1.05s both; }
-.la-microchip:hover .la-microchip__line-2, .la-microchip.la-on .la-microchip__line-2 { animation: la-microchip-line-2 1.05s both; }
-.la-microchip:hover .la-microchip__line-3, .la-microchip.la-on .la-microchip__line-3 { animation: la-microchip-line-3 1.05s both; }
-.la-microchip:hover .la-microchip__lines, .la-microchip.la-on .la-microchip__lines { animation: la-microchip-lines 1.05s both; }
-.la-microchip:hover .la-microchip__fx-lit, .la-microchip.la-on .la-microchip__fx-lit { animation: la-microchip-lit 1.05s both; }
-.la-microchip:hover .la-microchip__fx-fire, .la-microchip.la-on .la-microchip__fx-fire { animation: la-microchip-fire 1.05s both; }
-@keyframes la-microchip-pulse-1 {
-  0% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  0.1% { opacity: 1; stroke-dasharray: .24 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
-  20% { opacity: 1; stroke-dasharray: .24 3; stroke-dashoffset: -.76; animation-timing-function: steps(1, end); }
-  20.2% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: -.76; }
-  100% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: -.76; }
+.la-microchip .la-microchip__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-microchip .la-microchip__in-1, .la-microchip .la-microchip__in-2, .la-microchip .la-microchip__in-3 { transform-box: view-box; transform-origin: 6px 12px; }
+.la-microchip .la-microchip__out-1, .la-microchip .la-microchip__out-2, .la-microchip .la-microchip__out-3 { transform-box: view-box; transform-origin: 18px 12px; }
+.la-microchip .la-microchip__fx-ink { opacity: 0; }
+.la-microchip:hover .la-microchip__hole, .la-microchip.la-on .la-microchip__hole { animation: la-microchip-hole 1.06s both; }
+.la-microchip:hover .la-microchip__fx-ink, .la-microchip.la-on .la-microchip__fx-ink { animation: la-microchip-ink 1.06s both; }
+.la-microchip:hover .la-microchip__in-1, .la-microchip.la-on .la-microchip__in-1 { animation: la-microchip-in-1 1.06s both; }
+.la-microchip:hover .la-microchip__in-2, .la-microchip.la-on .la-microchip__in-2 { animation: la-microchip-in-2 1.06s both; }
+.la-microchip:hover .la-microchip__in-3, .la-microchip.la-on .la-microchip__in-3 { animation: la-microchip-in-3 1.06s both; }
+.la-microchip:hover .la-microchip__out-1, .la-microchip.la-on .la-microchip__out-1 { animation: la-microchip-out-1 1.06s both; }
+.la-microchip:hover .la-microchip__out-2, .la-microchip.la-on .la-microchip__out-2 { animation: la-microchip-out-2 1.06s both; }
+.la-microchip:hover .la-microchip__out-3, .la-microchip.la-on .la-microchip__out-3 { animation: la-microchip-out-3 1.06s both; }
+@keyframes la-microchip-hole {
+  0% { transform: none; animation-timing-function: linear; }
+  5.66% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
+  28.3% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.92% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.17%, 100% { transform: none; }
 }
-@keyframes la-microchip-pulse-2 {
-  0% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: -.76; animation-timing-function: steps(1, end); }
-  14.4% { opacity: 1; stroke-dasharray: .24 3; stroke-dashoffset: -.76; animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
-  34.3% { opacity: 1; stroke-dasharray: .24 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  34.5% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: 0; }
-}
-@keyframes la-microchip-pulse-3 {
-  0% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  28.7% { opacity: 1; stroke-dasharray: .24 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, .1, .6, .9); }
-  48.6% { opacity: 1; stroke-dasharray: .24 3; stroke-dashoffset: -.76; animation-timing-function: steps(1, end); }
-  48.8% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: -.76; }
-  100% { opacity: 0; stroke-dasharray: .24 3; stroke-dashoffset: -.76; }
-}
-@keyframes la-microchip-line-1 {
-  0% { stroke-width: 2px; animation-timing-function: steps(1, end); }
-  10% { stroke-width: 3.6px; animation-timing-function: steps(1, end); }
-  76.2% { stroke-width: 2px; }
-  100% { stroke-width: 2px; }
-}
-@keyframes la-microchip-line-2 {
-  0% { stroke-width: 2px; animation-timing-function: steps(1, end); }
-  24.3% { stroke-width: 3.6px; animation-timing-function: steps(1, end); }
-  76.2% { stroke-width: 2px; }
-  100% { stroke-width: 2px; }
-}
-@keyframes la-microchip-line-3 {
-  0% { stroke-width: 2px; animation-timing-function: steps(1, end); }
-  38.6% { stroke-width: 3.6px; animation-timing-function: steps(1, end); }
-  76.2% { stroke-width: 2px; }
-  100% { stroke-width: 2px; }
-}
-@keyframes la-microchip-lines {
+@keyframes la-microchip-ink {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  53.3% { opacity: 0; animation-timing-function: steps(1, end); }
-  81.9% { opacity: 1; }
-  100% { opacity: 1; }
+  97.26%, 100% { opacity: 0; }
 }
-@keyframes la-microchip-lit {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  53.3% { opacity: 1; animation-timing-function: steps(1, end); }
-  76.2% { opacity: 1; animation-timing-function: linear; }
-  86.7% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-microchip-in-1 {
+  0% { transform: none; animation-timing-function: linear; }
+  0.09% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  10.47% { transform: scaleX(1.9); animation-timing-function: linear; }
+  14.25% { transform: scaleX(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  31.23%, 100% { transform: none; }
 }
-@keyframes la-microchip-fire {
-  0% { opacity: 0; stroke-dasharray: .55 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  53.3% { opacity: 1; stroke-dasharray: .55 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  72.4% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.8% { opacity: 1; stroke-dasharray: .55 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  84.3% { opacity: 0; stroke-dasharray: .55 3; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dasharray: .55 3; stroke-dashoffset: 0; }
+@keyframes la-microchip-in-2 {
+  0% { transform: none; animation-timing-function: linear; }
+  6.6% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  16.98% { transform: scaleX(1.9); animation-timing-function: linear; }
+  20.75% { transform: scaleX(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.74%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-microchip .la-microchip__fx-pulse-1, .la-microchip .la-microchip__fx-pulse-2, .la-microchip .la-microchip__fx-pulse-3, .la-microchip .la-microchip__line-1, .la-microchip .la-microchip__line-2, .la-microchip .la-microchip__line-3, .la-microchip .la-microchip__lines, .la-microchip .la-microchip__fx-lit, .la-microchip .la-microchip__fx-fire { animation: none !important; } }
+@keyframes la-microchip-in-3 {
+  0% { transform: none; animation-timing-function: linear; }
+  13.21% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  23.58% { transform: scaleX(1.9); animation-timing-function: linear; }
+  27.36% { transform: scaleX(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.34%, 100% { transform: none; }
+}
+@keyframes la-microchip-out-1 {
+  0% { transform: none; animation-timing-function: linear; }
+  39.62% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  50% { transform: scaleX(1.9); animation-timing-function: linear; }
+  53.77% { transform: scaleX(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70.75%, 100% { transform: none; }
+}
+@keyframes la-microchip-out-2 {
+  0% { transform: none; animation-timing-function: linear; }
+  46.23% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  56.6% { transform: scaleX(1.9); animation-timing-function: linear; }
+  60.38% { transform: scaleX(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77.36%, 100% { transform: none; }
+}
+@keyframes la-microchip-out-3 {
+  0% { transform: none; animation-timing-function: linear; }
+  52.83% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  63.21% { transform: scaleX(1.9); animation-timing-function: linear; }
+  66.98% { transform: scaleX(1.9); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83.96%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-microchip .la-microchip__hole, .la-microchip .la-microchip__fx-ink, .la-microchip .la-microchip__in-1, .la-microchip .la-microchip__in-2, .la-microchip .la-microchip__in-3, .la-microchip .la-microchip__out-1, .la-microchip .la-microchip__out-2, .la-microchip .la-microchip__out-3 { animation: none !important; } }
 `
 
 export function MicrochipIcon({ size = 24, animate, className, ...props }: MicrochipIconProps) {
@@ -102,35 +96,34 @@ export function MicrochipIcon({ size = 24, animate, className, ...props }: Micro
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-cut`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <path d="M10 7h4M10 12h4M10 17h4" stroke="#000" strokeWidth={2} />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path d="M10 12h4" />
+            <path d="M10 17h4" />
+            <path d="M10 7h4" />
+            <path className="la-microchip__hole" fill="#000" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <path className="la-microchip__hole" fill="#fff" stroke="#fff" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
         </mask>
       </defs>
       <rect x="6" y="2" width="12" height="20" rx="2" />
-      <g className="la-microchip__lines">
-        <path className="la-microchip__line-1" d="M10 7h4" />
-        <path className="la-microchip__line-2" d="M10 12h4" />
-        <path className="la-microchip__line-3" d="M10 17h4" />
+      <g mask={`url(#${id}-bare)`}>
+        <path d="M10 12h4" />
+        <path d="M10 17h4" />
+        <path d="M10 7h4" />
       </g>
-      <path d="M18 6h2" />
-      <path d="M18 12h2" />
-      <path d="M18 18h2" />
-      <path d="M4 6h2" />
-      <path d="M4 12h2" />
-      <path d="M4 18h2" />
-      <path className="la-microchip__fx-pulse-1" pathLength={1} strokeWidth={4.4} d="M2.6 6H6.5C8.2 6 8 7 10 7H14C16 7 15.8 6 17.5 6H21.4" />
-      <path className="la-microchip__fx-pulse-2" pathLength={1} strokeWidth={4.4} d="M2.6 12H21.4" />
-      <path className="la-microchip__fx-pulse-3" pathLength={1} strokeWidth={4.4} d="M2.6 18H6.5C8.2 18 8 17 10 17H14C16 17 15.8 18 17.5 18H21.4" />
-      <g mask={`url(#${id}-cut)`}>
-        <rect className="la-microchip__fx-lit" x="6" y="2" width="12" height="20" rx="2" fill="currentColor" />
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-microchip__fx-ink" fill="currentColor" stroke="none" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
       </g>
-      <path className="la-microchip__fx-fire" pathLength={1} d="M6 6H1.6" />
-      <path className="la-microchip__fx-fire" pathLength={1} d="M18 6H22.4" />
-      <path className="la-microchip__fx-fire" pathLength={1} d="M6 12H1.6" />
-      <path className="la-microchip__fx-fire" pathLength={1} d="M18 12H22.4" />
-      <path className="la-microchip__fx-fire" pathLength={1} d="M6 18H1.6" />
-      <path className="la-microchip__fx-fire" pathLength={1} d="M18 18H22.4" />
+      <path className="la-microchip__in-1" d="M4 6h2" />
+      <path className="la-microchip__out-1" d="M18 6h2" />
+      <path className="la-microchip__in-2" d="M4 12h2" />
+      <path className="la-microchip__out-2" d="M18 12h2" />
+      <path className="la-microchip__in-3" d="M4 18h2" />
+      <path className="la-microchip__out-3" d="M18 18h2" />
     </svg>
   )
 }

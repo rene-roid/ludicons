@@ -6,25 +6,25 @@ export interface CreditCardMinusIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Card removed: a slot opens and the card slides down into it, leaving the minus standing there alone, bold for
-// a beat; then the card comes back up.
+// Card taken in: a slot opens under the card and the card goes part of the way down into it, its stripe still in
+// view, while the minus stands out bold beside it; then the card comes back up.
 const css = `
 .la-credit-card-minus .la-credit-card-minus__fx-slot { opacity: 0; }
 .la-credit-card-minus .la-credit-card-minus__fx-slot { transform-box: fill-box; transform-origin: center; }
-.la-credit-card-minus:hover .la-credit-card-minus__fx-slot, .la-credit-card-minus.la-on .la-credit-card-minus__fx-slot { animation: la-credit-card-minus-slot 0.82s both; }
-.la-credit-card-minus:hover .la-credit-card-minus__card, .la-credit-card-minus.la-on .la-credit-card-minus__card { animation: la-credit-card-minus-card 0.82s both; }
-.la-credit-card-minus:hover .la-credit-card-minus__sign, .la-credit-card-minus.la-on .la-credit-card-minus__sign { animation: la-credit-card-minus-sign 0.82s both; }
+.la-credit-card-minus:hover .la-credit-card-minus__fx-slot, .la-credit-card-minus.la-on .la-credit-card-minus__fx-slot { animation: la-credit-card-minus-slot 1s both; }
+.la-credit-card-minus:hover .la-credit-card-minus__card, .la-credit-card-minus.la-on .la-credit-card-minus__card { animation: la-credit-card-minus-card 1s both; }
+.la-credit-card-minus:hover .la-credit-card-minus__sign, .la-credit-card-minus.la-on .la-credit-card-minus__sign { animation: la-credit-card-minus-sign 1s both; }
 @keyframes la-credit-card-minus-slot {
-  0% { opacity: 0; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  1.11% { opacity: 1; transform: scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.11%, 85.56% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  95.56% { opacity: 1; transform: scaleX(.3); animation-timing-function: steps(1, end); }
-  95.78%, 100% { opacity: 0; transform: scaleX(.3); }
+  0% { opacity: 0; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  1.11% { opacity: 1; transform: scaleX(.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  11.11%, 78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  95.56% { opacity: 1; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  95.78%, 100% { opacity: 0; transform: scaleX(.05); }
 }
 @keyframes la-credit-card-minus-card {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   10% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34%, 46% { transform: translateY(17px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30%, 50% { transform: translateY(5.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   88.89%, 100% { transform: none; }
 }
 @keyframes la-credit-card-minus-sign {

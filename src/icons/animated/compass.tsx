@@ -6,41 +6,34 @@ export interface CompassIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Which way? The needle turns to look north-west, no; south-east, no; then it whirls right round and stops dead on
-// its bearing: found it! The dial fills with ink from the hub, the needle shining white in it, and clears again.
+// Finding its bearing: the needle turns solid and swings back, sweeps round once and slows down onto its bearing, and
+// opens up again.
 const css = `
-.la-compass .la-compass__needle { transform-box: view-box; transform-origin: 12px 12px; }
-.la-compass .la-compass__fx-ink { transform: scale(0); transform-box: view-box; transform-origin: 12px 12px; }
-.la-compass .la-compass__fx-hole { transform: scale(0); transform-box: view-box; transform-origin: 12px 12px; }
-.la-compass:hover .la-compass__needle, .la-compass.la-on .la-compass__needle { animation: la-compass-search 1.4s both; }
-.la-compass:hover .la-compass__fx-ink, .la-compass.la-on .la-compass__fx-ink { animation: la-compass-found 1.4s both; }
-.la-compass:hover .la-compass__fx-hole, .la-compass.la-on .la-compass__fx-hole { animation: la-compass-clear 1.4s both; }
-@keyframes la-compass-search {
+.la-compass .la-compass__needle, .la-compass .la-compass__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-compass .la-compass__fx-steel { opacity: 0; }
+.la-compass:hover .la-compass__needle, .la-compass.la-on .la-compass__needle { animation: la-compass-needle 1.08s both; }
+.la-compass:hover .la-compass__hole, .la-compass.la-on .la-compass__hole { animation: la-compass-hole 1.08s both; }
+.la-compass:hover .la-compass__fx-steel, .la-compass.la-on .la-compass__fx-steel { animation: la-compass-steel 1.08s both; }
+@keyframes la-compass-needle {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  10.71% { transform: rotate(-90deg); animation-timing-function: linear; }
-  20.71% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30.71% { transform: rotate(-15deg); animation-timing-function: linear; }
-  38.57% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.5, 0, .25, 1); }
-  60.71% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
-  60.79%, 100% { transform: none; }
+  20.37%, 23.15% { transform: rotate(-60deg); animation-timing-function: cubic-bezier(.45, 0, .15, 1); }
+  77.78% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
+  77.96%, 100% { transform: none; }
 }
-@keyframes la-compass-found {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  57.14% { transform: scale(0.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67.86% { transform: none; animation-timing-function: steps(1, end); }
-  95%, 100% { transform: scale(0); }
+@keyframes la-compass-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  18.52%, 70.37% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  95.37%, 100% { transform: none; }
 }
-@keyframes la-compass-clear {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  80.71% { transform: scale(0.05); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.29% { transform: none; animation-timing-function: steps(1, end); }
-  95.07%, 100% { transform: scale(0); }
+@keyframes la-compass-steel {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.56%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-compass .la-compass__needle, .la-compass .la-compass__fx-ink, .la-compass .la-compass__fx-hole { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-compass .la-compass__needle, .la-compass .la-compass__hole, .la-compass .la-compass__fx-steel { animation: none !important; } }
 `
 
 export function CompassIcon({ size = 24, animate, className, ...props }: CompassIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-compass-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -57,23 +50,17 @@ export function CompassIcon({ size = 24, animate, className, ...props }: Compass
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-compass-lit-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
-          <circle className="la-compass__fx-hole" cx="12" cy="12" r="10" fill="#000" stroke="none" />
-          <path className="la-compass__needle" fill="#000" stroke="#000" d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
-        </mask>
-        <mask id={`la-compass-dry-${uid}`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12 -12h48v48h-48z" />
-          <circle className="la-compass__fx-ink" cx="12" cy="12" r="10" fill="#000" stroke="none" />
-          <circle className="la-compass__fx-hole" cx="12" cy="12" r="10" fill="#fff" stroke="none" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-compass__hole" fill="#000" stroke="#000" d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
         </mask>
       </defs>
       <circle cx="12" cy="12" r="10" />
-      <g mask={`url(#la-compass-dry-${uid})`}>
-        <path className="la-compass__needle" d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
-      </g>
-      <g mask={`url(#la-compass-lit-${uid})`}>
-        <circle className="la-compass__fx-ink" cx="12" cy="12" r="10" fill="currentColor" stroke="none" />
+      <g className="la-compass__needle">
+        <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+        <g mask={`url(#${id}-ink)`}>
+          <path className="la-compass__fx-steel" fill="currentColor" stroke="none" d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+        </g>
       </g>
     </svg>
   )

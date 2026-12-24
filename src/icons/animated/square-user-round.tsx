@@ -6,42 +6,36 @@ export interface SquareUserRoundIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Active profile: the person ducks down until just the top of the head shows, then comes back up filling solid, head
-// first and the shoulders just behind; they stay lit for a beat and the ink drains back to the outline.
+// Selected: the frame closes in round the person until it is a solid badge with a light avatar in it, stays lit for a
+// beat and opens up again.
 const css = `
 .la-square-user-round .la-square-user-round__fx-solid { opacity: 0; }
-.la-square-user-round .la-square-user-round__fx-solid-level { transform: translateY(22px); }
-.la-square-user-round:hover .la-square-user-round__head, .la-square-user-round.la-on .la-square-user-round__head { animation: la-square-user-round-head .95s both; }
-.la-square-user-round:hover .la-square-user-round__shoulders, .la-square-user-round.la-on .la-square-user-round__shoulders { animation: la-square-user-round-shoulders .95s both; }
-.la-square-user-round:hover .la-square-user-round__fx-solid, .la-square-user-round.la-on .la-square-user-round__fx-solid { animation: la-square-user-round-fx-solid .95s steps(1, end) both; }
-.la-square-user-round:hover .la-square-user-round__fx-solid-level, .la-square-user-round.la-on .la-square-user-round__fx-solid-level { animation: la-square-user-round-fx-solid-level .95s both; }
-@keyframes la-square-user-round-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  17.89%, 21.05% { transform: translateY(8px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  49.47%, 100% { transform: none; }
-}
-@keyframes la-square-user-round-shoulders {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  17.89%, 26.32% { transform: translateY(8px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  58.95%, 100% { transform: none; }
-}
+.la-square-user-round .la-square-user-round__hollow-frame { transform-box: view-box; transform-origin: 12px 12px; }
+.la-square-user-round:hover .la-square-user-round__fx-solid, .la-square-user-round.la-on .la-square-user-round__fx-solid { animation: la-square-user-round-fx-solid 0.95s both; }
+.la-square-user-round:hover .la-square-user-round__hollow-frame, .la-square-user-round.la-on .la-square-user-round__hollow-frame { animation: la-square-user-round-hollow-frame 0.95s both; }
+.la-square-user-round:hover .la-square-user-round__person, .la-square-user-round.la-on .la-square-user-round__person { animation: la-square-user-round-person 0.95s both; }
 @keyframes la-square-user-round-fx-solid {
-  0% { opacity: 0; }
-  15.79% { opacity: 1; }
-  91.58% { opacity: 0; }
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.11% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.89% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@keyframes la-square-user-round-fx-solid-level {
-  0%, 15.79% { transform: translateY(22px); animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
-  52.63%, 69.47% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  91.58%, 100% { transform: translateY(22px); }
+@keyframes la-square-user-round-hollow-frame {
+  0% { transform: scale(0.93); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  42.11%, 57.89% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  99.89% { transform: scale(0.93); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-square-user-round .la-square-user-round__head, .la-square-user-round .la-square-user-round__shoulders, .la-square-user-round .la-square-user-round__fx-solid, .la-square-user-round .la-square-user-round__fx-solid-level { animation: none !important; } }
+@keyframes la-square-user-round-person {
+  0%, 24.21% { stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  45.26%, 56.84% { stroke-width: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  77.89%, 100% { stroke-width: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .la-square-user-round .la-square-user-round__fx-solid, .la-square-user-round .la-square-user-round__hollow-frame, .la-square-user-round .la-square-user-round__person { animation: none !important; } }
 `
 
 export function SquareUserRoundIcon({ size = 24, animate, className, ...props }: SquareUserRoundIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const floorId = `la-square-user-round-floor-${uid}`
-  const levelId = `la-square-user-round-level-${uid}`
+  const id = `la-square-user-round-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -59,25 +53,22 @@ export function SquareUserRoundIcon({ size = 24, animate, className, ...props }:
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={floorId}>
-          <rect x="3" y="3" width="18" height="18" />
-        </clipPath>
-        <clipPath id={levelId}>
-          <rect className="la-square-user-round__fx-solid-level" x="0" y="0" width="24" height="24" />
-        </clipPath>
+        <mask id={`${id}-hollow`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g fill="#000" stroke="none">
+            <rect className="la-square-user-round__hollow-frame" x="3" y="3" width="18" height="18" rx="2" />
+          </g>
+          <circle cx="12" cy="11" r="4" fill="#000" stroke="none" />
+          <path d="M6.08 20a6 6 0 0 1 11.84 0z" fill="#000" stroke="none" />
+        </mask>
       </defs>
       <rect width="18" height="18" x="3" y="3" rx="2" />
-      <g clipPath={`url(#${floorId})`}>
-        <path className="la-square-user-round__shoulders" d="M18 21a6 6 0 0 0-12 0" />
-        <circle className="la-square-user-round__head" cx="12" cy="11" r="4" />
-        <g className="la-square-user-round__fx-solid" clipPath={`url(#${levelId})`} fill="currentColor">
-          <g className="la-square-user-round__shoulders">
-            <path className="la-square-user-round__fx-solid-body" d="M18 21a6 6 0 0 0-12 0z" />
-          </g>
-          <g className="la-square-user-round__head">
-            <circle className="la-square-user-round__fx-solid-head" cx="12" cy="11" r="4" />
-          </g>
-        </g>
+      <g className="la-square-user-round__fx-solid" mask={`url(#${id}-hollow)`} fill="currentColor" stroke="none">
+        <rect className="la-square-user-round__fx-solid-frame" x="3" y="3" width="18" height="18" rx="2" />
+      </g>
+      <g className="la-square-user-round__person">
+        <path d="M18 21a6 6 0 0 0-12 0" />
+        <circle cx="12" cy="11" r="4" />
       </g>
     </svg>
   )

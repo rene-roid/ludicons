@@ -7,13 +7,11 @@ export interface EmiratiDirhamIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
 }
 
 // Cast in gold: molten gold wells up inside the letter, slopping as it rises past the two bars, until the whole sign is
-// one solid ingot with the bars cut through it; it gleams at the corner, then drains and is an outline again.
+// one solid ingot with the bars cut through it; it holds for a beat, then drains and is an outline again.
 const css = `
 .la-emirati-dirham .la-emirati-dirham__fx-gold { opacity: 0; }
-.la-emirati-dirham .la-emirati-dirham__fx-gleam { transform: scale(0); transform-box: view-box; transform-origin: 20px 5px; }
-.la-emirati-dirham:hover .la-emirati-dirham__fx-gold, .la-emirati-dirham.la-on .la-emirati-dirham__fx-gold { animation: la-emirati-dirham-fx-gold 1.15s steps(1, end) both; }
-.la-emirati-dirham:hover .la-emirati-dirham__fx-gold-in, .la-emirati-dirham.la-on .la-emirati-dirham__fx-gold-in { animation: la-emirati-dirham-fx-gold-in 1.15s both; }
-.la-emirati-dirham:hover .la-emirati-dirham__fx-gleam, .la-emirati-dirham.la-on .la-emirati-dirham__fx-gleam { animation: la-emirati-dirham-fx-gleam 1.15s both; }
+.la-emirati-dirham:hover .la-emirati-dirham__fx-gold, .la-emirati-dirham.la-on .la-emirati-dirham__fx-gold { animation: la-emirati-dirham-fx-gold 1.05s steps(1, end) both; }
+.la-emirati-dirham:hover .la-emirati-dirham__fx-gold-in, .la-emirati-dirham.la-on .la-emirati-dirham__fx-gold-in { animation: la-emirati-dirham-fx-gold-in 1.05s both; }
 @keyframes la-emirati-dirham-fx-gold {
   0% { opacity: 0; }
   2.61% { opacity: 1; }
@@ -26,14 +24,7 @@ const css = `
   67.83% { transform: translate(-10px, -18.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   93.91%, 100% { transform: translate(-16px, 1px); }
 }
-@keyframes la-emirati-dirham-fx-gleam {
-  0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  40.87% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  52.17% { transform: none; animation-timing-function: steps(1, end); }
-  60% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  70.43%, 100% { transform: scale(0) rotate(45deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-emirati-dirham .la-emirati-dirham__fx-gold, .la-emirati-dirham .la-emirati-dirham__fx-gold-in, .la-emirati-dirham .la-emirati-dirham__fx-gleam { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-emirati-dirham .la-emirati-dirham__fx-gold, .la-emirati-dirham .la-emirati-dirham__fx-gold-in { animation: none !important; } }
 `
 
 export function EmiratiDirhamIcon({ size = 24, animate, className, ...props }: EmiratiDirhamIconProps) {
@@ -80,7 +71,6 @@ export function EmiratiDirhamIcon({ size = 24, animate, className, ...props }: E
           </g>
         </g>
       </g>
-      <path className="la-emirati-dirham__fx-gleam" fill="currentColor" stroke="none" d="M20 1.2q.5 3.3 3.8 3.8-3.3.5-3.8 3.8-.5-3.3-3.8-3.8 3.3-.5 3.8-3.8z" />
     </svg>
   )
 }

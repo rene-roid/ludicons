@@ -6,33 +6,33 @@ export interface UserRoundArrowLeftIconProps extends Omit<SVGProps<SVGSVGElement
   animate?: boolean
 }
 
-// Sent to them: the arrow draws back, shoots into the person and is taken in, tail last; then the next one comes in
-// from the right and points at them again.
+// Sent to them: the arrow draws back, shoots into the person and is taken in, tail last; then the next one is drawn from the
+// right, tail first, and points at them again.
 const css = `
-.la-user-round-arrow-left:hover .la-user-round-arrow-left__arrow, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__arrow { animation: la-user-round-arrow-left-arrow .95s both; }
-.la-user-round-arrow-left:hover .la-user-round-arrow-left__shaft, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__shaft { animation: la-user-round-arrow-left-shaft .95s both; }
-.la-user-round-arrow-left:hover .la-user-round-arrow-left__barb, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__barb { animation: la-user-round-arrow-left-barb .95s both; }
+.la-user-round-arrow-left:hover .la-user-round-arrow-left__arrow, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__arrow { animation: la-user-round-arrow-left-arrow 1s both; }
+.la-user-round-arrow-left:hover .la-user-round-arrow-left__shaft, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__shaft { animation: la-user-round-arrow-left-shaft 1s both; }
+.la-user-round-arrow-left:hover .la-user-round-arrow-left__barb, .la-user-round-arrow-left.la-on .la-user-round-arrow-left__barb { animation: la-user-round-arrow-left-barb 1s both; }
 @keyframes la-user-round-arrow-left-arrow {
-  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.58% { opacity: 1; transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
-  30.53%, 50.42% { opacity: 1; transform: translateX(-10px); animation-timing-function: steps(1, end); }
-  50.53% { opacity: 0; transform: translateX(4px); animation-timing-function: steps(1, end); }
-  56.84% { opacity: 1; transform: translateX(4px); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  94.74%, 100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  11% { transform: translateX(1px); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+  30% { transform: translateX(-10px); animation-timing-function: steps(1, end); }
+  49%, 100% { transform: none; }
 }
 @keyframes la-user-round-arrow-left-shaft {
-  0% { stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  37.89% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50.53% { stroke-dasharray: .01 3; stroke-dashoffset: -.586; animation-timing-function: steps(1, end); }
-  56.84% { stroke-dasharray: .66 3; stroke-dashoffset: -.39; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  94.74% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  94.84%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  34% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  48.9% { opacity: 1; stroke-dasharray: .01 3; stroke-dashoffset: -.586; animation-timing-function: steps(1, end); }
+  49% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  52% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: .99; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  95%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-user-round-arrow-left-barb {
-  0% { stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  37.89% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  50.53% { stroke-dasharray: .01 3; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
-  56.84%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  34% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  48.9% { opacity: 1; stroke-dasharray: .01 3; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  49% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  67.2% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: -.99; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  95%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-user-round-arrow-left .la-user-round-arrow-left__arrow, .la-user-round-arrow-left .la-user-round-arrow-left__shaft, .la-user-round-arrow-left .la-user-round-arrow-left__barb { animation: none !important; } }
 `

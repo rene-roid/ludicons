@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BrickWallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,82 +7,81 @@ export interface BrickWallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Bricklaying: solid bricks drop into the wall one at a time, course by course from the ground up, each landing where
-// the drawing says it goes with a line of mortar round it, until the whole wall stands solid; then it turns back into
-// the drawing from the top course down. A halo riding with each brick clears the lines around it, so the mortar
-// shows.
+// Bricklaying: solid bricks are set into the wall one at a time, course by course from the ground up, each with a
+// line of mortar round it, until the whole wall stands solid; then the ink runs down out of it and leaves the
+// drawing. A halo that moves with each brick clears the lines around it, so the mortar shows.
 const css = `
-.la-brick-wall .la-brick-wall__fx-a { opacity: 0; }
-.la-brick-wall .la-brick-wall__fx-b { opacity: 0; }
-.la-brick-wall .la-brick-wall__fx-c { opacity: 0; }
-.la-brick-wall .la-brick-wall__fx-e { opacity: 0; }
-.la-brick-wall .la-brick-wall__fx-d { opacity: 0; }
-.la-brick-wall .la-brick-wall__fx-f { opacity: 0; }
-.la-brick-wall .la-brick-wall__fx-g { opacity: 0; }
-.la-brick-wall .la-brick-wall__fx-h { opacity: 0; }
-.la-brick-wall:hover .la-brick-wall__fx-a, .la-brick-wall.la-on .la-brick-wall__fx-a { animation: la-brick-wall-drop-a 1.3s both; }
-.la-brick-wall:hover .la-brick-wall__fx-b, .la-brick-wall.la-on .la-brick-wall__fx-b { animation: la-brick-wall-drop-b 1.3s both; }
-.la-brick-wall:hover .la-brick-wall__fx-c, .la-brick-wall.la-on .la-brick-wall__fx-c { animation: la-brick-wall-drop-c 1.3s both; }
-.la-brick-wall:hover .la-brick-wall__fx-e, .la-brick-wall.la-on .la-brick-wall__fx-e { animation: la-brick-wall-drop-e 1.3s both; }
-.la-brick-wall:hover .la-brick-wall__fx-d, .la-brick-wall.la-on .la-brick-wall__fx-d { animation: la-brick-wall-drop-d 1.3s both; }
-.la-brick-wall:hover .la-brick-wall__fx-f, .la-brick-wall.la-on .la-brick-wall__fx-f { animation: la-brick-wall-drop-f 1.3s both; }
-.la-brick-wall:hover .la-brick-wall__fx-g, .la-brick-wall.la-on .la-brick-wall__fx-g { animation: la-brick-wall-drop-g 1.3s both; }
-.la-brick-wall:hover .la-brick-wall__fx-h, .la-brick-wall.la-on .la-brick-wall__fx-h { animation: la-brick-wall-drop-h 1.3s both; }
-@keyframes la-brick-wall-drop-a {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  3.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  10.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  87.69%, 100% { opacity: 0; transform: none; }
+.la-brick-wall .la-brick-wall__fx-a, .la-brick-wall .la-brick-wall__fx-b, .la-brick-wall .la-brick-wall__fx-c, .la-brick-wall .la-brick-wall__fx-e, .la-brick-wall .la-brick-wall__fx-d, .la-brick-wall .la-brick-wall__fx-f, .la-brick-wall .la-brick-wall__fx-g, .la-brick-wall .la-brick-wall__fx-h { opacity: 0; }
+.la-brick-wall:hover .la-brick-wall__fx-a, .la-brick-wall.la-on .la-brick-wall__fx-a { animation: la-brick-wall-a 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__fx-b, .la-brick-wall.la-on .la-brick-wall__fx-b { animation: la-brick-wall-b 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__fx-c, .la-brick-wall.la-on .la-brick-wall__fx-c { animation: la-brick-wall-c 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__fx-e, .la-brick-wall.la-on .la-brick-wall__fx-e { animation: la-brick-wall-e 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__fx-d, .la-brick-wall.la-on .la-brick-wall__fx-d { animation: la-brick-wall-d 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__fx-f, .la-brick-wall.la-on .la-brick-wall__fx-f { animation: la-brick-wall-f 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__fx-g, .la-brick-wall.la-on .la-brick-wall__fx-g { animation: la-brick-wall-g 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__fx-h, .la-brick-wall.la-on .la-brick-wall__fx-h { animation: la-brick-wall-h 1.2s both; }
+.la-brick-wall:hover .la-brick-wall__level, .la-brick-wall.la-on .la-brick-wall__level { animation: la-brick-wall-level 1.2s both; }
+@keyframes la-brick-wall-a {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  1.67% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  10.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-brick-wall-drop-b {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  9.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  87.69%, 100% { opacity: 0; transform: none; }
+@keyframes la-brick-wall-b {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  6.83% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  16% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-brick-wall-drop-c {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  15.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  22.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  87.69%, 100% { opacity: 0; transform: none; }
+@keyframes la-brick-wall-c {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  12% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  21.17% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-brick-wall-drop-e {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  21.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  28.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  82.31%, 100% { opacity: 0; transform: none; }
+@keyframes la-brick-wall-e {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  17.17% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  26.33% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-brick-wall-drop-d {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  27.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  34.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  82.31%, 100% { opacity: 0; transform: none; }
+@keyframes la-brick-wall-d {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  22.33% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  31.5% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-brick-wall-drop-f {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  33.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.92%, 100% { opacity: 0; transform: none; }
+@keyframes la-brick-wall-f {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  27.5% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  36.67% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-brick-wall-drop-g {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  39.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  46.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.92%, 100% { opacity: 0; transform: none; }
+@keyframes la-brick-wall-g {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  32.67% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  41.83% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-brick-wall-drop-h {
-  0% { opacity: 0; transform: translateY(-7px); animation-timing-function: steps(1, end); }
-  45.08% { opacity: 1; transform: translateY(-7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  52.77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.92%, 100% { opacity: 0; transform: none; }
+@keyframes la-brick-wall-h {
+  0% { opacity: 0; transform: translateY(-5px); animation-timing-function: steps(1, end); }
+  37.83% { opacity: 1; transform: translateY(-5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  47% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-brick-wall .la-brick-wall__fx-a, .la-brick-wall .la-brick-wall__fx-b, .la-brick-wall .la-brick-wall__fx-c, .la-brick-wall .la-brick-wall__fx-e, .la-brick-wall .la-brick-wall__fx-d, .la-brick-wall .la-brick-wall__fx-f, .la-brick-wall .la-brick-wall__fx-g, .la-brick-wall .la-brick-wall__fx-h { animation: none !important; } }
+@keyframes la-brick-wall-level {
+  0%, 61.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  92.5% { transform: translateY(23px); animation-timing-function: steps(1, end); }
+  92.92%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-brick-wall .la-brick-wall__fx-a, .la-brick-wall .la-brick-wall__fx-b, .la-brick-wall .la-brick-wall__fx-c, .la-brick-wall .la-brick-wall__fx-e, .la-brick-wall .la-brick-wall__fx-d, .la-brick-wall .la-brick-wall__fx-f, .la-brick-wall .la-brick-wall__fx-g, .la-brick-wall .la-brick-wall__fx-h, .la-brick-wall .la-brick-wall__level { animation: none !important; } }
 `
 
 export function BrickWallIcon({ size = 24, animate, className, ...props }: BrickWallIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const planId = `la-brick-wall-plan-${uid}`
   const wallId = `la-brick-wall-wall-${uid}`
+  const leftId = `la-brick-wall-left-${uid}`
 
   return (
     <svg
@@ -99,9 +99,12 @@ export function BrickWallIcon({ size = 24, animate, className, ...props }: Brick
     >
       <style>{css}</style>
       <defs>
+        <clipPath id={leftId}>
+          <path className="la-brick-wall__level" d="M0 0h24v24H0z" />
+        </clipPath>
         <mask id={planId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <g fill="#000" stroke="none">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g clipPath={`url(#${leftId})`} fill="#000" stroke="none">
             <rect className="la-brick-wall__fx-a" x="1" y="14" width="8" height="9" />
             <rect className="la-brick-wall__fx-b" x="7" y="14" width="10" height="9" />
             <rect className="la-brick-wall__fx-c" x="15" y="14" width="8" height="9" />
@@ -126,15 +129,17 @@ export function BrickWallIcon({ size = 24, animate, className, ...props }: Brick
         <path d="M8 15v6" />
         <path d="M8 3v6" />
       </g>
-      <g clipPath={`url(#${wallId})`} fill="currentColor" stroke="none">
-        <rect className="la-brick-wall__fx-a" x="2" y="15.75" width="5.25" height="6.25" rx=".6" />
-        <rect className="la-brick-wall__fx-b" x="8.75" y="15.75" width="6.5" height="6.25" rx=".6" />
-        <rect className="la-brick-wall__fx-c" x="16.75" y="15.75" width="5.25" height="6.25" rx=".6" />
-        <rect className="la-brick-wall__fx-e" x="12.75" y="9.75" width="9.25" height="4.5" rx=".6" />
-        <rect className="la-brick-wall__fx-d" x="2" y="9.75" width="9.25" height="4.5" rx=".6" />
-        <rect className="la-brick-wall__fx-f" x="2" y="2" width="5.25" height="6.25" rx=".6" />
-        <rect className="la-brick-wall__fx-g" x="8.75" y="2" width="6.5" height="6.25" rx=".6" />
-        <rect className="la-brick-wall__fx-h" x="16.75" y="2" width="5.25" height="6.25" rx=".6" />
+      <g clipPath={`url(#${leftId})`}>
+        <g clipPath={`url(#${wallId})`} fill="currentColor" stroke="none">
+          <rect className="la-brick-wall__fx-a" x="2" y="15.75" width="5.25" height="6.25" rx=".6" />
+          <rect className="la-brick-wall__fx-b" x="8.75" y="15.75" width="6.5" height="6.25" rx=".6" />
+          <rect className="la-brick-wall__fx-c" x="16.75" y="15.75" width="5.25" height="6.25" rx=".6" />
+          <rect className="la-brick-wall__fx-e" x="12.75" y="9.75" width="9.25" height="4.5" rx=".6" />
+          <rect className="la-brick-wall__fx-d" x="2" y="9.75" width="9.25" height="4.5" rx=".6" />
+          <rect className="la-brick-wall__fx-f" x="2" y="2" width="5.25" height="6.25" rx=".6" />
+          <rect className="la-brick-wall__fx-g" x="8.75" y="2" width="6.5" height="6.25" rx=".6" />
+          <rect className="la-brick-wall__fx-h" x="16.75" y="2" width="5.25" height="6.25" rx=".6" />
+        </g>
       </g>
     </svg>
   )

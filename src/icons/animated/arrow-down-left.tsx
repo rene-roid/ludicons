@@ -6,25 +6,25 @@ export interface ArrowDownLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Thwack! It is drawn back like a bow, flies the way it points and sticks in an unseen target, quivering on the spot, then is tugged loose and slides back into place.
+// Drawn in and sent off: the shaft shortens as the arrow pulls back, stretches as the tip shoots off the way it
+// points, and the whole arrow glides home.
 const css = `
-.la-arrow-down-left__quiver { transform-box: view-box; transform-origin: 7px 17px; }
-.la-arrow-down-left:hover .la-arrow-down-left__arrow, .la-arrow-down-left.la-on .la-arrow-down-left__arrow { animation: la-arrow-down-left-thwack 1s both; }
-.la-arrow-down-left:hover .la-arrow-down-left__quiver, .la-arrow-down-left.la-on .la-arrow-down-left__quiver { animation: la-arrow-down-left-quiver 1s both; }
-@keyframes la-arrow-down-left-thwack {
-  0%   { transform: none; animation-timing-function: ease-in-out; }
-  17%  { transform: translate(1.41px, -1.41px); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
-  27%  { transform: translate(-2.69px, 2.69px); animation-timing-function: ease-out; }
-  31%, 70% { transform: translate(-2.4px, 2.4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  100% { transform: none; }
+.la-arrow-down-left .la-arrow-down-left__shaft { transform-box: view-box; transform-origin: 6.29px 17.71px; }
+.la-arrow-down-left:hover .la-arrow-down-left__arrow, .la-arrow-down-left.la-on .la-arrow-down-left__arrow { animation: la-arrow-down-left-fly .8s both; }
+.la-arrow-down-left:hover .la-arrow-down-left__shaft, .la-arrow-down-left.la-on .la-arrow-down-left__shaft { animation: la-arrow-down-left-shaft .8s both; }
+@keyframes la-arrow-down-left-fly {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24% { transform: translate(1.41px, -1.41px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  46%, 52% { transform: translate(-2.26px, 2.26px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  97%, 100% { transform: none; }
 }
-@keyframes la-arrow-down-left-quiver {
-  0%, 27% { transform: none; animation-timing-function: ease-out; }
-  31%  { transform: rotate(9deg); animation-timing-function: ease-in-out; }
-  37%  { transform: rotate(-5deg); animation-timing-function: ease-out; }
-  48%, 100% { transform: none; }
+@keyframes la-arrow-down-left-shaft {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  24% { transform: rotate(-45deg) scaleX(0.7) rotate(45deg); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  34% { transform: rotate(-45deg) scaleX(1.2) rotate(45deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  50%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrow-down-left .la-arrow-down-left__arrow, .la-arrow-down-left .la-arrow-down-left__quiver { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-arrow-down-left .la-arrow-down-left__arrow, .la-arrow-down-left .la-arrow-down-left__shaft { animation: none !important; } }
 `
 
 export function ArrowDownLeftIcon({ size = 24, animate, className, ...props }: ArrowDownLeftIconProps) {
@@ -44,10 +44,8 @@ export function ArrowDownLeftIcon({ size = 24, animate, className, ...props }: A
     >
       <style>{css}</style>
       <g className="la-arrow-down-left__arrow">
-        <g className="la-arrow-down-left__quiver">
-          <path d="M17 7 7 17" />
-          <path d="M17 17H7V7" />
-        </g>
+        <path className="la-arrow-down-left__shaft" d="M17 7 7 17" />
+        <path d="M17 17H7V7" />
       </g>
     </svg>
   )

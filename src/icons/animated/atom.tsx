@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface AtomIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,45 +6,85 @@ export interface AtomIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Charged up: the nucleus crouches and flares, and an electron lights up on each orbit and races round
-// it (the two in opposite directions) while the whole atom winds back and swings a quarter turn like a
-// gyroscope, breathing in a little mid-swing so the orbit tips stay inside the frame. It eases into
-// place on an image identical to the start.
+// Electrons in orbit: one electron swells out of each orbit and runs once round it, the two in opposite directions, wiping the old line away ahead of
+// it and leaving a fresh one behind, and melts back into the line where it started.
 const css = `
-.la-atom .la-atom__shell { transform-box: view-box; transform-origin: 12px 12px; }
-.la-atom .la-atom__nucleus { transform-box: fill-box; transform-origin: center; }
 .la-atom .la-atom__fx-electron-a, .la-atom .la-atom__fx-electron-b { opacity: 0; }
-.la-atom:hover .la-atom__shell, .la-atom.la-on .la-atom__shell { animation: la-atom-swing 1.4s both; }
-.la-atom:hover .la-atom__nucleus, .la-atom.la-on .la-atom__nucleus { animation: la-atom-charge 1.4s both; }
-.la-atom:hover .la-atom__fx-electron-a, .la-atom.la-on .la-atom__fx-electron-a { animation: la-atom-electron-a 1.4s both; }
-.la-atom:hover .la-atom__fx-electron-b, .la-atom.la-on .la-atom__fx-electron-b { animation: la-atom-electron-b 1.4s both; }
-@keyframes la-atom-swing {
-  0% { transform: rotate(0deg) scale(1); animation-timing-function: ease-in-out; }
-  18% { transform: rotate(-15deg) scale(.97); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  31% { transform: rotate(14deg) scale(.88); animation-timing-function: linear; }
-  47% { transform: rotate(78deg) scale(.88); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
-  66%, 89% { transform: rotate(90deg) scale(1); animation-timing-function: steps(1, end); }
-  90%, 100% { transform: none; }
+.la-atom:hover .la-atom__orbit-a, .la-atom.la-on .la-atom__orbit-a { animation: la-atom-orbit-a 1.1s both; }
+.la-atom:hover .la-atom__orbit-b, .la-atom.la-on .la-atom__orbit-b { animation: la-atom-orbit-b 1.1s both; }
+.la-atom:hover .la-atom__fx-electron-a, .la-atom.la-on .la-atom__fx-electron-a { animation: la-atom-electron-a 1.1s both; }
+.la-atom:hover .la-atom__fx-electron-b, .la-atom.la-on .la-atom__fx-electron-b { animation: la-atom-electron-b 1.1s both; }
+@keyframes la-atom-orbit-a {
+  0% { stroke-dasharray: 0 0 1.05 2; animation-timing-function: linear; }
+  2% { stroke-dasharray: 0.000 0.000 1.05 2; animation-timing-function: linear; }
+  8% { stroke-dasharray: 0.013 0.104 1.05 2; animation-timing-function: linear; }
+  14% { stroke-dasharray: 0.049 0.207 1.05 2; animation-timing-function: linear; }
+  20% { stroke-dasharray: 0.104 0.311 1.05 2; animation-timing-function: linear; }
+  28% { stroke-dasharray: 0.202 0.380 1.05 2; animation-timing-function: linear; }
+  36% { stroke-dasharray: 0.320 0.380 1.05 2; animation-timing-function: linear; }
+  44% { stroke-dasharray: 0.450 0.380 1.05 2; animation-timing-function: linear; }
+  52% { stroke-dasharray: 0.583 0.380 1.05 2; animation-timing-function: linear; }
+  60% { stroke-dasharray: 0.711 0.289 1.05 2; animation-timing-function: linear; }
+  68% { stroke-dasharray: 0.825 0.175 1.05 2; animation-timing-function: linear; }
+  76% { stroke-dasharray: 0.916 0.084 1.05 2; animation-timing-function: linear; }
+  82% { stroke-dasharray: 0.966 0.034 1.05 2; animation-timing-function: linear; }
+  88% { stroke-dasharray: 0.994 0.006 1.05 2; animation-timing-function: linear; }
+  92%, 100% { stroke-dasharray: 1.05 0 1.05 2; }
 }
-@keyframes la-atom-charge {
-  0% { transform: none; animation-timing-function: ease-in; }
-  16% { transform: scale(.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  24% { transform: scale(1.55); animation-timing-function: ease-out; }
-  50%, 100% { transform: none; }
+@keyframes la-atom-orbit-b {
+  0% { stroke-dasharray: 1 0 1.05 2; animation-timing-function: linear; }
+  2% { stroke-dasharray: 1.000 0.000 1.05 2; animation-timing-function: linear; }
+  8% { stroke-dasharray: 0.884 0.104 1.05 2; animation-timing-function: linear; }
+  14% { stroke-dasharray: 0.744 0.207 1.05 2; animation-timing-function: linear; }
+  20% { stroke-dasharray: 0.585 0.311 1.05 2; animation-timing-function: linear; }
+  28% { stroke-dasharray: 0.418 0.380 1.05 2; animation-timing-function: linear; }
+  36% { stroke-dasharray: 0.300 0.380 1.05 2; animation-timing-function: linear; }
+  44% { stroke-dasharray: 0.170 0.380 1.05 2; animation-timing-function: linear; }
+  52% { stroke-dasharray: 0.037 0.380 1.05 2; animation-timing-function: linear; }
+  60% { stroke-dasharray: 0.000 0.289 1.05 2; animation-timing-function: linear; }
+  68% { stroke-dasharray: 0.000 0.175 1.05 2; animation-timing-function: linear; }
+  76% { stroke-dasharray: 0.000 0.084 1.05 2; animation-timing-function: linear; }
+  82% { stroke-dasharray: 0.000 0.034 1.05 2; animation-timing-function: linear; }
+  88% { stroke-dasharray: 0.000 0.006 1.05 2; animation-timing-function: linear; }
+  92%, 100% { stroke-dasharray: 0 0 1.05 2; }
 }
 @keyframes la-atom-electron-a {
-  0%, 14% { opacity: 0; stroke-dasharray: 0 1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  20% { opacity: 1; }
-  74% { opacity: 1; }
-  82%, 100% { opacity: 0; stroke-dasharray: 0 1; stroke-dashoffset: -1.5; }
+  0% { opacity: 0; stroke-width: 2px; stroke-dasharray: 0 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  2% { opacity: 1; stroke-width: 2.00px; stroke-dasharray: 0 2; stroke-dashoffset: -0.000; animation-timing-function: linear; }
+  8% { opacity: 1; stroke-width: 3.37px; stroke-dasharray: 0 2; stroke-dashoffset: -0.013; animation-timing-function: linear; }
+  14% { opacity: 1; stroke-width: 4.74px; stroke-dasharray: 0 2; stroke-dashoffset: -0.049; animation-timing-function: linear; }
+  20% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.104; animation-timing-function: linear; }
+  28% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.202; animation-timing-function: linear; }
+  36% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.320; animation-timing-function: linear; }
+  44% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.450; animation-timing-function: linear; }
+  52% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.583; animation-timing-function: linear; }
+  60% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.711; animation-timing-function: linear; }
+  68% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.825; animation-timing-function: linear; }
+  76% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.916; animation-timing-function: linear; }
+  82% { opacity: 1; stroke-width: 4.00px; stroke-dasharray: 0 2; stroke-dashoffset: -0.966; animation-timing-function: linear; }
+  88% { opacity: 1; stroke-width: 2.80px; stroke-dasharray: 0 2; stroke-dashoffset: -0.994; animation-timing-function: linear; }
+  92% { opacity: 1; stroke-width: 2.00px; stroke-dasharray: 0 2; stroke-dashoffset: -1.000; animation-timing-function: steps(1, end); }
+  92.1%, 100% { opacity: 0; stroke-width: 2px; stroke-dasharray: 0 2; stroke-dashoffset: -1; }
 }
 @keyframes la-atom-electron-b {
-  0%, 14% { opacity: 0; stroke-dasharray: 0 1; stroke-dashoffset: .5; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  20% { opacity: 1; }
-  74% { opacity: 1; }
-  82%, 100% { opacity: 0; stroke-dasharray: 0 1; stroke-dashoffset: 2; }
+  0% { opacity: 0; stroke-width: 2px; stroke-dasharray: 0 2; stroke-dashoffset: -1; animation-timing-function: steps(1, end); }
+  2% { opacity: 1; stroke-width: 2.00px; stroke-dasharray: 0 2; stroke-dashoffset: -1.000; animation-timing-function: linear; }
+  8% { opacity: 1; stroke-width: 3.37px; stroke-dasharray: 0 2; stroke-dashoffset: -0.987; animation-timing-function: linear; }
+  14% { opacity: 1; stroke-width: 4.74px; stroke-dasharray: 0 2; stroke-dashoffset: -0.951; animation-timing-function: linear; }
+  20% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.896; animation-timing-function: linear; }
+  28% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.798; animation-timing-function: linear; }
+  36% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.680; animation-timing-function: linear; }
+  44% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.550; animation-timing-function: linear; }
+  52% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.417; animation-timing-function: linear; }
+  60% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.289; animation-timing-function: linear; }
+  68% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.175; animation-timing-function: linear; }
+  76% { opacity: 1; stroke-width: 5.20px; stroke-dasharray: 0 2; stroke-dashoffset: -0.084; animation-timing-function: linear; }
+  82% { opacity: 1; stroke-width: 4.00px; stroke-dasharray: 0 2; stroke-dashoffset: -0.034; animation-timing-function: linear; }
+  88% { opacity: 1; stroke-width: 2.80px; stroke-dasharray: 0 2; stroke-dashoffset: -0.006; animation-timing-function: linear; }
+  92% { opacity: 1; stroke-width: 2.00px; stroke-dasharray: 0 2; stroke-dashoffset: 0.000; animation-timing-function: steps(1, end); }
+  92.1%, 100% { opacity: 0; stroke-width: 2px; stroke-dasharray: 0 2; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-atom .la-atom__shell, .la-atom .la-atom__nucleus, .la-atom .la-atom__fx-electron-a, .la-atom .la-atom__fx-electron-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-atom .la-atom__orbit-a, .la-atom .la-atom__orbit-b, .la-atom .la-atom__fx-electron-a, .la-atom .la-atom__fx-electron-b { animation: none !important; } }
 `
 
 export function AtomIcon({ size = 24, animate, className, ...props }: AtomIconProps) {
@@ -63,13 +103,11 @@ export function AtomIcon({ size = 24, animate, className, ...props }: AtomIconPr
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-atom__nucleus" cx="12" cy="12" r="1" />
-      <g className="la-atom__shell">
-        <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" />
-        <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" />
-        <path className="la-atom__fx-electron-a" pathLength={1} strokeWidth={4.2} d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" />
-        <path className="la-atom__fx-electron-b" pathLength={1} strokeWidth={4.2} d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" />
-      </g>
+      <circle cx="12" cy="12" r="1" />
+      <path className="la-atom__orbit-a" pathLength={1} d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" />
+      <path className="la-atom__orbit-b" pathLength={1} d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" />
+      <path className="la-atom__fx-electron-a" pathLength={1} d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" />
+      <path className="la-atom__fx-electron-b" pathLength={1} d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" />
     </svg>
   )
 }

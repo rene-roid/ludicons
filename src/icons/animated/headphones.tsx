@@ -6,8 +6,8 @@ export interface HeadphonesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Listening to music: the left cup thumps and a quaver jumps out of it, the right cup thumps and a beamed pair takes
-// its place, then both cups thump together and the notes hop on the beat.
+// Listening to music: the left cup fills and thumps and a quaver jumps out of it, the right cup thumps and a beamed
+// pair takes its place, then both cups thump together, the notes hop on the beat and everything draws in again.
 const css = `
 .la-headphones .la-headphones__fx-cup-l { opacity: 0; transform-box: fill-box; transform-origin: 100% 0; }
 .la-headphones .la-headphones__fx-cup-r { opacity: 0; transform-box: fill-box; transform-origin: 0 0; }
@@ -17,47 +17,40 @@ const css = `
 .la-headphones:hover .la-headphones__fx-note-1, .la-headphones.la-on .la-headphones__fx-note-1 { animation: la-headphones-note-1 1.2s both; }
 .la-headphones:hover .la-headphones__fx-note-2, .la-headphones.la-on .la-headphones__fx-note-2 { animation: la-headphones-note-2 1.2s both; }
 @keyframes la-headphones-cup-l {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; transform: scale(1.152); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  7% { opacity: 1; transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  16.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; transform: scale(1.152); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67% { opacity: 1; transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  76% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+  0% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  1% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  11% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  57% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  86% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-headphones-cup-r {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  34% { opacity: 1; transform: scale(1.152); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37% { opacity: 1; transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  46% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  46.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; transform: scale(1.152); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  67% { opacity: 1; transform: scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  76% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+  0% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  28% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  57% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  57% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  86% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-headphones-note-1 {
-  0% { opacity: 0; transform: translate(10px, 17px) scale(0.35); animation-timing-function: steps(1, end); }
-  5% { opacity: 1; transform: translate(10px, 17px) rotate(-30deg) scale(0.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16% { opacity: 1; transform: translate(12px, 10.2px); animation-timing-function: linear; }
-  29% { opacity: 1; transform: translate(12px, 10.2px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  34% { opacity: 0; transform: translate(12px, 8.7px) scale(0.6); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(12px, 8.7px) scale(0.6); }
+  0%, 7% { opacity: 1; transform: translate(10px, 17px) rotate(-30deg) scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  18%, 25% { opacity: 1; transform: translate(12px, 10.2px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  36%, 100% { opacity: 1; transform: translate(12px, 9px) scale(0); }
 }
 @keyframes la-headphones-note-2 {
-  0% { opacity: 0; transform: translate(14px, 17px) scale(0.35); animation-timing-function: steps(1, end); }
-  35% { opacity: 1; transform: translate(14px, 17px) rotate(30deg) scale(0.35); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46% { opacity: 1; transform: translate(12px, 9.6px); animation-timing-function: linear; }
-  64% { opacity: 1; transform: translate(12px, 9.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69% { opacity: 1; transform: translate(12px, 8.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  79% { opacity: 1; transform: translate(12px, 9.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  82% { opacity: 1; transform: translate(12px, 9.6px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  89% { opacity: 0; transform: translate(12px, 8.1px) scale(0.6); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(12px, 8.1px) scale(0.6); }
+  0%, 36% { opacity: 1; transform: translate(14px, 17px) rotate(30deg) scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  48%, 61% { opacity: 1; transform: translate(12px, 9.6px); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  69% { opacity: 1; transform: translate(12px, 8.8px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  79% { opacity: 1; transform: translate(12px, 9.6px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  95%, 100% { opacity: 1; transform: translate(12px, 9px) scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-headphones .la-headphones__fx-cup-l, .la-headphones .la-headphones__fx-cup-r, .la-headphones .la-headphones__fx-note-1, .la-headphones .la-headphones__fx-note-2 { animation: none !important; } }
 `

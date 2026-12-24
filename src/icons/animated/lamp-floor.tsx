@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LampFloorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,54 +6,33 @@ export interface LampFloorIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Who is there? The floor lamp comes on, its solid cone of light drops to the floor, and there, cut out of the light,
-// sits a cat, flicking its tail and turning an ear, until it goes dark again.
+// Switched on: the shade fills with light from its opening up and a solid beam pours out of it; it stays on for a
+// beat, then the light is drawn back up into the shade and the shade empties.
 const css = `
-.la-lamp-floor .la-lamp-floor__fx-stub { opacity: 0; }
-.la-lamp-floor .la-lamp-floor__fx-cone { opacity: 0; transform-box: view-box; transform-origin: 12px 11.4px; }
-.la-lamp-floor .la-lamp-floor__eye { transform-box: fill-box; transform-origin: center; }
-.la-lamp-floor .la-lamp-floor__tail { transform-box: view-box; transform-origin: 15px 21px; }
-.la-lamp-floor:hover .la-lamp-floor__fx-cone, .la-lamp-floor.la-on .la-lamp-floor__fx-cone { animation: la-lamp-floor-cone 1.3s both; }
-.la-lamp-floor:hover .la-lamp-floor__pole, .la-lamp-floor.la-on .la-lamp-floor__pole { animation: la-lamp-floor-pole 1.3s both; }
-.la-lamp-floor:hover .la-lamp-floor__fx-stub, .la-lamp-floor.la-on .la-lamp-floor__fx-stub { animation: la-lamp-floor-stub 1.3s both; }
-.la-lamp-floor:hover .la-lamp-floor__eye, .la-lamp-floor.la-on .la-lamp-floor__eye { animation: la-lamp-floor-eye 1.3s both; }
-.la-lamp-floor:hover .la-lamp-floor__tail, .la-lamp-floor.la-on .la-lamp-floor__tail { animation: la-lamp-floor-tail 1.3s both; }
-@keyframes la-lamp-floor-cone {
-  0% { opacity: 0; transform: scale(.55, .1); animation-timing-function: steps(1, end); }
-  8% { opacity: 1; transform: scale(.55, .1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17% { opacity: 1; transform: none; animation-timing-function: linear; }
-  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  90% { opacity: 1; transform: scale(.55, .1); animation-timing-function: steps(1, end); }
-  90.1%, 100% { opacity: 0; transform: scale(.55, .1); }
+.la-lamp-floor .la-lamp-floor__fx-ink, .la-lamp-floor .la-lamp-floor__fx-beam { opacity: 0; }
+.la-lamp-floor:hover .la-lamp-floor__fx-ink, .la-lamp-floor.la-on .la-lamp-floor__fx-ink { animation: la-lamp-floor-ink 1s both; }
+.la-lamp-floor:hover .la-lamp-floor__fx-beam, .la-lamp-floor.la-on .la-lamp-floor__fx-beam { animation: la-lamp-floor-beam 1s both; }
+@keyframes la-lamp-floor-ink {
+  0% { opacity: 1; transform: translateY(9px); animation-timing-function: linear; }
+  10% { opacity: 1; transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { opacity: 1; transform: none; animation-timing-function: linear; }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  94% { opacity: 1; transform: translateY(9px); animation-timing-function: steps(1, end); }
+  95%, 100% { opacity: 0; transform: translateY(9px); }
 }
-@keyframes la-lamp-floor-pole {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  16% { opacity: 0; animation-timing-function: steps(1, end); }
-  81%, 100% { opacity: 1; }
+@keyframes la-lamp-floor-beam {
+  0% { opacity: 1; transform: translateY(-11px); animation-timing-function: linear; }
+  17% { opacity: 1; transform: translateY(-11px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  48%, 58% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83% { opacity: 1; transform: translateY(-11px); animation-timing-function: steps(1, end); }
+  84%, 100% { opacity: 0; transform: translateY(-11px); }
 }
-@keyframes la-lamp-floor-stub {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  16% { opacity: 1; animation-timing-function: steps(1, end); }
-  81%, 100% { opacity: 0; }
-}
-@keyframes la-lamp-floor-eye {
-  0%, 44% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  47% { transform: scaleY(.1); animation-timing-function: linear; }
-  50% { transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  55%, 100% { transform: none; }
-}
-@keyframes la-lamp-floor-tail {
-  0%, 30% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  40% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  50% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60% { transform: rotate(-30deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  70%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-lamp-floor .la-lamp-floor__fx-cone, .la-lamp-floor .la-lamp-floor__pole, .la-lamp-floor .la-lamp-floor__fx-stub, .la-lamp-floor .la-lamp-floor__eye, .la-lamp-floor .la-lamp-floor__tail { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-lamp-floor .la-lamp-floor__fx-ink, .la-lamp-floor .la-lamp-floor__fx-beam { animation: none !important; } }
 `
 
 export function LampFloorIcon({ size = 24, animate, className, ...props }: LampFloorIconProps) {
-  const id = `la-lamp-floor-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const id = `la-lamp-floor-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,19 +49,28 @@ export function LampFloorIcon({ size = 24, animate, className, ...props }: LampF
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-cat`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path fill="#000" stroke="none" d="M9.3 12.8 11 14.2H13L14.7 12.8V16.3C14.7 17.2 14.2 17.9 13.6 18.3 15 19.1 15.7 20.3 15.7 21.8H8.3C8.3 20.3 9 19.1 10.4 18.3 9.8 17.9 9.3 17.2 9.3 16.3Z" />
-          <path className="la-lamp-floor__tail" stroke="#000" strokeWidth={1.5} d="M15 21.05H16.8Q18.5 21 18.5 19.3V18.6" />
-          <circle className="la-lamp-floor__eye" cx="10.85" cy="15.9" r=".62" fill="#fff" stroke="none" />
-          <circle className="la-lamp-floor__eye" cx="13.15" cy="15.9" r=".62" fill="#fff" stroke="none" />
+        <clipPath id={`${id}-shade`}>
+          <path d="M17.929 7.629A1 1 0 0 1 17 9H7a1 1 0 0 1-.928-1.371l2-5A1 1 0 0 1 9 2h6a1 1 0 0 1 .928.629z" />
+        </clipPath>
+        <clipPath id={`${id}-beam`}>
+          <path d="M7 11.5h10l4.7 10.5a.7.7 0 0 1-.6 1H2.9a.7.7 0 0 1-.6-1z" />
+        </clipPath>
+        <mask id={`${id}-front`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" />
+          <path d="M12 10v12M9 22h6" stroke="#000" strokeWidth={5} />
         </mask>
       </defs>
-      <path className="la-lamp-floor__pole" d="M12 10v12" />
+      <g clipPath={`url(#${id}-shade)`}>
+        <rect className="la-lamp-floor__fx-ink" x="5" y="1" width="14" height="9" fill="currentColor" stroke="none" />
+      </g>
+      <g mask={`url(#${id}-front)`}>
+        <g clipPath={`url(#${id}-beam)`}>
+          <rect className="la-lamp-floor__fx-beam" x="0" y="11.5" width="24" height="10" fill="currentColor" stroke="none" />
+        </g>
+      </g>
+      <path d="M12 10v12" />
       <path d="M17.929 7.629A1 1 0 0 1 17 9H7a1 1 0 0 1-.928-1.371l2-5A1 1 0 0 1 9 2h6a1 1 0 0 1 .928.629z" />
-      <path className="la-lamp-floor__pole" d="M9 22h6" />
-      <path className="la-lamp-floor__fx-stub" d="M12 10v1.6" />
-      <path className="la-lamp-floor__fx-cone" fill="currentColor" mask={`url(#${id}-cat)`} d="M7.2 12.4H16.8L22 22H2z" />
+      <path d="M9 22h6" />
     </svg>
   )
 }

@@ -7,49 +7,47 @@ export interface FaceExpressionlessPlayfulIconProps extends Omit<SVGProps<SVGSVG
 }
 
 // Deal with it: without moving a muscle it lets a pair of pixel sunglasses come down in jerky steps from above and settle
-// over its eyes; light runs over the lenses and one corner flashes. Then they go back up and it still has not blinked.
+// over its eyes; light runs over the lenses and one corner flashes. Then they fly off again and it still has not blinked.
 const css = `
+.la-face-expressionless-playful .la-face-expressionless-playful__fx-shades-in { transform-box: view-box; transform-origin: 12px 10px; }
 .la-face-expressionless-playful { overflow: visible; }
 .la-face-expressionless-playful .la-face-expressionless-playful__fx-shades, .la-face-expressionless-playful .la-face-expressionless-playful__fx-behind { opacity: 0; }
 .la-face-expressionless-playful .la-face-expressionless-playful__fx-flash { transform: scale(0); transform-box: view-box; transform-origin: 21.4px 2.8px; }
 .la-face-expressionless-playful:hover .la-face-expressionless-playful__eyes, .la-face-expressionless-playful.la-on .la-face-expressionless-playful__eyes { animation: la-face-expressionless-playful-eyes 1.25s steps(1, end) both; }
 .la-face-expressionless-playful:hover .la-face-expressionless-playful__fx-shades, .la-face-expressionless-playful.la-on .la-face-expressionless-playful__fx-shades { animation: la-face-expressionless-playful-fx-shades 1.25s steps(1, end) both; }
 .la-face-expressionless-playful:hover .la-face-expressionless-playful__fx-behind, .la-face-expressionless-playful.la-on .la-face-expressionless-playful__fx-behind { animation: la-face-expressionless-playful-fx-behind 1.25s steps(1, end) both; }
-.la-face-expressionless-playful:hover .la-face-expressionless-playful__fx-shades-in, .la-face-expressionless-playful.la-on .la-face-expressionless-playful__fx-shades-in { animation: la-face-expressionless-playful-fx-shades-in 1.25s steps(1, end) both; }
+.la-face-expressionless-playful:hover .la-face-expressionless-playful__fx-shades-in, .la-face-expressionless-playful.la-on .la-face-expressionless-playful__fx-shades-in { animation: la-face-expressionless-playful-fx-shades-in 1.25s both; }
 .la-face-expressionless-playful:hover .la-face-expressionless-playful__fx-shades-shine, .la-face-expressionless-playful.la-on .la-face-expressionless-playful__fx-shades-shine { animation: la-face-expressionless-playful-fx-shades-shine 1.25s both; }
 .la-face-expressionless-playful:hover .la-face-expressionless-playful__fx-flash, .la-face-expressionless-playful.la-on .la-face-expressionless-playful__fx-flash { animation: la-face-expressionless-playful-fx-flash 1.25s both; }
 @keyframes la-face-expressionless-playful-eyes {
   0% { opacity: 1; }
   44.8% { opacity: 0; }
-  78.4%, 100% { opacity: 1; }
+  76.8%, 100% { opacity: 1; }
 }
 @keyframes la-face-expressionless-playful-fx-shades {
   0% { opacity: 0; }
   9.6% { opacity: 1; }
-  88.4%, 100% { opacity: 0; }
+  96.08%, 100% { opacity: 0; }
 }
 @keyframes la-face-expressionless-playful-fx-behind {
   0% { opacity: 0; }
   9.6% { opacity: 1; }
   44.8% { opacity: 0; }
-  78.4% { opacity: 1; }
-  88.4%, 100% { opacity: 0; }
+  78.08% { opacity: 1; }
+  96.08%, 100% { opacity: 0; }
 }
 @keyframes la-face-expressionless-playful-fx-shades-in {
-  0% { transform: translateY(-12px); }
-  9.6% { transform: translateY(-12.00px); }
-  14.56% { transform: translateY(-10.29px); }
-  19.6% { transform: translateY(-8.57px); }
-  24.64% { transform: translateY(-6.86px); }
-  29.68% { transform: translateY(-5.14px); }
-  34.72% { transform: translateY(-3.43px); }
-  39.76% { transform: translateY(-1.71px); }
-  44.8% { transform: none; }
-  78.4% { transform: translateY(-2.40px); }
-  80.8% { transform: translateY(-4.80px); }
-  83.2% { transform: translateY(-7.20px); }
-  85.6% { transform: translateY(-9.60px); }
-  88%, 100% { transform: translateY(-12.00px); }
+  0% { transform: translateY(-12px); animation-timing-function: steps(1, end); }
+  9.6% { transform: translateY(-12px); animation-timing-function: steps(1, end); }
+  14.64% { transform: translateY(-10.29px); animation-timing-function: steps(1, end); }
+  19.68% { transform: translateY(-8.57px); animation-timing-function: steps(1, end); }
+  24.72% { transform: translateY(-6.86px); animation-timing-function: steps(1, end); }
+  29.76% { transform: translateY(-5.14px); animation-timing-function: steps(1, end); }
+  34.8% { transform: translateY(-3.43px); animation-timing-function: steps(1, end); }
+  39.84% { transform: translateY(-1.71px); animation-timing-function: steps(1, end); }
+  44.8% { transform: translateY(0) scale(1); animation-timing-function: linear; }
+  76.8% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
+  96%, 100% { transform: translateY(-13px) scale(0); }
 }
 @keyframes la-face-expressionless-playful-fx-shades-shine {
   0% { transform: translateX(-9px); animation-timing-function: steps(1, end); }
@@ -58,9 +56,8 @@ const css = `
 }
 @keyframes la-face-expressionless-playful-fx-flash {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  60% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68% { transform: none; animation-timing-function: steps(1, end); }
-  72.8% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.2% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  66.4%, 69.6% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   80%, 100% { transform: scale(0) rotate(45deg); }
 }
 @media (prefers-reduced-motion: reduce) { .la-face-expressionless-playful .la-face-expressionless-playful__eyes, .la-face-expressionless-playful .la-face-expressionless-playful__fx-shades, .la-face-expressionless-playful .la-face-expressionless-playful__fx-behind, .la-face-expressionless-playful .la-face-expressionless-playful__fx-shades-in, .la-face-expressionless-playful .la-face-expressionless-playful__fx-shades-shine, .la-face-expressionless-playful .la-face-expressionless-playful__fx-flash { animation: none !important; } }

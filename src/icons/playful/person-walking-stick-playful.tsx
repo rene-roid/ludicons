@@ -13,14 +13,14 @@ const css = `
 .la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb, .la-person-walking-stick-playful .la-person-walking-stick-playful__fx-ray { opacity: 0; }
 .la-person-walking-stick-playful .la-person-walking-stick-playful__fx-hat { opacity: 0; transform-box: view-box; transform-origin: 0px 0px; }
 .la-person-walking-stick-playful .la-person-walking-stick-playful__fx-star { opacity: 0; transform-box: view-box; transform-origin: 19px 7.4px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-a { transform-box: view-box; transform-origin: 11px 8px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-a2 { transform-box: view-box; transform-origin: 14.8px 10.6px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-b { transform-box: view-box; transform-origin: 11px 8px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-b2 { transform-box: view-box; transform-origin: 6.4px 7.8px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-a { transform-box: view-box; transform-origin: 9.5px 14px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-a2 { transform-box: view-box; transform-origin: 12.3px 17.3px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-b { transform-box: view-box; transform-origin: 9.5px 14px; }
-.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-b2 { transform-box: view-box; transform-origin: 7px 17.5px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-a { transform-box: view-box; transform-origin: 10.6px 8px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-a2 { transform-box: view-box; transform-origin: 15.126px 11.843px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-b { transform-box: view-box; transform-origin: 10.6px 8px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-arm-b2 { transform-box: view-box; transform-origin: 6.771px 9.295px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-a { transform-box: view-box; transform-origin: 9.494px 13.414px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-a2 { transform-box: view-box; transform-origin: 12.938px 16.407px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-b { transform-box: view-box; transform-origin: 9.494px 13.414px; }
+.la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-leg-b2 { transform-box: view-box; transform-origin: 6.909px 18.93px; }
 .la-person-walking-stick-playful .la-person-walking-stick-playful__fx-limb-torso { transform-box: view-box; transform-origin: 11px 8px; }
 .la-person-walking-stick-playful:hover .la-person-walking-stick-playful__fx-limb, .la-person-walking-stick-playful.la-on .la-person-walking-stick-playful__fx-limb { animation: la-person-walking-stick-playful-limb 1.5s both; }
 .la-person-walking-stick-playful:hover .la-person-walking-stick-playful__joined, .la-person-walking-stick-playful.la-on .la-person-walking-stick-playful__joined { animation: la-person-walking-stick-playful-joined 1.5s both; }
@@ -40,99 +40,105 @@ const css = `
 .la-person-walking-stick-playful:hover .la-person-walking-stick-playful__fx-limb-leg-b2, .la-person-walking-stick-playful.la-on .la-person-walking-stick-playful__fx-limb-leg-b2 { animation: la-person-walking-stick-playful-leg-b2 1.5s linear both; }
 @keyframes la-person-walking-stick-playful-limb {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.07% { opacity: 1; animation-timing-function: steps(1, end); }
-  99.87%, 100% { opacity: 0; }
+  .07% { opacity: 1; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 0; }
 }
 @keyframes la-person-walking-stick-playful-joined {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.07% { opacity: 0; animation-timing-function: steps(1, end); }
-  99.87%, 100% { opacity: 1; }
+  .07% { opacity: 0; animation-timing-function: steps(1, end); }
+  98%, 100% { opacity: 1; }
 }
 @keyframes la-person-walking-stick-playful-arm-a {
   0% { transform: none; }
-  9.33% { transform: translate(-0.7px, 1.2px) rotate(-2deg); }
-  14.67% { transform: translate(-0.8px, 1.3px) rotate(-16deg); }
-  17.33% { transform: translate(-1.2px, 1.2px) rotate(-32deg); }
-  28% { transform: translate(-2px, 1px) rotate(-37deg); }
-  32% { transform: translate(-1.3px, 1.2px) rotate(-29deg); }
-  33.33% { transform: translate(-0.9px, 1.4px) rotate(-22deg); }
-  34.67% { transform: translate(0.3px, 1.8px); }
-  81.33% { transform: translate(-0.1px, 1.3px) rotate(2deg); }
-  89.33% { transform: translate(0px, 0.2px) rotate(1deg); }
-  100% { transform: none; }
+  9.33% { transform: translate(-.7px, 1.2px) rotate(-2deg); }
+  12% { transform: translate(-.8px, 1.2px) rotate(-8.9deg); }
+  14.67% { transform: translate(-.8px, 1.3px) rotate(-19.9deg); }
+  17.33% { transform: translate(-1.2px, 1.2px) rotate(-30.1deg); }
+  28% { transform: translate(-2px, 1px) rotate(-34.3deg); }
+  32% { transform: translate(-1.3px, 1.2px) rotate(-27.6deg); }
+  33.33% { transform: translate(-.9px, 1.4px) rotate(-21.5deg); }
+  34.67% { transform: translate(.3px, 1.8px) rotate(-.5deg); }
+  81.33% { transform: translate(-.1px, 1.3px) rotate(1.3deg); }
+  89.33% { transform: translate(0px, .2px) rotate(.2deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-arm-a2 {
-  0%, 12% { transform: none; }
-  14.67% { transform: rotate(-17deg); }
-  17.33% { transform: rotate(-1deg); }
-  89.33% { transform: rotate(-2deg); }
-  100% { transform: none; }
+  0% { transform: none; }
+  12% { transform: rotate(1.7deg); }
+  14.67% { transform: rotate(-5.9deg); }
+  17.33% { transform: rotate(.7deg); }
+  28% { transform: rotate(-.5deg); }
+  33.33% { transform: rotate(1.9deg); }
+  34.67% { transform: rotate(-.1deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-arm-b {
   0% { transform: none; }
-  5.33% { transform: translate(-0.4px, 0.8px) rotate(12deg); }
-  10.67% { transform: translate(-0.7px, 1.3px) rotate(50deg); }
-  14.67% { transform: translate(-0.8px, 1.3px) rotate(62deg); }
-  25.33% { transform: translate(-2px, 1px) rotate(68deg); }
-  32% { transform: translate(-1.3px, 1.2px) rotate(55deg); }
-  33.33% { transform: translate(-0.9px, 1.4px) rotate(49deg); }
-  34.67% { transform: translate(0.3px, 1.8px) rotate(25deg); }
-  80% { transform: translate(-0.1px, 1.3px) rotate(26deg); }
-  89.33% { transform: translate(0px, 0.2px) rotate(4deg); }
-  100% { transform: none; }
+  5.33% { transform: translate(-.4px, .8px) rotate(16.5deg); }
+  10.67% { transform: translate(-.7px, 1.3px) rotate(59.5deg); }
+  14.67% { transform: translate(-.8px, 1.3px) rotate(72deg); }
+  25.33% { transform: translate(-2px, 1px) rotate(77.4deg); }
+  32% { transform: translate(-1.3px, 1.2px) rotate(64.1deg); }
+  33.33% { transform: translate(-.9px, 1.4px) rotate(57.8deg); }
+  34.67% { transform: translate(.3px, 1.8px) rotate(29.9deg); }
+  80% { transform: translate(-.1px, 1.3px) rotate(31.4deg); }
+  89.33% { transform: translate(0px, .2px) rotate(5.3deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-arm-b2 {
   0% { transform: none; }
-  5.33% { transform: rotate(-11deg); }
-  10.67% { transform: rotate(-28deg); }
-  25.33% { transform: rotate(-19deg); }
-  33.33% { transform: rotate(-21deg); }
-  34.67% { transform: rotate(-7deg); }
-  80% { transform: rotate(-9deg); }
-  89.33% { transform: rotate(-2deg); }
-  100% { transform: none; }
+  5.33% { transform: rotate(-22.2deg); }
+  10.67% { transform: rotate(-49.5deg); }
+  25.33% { transform: rotate(-35.2deg); }
+  33.33% { transform: rotate(-39.3deg); }
+  34.67% { transform: rotate(-16.5deg); }
+  80% { transform: rotate(-20deg); }
+  89.33% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-leg-a {
   0% { transform: none; }
-  9.33% { transform: translate(-0.3px, 1.3px) rotate(-25deg); }
-  28% { transform: translate(-0.5px, 1.2px) rotate(-20deg); }
-  34.67% { transform: translate(0.1px, 1.8px) rotate(-35deg); }
-  81.33% { transform: translate(-0.1px, 1.3px) rotate(-26deg); }
-  88% { transform: translate(0px, 0.4px) rotate(-2deg); }
-  100% { transform: none; }
+  9.33% { transform: translate(-.3px, 1.3px) rotate(-18.1deg); }
+  26.67% { transform: translate(-.6px, 1.2px) rotate(-13.2deg); }
+  32% { transform: translate(-.4px, 1.4px) rotate(-16.7deg); }
+  34.67% { transform: translate(.1px, 1.7px) rotate(-26.1deg); }
+  81.33% { transform: translate(-.1px, 1.3px) rotate(-18.8deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-leg-a2 {
   0% { transform: none; }
-  9.33% { transform: rotate(34deg); }
-  28% { transform: rotate(24deg); }
-  34.67% { transform: rotate(54deg); }
-  81.33% { transform: rotate(39deg); }
-  88%, 100% { transform: none; }
+  9.33% { transform: rotate(20.4deg); }
+  26.67% { transform: rotate(9.9deg); }
+  32% { transform: rotate(17deg); }
+  34.67% { transform: rotate(36.6deg); }
+  81.33% { transform: rotate(24.6deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-leg-b {
   0% { transform: none; }
-  9.33% { transform: translate(-0.3px, 1.3px) rotate(-19deg); }
-  34.67% { transform: translate(0.1px, 1.8px) rotate(-15deg); }
-  81.33% { transform: translate(-0.1px, 1.3px) rotate(-16deg); }
-  89.33% { transform: translate(0px, 0.3px) rotate(2deg); }
-  100% { transform: none; }
+  9.33% { transform: translate(-.3px, 1.3px) rotate(-6.7deg); }
+  26.67% { transform: translate(-.6px, 1.2px) rotate(-9.7deg); }
+  32% { transform: translate(-.4px, 1.4px) rotate(-7.9deg); }
+  34.67% { transform: translate(.1px, 1.7px) rotate(-2.7deg); }
+  81.33% { transform: translate(-.1px, 1.3px) rotate(-4.5deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-leg-b2 {
   0% { transform: none; }
-  9.33% { transform: rotate(47deg); }
-  34.67% { transform: rotate(48deg); }
-  81.33% { transform: rotate(43deg); }
-  89.33% { transform: rotate(-1deg); }
-  100% { transform: none; }
+  9.33% { transform: rotate(30.2deg); }
+  26.67% { transform: rotate(32.7deg); }
+  81.33% { transform: rotate(26.8deg); }
+  89.33% { transform: rotate(15.6deg); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-torso {
   0% { transform: none; }
-  9.33% { transform: translate(-0.7px, 1.2px) rotate(-4deg); }
+  9.33% { transform: translate(-.7px, 1.2px) rotate(-4deg); }
   26.67% { transform: translate(-2px, 1px) rotate(-14deg); }
   32% { transform: translate(-1.3px, 1.2px) rotate(-9deg); }
-  34.67% { transform: translate(0.3px, 1.8px) rotate(2deg); }
-  81.33% { transform: translate(-0.1px, 1.3px); }
-  100% { transform: none; }
+  34.67% { transform: translate(.3px, 1.8px) rotate(2deg); }
+  81.33% { transform: translate(-.1px, 1.3px); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-head {
   0% { transform: none; }
@@ -141,8 +147,8 @@ const css = `
   32% { transform: translate(-2px, 1.1px); }
   33.33% { transform: translate(-1.3px, 1.3px); }
   34.67% { transform: translate(.4px, 1.9px); }
-  81.33% { transform: translate(-.1px, 1.3px); }
-  100% { transform: none; }
+  81.33% { transform: translate(-.1px, 1.3px); animation-timing-function: cubic-bezier(.2, 0, .2, 1); }
+  98% { transform: none; }
 }
 @keyframes la-person-walking-stick-playful-stick {
   0%, 7.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -210,22 +216,22 @@ export function PersonWalkingStickPlayfulIcon({ size = 24, animate, className, .
       <circle className="la-person-walking-stick-playful__head" cx="12" cy="4" r="1" fill="currentColor" />
       <g className="la-person-walking-stick-playful__fx-limb">
         <g className="la-person-walking-stick-playful__fx-limb-arm-a">
-          <path className="la-person-walking-stick-playful__fx-limb-s" d="M11 8L14.8 10.6" />
-          <path className="la-person-walking-stick-playful__fx-limb-arm-a2" d="M14.8 10.6L18.6 12.8" />
+          <path className="la-person-walking-stick-playful__fx-limb-s" d="M10.6 8L11.764 8A2 2 0 0 1 13.553 9.106L14.589 11.177A2 2 0 0 0 15.126 11.843" />
+          <path className="la-person-walking-stick-playful__fx-limb-arm-a2" d="M19 13L15.892 12.223A2 2 0 0 1 15.126 11.843" />
         </g>
         <g className="la-person-walking-stick-playful__fx-limb-arm-b">
-          <path className="la-person-walking-stick-playful__fx-limb-s" d="M11 8L6.4 7.8" />
-          <path className="la-person-walking-stick-playful__fx-limb-arm-b2" d="M6.4 7.8L5 12" />
+          <path className="la-person-walking-stick-playful__fx-limb-s" d="M10.6 8L9.385 8A2 2 0 0 0 8.642 8.143L7.206 8.718A2 2 0 0 0 6.771 9.295" />
+          <path className="la-person-walking-stick-playful__fx-limb-arm-b2" d="M5 12L6.16 9.68A2 2 0 0 1 6.771 9.295" />
         </g>
         <g className="la-person-walking-stick-playful__fx-limb-leg-a">
-          <path className="la-person-walking-stick-playful__fx-limb-s" d="M9.5 14L12.3 17.3" />
-          <path className="la-person-walking-stick-playful__fx-limb-leg-a2" d="M12.3 17.3L14.8 20.8" />
+          <path className="la-person-walking-stick-playful__fx-limb-s" d="M12.938 16.407A2 2 0 0 0 12.532 16.031L10.257 14.447A2 2 0 0 1 9.494 13.414" />
+          <path className="la-person-walking-stick-playful__fx-limb-leg-a2" d="M15 21L13.226 16.881A2 2 0 0 0 12.938 16.407" />
         </g>
         <g className="la-person-walking-stick-playful__fx-limb-leg-b">
-          <path className="la-person-walking-stick-playful__fx-limb-s" d="M9.5 14L7 17.5" />
-          <path className="la-person-walking-stick-playful__fx-limb-leg-b2" d="M7 17.5L4.2 20.8" />
+          <path className="la-person-walking-stick-playful__fx-limb-s" d="M6.909 18.93A2 2 0 0 0 7.217 18.349L7.659 17.024" />
+          <path className="la-person-walking-stick-playful__fx-limb-leg-b2" d="M4 21L6.429 19.38A2 2 0 0 0 6.909 18.93" />
         </g>
-        <path className="la-person-walking-stick-playful__fx-limb-torso" d="M11 8L9.5 14" />
+        <path className="la-person-walking-stick-playful__fx-limb-torso" d="M9.494 13.414A2 2 0 0 1 9.517 12.13L11 8" />
       </g>
       <path className="la-person-walking-stick-playful__stick" d="M19 21v-9" />
       <path className="la-person-walking-stick-playful__fx-hat" fill="currentColor" stroke="none" d="M-3.9-1.1Q-2.3-1.6-1.7-2.2L-1-4.1Q-.9-4.6-1.9-4.9 .9-5.3 1.5-3.4L1.9-2.2Q2.5-1.5 3.9-1.1 3.6-.3 0-.3-3.6-.3-3.9-1.1z" />

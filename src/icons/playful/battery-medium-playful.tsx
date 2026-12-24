@@ -7,15 +7,14 @@ export interface BatteryMediumPlayfulIconProps extends Omit<SVGProps<SVGSVGEleme
 }
 
 // So-so: the two bars turn out to be its eyes. They draw together in the middle, glance over at the empty side,
-// blink, and a flat mouth settles for half a smile: half charged is good enough. Then they go back to being bars.
+// blink, and a flat mouth says it all: half charged. Then they go back to being bars.
 const css = `
-.la-battery-medium-playful .la-battery-medium-playful__fx-flat, .la-battery-medium-playful .la-battery-medium-playful__fx-smile { opacity: 0; }
+.la-battery-medium-playful .la-battery-medium-playful__fx-flat { opacity: 0; }
 .la-battery-medium-playful .la-battery-medium-playful__eye-l { transform-box: fill-box; transform-origin: center; }
 .la-battery-medium-playful .la-battery-medium-playful__eye-r { transform-box: fill-box; transform-origin: center; }
 .la-battery-medium-playful:hover .la-battery-medium-playful__eye-l, .la-battery-medium-playful.la-on .la-battery-medium-playful__eye-l { animation: la-battery-medium-playful-eye-l 1250ms both; }
 .la-battery-medium-playful:hover .la-battery-medium-playful__eye-r, .la-battery-medium-playful.la-on .la-battery-medium-playful__eye-r { animation: la-battery-medium-playful-eye-r 1250ms both; }
 .la-battery-medium-playful:hover .la-battery-medium-playful__fx-flat, .la-battery-medium-playful.la-on .la-battery-medium-playful__fx-flat { animation: la-battery-medium-playful-fx-flat 1250ms both; }
-.la-battery-medium-playful:hover .la-battery-medium-playful__fx-smile, .la-battery-medium-playful.la-on .la-battery-medium-playful__fx-smile { animation: la-battery-medium-playful-fx-smile 1250ms both; }
 @keyframes la-battery-medium-playful-eye-l {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   13.6% { transform: translate(1px, -2px) scale(1, 0.62); animation-timing-function: steps(1, end); }
@@ -45,16 +44,10 @@ const css = `
 @keyframes la-battery-medium-playful-fx-flat {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   14.4% { opacity: 1; animation-timing-function: steps(1, end); }
-  57.6% { opacity: 0; animation-timing-function: steps(1, end); }
+  76.8% { opacity: 0; animation-timing-function: steps(1, end); }
   100% { opacity: 0; }
 }
-@keyframes la-battery-medium-playful-fx-smile {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  57.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  77.6% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-battery-medium-playful .la-battery-medium-playful__eye-l, .la-battery-medium-playful .la-battery-medium-playful__eye-r, .la-battery-medium-playful .la-battery-medium-playful__fx-flat, .la-battery-medium-playful .la-battery-medium-playful__fx-smile { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-battery-medium-playful .la-battery-medium-playful__eye-l, .la-battery-medium-playful .la-battery-medium-playful__eye-r, .la-battery-medium-playful .la-battery-medium-playful__fx-flat { animation: none !important; } }
 `
 
 export function BatteryMediumPlayfulIcon({ size = 24, animate, className, ...props }: BatteryMediumPlayfulIconProps) {
@@ -78,7 +71,6 @@ export function BatteryMediumPlayfulIcon({ size = 24, animate, className, ...pro
       <path className="la-battery-medium-playful__eye-l" d="M6 14v-4" />
       <rect x="2" y="6" width="16" height="12" rx="2" />
       <path className="la-battery-medium-playful__fx-flat" strokeWidth={1.8} d="M8 14.6h4" />
-      <path className="la-battery-medium-playful__fx-smile" strokeWidth={1.8} d="M7.8 14.5q3.6.9 4.8-1.3" />
     </svg>
   )
 }

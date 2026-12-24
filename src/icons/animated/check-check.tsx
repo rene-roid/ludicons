@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface CheckCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,55 +6,38 @@ export interface CheckCheckIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Sent, and seen: both long strokes are drawn back down into their corners, then flicked out hard one after the
-// other, the first with sparks flying off its left side, the second with sparks flying off its right.
+// Sent, and seen: both long strokes are drawn back down into their corners, then flicked out one after the other, and
+// the two ticks settle into their places.
 const css = `
-.la-check-check .la-check-check__fx-spark-a, .la-check-check .la-check-check__fx-spark-b { opacity: 0; }
 .la-check-check .la-check-check__tick-a { transform-box: view-box; transform-origin: 7px 17px; }
 .la-check-check .la-check-check__tick-b { transform-box: view-box; transform-origin: 14.5px 17.5px; }
-.la-check-check:hover .la-check-check__tick-a, .la-check-check.la-on .la-check-check__tick-a { animation: la-check-check-tick-a 1.1s both; }
-.la-check-check:hover .la-check-check__mark-a, .la-check-check.la-on .la-check-check__mark-a { animation: la-check-check-mark-a 1.1s both; }
-.la-check-check:hover .la-check-check__tick-b, .la-check-check.la-on .la-check-check__tick-b { animation: la-check-check-tick-b 1.1s both; }
-.la-check-check:hover .la-check-check__mark-b, .la-check-check.la-on .la-check-check__mark-b { animation: la-check-check-mark-b 1.1s both; }
-.la-check-check:hover .la-check-check__fx-spark-a, .la-check-check.la-on .la-check-check__fx-spark-a { animation: la-check-check-spark-a 1.1s both; }
-.la-check-check:hover .la-check-check__fx-spark-b, .la-check-check.la-on .la-check-check__fx-spark-b { animation: la-check-check-spark-b 1.1s both; }
-@keyframes la-check-check-tick-a {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  24.55%, 28.18% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.09% { transform: translate(.5px, -1px) rotate(-4deg); animation-timing-function: ease-in-out; }
-  71.82%, 100% { transform: none; }
-}
+.la-check-check:hover .la-check-check__mark-a, .la-check-check.la-on .la-check-check__mark-a { animation: la-check-check-mark-a 0.95s both; }
+.la-check-check:hover .la-check-check__tick-a, .la-check-check.la-on .la-check-check__tick-a { animation: la-check-check-tick-a 0.95s both; }
+.la-check-check:hover .la-check-check__mark-b, .la-check-check.la-on .la-check-check__mark-b { animation: la-check-check-mark-b 0.95s both; }
+.la-check-check:hover .la-check-check__tick-b, .la-check-check.la-on .la-check-check__tick-b { animation: la-check-check-tick-b 0.95s both; }
 @keyframes la-check-check-mark-a {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  24.55%, 28.18% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.46; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.09%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.11%, 26.32% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.46; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  46.32%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-check-check-tick-b {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  24.55%, 45.45% { transform: translate(-.4px, 2px) rotate(5deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.36% { transform: translateY(-1px) rotate(-4deg); animation-timing-function: ease-in-out; }
-  82.18%, 100% { transform: none; }
+@keyframes la-check-check-tick-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.11%, 26.32% { transform: translate(-0.4px, 1.6px) rotate(4deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  45.26% { transform: translate(0.6px, -1.4px) rotate(-4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78.95%, 100% { transform: none; }
 }
 @keyframes la-check-check-mark-b {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  24.55%, 45.45% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.5; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.36%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.11%, 41.05% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.5; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  61.05%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-check-check-spark-a {
-  0% { opacity: 0; stroke-dasharray: .3 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  35% { opacity: 1; stroke-dasharray: .3 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  43.18% { opacity: 1; stroke-dasharray: .62 3; stroke-dashoffset: -.1; animation-timing-function: cubic-bezier(.3, 0, .7, .6); }
-  59.55% { opacity: 1; stroke-dasharray: .1 3; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
-  59.73%, 100% { opacity: 0; stroke-dasharray: .1 3; stroke-dashoffset: -.9; }
+@keyframes la-check-check-tick-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22.11%, 41.05% { transform: translate(-0.4px, 1.6px) rotate(4deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  60% { transform: translate(0.6px, -1.4px) rotate(-4deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.68%, 100% { transform: none; }
 }
-@keyframes la-check-check-spark-b {
-  0% { opacity: 0; stroke-dasharray: .3 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  52.27% { opacity: 1; stroke-dasharray: .3 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  60.45% { opacity: 1; stroke-dasharray: .62 3; stroke-dashoffset: -.1; animation-timing-function: cubic-bezier(.3, 0, .7, .6); }
-  76.82% { opacity: 1; stroke-dasharray: .1 3; stroke-dashoffset: -.9; animation-timing-function: steps(1, end); }
-  77%, 100% { opacity: 0; stroke-dasharray: .1 3; stroke-dashoffset: -.9; }
-}
-@media (prefers-reduced-motion: reduce) { .la-check-check .la-check-check__tick-a, .la-check-check .la-check-check__mark-a, .la-check-check .la-check-check__tick-b, .la-check-check .la-check-check__mark-b, .la-check-check .la-check-check__fx-spark-a, .la-check-check .la-check-check__fx-spark-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-check-check .la-check-check__mark-a, .la-check-check .la-check-check__tick-a, .la-check-check .la-check-check__mark-b, .la-check-check .la-check-check__tick-b { animation: none !important; } }
 `
 
 export function CheckCheckIcon({ size = 24, animate, className, ...props }: CheckCheckIconProps) {
@@ -78,16 +61,6 @@ export function CheckCheckIcon({ size = 24, animate, className, ...props }: Chec
       </g>
       <g className="la-check-check__tick-b">
         <path className="la-check-check__mark-b" pathLength={1} d="m22 10-7.5 7.5L13 16" />
-      </g>
-      <g strokeWidth="1.8">
-        <path className="la-check-check__fx-spark-a" pathLength={1} d="M8.39 9.31L4.76 8.2" />
-        <path className="la-check-check__fx-spark-a" pathLength={1} d="M9.49 7.49L6.8 4.8" />
-        <path className="la-check-check__fx-spark-a" pathLength={1} d="M11.31 6.39L10.2 2.76" />
-      </g>
-      <g strokeWidth="1.8">
-        <path className="la-check-check__fx-spark-b" pathLength={1} d="M20.66 14.54L22.86 15.21" />
-        <path className="la-check-check__fx-spark-b" pathLength={1} d="M19.86 15.86L21.49 17.49" />
-        <path className="la-check-check__fx-spark-b" pathLength={1} d="M18.54 16.66L19.21 18.86" />
       </g>
     </svg>
   )

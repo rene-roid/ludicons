@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface MotorbikeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,20 +6,40 @@ export interface MotorbikeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Wheelie: it rolls back, opens the throttle and rears up on its back wheel, rides the
-// balance point for a beat, then the front wheel drops back onto the road.
+// Full throttle: the motorbike rears up on its back wheel, the dashes of the road run past under it, and it comes
+// down level again as it slows.
 const css = `
-.la-motorbike__bike { transform-box: view-box; transform-origin: 5px 17px; }
-.la-motorbike:hover .la-motorbike__bike, .la-motorbike.la-on .la-motorbike__bike { animation: la-motorbike-bike 1.15s both; }
-@keyframes la-motorbike-bike {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  15% { transform: translateX(-1.5px) rotate(2deg); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  40% { transform: translateX(2px) rotate(-32deg); animation-timing-function: ease-in-out; }
-  56% { transform: translateX(2.6px) rotate(-29deg); animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  74% { transform: translateX(1.6px); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  94%, 100% { transform: none; }
+.la-motorbike .la-motorbike__ride { transform-box: view-box; transform-origin: 5px 20px; }
+.la-motorbike .la-motorbike__fx-road-1, .la-motorbike .la-motorbike__fx-road-2, .la-motorbike .la-motorbike__fx-road-3 { opacity: 0; }
+.la-motorbike:hover .la-motorbike__ride, .la-motorbike.la-on .la-motorbike__ride { animation: la-motorbike-ride 1.04s both; }
+.la-motorbike:hover .la-motorbike__fx-road-1, .la-motorbike.la-on .la-motorbike__fx-road-1 { animation: la-motorbike-road-1 1.04s both; }
+.la-motorbike:hover .la-motorbike__fx-road-2, .la-motorbike.la-on .la-motorbike__fx-road-2 { animation: la-motorbike-road-2 1.04s both; }
+.la-motorbike:hover .la-motorbike__fx-road-3, .la-motorbike.la-on .la-motorbike__fx-road-3 { animation: la-motorbike-road-3 1.04s both; }
+@keyframes la-motorbike-ride {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.92% { transform: rotate(-9deg); animation-timing-function: linear; }
+  46.15% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  96.15%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-motorbike .la-motorbike__bike { animation: none !important; } }
+@keyframes la-motorbike-road-1 {
+  0% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: .2; animation-timing-function: steps(1, end); }
+  5.77% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: .19; animation-timing-function: cubic-bezier(.35, .1, .55, 1); }
+  46.15% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  46.25%, 100% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: -.99; }
+}
+@keyframes la-motorbike-road-2 {
+  0% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: .2; animation-timing-function: steps(1, end); }
+  23.08% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: .19; animation-timing-function: cubic-bezier(.35, .1, .55, 1); }
+  65.38% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  65.48%, 100% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: -.99; }
+}
+@keyframes la-motorbike-road-3 {
+  0% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: .2; animation-timing-function: steps(1, end); }
+  41.35% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: .19; animation-timing-function: cubic-bezier(.35, .1, .55, 1); }
+  86.54% { opacity: 1; stroke-dasharray: .2 3; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  86.63%, 100% { opacity: 0; stroke-dasharray: .2 3; stroke-dashoffset: -.99; }
+}
+@media (prefers-reduced-motion: reduce) { .la-motorbike .la-motorbike__ride, .la-motorbike .la-motorbike__fx-road-1, .la-motorbike .la-motorbike__fx-road-2, .la-motorbike .la-motorbike__fx-road-3 { animation: none !important; } }
 `
 
 export function MotorbikeIcon({ size = 24, animate, className, ...props }: MotorbikeIconProps) {
@@ -38,13 +58,16 @@ export function MotorbikeIcon({ size = 24, animate, className, ...props }: Motor
       {...props}
     >
       <style>{css}</style>
-      <g className="la-motorbike__bike">
+      <g className="la-motorbike__ride">
         <path d="m18 14-1-3" />
         <path d="m3 9 6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81" />
         <path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5" />
         <circle cx="19" cy="17" r="3" />
         <circle cx="5" cy="17" r="3" />
       </g>
+      <path className="la-motorbike__fx-road-1" pathLength={1} d="M22 23H2" />
+      <path className="la-motorbike__fx-road-2" pathLength={1} d="M22 23H2" />
+      <path className="la-motorbike__fx-road-3" pathLength={1} d="M22 23H2" />
     </svg>
   )
 }

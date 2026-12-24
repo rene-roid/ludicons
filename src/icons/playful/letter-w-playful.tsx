@@ -9,56 +9,46 @@ export interface LetterWPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, '
 // W is for winner: the W's two points are pulled up and spread into a base, and it is a solid gold crown; a jewel
 // pops onto each of its three tips, it is held up high, and then it is a W again.
 const css = `
+.la-letter-w-playful .la-letter-w-playful__fx-pose { opacity: 0; }
 .la-letter-w-playful .la-letter-w-playful__fx-gem-a { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .la-letter-w-playful .la-letter-w-playful__fx-gem-b { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .la-letter-w-playful .la-letter-w-playful__fx-gem-c { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .la-letter-w-playful .la-letter-w-playful__fx-band { opacity: 0; }
-.la-letter-w-playful .la-letter-w-playful__fx-crown0, .la-letter-w-playful .la-letter-w-playful__fx-crown1, .la-letter-w-playful .la-letter-w-playful__fx-crown2, .la-letter-w-playful .la-letter-w-playful__fx-crown3, .la-letter-w-playful .la-letter-w-playful__fx-crown4, .la-letter-w-playful .la-letter-w-playful__fx-crown5, .la-letter-w-playful .la-letter-w-playful__fx-crown6, .la-letter-w-playful .la-letter-w-playful__fx-crown7, .la-letter-w-playful .la-letter-w-playful__fx-crown8, .la-letter-w-playful .la-letter-w-playful__fx-crown9, .la-letter-w-playful .la-letter-w-playful__fx-crown10 { opacity: 0; }
 .la-letter-w-playful:hover .la-letter-w-playful__letter, .la-letter-w-playful.la-on .la-letter-w-playful__letter { animation: la-letter-w-playful-letter 1.25s both; }
 .la-letter-w-playful:hover .la-letter-w-playful__fx-gem-a, .la-letter-w-playful.la-on .la-letter-w-playful__fx-gem-a { animation: la-letter-w-playful-gem-a 1.25s both; }
 .la-letter-w-playful:hover .la-letter-w-playful__fx-gem-b, .la-letter-w-playful.la-on .la-letter-w-playful__fx-gem-b { animation: la-letter-w-playful-gem-b 1.25s both; }
 .la-letter-w-playful:hover .la-letter-w-playful__fx-gem-c, .la-letter-w-playful.la-on .la-letter-w-playful__fx-gem-c { animation: la-letter-w-playful-gem-c 1.25s both; }
 .la-letter-w-playful:hover .la-letter-w-playful__lift, .la-letter-w-playful.la-on .la-letter-w-playful__lift { animation: la-letter-w-playful-lift 1.25s both; }
 .la-letter-w-playful:hover .la-letter-w-playful__fx-band, .la-letter-w-playful.la-on .la-letter-w-playful__fx-band { animation: la-letter-w-playful-band-show 1.25s both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown0, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown0 { animation: la-letter-w-playful-crown0 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown1, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown1 { animation: la-letter-w-playful-crown1 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown2, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown2 { animation: la-letter-w-playful-crown2 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown3, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown3 { animation: la-letter-w-playful-crown3 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown4, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown4 { animation: la-letter-w-playful-crown4 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown5, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown5 { animation: la-letter-w-playful-crown5 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown6, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown6 { animation: la-letter-w-playful-crown6 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown7, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown7 { animation: la-letter-w-playful-crown7 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown8, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown8 { animation: la-letter-w-playful-crown8 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown9, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown9 { animation: la-letter-w-playful-crown9 1.25s steps(1, end) both; }
-.la-letter-w-playful:hover .la-letter-w-playful__fx-crown10, .la-letter-w-playful.la-on .la-letter-w-playful__fx-crown10 { animation: la-letter-w-playful-crown10 1.25s steps(1, end) both; }
+.la-letter-w-playful:hover .la-letter-w-playful__fx-pose, .la-letter-w-playful.la-on .la-letter-w-playful__fx-pose { animation: la-letter-w-playful-poses 1.25s steps(1, end) both; }
 @keyframes la-letter-w-playful-letter {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   1.6% { opacity: 0; animation-timing-function: steps(1, end); }
-  97.6%, 100% { opacity: 1; }
+  96.8%, 100% { opacity: 1; }
 }
 @keyframes la-letter-w-playful-gem-a {
   0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
   20.8% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   30.4% { opacity: 1; transform: none; animation-timing-function: linear; }
-  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77.6% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
-  77.68%, 100% { opacity: 0; transform: scale(0); }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  80% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  80.08%, 100% { opacity: 0; transform: scale(0); }
 }
 @keyframes la-letter-w-playful-gem-b {
   0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
   28% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   37.6% { opacity: 1; transform: none; animation-timing-function: linear; }
-  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77.6% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
-  77.68%, 100% { opacity: 0; transform: scale(0); }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  80% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  80.08%, 100% { opacity: 0; transform: scale(0); }
 }
 @keyframes la-letter-w-playful-gem-c {
   0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
   35.2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   44.8% { opacity: 1; transform: none; animation-timing-function: linear; }
-  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77.6% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
-  77.68%, 100% { opacity: 0; transform: scale(0); }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  80% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  80.08%, 100% { opacity: 0; transform: scale(0); }
 }
 @keyframes la-letter-w-playful-lift {
   0% { transform: none; animation-timing-function: linear; }
@@ -68,86 +58,42 @@ const css = `
   75.2%, 100% { transform: none; }
 }
 @keyframes la-letter-w-playful-band-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  24% { opacity: 1; animation-timing-function: steps(1, end); }
-  76.8%, 100% { opacity: 0; }
+  0% { opacity: 0; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  20.8% { opacity: 1; stroke-width: 0px; animation-timing-function: cubic-bezier(.25, .5, .3, 1); }
+  28%, 68% { opacity: 1; stroke-width: 1.5px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  80% { opacity: 1; stroke-width: 0px; animation-timing-function: steps(1, end); }
+  80.08%, 100% { opacity: 0; stroke-width: 0px; }
 }
-@keyframes la-letter-w-playful-crown0 {
-  0% { opacity: 0; }
-  1.6% { opacity: 1; }
-  4.28% { opacity: 0; }
-  92.3% { opacity: 1; }
-  97.6% { opacity: 0; }
+@keyframes la-letter-w-playful-poses {
+  0% { opacity: 0; transform: none; }
+  1.6% { opacity: 1; transform: translateX(0px); }
+  4.28% { opacity: 1; transform: translateX(-40px); }
+  5.8% { opacity: 1; transform: translateX(-80px); }
+  6.72% { opacity: 1; transform: translateX(-120px); }
+  7.48% { opacity: 1; transform: translateX(-160px); }
+  8.22% { opacity: 1; transform: translateX(-200px); }
+  9.02% { opacity: 1; transform: translateX(-200px); }
+  9.98% { opacity: 1; transform: translateX(-240px); }
+  11.22% { opacity: 1; transform: translateX(-240px); }
+  13% { opacity: 1; transform: translateX(-280px); }
+  16.14% { opacity: 1; transform: translateX(-320px); }
+  77.6% { opacity: 1; transform: translateX(-360px); }
+  78.93% { opacity: 1; transform: translateX(-400px); }
+  80.27% { opacity: 1; transform: translateX(-280px); }
+  81.6% { opacity: 1; transform: translateX(-240px); }
+  82.93% { opacity: 1; transform: translateX(-200px); }
+  84.27% { opacity: 1; transform: translateX(-160px); }
+  85.6% { opacity: 1; transform: translateX(-120px); }
+  86.93% { opacity: 1; transform: translateX(-80px); }
+  88.27% { opacity: 1; transform: translateX(-40px); }
+  89.6% { opacity: 1; transform: translateX(-440px); }
+  90.93% { opacity: 1; transform: translateX(-480px); }
+  92.27% { opacity: 1; transform: translateX(-520px); }
+  93.6% { opacity: 1; transform: translateX(-560px); }
+  94.93% { opacity: 1; transform: translateX(0px); }
+  96.8%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-letter-w-playful-crown1 {
-  0% { opacity: 0; }
-  4.28% { opacity: 1; }
-  5.8% { opacity: 0; }
-  89.3% { opacity: 1; }
-  92.3% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown2 {
-  0% { opacity: 0; }
-  5.8% { opacity: 1; }
-  6.72% { opacity: 0; }
-  87.6% { opacity: 1; }
-  89.3% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown3 {
-  0% { opacity: 0; }
-  6.72% { opacity: 1; }
-  7.48% { opacity: 0; }
-  86.42% { opacity: 1; }
-  87.6% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown4 {
-  0% { opacity: 0; }
-  7.48% { opacity: 1; }
-  8.22% { opacity: 0; }
-  85.5% { opacity: 1; }
-  86.42% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown5 {
-  0% { opacity: 0; }
-  8.22% { opacity: 1; }
-  9.02% { opacity: 0; }
-  84.74% { opacity: 1; }
-  85.5% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown6 {
-  0% { opacity: 0; }
-  9.02% { opacity: 1; }
-  9.98% { opacity: 0; }
-  84.02% { opacity: 1; }
-  84.74% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown7 {
-  0% { opacity: 0; }
-  9.98% { opacity: 1; }
-  11.22% { opacity: 0; }
-  83.3% { opacity: 1; }
-  84.02% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown8 {
-  0% { opacity: 0; }
-  11.22% { opacity: 1; }
-  13% { opacity: 0; }
-  82.4% { opacity: 1; }
-  83.3% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown9 {
-  0% { opacity: 0; }
-  13% { opacity: 1; }
-  16.14% { opacity: 0; }
-  80.96% { opacity: 1; }
-  82.4% { opacity: 0; }
-}
-@keyframes la-letter-w-playful-crown10 {
-  0% { opacity: 0; }
-  16.14% { opacity: 1; }
-  80.96% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-letter-w-playful .la-letter-w-playful__letter, .la-letter-w-playful .la-letter-w-playful__fx-gem-a, .la-letter-w-playful .la-letter-w-playful__fx-gem-b, .la-letter-w-playful .la-letter-w-playful__fx-gem-c, .la-letter-w-playful .la-letter-w-playful__lift, .la-letter-w-playful .la-letter-w-playful__fx-band, .la-letter-w-playful .la-letter-w-playful__fx-crown0, .la-letter-w-playful .la-letter-w-playful__fx-crown1, .la-letter-w-playful .la-letter-w-playful__fx-crown2, .la-letter-w-playful .la-letter-w-playful__fx-crown3, .la-letter-w-playful .la-letter-w-playful__fx-crown4, .la-letter-w-playful .la-letter-w-playful__fx-crown5, .la-letter-w-playful .la-letter-w-playful__fx-crown6, .la-letter-w-playful .la-letter-w-playful__fx-crown7, .la-letter-w-playful .la-letter-w-playful__fx-crown8, .la-letter-w-playful .la-letter-w-playful__fx-crown9, .la-letter-w-playful .la-letter-w-playful__fx-crown10 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-w-playful .la-letter-w-playful__fx-pose, .la-letter-w-playful .la-letter-w-playful__letter, .la-letter-w-playful .la-letter-w-playful__fx-gem-a, .la-letter-w-playful .la-letter-w-playful__fx-gem-b, .la-letter-w-playful .la-letter-w-playful__fx-gem-c, .la-letter-w-playful .la-letter-w-playful__lift, .la-letter-w-playful .la-letter-w-playful__fx-band { animation: none !important; } }
 `
 
 export function LetterWPlayfulIcon({ size = 24, animate, className, ...props }: LetterWPlayfulIconProps) {
@@ -177,17 +123,7 @@ export function LetterWPlayfulIcon({ size = 24, animate, className, ...props }: 
       <g className="la-letter-w-playful__lift">
         <g mask={`url(#la-letter-w-playful-band-${uid})`}>
           <g fill="currentColor">
-            <path className="la-letter-w-playful__fx-crown0" d="M3 4L8.03 19.95L12 10.95L15.97 19.95L21 4L15.97 19.95L12 10.95L8.03 19.95Z" />
-            <path className="la-letter-w-playful__fx-crown1" d="M3.02 4.42L8.01 19.22L12 10.47L15.99 19.22L20.98 4.42L16.27 19.93L12 11.83L7.73 19.93Z" />
-            <path className="la-letter-w-playful__fx-crown2" d="M3.04 4.84L7.98 18.5L12 10L16.02 18.5L20.96 4.84L16.58 19.92L12 12.72L7.42 19.92Z" />
-            <path className="la-letter-w-playful__fx-crown3" d="M3.06 5.26L7.96 17.77L12 9.53L16.04 17.77L20.94 5.26L16.88 19.91L12 13.61L7.12 19.91Z" />
-            <path className="la-letter-w-playful__fx-crown4" d="M3.08 5.68L7.94 17.05L12 9.05L16.06 17.05L20.92 5.68L17.18 19.89L12 14.49L6.82 19.89Z" />
-            <path className="la-letter-w-playful__fx-crown5" d="M3.1 6.1L7.91 16.32L12 8.57L16.09 16.32L20.9 6.1L17.48 19.88L12 15.38L6.51 19.88Z" />
-            <path className="la-letter-w-playful__fx-crown6" d="M3.12 6.52L7.89 15.6L12 8.1L16.11 15.6L20.88 6.52L17.79 19.86L12 16.26L6.21 19.86Z" />
-            <path className="la-letter-w-playful__fx-crown7" d="M3.14 6.94L7.87 14.88L12 7.63L16.13 14.88L20.86 6.94L18.09 19.84L12 17.14L5.91 19.84Z" />
-            <path className="la-letter-w-playful__fx-crown8" d="M3.16 7.36L7.85 14.15L12 7.15L16.15 14.15L20.84 7.36L18.39 19.83L12 18.03L5.61 19.83Z" />
-            <path className="la-letter-w-playful__fx-crown9" d="M3.18 7.78L7.82 13.42L12 6.67L16.18 13.42L20.82 7.78L18.7 19.82L12 18.91L5.3 19.82Z" />
-            <path className="la-letter-w-playful__fx-crown10" d="M3.2 8.2L7.8 12.7L12 6.2L16.2 12.7L20.8 8.2L19 19.8L12 19.8L5 19.8Z" />
+            <path className="la-letter-w-playful__fx-pose" d="M3 4L8.03 19.95L12 10.95L15.97 19.95L21 4L15.97 19.95L12 10.96L8.03 19.95ZM43.02 4.5L48 19.09L52 10.39L56 19.09L60.98 4.5L56.33 19.93L52 12L47.67 19.93ZM83.04 4.77L87.99 18.62L92 10.08L96.01 18.62L100.96 4.77L96.52 19.92L92 12.57L87.48 19.92ZM123.05 5.15L127.97 17.97L132 9.65L136.03 17.97L140.95 5.15L136.8 19.91L132 13.37L127.2 19.91ZM163.08 5.68L167.94 17.04L172 9.04L176.06 17.04L180.92 5.68L177.19 19.89L172 14.5L166.81 19.89ZM203.11 6.41L207.9 15.79L212 8.22L216.1 15.79L220.89 6.41L217.71 19.86L212 16.03L206.29 19.86ZM243.15 7.21L247.85 14.42L252 7.32L256.15 14.42L260.85 7.21L258.28 19.84L252 17.71L245.72 19.84ZM283.18 7.78L287.82 13.43L292 6.68L296.18 13.43L300.82 7.78L298.69 19.82L292 18.91L285.31 19.82ZM323.2 8.2L327.8 12.7L332 6.2L336.2 12.7L340.8 8.2L339 19.8L332 19.8L325 19.8ZM363.2 8.19L367.8 12.72L372 6.21L376.2 12.72L380.8 8.19L378.99 19.8L372 19.77L365.01 19.8ZM403.19 8.07L407.81 12.92L412 6.34L416.19 12.92L420.81 8.07L418.91 19.8L412 19.53L405.09 19.8ZM443.01 4.31L448.01 19.42L452 10.6L455.99 19.42L460.99 4.31L456.19 19.94L452 11.59L447.81 19.94ZM483.01 4.17L488.02 19.66L492 10.76L495.98 19.66L500.99 4.17L496.09 19.94L492 11.31L487.91 19.94ZM523 4.08L528.03 19.81L532 10.86L535.97 19.81L541 4.08L536.03 19.95L532 11.12L527.97 19.95ZM563 4.03L568.03 19.9L572 10.92L575.97 19.9L581 4.03L575.99 19.95L572 11.01L568.01 19.95Z" />
           </g>
         </g>
         <circle className="la-letter-w-playful__fx-gem-a" cx="3" cy="6.2" r="2" fill="currentColor" stroke="none" />

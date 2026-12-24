@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CurrencyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,78 +6,36 @@ export interface CurrencyIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Any currency you like: the blank sign floods in until it is a solid coin, and its mint tries one face on it after
-// another, a dollar, a euro, a yen, the four rays flashing out at every strike; then the coin opens up blank again.
+// Any currency: the coin closes in until it is solid, a dollar and then a euro roll through its face like figures on a
+// counter, and it opens up blank again.
 const css = `
-.la-currency .la-currency__tl { --x: -1; --y: -1; }
-.la-currency .la-currency__tr { --x: 1; --y: -1; }
-.la-currency .la-currency__bl { --x: -1; --y: 1; }
-.la-currency .la-currency__br { --x: 1; --y: 1; }
-.la-currency .la-currency__fx-disc, .la-currency .la-currency__fx-dollar, .la-currency .la-currency__fx-euro, .la-currency .la-currency__fx-yen { opacity: 0; }
-.la-currency .la-currency__fx-disc-hole, .la-currency .la-currency__fx-disc-pop { transform-box: view-box; transform-origin: 12px 12px; }
-.la-currency:hover .la-currency__ray, .la-currency.la-on .la-currency__ray { animation: la-currency-ray 1.15s both; }
-.la-currency:hover .la-currency__fx-disc, .la-currency.la-on .la-currency__fx-disc { animation: la-currency-fx-disc 1.15s steps(1, end) both; }
-.la-currency:hover .la-currency__fx-disc-hole, .la-currency.la-on .la-currency__fx-disc-hole { animation: la-currency-fx-disc-hole 1.15s both; }
-.la-currency:hover .la-currency__fx-disc-pop, .la-currency.la-on .la-currency__fx-disc-pop { animation: la-currency-fx-disc-pop 1.15s both; }
-.la-currency:hover .la-currency__fx-dollar, .la-currency.la-on .la-currency__fx-dollar { animation: la-currency-fx-dollar 1.15s steps(1, end) both; }
-.la-currency:hover .la-currency__fx-euro, .la-currency.la-on .la-currency__fx-euro { animation: la-currency-fx-euro 1.15s steps(1, end) both; }
-.la-currency:hover .la-currency__fx-yen, .la-currency.la-on .la-currency__fx-yen { animation: la-currency-fx-yen 1.15s steps(1, end) both; }
-@keyframes la-currency-ray {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  11.3% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.39% { transform: translate(calc(var(--x) * 1.3px), calc(var(--y) * 1.3px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31.3% { transform: none; animation-timing-function: steps(1, end); }
-  34.78% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.87% { transform: translate(calc(var(--x) * 1.3px), calc(var(--y) * 1.3px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  54.78% { transform: none; animation-timing-function: steps(1, end); }
-  58.26% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64.35% { transform: translate(calc(var(--x) * 1.3px), calc(var(--y) * 1.3px)); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  78.26%, 100% { transform: none; }
+.la-currency .la-currency__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-currency .la-currency__fx-ink, .la-currency .la-currency__fx-reel { opacity: 0; }
+.la-currency:hover .la-currency__hole, .la-currency.la-on .la-currency__hole { animation: la-currency-hole 1.1s both; }
+.la-currency:hover .la-currency__fx-reel, .la-currency.la-on .la-currency__fx-reel { animation: la-currency-fx-reel 1.1s both; }
+.la-currency:hover .la-currency__fx-ink, .la-currency.la-on .la-currency__fx-ink { animation: la-currency-fx-ink 1.1s both; }
+@keyframes la-currency-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  16.52%, 77.39% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.52%, 100% { transform: none; }
 }
-@keyframes la-currency-fx-disc {
-  0% { opacity: 0; }
-  1.74% { opacity: 1; }
-  93.91%, 100% { opacity: 0; }
+@keyframes la-currency-fx-reel {
+  0%, 4% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.35, .1, .2, 1); }
+  27%, 42% { opacity: 1; transform: translateY(-16px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60.87%, 69.57% { opacity: 1; transform: translateY(-32px); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  82.61% { opacity: 1; transform: translateY(-46px); animation-timing-function: steps(1, end); }
+  82.7%, 100% { opacity: 0; transform: translateY(-46px); }
 }
-@keyframes la-currency-fx-disc-hole {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  1.74% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11.3% { transform: scale(0); animation-timing-function: steps(1, end); }
-  80.87% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.91%, 100% { transform: none; }
+@keyframes la-currency-fx-ink {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.39%, 100% { opacity: 0; }
 }
-@keyframes la-currency-fx-disc-pop {
-  0% { transform: scale(.55); animation-timing-function: steps(1, end); }
-  11.3% { transform: scale(.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.13% { transform: none; animation-timing-function: steps(1, end); }
-  34.7% { transform: none; animation-timing-function: steps(1, end); }
-  34.78% { transform: scale(.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42.61% { transform: none; animation-timing-function: steps(1, end); }
-  58.17% { transform: none; animation-timing-function: steps(1, end); }
-  58.26% { transform: scale(.55); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.09% { transform: none; animation-timing-function: steps(1, end); }
-  81.65%, 100% { transform: none; }
-}
-@keyframes la-currency-fx-dollar {
-  0% { opacity: 0; }
-  11.3% { opacity: 1; }
-  34.78%, 100% { opacity: 0; }
-}
-@keyframes la-currency-fx-euro {
-  0% { opacity: 0; }
-  34.78% { opacity: 1; }
-  58.26%, 100% { opacity: 0; }
-}
-@keyframes la-currency-fx-yen {
-  0% { opacity: 0; }
-  58.26% { opacity: 1; }
-  80.87%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-currency .la-currency__ray, .la-currency .la-currency__fx-disc, .la-currency .la-currency__fx-disc-hole, .la-currency .la-currency__fx-disc-pop, .la-currency .la-currency__fx-dollar, .la-currency .la-currency__fx-euro, .la-currency .la-currency__fx-yen { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-currency .la-currency__hole, .la-currency .la-currency__fx-reel, .la-currency .la-currency__fx-ink { animation: none !important; } }
 `
 
 export function CurrencyIcon({ size = 24, animate, className, ...props }: CurrencyIconProps) {
-  const id = `la-currency-${useId().replace(/\W/g, '')}`
+  const id = `la-currency-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -94,22 +52,23 @@ export function CurrencyIcon({ size = 24, animate, className, ...props }: Curren
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-face`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <circle className="la-currency__fx-disc-hole" cx="12" cy="12" r="7.2" fill="#000" stroke="none" />
-          <g className="la-currency__fx-disc-pop" stroke="#000" strokeWidth={1.9}>
-            <path className="la-currency__fx-dollar" d="M12 6.6v10.8M14.7 8.8h-3.9a1.6 1.6 0 0 0 0 3.2h2.4a1.6 1.6 0 0 1 0 3.2H9" />
-            <path className="la-currency__fx-euro" d="M15.6 8.9a4.3 4.3 0 1 0 0 6.2M7 12h5.6" />
-            <path className="la-currency__fx-yen" d="M8.8 7.2 12 11.6l3.2-4.4M12 11.6v5.6M9.2 13.8h5.6" />
+        <mask id={`${id}-face`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-currency__hole" cx="12" cy="12" r="7.3" fill="#000" stroke="none" />
+          <g className="la-currency__fx-reel" stroke="#000" strokeWidth={1.9}>
+            <path d="M12 22.6v10.8M14.7 24.8h-3.9a1.6 1.6 0 0 0 0 3.2h2.4a1.6 1.6 0 0 1 0 3.2H9" />
+            <path d="M15.6 40.9a4.3 4.3 0 1 0 0 6.2M7 44h5.6" />
           </g>
         </mask>
       </defs>
       <circle cx="12" cy="12" r="8" />
-      <circle className="la-currency__fx-disc" mask={`url(#${id}-face)`} cx="12" cy="12" r="9" fill="currentColor" stroke="none" />
-      <line className="la-currency__ray la-currency__tl" x1="3" x2="6" y1="3" y2="6" />
-      <line className="la-currency__ray la-currency__tr" x1="21" x2="18" y1="3" y2="6" />
-      <line className="la-currency__ray la-currency__bl" x1="3" x2="6" y1="21" y2="18" />
-      <line className="la-currency__ray la-currency__br" x1="21" x2="18" y1="21" y2="18" />
+      <g mask={`url(#${id}-face)`}>
+        <circle className="la-currency__fx-ink" cx="12" cy="12" r="7.3" fill="currentColor" stroke="none" />
+      </g>
+      <line x1="3" x2="6" y1="3" y2="6" />
+      <line x1="21" x2="18" y1="3" y2="6" />
+      <line x1="3" x2="6" y1="21" y2="18" />
+      <line x1="21" x2="18" y1="21" y2="18" />
     </svg>
   )
 }

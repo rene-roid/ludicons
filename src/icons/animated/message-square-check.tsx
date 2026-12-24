@@ -14,16 +14,16 @@ const css = `
 .la-message-square-check .la-message-square-check__bubble { transform-box: view-box; transform-origin: 2.4px 21.6px; }
 .la-message-square-check .la-message-square-check__fx-ink, .la-message-square-check .la-message-square-check__fx-two { opacity: 0; }
 .la-message-square-check .la-message-square-check__fx-in, .la-message-square-check .la-message-square-check__fx-out { transform: scale(0); transform-box: view-box; transform-origin: 12px 11px; }
-.la-message-square-check:hover .la-message-square-check__bubble, .la-message-square-check.la-on .la-message-square-check__bubble { animation: la-message-square-check-bubble 1.25s both; }
-.la-message-square-check:hover .la-message-square-check__pair, .la-message-square-check.la-on .la-message-square-check__pair { animation: la-message-square-check-pair 1.25s both; }
-.la-message-square-check:hover .la-message-square-check__tick, .la-message-square-check.la-on .la-message-square-check__tick { animation: la-message-square-check-tick 1.25s both; }
-.la-message-square-check:hover .la-message-square-check__fx-ink, .la-message-square-check.la-on .la-message-square-check__fx-ink { animation: la-message-square-check-ink 1.25s both; }
-.la-message-square-check:hover .la-message-square-check__fx-two, .la-message-square-check.la-on .la-message-square-check__fx-two { animation: la-message-square-check-two 1.25s both; }
-.la-message-square-check:hover .la-message-square-check__fx-in, .la-message-square-check.la-on .la-message-square-check__fx-in { animation: la-message-square-check-in 1.25s both; }
-.la-message-square-check:hover .la-message-square-check__fx-out, .la-message-square-check.la-on .la-message-square-check__fx-out { animation: la-message-square-check-out 1.25s both; }
+.la-message-square-check:hover .la-message-square-check__bubble, .la-message-square-check.la-on .la-message-square-check__bubble { animation: la-message-square-check-bubble 1.1s both; }
+.la-message-square-check:hover .la-message-square-check__pair, .la-message-square-check.la-on .la-message-square-check__pair { animation: la-message-square-check-pair 1.1s both; }
+.la-message-square-check:hover .la-message-square-check__tick, .la-message-square-check.la-on .la-message-square-check__tick { animation: la-message-square-check-tick 1.1s both; }
+.la-message-square-check:hover .la-message-square-check__fx-ink, .la-message-square-check.la-on .la-message-square-check__fx-ink { animation: la-message-square-check-ink 1.1s both; }
+.la-message-square-check:hover .la-message-square-check__fx-two, .la-message-square-check.la-on .la-message-square-check__fx-two { animation: la-message-square-check-two 1.1s both; }
+.la-message-square-check:hover .la-message-square-check__fx-in, .la-message-square-check.la-on .la-message-square-check__fx-in { animation: la-message-square-check-in 1.1s both; }
+.la-message-square-check:hover .la-message-square-check__fx-out, .la-message-square-check.la-on .la-message-square-check__fx-out { animation: la-message-square-check-out 1.1s both; }
 @keyframes la-message-square-check-bubble {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.2% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  7.2% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   19.2%, 100% { transform: none; }
 }
 @keyframes la-message-square-check-pair {

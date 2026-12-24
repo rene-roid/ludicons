@@ -66,16 +66,14 @@ const css = `
   57.92% { opacity: 1; transform: translate(19px, 4px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
   66.25% { opacity: 1; transform: translate(19px, 20px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
   73.75% { opacity: 1; transform: translate(22px, 6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.58% { opacity: 1; transform: translate(2px, 18px); animation-timing-function: ease-out; }
-  89.58% { opacity: 1; transform: translate(0.5px, 19px); animation-timing-function: steps(1, start); }
-  90.08%, 100% { opacity: 0; transform: translate(0.5px, 19px); }
+  84.58% { opacity: 1; transform: translate(2px, 18px); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
+  98.5%, 100% { opacity: 0; transform: translate(0.5px, 19px); }
 }
 @keyframes la-tally-5-halo {
   0%, 73.25% { opacity: 0; transform: translate(22px, 6px); animation-timing-function: steps(1, start); }
   73.75% { opacity: 1; transform: translate(22px, 6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.58% { opacity: 1; transform: translate(2px, 18px); animation-timing-function: ease-out; }
-  89.58% { opacity: 1; transform: translate(0.5px, 19px); animation-timing-function: steps(1, start); }
-  90.08%, 100% { opacity: 0; transform: translate(0.5px, 19px); }
+  84.58% { opacity: 1; transform: translate(2px, 18px); animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
+  98.5%, 100% { opacity: 0; transform: translate(0.5px, 19px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-tally-5 .la-tally-5__mark-1, .la-tally-5 .la-tally-5__mark-2, .la-tally-5 .la-tally-5__mark-3, .la-tally-5 .la-tally-5__mark-4, .la-tally-5 .la-tally-5__mark-5, .la-tally-5 .la-tally-5__fx-pencil, .la-tally-5 .la-tally-5__fx-halo { animation: none !important; } }
 `

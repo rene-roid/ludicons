@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface PentagonIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,32 +6,28 @@ export interface PentagonIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// The star that hides in every pentagon: a line shoots from corner to corner to corner and closes a five-pointed star, which
-// lights up solid and swells to fill the shape, then twirls away into its middle.
+// Like an iris, as hexagon: the space inside turns by one side as it closes in to the centre, until the pentagon is solid; it holds
+// for a beat and turns open again, on round to the next side.
 const css = `
-.la-pentagon .la-pentagon__fx-star { opacity: 0; transform-box: view-box; transform-origin: 12px 12.5px; }
-.la-pentagon:hover .la-pentagon__fx-star, .la-pentagon.la-on .la-pentagon__fx-star { animation: la-pentagon-star 1.1s both; }
-@keyframes la-pentagon-star {
-  0% { opacity: 0; fill: transparent; transform: none; stroke-dasharray: .02 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  3.6% { opacity: 1; fill: transparent; transform: none; stroke-dasharray: .02 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  11.8% { opacity: 1; fill: transparent; transform: none; stroke-dasharray: 0.21 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  20% { opacity: 1; fill: transparent; transform: none; stroke-dasharray: 0.42 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  28.2% { opacity: 1; fill: transparent; transform: none; stroke-dasharray: 0.63 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  36.4% { opacity: 1; fill: transparent; transform: none; stroke-dasharray: 0.84 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  44.5% { opacity: 1; fill: transparent; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  48.2% { opacity: 1; fill: transparent; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  48.6% { opacity: 1; fill: currentColor; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54.5% { opacity: 1; fill: currentColor; transform: scale(1.13); stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  69.1% { opacity: 1; fill: currentColor; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  75.5% { opacity: 1; fill: currentColor; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
-  90.9% { opacity: 1; fill: currentColor; transform: scale(.12) rotate(-72deg); stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  91.4% { opacity: 0; fill: currentColor; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
-  100% { opacity: 0; fill: currentColor; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
+.la-pentagon .la-pentagon__space { transform-box: view-box; transform-origin: 12px 12.45px; }
+.la-pentagon .la-pentagon__fx-solid { opacity: 0; }
+.la-pentagon:hover .la-pentagon__fx-solid, .la-pentagon.la-on .la-pentagon__fx-solid { animation: la-pentagon-fx-solid 0.9s both; }
+.la-pentagon:hover .la-pentagon__space, .la-pentagon.la-on .la-pentagon__space { animation: la-pentagon-space 0.9s both; }
+@keyframes la-pentagon-fx-solid {
+  0%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-pentagon .la-pentagon__fx-star { animation: none !important; } }
+@keyframes la-pentagon-space {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.78%, 52.22% { transform: rotate(72deg) scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.56% { transform: rotate(144deg); animation-timing-function: steps(1, end); }
+  95.67%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-pentagon .la-pentagon__fx-solid, .la-pentagon .la-pentagon__space { animation: none !important; } }
 `
 
 export function PentagonIcon({ size = 24, animate, className, ...props }: PentagonIconProps) {
+  const id = `la-pentagon-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -47,8 +43,16 @@ export function PentagonIcon({ size = 24, animate, className, ...props }: Pentag
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <mask id={`${id}-space`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-pentagon__space" fill="#000" stroke="none" d="M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z" />
+        </mask>
+      </defs>
       <path d="M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z" />
-      <path className="la-pentagon__fx-star" pathLength={1} d="M12 5.6L16.06 18.08L5.44 10.37L18.56 10.37L7.94 18.08Z" />
+      <g mask={`url(#${id}-space)`}>
+        <path className="la-pentagon__fx-solid" fill="currentColor" stroke="none" d="M10.83 2.38a2 2 0 0 1 2.34 0l8 5.74a2 2 0 0 1 .73 2.25l-3.04 9.26a2 2 0 0 1-1.9 1.37H7.04a2 2 0 0 1-1.9-1.37L2.1 10.37a2 2 0 0 1 .73-2.25z" />
+      </g>
     </svg>
   )
 }

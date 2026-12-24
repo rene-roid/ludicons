@@ -29,15 +29,15 @@ const css = `
   96%, 100% { transform: none; }
 }
 @keyframes la-monitor-stop-playful-knock {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  63.2% { transform: translate(0px, 1px); animation-timing-function: steps(1, end); }
-  70.4%, 100% { transform: none; }
+  0%, 61% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  65% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78%, 100% { transform: none; }
 }
 @keyframes la-monitor-stop-playful-light {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  63.2% { opacity: 1; transform: none; animation-timing-function: linear; }
-  80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.6%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  62% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  72%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-monitor-stop-playful-reel-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }

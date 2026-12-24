@@ -7,7 +7,7 @@ export interface VenusPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 're
 }
 
 // Jumps for joy: a face wakes up in the ring and the cross is its body and feet. It crouches down on them and leaps
-// off the ground, twice, beaming with joy each time (base of the gender signs, as mars: ring = head, mark = limbs).
+// off the ground, twice, its eyes closed with joy each time (base of the gender signs, as mars: ring = head, mark = limbs).
 const css = `
 .la-venus-playful .la-venus-playful__fx-face { opacity: 0; }
 .la-venus-playful .la-venus-playful__fx-face-happy { opacity: 0; }
@@ -90,7 +90,6 @@ export function VenusPlayfulIcon({ size = 24, animate, className, ...props }: Ve
         <g className="la-venus-playful__fx-face">
           <path className="la-venus-playful__fx-face-open" d="M10 8h.01M14 8h.01" />
           <path className="la-venus-playful__fx-face-happy" strokeWidth={1.6} d="M8.6 8.4q1-2 2 0M13.4 8.4q1-2 2 0" />
-          <path className="la-venus-playful__fx-face-smile" strokeWidth={1.6} d="M9.7 10.7q2.3 2.4 4.6 0" />
         </g>
       </g>
     </svg>

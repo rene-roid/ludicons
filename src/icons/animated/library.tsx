@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface LibraryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,54 +6,35 @@ export interface LibraryIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Someone picks a book: it is pulled up out of the row and opens in the air while its neighbour slumps into the gap,
-// a page is turned, and the book is shut and pushed back in, which props the leaning one up again.
+// Looking along the shelf: one book after another is tipped up out of the row and slides back in, until the last one,
+// which stands up straight and leans back against its place.
 const css = `
 .la-library .la-library__lean { transform-box: view-box; transform-origin: 20px 20px; }
-.la-library .la-library__fx-left { opacity: 0; transform-box: view-box; transform-origin: 17px 6px; }
-.la-library .la-library__fx-right { opacity: 0; transform-box: view-box; transform-origin: 17px 6px; }
-.la-library .la-library__fx-page { opacity: 0; transform-box: view-box; transform-origin: 17px 6px; }
-.la-library:hover .la-library__book, .la-library.la-on .la-library__book { animation: la-library-book 1.2s both; }
-.la-library:hover .la-library__lean, .la-library.la-on .la-library__lean { animation: la-library-lean 1.2s both; }
-.la-library:hover .la-library__fx-left, .la-library.la-on .la-library__fx-left { animation: la-library-left 1.2s both; }
-.la-library:hover .la-library__fx-right, .la-library.la-on .la-library__fx-right { animation: la-library-left 1.2s both; }
-.la-library:hover .la-library__fx-page, .la-library.la-on .la-library__fx-page { animation: la-library-page 1.2s both; }
-@keyframes la-library-book {
-  0% { transform: translate(0px, 0px); stroke-dasharray: 1.05 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  11.67% { transform: translate(0px, -4px); stroke-dasharray: 0.5 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.83% { transform: translate(5px, -3.4px); stroke-dasharray: 0.44 2; animation-timing-function: linear; }
-  66.67% { transform: translate(5px, -3.4px); stroke-dasharray: 0.44 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  74.17% { transform: translate(0px, -4px); stroke-dasharray: 0.5 2; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.83% { transform: translate(0px, 0px); stroke-dasharray: 1.05 2; animation-timing-function: linear; }
-  100% { transform: translate(0px, 0px); stroke-dasharray: 1.05 2; }
+.la-library:hover .la-library__one, .la-library.la-on .la-library__one { animation: la-library-one 1s both; }
+.la-library:hover .la-library__two, .la-library.la-on .la-library__two { animation: la-library-two 1s both; }
+.la-library:hover .la-library__three, .la-library.la-on .la-library__three { animation: la-library-three 1s both; }
+.la-library:hover .la-library__lean, .la-library.la-on .la-library__lean { animation: la-library-lean 1s both; }
+@keyframes la-library-one {
+  0%, 0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  17% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43%, 100% { transform: none; }
+}
+@keyframes la-library-two {
+  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53%, 100% { transform: none; }
+}
+@keyframes la-library-three {
+  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63%, 100% { transform: none; }
 }
 @keyframes la-library-lean {
-  0% { transform: none; animation-timing-function: linear; }
-  7.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  20.83% { transform: rotate(-26.5deg); animation-timing-function: linear; }
-  77.5% { transform: rotate(-26.5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90% { transform: none; animation-timing-function: linear; }
-  100% { transform: none; }
+  0%, 30% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  50%, 58% { transform: rotate(16deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  94%, 100% { transform: none; }
 }
-@keyframes la-library-left {
-  0% { opacity: 0; transform: scaleX(.12); animation-timing-function: steps(1, end); }
-  20% { opacity: 1; transform: scaleX(.12); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30% { opacity: 1; transform: none; animation-timing-function: linear; }
-  60% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66.67% { opacity: 1; transform: scaleX(.12); animation-timing-function: steps(1, end); }
-  66.75% { opacity: 0; transform: scaleX(.12); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scaleX(.12); }
-}
-@keyframes la-library-page {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  30% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  51.67% { opacity: 1; transform: scaleX(-1); animation-timing-function: linear; }
-  60% { opacity: 1; transform: scaleX(-1); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  66.67% { opacity: 1; transform: scaleX(-.12); animation-timing-function: steps(1, end); }
-  66.75% { opacity: 0; transform: scaleX(-.12); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scaleX(-.12); }
-}
-@media (prefers-reduced-motion: reduce) { .la-library .la-library__book, .la-library .la-library__lean, .la-library .la-library__fx-left, .la-library .la-library__fx-right, .la-library .la-library__fx-page { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-library .la-library__one, .la-library .la-library__two, .la-library .la-library__three, .la-library .la-library__lean { animation: none !important; } }
 `
 
 export function LibraryIcon({ size = 24, animate, className, ...props }: LibraryIconProps) {
@@ -73,12 +54,9 @@ export function LibraryIcon({ size = 24, animate, className, ...props }: Library
     >
       <style>{css}</style>
       <path className="la-library__lean" d="m16 6 4 14" />
-      <path className="la-library__book" pathLength={1} d="M12 6v14" />
-      <path d="M8 8v12" />
-      <path d="M4 4v16" />
-      <path className="la-library__fx-left" d="M17 3.3C15.6 2.3 13.9 2 12.3 2v6c1.6 0 3.3.3 4.7 1.3" />
-      <path className="la-library__fx-right" d="M17 3.3C18.4 2.3 20.1 2 21.7 2v6c-1.6 0-3.3.3-4.7 1.3" />
-      <path className="la-library__fx-page" fill="currentColor" d="M17 3.3C18.4 2.3 20.1 2 21.7 2v6c-1.6 0-3.3.3-4.7 1.3z" />
+      <path className="la-library__three" d="M12 6v14" />
+      <path className="la-library__two" d="M8 8v12" />
+      <path className="la-library__one" d="M4 4v16" />
     </svg>
   )
 }

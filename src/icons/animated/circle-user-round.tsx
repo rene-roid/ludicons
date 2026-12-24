@@ -6,42 +6,36 @@ export interface CircleUserRoundIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Active profile: the person ducks down until just the top of the head shows, then comes back up filling solid, head
-// first and the shoulders just behind; they stay lit for a beat and the ink drains back to the outline.
+// Selected: the frame closes in round the person until it is a solid badge with a light avatar in it, stays lit for a
+// beat and opens up again.
 const css = `
 .la-circle-user-round .la-circle-user-round__fx-solid { opacity: 0; }
-.la-circle-user-round .la-circle-user-round__fx-solid-level { transform: translateY(22px); }
-.la-circle-user-round:hover .la-circle-user-round__head, .la-circle-user-round.la-on .la-circle-user-round__head { animation: la-circle-user-round-head .95s both; }
-.la-circle-user-round:hover .la-circle-user-round__shoulders, .la-circle-user-round.la-on .la-circle-user-round__shoulders { animation: la-circle-user-round-shoulders .95s both; }
-.la-circle-user-round:hover .la-circle-user-round__fx-solid, .la-circle-user-round.la-on .la-circle-user-round__fx-solid { animation: la-circle-user-round-fx-solid .95s steps(1, end) both; }
-.la-circle-user-round:hover .la-circle-user-round__fx-solid-level, .la-circle-user-round.la-on .la-circle-user-round__fx-solid-level { animation: la-circle-user-round-fx-solid-level .95s both; }
-@keyframes la-circle-user-round-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  17.89%, 21.05% { transform: translateY(8.5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  49.47%, 100% { transform: none; }
-}
-@keyframes la-circle-user-round-shoulders {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
-  17.89%, 26.32% { transform: translateY(8.5px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  58.95%, 100% { transform: none; }
-}
+.la-circle-user-round .la-circle-user-round__hollow-frame { transform-box: view-box; transform-origin: 12px 11px; }
+.la-circle-user-round:hover .la-circle-user-round__fx-solid, .la-circle-user-round.la-on .la-circle-user-round__fx-solid { animation: la-circle-user-round-fx-solid 0.95s both; }
+.la-circle-user-round:hover .la-circle-user-round__hollow-frame, .la-circle-user-round.la-on .la-circle-user-round__hollow-frame { animation: la-circle-user-round-hollow-frame 0.95s both; }
+.la-circle-user-round:hover .la-circle-user-round__person, .la-circle-user-round.la-on .la-circle-user-round__person { animation: la-circle-user-round-person 0.95s both; }
 @keyframes la-circle-user-round-fx-solid {
-  0% { opacity: 0; }
-  15.79% { opacity: 1; }
-  91.58% { opacity: 0; }
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.11% { opacity: 1; animation-timing-function: steps(1, end); }
+  99.89% { opacity: 0; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; }
 }
-@keyframes la-circle-user-round-fx-solid-level {
-  0%, 15.79% { transform: translateY(22px); animation-timing-function: cubic-bezier(.3, .4, .4, 1); }
-  52.63%, 69.47% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  91.58%, 100% { transform: translateY(22px); }
+@keyframes la-circle-user-round-hollow-frame {
+  0% { transform: scale(0.93); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  42.11%, 57.89% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  99.89% { transform: scale(0.93); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-circle-user-round .la-circle-user-round__head, .la-circle-user-round .la-circle-user-round__shoulders, .la-circle-user-round .la-circle-user-round__fx-solid, .la-circle-user-round .la-circle-user-round__fx-solid-level { animation: none !important; } }
+@keyframes la-circle-user-round-person {
+  0%, 24.21% { stroke-width: 2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  45.26%, 56.84% { stroke-width: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  77.89%, 100% { stroke-width: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .la-circle-user-round .la-circle-user-round__fx-solid, .la-circle-user-round .la-circle-user-round__hollow-frame, .la-circle-user-round .la-circle-user-round__person { animation: none !important; } }
 `
 
 export function CircleUserRoundIcon({ size = 24, animate, className, ...props }: CircleUserRoundIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const floorId = `la-circle-user-round-floor-${uid}`
-  const levelId = `la-circle-user-round-level-${uid}`
+  const id = `la-circle-user-round-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -59,25 +53,22 @@ export function CircleUserRoundIcon({ size = 24, animate, className, ...props }:
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={floorId}>
-          <circle cx="12" cy="12" r="10" />
-        </clipPath>
-        <clipPath id={levelId}>
-          <rect className="la-circle-user-round__fx-solid-level" x="0" y="0" width="24" height="24" />
-        </clipPath>
+        <mask id={`${id}-hollow`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g fill="#000" stroke="none">
+            <circle className="la-circle-user-round__hollow-frame" cx="12" cy="12" r="10" />
+          </g>
+          <circle cx="12" cy="11" r="4" fill="#000" stroke="none" />
+          <path d="M6.343 19A6 6 0 0 1 17.657 19A9 9 0 0 1 6.343 19z" fill="#000" stroke="none" />
+        </mask>
       </defs>
       <circle cx="12" cy="12" r="10" />
-      <g clipPath={`url(#${floorId})`}>
-        <path className="la-circle-user-round__shoulders" d="M17.925 20.056a6 6 0 0 0-11.851.001" />
-        <circle className="la-circle-user-round__head" cx="12" cy="11" r="4" />
-        <g className="la-circle-user-round__fx-solid" clipPath={`url(#${levelId})`} fill="currentColor">
-          <g className="la-circle-user-round__shoulders">
-            <path className="la-circle-user-round__fx-solid-body" d="M17.925 20.056a6 6 0 0 0-11.851.001V23h11.851z" />
-          </g>
-          <g className="la-circle-user-round__head">
-            <circle className="la-circle-user-round__fx-solid-head" cx="12" cy="11" r="4" />
-          </g>
-        </g>
+      <g className="la-circle-user-round__fx-solid" mask={`url(#${id}-hollow)`} fill="currentColor" stroke="none">
+        <circle className="la-circle-user-round__fx-solid-frame" cx="12" cy="12" r="10" />
+      </g>
+      <g className="la-circle-user-round__person">
+        <path d="M17.925 20.056a6 6 0 0 0-11.851.001" />
+        <circle cx="12" cy="11" r="4" />
       </g>
     </svg>
   )

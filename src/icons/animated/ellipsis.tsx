@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface EllipsisIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,30 +6,26 @@ export interface EllipsisIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// And so on: the first dot leapfrogs over the other two and lands at the front as they move up a place, then the next one follows
-// it over. The dots are alike, so the row ends exactly as it began.
+// And so on: the first dot swings over the other two and lands at the far end as they move up a place. The dots are
+// alike, so the row ends exactly as it began.
 const css = `
-.la-ellipsis .la-ellipsis__first, .la-ellipsis .la-ellipsis__middle, .la-ellipsis .la-ellipsis__last { transform-box: view-box; transform-origin: 12px 12px; }
-.la-ellipsis:hover .la-ellipsis__first, .la-ellipsis.la-on .la-ellipsis__first { animation: la-ellipsis-first 1.1s both; }
-.la-ellipsis:hover .la-ellipsis__middle, .la-ellipsis.la-on .la-ellipsis__middle { animation: la-ellipsis-middle 1.1s both; }
-.la-ellipsis:hover .la-ellipsis__last, .la-ellipsis.la-on .la-ellipsis__last { animation: la-ellipsis-last 1.1s both; }
+.la-ellipsis .la-ellipsis__first { transform-box: view-box; transform-origin: 12px 12px; }
+.la-ellipsis:hover .la-ellipsis__first, .la-ellipsis.la-on .la-ellipsis__first { animation: la-ellipsis-first 0.75s both; }
+.la-ellipsis:hover .la-ellipsis__middle, .la-ellipsis.la-on .la-ellipsis__middle { animation: la-ellipsis-middle 0.75s both; }
+.la-ellipsis:hover .la-ellipsis__last, .la-ellipsis.la-on .la-ellipsis__last { animation: la-ellipsis-last 0.75s both; }
 @keyframes la-ellipsis-first {
-  0% { transform: rotate(0deg) translateX(0); animation-timing-function: ease-out; }
-  12% { transform: rotate(-16deg) translateX(0); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  48%, 60% { transform: rotate(180deg) translateX(0); animation-timing-function: ease-in-out; }
-  82%, 99.9% { transform: rotate(180deg) translateX(7px); animation-timing-function: steps(1, start); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  93.33%, 99.87% { transform: rotate(180deg); animation-timing-function: steps(1, start); }
   100% { transform: none; }
 }
 @keyframes la-ellipsis-middle {
-  0%, 16% { transform: rotate(0deg) translateX(0); animation-timing-function: ease-in-out; }
-  36%, 50% { transform: rotate(0deg) translateX(-7px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  92%, 99.9% { transform: rotate(180deg) translateX(-7px); animation-timing-function: steps(1, start); }
+  0%, 14.67% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64%, 99.87% { transform: translateX(-7px); animation-timing-function: steps(1, start); }
   100% { transform: none; }
 }
 @keyframes la-ellipsis-last {
-  0%, 18% { transform: translateX(0); animation-timing-function: ease-in-out; }
-  38%, 58% { transform: translateX(-7px); animation-timing-function: ease-in-out; }
-  78%, 99.9% { transform: translateX(-14px); animation-timing-function: steps(1, start); }
+  0%, 25.33% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  74.67%, 99.87% { transform: translateX(-7px); animation-timing-function: steps(1, start); }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-ellipsis .la-ellipsis__first, .la-ellipsis .la-ellipsis__middle, .la-ellipsis .la-ellipsis__last { animation: none !important; } }

@@ -6,80 +6,87 @@ export interface ZodiacCancerIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The crab: the two rings of the sign slide up side by side and become its eyes, the body, legs and claws pop out
-// under them; it looks one way, then the other, snapping its claws twice.
+// The constellation: the sign thins out to a fine line and its stars light up along it; then the ink runs from star
+// to star and draws the sign again, and each star goes out as it passes. Shared by the whole zodiac.
 const css = `
-.la-zodiac-cancer .la-zodiac-cancer__eye-r { transform-box: view-box; transform-origin: 17.5px 14.5px; }
-.la-zodiac-cancer .la-zodiac-cancer__eye-l { transform-box: view-box; transform-origin: 6.5px 9.5px; }
-.la-zodiac-cancer .la-zodiac-cancer__fx-body { opacity: 0; transform-box: view-box; transform-origin: 12px 16px; }
-.la-zodiac-cancer .la-zodiac-cancer__fx-pupils { opacity: 0; }
-.la-zodiac-cancer .la-zodiac-cancer__fx-open { opacity: 0; }
-.la-zodiac-cancer .la-zodiac-cancer__fx-shut { opacity: 0; }
-.la-zodiac-cancer:hover .la-zodiac-cancer__arcs, .la-zodiac-cancer.la-on .la-zodiac-cancer__arcs { animation: la-zodiac-cancer-hide-arcs 1.2s steps(1, end) both; }
-.la-zodiac-cancer:hover .la-zodiac-cancer__eye-r, .la-zodiac-cancer.la-on .la-zodiac-cancer__eye-r { animation: la-zodiac-cancer-eye-r 1.2s both; }
-.la-zodiac-cancer:hover .la-zodiac-cancer__eye-l, .la-zodiac-cancer.la-on .la-zodiac-cancer__eye-l { animation: la-zodiac-cancer-eye-l 1.2s both; }
-.la-zodiac-cancer:hover .la-zodiac-cancer__fx-body, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-body { animation: la-zodiac-cancer-body 1.2s both, la-zodiac-cancer-show-body 1.2s steps(1, end) both; }
-.la-zodiac-cancer:hover .la-zodiac-cancer__fx-pupils, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-pupils { animation: la-zodiac-cancer-pupils 1.2s both, la-zodiac-cancer-show-pupils 1.2s steps(1, end) both; }
-.la-zodiac-cancer:hover .la-zodiac-cancer__fx-open, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-open { animation: la-zodiac-cancer-show-open 1.2s steps(1, end) both; }
-.la-zodiac-cancer:hover .la-zodiac-cancer__fx-shut, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-shut { animation: la-zodiac-cancer-show-shut 1.2s steps(1, end) both; }
-@keyframes la-zodiac-cancer-hide-arcs {
-  0% { opacity: 1; }
-  9.17% { opacity: 0; }
-  90% { opacity: 1; }
-  100% { opacity: 1; }
+.la-zodiac-cancer .la-zodiac-cancer__fx-star-1 { transform-box: view-box; transform-origin: 3px 9.5px; }
+.la-zodiac-cancer .la-zodiac-cancer__fx-star-2 { transform-box: view-box; transform-origin: 10px 9.5px; }
+.la-zodiac-cancer .la-zodiac-cancer__fx-star-3 { transform-box: view-box; transform-origin: 18.5px 5px; }
+.la-zodiac-cancer .la-zodiac-cancer__fx-star-4 { transform-box: view-box; transform-origin: 21px 14.5px; }
+.la-zodiac-cancer .la-zodiac-cancer__fx-star-5 { transform-box: view-box; transform-origin: 14px 14.5px; }
+.la-zodiac-cancer .la-zodiac-cancer__fx-star-6 { transform-box: view-box; transform-origin: 5.5px 19px; }
+.la-zodiac-cancer .la-zodiac-cancer__fx-ink-1, .la-zodiac-cancer .la-zodiac-cancer__fx-ink-2, .la-zodiac-cancer .la-zodiac-cancer__fx-ink-3, .la-zodiac-cancer .la-zodiac-cancer__fx-ink-4, .la-zodiac-cancer .la-zodiac-cancer__fx-star-1, .la-zodiac-cancer .la-zodiac-cancer__fx-star-2, .la-zodiac-cancer .la-zodiac-cancer__fx-star-3, .la-zodiac-cancer .la-zodiac-cancer__fx-star-4, .la-zodiac-cancer .la-zodiac-cancer__fx-star-5, .la-zodiac-cancer .la-zodiac-cancer__fx-star-6 { opacity: 0; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__line, .la-zodiac-cancer.la-on .la-zodiac-cancer__line { animation: la-zodiac-cancer-line 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-ink-1, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-ink-1 { animation: la-zodiac-cancer-fx-ink-1 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-ink-2, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-ink-2 { animation: la-zodiac-cancer-fx-ink-2 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-ink-3, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-ink-3 { animation: la-zodiac-cancer-fx-ink-3 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-ink-4, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-ink-4 { animation: la-zodiac-cancer-fx-ink-4 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-star-1, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-star-1 { animation: la-zodiac-cancer-fx-star-1 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-star-2, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-star-2 { animation: la-zodiac-cancer-fx-star-2 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-star-3, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-star-3 { animation: la-zodiac-cancer-fx-star-3 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-star-4, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-star-4 { animation: la-zodiac-cancer-fx-star-4 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-star-5, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-star-5 { animation: la-zodiac-cancer-fx-star-5 1s both; }
+.la-zodiac-cancer:hover .la-zodiac-cancer__fx-star-6, .la-zodiac-cancer.la-on .la-zodiac-cancer__fx-star-6 { animation: la-zodiac-cancer-fx-star-6 1s both; }
+@keyframes la-zodiac-cancer-line {
+  0% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22%, 92% { stroke-width: .8px; animation-timing-function: steps(1, end); }
+  92.1%, 100% { stroke-width: 2px; }
 }
-@keyframes la-zodiac-cancer-eye-r {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.33%, 80% { transform: translate(-2.1px, -8.2px) scale(.7); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.17%, 100% { transform: none; }
+@keyframes la-zodiac-cancer-fx-ink-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  50.07%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-cancer-eye-l {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  18.33%, 80% { transform: translate(2.1px, -3.2px) scale(.7); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.17%, 100% { transform: none; }
+@keyframes la-zodiac-cancer-fx-ink-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  46.31% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  62.25%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-cancer-body {
-  0%, 10% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.5%, 78.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.17%, 100% { transform: scale(.5); }
+@keyframes la-zodiac-cancer-fx-ink-3 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  58.75% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  75.82%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-cancer-show-body {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  89.17% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-cancer-fx-ink-4 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  72.06% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  88%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-cancer-pupils {
-  0%, 28.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35%, 46.67% { transform: translateX(-.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55%, 66.67% { transform: translateX(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75%, 100% { transform: none; }
+@keyframes la-zodiac-cancer-fx-star-1 {
+  0%, 2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  21%, 44.53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67.53%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-cancer-show-pupils {
-  0% { opacity: 0; }
-  19.17% { opacity: 1; }
-  79.17% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-cancer-fx-star-2 {
+  0%, 3.4% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  22.4%, 36% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-cancer-show-open {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  33.33% { opacity: 0; }
-  38.33% { opacity: 1; }
-  53.33% { opacity: 0; }
-  58.33% { opacity: 1; }
-  89.17% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-cancer-fx-star-3 {
+  0%, 4.8% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  23.8%, 65.25% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.25%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-cancer-show-shut {
-  0% { opacity: 0; }
-  33.33% { opacity: 1; }
-  38.33% { opacity: 0; }
-  53.33% { opacity: 1; }
-  58.33% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-cancer-fx-star-4 {
+  0%, 6.2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  25.2%, 61.75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.75%, 100% { opacity: 1; transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-zodiac-cancer .la-zodiac-cancer__arcs, .la-zodiac-cancer .la-zodiac-cancer__eye-r, .la-zodiac-cancer .la-zodiac-cancer__eye-l, .la-zodiac-cancer .la-zodiac-cancer__fx-body, .la-zodiac-cancer .la-zodiac-cancer__fx-pupils, .la-zodiac-cancer .la-zodiac-cancer__fx-open, .la-zodiac-cancer .la-zodiac-cancer__fx-shut { animation: none !important; } }
+@keyframes la-zodiac-cancer-fx-star-5 {
+  0%, 7.6% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  26.6%, 70.28% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.28%, 100% { opacity: 1; transform: scale(0); }
+}
+@keyframes la-zodiac-cancer-fx-star-6 {
+  0%, 9% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  28%, 91% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-zodiac-cancer .la-zodiac-cancer__line, .la-zodiac-cancer .la-zodiac-cancer__fx-ink-1, .la-zodiac-cancer .la-zodiac-cancer__fx-ink-2, .la-zodiac-cancer .la-zodiac-cancer__fx-ink-3, .la-zodiac-cancer .la-zodiac-cancer__fx-ink-4, .la-zodiac-cancer .la-zodiac-cancer__fx-star-1, .la-zodiac-cancer .la-zodiac-cancer__fx-star-2, .la-zodiac-cancer .la-zodiac-cancer__fx-star-3, .la-zodiac-cancer .la-zodiac-cancer__fx-star-4, .la-zodiac-cancer .la-zodiac-cancer__fx-star-5, .la-zodiac-cancer .la-zodiac-cancer__fx-star-6 { animation: none !important; } }
 `
 
 export function ZodiacCancerIcon({ size = 24, animate, className, ...props }: ZodiacCancerIconProps) {
@@ -98,18 +105,23 @@ export function ZodiacCancerIcon({ size = 24, animate, className, ...props }: Zo
       {...props}
     >
       <style>{css}</style>
-      <g className="la-zodiac-cancer__arcs">
+      <g className="la-zodiac-cancer__line">
         <path d="M21 14.5A9 6.5 0 0 1 5.5 19" />
         <path d="M3 9.5A9 6.5 0 0 1 18.5 5" />
+        <circle cx="17.5" cy="14.5" r="3.5" />
+        <circle cx="6.5" cy="9.5" r="3.5" />
       </g>
-      <circle className="la-zodiac-cancer__eye-r" cx="17.5" cy="14.5" r="3.5" />
-      <circle className="la-zodiac-cancer__eye-l" cx="6.5" cy="9.5" r="3.5" />
-      <path className="la-zodiac-cancer__fx-pupils" fill="currentColor" stroke="none" d="M7.4 6.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM14.2 6.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" />
-      <g className="la-zodiac-cancer__fx-body">
-        <path className="la-zodiac-cancer__fx-body-art" fill="currentColor" stroke="none" d="M5.4 15.4a6.6 4.6 0 1 0 13.2 0a6.6 4.6 0 1 0 -13.2 0z" />
-        <path className="la-zodiac-cancer__fx-body-art" strokeWidth={1.8} d="M7.4 18.4 5 21.6M10 19.6l-.8 2.6M16.6 18.4l2.4 3.2M14 19.6l.8 2.6M6.4 14.6 4 12.6M17.6 14.6l2.4-2" />
-        <path className="la-zodiac-cancer__fx-open" fill="currentColor" stroke="none" d="M3.9 13.4a2.9 2.9 0 0 1-2-5.2l1.5 2.2 1.9-2.6a2.9 2.9 0 0 1-1.4 5.6zM20.1 13.4a2.9 2.9 0 0 0 2-5.2l-1.5 2.2-1.9-2.6a2.9 2.9 0 0 0 1.4 5.6z" />
-        <path className="la-zodiac-cancer__fx-shut" fill="currentColor" stroke="none" d="M1.3 10.4a2.4 3 0 1 0 4.8 0a2.4 3 0 1 0 -4.8 0zM17.9 10.4a2.4 3 0 1 0 4.8 0a2.4 3 0 1 0 -4.8 0z" />
+      <circle className="la-zodiac-cancer__fx-ink-1" pathLength={1} cx="6.5" cy="9.5" r="3.5" />
+      <path className="la-zodiac-cancer__fx-ink-2" pathLength={1} d="M3 9.5A9 6.5 0 0 1 18.5 5" />
+      <circle className="la-zodiac-cancer__fx-ink-3" pathLength={1} cx="17.5" cy="14.5" r="3.5" />
+      <path className="la-zodiac-cancer__fx-ink-4" pathLength={1} d="M21 14.5A9 6.5 0 0 1 5.5 19" />
+      <g fill="currentColor" stroke="none">
+        <circle className="la-zodiac-cancer__fx-star-1" cx="3" cy="9.5" r="1.9" />
+        <circle className="la-zodiac-cancer__fx-star-2" cx="10" cy="9.5" r="1.4" />
+        <circle className="la-zodiac-cancer__fx-star-3" cx="18.5" cy="5" r="1.9" />
+        <circle className="la-zodiac-cancer__fx-star-4" cx="21" cy="14.5" r="1.9" />
+        <circle className="la-zodiac-cancer__fx-star-5" cx="14" cy="14.5" r="1.4" />
+        <circle className="la-zodiac-cancer__fx-star-6" cx="5.5" cy="19" r="1.9" />
       </g>
     </svg>
   )

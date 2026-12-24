@@ -115,7 +115,6 @@ export function VenusAndMarsPlayfulIcon({ size = 24, animate, className, ...prop
         <g className="la-venus-and-mars-playful__fx-face">
           <path className="la-venus-and-mars-playful__fx-face-open" d="M10.36 10h.01M13.64 10h.01" />
           <path className="la-venus-and-mars-playful__fx-face-happy" strokeWidth={1.6} d="M9.21 10.4q0.82-2 1.64 0M13.15 10.4q0.82-2 1.64 0" />
-          <path className="la-venus-and-mars-playful__fx-face-smile" strokeWidth={1.6} d="M10.11 12.39q1.89 1.97 3.77 0" />
         </g>
       </g>
       <path className="la-venus-and-mars-playful__fx-heart" fill="currentColor" stroke="none" d="M4.6 7.8C2.4 6.2 1 4.9 1 3.2A1.95 1.95 0 0 1 4.6 2.1 1.95 1.95 0 0 1 8.2 3.2C8.2 4.9 6.8 6.2 4.6 7.8z" />

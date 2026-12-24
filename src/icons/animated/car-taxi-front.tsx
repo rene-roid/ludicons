@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CarTaxiFrontIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,56 +6,35 @@ export interface CarTaxiFrontIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Taxi! The light on its roof comes on and shines, and a chequerboard band runs across the front, its squares swapping
-// places on every blink of the light; for hire. Then the light goes out and it is an ordinary cab again.
+// For hire: the sign on the roof lights up, a chequered band runs across the front from side to side, stays a moment
+// and runs off at the other side as the sign goes out.
 const css = `
-.la-car-taxi-front { overflow: visible; }
-.la-car-taxi-front__fx-checks-a, .la-car-taxi-front__fx-checks-b, .la-car-taxi-front__fx-rays { opacity: 0; }
-.la-car-taxi-front__light { transform-box: view-box; transform-origin: 12px 3px; }
-.la-car-taxi-front:hover .la-car-taxi-front__light, .la-car-taxi-front.la-on .la-car-taxi-front__light { animation: la-car-taxi-front-glow 1.15s both; }
-.la-car-taxi-front:hover .la-car-taxi-front__lamps, .la-car-taxi-front.la-on .la-car-taxi-front__lamps { animation: la-car-taxi-front-lamps 1.15s steps(1, end) both; }
-.la-car-taxi-front:hover .la-car-taxi-front__fx-checks-a, .la-car-taxi-front.la-on .la-car-taxi-front__fx-checks-a { animation: la-car-taxi-front-checks-a 1.15s steps(1, end) both; }
-.la-car-taxi-front:hover .la-car-taxi-front__fx-checks-b, .la-car-taxi-front.la-on .la-car-taxi-front__fx-checks-b { animation: la-car-taxi-front-checks-b 1.15s steps(1, end) both; }
-.la-car-taxi-front:hover .la-car-taxi-front__fx-rays, .la-car-taxi-front.la-on .la-car-taxi-front__fx-rays { animation: la-car-taxi-front-rays 1.15s steps(1, end) both; }
-@keyframes la-car-taxi-front-glow {
-0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-12%, 80% { transform: scale(1.25, 1.5); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-94%, 100% { transform: none; }
+.la-car-taxi-front .la-car-taxi-front__fx-checks { opacity: 0; }
+.la-car-taxi-front:hover .la-car-taxi-front__light, .la-car-taxi-front.la-on .la-car-taxi-front__light { animation: la-car-taxi-front-light 1s both; }
+.la-car-taxi-front:hover .la-car-taxi-front__band, .la-car-taxi-front.la-on .la-car-taxi-front__band { animation: la-car-taxi-front-band 1s both; }
+.la-car-taxi-front:hover .la-car-taxi-front__fx-checks, .la-car-taxi-front.la-on .la-car-taxi-front__fx-checks { animation: la-car-taxi-front-fx-checks 1s both; }
+@keyframes la-car-taxi-front-light {
+  0% { stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18%, 62% { stroke-width: 3.4; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94%, 100% { stroke-width: 2; }
 }
-@keyframes la-car-taxi-front-lamps {
-0% { opacity: 1; }
-10% { opacity: 0; }
-82%, 100% { opacity: 1; }
+@keyframes la-car-taxi-front-band {
+  0% { transform: translateX(-17px); animation-timing-function: steps(1, end); }
+  8% { transform: translateX(-17px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  42%, 58% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  92% { transform: translateX(17px); animation-timing-function: steps(1, end); }
+  93%, 100% { transform: none; }
 }
-@keyframes la-car-taxi-front-checks-a {
-0% { opacity: 0; }
-10% { opacity: 1; }
-28% { opacity: 0; }
-46% { opacity: 1; }
-64%, 100% { opacity: 0; }
+@keyframes la-car-taxi-front-fx-checks {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  8% { opacity: 1; animation-timing-function: steps(1, end); }
+  92.5%, 100% { opacity: 0; }
 }
-@keyframes la-car-taxi-front-checks-b {
-0% { opacity: 0; }
-28% { opacity: 1; }
-46% { opacity: 0; }
-64% { opacity: 1; }
-82%, 100% { opacity: 0; }
-}
-@keyframes la-car-taxi-front-rays {
-0% { opacity: 0; }
-10% { opacity: 1; }
-22% { opacity: 0; }
-28% { opacity: 1; }
-40% { opacity: 0; }
-46% { opacity: 1; }
-58% { opacity: 0; }
-64% { opacity: 1; }
-82%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-car-taxi-front .la-car-taxi-front__light, .la-car-taxi-front .la-car-taxi-front__lamps, .la-car-taxi-front .la-car-taxi-front__fx-checks-a, .la-car-taxi-front .la-car-taxi-front__fx-checks-b, .la-car-taxi-front .la-car-taxi-front__fx-rays { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-car-taxi-front .la-car-taxi-front__light, .la-car-taxi-front .la-car-taxi-front__band, .la-car-taxi-front .la-car-taxi-front__fx-checks { animation: none !important; } }
 `
 
 export function CarTaxiFrontIcon({ size = 24, animate, className, ...props }: CarTaxiFrontIconProps) {
+  const id = `la-car-taxi-front-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -71,15 +50,26 @@ export function CarTaxiFrontIcon({ size = 24, animate, className, ...props }: Ca
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`${id}-band`}>
+          <path className="la-car-taxi-front__band" d="M4 11h16v6H4z" />
+        </clipPath>
+        <mask id={`${id}-lamps`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <g className="la-car-taxi-front__fx-checks">
+            <path className="la-car-taxi-front__band" fill="#000" stroke="none" d="M4 11h16v6H4z" />
+          </g>
+        </mask>
+      </defs>
       <path className="la-car-taxi-front__light" d="M10 2h4" />
-      <path className="la-car-taxi-front__fx-rays" d="M12-2.4v-1.8M6.6-.6 5.2-2M17.4-.6 18.8-2" />
       <path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8" />
-      <g className="la-car-taxi-front__lamps">
+      <g mask={`url(#${id}-lamps)`}>
         <path d="M7 14h.01" />
         <path d="M17 14h.01" />
       </g>
-      <path className="la-car-taxi-front__fx-checks-a" d="M4 12h2v2h-2zM8 12h2v2h-2zM12 12h2v2h-2zM16 12h2v2h-2zM6 14h2v2h-2zM10 14h2v2h-2zM14 14h2v2h-2zM18 14h2v2h-2z" fill="currentColor" stroke="none" />
-      <path className="la-car-taxi-front__fx-checks-b" d="M6 12h2v2h-2zM10 12h2v2h-2zM14 12h2v2h-2zM18 12h2v2h-2zM4 14h2v2h-2zM8 14h2v2h-2zM12 14h2v2h-2zM16 14h2v2h-2z" fill="currentColor" stroke="none" />
+      <g clipPath={`url(#${id}-band)`}>
+        <path className="la-car-taxi-front__fx-checks" fill="currentColor" stroke="none" d="M4 12h2v2H4zM8 12h2v2H8zM12 12h2v2h-2zM16 12h2v2h-2zM6 14h2v2H6zM10 14h2v2h-2zM14 14h2v2h-2zM18 14h2v2h-2z" />
+      </g>
       <rect width="18" height="8" x="3" y="10" rx="2" />
       <path d="M5 18v2" />
       <path d="M19 18v2" />

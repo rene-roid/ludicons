@@ -6,10 +6,10 @@ export interface SunPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Too cool: the sun swells up into a big smiling face, a pair of sunglasses drops onto its nose and it sits there, beaming,
+// Too cool: the sun swells up into a big face, a pair of sunglasses drops onto its nose and it sits there, cool,
 // its rays twinkling by turns; then the shades come off and it is just the sun again.
 const css = `
-.la-sun-playful .la-sun-playful__fx-ray-a, .la-sun-playful .la-sun-playful__fx-ray-b, .la-sun-playful .la-sun-playful__fx-eyes, .la-sun-playful .la-sun-playful__fx-smile, .la-sun-playful .la-sun-playful__fx-shades { opacity: 0; }
+.la-sun-playful .la-sun-playful__fx-ray-a, .la-sun-playful .la-sun-playful__fx-ray-b, .la-sun-playful .la-sun-playful__fx-eyes, .la-sun-playful .la-sun-playful__fx-shades { opacity: 0; }
 .la-sun-playful .la-sun-playful__fx-shades { transform-box: view-box; transform-origin: 12px 11px; }
 .la-sun-playful:hover .la-sun-playful__rays, .la-sun-playful.la-on .la-sun-playful__rays { animation: la-sun-playful-rays 1.2s both; }
 .la-sun-playful:hover .la-sun-playful__disc, .la-sun-playful.la-on .la-sun-playful__disc { animation: la-sun-playful-disc 1.2s both; }
@@ -17,7 +17,6 @@ const css = `
 .la-sun-playful:hover .la-sun-playful__fx-ray-a, .la-sun-playful.la-on .la-sun-playful__fx-ray-a { animation: la-sun-playful-ray-a 1.2s both; }
 .la-sun-playful:hover .la-sun-playful__fx-ray-b, .la-sun-playful.la-on .la-sun-playful__fx-ray-b { animation: la-sun-playful-ray-b 1.2s both; }
 .la-sun-playful:hover .la-sun-playful__fx-eyes, .la-sun-playful.la-on .la-sun-playful__fx-eyes { animation: la-sun-playful-eyes 1.2s both; }
-.la-sun-playful:hover .la-sun-playful__fx-smile, .la-sun-playful.la-on .la-sun-playful__fx-smile { animation: la-sun-playful-smile 1.2s both; }
 .la-sun-playful:hover .la-sun-playful__fx-shades, .la-sun-playful.la-on .la-sun-playful__fx-shades { animation: la-sun-playful-shades 1.2s both; }
 @keyframes la-sun-playful-rays {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -73,12 +72,6 @@ const css = `
   34.2% { opacity: 0; }
   100% { opacity: 0; }
 }
-@keyframes la-sun-playful-smile {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  12.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  82.5% { opacity: 0; }
-  100% { opacity: 0; }
-}
 @keyframes la-sun-playful-shades {
   0% { opacity: 0; transform: translate(0px, -8px) rotate(-12deg); animation-timing-function: steps(1, end); }
   27.5% { opacity: 1; transform: translate(0px, -8px) rotate(-12deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -88,7 +81,7 @@ const css = `
   80% { opacity: 0; transform: translate(0px, -8px) rotate(10deg); }
   100% { opacity: 0; transform: translate(0px, -8px) rotate(10deg); }
 }
-@media (prefers-reduced-motion: reduce) { .la-sun-playful .la-sun-playful__rays, .la-sun-playful .la-sun-playful__disc, .la-sun-playful .la-sun-playful__face, .la-sun-playful .la-sun-playful__fx-ray-a, .la-sun-playful .la-sun-playful__fx-ray-b, .la-sun-playful .la-sun-playful__fx-eyes, .la-sun-playful .la-sun-playful__fx-smile, .la-sun-playful .la-sun-playful__fx-shades { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sun-playful .la-sun-playful__rays, .la-sun-playful .la-sun-playful__disc, .la-sun-playful .la-sun-playful__face, .la-sun-playful .la-sun-playful__fx-ray-a, .la-sun-playful .la-sun-playful__fx-ray-b, .la-sun-playful .la-sun-playful__fx-eyes, .la-sun-playful .la-sun-playful__fx-shades { animation: none !important; } }
 `
 
 export function SunPlayfulIcon({ size = 24, animate, className, ...props }: SunPlayfulIconProps) {
@@ -110,7 +103,6 @@ export function SunPlayfulIcon({ size = 24, animate, className, ...props }: SunP
       <g className="la-sun-playful__face">
         <circle className="la-sun-playful__disc" cx="12" cy="12" r="4" />
         <path className="la-sun-playful__fx-eyes" strokeWidth={2.2} d="M9.7 10.7v.4M14.3 10.7v.4" />
-        <path className="la-sun-playful__fx-smile" strokeWidth={1.7} d="M9.5 15.3a3.6 3.6 0 0 0 5 0" />
         <path className="la-sun-playful__fx-shades" fill="currentColor" stroke="none" d="M5 9.3h14v1.1l-1 .3c0 2.1-1 3.2-2.7 3.2-1.6 0-2.5-1-2.7-2.9h-1.2c-.2 1.9-1.1 2.9-2.7 2.9C7 13.9 6 12.8 6 10.7l-1-.3z" />
       </g>
       <g className="la-sun-playful__rays">

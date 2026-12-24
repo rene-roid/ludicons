@@ -6,9 +6,10 @@ export interface SquareRoundCornerIconProps extends Omit<SVGProps<SVGSVGElement>
   animate?: boolean
 }
 
-// Rounded by hand: a handle pops up at the centre of the curve and is pushed out to the corner, which gives until it is a sharp
-// point; then it is pulled back in, swelling into a ball, and the corner bends round it, wider and wider, until it is the big soft
-// curve. The ball always sits at the centre of the curve; the curve is swapped for stand-ins of each radius as it passes.
+// Rounded by hand: a handle comes up at the centre of the curve and is pushed out to the corner, which gives until it
+// is a sharp point; then it is drawn back in and the corner bends after it into the soft curve, and the handle
+// shrinks away. The handle always sits at the centre of the curve; the curve is swapped for stand-ins of each radius
+// as it passes.
 const css = `
 .la-square-round-corner .la-square-round-corner__fx-r0 { opacity: 0; }
 .la-square-round-corner .la-square-round-corner__fx-r1 { opacity: 0; }
@@ -17,14 +18,14 @@ const css = `
 .la-square-round-corner .la-square-round-corner__fx-r4 { opacity: 0; }
 .la-square-round-corner .la-square-round-corner__fx-handle { opacity: 0; }
 .la-square-round-corner .la-square-round-corner__fx-dot { transform: scale(0); transform-box: view-box; transform-origin: 13px 11px; }
-.la-square-round-corner:hover .la-square-round-corner__arc, .la-square-round-corner.la-on .la-square-round-corner__arc { animation: la-square-round-corner-arc 1.2s both; }
-.la-square-round-corner:hover .la-square-round-corner__fx-r0, .la-square-round-corner.la-on .la-square-round-corner__fx-r0 { animation: la-square-round-corner-r0 1.2s both; }
-.la-square-round-corner:hover .la-square-round-corner__fx-r1, .la-square-round-corner.la-on .la-square-round-corner__fx-r1 { animation: la-square-round-corner-r1 1.2s both; }
-.la-square-round-corner:hover .la-square-round-corner__fx-r2, .la-square-round-corner.la-on .la-square-round-corner__fx-r2 { animation: la-square-round-corner-r2 1.2s both; }
-.la-square-round-corner:hover .la-square-round-corner__fx-r3, .la-square-round-corner.la-on .la-square-round-corner__fx-r3 { animation: la-square-round-corner-r3 1.2s both; }
-.la-square-round-corner:hover .la-square-round-corner__fx-r4, .la-square-round-corner.la-on .la-square-round-corner__fx-r4 { animation: la-square-round-corner-r4 1.2s both; }
-.la-square-round-corner:hover .la-square-round-corner__fx-handle, .la-square-round-corner.la-on .la-square-round-corner__fx-handle { animation: la-square-round-corner-handle-show 1.2s both, la-square-round-corner-drag 1.2s both; }
-.la-square-round-corner:hover .la-square-round-corner__fx-dot, .la-square-round-corner.la-on .la-square-round-corner__fx-dot { animation: la-square-round-corner-pick 1.2s both; }
+.la-square-round-corner:hover .la-square-round-corner__arc, .la-square-round-corner.la-on .la-square-round-corner__arc { animation: la-square-round-corner-arc 1.1s both; }
+.la-square-round-corner:hover .la-square-round-corner__fx-r0, .la-square-round-corner.la-on .la-square-round-corner__fx-r0 { animation: la-square-round-corner-r0 1.1s both; }
+.la-square-round-corner:hover .la-square-round-corner__fx-r1, .la-square-round-corner.la-on .la-square-round-corner__fx-r1 { animation: la-square-round-corner-r1 1.1s both; }
+.la-square-round-corner:hover .la-square-round-corner__fx-r2, .la-square-round-corner.la-on .la-square-round-corner__fx-r2 { animation: la-square-round-corner-r2 1.1s both; }
+.la-square-round-corner:hover .la-square-round-corner__fx-r3, .la-square-round-corner.la-on .la-square-round-corner__fx-r3 { animation: la-square-round-corner-r3 1.1s both; }
+.la-square-round-corner:hover .la-square-round-corner__fx-r4, .la-square-round-corner.la-on .la-square-round-corner__fx-r4 { animation: la-square-round-corner-r4 1.1s both; }
+.la-square-round-corner:hover .la-square-round-corner__fx-handle, .la-square-round-corner.la-on .la-square-round-corner__fx-handle { animation: la-square-round-corner-handle-show 1.1s both, la-square-round-corner-drag 1.1s both; }
+.la-square-round-corner:hover .la-square-round-corner__fx-dot, .la-square-round-corner.la-on .la-square-round-corner__fx-dot { animation: la-square-round-corner-pick 1.1s both; }
 @keyframes la-square-round-corner-arc {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   13.711% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -75,13 +76,7 @@ const css = `
 }
 @keyframes la-square-round-corner-pick {
   0%, 1% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  8%, 60.476% { transform: none; animation-timing-function: linear; }
-  62.027% { transform: scale(1.2); animation-timing-function: linear; }
-  63.667% { transform: scale(1.4); animation-timing-function: linear; }
-  65.451% { transform: scale(1.6); animation-timing-function: linear; }
-  67.488% { transform: scale(1.8); animation-timing-function: linear; }
-  70.048% { transform: scale(2); animation-timing-function: linear; }
-  76%, 82% { transform: scale(2.2); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  9%, 76% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   96%, 100% { transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-square-round-corner .la-square-round-corner__arc, .la-square-round-corner .la-square-round-corner__fx-r0, .la-square-round-corner .la-square-round-corner__fx-r1, .la-square-round-corner .la-square-round-corner__fx-r2, .la-square-round-corner .la-square-round-corner__fx-r3, .la-square-round-corner .la-square-round-corner__fx-r4, .la-square-round-corner .la-square-round-corner__fx-handle, .la-square-round-corner .la-square-round-corner__fx-dot { animation: none !important; } }

@@ -14,14 +14,14 @@ const css = `
 .la-message-square-quote .la-message-square-quote__open { transform-box: view-box; transform-origin: 12px 11px; }
 .la-message-square-quote .la-message-square-quote__fx-close { opacity: 0; transform-box: view-box; transform-origin: 12px 11px; }
 .la-message-square-quote .la-message-square-quote__fx-l1, .la-message-square-quote .la-message-square-quote__fx-l2 { opacity: 0; }
-.la-message-square-quote:hover .la-message-square-quote__bubble, .la-message-square-quote.la-on .la-message-square-quote__bubble { animation: la-message-square-quote-bubble 1.25s both; }
-.la-message-square-quote:hover .la-message-square-quote__open, .la-message-square-quote.la-on .la-message-square-quote__open { animation: la-message-square-quote-open 1.25s both; }
-.la-message-square-quote:hover .la-message-square-quote__fx-close, .la-message-square-quote.la-on .la-message-square-quote__fx-close { animation: la-message-square-quote-close 1.25s both; }
-.la-message-square-quote:hover .la-message-square-quote__fx-l1, .la-message-square-quote.la-on .la-message-square-quote__fx-l1 { animation: la-message-square-quote-l1 1.25s both; }
-.la-message-square-quote:hover .la-message-square-quote__fx-l2, .la-message-square-quote.la-on .la-message-square-quote__fx-l2 { animation: la-message-square-quote-l2 1.25s both; }
+.la-message-square-quote:hover .la-message-square-quote__bubble, .la-message-square-quote.la-on .la-message-square-quote__bubble { animation: la-message-square-quote-bubble 1.1s both; }
+.la-message-square-quote:hover .la-message-square-quote__open, .la-message-square-quote.la-on .la-message-square-quote__open { animation: la-message-square-quote-open 1.1s both; }
+.la-message-square-quote:hover .la-message-square-quote__fx-close, .la-message-square-quote.la-on .la-message-square-quote__fx-close { animation: la-message-square-quote-close 1.1s both; }
+.la-message-square-quote:hover .la-message-square-quote__fx-l1, .la-message-square-quote.la-on .la-message-square-quote__fx-l1 { animation: la-message-square-quote-l1 1.1s both; }
+.la-message-square-quote:hover .la-message-square-quote__fx-l2, .la-message-square-quote.la-on .la-message-square-quote__fx-l2 { animation: la-message-square-quote-l2 1.1s both; }
 @keyframes la-message-square-quote-bubble {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.2% { transform: scale(.76); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  7.2% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   19.2%, 100% { transform: none; }
 }
 @keyframes la-message-square-quote-open {

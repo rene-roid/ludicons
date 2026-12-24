@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface VanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,33 +6,37 @@ export interface VanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Off on holiday: a suitcase is dropped on the roof and the van sinks on its springs, then it pulls away nose up
-// and the suitcase slides off the back.
+// A delivery, as in truck: a parcel is slid into the back of the van, which sinks a little under it; the road runs by
+// under the wheels, and the parcel is slid out again at the door.
 const css = `
-.la-van { overflow: visible; }
-.la-van__body { transform-box: view-box; transform-origin: 7px 20px; }
-.la-van__fx-case { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-van:hover .la-van__body, .la-van.la-on .la-van__body { animation: la-van-ride 1.2s both; }
-.la-van:hover .la-van__fx-case, .la-van.la-on .la-van__fx-case { animation: la-van-case 1.2s both; }
-@keyframes la-van-ride {
-  0%, 18% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  26%, 34% { transform: translateY(1.3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  48%, 60% { transform: translateX(1px) rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  93%, 100% { transform: none; }
+.la-van .la-van__fx-parcel, .la-van .la-van__fx-road { opacity: 0; }
+.la-van:hover .la-van__body, .la-van.la-on .la-van__body { animation: la-van-body 1.1s both; }
+.la-van:hover .la-van__fx-parcel, .la-van.la-on .la-van__fx-parcel { animation: la-van-fx-parcel 1.1s both; }
+.la-van:hover .la-van__fx-road, .la-van.la-on .la-van__fx-road { animation: la-van-fx-road 1.1s both; }
+@keyframes la-van-body {
+  0%, 13.64% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.27%, 69.09% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  87.27%, 100% { transform: none; }
 }
-@keyframes la-van-case {
-  0% { opacity: 0; transform: translateY(-6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  5% { opacity: 1; }
-  18% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  26%, 36% { opacity: 1; transform: translateY(1.3px); animation-timing-function: cubic-bezier(.6, 0, .8, .6); }
-  52% { opacity: 1; transform: translate(-6.5px, 1.6px) rotate(-12deg); animation-timing-function: linear; }
-  66% { opacity: 1; transform: translate(-12.5px, 7px) rotate(-75deg); }
-  72%, 100% { opacity: 0; transform: translate(-14px, 10px) rotate(-100deg); }
+@keyframes la-van-fx-parcel {
+  0% { opacity: 0; transform: translate(-12px, 0px); animation-timing-function: steps(1, end); }
+  2.73% { opacity: 1; transform: translate(-12px, 0px); animation-timing-function: cubic-bezier(.2, .6, .2, 1); }
+  30%, 67.27% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  90.91% { opacity: 1; transform: translate(-12px, 0px); animation-timing-function: steps(1, end); }
+  91%, 100% { opacity: 0; transform: translate(-12px, 0px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-van .la-van__body, .la-van .la-van__fx-case { animation: none !important; } }
+@keyframes la-van-fx-road {
+  0% { opacity: 0; stroke-dashoffset: 16; animation-timing-function: steps(1, end); }
+  22.73% { opacity: 1; stroke-dashoffset: 16; animation-timing-function: cubic-bezier(.45, .1, .6, .9); }
+  78.18% { opacity: 1; stroke-dashoffset: -19; animation-timing-function: steps(1, end); }
+  78.27%, 100% { opacity: 0; stroke-dashoffset: -19; }
+}
+@media (prefers-reduced-motion: reduce) { .la-van .la-van__body, .la-van .la-van__fx-parcel, .la-van .la-van__fx-road { animation: none !important; } }
 `
 
 export function VanIcon({ size = 24, animate, className, ...props }: VanIconProps) {
+  const id = `la-van-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -48,15 +52,22 @@ export function VanIcon({ size = 24, animate, className, ...props }: VanIconProp
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`${id}-hold`}>
+          <path d="M2 6h11v12H2z" />
+        </clipPath>
+      </defs>
       <g className="la-van__body">
+        <g clipPath={`url(#${id}-hold)`}>
+          <path className="la-van__fx-parcel" fill="currentColor" stroke="none" d="M5.3 8.2h1.5v2.4h1.4V8.2h1.5a.8.8 0 0 1 .8.8v4.8a.8.8 0 0 1-.8.8H5.3a.8.8 0 0 1-.8-.8V9a.8.8 0 0 1 .8-.8z" />
+        </g>
         <path d="M13 6v5a1 1 0 0 0 1 1h6.102a1 1 0 0 1 .712.298l.898.91a1 1 0 0 1 .288.702V17a1 1 0 0 1-1 1h-3" />
         <path d="M5 18H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2h12c1.1 0 2.1.8 2.4 1.8l1.176 4.2" />
         <path d="M9 18h5" />
       </g>
       <circle cx="16" cy="18" r="2" />
       <circle cx="7" cy="18" r="2" />
-      {/* the suitcase: only exists between landing on the roof and falling off the back */}
-      <rect className="la-van__fx-case" x="6" y="1" width="6.5" height="4" rx=".8" fill="currentColor" stroke="none" />
+      <path className="la-van__fx-road" pathLength={18} strokeDasharray="2.5 3.5 2.5 3.5 2.5 100" d="M21 23H3" />
     </svg>
   )
 }

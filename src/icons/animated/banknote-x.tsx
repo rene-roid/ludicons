@@ -19,12 +19,12 @@ const css = `
 @keyframes la-banknote-x-note {
   0% { transform: none; animation-timing-function: steps(1, end); }
   7.14% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.43% { transform: translate(0, -9px); animation-timing-function: steps(1, end); }
-  25.89% { transform: translate(0, -9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  21.43% { transform: translate(0, -6px); animation-timing-function: steps(1, end); }
+  25.89% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   32.14% { transform: none; animation-timing-function: steps(1, end); }
   38.39% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  51.79% { transform: translate(0, -9px); animation-timing-function: steps(1, end); }
-  57.14% { transform: translate(0, -9px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  51.79% { transform: translate(0, -6px); animation-timing-function: steps(1, end); }
+  57.14% { transform: translate(0, -6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   63.39% { transform: none; animation-timing-function: steps(1, end); }
   65.18% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   69.64% { transform: translate(0, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -46,9 +46,9 @@ const css = `
   59.82% { opacity: 1; transform: translate(0.9px, 0); animation-timing-function: linear; }
   62.5% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   75.89% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  84.82% { opacity: 1; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  84.91% { opacity: 0; transform: scale(0.1, 1); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(0.1, 1); }
+  84.82% { opacity: 1; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  84.91% { opacity: 0; transform: scale(0, 1); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: scale(0, 1); }
 }
 @keyframes la-banknote-x-x {
   0% { transform: none; animation-timing-function: steps(1, end); }

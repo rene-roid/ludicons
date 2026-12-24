@@ -11,11 +11,13 @@ export interface MosqueIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 const css = `
 .la-mosque .la-mosque__fx-night { opacity: 0; }
 .la-mosque .la-mosque__fx-lit { opacity: 0; }
+.la-mosque .la-mosque__fx-lit-door, .la-mosque .la-mosque__fx-lit-window { transform-box: fill-box; transform-origin: bottom; }
 .la-mosque .la-mosque__fx-star { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-mosque:hover .la-mosque__fx-night, .la-mosque.la-on .la-mosque__fx-night { animation: la-mosque-night-show 1.2s both; }
-.la-mosque:hover .la-mosque__sweep, .la-mosque.la-on .la-mosque__sweep { animation: la-mosque-dusk 1.2s both; }
-.la-mosque:hover .la-mosque__fx-lit, .la-mosque.la-on .la-mosque__fx-lit { animation: la-mosque-lit-show 1.2s both; }
-.la-mosque:hover .la-mosque__fx-star, .la-mosque.la-on .la-mosque__fx-star { animation: la-mosque-star 1.2s both; }
+.la-mosque:hover .la-mosque__fx-night, .la-mosque.la-on .la-mosque__fx-night { animation: la-mosque-night-show 1.1s both; }
+.la-mosque:hover .la-mosque__sweep, .la-mosque.la-on .la-mosque__sweep { animation: la-mosque-dusk 1.1s both; }
+.la-mosque:hover .la-mosque__fx-lit, .la-mosque.la-on .la-mosque__fx-lit { animation: la-mosque-lit-show 1.1s both; }
+.la-mosque:hover .la-mosque__fx-lit-door, .la-mosque.la-on .la-mosque__fx-lit-door, .la-mosque:hover .la-mosque__fx-lit-window, .la-mosque.la-on .la-mosque__fx-lit-window { animation: la-mosque-lamp 1.1s both; }
+.la-mosque:hover .la-mosque__fx-star, .la-mosque.la-on .la-mosque__fx-star { animation: la-mosque-star 1.1s both; }
 @keyframes la-mosque-night-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   0.42% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -30,7 +32,14 @@ const css = `
 @keyframes la-mosque-lit-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   31.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  77.5%, 100% { opacity: 0; }
+  80%, 100% { opacity: 0; }
+}
+@keyframes la-mosque-lamp {
+  0% { transform: scaleY(0); animation-timing-function: steps(1, end); }
+  31.67% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  43% { transform: none; animation-timing-function: linear; }
+  64% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  79%, 100% { transform: scaleY(0); }
 }
 @keyframes la-mosque-star {
   0% { opacity: 0; transform: scale(.3) rotate(-45deg); animation-timing-function: steps(1, end); }
@@ -40,7 +49,7 @@ const css = `
   76.67% { opacity: 1; transform: scale(.3) rotate(45deg); animation-timing-function: steps(1, end); }
   76.75%, 100% { opacity: 0; transform: scale(.3) rotate(45deg); }
 }
-@media (prefers-reduced-motion: reduce) { .la-mosque .la-mosque__fx-night, .la-mosque .la-mosque__sweep, .la-mosque .la-mosque__fx-lit, .la-mosque .la-mosque__fx-star { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-mosque .la-mosque__fx-night, .la-mosque .la-mosque__sweep, .la-mosque .la-mosque__fx-lit, .la-mosque .la-mosque__fx-lit-door, .la-mosque .la-mosque__fx-lit-window, .la-mosque .la-mosque__fx-star { animation: none !important; } }
 `
 
 export function MosqueIcon({ size = 24, animate, className, ...props }: MosqueIconProps) {

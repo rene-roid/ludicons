@@ -7,7 +7,7 @@ export interface LifeBuoyPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 
 }
 
 // Man overboard, saved: the ring is thrown and comes in spinning, its bands going solid; a head pops up through the hole
-// with a gasp, breaks into a big smile, winks, and slips out again.
+// with a gasp, winks, and slips out again.
 const css = `
 .la-life-buoy-playful .la-life-buoy-playful__ring { transform-box: view-box; transform-origin: 12px 12px; }
 .la-life-buoy-playful .la-life-buoy-playful__fx-bands { opacity: 0; }
@@ -21,7 +21,6 @@ const css = `
 .la-life-buoy-playful:hover .la-life-buoy-playful__fx-face, .la-life-buoy-playful.la-on .la-life-buoy-playful__fx-face { animation: la-life-buoy-playful-face 1.18s both; }
 .la-life-buoy-playful:hover .la-life-buoy-playful__wink, .la-life-buoy-playful.la-on .la-life-buoy-playful__wink { animation: la-life-buoy-playful-wink 1.18s both; }
 .la-life-buoy-playful:hover .la-life-buoy-playful__gasp, .la-life-buoy-playful.la-on .la-life-buoy-playful__gasp { animation: la-life-buoy-playful-gasp 1.18s both; }
-.la-life-buoy-playful:hover .la-life-buoy-playful__smile, .la-life-buoy-playful.la-on .la-life-buoy-playful__smile { animation: la-life-buoy-playful-smile 1.18s both; }
 @keyframes la-life-buoy-playful-ring {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   28.81% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
@@ -31,14 +30,14 @@ const css = `
 @keyframes la-life-buoy-playful-line {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   9.32% { opacity: 0; animation-timing-function: steps(1, end); }
-  90.68% { opacity: 1; animation-timing-function: linear; }
-  100% { opacity: 1; }
+  85% { opacity: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  97%, 100% { opacity: 1; }
 }
 @keyframes la-life-buoy-playful-bands {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   9.32% { opacity: 1; animation-timing-function: steps(1, end); }
-  90.68% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  85.0% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  97%, 100% { opacity: 0; }
 }
 @keyframes la-life-buoy-playful-hole {
   0% { transform: scale(.43); animation-timing-function: linear; }
@@ -72,12 +71,7 @@ const css = `
   99.92% { opacity: 1; animation-timing-function: linear; }
   100% { opacity: 1; }
 }
-@keyframes la-life-buoy-playful-smile {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  47.46% { opacity: 1; animation-timing-function: linear; }
-  100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-life-buoy-playful .la-life-buoy-playful__ring, .la-life-buoy-playful .la-life-buoy-playful__line, .la-life-buoy-playful .la-life-buoy-playful__fx-bands, .la-life-buoy-playful .la-life-buoy-playful__hole, .la-life-buoy-playful .la-life-buoy-playful__fx-face, .la-life-buoy-playful .la-life-buoy-playful__wink, .la-life-buoy-playful .la-life-buoy-playful__gasp, .la-life-buoy-playful .la-life-buoy-playful__smile { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-life-buoy-playful .la-life-buoy-playful__ring, .la-life-buoy-playful .la-life-buoy-playful__line, .la-life-buoy-playful .la-life-buoy-playful__fx-bands, .la-life-buoy-playful .la-life-buoy-playful__hole, .la-life-buoy-playful .la-life-buoy-playful__fx-face, .la-life-buoy-playful .la-life-buoy-playful__wink, .la-life-buoy-playful .la-life-buoy-playful__gasp { animation: none !important; } }
 `
 
 export function LifeBuoyPlayfulIcon({ size = 24, animate, className, ...props }: LifeBuoyPlayfulIconProps) {
@@ -124,9 +118,6 @@ export function LifeBuoyPlayfulIcon({ size = 24, animate, className, ...props }:
         </g>
         <g className="la-life-buoy-playful__gasp">
           <circle className="la-life-buoy-playful__fx-face-mouth" cx="12" cy="14.6" r="1.5" />
-        </g>
-        <g className="la-life-buoy-playful__smile">
-          <path className="la-life-buoy-playful__fx-face-mouth" d="M8.4 13.2h7.2a3.6 3.6 0 0 1-7.2 0z" />
         </g>
       </g>
     </svg>

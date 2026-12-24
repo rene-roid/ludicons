@@ -11,6 +11,7 @@ export interface ChevronDownPlayfulIconProps extends Omit<SVGProps<SVGSVGElement
 // again and the chevron comes home.
 const css = `
 .la-chevron-down-playful .la-chevron-down-playful__fx-item { opacity: 0; }
+.la-chevron-down-playful .la-chevron-down-playful__fx-item-1, .la-chevron-down-playful .la-chevron-down-playful__fx-item-2, .la-chevron-down-playful .la-chevron-down-playful__fx-item-3 { transform-box: view-box; transform-origin: 12px 12px; }
 .la-chevron-down-playful:hover .la-chevron-down-playful__chevron, .la-chevron-down-playful.la-on .la-chevron-down-playful__chevron { animation: la-chevron-down-playful-step 1.05s both; }
 .la-chevron-down-playful:hover .la-chevron-down-playful__fx-item-1, .la-chevron-down-playful.la-on .la-chevron-down-playful__fx-item-1 { animation: la-chevron-down-playful-item-1 1.05s both; }
 .la-chevron-down-playful:hover .la-chevron-down-playful__fx-item-2, .la-chevron-down-playful.la-on .la-chevron-down-playful__fx-item-2 { animation: la-chevron-down-playful-item-2 1.05s both; }
@@ -23,23 +24,23 @@ const css = `
 @keyframes la-chevron-down-playful-item-1 {
   0% { opacity: 0; transform: translate(0px, -1px); animation-timing-function: steps(1, end); }
   16.19% { opacity: 1; transform: translate(0px, -1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.48%, 64.76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  76.19% { opacity: 1; transform: translate(0px, -1px); animation-timing-function: steps(1, end); }
-  76.29%, 100% { opacity: 0; transform: translate(0px, -1px); }
+  30.48%, 64.76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  84% { opacity: 1; transform: translate(0px, -1px) scale(0, 1); animation-timing-function: steps(1, end); }
+  84.1%, 100% { opacity: 0; transform: translate(0px, -1px) scale(0, 1); }
 }
 @keyframes la-chevron-down-playful-item-2 {
   0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
   23.81% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.1%, 57.62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  69.05% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  69.14%, 100% { opacity: 0; transform: translate(0px, -4px); }
+  38.1%, 57.62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  76% { opacity: 1; transform: translate(0px, -4px) scale(0, 1); animation-timing-function: steps(1, end); }
+  76.1%, 100% { opacity: 0; transform: translate(0px, -4px) scale(0, 1); }
 }
 @keyframes la-chevron-down-playful-item-3 {
   0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
   31.43% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45.71%, 50.48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61.9% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  62%, 100% { opacity: 0; transform: translate(0px, -4px); }
+  45.71%, 50.48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  68% { opacity: 1; transform: translate(0px, -4px) scale(0, 1); animation-timing-function: steps(1, end); }
+  68.1%, 100% { opacity: 0; transform: translate(0px, -4px) scale(0, 1); }
 }
 @media (prefers-reduced-motion: reduce) { .la-chevron-down-playful .la-chevron-down-playful__chevron, .la-chevron-down-playful .la-chevron-down-playful__fx-item-1, .la-chevron-down-playful .la-chevron-down-playful__fx-item-2, .la-chevron-down-playful .la-chevron-down-playful__fx-item-3 { animation: none !important; } }
 `

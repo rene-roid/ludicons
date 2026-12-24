@@ -6,96 +6,101 @@ export interface SirenIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Wee-woo: the light goes round inside, sweeping solid across the dome from side to side, and long rays fire off in
-// turn in the direction it is facing, three times round.
+// Alarm: the light goes round inside the dome twice, sweeping across it from side to side, and each ray stretches
+// out in turn in the direction the light is facing.
 const css = `
-.la-siren .la-siren__fx-w, .la-siren .la-siren__fx-nw, .la-siren .la-siren__fx-n, .la-siren .la-siren__fx-ne, .la-siren .la-siren__fx-e, .la-siren .la-siren__fx-lit { opacity: 0; }
-.la-siren .la-siren__beam { transform-box: view-box; transform-origin: 0px 0px; }
-.la-siren:hover .la-siren__rays, .la-siren.la-on .la-siren__rays { animation: la-siren-rays 1.15s both; }
-.la-siren:hover .la-siren__beam, .la-siren.la-on .la-siren__beam { animation: la-siren-beam 1.15s both; }
-.la-siren:hover .la-siren__fx-lit, .la-siren.la-on .la-siren__fx-lit { animation: la-siren-lit 1.15s both; }
-.la-siren:hover .la-siren__fx-w, .la-siren.la-on .la-siren__fx-w { animation: la-siren-w 1.15s both; }
-.la-siren:hover .la-siren__fx-nw, .la-siren.la-on .la-siren__fx-nw { animation: la-siren-nw 1.15s both; }
-.la-siren:hover .la-siren__fx-n, .la-siren.la-on .la-siren__fx-n { animation: la-siren-n 1.15s both; }
-.la-siren:hover .la-siren__fx-ne, .la-siren.la-on .la-siren__fx-ne { animation: la-siren-ne 1.15s both; }
-.la-siren:hover .la-siren__fx-e, .la-siren.la-on .la-siren__fx-e { animation: la-siren-e 1.15s both; }
-@keyframes la-siren-rays {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  4.35% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.17%, 100% { opacity: 1; }
+.la-siren .la-siren__fx-w { opacity: 0; }
+.la-siren .la-siren__fx-nw { opacity: 0; }
+.la-siren .la-siren__fx-n { opacity: 0; }
+.la-siren .la-siren__fx-ne { opacity: 0; }
+.la-siren .la-siren__fx-e { opacity: 0; }
+.la-siren .la-siren__fx-lit { opacity: 0; }
+.la-siren:hover .la-siren__fx-lit, .la-siren.la-on .la-siren__fx-lit { animation: la-siren-fx-lit 1.1s both; }
+.la-siren:hover .la-siren__beam, .la-siren.la-on .la-siren__beam { animation: la-siren-beam 1.1s both; }
+.la-siren:hover .la-siren__fx-w, .la-siren.la-on .la-siren__fx-w { animation: la-siren-fx-w 1.1s both; }
+.la-siren:hover .la-siren__fx-nw, .la-siren.la-on .la-siren__fx-nw { animation: la-siren-fx-nw 1.1s both; }
+.la-siren:hover .la-siren__fx-n, .la-siren.la-on .la-siren__fx-n { animation: la-siren-fx-n 1.1s both; }
+.la-siren:hover .la-siren__fx-ne, .la-siren.la-on .la-siren__fx-ne { animation: la-siren-fx-ne 1.1s both; }
+.la-siren:hover .la-siren__fx-e, .la-siren.la-on .la-siren__fx-e { animation: la-siren-fx-e 1.1s both; }
+@keyframes la-siren-fx-lit {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  1.82% { opacity: 1; animation-timing-function: steps(1, end); }
+  95.45%, 100% { opacity: 0; }
 }
 @keyframes la-siren-beam {
-  0% { transform: translateX(6px) scaleX(0.01); animation-timing-function: linear; }
-  4.35% { transform: translateX(6px) scaleX(0.01); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  16.4% { transform: translateX(6px) scaleX(1); animation-timing-function: linear; }
-  20.13% { transform: translateX(6px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  32.18% { transform: translateX(18px) scaleX(0.01); animation-timing-function: steps(1, end); }
-  33.04% { transform: translateX(6px) scaleX(0.01); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  45.1% { transform: translateX(6px) scaleX(1); animation-timing-function: linear; }
-  48.83% { transform: translateX(6px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  60.88% { transform: translateX(18px) scaleX(0.01); animation-timing-function: steps(1, end); }
-  61.74% { transform: translateX(6px) scaleX(0.01); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  73.79% { transform: translateX(6px) scaleX(1); animation-timing-function: linear; }
-  77.52% { transform: translateX(6px) scaleX(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  89.57% { transform: translateX(18px) scaleX(0.01); animation-timing-function: steps(1, end); }
-  90.43% { transform: translateX(6px) scaleX(0.01); animation-timing-function: steps(1, end); }
+  0%, 1.82% { transform: translate(-12.4px, 0px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  24.55% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  47.27% { transform: translate(12.4px, 0px); animation-timing-function: steps(1, end); }
+  47.36% { transform: translate(-12.4px, 0px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  70.91% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  94.55% { transform: translate(12.4px, 0px); animation-timing-function: steps(1, end); }
   100% { transform: none; }
 }
-@keyframes la-siren-lit {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  4.35% { opacity: 1; animation-timing-function: steps(1, end); }
-  90.43%, 100% { opacity: 0; }
+@keyframes la-siren-fx-w {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  5.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  15.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  30.18% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  50.91% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  60.91% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  75.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  75.64% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; }
 }
-@keyframes la-siren-w {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  2.61% { opacity: 1; animation-timing-function: steps(1, end); }
-  13.82% { opacity: 0; animation-timing-function: steps(1, end); }
-  31.3% { opacity: 1; animation-timing-function: steps(1, end); }
-  42.51% { opacity: 0; animation-timing-function: steps(1, end); }
-  60% { opacity: 1; animation-timing-function: steps(1, end); }
-  71.21%, 100% { opacity: 0; }
+@keyframes la-siren-fx-nw {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  10.91% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  20.91% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  35.45% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  35.64% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  56.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  66.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  80.91% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  81.09% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; }
 }
-@keyframes la-siren-nw {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.22% { opacity: 1; animation-timing-function: steps(1, end); }
-  19.27% { opacity: 0; animation-timing-function: steps(1, end); }
-  35.91% { opacity: 1; animation-timing-function: steps(1, end); }
-  47.97% { opacity: 0; animation-timing-function: steps(1, end); }
-  64.61% { opacity: 1; animation-timing-function: steps(1, end); }
-  76.66%, 100% { opacity: 0; }
+@keyframes la-siren-fx-n {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  16.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  26.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40.91% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  41.09% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  61.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  71.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  86.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  86.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; }
 }
-@keyframes la-siren-n {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  12.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  24.72% { opacity: 0; animation-timing-function: steps(1, end); }
-  41.37% { opacity: 1; animation-timing-function: steps(1, end); }
-  53.42% { opacity: 0; animation-timing-function: steps(1, end); }
-  70.06% { opacity: 1; animation-timing-function: steps(1, end); }
-  82.11%, 100% { opacity: 0; }
+@keyframes la-siren-fx-ne {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  21.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  31.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  46.36% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  46.55% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  67.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  77.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  91.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  92% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; }
 }
-@keyframes la-siren-ne {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  18.12% { opacity: 1; animation-timing-function: steps(1, end); }
-  30.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  46.82% { opacity: 1; animation-timing-function: steps(1, end); }
-  58.87% { opacity: 0; animation-timing-function: steps(1, end); }
-  75.51% { opacity: 1; animation-timing-function: steps(1, end); }
-  87.57%, 100% { opacity: 0; }
+@keyframes la-siren-fx-e {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  27.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  37.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  51.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  52% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  72.73% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  82.73% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  97.27% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  97.45% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; }
 }
-@keyframes la-siren-e {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  23.57% { opacity: 1; animation-timing-function: steps(1, end); }
-  35.63% { opacity: 0; animation-timing-function: steps(1, end); }
-  52.27% { opacity: 1; animation-timing-function: steps(1, end); }
-  64.32% { opacity: 0; animation-timing-function: steps(1, end); }
-  80.97% { opacity: 1; animation-timing-function: steps(1, end); }
-  93.02%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-siren .la-siren__rays, .la-siren .la-siren__beam, .la-siren .la-siren__fx-lit, .la-siren .la-siren__fx-w, .la-siren .la-siren__fx-nw, .la-siren .la-siren__fx-n, .la-siren .la-siren__fx-ne, .la-siren .la-siren__fx-e { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-siren .la-siren__fx-lit, .la-siren .la-siren__beam, .la-siren .la-siren__fx-w, .la-siren .la-siren__fx-nw, .la-siren .la-siren__fx-n, .la-siren .la-siren__fx-ne, .la-siren .la-siren__fx-e { animation: none !important; } }
 `
 
 export function SirenIcon({ size = 24, animate, className, ...props }: SirenIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-siren-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -112,26 +117,26 @@ export function SirenIcon({ size = 24, animate, className, ...props }: SirenIcon
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-siren-beam-${uid}`}><rect className="la-siren__beam" width="12" height="24" /></clipPath>
+        <clipPath id={`${id}-beam`}>
+          <rect className="la-siren__beam" x="6" y="5" width="12" height="14" />
+        </clipPath>
       </defs>
-      <g className="la-siren__rays">
-        <path d="M21 12h1" />
-        <path d="M18.5 4.5 18 5" />
-        <path d="M2 12h1" />
-        <path d="M12 2v1" />
-        <path d="m4.929 4.929.707.707" />
-      </g>
-      <path className="la-siren__fx-w" d="M2 12h2" />
-      <path className="la-siren__fx-nw" d="M4.2 4.2 6.1 6.1" />
-      <path className="la-siren__fx-n" d="M12 1.8v2.6" />
-      <path className="la-siren__fx-ne" d="M19.8 4.2 17.9 6.1" />
-      <path className="la-siren__fx-e" d="M22 12h-2" />
-      <g clipPath={`url(#la-siren-beam-${uid})`}>
-        <path className="la-siren__fx-lit" fill="currentColor" d="M7 18v-6a5 5 0 1 1 10 0v6z" />
-      </g>
       <path d="M7 18v-6a5 5 0 1 1 10 0v6" />
       <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" />
+      <path d="M21 12h1" />
+      <path d="M18.5 4.5 18 5" />
+      <path d="M2 12h1" />
+      <path d="M12 2v1" />
+      <path d="m4.929 4.929.707.707" />
       <path d="M12 12v6" />
+      <path className="la-siren__fx-w" pathLength={1} d="M2 12h2.2" />
+      <path className="la-siren__fx-nw" pathLength={1} d="M4.93 4.93 6.4 6.4" />
+      <path className="la-siren__fx-n" pathLength={1} d="M12 2v2.2" />
+      <path className="la-siren__fx-ne" pathLength={1} d="M18.5 4.5 17 6" />
+      <path className="la-siren__fx-e" pathLength={1} d="M22 12h-2.2" />
+      <g clipPath={`url(#${id}-beam)`}>
+        <path className="la-siren__fx-lit" fill="currentColor" d="M7 18v-6a5 5 0 1 1 10 0v6z" />
+      </g>
     </svg>
   )
 }

@@ -42,8 +42,8 @@ const css = `
   12.38% { opacity: 1; stroke-dasharray: 2 99; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
   38.1% { opacity: 1; stroke-dasharray: 14.6 99; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
   44.76% { opacity: 1; stroke-dasharray: 15.1 99; stroke-dashoffset: 0; animation-timing-function: linear; }
-  47.14% { opacity: 1; stroke-dasharray: 15.1 99; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60.95% { opacity: 1; stroke-dasharray: 3.38 99; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  47.14% { opacity: 1; stroke-dasharray: 15.1 99; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, .3, .3, 1); }
+  64% { opacity: 1; stroke-dasharray: 3.38 99; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
   76.19%, 100% { opacity: 0; stroke-dasharray: 3.38 99; stroke-dashoffset: 0; }
 }
 @keyframes la-git-pull-request-closed-recoil {
@@ -54,10 +54,9 @@ const css = `
   81.9%, 100% { transform: none; }
 }
 @keyframes la-git-pull-request-closed-jolt {
-  0%, 59.52% { transform: none; animation-timing-function: steps(1, end); }
-  59.62% { transform: translate(-.9px, .9px); animation-timing-function: steps(1, end); }
-  65.71% { transform: translate(-.9px, .9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  81.9%, 100% { transform: none; }
+  0%, 57% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66%, 69% { transform: translate(-.9px, .9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-git-pull-request-closed .la-git-pull-request-closed__cross-a, .la-git-pull-request-closed .la-git-pull-request-closed__cross-b, .la-git-pull-request-closed .la-git-pull-request-closed__stump, .la-git-pull-request-closed .la-git-pull-request-closed__fx-wire, .la-git-pull-request-closed .la-git-pull-request-closed__source, .la-git-pull-request-closed .la-git-pull-request-closed__jolt { animation: none !important; } }
 `

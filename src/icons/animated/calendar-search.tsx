@@ -6,8 +6,8 @@ export interface CalendarSearchIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Finding a date: the glass lifts out of its corner and goes over the days on the page, first one, then the
-// next, which is the one: it turns into a big solid square and stays marked as the glass goes back.
+// Finding a date: the glass lifts out of its corner and goes over the days on the page, first one, then the next,
+// which is the one: it grows into a big solid square and stays marked as the glass goes back.
 const css = `
 .la-calendar-search .la-calendar-search__fx-heal, .la-calendar-search .la-calendar-search__fx-day, .la-calendar-search .la-calendar-search__fx-found { opacity: 0; }
 .la-calendar-search .la-calendar-search__lens { transform-box: view-box; transform-origin: 18px 17px; }
@@ -23,9 +23,11 @@ const css = `
   78.1%, 100% { transform: none; }
 }
 @keyframes la-calendar-search-heal {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10.48% { opacity: 1; animation-timing-function: steps(1, end); }
-  70.48%, 100% { opacity: 0; }
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20%, 50% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; animation-timing-function: steps(1, end); }
+  72.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .98; }
 }
 @keyframes la-calendar-search-day {
   0% { opacity: 0; transform: scale(.42); animation-timing-function: steps(1, end); }
@@ -36,8 +38,8 @@ const css = `
 @keyframes la-calendar-search-found {
   0% { opacity: 0; transform: scale(.42); animation-timing-function: steps(1, end); }
   14.29% { opacity: 1; transform: scale(.42); animation-timing-function: steps(1, end); }
-  60.95% { opacity: 1; transform: scale(.42); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71.43%, 85.71% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  58% { opacity: 1; transform: scale(.42); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  73%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   95.24% { opacity: 1; transform: scale(.42); animation-timing-function: steps(1, end); }
   95.71% { opacity: 0; transform: scale(.42); animation-timing-function: steps(1, end); }
   100% { opacity: 0; transform: scale(.42); }
@@ -65,7 +67,7 @@ export function CalendarSearchIcon({ size = 24, animate, className, ...props }: 
       <path d="M21 10.69V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.25" />
       <path d="M3 9h18" />
       <path d="M8 2v3" />
-      <path className="la-calendar-search__fx-heal" d="M12.25 21H19a2 2 0 0 0 2-2v-8.31" />
+      <path className="la-calendar-search__fx-heal" pathLength={1} d="M12.25 21H19a2 2 0 0 0 2-2v-8.31" />
       <rect className="la-calendar-search__fx-day" x="11.3" y="12.5" width="4.6" height="4.6" rx="1.3" fill="currentColor" stroke="none" />
       <rect className="la-calendar-search__fx-found" x="5.9" y="12.5" width="4.6" height="4.6" rx="1.3" fill="currentColor" stroke="none" />
       <g className="la-calendar-search__lens">

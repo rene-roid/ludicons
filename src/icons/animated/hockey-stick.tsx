@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface HockeyStickIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,56 +6,25 @@ export interface HockeyStickIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Slap shot: the puck is dropped on the ice, the stick winds up and smacks it clean out of the picture, and the goal lamp comes on
-// and flashes; then the referee drops the puck again.
+// Keeping it up: the puck drops onto the blade, the stick gives a little and bats it, and it floats back up to where
+// it was.
 const css = `
-.la-hockey-stick { overflow: visible; }
 .la-hockey-stick .la-hockey-stick__stick { transform-box: view-box; transform-origin: 20px 4px; }
-.la-hockey-stick .la-hockey-stick__puck { transform-box: view-box; transform-origin: 6.5px 9px; }
-.la-hockey-stick .la-hockey-stick__fx-lamp, .la-hockey-stick .la-hockey-stick__fx-lit { opacity: 0; }
-.la-hockey-stick:hover .la-hockey-stick__puck, .la-hockey-stick.la-on .la-hockey-stick__puck { animation: la-hockey-stick-puck 1.45s both; }
-.la-hockey-stick:hover .la-hockey-stick__stick, .la-hockey-stick.la-on .la-hockey-stick__stick { animation: la-hockey-stick-stick 1.45s both; }
-.la-hockey-stick:hover .la-hockey-stick__fx-lamp, .la-hockey-stick.la-on .la-hockey-stick__fx-lamp { animation: la-hockey-stick-fx-lamp 1.45s both; }
-.la-hockey-stick:hover .la-hockey-stick__fx-lit, .la-hockey-stick.la-on .la-hockey-stick__fx-lit { animation: la-hockey-stick-fx-lit 1.45s both; }
+.la-hockey-stick:hover .la-hockey-stick__puck, .la-hockey-stick.la-on .la-hockey-stick__puck { animation: la-hockey-stick-puck 0.9s both; }
+.la-hockey-stick:hover .la-hockey-stick__stick, .la-hockey-stick.la-on .la-hockey-stick__stick { animation: la-hockey-stick-stick 0.9s both; }
 @keyframes la-hockey-stick-puck {
-  0% { opacity: 1; transform: none; animation-timing-function: linear; }
-  4.83% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.55% { opacity: 1; transform: translateY(12px); animation-timing-function: linear; }
-  25.52% { opacity: 1; transform: translateY(12px); animation-timing-function: linear; }
-  33.79% { opacity: 1; transform: translate(-19px, 8px) rotate(-14deg) scale(.6); animation-timing-function: steps(1, end); }
-  34.48% { opacity: 0; transform: translateY(-12px); animation-timing-function: steps(1, end); }
-  81.38% { opacity: 1; transform: translateY(-12px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.55% { opacity: 1; transform: none; }
-  100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  27.78%, 32.22% { transform: translateY(5px); animation-timing-function: cubic-bezier(.15, .6, .4, 1); }
+  91.11%, 100% { transform: none; }
 }
 @keyframes la-hockey-stick-stick {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  13.79% { transform: translate(1px, -4px) rotate(-36deg); animation-timing-function: linear; }
-  21.38% { transform: translate(1px, -4px) rotate(-38deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  26.55% { transform: rotate(-20deg); animation-timing-function: linear; }
-  30% { transform: rotate(4deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33.1% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45.52% { transform: none; }
-  100% { transform: none; }
+  0%, 13.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25.56% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  34.44% { transform: rotate(1deg); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  44.44% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.89%, 100% { transform: none; }
 }
-@keyframes la-hockey-stick-fx-lamp {
-  0% { opacity: 0; transform: translateY(3px); animation-timing-function: steps(1, end); }
-  37.24% { opacity: 1; transform: translateY(2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42.76% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  80.69% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
-}
-@keyframes la-hockey-stick-fx-lit {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  42.76% { opacity: 1; animation-timing-function: steps(1, end); }
-  51.72% { opacity: 0; animation-timing-function: steps(1, end); }
-  56.55% { opacity: 1; animation-timing-function: steps(1, end); }
-  66.21% { opacity: 0; animation-timing-function: steps(1, end); }
-  71.03% { opacity: 1; animation-timing-function: steps(1, end); }
-  80.69% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-hockey-stick .la-hockey-stick__puck, .la-hockey-stick .la-hockey-stick__stick, .la-hockey-stick .la-hockey-stick__fx-lamp, .la-hockey-stick .la-hockey-stick__fx-lit { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-hockey-stick .la-hockey-stick__puck, .la-hockey-stick .la-hockey-stick__stick { animation: none !important; } }
 `
 
 export function HockeyStickIcon({ size = 24, animate, className, ...props }: HockeyStickIconProps) {
@@ -74,12 +43,6 @@ export function HockeyStickIcon({ size = 24, animate, className, ...props }: Hoc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-hockey-stick__fx-lamp">
-        <path className="la-hockey-stick__fx-lamp-base" d="M2.5 12h8" />
-        <path className="la-hockey-stick__fx-lamp-dome" d="M4 12V9.5a2.5 2.5 0 0 1 5 0V12" />
-        <path className="la-hockey-stick__fx-lit" fill="currentColor" d="M4 12V9.5a2.5 2.5 0 0 1 5 0V12z" />
-        <path className="la-hockey-stick__fx-lit" d="M6.5 3.5v-2M2.3 5.3.9 3.9M10.7 5.3l1.4-1.4" />
-      </g>
       <g className="la-hockey-stick__puck">
         <path d="M11 4v4c0 1.1-2.025 2-4.5 2S2 9.1 2 8V4" />
         <ellipse cx="6.5" cy="4" rx="4.5" ry="2" />

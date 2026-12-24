@@ -14,6 +14,8 @@ const css = `
 .la-toggle-left-playful .la-toggle-left-playful__fx-sky-star-a { transform: scale(0); transform-origin: 0 0; }
 .la-toggle-left-playful .la-toggle-left-playful__fx-sky-star-b { transform: scale(0); transform-origin: 0 0; }
 .la-toggle-left-playful .la-toggle-left-playful__fx-ink { opacity: 0; }
+.la-toggle-left-playful .la-toggle-left-playful__fx-sky-moon { transform: scale(.5); transform-box: view-box; transform-origin: 9px 12px; }
+.la-toggle-left-playful:hover .la-toggle-left-playful__fx-sky-moon, .la-toggle-left-playful.la-on .la-toggle-left-playful__fx-sky-moon { animation: la-toggle-left-playful-moon 1.15s both; }
 .la-toggle-left-playful:hover .la-toggle-left-playful__knob, .la-toggle-left-playful.la-on .la-toggle-left-playful__knob { animation: la-toggle-left-playful-flick 1.15s both; }
 .la-toggle-left-playful:hover .la-toggle-left-playful__night, .la-toggle-left-playful.la-on .la-toggle-left-playful__night { animation: la-toggle-left-playful-night 1.15s both; }
 .la-toggle-left-playful:hover .la-toggle-left-playful__rim, .la-toggle-left-playful.la-on .la-toggle-left-playful__rim { animation: la-toggle-left-playful-rim-hide 1.15s both; }
@@ -72,7 +74,12 @@ const css = `
   2.7% { opacity: 1; animation-timing-function: steps(1, end); }
   94.61%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-toggle-left-playful .la-toggle-left-playful__knob, .la-toggle-left-playful .la-toggle-left-playful__night, .la-toggle-left-playful .la-toggle-left-playful__rim, .la-toggle-left-playful .la-toggle-left-playful__fx-sky-bite, .la-toggle-left-playful .la-toggle-left-playful__fx-sky, .la-toggle-left-playful .la-toggle-left-playful__fx-sky-star-a, .la-toggle-left-playful .la-toggle-left-playful__fx-sky-star-b, .la-toggle-left-playful .la-toggle-left-playful__fx-ink { animation: none !important; } }
+@keyframes la-toggle-left-playful-moon {
+  0%, 24.35% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36%, 60% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  72%, 100% { transform: scale(.5); }
+}
+@media (prefers-reduced-motion: reduce) { .la-toggle-left-playful .la-toggle-left-playful__fx-sky-moon, .la-toggle-left-playful .la-toggle-left-playful__knob, .la-toggle-left-playful .la-toggle-left-playful__night, .la-toggle-left-playful .la-toggle-left-playful__rim, .la-toggle-left-playful .la-toggle-left-playful__fx-sky-bite, .la-toggle-left-playful .la-toggle-left-playful__fx-sky, .la-toggle-left-playful .la-toggle-left-playful__fx-sky-star-a, .la-toggle-left-playful .la-toggle-left-playful__fx-sky-star-b, .la-toggle-left-playful .la-toggle-left-playful__fx-ink { animation: none !important; } }
 `
 
 export function ToggleLeftPlayfulIcon({ size = 24, animate, className, ...props }: ToggleLeftPlayfulIconProps) {
@@ -97,7 +104,7 @@ export function ToggleLeftPlayfulIcon({ size = 24, animate, className, ...props 
           <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
           <g className="la-toggle-left-playful__fx-sky">
           <g className="la-toggle-left-playful__knob" stroke="none">
-            <circle cx="9" cy="12" r="4" fill="#000" />
+            <circle className="la-toggle-left-playful__fx-sky-moon" cx="9" cy="12" r="4" fill="#000" />
             <circle className="la-toggle-left-playful__fx-sky-bite" cx="11.2" cy="10.4" r="3.4" fill="#fff" />
           </g>
           <g transform="translate(6.6 10)">

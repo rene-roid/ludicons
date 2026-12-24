@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface LineDotLeftHorizontalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,32 +6,23 @@ export interface LineDotLeftHorizontalIconProps extends Omit<SVGProps<SVGSVGElem
   animate?: boolean
 }
 
-// Loaded and fired: the dot swallows its line and fills up solid, then lets it go: sparks burst off it and the line shoots
-// out to full length while the dot empties.
+// Drawn in and let out: the dot takes in most of its line and fills up with it, then the line runs out to full length again
+// as the dot empties.
 const css = `
 .la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-fill { transform-box: view-box; transform-origin: 6px 12px; transform: scale(0); }
-.la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-spark { opacity: 0; }
-.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__line, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__line { animation: la-line-dot-left-horizontal-line 1.05s both; }
-.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__fx-fill, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__fx-fill { animation: la-line-dot-left-horizontal-fill 1.05s both; }
-.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__fx-spark, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__fx-spark { animation: la-line-dot-left-horizontal-spark 1.05s steps(1, end) both; }
+.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__line, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__line { animation: la-line-dot-left-horizontal-line 0.95s both; }
+.la-line-dot-left-horizontal:hover .la-line-dot-left-horizontal__fx-fill, .la-line-dot-left-horizontal.la-on .la-line-dot-left-horizontal__fx-fill { animation: la-line-dot-left-horizontal-fill 0.95s both; }
 @keyframes la-line-dot-left-horizontal-line {
-  0% { stroke-dasharray: 12 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  28%, 44% { stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62%, 100% { stroke-dasharray: 12 60; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 12 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34.74%, 48.42% { stroke-dasharray: 3.5 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.74%, 100% { stroke-dasharray: 12 60; stroke-dashoffset: 0; }
 }
 @keyframes la-line-dot-left-horizontal-fill {
-  0%, 10% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  27% { transform: scale(.5); animation-timing-function: steps(1, end); }
-  27.1%, 66% { transform: none; animation-timing-function: steps(1, end); }
-  66.1% { transform: scale(.5); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  82%, 100% { transform: scale(0); }
+  0%, 9.47% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  35.79%, 49.47% { transform: scale(.85); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84.21%, 100% { transform: scale(0); }
 }
-@keyframes la-line-dot-left-horizontal-spark {
-  0% { opacity: 0; }
-  44% { opacity: 1; }
-  60%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-line-dot-left-horizontal .la-line-dot-left-horizontal__line, .la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-fill, .la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-spark { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-line-dot-left-horizontal .la-line-dot-left-horizontal__line, .la-line-dot-left-horizontal .la-line-dot-left-horizontal__fx-fill { animation: none !important; } }
 `
 
 export function LineDotLeftHorizontalIcon({ size = 24, animate, className, ...props }: LineDotLeftHorizontalIconProps) {
@@ -53,12 +44,6 @@ export function LineDotLeftHorizontalIcon({ size = 24, animate, className, ...pr
       <path className="la-line-dot-left-horizontal__line" d="M9 12h12" />
       <circle cx="6" cy="12" r="3" />
       <circle className="la-line-dot-left-horizontal__fx-fill" cx="6" cy="12" r="3" fill="currentColor" stroke="none" />
-      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M10.313 16.313L11.02 17.02" />
-      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M6 18.1L6 19.1" />
-      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M1.687 16.313L0.98 17.02" />
-      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M10.313 7.687L11.02 6.98" />
-      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M6 5.9L6 4.9" />
-      <path className="la-line-dot-left-horizontal__fx-spark" pathLength={1} d="M1.687 7.687L0.98 6.98" />
     </svg>
   )
 }

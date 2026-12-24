@@ -6,36 +6,26 @@ export interface CircleGaugeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Floored: the needle sinks back round the dial to zero, then the throttle is opened and it sweeps all the way
-// round, filling the dial in solid behind it, slams into the end of the scale and shivers there flat out; then it
-// eases back to its reading and the dial empties from zero up to the needle.
+// Opened up: the needle sinks back round the dial to zero, then sweeps all the way to the end of the scale, filling
+// the dial in solid behind it; then it eases back to its reading and the dial empties from zero up to the needle.
 const css = `
 .la-circle-gauge .la-circle-gauge__needle { transform-box: view-box; transform-origin: 12px 12px; }
 .la-circle-gauge .la-circle-gauge__fx-pie { opacity: 0; }
-.la-circle-gauge:hover .la-circle-gauge__needle, .la-circle-gauge.la-on .la-circle-gauge__needle { animation: la-circle-gauge-rev 1.2s both; }
-.la-circle-gauge:hover .la-circle-gauge__fx-pie, .la-circle-gauge.la-on .la-circle-gauge__fx-pie { animation: la-circle-gauge-fill 1.2s both; }
+.la-circle-gauge:hover .la-circle-gauge__needle, .la-circle-gauge.la-on .la-circle-gauge__needle { animation: la-circle-gauge-rev 1.05s both; }
+.la-circle-gauge:hover .la-circle-gauge__fx-pie, .la-circle-gauge.la-on .la-circle-gauge__fx-pie { animation: la-circle-gauge-fill 1.05s both; }
 @keyframes la-circle-gauge-rev {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  25% { transform: rotate(-180deg); animation-timing-function: linear; }
-  29.17% { transform: rotate(-180deg); animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  48.33% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51.67% { transform: rotate(14deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.33% { transform: rotate(16deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  61.67% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  80%, 100% { transform: none; }
+  27% { transform: rotate(-180deg); animation-timing-function: linear; }
+  30% { transform: rotate(-180deg); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  62%, 67% { transform: rotate(24deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
 @keyframes la-circle-gauge-fill {
   0% { opacity: 0; stroke-dasharray: 0 999; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  29.17% { opacity: 1; stroke-dasharray: 0 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
-  48.33% { opacity: 1; stroke-dasharray: 204 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51.67% { opacity: 1; stroke-dasharray: 194 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55% { opacity: 1; stroke-dasharray: 204 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.33% { opacity: 1; stroke-dasharray: 196 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  61.67% { opacity: 1; stroke-dasharray: 204 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  80% { opacity: 1; stroke-dasharray: 50 999; stroke-dashoffset: -130; animation-timing-function: cubic-bezier(.2, .4, .4, 1); }
-  88.33% { opacity: 1; stroke-dasharray: 0.5 999; stroke-dashoffset: -179.5; animation-timing-function: steps(1, end); }
-  88.42%, 100% { opacity: 0; stroke-dasharray: 0 999; stroke-dashoffset: -180; }
+  30% { opacity: 1; stroke-dasharray: 0 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  62%, 67% { opacity: 1; stroke-dasharray: 204 999; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96% { opacity: 1; stroke-dasharray: 0 999; stroke-dashoffset: -180; animation-timing-function: steps(1, end); }
+  96.1%, 100% { opacity: 0; stroke-dasharray: 0 999; stroke-dashoffset: -180; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-gauge .la-circle-gauge__needle, .la-circle-gauge .la-circle-gauge__fx-pie { animation: none !important; } }
 `

@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface MagnetIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,42 +6,37 @@ export interface MagnetIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Switched on: the two poles go solid, a spanner tumbles in from the corner, is snatched out of the air and clangs flat
-// across both poles, knocking the magnet back; then the pull is gone and it drops off.
+// Switched on: the two poles fill with ink and the lines of the field are drawn in towards them, one after the other,
+// until the pull is gone and the poles empty.
 const css = `
-.la-magnet { overflow: visible; }
-.la-magnet .la-magnet__fx-pole { opacity: 0; }
-.la-magnet .la-magnet__fx-spanner { opacity: 0; transform-box: view-box; transform-origin: 0 0; }
-.la-magnet:hover .la-magnet__all, .la-magnet.la-on .la-magnet__all { animation: la-magnet-all 1.02s both; }
-.la-magnet:hover .la-magnet__fx-pole, .la-magnet.la-on .la-magnet__fx-pole { animation: la-magnet-pole 1.02s both; }
-.la-magnet:hover .la-magnet__fx-spanner, .la-magnet.la-on .la-magnet__fx-spanner { animation: la-magnet-spanner 1.02s both; }
-@keyframes la-magnet-all {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13.73% { transform: translate(-0.8px, 0.8px); animation-timing-function: ease-in-out; }
-  29.41% { transform: translate(-0.8px, 0.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  35.29% { transform: translate(1.6px, -1.6px); animation-timing-function: linear; }
-  42.16% { transform: translate(1.6px, -1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  54.9% { transform: translate(0.8px, -0.8px); animation-timing-function: linear; }
-  71.57% { transform: translate(0.8px, -0.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  88.24% { transform: none; animation-timing-function: linear; }
-  100% { transform: none; }
-}
+.la-magnet .la-magnet__fx-pole, .la-magnet .la-magnet__fx-wave-a, .la-magnet .la-magnet__fx-wave-b { opacity: 0; }
+.la-magnet:hover .la-magnet__fx-pole, .la-magnet.la-on .la-magnet__fx-pole { animation: la-magnet-pole 1.05s both; }
+.la-magnet:hover .la-magnet__fx-wave-a, .la-magnet.la-on .la-magnet__fx-wave-a { animation: la-magnet-wave-a 1.05s both; }
+.la-magnet:hover .la-magnet__fx-wave-b, .la-magnet.la-on .la-magnet__fx-wave-b { animation: la-magnet-wave-b 1.05s both; }
 @keyframes la-magnet-pole {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  5.88% { opacity: 1; animation-timing-function: steps(1, end); }
-  32.35% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
+  0.95% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  19.05%, 68.57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93.33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
+  93.43%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; }
 }
-@keyframes la-magnet-spanner {
-  0% { opacity: 0; transform: translate(-6px, 30px) rotate(170deg); animation-timing-function: steps(1, end); }
-  10.78% { opacity: 1; transform: translate(-6px, 30px) rotate(170deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  29.41% { opacity: 1; transform: translate(4px, 20px) rotate(45deg); animation-timing-function: linear; }
-  71.57% { opacity: 1; transform: translate(4px, 20px) rotate(45deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  89.22% { opacity: 1; transform: translate(4px, 32px) rotate(20deg); animation-timing-function: steps(1, end); }
-  89.31% { opacity: 0; transform: translate(-6px, 30px) rotate(170deg); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(-6px, 30px) rotate(170deg); }
+@keyframes la-magnet-wave-a {
+  0% { opacity: 0; transform: none; stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; animation-timing-function: steps(1, end); }
+  11.43% { opacity: 1; transform: none; stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; animation-timing-function: linear; }
+  21.9% { opacity: 1; transform: translate(.65px, -.65px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  32.38% { opacity: 1; transform: translate(1.35px, -1.35px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  41.9% { opacity: 1; transform: translate(2px, -2px); stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; animation-timing-function: steps(1, end); }
+  42%, 100% { opacity: 0; transform: translate(2px, -2px); stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; }
 }
-@media (prefers-reduced-motion: reduce) { .la-magnet .la-magnet__all, .la-magnet .la-magnet__fx-pole, .la-magnet .la-magnet__fx-spanner { animation: none !important; } }
+@keyframes la-magnet-wave-b {
+  0% { opacity: 0; transform: none; stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; animation-timing-function: steps(1, end); }
+  42.86% { opacity: 1; transform: none; stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; animation-timing-function: linear; }
+  53.33% { opacity: 1; transform: translate(.65px, -.65px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  63.81% { opacity: 1; transform: translate(1.35px, -1.35px); stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  73.33% { opacity: 1; transform: translate(2px, -2px); stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; animation-timing-function: steps(1, end); }
+  73.43%, 100% { opacity: 0; transform: translate(2px, -2px); stroke-dasharray: .05 2.1; stroke-dashoffset: -.475; }
+}
+@media (prefers-reduced-motion: reduce) { .la-magnet .la-magnet__fx-pole, .la-magnet .la-magnet__fx-wave-a, .la-magnet .la-magnet__fx-wave-b { animation: none !important; } }
 `
 
 export function MagnetIcon({ size = 24, animate, className, ...props }: MagnetIconProps) {
@@ -60,18 +55,13 @@ export function MagnetIcon({ size = 24, animate, className, ...props }: MagnetIc
       {...props}
     >
       <style>{css}</style>
-      <g className="la-magnet__all">
-        <path className="la-magnet__fx-pole" fill="currentColor" d="M5 8 2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0L9 12z" />
-        <path className="la-magnet__fx-pole" fill="currentColor" d="m12 15-2.648 2.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0L16 19z" />
-        <path d="m12 15 4 4" />
-        <path d="M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z" />
-        <path d="m5 8 4 4" />
-        <g className="la-magnet__fx-spanner" fill="currentColor" stroke="none">
-          <path className="la-magnet__fx-spanner-head" d="M-4-1.1h8v2.2h-8z" />
-          <path className="la-magnet__fx-spanner-head" d="M5.3-.9H7.3A2.5 2.5 0 1 0 7.3.9H5.3z" />
-          <path className="la-magnet__fx-spanner-head" d="M-5.3-.9H-7.3A2.5 2.5 0 1 1-7.3.9H-5.3z" />
-        </g>
-      </g>
+      <path className="la-magnet__fx-pole" pathLength={1} strokeWidth={4.4} strokeLinecap="butt" d="M7 10l-2.65 2.65" />
+      <path className="la-magnet__fx-pole" pathLength={1} strokeWidth={4.4} strokeLinecap="butt" d="M14 17l-2.65 2.65" />
+      <path d="m12 15 4 4" />
+      <path d="M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z" />
+      <path d="m5 8 4 4" />
+      <path className="la-magnet__fx-wave-a" pathLength={1} d="M1.69 18.39A7.4 7.4 0 0 0 5.61 22.31" />
+      <path className="la-magnet__fx-wave-b" pathLength={1} d="M1.69 18.39A7.4 7.4 0 0 0 5.61 22.31" />
     </svg>
   )
 }

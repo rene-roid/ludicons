@@ -7,18 +7,16 @@ export interface TextSearchPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>
 }
 
 // The small print: the magnifying glass comes up close to the text and reads down it, and what looked like plain
-// lines turns out to say, line by line, H, I, and a smiley face, which winks; then the glass goes back to its corner.
+// lines turns out to say, line by line, H, I and an exclamation mark; then the glass goes back to its corner.
 // The letters are on a strip that runs up behind the glass as it moves down; the lines are cut clear round it by a
 // mask.
 const css = `
 .la-text-search-playful .la-text-search-playful__lens, .la-text-search-playful .la-text-search-playful__halo { transform-box: view-box; transform-origin: 17px 15px; }
-.la-text-search-playful .la-text-search-playful__fx-letter, .la-text-search-playful .la-text-search-playful__fx-eye, .la-text-search-playful .la-text-search-playful__fx-wink { opacity: 0; }
+.la-text-search-playful .la-text-search-playful__fx-letter { opacity: 0; }
 .la-text-search-playful:hover .la-text-search-playful__lens, .la-text-search-playful.la-on .la-text-search-playful__lens { animation: la-text-search-playful-lens 1.6s both; }
 .la-text-search-playful:hover .la-text-search-playful__halo, .la-text-search-playful.la-on .la-text-search-playful__halo { animation: la-text-search-playful-halo 1.6s both; }
 .la-text-search-playful:hover .la-text-search-playful__reel, .la-text-search-playful.la-on .la-text-search-playful__reel { animation: la-text-search-playful-reel 1.6s both; }
 .la-text-search-playful:hover .la-text-search-playful__fx-letter, .la-text-search-playful.la-on .la-text-search-playful__fx-letter { animation: la-text-search-playful-show-letter 1.6s both; }
-.la-text-search-playful:hover .la-text-search-playful__fx-eye, .la-text-search-playful.la-on .la-text-search-playful__fx-eye { animation: la-text-search-playful-show-eye 1.6s both; }
-.la-text-search-playful:hover .la-text-search-playful__fx-wink, .la-text-search-playful.la-on .la-text-search-playful__fx-wink { animation: la-text-search-playful-show-wink 1.6s both; }
 @keyframes la-text-search-playful-lens {
   0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   17.5%, 26.88% { transform: translate(-2px, -7.3px) scale(1.9); stroke-width: 1.05px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -46,19 +44,7 @@ const css = `
   6.88% { opacity: 1; animation-timing-function: steps(1, end); }
   86.88%, 100% { opacity: 0; }
 }
-@keyframes la-text-search-playful-show-eye {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  6.88% { opacity: 1; animation-timing-function: steps(1, end); }
-  65% { opacity: 0; animation-timing-function: steps(1, end); }
-  71.88% { opacity: 1; animation-timing-function: steps(1, end); }
-  86.88%, 100% { opacity: 0; }
-}
-@keyframes la-text-search-playful-show-wink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  65% { opacity: 1; animation-timing-function: steps(1, end); }
-  71.88%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-text-search-playful .la-text-search-playful__lens, .la-text-search-playful .la-text-search-playful__halo, .la-text-search-playful .la-text-search-playful__reel, .la-text-search-playful .la-text-search-playful__fx-letter, .la-text-search-playful .la-text-search-playful__fx-eye, .la-text-search-playful .la-text-search-playful__fx-wink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-text-search-playful .la-text-search-playful__lens, .la-text-search-playful .la-text-search-playful__halo, .la-text-search-playful .la-text-search-playful__reel, .la-text-search-playful .la-text-search-playful__fx-letter { animation: none !important; } }
 `
 
 export function TextSearchPlayfulIcon({ size = 24, animate, className, ...props }: TextSearchPlayfulIconProps) {
@@ -102,9 +88,7 @@ export function TextSearchPlayfulIcon({ size = 24, animate, className, ...props 
           <g className="la-text-search-playful__reel" strokeWidth={1}>
             <path className="la-text-search-playful__fx-letter" d="M15.8 20.5v3M18.2 20.5v3M15.8 22h2.4" />
             <path className="la-text-search-playful__fx-letter" d="M17 27.5v3M16.1 27.5h1.8M16.1 30.5h1.8" />
-            <path className="la-text-search-playful__fx-letter" d="M15.95 35v.3M15.6 36.7a1.75 1.75 0 0 0 2.8 0" />
-            <path className="la-text-search-playful__fx-eye" d="M18.05 35v.3" />
-            <path className="la-text-search-playful__fx-wink" d="M17.6 35.2h.95" />
+            <path className="la-text-search-playful__fx-letter" d="M17 34.4v1.6M17 37.5v.01" />
           </g>
         </g>
       </g>

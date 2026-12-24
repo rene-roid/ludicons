@@ -10,44 +10,48 @@ export interface FingerprintPatternIconProps extends Omit<SVGProps<SVGSVGElement
 // padlock; the print matches, so the shackle springs open, click; then the line sweeps back up and leaves the
 // fingerprint as it was.
 const css = `
-.la-fingerprint-pattern .la-fingerprint-pattern__fx-beam { opacity: 0; }
+.la-fingerprint-pattern .la-fingerprint-pattern__fx-beam { opacity: 0; transform-box: view-box; transform-origin: 12px 1px; }
 .la-fingerprint-pattern .la-fingerprint-pattern__fx-lock { opacity: 0; }
 .la-fingerprint-pattern .la-fingerprint-pattern__fx-lock-shackle { transform-box: view-box; transform-origin: 17px 11px; }
-.la-fingerprint-pattern:hover .la-fingerprint-pattern__print, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__print { animation: la-fingerprint-pattern-print 1.3s both; }
-.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-lock, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-lock { animation: la-fingerprint-pattern-lock 1.3s steps(1, end) both; }
-.la-fingerprint-pattern:hover .la-fingerprint-pattern__reveal, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__reveal { animation: la-fingerprint-pattern-reveal 1.3s both; }
-.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-beam, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-beam { animation: la-fingerprint-pattern-beam 1.3s both; }
-.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-lock-shackle, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-lock-shackle { animation: la-fingerprint-pattern-open 1.3s both; }
-.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-lock-body, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-lock-body { animation: la-fingerprint-pattern-thud 1.3s both; }
+.la-fingerprint-pattern:hover .la-fingerprint-pattern__print, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__print { animation: la-fingerprint-pattern-print 1.25s both; }
+.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-lock, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-lock { animation: la-fingerprint-pattern-lock 1.25s steps(1, end) both; }
+.la-fingerprint-pattern:hover .la-fingerprint-pattern__reveal, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__reveal { animation: la-fingerprint-pattern-reveal 1.25s both; }
+.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-beam, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-beam { animation: la-fingerprint-pattern-beam 1.25s both; }
+.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-lock-shackle, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-lock-shackle { animation: la-fingerprint-pattern-open 1.25s both; }
+.la-fingerprint-pattern:hover .la-fingerprint-pattern__fx-lock-body, .la-fingerprint-pattern.la-on .la-fingerprint-pattern__fx-lock-body { animation: la-fingerprint-pattern-thud 1.25s both; }
 @keyframes la-fingerprint-pattern-print {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  4.62% { transform: translateY(5px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  33.08% { transform: translateY(27px); animation-timing-function: steps(1, end); }
-  63.92% { transform: translateY(27px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  92.31% { transform: translateY(5px); animation-timing-function: steps(1, end); }
-  92.38%, 100% { transform: none; }
+  0%, 9.9% { transform: none; animation-timing-function: steps(1, end); }
+  10% { transform: translateY(3px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  36% { transform: translateY(25px); animation-timing-function: steps(1, end); }
+  36.1% { transform: translateY(28px); animation-timing-function: steps(1, end); }
+  63% { transform: translateY(25px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  88% { transform: translateY(3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
 @keyframes la-fingerprint-pattern-reveal {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  4.62% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  33.08% { transform: translateY(22px); animation-timing-function: steps(1, end); }
-  33.15% { transform: translateY(28px); animation-timing-function: steps(1, end); }
-  63.85% { transform: translateY(22px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  92.31%, 100% { transform: none; }
+  0%, 10% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  36% { transform: translateY(22px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43%, 55.5% { transform: translateY(28px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63% { transform: translateY(22px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  88%, 100% { transform: none; }
 }
 @keyframes la-fingerprint-pattern-lock {
   0% { opacity: 0; }
-  4.62% { opacity: 1; }
-  92.31% { opacity: 0; }
+  10% { opacity: 1; }
+  88%, 100% { opacity: 0; }
 }
 @keyframes la-fingerprint-pattern-beam {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  4.62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  33.08% { opacity: 1; transform: translateY(22px); animation-timing-function: steps(1, end); }
-  33.15% { opacity: 0; transform: translateY(22px); animation-timing-function: steps(1, end); }
-  63.85% { opacity: 1; transform: translateY(22px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  92.31% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  92.38%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  1% { opacity: 1; transform: scaleX(.05); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  10% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  36% { opacity: 1; transform: translateY(22px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44% { opacity: 1; transform: translateY(22px) scaleX(.05); animation-timing-function: steps(1, end); }
+  44.1% { opacity: 0; transform: translateY(22px) scaleX(.05); animation-timing-function: steps(1, end); }
+  55% { opacity: 1; transform: translateY(22px) scaleX(.05); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  63% { opacity: 1; transform: translateY(22px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  88% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98% { opacity: 1; transform: scaleX(.05); animation-timing-function: steps(1, end); }
+  98.1%, 100% { opacity: 0; transform: scaleX(.05); }
 }
 @keyframes la-fingerprint-pattern-open {
   0%, 38.46% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }

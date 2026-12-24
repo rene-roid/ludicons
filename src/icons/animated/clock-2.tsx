@@ -6,53 +6,63 @@ export interface Clock2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Time flies: the hands race round, the long one twice while the short one goes once, and a whole night passes over
-// the dial, falling from above, the hands turning white in the dark, and sinking away again as they brake back onto
-// the time shown. Lucide draws both hands as one path, so two stand-ins do the turning.
+// An hour goes by: the long hand sweeps once round the dial with a wedge of ink trailing behind it, which closes up
+// and disappears as the hand comes to rest. The short hand stays on the time shown. Lucide draws both hands as one
+// path, so two stand-ins take over while the long one turns.
 const css = `
-.la-clock-2 .la-clock-2__fx-minute, .la-clock-2 .la-clock-2__fx-hour, .la-clock-2 .la-clock-2__min, .la-clock-2 .la-clock-2__hr { transform-box: view-box; transform-origin: 12px 12px; }
-.la-clock-2 .la-clock-2__fx-minute, .la-clock-2 .la-clock-2__fx-hour { opacity: 0; }
-.la-clock-2 .la-clock-2__fx-minute, .la-clock-2 .la-clock-2__fx-hour, .la-clock-2 .la-clock-2__fx-night { opacity: 0; }
-.la-clock-2:hover .la-clock-2__hands, .la-clock-2.la-on .la-clock-2__hands { animation: la-clock-2-hands-hide 1.2s both; }
-.la-clock-2:hover .la-clock-2__fx-minute, .la-clock-2.la-on .la-clock-2__fx-minute { animation: la-clock-2-minute-show 1.2s both, la-clock-2-minute 1.2s both; }
-.la-clock-2:hover .la-clock-2__fx-hour, .la-clock-2.la-on .la-clock-2__fx-hour { animation: la-clock-2-minute-show 1.2s both, la-clock-2-hour 1.2s both; }
-.la-clock-2:hover .la-clock-2__fx-night, .la-clock-2.la-on .la-clock-2__fx-night { animation: la-clock-2-minute-show 1.2s both, la-clock-2-night 1.2s both; }
-.la-clock-2:hover .la-clock-2__min, .la-clock-2.la-on .la-clock-2__min { animation: la-clock-2-minute 1.2s both; }
-.la-clock-2:hover .la-clock-2__hr, .la-clock-2.la-on .la-clock-2__hr { animation: la-clock-2-hour 1.2s both; }
-.la-clock-2:hover .la-clock-2__night, .la-clock-2.la-on .la-clock-2__night { animation: la-clock-2-night 1.2s both; }
-@keyframes la-clock-2-hands-hide {
+.la-clock-2 .la-clock-2__fx-minute { transform-box: view-box; transform-origin: 12px 12px; opacity: 0; }
+.la-clock-2 .la-clock-2__fx-hour, .la-clock-2 .la-clock-2__fx-ink { opacity: 0; }
+.la-clock-2:hover .la-clock-2__hands, .la-clock-2.la-on .la-clock-2__hands { animation: la-clock-2-hands 1.02s both; }
+.la-clock-2:hover .la-clock-2__fx-hour, .la-clock-2.la-on .la-clock-2__fx-hour { animation: la-clock-2-hour 1.02s both; }
+.la-clock-2:hover .la-clock-2__fx-minute, .la-clock-2.la-on .la-clock-2__fx-minute { animation: la-clock-2-minute 1.02s both; }
+.la-clock-2:hover .la-clock-2__fx-ink, .la-clock-2.la-on .la-clock-2__fx-ink { animation: la-clock-2-ink 1.02s both; }
+@keyframes la-clock-2-hands {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.08% { opacity: 0; animation-timing-function: steps(1, end); }
-  88.33%, 100% { opacity: 1; }
-}
-@keyframes la-clock-2-minute-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.08% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.33%, 100% { opacity: 0; }
-}
-@keyframes la-clock-2-minute {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  88.33% { transform: rotate(720deg); animation-timing-function: steps(1, end); }
-  88.42%, 100% { transform: none; }
+  0.1% { opacity: 0; animation-timing-function: steps(1, end); }
+  80.59%, 100% { opacity: 1; }
 }
 @keyframes la-clock-2-hour {
-  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .4, 1); }
-  88.33% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
-  88.42%, 100% { transform: none; }
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
+  80.59%, 100% { opacity: 0; }
 }
-@keyframes la-clock-2-night {
-  0% { transform: translate(0px, -23.5px); animation-timing-function: linear; }
-  17.67% { transform: translate(0px, -23.5px); animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
-  38.87% { transform: none; animation-timing-function: linear; }
-  54.77% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .3, 1); }
-  76.85% { transform: translate(0px, 23.5px); animation-timing-function: steps(1, end); }
-  88.33%, 100% { transform: none; }
+@keyframes la-clock-2-minute {
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  0.1% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  80.39% { opacity: 1; transform: rotate(360deg); animation-timing-function: steps(1, end); }
+  80.59%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-clock-2 .la-clock-2__hands, .la-clock-2 .la-clock-2__fx-minute, .la-clock-2 .la-clock-2__fx-hour, .la-clock-2 .la-clock-2__fx-night, .la-clock-2 .la-clock-2__min, .la-clock-2 .la-clock-2__hr, .la-clock-2 .la-clock-2__night { animation: none !important; } }
+@keyframes la-clock-2-ink {
+  0% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  4.41% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  8.82% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  13.24% { opacity: 1; stroke-dasharray: 0.026 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  17.65% { opacity: 1; stroke-dasharray: 0.088 2.1; stroke-dashoffset: 0; animation-timing-function: linear; }
+  22.06% { opacity: 1; stroke-dasharray: 0.176 2.1; stroke-dashoffset: -0.008; animation-timing-function: linear; }
+  26.47% { opacity: 1; stroke-dasharray: 0.283 2.1; stroke-dashoffset: -0.031; animation-timing-function: linear; }
+  30.88% { opacity: 1; stroke-dasharray: 0.384 2.1; stroke-dashoffset: -0.073; animation-timing-function: linear; }
+  35.29% { opacity: 1; stroke-dasharray: 0.442 2.1; stroke-dashoffset: -0.142; animation-timing-function: linear; }
+  39.71% { opacity: 1; stroke-dasharray: 0.439 2.1; stroke-dashoffset: -0.246; animation-timing-function: linear; }
+  44.12% { opacity: 1; stroke-dasharray: 0.381 2.1; stroke-dashoffset: -0.381; animation-timing-function: linear; }
+  48.53% { opacity: 1; stroke-dasharray: 0.3 2.1; stroke-dashoffset: -0.522; animation-timing-function: linear; }
+  52.94% { opacity: 1; stroke-dasharray: 0.223 2.1; stroke-dashoffset: -0.643; animation-timing-function: linear; }
+  57.35% { opacity: 1; stroke-dasharray: 0.161 2.1; stroke-dashoffset: -0.739; animation-timing-function: linear; }
+  61.76% { opacity: 1; stroke-dasharray: 0.113 2.1; stroke-dashoffset: -0.812; animation-timing-function: linear; }
+  66.18% { opacity: 1; stroke-dasharray: 0.076 2.1; stroke-dashoffset: -0.867; animation-timing-function: linear; }
+  70.59% { opacity: 1; stroke-dasharray: 0.045 2.1; stroke-dashoffset: -0.91; animation-timing-function: linear; }
+  75% { opacity: 1; stroke-dasharray: 0.021 2.1; stroke-dashoffset: -0.941; animation-timing-function: linear; }
+  79.41% { opacity: 1; stroke-dasharray: 0 2.1; stroke-dashoffset: -0.965; animation-timing-function: linear; }
+  83.82% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: -0.981; animation-timing-function: linear; }
+  88.24% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: -0.992; animation-timing-function: linear; }
+  92.65% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: -1.01; animation-timing-function: linear; }
+  97.06% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: -1.01; animation-timing-function: linear; }
+  97.55%, 100% { opacity: 0; stroke-dasharray: 0 2.1; stroke-dashoffset: -1.01; }
+}
+@media (prefers-reduced-motion: reduce) { .la-clock-2 .la-clock-2__hands, .la-clock-2 .la-clock-2__fx-hour, .la-clock-2 .la-clock-2__fx-minute, .la-clock-2 .la-clock-2__fx-ink { animation: none !important; } }
 `
 
 export function Clock2Icon({ size = 24, animate, className, ...props }: Clock2IconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-clock-2-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,25 +79,17 @@ export function Clock2Icon({ size = 24, animate, className, ...props }: Clock2Ic
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-clock-2-day-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
-          <path className="la-clock-2__night" fill="#000" stroke="none" d="M0 0h24v24H0z" />
-        </mask>
-        <mask id={`la-clock-2-dark-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <mask id={`${id}-dial`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <circle cx="12" cy="12" r="10" fill="#fff" stroke="none" />
-          <path className="la-clock-2__hr" stroke="#000" d="M12 12l4-2" />
-          <path className="la-clock-2__min" stroke="#000" d="M12 6v6" />
         </mask>
       </defs>
       <circle cx="12" cy="12" r="10" />
+      <g mask={`url(#${id}-dial)`}>
+        <circle className="la-clock-2__fx-ink" cx="12" cy="12" r="7.5" strokeWidth={4} strokeLinecap="butt" pathLength={1} transform="matrix(0 -1 1 0 0 24)" />
+      </g>
       <path className="la-clock-2__hands" d="M12 6v6l4-2" />
-      <g mask={`url(#la-clock-2-day-${uid})`}>
-        <path className="la-clock-2__fx-hour" d="M12 12l4-2" />
-        <path className="la-clock-2__fx-minute" d="M12 6v6" />
-      </g>
-      <g mask={`url(#la-clock-2-dark-${uid})`}>
-        <path className="la-clock-2__fx-night" fill="currentColor" stroke="none" d="M0 0h24v24H0z" />
-      </g>
+      <path className="la-clock-2__fx-hour" d="M12 12l4-2" />
+      <path className="la-clock-2__fx-minute" d="M12 6v6" />
     </svg>
   )
 }

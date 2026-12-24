@@ -14,7 +14,6 @@ const css = `
 .la-package-2-playful .la-package-2-playful__fx-band, .la-package-2-playful .la-package-2-playful__fx-loop-l, .la-package-2-playful .la-package-2-playful__fx-loop-r { opacity: 0; transform-box: view-box; transform-origin: 12px 13.5px; }
 .la-package-2-playful:hover .la-package-2-playful__knock, .la-package-2-playful.la-on .la-package-2-playful__knock { animation: la-package-2-playful-knock 1.4s both; }
 .la-package-2-playful:hover .la-package-2-playful__fx-paper, .la-package-2-playful.la-on .la-package-2-playful__fx-paper { animation: la-package-2-playful-paper 1.4s both; }
-.la-package-2-playful:hover .la-package-2-playful__lines, .la-package-2-playful.la-on .la-package-2-playful__lines { animation: la-package-2-playful-lines 1.4s both; }
 .la-package-2-playful:hover .la-package-2-playful__fx-ribbon, .la-package-2-playful.la-on .la-package-2-playful__fx-ribbon { animation: la-package-2-playful-ribbon 1.4s both; }
 .la-package-2-playful:hover .la-package-2-playful__fx-band, .la-package-2-playful.la-on .la-package-2-playful__fx-band { animation: la-package-2-playful-band 1.4s both; }
 .la-package-2-playful:hover .la-package-2-playful__fx-loop-l, .la-package-2-playful.la-on .la-package-2-playful__fx-loop-l { animation: la-package-2-playful-loop-l 1.4s both; }
@@ -25,29 +24,19 @@ const css = `
   56.43%, 100% { transform: none; }
 }
 @keyframes la-package-2-playful-paper {
-  0% { opacity: 0; transform: translateY(19px); animation-timing-function: steps(1, end); }
-  1.43% { opacity: 1; transform: translateY(19px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  16.43%, 77.86% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.57% { opacity: 1; transform: translateY(19px); animation-timing-function: steps(1, end); }
-  93.64%, 100% { opacity: 0; transform: none; }
-}
-@keyframes la-package-2-playful-lines {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  16.43% { opacity: 0; animation-timing-function: steps(1, end); }
-  77.86%, 100% { opacity: 1; }
+  0% { opacity: 1; transform: translateY(19.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  16.43%, 76% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { opacity: 1; transform: translateY(19.5px); }
 }
 @keyframes la-package-2-playful-ribbon {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
   15% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.7; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  27.14%, 72.86% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  77.86%, 93.57% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.65; animation-timing-function: steps(1, end); }
-  93.64%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.65; }
+  27.14%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-package-2-playful-band {
   0% { opacity: 0; transform: scaleX(.3); animation-timing-function: steps(1, end); }
   16.43% { opacity: 1; transform: scaleX(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.57%, 77.86% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  77.93%, 100% { opacity: 0; transform: none; }
+  28.57%, 100% { opacity: 1; transform: none; }
 }
 @keyframes la-package-2-playful-loop-l {
   0% { opacity: 0; transform: scale(.1); animation-timing-function: steps(1, end); }
@@ -65,13 +54,14 @@ const css = `
   75.71% { opacity: 1; transform: scale(.1) rotate(40deg); animation-timing-function: steps(1, end); }
   75.79%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-package-2-playful .la-package-2-playful__knock, .la-package-2-playful .la-package-2-playful__fx-paper, .la-package-2-playful .la-package-2-playful__lines, .la-package-2-playful .la-package-2-playful__fx-ribbon, .la-package-2-playful .la-package-2-playful__fx-band, .la-package-2-playful .la-package-2-playful__fx-loop-l, .la-package-2-playful .la-package-2-playful__fx-loop-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-package-2-playful .la-package-2-playful__knock, .la-package-2-playful .la-package-2-playful__fx-paper, .la-package-2-playful .la-package-2-playful__fx-ribbon, .la-package-2-playful .la-package-2-playful__fx-band, .la-package-2-playful .la-package-2-playful__fx-loop-l, .la-package-2-playful .la-package-2-playful__fx-loop-r { animation: none !important; } }
 `
 
 export function Package2PlayfulIcon({ size = 24, animate, className, ...props }: Package2PlayfulIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const boxId = `la-package-2-playful-box-${uid}`
   const ribbonId = `la-package-2-playful-ribbon-${uid}`
+  const bareId = `la-package-2-playful-bare-${uid}`
 
   return (
     <svg
@@ -103,9 +93,13 @@ export function Package2PlayfulIcon({ size = 24, animate, className, ...props }:
             </g>
           </g>
         </mask>
+        <mask id={bareId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" stroke="none" />
+          <rect className="la-package-2-playful__fx-paper" x="2" y="2" width="20" height="20" fill="black" stroke="none" />
+        </mask>
       </defs>
       <g className="la-package-2-playful__knock">
-        <g className="la-package-2-playful__lines">
+        <g mask={`url(#${bareId})`}>
           <path d="M12 3v6" />
           <path d="M3.054 9.013h17.893" />
         </g>

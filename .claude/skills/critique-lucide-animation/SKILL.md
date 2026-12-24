@@ -86,6 +86,10 @@ Go through every category for every icon. Note the frame time for everything you
   trick.
 - **Seams**: frame 0 ≠ rest (the loop teleports into a pre-state), or last frame ≠ rest (it snaps when
   it ends). Also a dead stop: the last 10–15% should decelerate into rest, not halt mid-motion.
+- **Snaps** (the owner's number one complaint): parts that pop, blink out or swap in one frame on the way back. `bun run
+  audit-cuts <names>`: nothing above 12 after 60% of the play.
+- **AI cute**: smiling mouths, crude arms, faces or characters added to things that have none.
+- **Another icon mid-play**: a frame that reads as a different or opposite icon.
 - **Stray marks**: a cap dot where a stroke is hidden or starts drawing, a sliver missing from an end
   cap on the last frame (dash of exactly 1), a prop visible at rest or flashing at frame 0.
 - **Geometry drift**: a stand-in that doesn't match the original on the handoff frame (sharp vs rounded

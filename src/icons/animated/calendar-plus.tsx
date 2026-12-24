@@ -6,72 +6,68 @@ export interface CalendarPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Plans made: the plus is pressed and shoots a plan out across the page, pressed again it shoots out another below
-// it; the page is booked, so it is turned up over the rings with its plans, and a free one lies there.
+// An event is added: the plus makes a quarter turn and the event is written on the page, two lines of it; then the
+// page is turned up over the rings with it and a free one lies there.
 const css = `
-.la-calendar-plus .la-calendar-plus__fx-leaf, .la-calendar-plus .la-calendar-plus__fx-plans { opacity: 0; }
-.la-calendar-plus .la-calendar-plus__fx-leaf { transform-box: view-box; transform-origin: 12px 21px; }
+.la-calendar-plus .la-calendar-plus__head { transform-box: view-box; transform-origin: 12px 9px; }
+.la-calendar-plus .la-calendar-plus__fx-leaf { opacity: 0; transform-box: view-box; transform-origin: 12px 21px; }
+.la-calendar-plus .la-calendar-plus__old-page { transform-box: view-box; transform-origin: 12px 21px; }
 .la-calendar-plus .la-calendar-plus__plus { transform-box: view-box; transform-origin: 19px 18px; }
-.la-calendar-plus .la-calendar-plus__fx-plans { transform-box: view-box; transform-origin: 12px 15px; }
-.la-calendar-plus:hover .la-calendar-plus__page, .la-calendar-plus.la-on .la-calendar-plus__page { animation: la-calendar-plus-page 1.17s both; }
-.la-calendar-plus:hover .la-calendar-plus__head, .la-calendar-plus.la-on .la-calendar-plus__head { animation: la-calendar-plus-head 1.17s both; }
-.la-calendar-plus:hover .la-calendar-plus__fx-leaf, .la-calendar-plus.la-on .la-calendar-plus__fx-leaf { animation: la-calendar-plus-leaf 1.17s both; }
-.la-calendar-plus:hover .la-calendar-plus__plus, .la-calendar-plus.la-on .la-calendar-plus__plus { animation: la-calendar-plus-plus 1.17s both; }
-.la-calendar-plus:hover .la-calendar-plus__fx-plans, .la-calendar-plus.la-on .la-calendar-plus__fx-plans { animation: la-calendar-plus-plans 1.17s both; }
-.la-calendar-plus:hover .la-calendar-plus__bar-1, .la-calendar-plus.la-on .la-calendar-plus__bar-1 { animation: la-calendar-plus-bar-1 1.17s both; }
-.la-calendar-plus:hover .la-calendar-plus__bar-2, .la-calendar-plus.la-on .la-calendar-plus__bar-2 { animation: la-calendar-plus-bar-2 1.17s both; }
+.la-calendar-plus .la-calendar-plus__fx-line-a, .la-calendar-plus .la-calendar-plus__fx-line-b { opacity: 0; }
+.la-calendar-plus:hover .la-calendar-plus__page, .la-calendar-plus.la-on .la-calendar-plus__page { animation: la-calendar-plus-page 1s both; }
+.la-calendar-plus:hover .la-calendar-plus__head, .la-calendar-plus.la-on .la-calendar-plus__head { animation: la-calendar-plus-head 1s both; }
+.la-calendar-plus:hover .la-calendar-plus__fx-leaf, .la-calendar-plus.la-on .la-calendar-plus__fx-leaf { animation: la-calendar-plus-fx-leaf 1s both; }
+.la-calendar-plus:hover .la-calendar-plus__old-page, .la-calendar-plus.la-on .la-calendar-plus__old-page { animation: la-calendar-plus-old-page 1s both; }
+.la-calendar-plus:hover .la-calendar-plus__plus, .la-calendar-plus.la-on .la-calendar-plus__plus { animation: la-calendar-plus-plus 1s both; }
+.la-calendar-plus:hover .la-calendar-plus__fx-line-a, .la-calendar-plus.la-on .la-calendar-plus__fx-line-a { animation: la-calendar-plus-fx-line-a 1s both; }
+.la-calendar-plus:hover .la-calendar-plus__fx-line-b, .la-calendar-plus.la-on .la-calendar-plus__fx-line-b { animation: la-calendar-plus-fx-line-b 1s both; }
 @keyframes la-calendar-plus-page {
-  0%, 79.49% { transform: none; animation-timing-function: ease-out; }
-  83.33% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
-  96.58%, 100% { transform: none; }
+  0%, 78% { transform: none; animation-timing-function: ease-out; }
+  83% { transform: translateY(-1px); animation-timing-function: ease-in-out; }
+  101%, 100% { transform: none; }
 }
 @keyframes la-calendar-plus-head {
-  0%, 48.72% { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  61.62% { opacity: 1; transform: translateY(-1px); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  75.21% { opacity: 1; transform: translateY(-2.8px); animation-timing-function: steps(1, end); }
-  75.56% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  79.49%, 100% { opacity: 1; transform: none; }
+  0%, 44% { transform: none; animation-timing-function: ease-out; }
+  56.24% { transform: translateY(-1px) scaleX(1); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  78% { transform: translateY(-6px) scaleX(.86); animation-timing-function: steps(1, end); }
+  78.1%, 100% { transform: none; }
 }
-@keyframes la-calendar-plus-leaf {
+@keyframes la-calendar-plus-fx-leaf {
   0% { opacity: 0; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: steps(1, end); }
-  51.2% { opacity: 1; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: ease-out; }
-  61.62% { opacity: 1; transform: translateY(-6.2px) skewY(-13deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  79.49% { opacity: 1; transform: translateY(-12px) skewY(0deg); animation-timing-function: steps(1, end); }
-  80.34% { opacity: 0; transform: translateY(-12px) skewY(0deg); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+  46% { opacity: 1; transform: translateY(-4.4px) skewY(-9deg); animation-timing-function: ease-out; }
+  56.24% { opacity: 1; transform: translateY(-6.2px) skewY(-13deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  78% { opacity: 1; transform: translateY(-12px); animation-timing-function: steps(1, end); }
+  79%, 100% { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes la-calendar-plus-old-page {
+  0%, 44% { transform: none; animation-timing-function: steps(1, end); }
+  46% { transform: translateY(-6.4px) skewY(-9deg); animation-timing-function: ease-out; }
+  56.24% { transform: translateY(-8.2px) skewY(-13deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
+  78% { transform: translateY(-15px); animation-timing-function: steps(1, end); }
+  79%, 100% { transform: none; }
 }
 @keyframes la-calendar-plus-plus {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  7.69% { transform: scale(.66); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.68% { transform: scale(1.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  24.79% { transform: scale(.66); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.77% { transform: scale(1.12); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.88%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30% { transform: rotate(90deg); animation-timing-function: steps(1, end); }
+  31%, 100% { transform: none; }
 }
-@keyframes la-calendar-plus-plans {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  0.85%, 48.72% { opacity: 1; transform: none; animation-timing-function: ease-out; }
-  60.85% { opacity: 1; transform: translateY(-1.2px) skewY(-9deg); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
-  67.09% { opacity: 1; transform: translateY(-1.9px) skewY(-9deg); animation-timing-function: steps(1, end); }
-  67.44%, 100% { opacity: 0; transform: none; }
+@keyframes la-calendar-plus-fx-line-a {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29%, 78% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  78.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-calendar-plus-bar-1 {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: steps(1, end); }
-  9.4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: cubic-bezier(.22, .62, .36, 1); }
-  25.64%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-calendar-plus-fx-line-b {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  23% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37%, 78% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  78.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-calendar-plus-bar-2 {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: steps(1, end); }
-  26.5% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.93; animation-timing-function: cubic-bezier(.22, .62, .36, 1); }
-  41.03%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-calendar-plus .la-calendar-plus__page, .la-calendar-plus .la-calendar-plus__head, .la-calendar-plus .la-calendar-plus__fx-leaf, .la-calendar-plus .la-calendar-plus__plus, .la-calendar-plus .la-calendar-plus__fx-plans, .la-calendar-plus .la-calendar-plus__bar-1, .la-calendar-plus .la-calendar-plus__bar-2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-calendar-plus .la-calendar-plus__page, .la-calendar-plus .la-calendar-plus__head, .la-calendar-plus .la-calendar-plus__fx-leaf, .la-calendar-plus .la-calendar-plus__old-page, .la-calendar-plus .la-calendar-plus__plus, .la-calendar-plus .la-calendar-plus__fx-line-a, .la-calendar-plus .la-calendar-plus__fx-line-b { animation: none !important; } }
 `
 
 export function CalendarPlusIcon({ size = 24, animate, className, ...props }: CalendarPlusIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const besideId = `la-calendar-plus-beside-${uid}`
-
+  const id = `la-calendar-plus-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -88,21 +84,24 @@ export function CalendarPlusIcon({ size = 24, animate, className, ...props }: Ca
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={besideId}>
-          <path d="M0 0h24v14H13.5V24H0z" />
+        <clipPath id={`${id}-old`}>
+          <path className="la-calendar-plus__old-page" d="M-6 -30h36v53H-6z" />
+        </clipPath>
+        <clipPath id={`${id}-beside`}>
+          <path d="M0 0h24v12.8H13.8V24H0z" />
         </clipPath>
       </defs>
       <g className="la-calendar-plus__page">
+        <path d="M8 2v3" />
         <path d="M16 2v3" />
         <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" />
         <path className="la-calendar-plus__head" d="M3 9h18" />
-        <path d="M8 2v3" />
-        <g clipPath={`url(#${besideId})`}>
+        <g clipPath={`url(#${id}-beside)`}>
           <path className="la-calendar-plus__fx-leaf" d="M3.5 21h17" />
         </g>
-        <g className="la-calendar-plus__fx-plans">
-          <path className="la-calendar-plus__fx-plans-in la-calendar-plus__bar-1" pathLength={1} strokeWidth="2.6" d="M15.6 12.9h-9" />
-          <path className="la-calendar-plus__fx-plans-in la-calendar-plus__bar-2" pathLength={1} strokeWidth="2.6" d="M11.6 17h-5" />
+        <g clipPath={`url(#${id}-old)`}>
+          <path className="la-calendar-plus__fx-line-a" pathLength={1} d="M7 13h7" />
+          <path className="la-calendar-plus__fx-line-b" pathLength={1} d="M7 17h4" />
         </g>
       </g>
       <g className="la-calendar-plus__plus">

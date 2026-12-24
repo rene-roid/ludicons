@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SofaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,51 +6,33 @@ export interface SofaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Room for two: someone drops onto one seat, a friend drops onto the other and bounces the first one up in the air, they
-// sit there side by side for a moment and then both get up.
+// Upholstered: the fabric colour rises over the sofa from the seat to the back, with the seams of the cushions and
+// arms showing white, stays for a beat and runs down out of it again.
 const css = `
-.la-sofa .la-sofa__fx-left { opacity: 0; }
-.la-sofa .la-sofa__fx-right { opacity: 0; }
-.la-sofa:hover .la-sofa__frame, .la-sofa.la-on .la-sofa__frame { animation: la-sofa-frame 1.2s both; }
-.la-sofa:hover .la-sofa__fx-left, .la-sofa.la-on .la-sofa__fx-left { animation: la-sofa-left 1.2s both; }
-.la-sofa:hover .la-sofa__fx-right, .la-sofa.la-on .la-sofa__fx-right { animation: la-sofa-right 1.2s both; }
-@keyframes la-sofa-frame {
-  0% { transform: none; animation-timing-function: linear; }
-  15% { transform: none; animation-timing-function: ease-out; }
-  19.17% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30% { transform: none; animation-timing-function: linear; }
-  41.67% { transform: none; animation-timing-function: ease-out; }
-  45.83% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.67% { transform: none; }
-  100% { transform: none; }
+.la-sofa .la-sofa__fx-gone { opacity: 0; }
+.la-sofa .la-sofa__fx-fabric { opacity: 0; }
+.la-sofa:hover .la-sofa__level, .la-sofa.la-on .la-sofa__level { animation: la-sofa-level 1.05s both; }
+.la-sofa:hover .la-sofa__fx-fabric, .la-sofa.la-on .la-sofa__fx-fabric { animation: la-sofa-fx-fabric 1.05s both; }
+.la-sofa:hover .la-sofa__fx-gone, .la-sofa.la-on .la-sofa__fx-gone { animation: la-sofa-fx-gone 1.05s both; }
+@keyframes la-sofa-level {
+  0% { transform: translate(0px, 16.6px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  40%, 58.1% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.24% { transform: translate(0px, 16.6px); animation-timing-function: steps(1, end); }
+  100% { transform: translate(0px, 0px); }
 }
-@keyframes la-sofa-left {
-  0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  5.83% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  15.83% { opacity: 1; transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27.5% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: linear; }
-  41.67% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: ease-out; }
-  50.83% { opacity: 1; transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: linear; }
-  80% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: ease-out; }
-  89.17% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  89.25% { opacity: 0; transform: translate(0px, -4px); }
-  100% { opacity: 0; transform: translate(0px, -4px); }
+@keyframes la-sofa-fx-fabric {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.19%, 100% { opacity: 0; }
 }
-@keyframes la-sofa-right {
-  0% { opacity: 0; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  32.5% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  42.5% { opacity: 1; transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  54.17% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: linear; }
-  85.83% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: ease-out; }
-  95% { opacity: 1; transform: translate(0px, -4px); animation-timing-function: steps(1, end); }
-  95.08% { opacity: 0; transform: translate(0px, -4px); }
-  100% { opacity: 0; transform: translate(0px, -4px); }
+@keyframes la-sofa-fx-gone {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  96.19%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-sofa .la-sofa__frame, .la-sofa .la-sofa__fx-left, .la-sofa .la-sofa__fx-right { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sofa .la-sofa__level, .la-sofa .la-sofa__fx-fabric, .la-sofa .la-sofa__fx-gone { animation: none !important; } }
 `
 
 export function SofaIcon({ size = 24, animate, className, ...props }: SofaIconProps) {
+  const id = `la-sofa-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -66,16 +48,33 @@ export function SofaIcon({ size = 24, animate, className, ...props }: SofaIconPr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-sofa__frame">
+      <defs>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g className="la-sofa__fx-gone">
+            <rect className="la-sofa__level" y="2.6" width="24" height="16.6" fill="#000" stroke="none" />
+          </g>
+        </mask>
+        <clipPath id={`${id}-level`}>
+          <rect className="la-sofa__level" y="2.6" width="24" height="16.6" />
+        </clipPath>
+        <mask id={`${id}-seams`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path stroke="#000" strokeWidth="1.5" d="M12 5.5v7M4.2 9.1A2 2 0 0 1 6 11v1.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V11a2 2 0 0 1 1.8-1.9" />
+        </mask>
+      </defs>
+      <path d="M4 18v2" />
+      <path d="M20 18v2" />
+      <g mask={`url(#${id}-bare)`}>
         <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" />
         <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" />
         <path d="M12 4v9" />
-        <path d="M4 18v2" />
-        <path d="M20 18v2" />
       </g>
-      {/* the two of them */}
-      <path className="la-sofa__fx-left" fill="currentColor" stroke="none" d="M8.5 5.4a1.9 1.9 0 0 1 1 3.5c.9.4 1.3 1.2 1.3 2.1v1.5H6.2V11c0-.9.4-1.7 1.3-2.1a1.9 1.9 0 0 1 1-3.5z" />
-      <path className="la-sofa__fx-right" fill="currentColor" stroke="none" d="M15.5 5.4a1.9 1.9 0 0 1 1 3.5c.9.4 1.3 1.2 1.3 2.1v1.5h-4.6V11c0-.9.4-1.7 1.3-2.1a1.9 1.9 0 0 1 1-3.5z" />
+      <g mask={`url(#${id}-seams)`}>
+        <g clipPath={`url(#${id}-level)`}>
+          <path className="la-sofa__fx-fabric" fill="currentColor" d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3a2 2 0 0 0-2 2z" />
+        </g>
+      </g>
     </svg>
   )
 }

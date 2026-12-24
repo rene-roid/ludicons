@@ -12,7 +12,7 @@ const css = `
 .la-pound-sterling-playful { overflow: visible; }
 .la-pound-sterling-playful .la-pound-sterling-playful__sign { transform-box: view-box; transform-origin: 12px 22px; }
 .la-pound-sterling-playful .la-pound-sterling-playful__fx-crown, .la-pound-sterling-playful .la-pound-sterling-playful__fx-rays { opacity: 0; }
-.la-pound-sterling-playful .la-pound-sterling-playful__fx-rays { transform-box: view-box; transform-origin: 12px 5px; }
+.la-pound-sterling-playful .la-pound-sterling-playful__fx-crown-in { transform-box: view-box; transform-origin: 12px 8px; }
 .la-pound-sterling-playful:hover .la-pound-sterling-playful__sign, .la-pound-sterling-playful.la-on .la-pound-sterling-playful__sign { animation: la-pound-sterling-playful-sign 1.3s both; }
 .la-pound-sterling-playful:hover .la-pound-sterling-playful__fx-crown, .la-pound-sterling-playful.la-on .la-pound-sterling-playful__fx-crown { animation: la-pound-sterling-playful-fx-crown 1.3s steps(1, end) both; }
 .la-pound-sterling-playful:hover .la-pound-sterling-playful__fx-crown-in, .la-pound-sterling-playful.la-on .la-pound-sterling-playful__fx-crown-in { animation: la-pound-sterling-playful-fx-crown-in 1.3s both; }
@@ -23,13 +23,13 @@ const css = `
   26.15% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   29.23% { transform: translateY(1.2px) scale(.62); stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   36.15% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: steps(1, end); }
-  76.92% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.15%, 100% { transform: none; stroke-width: 2px; }
+  70% { transform: translateY(0px) scale(.62); stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; stroke-width: 2px; }
 }
 @keyframes la-pound-sterling-playful-fx-crown {
   0% { opacity: 0; }
   11.54% { opacity: 1; }
-  79.23%, 100% { opacity: 0; }
+  86%, 100% { opacity: 0; }
 }
 @keyframes la-pound-sterling-playful-fx-crown-in {
   0% { transform: translateY(-15px); animation-timing-function: steps(1, end); }
@@ -37,17 +37,19 @@ const css = `
   26.15% { transform: translateY(-.7px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   29.23% { transform: translateY(.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   36.15% { transform: translateY(-.7px); animation-timing-function: steps(1, end); }
-  69.23% { transform: translateY(-.7px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  79.23%, 100% { transform: translateY(-15px); }
+  66% { transform: translateY(-.7px) scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  85%, 100% { transform: translateY(-7px) scale(0); }
 }
 @keyframes la-pound-sterling-playful-fx-rays {
-  0% { opacity: 0; transform: scale(.75); animation-timing-function: steps(1, end); }
-  30.77% { opacity: 1; transform: scale(.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39.23% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  45.38% { opacity: 0; transform: scale(.75); animation-timing-function: steps(1, end); }
-  50% { opacity: 1; transform: scale(.75); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.46% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  64.62%, 100% { opacity: 0; transform: scale(.75); }
+  0% { opacity: 0; stroke-dasharray: 3.1 9; stroke-dashoffset: 3.1; animation-timing-function: steps(1, end); }
+  31% { opacity: 1; stroke-dasharray: 3.1 9; stroke-dashoffset: 3.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  36%, 38% { opacity: 1; stroke-dasharray: 3.1 9; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  46% { opacity: 1; stroke-dasharray: 3.1 9; stroke-dashoffset: -3.1; animation-timing-function: steps(1, end); }
+  46.1% { opacity: 0; stroke-dasharray: 3.1 9; stroke-dashoffset: 3.1; animation-timing-function: steps(1, end); }
+  49% { opacity: 1; stroke-dasharray: 3.1 9; stroke-dashoffset: 3.1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  54%, 56% { opacity: 1; stroke-dasharray: 3.1 9; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  69% { opacity: 1; stroke-dasharray: 3.1 9; stroke-dashoffset: -3.1; animation-timing-function: steps(1, end); }
+  69.1%, 100% { opacity: 0; stroke-dasharray: 3.1 9; stroke-dashoffset: -3.1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-pound-sterling-playful .la-pound-sterling-playful__sign, .la-pound-sterling-playful .la-pound-sterling-playful__fx-crown, .la-pound-sterling-playful .la-pound-sterling-playful__fx-crown-in, .la-pound-sterling-playful .la-pound-sterling-playful__fx-rays { animation: none !important; } }
 `

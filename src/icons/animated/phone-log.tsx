@@ -6,102 +6,53 @@ export interface PhoneLogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// The log fills up: three calls come in one after another, the handset shaking and going solid with each, and each
-// one puts a fresh line at the top of the list and pushes the others down, until the page is full.
+// Two more calls for the list: each time the phone buzzes, the entries move down one line, the oldest one runs out and the new
+// one is written in at the top.
 const css = `
-.la-phone-log .la-phone-log__handset { transform-box: view-box; transform-origin: 10px 14px; }
-.la-phone-log .la-phone-log__fx-live { opacity: 0; }
-.la-phone-log .la-phone-log__fx-row-one { opacity: 0; }
-.la-phone-log .la-phone-log__fx-row-two { opacity: 0; }
-.la-phone-log .la-phone-log__fx-row-three { opacity: 0; }
-.la-phone-log:hover .la-phone-log__handset, .la-phone-log.la-on .la-phone-log__handset { animation: la-phone-log-ring 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-live, .la-phone-log.la-on .la-phone-log__fx-live { animation: la-phone-log-live-show 1.4s both; }
-.la-phone-log:hover .la-phone-log__list, .la-phone-log.la-on .la-phone-log__list { animation: la-phone-log-list-hide 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-one-in, .la-phone-log.la-on .la-phone-log__fx-row-one-in { animation: la-phone-log-one-down 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-one, .la-phone-log.la-on .la-phone-log__fx-row-one { animation: la-phone-log-row-one-show 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-two-in, .la-phone-log.la-on .la-phone-log__fx-row-two-in { animation: la-phone-log-two-down 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-two, .la-phone-log.la-on .la-phone-log__fx-row-two { animation: la-phone-log-row-two-show 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-three, .la-phone-log.la-on .la-phone-log__fx-row-three { animation: la-phone-log-row-three-show 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-one-line, .la-phone-log.la-on .la-phone-log__fx-row-one-line { animation: la-phone-log-write-one 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-two-line, .la-phone-log.la-on .la-phone-log__fx-row-two-line { animation: la-phone-log-write-two 1.4s both; }
-.la-phone-log:hover .la-phone-log__fx-row-three-line, .la-phone-log.la-on .la-phone-log__fx-row-three-line { animation: la-phone-log-write-three 1.4s both; }
-@keyframes la-phone-log-ring {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  4.29% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  6.43% { transform: rotate(7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  9.64% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12.86% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.36% { transform: none; animation-timing-function: steps(1, end); }
-  27.86% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  30% { transform: rotate(7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  33.21% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.43% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.93% { transform: none; animation-timing-function: steps(1, end); }
-  51.43% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53.57% { transform: rotate(7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.79% { transform: rotate(-7deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  60% { transform: rotate(6deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  62.5%, 100% { transform: none; }
+.la-phone-log .la-phone-log__phone { transform-box: view-box; transform-origin: 12px 12px; }
+.la-phone-log .la-phone-log__fx-new { opacity: 0; }
+.la-phone-log:hover .la-phone-log__phone, .la-phone-log.la-on .la-phone-log__phone { animation: la-phone-log-phone 1.05s both; }
+.la-phone-log:hover .la-phone-log__first, .la-phone-log.la-on .la-phone-log__first { animation: la-phone-log-first 1.05s both; }
+.la-phone-log:hover .la-phone-log__second, .la-phone-log.la-on .la-phone-log__second { animation: la-phone-log-second 1.05s both; }
+.la-phone-log:hover .la-phone-log__fx-new, .la-phone-log.la-on .la-phone-log__fx-new { animation: la-phone-log-fx-new 1.05s both; }
+@keyframes la-phone-log-phone {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  2.74% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  9.14% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  13.71% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  18.29% { transform: none; animation-timing-function: steps(1, end); }
+  45.71% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  48.46% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54.86% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  59.43% { transform: rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64%, 100% { transform: none; }
 }
-@keyframes la-phone-log-live-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10.71% { opacity: 1; animation-timing-function: steps(1, end); }
-  24.29% { opacity: 0; animation-timing-function: steps(1, end); }
-  34.29% { opacity: 1; animation-timing-function: steps(1, end); }
-  47.86% { opacity: 0; animation-timing-function: steps(1, end); }
-  57.86% { opacity: 1; animation-timing-function: steps(1, end); }
-  71.43%, 100% { opacity: 0; }
+@keyframes la-phone-log-first {
+  0% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.86% { transform: translateY(4px); stroke-dasharray: 1.05 3; stroke-dashoffset: -0.411; animation-timing-function: steps(1, end); }
+  45.71% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73.71% { transform: translateY(4px); stroke-dasharray: 1.05 3; stroke-dashoffset: -0.411; animation-timing-function: steps(1, end); }
+  92.38%, 100% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-phone-log-list-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8.57% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.14%, 100% { opacity: 1; }
+@keyframes la-phone-log-second {
+  0% { opacity: 1; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  26.86% { opacity: 1; transform: translateY(4px); stroke-dasharray: 1.05 3; stroke-dashoffset: -0.98; stroke-width: .6; animation-timing-function: steps(1, end); }
+  26.95% { opacity: 0; transform: translateY(4px); stroke-dasharray: 1.05 3; stroke-dashoffset: -0.98; stroke-width: .6; animation-timing-function: steps(1, end); }
+  45.71% { opacity: 1; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  73.71% { opacity: 1; transform: translateY(4px); stroke-dasharray: 1.05 3; stroke-dashoffset: -0.98; stroke-width: .6; animation-timing-function: steps(1, end); }
+  73.81% { opacity: 0; transform: translateY(4px); stroke-dasharray: 1.05 3; stroke-dashoffset: -0.98; stroke-width: .6; animation-timing-function: steps(1, end); }
+  92.38%, 100% { opacity: 1; transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; stroke-width: 2; }
 }
-@keyframes la-phone-log-one-down {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  31.43% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.57% { transform: translate(0px, 4px); animation-timing-function: steps(1, end); }
-  55% { transform: translate(0px, 4px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62.14%, 100% { transform: translate(0px, 8px); }
+@keyframes la-phone-log-fx-new {
+  0% { opacity: 0; stroke-dasharray: 0.03 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  15.22% { opacity: 1; stroke-dasharray: 0.03 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.76% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  45.71% { opacity: 0; stroke-dasharray: 0.03 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  61.58% { opacity: 1; stroke-dasharray: 0.03 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.38% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  92.38%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@keyframes la-phone-log-row-one-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10.71% { opacity: 1; animation-timing-function: steps(1, end); }
-  88.57%, 100% { opacity: 0; }
-}
-@keyframes la-phone-log-two-down {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  55% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62.14%, 100% { transform: translate(0px, 4px); }
-}
-@keyframes la-phone-log-row-two-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  34.29% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.14%, 100% { opacity: 0; }
-}
-@keyframes la-phone-log-row-three-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  57.86% { opacity: 1; animation-timing-function: steps(1, end); }
-  92.14%, 100% { opacity: 0; }
-}
-@keyframes la-phone-log-write-one {
-  0% { stroke-dasharray: .1 3; animation-timing-function: steps(1, end); }
-  10.71% { stroke-dasharray: .1 3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  22.86% { stroke-dasharray: 1.05 3; animation-timing-function: linear; }
-  81.43% { stroke-dasharray: 1.05 3; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.57%, 100% { stroke-dasharray: .1 3; }
-}
-@keyframes la-phone-log-write-two {
-  0% { stroke-dasharray: .1 3; animation-timing-function: steps(1, end); }
-  34.29% { stroke-dasharray: .1 3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.43%, 100% { stroke-dasharray: 1.05 3; }
-}
-@keyframes la-phone-log-write-three {
-  0% { stroke-dasharray: .1 3; animation-timing-function: steps(1, end); }
-  57.86% { stroke-dasharray: .1 3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  70%, 100% { stroke-dasharray: 1.05 3; }
-}
-@media (prefers-reduced-motion: reduce) { .la-phone-log .la-phone-log__handset, .la-phone-log .la-phone-log__fx-live, .la-phone-log .la-phone-log__list, .la-phone-log .la-phone-log__fx-row-one-in, .la-phone-log .la-phone-log__fx-row-one, .la-phone-log .la-phone-log__fx-row-two-in, .la-phone-log .la-phone-log__fx-row-two, .la-phone-log .la-phone-log__fx-row-three, .la-phone-log .la-phone-log__fx-row-one-line, .la-phone-log .la-phone-log__fx-row-two-line, .la-phone-log .la-phone-log__fx-row-three-line { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-phone-log .la-phone-log__phone, .la-phone-log .la-phone-log__first, .la-phone-log .la-phone-log__second, .la-phone-log .la-phone-log__fx-new { animation: none !important; } }
 `
 
 export function PhoneLogIcon({ size = 24, animate, className, ...props }: PhoneLogIconProps) {
@@ -120,29 +71,10 @@ export function PhoneLogIcon({ size = 24, animate, className, ...props }: PhoneL
       {...props}
     >
       <style>{css}</style>
-      <g className="la-phone-log__handset">
-        <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-        <path className="la-phone-log__fx-live" fill="currentColor" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
-      </g>
-      <g className="la-phone-log__list">
-        <path d="M14.396 4.171h7.171" />
-        <path d="M17.343 8.17h4.224" />
-      </g>
-      <g className="la-phone-log__fx-row-one">
-        <g className="la-phone-log__fx-row-one-in">
-          <path className="la-phone-log__fx-row-one-line" pathLength={1} d="M22 3h-8.6" />
-        </g>
-      </g>
-      <g className="la-phone-log__fx-row-two">
-        <g className="la-phone-log__fx-row-two-in">
-          <path className="la-phone-log__fx-row-two-line" pathLength={1} d="M22 3h-8.6" />
-        </g>
-      </g>
-      <g className="la-phone-log__fx-row-three">
-        <g className="la-phone-log__fx-row-three-in">
-          <path className="la-phone-log__fx-row-three-line" pathLength={1} d="M22 3h-8.6" />
-        </g>
-      </g>
+      <path className="la-phone-log__phone" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+      <path className="la-phone-log__first" pathLength={1} d="M14.396 4.171h7.171" />
+      <path className="la-phone-log__second" pathLength={1} d="M17.343 8.17h4.224" />
+      <path className="la-phone-log__fx-new" pathLength={1} d="M14.396 4.171h7.171" />
     </svg>
   )
 }

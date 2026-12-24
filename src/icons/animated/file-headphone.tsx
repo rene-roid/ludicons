@@ -6,25 +6,22 @@ export interface FileHeadphoneIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// A song on file: the left cup thumps and a quaver jumps out onto the page, the right cup thumps and a beamed pair takes its
-// place, then both cups thump together and the notes hop on the beat (as in headphones).
+// A song on file: the left cup thumps and a quaver jumps out onto the page, the right cup thumps and a beamed pair
+// takes its place, which hangs there a beat and drifts up until it is gone (as in headphones).
 const css = `
 .la-file-headphone__fx-cup-l { transform-box: view-box; transform-origin: 5px 17px; }
 .la-file-headphone__fx-cup-r { transform-box: view-box; transform-origin: 11px 17px; }
 .la-file-headphone__fx-note-1, .la-file-headphone__fx-note-2 { transform-box: view-box; transform-origin: 0 0; }
 .la-file-headphone__fx-cup-l, .la-file-headphone__fx-cup-r, .la-file-headphone__fx-note-1, .la-file-headphone__fx-note-2 { opacity: 0; }
-.la-file-headphone:hover .la-file-headphone__fx-cup-l, .la-file-headphone.la-on .la-file-headphone__fx-cup-l { animation: la-file-headphone-cup-l 1.2s both; }
-.la-file-headphone:hover .la-file-headphone__fx-cup-r, .la-file-headphone.la-on .la-file-headphone__fx-cup-r { animation: la-file-headphone-cup-r 1.2s both; }
-.la-file-headphone:hover .la-file-headphone__fx-note-1, .la-file-headphone.la-on .la-file-headphone__fx-note-1 { animation: la-file-headphone-note-1 1.2s both; }
-.la-file-headphone:hover .la-file-headphone__fx-note-2, .la-file-headphone.la-on .la-file-headphone__fx-note-2 { animation: la-file-headphone-note-2 1.2s both; }
+.la-file-headphone:hover .la-file-headphone__fx-cup-l, .la-file-headphone.la-on .la-file-headphone__fx-cup-l { animation: la-file-headphone-cup-l 1.1s both; }
+.la-file-headphone:hover .la-file-headphone__fx-cup-r, .la-file-headphone.la-on .la-file-headphone__fx-cup-r { animation: la-file-headphone-cup-r 1.1s both; }
+.la-file-headphone:hover .la-file-headphone__fx-note-1, .la-file-headphone.la-on .la-file-headphone__fx-note-1 { animation: la-file-headphone-note-1 1.1s both; }
+.la-file-headphone:hover .la-file-headphone__fx-note-2, .la-file-headphone.la-on .la-file-headphone__fx-note-2 { animation: la-file-headphone-note-2 1.1s both; }
 @keyframes la-file-headphone-cup-l {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   4% { opacity: 1; transform: scale(1.12); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   17% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   17.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; transform: scale(1.12); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  77.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   100% { opacity: 0; transform: none; }
 }
 @keyframes la-file-headphone-cup-r {
@@ -32,9 +29,6 @@ const css = `
   34% { opacity: 1; transform: scale(1.12); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   47% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
   47.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; transform: scale(1.12); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  77% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  77.1% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   100% { opacity: 0; transform: none; }
 }
 @keyframes la-file-headphone-note-1 {
@@ -47,12 +41,9 @@ const css = `
 @keyframes la-file-headphone-note-2 {
   0% { opacity: 0; transform: translate(11px, 9px) scale(.4); animation-timing-function: steps(1, end); }
   35% { opacity: 1; transform: translate(11px, 9px) scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  45% { opacity: 1; transform: translate(9.2px, 6px); animation-timing-function: linear; }
-  64% { opacity: 1; transform: translate(9.2px, 6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69% { opacity: 1; transform: translate(9.2px, 5.4px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  77% { opacity: 1; transform: translate(9.2px, 6px); animation-timing-function: linear; }
-  86% { opacity: 1; transform: translate(9.2px, 6px); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  92%, 100% { opacity: 0; transform: translate(9.2px, 5px) scale(.4); }
+  47%, 66% { opacity: 1; transform: translate(9.2px, 6px); animation-timing-function: cubic-bezier(.45, 0, .7, .7); }
+  90% { opacity: 1; transform: translate(9.8px, 4.6px) scale(0); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translate(9.8px, 4.6px) scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-file-headphone .la-file-headphone__fx-cup-l, .la-file-headphone .la-file-headphone__fx-cup-r, .la-file-headphone .la-file-headphone__fx-note-1, .la-file-headphone .la-file-headphone__fx-note-2 { animation: none !important; } }
 `

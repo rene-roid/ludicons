@@ -7,8 +7,7 @@ export interface StarOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Out of favour: the slash pulls out and the star heals whole, tips back and springs up shining; the slash strikes
-// through it again, splitting the light, which dies on the spot, and the star is knocked down, dark, before it
-// eases back.
+// through it again and splits the light, which draws away from the cut on both sides until the star is dark.
 const css = `
 .la-star-off .la-star-off__star { transform-box: view-box; transform-origin: 12px 12px; }
 .la-star-off .la-star-off__fx-lit { transform-box: view-box; transform-origin: 12px 12px; transform: scale(0); }
@@ -33,8 +32,8 @@ const css = `
 }
 @keyframes la-star-off-lit {
   0%, 27% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
-  41%, 63% { transform: none; animation-timing-function: steps(1, end); }
-  63.5%, 100% { transform: scale(0); }
+  41%, 80% { transform: none; animation-timing-function: steps(1, end); }
+  80.5%, 100% { transform: scale(0); }
 }
 @keyframes la-star-off-patch-a {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -52,9 +51,11 @@ const css = `
   56%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; }
 }
 @keyframes la-star-off-cut {
-  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  14%, 50% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  56%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; }
+  0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; stroke-width: 5px; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  14%, 50% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.1; stroke-width: 5px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  56%, 58% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; stroke-width: 5px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  80% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; stroke-width: 26px; animation-timing-function: steps(1, end); }
+  81%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; stroke-width: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-star-off .la-star-off__knock, .la-star-off .la-star-off__star, .la-star-off .la-star-off__fx-lit, .la-star-off .la-star-off__fx-patch-a, .la-star-off .la-star-off__fx-patch-b, .la-star-off .la-star-off__slash, .la-star-off .la-star-off__cut { animation: none !important; } }
 `

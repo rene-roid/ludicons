@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface Redo2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,31 @@ export interface Redo2IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Do it again: the arrow is hauled back towards the bend, held for a beat, then let go: it shoots off to the right
-// and the thread flies out behind it into the very tangle that undo-2 reeled in; it lies there for a beat, then it
-// is pulled straight. The line, longer at both ends, is an __fx- copy with a dash as its visible part. The other
-// half of undo-2.
+// Do it again: the arrow is drawn back towards the bend, then shoots out past its place, pulling its tail up
+// behind it, and the whole line glides home. The line is a longer stand-in cut to length by dash.
 const css = `
-.la-redo-2 .la-redo-2__fx-thread { opacity: 0; }
-.la-redo-2:hover .la-redo-2__line, .la-redo-2.la-on .la-redo-2__line { animation: la-redo-2-line 1.18s both; }
-.la-redo-2:hover .la-redo-2__fx-thread, .la-redo-2.la-on .la-redo-2__fx-thread { animation: la-redo-2-show-thread 1.18s both; }
-.la-redo-2:hover .la-redo-2__head, .la-redo-2.la-on .la-redo-2__head { animation: la-redo-2-head 1.18s both; }
-@keyframes la-redo-2-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.169% { opacity: 0; animation-timing-function: steps(1, end); }
-  95.763%, 100% { opacity: 1; }
-}
-@keyframes la-redo-2-show-thread {
-  0% { opacity: 0; stroke-dasharray: 31.281px 100px; stroke-dashoffset: -3px; animation-timing-function: steps(1, end); }
-  0.169% { opacity: 1; stroke-dasharray: 31.281px 100px; stroke-dashoffset: -3px; animation-timing-function: ease-in-out; }
-  32.203% { opacity: 1; stroke-dasharray: 23.781px 100px; stroke-dashoffset: -10.5px; animation-timing-function: linear; }
-  40.678% { opacity: 1; stroke-dasharray: 23.781px 100px; stroke-dashoffset: -10.5px; animation-timing-function: cubic-bezier(.6, 0, .8, .7); }
-  55.932% { opacity: 1; stroke-dasharray: 39.6px 100px; stroke-dashoffset: -1.4px; animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  69.492% { opacity: 1; stroke-dasharray: 45.3px 100px; stroke-dashoffset: -3px; animation-timing-function: linear; }
-  77.966% { opacity: 1; stroke-dasharray: 45.3px 100px; stroke-dashoffset: -3px; animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  95.763% { opacity: 1; stroke-dasharray: 31.281px 100px; stroke-dashoffset: -3px; animation-timing-function: steps(1, end); }
-  95.847%, 100% { opacity: 0; stroke-dasharray: 31.281px 100px; stroke-dashoffset: -3px; }
-}
+.la-redo-2 .la-redo-2__fx-line { opacity: 0; }
+.la-redo-2:hover .la-redo-2__head, .la-redo-2.la-on .la-redo-2__head { animation: la-redo-2-head 0.85s both; }
+.la-redo-2:hover .la-redo-2__fx-line, .la-redo-2.la-on .la-redo-2__fx-line { animation: la-redo-2-fx-line 0.85s both; }
+.la-redo-2:hover .la-redo-2__line, .la-redo-2.la-on .la-redo-2__line { animation: la-redo-2-line 0.85s both; }
 @keyframes la-redo-2-head {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  32.203% { transform: translateX(-7.5px); animation-timing-function: linear; }
-  40.678% { transform: translateX(-7.5px); animation-timing-function: cubic-bezier(.6, 0, .8, .7); }
-  55.932% { transform: translateX(1.6px); animation-timing-function: cubic-bezier(.2, .5, .4, 1); }
-  69.492%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  27.06%, 30.59% { transform: translateX(-7.5px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  51.76%, 56.47% { transform: translateX(1.8px); animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  94.12%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-redo-2 .la-redo-2__line, .la-redo-2 .la-redo-2__fx-thread, .la-redo-2 .la-redo-2__head { animation: none !important; } }
+@keyframes la-redo-2-fx-line {
+  0% { opacity: 1; stroke-dasharray: 31.28 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  27.06%, 30.59% { opacity: 1; stroke-dasharray: 23.78 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  51.76%, 56.47% { opacity: 1; stroke-dasharray: 30.58 60; stroke-dashoffset: -2.5; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  94.12% { opacity: 1; stroke-dasharray: 31.28 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.71%, 100% { opacity: 0; stroke-dasharray: 31.28 60; stroke-dashoffset: 0; }
+}
+@keyframes la-redo-2-line {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  94.71%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-redo-2 .la-redo-2__head, .la-redo-2 .la-redo-2__fx-line, .la-redo-2 .la-redo-2__line { animation: none !important; } }
 `
 
 export function Redo2Icon({ size = 24, animate, className, ...props }: Redo2IconProps) {
@@ -59,7 +51,7 @@ export function Redo2Icon({ size = 24, animate, className, ...props }: Redo2Icon
       <style>{css}</style>
       <path className="la-redo-2__head" d="m15 14 5-5-5-5" />
       <path className="la-redo-2__line" d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13" />
-      <path className="la-redo-2__fx-thread" d="M23 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13C14.8 20 14.6 15.8 16.4 15.8S17.4 21.2 19.2 21.2 20.1 17.2 21.4 17.2" />
+      <path className="la-redo-2__fx-line" d="M13 20H9.5A5.5 5.5 0 0 1 4 14.5 5.5 5.5 0 0 1 9.5 9H22" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface RotateCwSquareIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,33 +6,43 @@ export interface RotateCwSquareIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// The portrait is the wrong way round: somebody pops up in the frame, it is tipped over onto its side with them in
-// it, and then the arrow turns it a quarter clockwise and they are upright again, with a beat to look at them
-// before they duck out.
+// Turned clockwise: the arrow draws back a little, then runs once all the way round the square, with the line
+// following it like a belt, and comes to rest at the top. The line is a stand-in for the whole square, cut into
+// the same pieces by dash.
 const css = `
-.la-rotate-cw-square .la-rotate-cw-square__fx-pic { opacity: 0; }
-.la-rotate-cw-square .la-rotate-cw-square__turn { transform-box: view-box; transform-origin: 12px 12.5px; }
-.la-rotate-cw-square:hover .la-rotate-cw-square__turn, .la-rotate-cw-square.la-on .la-rotate-cw-square__turn { animation: la-rotate-cw-square-turn 1.2s both; }
-.la-rotate-cw-square:hover .la-rotate-cw-square__fx-pic, .la-rotate-cw-square.la-on .la-rotate-cw-square__fx-pic { animation: la-rotate-cw-square-pic 1.2s both; }
-@keyframes la-rotate-cw-square-turn {
-  0%, 12.5% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  31.67%, 41.67% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
-  65.83%, 100% { transform: none; }
+.la-rotate-cw-square .la-rotate-cw-square__head { transform-box: view-box; transform-origin: 12px 5px; offset-path: path('M9 5H18a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2H12'); offset-anchor: 12px 5px; offset-rotate: auto 0deg; offset-distance: 3px; }
+.la-rotate-cw-square .la-rotate-cw-square__fx-belt { opacity: 0; }
+.la-rotate-cw-square .la-rotate-cw-square__fit { transform-box: view-box; transform-origin: 12px 12px; }
+.la-rotate-cw-square:hover .la-rotate-cw-square__fit, .la-rotate-cw-square.la-on .la-rotate-cw-square__fit { animation: la-rotate-cw-square-fit 0.95s both; }
+.la-rotate-cw-square:hover .la-rotate-cw-square__head, .la-rotate-cw-square.la-on .la-rotate-cw-square__head { animation: la-rotate-cw-square-head 0.95s both; }
+.la-rotate-cw-square:hover .la-rotate-cw-square__fx-belt, .la-rotate-cw-square.la-on .la-rotate-cw-square__fx-belt { animation: la-rotate-cw-square-fx-belt 0.95s both; }
+.la-rotate-cw-square:hover .la-rotate-cw-square__line, .la-rotate-cw-square.la-on .la-rotate-cw-square__line { animation: la-rotate-cw-square-line 0.95s both; }
+@keyframes la-rotate-cw-square-fit {
+  0%, 3.58% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.05%, 67.37% { transform: scale(.92); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.74%, 100% { transform: none; }
 }
-@keyframes la-rotate-cw-square-pic {
-  0% { opacity: 0; transform: translateY(14px); animation-timing-function: steps(1, end); }
-  0.83% { opacity: 1; transform: translateY(14px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  15.83%, 79.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  92.5% { opacity: 1; transform: translateY(14px); animation-timing-function: steps(1, end); }
-  92.67%, 100% { opacity: 0; transform: none; }
+@keyframes la-rotate-cw-square-head {
+  0%, 3.58% { offset-distance: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.95%, 21.05% { offset-distance: 0px; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94.74%, 100% { offset-distance: 61.566px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-rotate-cw-square .la-rotate-cw-square__turn, .la-rotate-cw-square .la-rotate-cw-square__fx-pic { animation: none !important; } }
+@keyframes la-rotate-cw-square-fx-belt {
+  0% { opacity: 0; stroke-dasharray: 38.425 4 12.142 4; stroke-dashoffset: -7; animation-timing-function: steps(1, end); }
+  3.37%, 3.58% { opacity: 1; stroke-dasharray: 38.425 4 12.142 4; stroke-dashoffset: -7; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.95%, 21.05% { opacity: 1; stroke-dasharray: 38.425 4 12.142 4; stroke-dashoffset: -4; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+  94.74% { opacity: 1; stroke-dasharray: 38.425 4 12.142 4; stroke-dashoffset: -65.566; animation-timing-function: steps(1, end); }
+  95.79%, 100% { opacity: 0; stroke-dasharray: 38.425 4 12.142 4; stroke-dashoffset: -65.566; }
+}
+@keyframes la-rotate-cw-square-line {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  3.37% { opacity: 0; animation-timing-function: steps(1, end); }
+  95.79%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .la-rotate-cw-square .la-rotate-cw-square__fit, .la-rotate-cw-square .la-rotate-cw-square__head, .la-rotate-cw-square .la-rotate-cw-square__fx-belt, .la-rotate-cw-square .la-rotate-cw-square__line { animation: none !important; } }
 `
 
 export function RotateCwSquareIcon({ size = 24, animate, className, ...props }: RotateCwSquareIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const insideId = `la-rotate-cw-square-inside-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -48,21 +58,11 @@ export function RotateCwSquareIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={insideId}>
-          <rect x="4.5" y="6" width="15" height="13.5" />
-        </clipPath>
-      </defs>
-      <g className="la-rotate-cw-square__turn">
-        <path d="M12 5H6a2 2 0 0 0-2 2v3" />
-        <path d="m9 8 3-3-3-3" />
-        <path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-        <g clipPath={`url(#${insideId})`}>
-          <g className="la-rotate-cw-square__fx-pic">
-            <circle className="la-rotate-cw-square__fx-pic-in" cx="12" cy="11.9" r="2.5" fill="currentColor" stroke="none" />
-            <path className="la-rotate-cw-square__fx-pic-in" fill="currentColor" stroke="none" d="M6.8 20c0-2.8 2.2-4.4 5.2-4.4s5.2 1.6 5.2 4.4z" />
-          </g>
-        </g>
+      <g className="la-rotate-cw-square__fit">
+        <path className="la-rotate-cw-square__line" d="M12 5H6a2 2 0 0 0-2 2v3" />
+        <path className="la-rotate-cw-square__line" d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+        <path className="la-rotate-cw-square__head" d="m9 8 3-3-3-3" />
+        <path className="la-rotate-cw-square__fx-belt" pathLength={58.566} d="M9 5H18a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2H9" />
       </g>
     </svg>
   )

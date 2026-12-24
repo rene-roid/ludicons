@@ -32,17 +32,17 @@ const css = `
   0% { opacity: 0; transform: rotate(-20deg) scale(.3); animation-timing-function: steps(1, end); }
   12.143% { opacity: 1; transform: rotate(-20deg) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   20.714% { opacity: 1; transform: rotate(-20deg); animation-timing-function: linear; }
-  74.286% { opacity: 1; transform: rotate(-20deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80.714% { opacity: 1; transform: rotate(-20deg) scale(.3); animation-timing-function: steps(1, end); }
-  81.071%, 100% { opacity: 0; transform: rotate(-20deg) scale(.3); }
+  74.29% { opacity: 1; transform: rotate(-20deg) scale(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  84.29% { opacity: 1; transform: rotate(-20deg) scale(0); animation-timing-function: steps(1, end); }
+  84.36%, 100% { opacity: 0; transform: rotate(-20deg) scale(0); }
 }
 @keyframes la-letter-n-playful-show-high {
   0% { opacity: 0; transform: rotate(-20deg) scale(.3); animation-timing-function: steps(1, end); }
   12.143% { opacity: 1; transform: rotate(-20deg) scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   20.714% { opacity: 1; transform: rotate(-20deg); animation-timing-function: linear; }
-  74.286% { opacity: 1; transform: rotate(-20deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80.714% { opacity: 1; transform: rotate(-20deg) scale(.3); animation-timing-function: steps(1, end); }
-  81.071%, 100% { opacity: 0; transform: rotate(-20deg) scale(.3); }
+  74.29% { opacity: 1; transform: rotate(-20deg) scale(1); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  84.29% { opacity: 1; transform: rotate(-20deg) scale(0); animation-timing-function: steps(1, end); }
+  84.36%, 100% { opacity: 0; transform: rotate(-20deg) scale(0); }
 }
 @keyframes la-letter-n-playful-dance {
   0% { transform: none; animation-timing-function: linear; }
@@ -53,8 +53,8 @@ const css = `
   42.857% { transform: translateY(-1px) rotate(7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   48.571% { transform: none; animation-timing-function: linear; }
   50.714% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  59.286% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  67.143%, 100% { transform: none; }
+  59.286% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 100% { transform: none; }
 }
 @keyframes la-letter-n-playful-notes {
   0% { opacity: 0; }

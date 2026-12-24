@@ -6,69 +6,87 @@ export interface ZodiacGeminiIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The twins: the two posts of the sign turn into two identical kids, who jump up together, give each other a high
-// five that sparks, and stand still as posts again.
+// The constellation: the sign thins out to a fine line and its stars light up along it; then the ink runs from star
+// to star and draws the sign again, and each star goes out as it passes. Shared by the whole zodiac.
 const css = `
-.la-zodiac-gemini .la-zodiac-gemini__fx-twins { opacity: 0; transform-box: view-box; transform-origin: 12px 18.5px; }
-.la-zodiac-gemini .la-zodiac-gemini__fx-up { opacity: 0; }
-.la-zodiac-gemini .la-zodiac-gemini__fx-spark { opacity: 0; transform-box: view-box; transform-origin: 12px 5px; }
-.la-zodiac-gemini:hover .la-zodiac-gemini__top, .la-zodiac-gemini.la-on .la-zodiac-gemini__top { animation: la-zodiac-gemini-top 1.2s both, la-zodiac-gemini-hide-top 1.2s steps(1, end) both; }
-.la-zodiac-gemini:hover .la-zodiac-gemini__posts, .la-zodiac-gemini.la-on .la-zodiac-gemini__posts { animation: la-zodiac-gemini-hide-posts 1.2s steps(1, end) both; }
-.la-zodiac-gemini:hover .la-zodiac-gemini__fx-twins, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-twins { animation: la-zodiac-gemini-twins 1.2s both, la-zodiac-gemini-show-twins 1.2s steps(1, end) both; }
-.la-zodiac-gemini:hover .la-zodiac-gemini__fx-up, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-up { animation: la-zodiac-gemini-show-up 1.2s steps(1, end) both; }
-.la-zodiac-gemini:hover .la-zodiac-gemini__fx-spark, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-spark { animation: la-zodiac-gemini-spark 1.2s both, la-zodiac-gemini-show-spark 1.2s steps(1, end) both; }
-@keyframes la-zodiac-gemini-top {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  9.17% { stroke-dasharray: .05 2; stroke-dashoffset: -.475; animation-timing-function: steps(1, end); }
-  9.25% { stroke-dasharray: .05 2; stroke-dashoffset: -.475; animation-timing-function: steps(1, end); }
-  84.17% { stroke-dasharray: .4 2; stroke-dashoffset: -.3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94.17%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+.la-zodiac-gemini .la-zodiac-gemini__fx-star-1 { transform-box: view-box; transform-origin: 4px 3px; }
+.la-zodiac-gemini .la-zodiac-gemini__fx-star-2 { transform-box: view-box; transform-origin: 8px 4.52px; }
+.la-zodiac-gemini .la-zodiac-gemini__fx-star-3 { transform-box: view-box; transform-origin: 8px 19.47px; }
+.la-zodiac-gemini .la-zodiac-gemini__fx-star-4 { transform-box: view-box; transform-origin: 16px 4.52px; }
+.la-zodiac-gemini .la-zodiac-gemini__fx-star-5 { transform-box: view-box; transform-origin: 16px 19.47px; }
+.la-zodiac-gemini .la-zodiac-gemini__fx-star-6 { transform-box: view-box; transform-origin: 20px 21px; }
+.la-zodiac-gemini .la-zodiac-gemini__fx-ink-1, .la-zodiac-gemini .la-zodiac-gemini__fx-ink-2, .la-zodiac-gemini .la-zodiac-gemini__fx-ink-3, .la-zodiac-gemini .la-zodiac-gemini__fx-ink-4, .la-zodiac-gemini .la-zodiac-gemini__fx-star-1, .la-zodiac-gemini .la-zodiac-gemini__fx-star-2, .la-zodiac-gemini .la-zodiac-gemini__fx-star-3, .la-zodiac-gemini .la-zodiac-gemini__fx-star-4, .la-zodiac-gemini .la-zodiac-gemini__fx-star-5, .la-zodiac-gemini .la-zodiac-gemini__fx-star-6 { opacity: 0; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__line, .la-zodiac-gemini.la-on .la-zodiac-gemini__line { animation: la-zodiac-gemini-line 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-ink-1, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-ink-1 { animation: la-zodiac-gemini-fx-ink-1 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-ink-2, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-ink-2 { animation: la-zodiac-gemini-fx-ink-2 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-ink-3, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-ink-3 { animation: la-zodiac-gemini-fx-ink-3 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-ink-4, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-ink-4 { animation: la-zodiac-gemini-fx-ink-4 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-star-1, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-star-1 { animation: la-zodiac-gemini-fx-star-1 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-star-2, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-star-2 { animation: la-zodiac-gemini-fx-star-2 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-star-3, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-star-3 { animation: la-zodiac-gemini-fx-star-3 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-star-4, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-star-4 { animation: la-zodiac-gemini-fx-star-4 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-star-5, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-star-5 { animation: la-zodiac-gemini-fx-star-5 1s both; }
+.la-zodiac-gemini:hover .la-zodiac-gemini__fx-star-6, .la-zodiac-gemini.la-on .la-zodiac-gemini__fx-star-6 { animation: la-zodiac-gemini-fx-star-6 1s both; }
+@keyframes la-zodiac-gemini-line {
+  0% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  22%, 92% { stroke-width: .8px; animation-timing-function: steps(1, end); }
+  92.1%, 100% { stroke-width: 2px; }
 }
-@keyframes la-zodiac-gemini-hide-top {
-  0% { opacity: 1; }
-  9.17% { opacity: 0; }
-  84.17% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-zodiac-gemini-fx-ink-1 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  49.88%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-gemini-hide-posts {
-  0% { opacity: 1; }
-  9.17% { opacity: 0; }
-  84.17% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-zodiac-gemini-fx-ink-2 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  46.17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  62.16%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-gemini-twins {
-  0%, 9.17% { transform: scaleY(.6); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.17% { transform: none; }
-  31.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  38.33% { transform: translateY(.4px) scaleY(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 58.33% { transform: translateY(-2.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68.33% { transform: none; }
-  75% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  84.17%, 100% { transform: scaleY(.85); }
+@keyframes la-zodiac-gemini-fx-ink-3 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  58.64% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  74.64%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-gemini-show-twins {
-  0% { opacity: 0; }
-  9.17% { opacity: 1; }
-  84.17% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-gemini-fx-ink-4 {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
+  71.12% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
+  88%, 94% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-zodiac-gemini-show-up {
-  0% { opacity: 0; }
-  43.33% { opacity: 1; }
-  65.83% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-gemini-fx-star-1 {
+  0%, 2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  21%, 52.88% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  75.88%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-gemini-spark {
-  0%, 49.17% { transform: scale(.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.67%, 100% { transform: none; }
+@keyframes la-zodiac-gemini-fx-star-2 {
+  0%, 3.4% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  22.4%, 48.53% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  71.53%, 100% { opacity: 1; transform: scale(0); }
 }
-@keyframes la-zodiac-gemini-show-spark {
-  0% { opacity: 0; }
-  49.17% { opacity: 1; }
-  65.83% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes la-zodiac-gemini-fx-star-3 {
+  0%, 4.8% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  23.8%, 65.16% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  88.16%, 100% { opacity: 1; transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-zodiac-gemini .la-zodiac-gemini__top, .la-zodiac-gemini .la-zodiac-gemini__posts, .la-zodiac-gemini .la-zodiac-gemini__fx-twins, .la-zodiac-gemini .la-zodiac-gemini__fx-up, .la-zodiac-gemini .la-zodiac-gemini__fx-spark { animation: none !important; } }
+@keyframes la-zodiac-gemini-fx-star-4 {
+  0%, 6.2% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  25.2%, 40.35% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63.35%, 100% { opacity: 1; transform: scale(0); }
+}
+@keyframes la-zodiac-gemini-fx-star-5 {
+  0%, 7.6% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  26.6%, 77.64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: scale(0); }
+}
+@keyframes la-zodiac-gemini-fx-star-6 {
+  0%, 9% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  28%, 91% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-zodiac-gemini .la-zodiac-gemini__line, .la-zodiac-gemini .la-zodiac-gemini__fx-ink-1, .la-zodiac-gemini .la-zodiac-gemini__fx-ink-2, .la-zodiac-gemini .la-zodiac-gemini__fx-ink-3, .la-zodiac-gemini .la-zodiac-gemini__fx-ink-4, .la-zodiac-gemini .la-zodiac-gemini__fx-star-1, .la-zodiac-gemini .la-zodiac-gemini__fx-star-2, .la-zodiac-gemini .la-zodiac-gemini__fx-star-3, .la-zodiac-gemini .la-zodiac-gemini__fx-star-4, .la-zodiac-gemini .la-zodiac-gemini__fx-star-5, .la-zodiac-gemini .la-zodiac-gemini__fx-star-6 { animation: none !important; } }
 `
 
 export function ZodiacGeminiIcon({ size = 24, animate, className, ...props }: ZodiacGeminiIconProps) {
@@ -87,17 +105,24 @@ export function ZodiacGeminiIcon({ size = 24, animate, className, ...props }: Zo
       {...props}
     >
       <style>{css}</style>
-      <g className="la-zodiac-gemini__posts">
+      <g className="la-zodiac-gemini__line">
         <path d="M16 4.525v14.948" />
+        <path d="M20 3A17 17 0 0 1 4 3" />
+        <path d="M4 21a17 17 0 0 1 16 0" />
         <path d="M8 4.525v14.948" />
       </g>
-      <path className="la-zodiac-gemini__top" pathLength={1} d="M20 3A17 17 0 0 1 4 3" />
-      <path d="M4 21a17 17 0 0 1 16 0" />
-      <g className="la-zodiac-gemini__fx-twins">
-        <path className="la-zodiac-gemini__fx-twins-art" fill="currentColor" stroke="none" d="M4.4 8.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0zM4.1 18.3v-4.2a2.5 2.5 0 0 1 5 0v4.2h-2v-2.4h-1v2.4zM15.2 8.7a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0zM14.899999999999999 18.3v-4.2a2.5 2.5 0 0 1 5 0v4.2h-2v-2.4h-1v2.4z" />
-        <path className="la-zodiac-gemini__fx-up" d="M8.4 13.4 11.6 8.6M15.6 13.4 12.4 8.6" />
+      <path className="la-zodiac-gemini__fx-ink-1" pathLength={1} d="M20 3A17 17 0 0 1 4 3" />
+      <path className="la-zodiac-gemini__fx-ink-2" pathLength={1} d="M8 4.525v14.948" />
+      <path className="la-zodiac-gemini__fx-ink-3" pathLength={1} d="M16 4.525v14.948" />
+      <path className="la-zodiac-gemini__fx-ink-4" pathLength={1} d="M4 21a17 17 0 0 1 16 0" />
+      <g fill="currentColor" stroke="none">
+        <circle className="la-zodiac-gemini__fx-star-1" cx="4" cy="3" r="1.4" />
+        <circle className="la-zodiac-gemini__fx-star-2" cx="8" cy="4.52" r="2" />
+        <circle className="la-zodiac-gemini__fx-star-3" cx="8" cy="19.47" r="1.6" />
+        <circle className="la-zodiac-gemini__fx-star-4" cx="16" cy="4.52" r="1.6" />
+        <circle className="la-zodiac-gemini__fx-star-5" cx="16" cy="19.47" r="2" />
+        <circle className="la-zodiac-gemini__fx-star-6" cx="20" cy="21" r="1.4" />
       </g>
-      <path className="la-zodiac-gemini__fx-spark" d="M12 2.6V1.4M8.6 3.6 7.6 2.4M15.4 3.6l1-1.2" />
     </svg>
   )
 }

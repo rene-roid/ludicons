@@ -20,9 +20,9 @@ const css = `
 @keyframes la-panel-top-ink {
   0% { opacity: 0; transform: translateY(-6px); animation-timing-function: steps(1, end); }
   29.76% { opacity: 1; transform: translateY(-6px); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
-  52.38%, 70.24% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.24% { opacity: 1; transform: translateY(-6px); animation-timing-function: steps(1, end); }
-  95.83%, 100% { opacity: 0; transform: translateY(-6px); }
+  52.38%, 64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  97% { opacity: 1; transform: translateY(-6px); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: translateY(-6px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-panel-top .la-panel-top__divider, .la-panel-top .la-panel-top__fx-ink { animation: none !important; } }
 `

@@ -6,44 +6,35 @@ export interface TennisBallIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Match point: the ball flies off to the net, clips the tape, pops straight up and hangs there while everybody holds
-// their breath; it lands on the tape again, tips over on this side and bounces back to you.
+// Topspin: the ball turns once round itself while its two felt sides colour in from the rim to the seam, and the
+// colour draws back to the rim as it slows to a stop.
 const css = `
-.la-tennis-ball .la-tennis-ball__ball, .la-tennis-ball .la-tennis-ball__hole { transform-box: view-box; transform-origin: 12px 12px; }
-.la-tennis-ball .la-tennis-ball__fx-net { opacity: 0; }
-.la-tennis-ball:hover .la-tennis-ball__ball, .la-tennis-ball.la-on .la-tennis-ball__ball { animation: la-tennis-ball-ball 1.2s both; }
-.la-tennis-ball:hover .la-tennis-ball__hole, .la-tennis-ball.la-on .la-tennis-ball__hole { animation: la-tennis-ball-ball 1.2s both; }
-.la-tennis-ball:hover .la-tennis-ball__fx-net, .la-tennis-ball.la-on .la-tennis-ball__fx-net { animation: la-tennis-ball-fx-net 1.2s both; }
+.la-tennis-ball .la-tennis-ball__ball { transform-box: view-box; transform-origin: 12px 12px; }
+.la-tennis-ball .la-tennis-ball__fx-felt-one { transform-box: view-box; transform-origin: 4.6px 4.6px; transform: scale(0); }
+.la-tennis-ball .la-tennis-ball__fx-felt-two { transform-box: view-box; transform-origin: 19.4px 19.4px; transform: scale(0); }
+.la-tennis-ball:hover .la-tennis-ball__ball, .la-tennis-ball.la-on .la-tennis-ball__ball { animation: la-tennis-ball-ball 1s both; }
+.la-tennis-ball:hover .la-tennis-ball__fx-felt-one, .la-tennis-ball.la-on .la-tennis-ball__fx-felt-one { animation: la-tennis-ball-fx-felt-one 1s both; }
+.la-tennis-ball:hover .la-tennis-ball__fx-felt-two, .la-tennis-ball.la-on .la-tennis-ball__fx-felt-two { animation: la-tennis-ball-fx-felt-two 1s both; }
 @keyframes la-tennis-ball-ball {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  19.17% { transform: translateY(-6px) scale(.36); stroke-width: 3.6px; animation-timing-function: ease-in; }
-  27.5% { transform: translateY(-3.9px) scale(.34); stroke-width: 3.6px; animation-timing-function: ease-out; }
-  43.33% { transform: translateY(-7.4px) scale(.34) rotate(60deg); stroke-width: 3.6px; animation-timing-function: ease-in; }
-  56.67% { transform: translateY(-3.9px) scale(.34) rotate(90deg); stroke-width: 3.6px; animation-timing-function: ease-out; }
-  61.67% { transform: translate(1px, -5px) scale(.35) rotate(120deg); stroke-width: 3.6px; animation-timing-function: ease-in; }
-  74.17% { transform: translate(1.6px, 6px) scale(.44) rotate(200deg); stroke-width: 3.2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94.17% { transform: rotate(360deg); stroke-width: 2px; animation-timing-function: steps(1, end); }
-  94.25%, 100% { transform: none; stroke-width: 2px; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+  92%, 98% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
+  100% { transform: none; }
 }
-@keyframes la-tennis-ball-fx-net {
-  0% { opacity: 0; transform: translateY(11px); animation-timing-function: steps(1, end); }
-  5.83% { opacity: 1; transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20%, 27.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30.83% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  40%, 56.5% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60% { opacity: 1; transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  66.67%, 73.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  85.83% { opacity: 1; transform: translateY(11px); animation-timing-function: steps(1, end); }
-  85.92%, 100% { opacity: 0; transform: translateY(11px); }
+@keyframes la-tennis-ball-fx-felt-one {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30%, 56% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  90%, 100% { transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-tennis-ball .la-tennis-ball__ball, .la-tennis-ball .la-tennis-ball__hole, .la-tennis-ball .la-tennis-ball__fx-net { animation: none !important; } }
+@keyframes la-tennis-ball-fx-felt-two {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30%, 56% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  90%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-tennis-ball .la-tennis-ball__ball, .la-tennis-ball .la-tennis-ball__fx-felt-one, .la-tennis-ball .la-tennis-ball__fx-felt-two { animation: none !important; } }
 `
 
 export function TennisBallIcon({ size = 24, animate, className, ...props }: TennisBallIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const behindId = `la-tennis-ball-behind-${uid}`
-  const courtId = `la-tennis-ball-court-${uid}`
-
+  const id = `la-tennis-ball-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -60,24 +51,16 @@ export function TennisBallIcon({ size = 24, animate, className, ...props }: Tenn
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={courtId}>
-          <path d="M0 0h24v23H0z" />
+        <clipPath id={`${id}-sides`}>
+          <path d="M2 12A10 10 0 0 0 12 2A10 10 0 0 0 2 12zM22 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12z" />
         </clipPath>
-        <mask id={behindId} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
-          <path fill="#fff" stroke="none" d="M-12-12h48v48h-48z" />
-          <circle className="la-tennis-ball__hole" cx="12" cy="12" r="11" fill="#000" stroke="none" />
-        </mask>
       </defs>
-      <g mask={`url(#${behindId})`}>
-        <g clipPath={`url(#${courtId})`}>
-          <g className="la-tennis-ball__fx-net">
-            <path className="la-tennis-ball__fx-net-tape" d="M2 22V12.6h20V22" />
-            <path className="la-tennis-ball__fx-net-mesh" strokeWidth={1.1} d="M6 13v9M10 13v9M14 13v9M18 13v9M2 16h20M2 19.2h20" />
-          </g>
-        </g>
-      </g>
+      <circle cx="12" cy="12" r="10" />
       <g className="la-tennis-ball__ball">
-        <circle cx="12" cy="12" r="10" />
+        <g clipPath={`url(#${id}-sides)`} fill="currentColor" stroke="none">
+          <circle className="la-tennis-ball__fx-felt-one" cx="4.6" cy="4.6" r="8" />
+          <circle className="la-tennis-ball__fx-felt-two" cx="19.4" cy="19.4" r="8" />
+        </g>
         <path d="M2 12A10 10 0 0 0 12 2" />
         <path d="M22 12a10 10 0 0 0-10 10" />
       </g>

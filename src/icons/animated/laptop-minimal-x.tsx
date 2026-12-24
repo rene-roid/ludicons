@@ -7,7 +7,7 @@ export interface LaptopMinimalXIconProps extends Omit<SVGProps<SVGSVGElement>, '
 }
 
 // Not this one: the X is drawn back as the lid claps shut; the laptop is opened again and the X is struck
-// across its screen in two strokes, each one knocking it down a little. Pieces stand in for the screen while it
+// across its screen in two strokes. Pieces stand in for the screen while it
 // folds, as in laptop-minimal: the top edge slides and the sides shorten with it.
 const css = `
 .la-laptop-minimal-x .la-laptop-minimal-x__fx-top, .la-laptop-minimal-x .la-laptop-minimal-x__fx-side, .la-laptop-minimal-x .la-laptop-minimal-x__fx-shut, .la-laptop-minimal-x .la-laptop-minimal-x__fx-foot { opacity: 0; }
@@ -69,12 +69,7 @@ const css = `
 @keyframes la-laptop-minimal-x-knock {
   0% { transform: none; animation-timing-function: steps(1, end); }
   20% { transform: translateY(1px); animation-timing-function: steps(1, end); }
-  26.32% { transform: none; animation-timing-function: steps(1, end); }
-  61.58% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  67.37% { transform: none; animation-timing-function: steps(1, end); }
-  76.32% { transform: translateY(1px); animation-timing-function: linear; }
-  81.05% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.74%, 100% { transform: none; }
+  26.32%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-laptop-minimal-x .la-laptop-minimal-x__screen, .la-laptop-minimal-x .la-laptop-minimal-x__fx-top, .la-laptop-minimal-x .la-laptop-minimal-x__fx-side, .la-laptop-minimal-x .la-laptop-minimal-x__fx-foot, .la-laptop-minimal-x .la-laptop-minimal-x__fx-shut, .la-laptop-minimal-x .la-laptop-minimal-x__one, .la-laptop-minimal-x .la-laptop-minimal-x__two, .la-laptop-minimal-x .la-laptop-minimal-x__laptop { animation: none !important; } }
 `

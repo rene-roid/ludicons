@@ -6,138 +6,91 @@ export interface SunDimIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Turned up on a dimmer: the sun is the knob, and as it is turned once round, each dot its notch passes lights up into a long
-// bright ray until it blazes; then it is turned back down and the rays go out again one by one.
+// Turned up and dimmed: the dots grow out into full rays one after another round the clock while the sun fills up
+// with light; it shines for a moment, then all the rays sink back to dots together and the light goes down.
 const css = `
-.la-sun-dim .la-sun-dim__fx-knob, .la-sun-dim .la-sun-dim__fx-ray-0, .la-sun-dim .la-sun-dim__fx-ray-1, .la-sun-dim .la-sun-dim__fx-ray-2, .la-sun-dim .la-sun-dim__fx-ray-3, .la-sun-dim .la-sun-dim__fx-ray-4, .la-sun-dim .la-sun-dim__fx-ray-5, .la-sun-dim .la-sun-dim__fx-ray-6, .la-sun-dim .la-sun-dim__fx-ray-7 { opacity: 0; }
-.la-sun-dim .la-sun-dim__notch { transform-box: view-box; transform-origin: 12px 12px; }
-.la-sun-dim:hover .la-sun-dim__rays, .la-sun-dim.la-on .la-sun-dim__rays { animation: la-sun-dim-rays 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__disc, .la-sun-dim.la-on .la-sun-dim__disc { animation: la-sun-dim-disc 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-knob, .la-sun-dim.la-on .la-sun-dim__fx-knob { animation: la-sun-dim-knob 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__notch, .la-sun-dim.la-on .la-sun-dim__notch { animation: la-sun-dim-notch 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-0, .la-sun-dim.la-on .la-sun-dim__fx-ray-0 { animation: la-sun-dim-ray-0 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-1, .la-sun-dim.la-on .la-sun-dim__fx-ray-1 { animation: la-sun-dim-ray-1 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-2, .la-sun-dim.la-on .la-sun-dim__fx-ray-2 { animation: la-sun-dim-ray-2 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-3, .la-sun-dim.la-on .la-sun-dim__fx-ray-3 { animation: la-sun-dim-ray-3 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-4, .la-sun-dim.la-on .la-sun-dim__fx-ray-4 { animation: la-sun-dim-ray-4 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-5, .la-sun-dim.la-on .la-sun-dim__fx-ray-5 { animation: la-sun-dim-ray-5 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-6, .la-sun-dim.la-on .la-sun-dim__fx-ray-6 { animation: la-sun-dim-ray-6 1.2s both; }
-.la-sun-dim:hover .la-sun-dim__fx-ray-7, .la-sun-dim.la-on .la-sun-dim__fx-ray-7 { animation: la-sun-dim-ray-7 1.2s both; }
-@keyframes la-sun-dim-rays {
+.la-sun-dim .la-sun-dim__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-sun-dim .la-sun-dim__fx-ink, .la-sun-dim .la-sun-dim__fx-ray-0, .la-sun-dim .la-sun-dim__fx-ray-1, .la-sun-dim .la-sun-dim__fx-ray-2, .la-sun-dim .la-sun-dim__fx-ray-3, .la-sun-dim .la-sun-dim__fx-ray-4, .la-sun-dim .la-sun-dim__fx-ray-5, .la-sun-dim .la-sun-dim__fx-ray-6, .la-sun-dim .la-sun-dim__fx-ray-7 { opacity: 0; }
+.la-sun-dim:hover .la-sun-dim__hole, .la-sun-dim.la-on .la-sun-dim__hole { animation: la-sun-dim-hole 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ink, .la-sun-dim.la-on .la-sun-dim__fx-ink { animation: la-sun-dim-fx-ink 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-0, .la-sun-dim.la-on .la-sun-dim__fx-ray-0 { animation: la-sun-dim-fx-ray-0 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-1, .la-sun-dim.la-on .la-sun-dim__fx-ray-1 { animation: la-sun-dim-fx-ray-1 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-2, .la-sun-dim.la-on .la-sun-dim__fx-ray-2 { animation: la-sun-dim-fx-ray-2 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-3, .la-sun-dim.la-on .la-sun-dim__fx-ray-3 { animation: la-sun-dim-fx-ray-3 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-4, .la-sun-dim.la-on .la-sun-dim__fx-ray-4 { animation: la-sun-dim-fx-ray-4 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-5, .la-sun-dim.la-on .la-sun-dim__fx-ray-5 { animation: la-sun-dim-fx-ray-5 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-6, .la-sun-dim.la-on .la-sun-dim__fx-ray-6 { animation: la-sun-dim-fx-ray-6 0.95s both; }
+.la-sun-dim:hover .la-sun-dim__fx-ray-7, .la-sun-dim.la-on .la-sun-dim__fx-ray-7 { animation: la-sun-dim-fx-ray-7 0.95s both; }
+@keyframes la-sun-dim-hole {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
+  23.16%, 58.95% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92.63%, 100% { transform: none; }
+}
+@keyframes la-sun-dim-fx-ink {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 0; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 1; }
-  100% { opacity: 1; }
+  93.68%, 100% { opacity: 0; }
 }
-@keyframes la-sun-dim-disc {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  10.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  90% { opacity: 1; }
-  100% { opacity: 1; }
+@keyframes la-sun-dim-fx-ray-0 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  8.42% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  30.53%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-knob {
-  0% { opacity: 0; r: 1px; animation-timing-function: steps(1, end); }
-  5% { opacity: 1; r: 1px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  10.8% { opacity: 1; r: 5.3px; animation-timing-function: steps(1, end); }
-  90% { opacity: 1; r: 5.3px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  94.8% { opacity: 1; r: 1px; animation-timing-function: steps(1, end); }
-  95% { opacity: 0; r: 1px; }
-  100% { opacity: 0; r: 1px; }
+@keyframes la-sun-dim-fx-ray-1 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  12.11% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  34.21%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-notch {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  12.5% { transform: rotate(0deg); animation-timing-function: linear; }
-  50% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
-  63.3% { transform: rotate(360deg); animation-timing-function: linear; }
-  90% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
+@keyframes la-sun-dim-fx-ray-2 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  15.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  37.89%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-ray-0 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  14.2% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  88.3% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.2% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
+@keyframes la-sun-dim-fx-ray-3 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  19.47% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  41.58%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-ray-1 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  17.2% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  86.7% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92.5% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
+@keyframes la-sun-dim-fx-ray-4 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  23.16% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  45.26%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-ray-2 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  21.9% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27.7% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  83.3% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.2% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
+@keyframes la-sun-dim-fx-ray-5 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  26.84% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  48.95%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-ray-3 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  26.6% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.4% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  80% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  85.8% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
+@keyframes la-sun-dim-fx-ray-6 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  30.53% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  52.63%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-ray-4 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  31.3% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  37.1% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  76.7% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  82.5% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
+@keyframes la-sun-dim-fx-ray-7 {
+  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  34.21% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  56.32%, 62.11% { opacity: 1; stroke-dasharray: 2.3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  95.79% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.89%, 100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: 0; }
 }
-@keyframes la-sun-dim-ray-5 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  35.9% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41.8% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  73.3% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  79.2% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-}
-@keyframes la-sun-dim-ray-6 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  40.6% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.5% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  70% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75.8% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-}
-@keyframes la-sun-dim-ray-7 {
-  0% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  1.7% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  45.3% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51.1% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  66.7% { opacity: 1; stroke-dasharray: 3 60; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.5% { opacity: 1; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; animation-timing-function: steps(1, end); }
-  98.3% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-  100% { opacity: 0; stroke-dasharray: 0.01 60; stroke-dashoffset: -3; }
-}
-@media (prefers-reduced-motion: reduce) { .la-sun-dim .la-sun-dim__rays, .la-sun-dim .la-sun-dim__disc, .la-sun-dim .la-sun-dim__fx-knob, .la-sun-dim .la-sun-dim__notch, .la-sun-dim .la-sun-dim__fx-ray-0, .la-sun-dim .la-sun-dim__fx-ray-1, .la-sun-dim .la-sun-dim__fx-ray-2, .la-sun-dim .la-sun-dim__fx-ray-3, .la-sun-dim .la-sun-dim__fx-ray-4, .la-sun-dim .la-sun-dim__fx-ray-5, .la-sun-dim .la-sun-dim__fx-ray-6, .la-sun-dim .la-sun-dim__fx-ray-7 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sun-dim .la-sun-dim__hole, .la-sun-dim .la-sun-dim__fx-ink, .la-sun-dim .la-sun-dim__fx-ray-0, .la-sun-dim .la-sun-dim__fx-ray-1, .la-sun-dim .la-sun-dim__fx-ray-2, .la-sun-dim .la-sun-dim__fx-ray-3, .la-sun-dim .la-sun-dim__fx-ray-4, .la-sun-dim .la-sun-dim__fx-ray-5, .la-sun-dim .la-sun-dim__fx-ray-6, .la-sun-dim .la-sun-dim__fx-ray-7 { animation: none !important; } }
 `
 
 export function SunDimIcon({ size = 24, animate, className, ...props }: SunDimIconProps) {
   const id = `la-sun-dim-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -154,33 +107,31 @@ export function SunDimIcon({ size = 24, animate, className, ...props }: SunDimIc
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-knob`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <path className="la-sun-dim__notch" d="M12 5.5v5" stroke="#000" strokeWidth={2.2} />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-sun-dim__hole" cx="12" cy="12" r="4" fill="#000" stroke="none" />
         </mask>
       </defs>
-      <circle className="la-sun-dim__disc" cx="12" cy="12" r="4" />
-      <g mask={`url(#${id}-knob)`}>
-        <circle className="la-sun-dim__fx-knob" cx="12" cy="12" r="5.3" fill="currentColor" stroke="none" />
+      <path className="la-sun-dim__fx-ray-0" d="M12 4V1.8" />
+      <path className="la-sun-dim__fx-ray-1" d="m17.66 6.34 1.55-1.55" />
+      <path className="la-sun-dim__fx-ray-2" d="M20 12h2.2" />
+      <path className="la-sun-dim__fx-ray-3" d="m17.66 17.66 1.55 1.55" />
+      <path className="la-sun-dim__fx-ray-4" d="M12 20v2.2" />
+      <path className="la-sun-dim__fx-ray-5" d="m6.34 17.66-1.55 1.55" />
+      <path className="la-sun-dim__fx-ray-6" d="M4 12H1.8" />
+      <path className="la-sun-dim__fx-ray-7" d="M6.34 6.34 4.79 4.79" />
+      <circle cx="12" cy="12" r="4" />
+      <g mask={`url(#${id}-ink)`}>
+        <circle className="la-sun-dim__fx-ink" cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
       </g>
-      <g className="la-sun-dim__rays">
-        <path d="M12 4h.01" />
-        <path d="M20 12h.01" />
-        <path d="M12 20h.01" />
-        <path d="M4 12h.01" />
-        <path d="M17.657 6.343h.01" />
-        <path d="M17.657 17.657h.01" />
-        <path d="M6.343 17.657h.01" />
-        <path d="M6.343 6.343h.01" />
-      </g>
-      <path className="la-sun-dim__fx-ray-0" pathLength={5} d="M12 1v5" />
-      <g transform="rotate(45 12 12)"><path className="la-sun-dim__fx-ray-1" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(90 12 12)"><path className="la-sun-dim__fx-ray-2" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(135 12 12)"><path className="la-sun-dim__fx-ray-3" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(180 12 12)"><path className="la-sun-dim__fx-ray-4" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(225 12 12)"><path className="la-sun-dim__fx-ray-5" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(270 12 12)"><path className="la-sun-dim__fx-ray-6" pathLength={5} d="M12 1v5" /></g>
-      <g transform="rotate(315 12 12)"><path className="la-sun-dim__fx-ray-7" pathLength={5} d="M12 1v5" /></g>
+      <path d="M12 4h.01" />
+      <path d="M17.657 6.343h.01" />
+      <path d="M20 12h.01" />
+      <path d="M17.657 17.657h.01" />
+      <path d="M12 20h.01" />
+      <path d="M6.343 17.657h.01" />
+      <path d="M4 12h.01" />
+      <path d="M6.343 6.343h.01" />
     </svg>
   )
 }

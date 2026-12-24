@@ -8,7 +8,7 @@ description: How to create high-quality animated Lucide icons in this repo (src/
 Goal of the repo: every Lucide icon gets a hover animation, shipped as one self-contained React file
 a user can copy into their project. Quality beats speed: an animation must make sense for the object,
 read clearly at 24px, **never slice a line at the frame edge**, and **leave from and return to the
-original icon seamlessly** (the site loops it, so both ends of every play touch the static icon).
+original icon seamlessly** (it plays once per hover, so both ends touch the static icon).
 
 **The bar is high: every animation should be expressive and original**, a tiny cartoon with a
 setup, a punchline and a reaction, that makes someone smile and could only belong to *this* icon. A
@@ -32,6 +32,24 @@ became night mode: "lovely, but it doesn't apply to every situation".
   `SAFARI=1 bun run critique-sheet x` shows what would be left.
 - Models: menu, toggle-left, zoom-in, user, cog, refresh-cw, chevron-down, mail, shopping-cart.
 
+## And it has to be calm: the feedback after that (December 2026)
+
+This wins over everything else in these files.
+
+- **Never snap back.** "When an animation ends, don't let it snap to the original SVG: make it end in the original position."
+  The last third flows home: parts travel, draw, wipe or drain and ease out to rest. Ink takes at least ~140ms to leave, state
+  changes at least ~100ms to happen, and a stand-in is swapped for the real stroke only when both are pixel-identical.
+  `bun run audit-cuts <names>` must show nothing above 12 after 60% of the play, unless the cut is the event itself.
+- **Not intense.** The `user` that kept changing identity "moves too much". One main movement, no whole-icon leaps. If it would
+  annoy you ten times a day in a nav bar, it's too much. Still clearly visible at 24px.
+- **Nothing that looks AI-made.** No smiling mouths, no crude stick arms, no little faces on things that have none. Eyes are
+  fine once in a while, not as the default trick. The waving `user-round` and the bearded clock were rejected.
+- **An icon never turns into another icon mid-play:** plus must not read as x, info as menu, maximize must not shrink first.
+- Loved: user-shield ("perfect"), user-star, the star family, paintbrush, user-cog's robot (slowly enough to see it happen),
+  user-round-stethoscope with glasses and heart. Don't redesign them.
+- Families share one mechanism: solid badges close inwards from the outline, hold ~200ms and open outwards (circle-check,
+  user, shield-check); but don't answer everything with a solid fill, use the object's own action first.
+
 ## Where the set stands, and the bar it set
 
 All 2212 icons of Lucide 1.96.0 are animated (December 2026). The work now is improving them, and animating what a new Lucide
@@ -42,12 +60,12 @@ The user's latest feedback, which wins over anything older in these files:
 
 - **Leaning, swaying, sliding sideways or nodding is never the story.** They called it lazy and cheap, above all
   on people icons ("it's just the head moving"). It can be a small part of a story.
-- **Custom to each piece.** Headphones play notes, a microphone gives off waves. Ask what would make someone smile
-  and say "of course": bring in a well-drawn prop, change state, fill solid, transform, assemble, emit, reveal.
+- **Custom to each piece.** Headphones play notes, a microphone gives off waves. Ask what would make someone
+  say "of course": bring in a well-drawn prop, change state, fill solid, transform, assemble, emit, reveal.
 - **It still has to look good as an SVG:** same 2px strokes, round caps, clean spacing at 24px.
 
-Open these before you start, for the level: `user` (tries on a cap, long hair, a suit), `gamepad`,
-`fingerprint-pattern`, `dog`, `chess-pawn`, `euro`, `road`, `croissant`, `letters`. The user's favourites are
+Open these before you start, for the level: `user-shield`, `user-star`,
+`paintbrush`, `mail`, `folder`, `battery`, `pencil`, `user-cog`, `letters`. The user's favourites are
 `mouse-pointer-click`, `recycle` and `scan-face`: leave those alone.
 
 Families share a base (books, files, folders, messages, calendars, badges, chevrons, square and circle arrows).
@@ -101,6 +119,7 @@ When you change one icon, read its siblings and change them too, or it stops mat
    - `END DIFFERS`: the finished animation differs from the static icon, so it snaps when it ends.
    Read `.filmstrip/audit-motion.png` (rest | frame 0 | worst bleed frame with the frame in red | last
    frame) to see where. `bun run audit-ends` zooms into the last 120ms if an end needs more detail.
+   Then `bun run audit-cuts <names>`: it finds parts that pop or vanish in one frame in the second half of the play.
 8. **Critique before you call it done:** run the `critique-lucide-animation` skill on the batch
    (`bun run lint-anim` + the critique sheet + its checklist) and fix every blocker and major finding.
    For a batch you designed yourself, a fresh subagent running that skill catches more than you will.

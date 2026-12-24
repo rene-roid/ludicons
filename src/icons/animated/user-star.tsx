@@ -10,6 +10,7 @@ export interface UserStarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 // Promoted to star: the star leaps up spinning and slams into its place, and from there the person fills in solid,
 // star and all, with rays bursting round the head; then the shine is drawn back into the star.
 const css = `
+.la-user-star .la-user-star__fx-hollow { transform-box: view-box; transform-origin: 17px 17.3px; transform: scale(0); }
 .la-user-star .la-user-star__star { transform-box: view-box; transform-origin: 17px 17.3px; }
 .la-user-star .la-user-star__spread { transform-box: view-box; transform-origin: 17px 17.3px; transform: scale(0); }
 .la-user-star .la-user-star__fx-solid, .la-user-star .la-user-star__fx-gold, .la-user-star .la-user-star__fx-ray { opacity: 0; }
@@ -19,6 +20,11 @@ const css = `
 .la-user-star:hover .la-user-star__fx-solid, .la-user-star.la-on .la-user-star__fx-solid { animation: la-user-star-on 1.2s both; }
 .la-user-star:hover .la-user-star__fx-gold, .la-user-star.la-on .la-user-star__fx-gold { animation: la-user-star-gold 1.2s both; }
 .la-user-star:hover .la-user-star__fx-ray, .la-user-star.la-on .la-user-star__fx-ray { animation: la-user-star-burst 1.2s both; }
+.la-user-star:hover .la-user-star__fx-hollow, .la-user-star.la-on .la-user-star__fx-hollow { animation: la-user-star-hollow 1.2s both; }
+@keyframes la-user-star-hollow {
+  0%, 84% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98%, 100% { transform: none; }
+}
 @keyframes la-user-star-toss {
   0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   20% { transform: translate(.4px, -3.4px) rotate(170deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -38,8 +44,8 @@ const css = `
 }
 @keyframes la-user-star-gold {
   0%, 33% { opacity: 0; animation-timing-function: steps(1, end); }
-  33.1%, 88% { opacity: 1; animation-timing-function: ease-out; }
-  98%, 100% { opacity: 0; }
+  33.1%, 98% { opacity: 1; animation-timing-function: steps(1, end); }
+  98.1%, 100% { opacity: 0; }
 }
 @keyframes la-user-star-burst {
   0%, 44% { opacity: 0; transform: scale(.86); animation-timing-function: steps(1, end); }
@@ -47,7 +53,7 @@ const css = `
   56%, 68% { opacity: 1; transform: none; animation-timing-function: ease-in; }
   76%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-star .la-user-star__star, .la-user-star .la-user-star__spread, .la-user-star .la-user-star__fx-solid, .la-user-star .la-user-star__fx-gold, .la-user-star .la-user-star__fx-ray { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-user-star .la-user-star__star, .la-user-star .la-user-star__spread, .la-user-star .la-user-star__fx-solid, .la-user-star .la-user-star__fx-gold, .la-user-star .la-user-star__fx-ray, .la-user-star .la-user-star__fx-hollow { animation: none !important; } }
 `
 
 export function UserStarIcon({ size = 24, animate, className, ...props }: UserStarIconProps) {
@@ -72,6 +78,10 @@ export function UserStarIcon({ size = 24, animate, className, ...props }: UserSt
           <circle className="la-user-star__spread" cx="17" cy="17.3" r="20" fill="#fff" stroke="none" />
           <path className="la-user-star__star" d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" fill="#000" stroke="#000" strokeWidth={4.4} />
         </mask>
+        <mask id={`${id}-hollow`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-user-star__fx-hollow" d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" fill="#000" stroke="none" />
+        </mask>
       </defs>
       <path d="M8 15H7a4 4 0 0 0-4 4v2" />
       <circle cx="10" cy="7" r="4" />
@@ -84,7 +94,7 @@ export function UserStarIcon({ size = 24, animate, className, ...props }: UserSt
       <path className="la-user-star__fx-ray" d="M15.16 1.84L15.8 1.2" />
       <path className="la-user-star__fx-ray" d="M17.23 5.98L18.12 5.86" />
       <g className="la-user-star__star">
-        <path className="la-user-star__fx-gold" fill="currentColor" d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" />
+        <path className="la-user-star__fx-gold" mask={`url(#${id}-hollow)`} stroke="none" fill="currentColor" d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" />
         <path d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" />
       </g>
     </svg>

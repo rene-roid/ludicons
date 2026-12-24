@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface ClipboardXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,61 +6,41 @@ export interface ClipboardXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// Rejected: two hard slashes put the X on the sheet, each one jolting the board; the clip springs open and the
-// crossed-out sheet drops off the board, with the X pressed so hard that it went through to the page below.
+// Rejected: the X lifts off, tilted, and slams back down, and from the blow a wave of ink floods the whole board solid
+// with the X left bare in it; then the ink runs clear again from the same point.
 const css = `
-.la-clipboard-x { overflow: visible; }
-.la-clipboard-x .la-clipboard-x__fx-page { opacity: 0; transform-box: view-box; transform-origin: 12px 14px; }
-.la-clipboard-x .la-clipboard-x__fx-gap { opacity: 0; transform-box: view-box; transform-origin: 12px 14px; }
-.la-clipboard-x:hover .la-clipboard-x__all, .la-clipboard-x.la-on .la-clipboard-x__all { animation: la-clipboard-x-all 1.2s both; }
-.la-clipboard-x:hover .la-clipboard-x__clip, .la-clipboard-x.la-on .la-clipboard-x__clip { animation: la-clipboard-x-clip 1.2s both; }
-.la-clipboard-x:hover .la-clipboard-x__cut1, .la-clipboard-x.la-on .la-clipboard-x__cut1 { animation: la-clipboard-x-cut1 1.2s both; }
-.la-clipboard-x:hover .la-clipboard-x__cut2, .la-clipboard-x.la-on .la-clipboard-x__cut2 { animation: la-clipboard-x-cut2 1.2s both; }
-.la-clipboard-x:hover .la-clipboard-x__fx-page, .la-clipboard-x.la-on .la-clipboard-x__fx-page { animation: la-clipboard-x-page 1.2s both; }
-.la-clipboard-x:hover .la-clipboard-x__fx-gap, .la-clipboard-x.la-on .la-clipboard-x__fx-gap { animation: la-clipboard-x-gap 1.2s both; }
-@keyframes la-clipboard-x-all {
-  0%, 24% { transform: none; animation-timing-function: ease-out; }
-  27% { transform: translateY(1px); animation-timing-function: ease-out; }
-  34%, 38% { transform: none; animation-timing-function: ease-out; }
-  41%, 46% { transform: translateY(1px); animation-timing-function: ease-out; }
-  54%, 100% { transform: none; }
+.la-clipboard-x .la-clipboard-x__cross { transform-box: view-box; transform-origin: 12px 14px; }
+.la-clipboard-x .la-clipboard-x__fx-flood, .la-clipboard-x .la-clipboard-x__fx-clear { transform: scale(0); transform-box: view-box; transform-origin: 12px 14px; }
+.la-clipboard-x .la-clipboard-x__fx-sheet { opacity: 0; }
+.la-clipboard-x:hover .la-clipboard-x__cross, .la-clipboard-x.la-on .la-clipboard-x__cross { animation: la-clipboard-x-cross 1.05s both; }
+.la-clipboard-x:hover .la-clipboard-x__fx-flood, .la-clipboard-x.la-on .la-clipboard-x__fx-flood { animation: la-clipboard-x-flood 1.05s both; }
+.la-clipboard-x:hover .la-clipboard-x__fx-clear, .la-clipboard-x.la-on .la-clipboard-x__fx-clear { animation: la-clipboard-x-clear 1.05s both; }
+.la-clipboard-x:hover .la-clipboard-x__fx-sheet, .la-clipboard-x.la-on .la-clipboard-x__fx-sheet { animation: la-clipboard-x-sheet 1.05s both; }
+@keyframes la-clipboard-x-cross {
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  18%, 22% { transform: translate(0px, -1.6px) rotate(-24deg) scale(1.25); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  32%, 100% { transform: none; }
 }
-@keyframes la-clipboard-x-clip {
-  0%, 47% { transform: none; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  53%, 74% { transform: translateY(-2.5px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  88%, 100% { transform: none; }
+@keyframes la-clipboard-x-flood {
+  0%, 31% { transform: scale(0); animation-timing-function: cubic-bezier(.3, .3, .4, 1); }
+  48%, 90.91% { transform: none; animation-timing-function: steps(1, end); }
+  91.09%, 100% { transform: scale(0); }
 }
-@keyframes la-clipboard-x-cut1 {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.85; animation-timing-function: steps(1, end); }
-  9.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  18% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.85; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  25%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-clipboard-x-clear {
+  0%, 64% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  90.73% { transform: none; animation-timing-function: steps(1, end); }
+  91.09%, 100% { transform: scale(0); }
 }
-@keyframes la-clipboard-x-cut2 {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.85; animation-timing-function: steps(1, end); }
-  9.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  33% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.85; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  40%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-clipboard-x-sheet {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  30% { opacity: 1; animation-timing-function: steps(1, end); }
+  90.91%, 100% { opacity: 0; }
 }
-@keyframes la-clipboard-x-page {
-  0%, 40.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  41%, 52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80% { opacity: 1; transform: translateY(17.5px) rotate(16deg); animation-timing-function: steps(1, end); }
-  80.1%, 100% { opacity: 0; transform: translateY(17.5px) rotate(16deg); }
-}
-@keyframes la-clipboard-x-gap {
-  0%, 40.9% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  41%, 52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80% { opacity: 1; transform: translateY(17.5px) rotate(16deg); animation-timing-function: steps(1, end); }
-  80.1%, 100% { opacity: 0; transform: translateY(17.5px) rotate(16deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-clipboard-x .la-clipboard-x__all, .la-clipboard-x .la-clipboard-x__clip, .la-clipboard-x .la-clipboard-x__cut1, .la-clipboard-x .la-clipboard-x__cut2, .la-clipboard-x .la-clipboard-x__fx-page, .la-clipboard-x .la-clipboard-x__fx-gap { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-clipboard-x .la-clipboard-x__cross, .la-clipboard-x .la-clipboard-x__fx-flood, .la-clipboard-x .la-clipboard-x__fx-clear, .la-clipboard-x .la-clipboard-x__fx-sheet { animation: none !important; } }
 `
 
 export function ClipboardXIcon({ size = 24, animate, className, ...props }: ClipboardXIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const id = `la-clipboard-x-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -77,23 +57,31 @@ export function ClipboardXIcon({ size = 24, animate, className, ...props }: Clip
     >
       <style>{css}</style>
       <defs>
-        <mask id={`la-clipboard-x-behind-${id}`} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
-          <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
-          <rect className="la-clipboard-x__fx-gap" x="5.5" y="6" width="13" height="14.5" rx="2" fill="#000" stroke="none" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <circle className="la-clipboard-x__fx-flood" cx="12" cy="14" r="14" fill="#fff" stroke="none" />
+          <circle className="la-clipboard-x__fx-clear" cx="12" cy="14" r="14" fill="#000" stroke="none" />
+          <rect x="7" y="1" width="10" height="7" rx="2" fill="#000" stroke="none" />
+          <g className="la-clipboard-x__cross" stroke="#000">
+            <path d="m14.5 11.5-5 5" />
+            <path d="m9.5 11.5 5 5" />
+          </g>
         </mask>
-        <mask id={`la-clipboard-x-page-${id}`} maskUnits="userSpaceOnUse" x="-24" y="-24" width="72" height="72">
-          <rect x="-24" y="-24" width="72" height="72" fill="#fff" stroke="none" />
-          <path d="m14.5 11.5-5 5M9.5 11.5l5 5" stroke="#000" />
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle className="la-clipboard-x__fx-flood" cx="12" cy="14" r="14" fill="#000" stroke="none" />
+          <circle className="la-clipboard-x__fx-clear" cx="12" cy="14" r="14" fill="#fff" stroke="none" />
         </mask>
       </defs>
-      <g className="la-clipboard-x__all">
-        <g mask={`url(#la-clipboard-x-behind-${id})`}>
-          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-          <path className="la-clipboard-x__cut1" pathLength={1} d="m14.5 11.5-5 5" />
-          <path className="la-clipboard-x__cut2" pathLength={1} d="m9.5 11.5 5 5" />
+      <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+      <g mask={`url(#${id}-bare)`}>
+        <g className="la-clipboard-x__cross">
+          <path d="m14.5 11.5-5 5" />
+          <path d="m9.5 11.5 5 5" />
         </g>
-        <rect className="la-clipboard-x__fx-page" mask={`url(#la-clipboard-x-page-${id})`} x="7" y="7" width="10" height="12" rx="1" fill="currentColor" stroke="none" />
-        <rect className="la-clipboard-x__clip" width="8" height="4" x="8" y="2" rx="1" ry="1" />
+      </g>
+      <g mask={`url(#${id}-ink)`}>
+        <rect className="la-clipboard-x__fx-sheet" x="4" y="4" width="16" height="18" rx="2" fill="currentColor" stroke="none" />
       </g>
     </svg>
   )

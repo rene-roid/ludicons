@@ -6,41 +6,35 @@ export interface LetterEIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Written afresh in bold: the far end reels in while the pen is already on its way, down the stem, then out
-// along the three arms, top, middle, bottom; it holds, bold, and slims back to normal weight.
+// The letter is written over in bold, one stroke after the other in the order a hand would write it, stands there
+// bold for a beat, and slims back down to its normal weight. The thin line stays whole underneath all the time.
 const css = `
 .la-letter-e .la-letter-e__fx-ink1, .la-letter-e .la-letter-e__fx-ink2 { opacity: 0; }
-.la-letter-e:hover .la-letter-e__thin1, .la-letter-e.la-on .la-letter-e__thin1 { animation: la-letter-e-thin1 .91s both; }
-.la-letter-e:hover .la-letter-e__fx-ink1, .la-letter-e.la-on .la-letter-e__fx-ink1 { animation: la-letter-e-ink1 .91s both; }
-.la-letter-e:hover .la-letter-e__thin2, .la-letter-e.la-on .la-letter-e__thin2 { animation: la-letter-e-thin2 .91s both; }
-.la-letter-e:hover .la-letter-e__fx-ink2, .la-letter-e.la-on .la-letter-e__fx-ink2 { animation: la-letter-e-ink2 .91s both; }
-@keyframes la-letter-e-thin1 {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  16.48% { stroke-dasharray: .66 2; stroke-dashoffset: -.17; animation-timing-function: steps(1, end); }
-  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+.la-letter-e:hover .la-letter-e__fx-ink1, .la-letter-e.la-on .la-letter-e__fx-ink1 { animation: la-letter-e-write1 0.94s both, la-letter-e-weight1 0.94s both; }
+.la-letter-e:hover .la-letter-e__fx-ink2, .la-letter-e.la-on .la-letter-e__fx-ink2 { animation: la-letter-e-write2 0.94s both, la-letter-e-weight2 0.94s both; }
+@keyframes la-letter-e-write1 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.26% { opacity: 1; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  30.85%, 95.74% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.76%, 100% { opacity: 0; }
 }
-@keyframes la-letter-e-ink1 {
-  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: -.28; animation-timing-function: steps(1, end); }
-  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .001 2; stroke-dashoffset: -.28; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  21.85% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .44 2; stroke-dashoffset: -.28; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  36.36%, 49.23% { opacity: 1; stroke-width: 4.4; stroke-dasharray: .72 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+@keyframes la-letter-e-weight1 {
+  0%, 4.26% { stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.83%, 65.96% { stroke-width: 4.2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95.74%, 100% { stroke-width: 1.7; }
 }
-@keyframes la-letter-e-thin2 {
-  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  16.48% { stroke-dasharray: .45 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+@keyframes la-letter-e-write2 {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  30.85% { opacity: 1; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  47.87%, 95.74% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.76%, 100% { opacity: 0; }
 }
-@keyframes la-letter-e-ink2 {
-  0% { opacity: 0; stroke-width: 2; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  36.36% { opacity: 1; stroke-width: 2.4; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  49.23%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+@keyframes la-letter-e-weight2 {
+  0%, 30.85% { stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  40.43%, 65.96% { stroke-width: 4.2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95.74%, 100% { stroke-width: 1.7; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-e .la-letter-e__thin1, .la-letter-e .la-letter-e__fx-ink1, .la-letter-e .la-letter-e__thin2, .la-letter-e .la-letter-e__fx-ink2 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-e .la-letter-e__fx-ink1, .la-letter-e .la-letter-e__fx-ink2 { animation: none !important; } }
 `
 
 export function LetterEIcon({ size = 24, animate, className, ...props }: LetterEIconProps) {
@@ -59,8 +53,8 @@ export function LetterEIcon({ size = 24, animate, className, ...props }: LetterE
       {...props}
     >
       <style>{css}</style>
-      <path className="la-letter-e__thin1" pathLength={1} d="M18 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11" />
-      <path className="la-letter-e__thin2" pathLength={1} d="M6 12h8" />
+      <path d="M18 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11" />
+      <path d="M6 12h8" />
       <path className="la-letter-e__fx-ink1" pathLength={1} d="M18 4H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h11" />
       <path className="la-letter-e__fx-ink2" pathLength={1} d="M6 12h8" />
     </svg>

@@ -6,8 +6,9 @@ export interface DonutIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Glazed and sprinkled: dark glaze wells up over the donut, then sprinkles rain down on it one after another, tumbling as they
-// fall, until the whole ring is covered. The sprinkles are cut out of the glaze by a mask, so they stay crisp.
+// Glazed and sprinkled: dark glaze wells up over the donut, sprinkles rain down on it one after another until the
+// whole ring is covered, and the glaze runs off again. The sprinkles are cut out of the glaze by a mask, so they
+// stay crisp.
 const css = `
 .la-donut .la-donut__fx-glaze { opacity: 0; }
 .la-donut .la-donut__fx-sprinkle-1 { opacity: 0; transform-box: view-box; transform-origin: 7.7px 7.4px; }
@@ -26,9 +27,9 @@ const css = `
 @keyframes la-donut-fx-glaze {
   0% { opacity: 0; transform: translateY(24px); animation-timing-function: steps(1, end); }
   1.67% { opacity: 1; transform: translateY(24px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  25% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  85.83% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+  25%, 72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  97% { opacity: 1; transform: translateY(24px); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: translateY(24px); }
 }
 @keyframes la-donut-fx-sprinkle-1 {
   0% { opacity: 0; transform: translateY(-8.9px) rotate(-100deg); animation-timing-function: steps(1, end); }

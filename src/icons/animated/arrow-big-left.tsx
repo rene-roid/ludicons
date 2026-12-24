@@ -16,9 +16,9 @@ const css = `
 .la-arrow-big-left:hover .la-arrow-big-left__ink, .la-arrow-big-left.la-on .la-arrow-big-left__ink { animation: la-arrow-big-left-ink .95s both; }
 @keyframes la-arrow-big-left-shot {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  36%, 43% { transform: translateX(2.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51%, 63% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  32% { transform: translateX(2.4px); animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  52%, 58% { transform: translateX(-2.4px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-arrow-big-left-show {
   0% { opacity: 0; }
@@ -27,8 +27,8 @@ const css = `
 }
 @keyframes la-arrow-big-left-ink {
   0%, 2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  37%, 60% { transform: translateX(-19px); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
-  90%, 95.5% { transform: translateX(-38px); animation-timing-function: steps(1, end); }
+  36%, 52% { transform: translateX(-19px); animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  88%, 95.5% { transform: translateX(-38px); animation-timing-function: steps(1, end); }
   96%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-arrow-big-left .la-arrow-big-left__arrow, .la-arrow-big-left .la-arrow-big-left__fx-full, .la-arrow-big-left .la-arrow-big-left__ink { animation: none !important; } }

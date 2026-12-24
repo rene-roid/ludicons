@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface UserQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,35 +6,38 @@ export interface UserQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Unknown user: the person drops out of view and the question mark takes their place, full size; then it goes back to
-// its corner and the person comes up again, head first.
+// Who is it? The person fades to a dashed outline that turns slowly round the head while the question mark is written again
+// from the top; then the dashes close up into a person.
 const css = `
-.la-user-question-mark .la-user-question-mark__mark { transform-box: view-box; transform-origin: 19px 17px; }
-.la-user-question-mark:hover .la-user-question-mark__mark, .la-user-question-mark.la-on .la-user-question-mark__mark { animation: la-user-question-mark-mark 1s both; }
-.la-user-question-mark:hover .la-user-question-mark__head, .la-user-question-mark.la-on .la-user-question-mark__head { animation: la-user-question-mark-head 1s both; }
-.la-user-question-mark:hover .la-user-question-mark__shoulders, .la-user-question-mark.la-on .la-user-question-mark__shoulders { animation: la-user-question-mark-shoulders 1s both; }
-@keyframes la-user-question-mark-mark {
-  0%, 11% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31%, 50% { transform: translate(-8px, -5px) scale(2.1); stroke-width: 1.15; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  69%, 100% { transform: none; stroke-width: 2; }
-}
-@keyframes la-user-question-mark-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  17%, 61% { transform: translateY(20px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  88%, 100% { transform: none; }
+.la-user-question-mark:hover .la-user-question-mark__hook, .la-user-question-mark.la-on .la-user-question-mark__hook { animation: la-user-question-mark-hook 1.05s both; }
+.la-user-question-mark:hover .la-user-question-mark__shoulders, .la-user-question-mark.la-on .la-user-question-mark__shoulders { animation: la-user-question-mark-shoulders 1.05s both; }
+.la-user-question-mark:hover .la-user-question-mark__head, .la-user-question-mark.la-on .la-user-question-mark__head { animation: la-user-question-mark-head 1.05s both; }
+@keyframes la-user-question-mark-hook {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  16.19% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  16.29% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  21.9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.33%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-user-question-mark-shoulders {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  17%, 65% { transform: translateY(20px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  97%, 100% { transform: none; }
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  3.81% { stroke-width: 2; stroke-dasharray: 4.478 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.05%, 62.86% { stroke-width: 1.4; stroke-dasharray: 1.5 2.978; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.19% { stroke-width: 2; stroke-dasharray: 4.478 0; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  96.29%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-question-mark .la-user-question-mark__mark, .la-user-question-mark .la-user-question-mark__head, .la-user-question-mark .la-user-question-mark__shoulders { animation: none !important; } }
+@keyframes la-user-question-mark-head {
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  3.81% { stroke-width: 2; stroke-dasharray: 5.027 0; stroke-dashoffset: -1.257; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.05% { stroke-width: 1.4; stroke-dasharray: 1.4 3.627; stroke-dashoffset: -3.07; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  62.86% { stroke-width: 1.4; stroke-dasharray: 1.4 3.627; stroke-dashoffset: -8.097; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.19% { stroke-width: 2; stroke-dasharray: 5.027 0; stroke-dashoffset: -6.284; animation-timing-function: steps(1, end); }
+  96.29%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-question-mark .la-user-question-mark__hook, .la-user-question-mark .la-user-question-mark__shoulders, .la-user-question-mark .la-user-question-mark__head { animation: none !important; } }
 `
 
 export function UserQuestionMarkIcon({ size = 24, animate, className, ...props }: UserQuestionMarkIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const floorId = `la-user-question-mark-floor-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -50,19 +53,10 @@ export function UserQuestionMarkIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={floorId}>
-          <rect x="0" y="0" width="24" height="22" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${floorId})`}>
-        <path className="la-user-question-mark__shoulders" d="M13.15 15H8a4 4 0 0 0-4 4v2" />
-        <circle className="la-user-question-mark__head" cx="11" cy="7" r="4" />
-      </g>
-      <g className="la-user-question-mark__mark">
-        <path d="M18.988 21h.01" />
-        <path d="M19 17.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />
-      </g>
+      <path className="la-user-question-mark__shoulders" d="M13.15 15H8a4 4 0 0 0-4 4v2" />
+      <path d="M18.988 21h.01" />
+      <path className="la-user-question-mark__hook" pathLength={1} d="M19 17.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />
+      <circle className="la-user-question-mark__head" cx="11" cy="7" r="4" />
     </svg>
   )
 }

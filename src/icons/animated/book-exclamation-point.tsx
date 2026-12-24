@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BookExclamationPointIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,50 +8,46 @@ export interface BookExclamationPointIconProps extends Omit<SVGProps<SVGSVGEleme
 }
 
 // The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). Read
-// this! The whole cover lights up like an alarm, twice, with the exclamation mark jumping to attention in white
-// each time.
+// this: the exclamation mark jumps to attention, and as it lands ink spreads out from it over the whole cover, with
+// the mark in white; then the ink runs back into it.
 const css = `
 .la-book-exclamation-point .la-book-exclamation-point__fx-ink { opacity: 0; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__dip, .la-book-exclamation-point.la-on .la-book-exclamation-point__dip { animation: la-book-exclamation-point-dip 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__mark, .la-book-exclamation-point.la-on .la-book-exclamation-point__mark { animation: la-book-exclamation-point-mark 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__level, .la-book-exclamation-point.la-on .la-book-exclamation-point__level { animation: la-book-exclamation-point-level 1.15s both; }
-.la-book-exclamation-point:hover .la-book-exclamation-point__fx-ink, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-ink { animation: la-book-exclamation-point-ink 1.15s both; }
+.la-book-exclamation-point .la-book-exclamation-point__fx-reach { transform: scale(0); }
+.la-book-exclamation-point .la-book-exclamation-point__fx-ink, .la-book-exclamation-point .la-book-exclamation-point__fx-reach { transform-box: view-box; transform-origin: 12px 11px; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__dip, .la-book-exclamation-point.la-on .la-book-exclamation-point__dip { animation: la-book-exclamation-point-dip 1s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__mark, .la-book-exclamation-point.la-on .la-book-exclamation-point__mark { animation: la-book-exclamation-point-mark 1s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__fx-ink, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-ink { animation: la-book-exclamation-point-ink 1s both; }
+.la-book-exclamation-point:hover .la-book-exclamation-point__fx-reach, .la-book-exclamation-point.la-on .la-book-exclamation-point__fx-reach { animation: la-book-exclamation-point-reach 1s both; }
 @keyframes la-book-exclamation-point-dip {
-  0%, 15.65% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  19.57% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  32.17%, 53.91% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.83% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  70.43%, 100% { transform: none; }
+  0%, 25% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  30.5% { transform: translateY(.8px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44%, 100% { transform: none; }
 }
 @keyframes la-book-exclamation-point-mark {
-  0%, 5.22% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  11.3% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.52%, 43.48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.57% { transform: translateY(-1.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  54.78%, 100% { transform: none; }
-}
-@keyframes la-book-exclamation-point-level {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  5.22% { transform: translateY(-14.5px); animation-timing-function: steps(1, end); }
-  28.7% { transform: none; animation-timing-function: steps(1, end); }
-  43.48% { transform: translateY(-14.5px); animation-timing-function: steps(1, end); }
-  76.52%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  12% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  25%, 100% { transform: none; }
 }
 @keyframes la-book-exclamation-point-ink {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  5.22% { opacity: 1; transform: translateY(-14.5px); animation-timing-function: steps(1, end); }
-  28.7% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  43.48% { opacity: 1; transform: translateY(-14.5px); animation-timing-function: steps(1, end); }
-  76.52%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  25% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43%, 62% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  90% { opacity: 1; transform: scale(0); animation-timing-function: steps(1, end); }
+  91%, 100% { opacity: 0; transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-exclamation-point .la-book-exclamation-point__dip, .la-book-exclamation-point .la-book-exclamation-point__mark, .la-book-exclamation-point .la-book-exclamation-point__level, .la-book-exclamation-point .la-book-exclamation-point__fx-ink { animation: none !important; } }
+@keyframes la-book-exclamation-point-reach {
+  0%, 25% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  43%, 62% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  90%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-exclamation-point .la-book-exclamation-point__dip, .la-book-exclamation-point .la-book-exclamation-point__mark, .la-book-exclamation-point .la-book-exclamation-point__fx-ink, .la-book-exclamation-point .la-book-exclamation-point__fx-reach { animation: none !important; } }
 `
 
 export function BookExclamationPointIcon({ size = 24, animate, className, ...props }: BookExclamationPointIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const pageId = `la-book-exclamation-point-page-${uid}`
-  const dryId = `la-book-exclamation-point-dry-${uid}`
   const cutId = `la-book-exclamation-point-cut-${uid}`
+  const dryId = `la-book-exclamation-point-dry-${uid}`
 
   return (
     <svg
@@ -71,26 +68,25 @@ export function BookExclamationPointIcon({ size = 24, animate, className, ...pro
         <clipPath id={pageId}>
           <path d="M4.5 2.5h15V17h-15z" />
         </clipPath>
-        <clipPath id={dryId}>
-          <path className="la-book-exclamation-point__level" d="M0-8h24v24.5H0z" />
-        </clipPath>
         <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <g stroke="#000">
-            <g className="la-book-exclamation-point__mark">
-              <path d="M12 13h.01" />
-              <path d="M12 6v3" />
-            </g>
+          <g className="la-book-exclamation-point__mark" stroke="#000">
+            <path d="M12 13h.01" />
+            <path d="M12 6v3" />
           </g>
+        </mask>
+        <mask id={dryId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-book-exclamation-point__fx-reach" cx="12" cy="11" r="12" fill="#000" stroke="none" />
         </mask>
       </defs>
       <g className="la-book-exclamation-point__dip">
         <g mask={`url(#${cutId})`}>
           <g clipPath={`url(#${pageId})`}>
-            <path className="la-book-exclamation-point__fx-ink" fill="currentColor" stroke="none" d="M4 16.5h16v16H4z" />
+            <circle className="la-book-exclamation-point__fx-ink" cx="12" cy="11" r="12" fill="currentColor" stroke="none" />
           </g>
         </g>
-        <g clipPath={`url(#${dryId})`}>
+        <g mask={`url(#${dryId})`}>
           <g className="la-book-exclamation-point__mark">
             <path d="M12 13h.01" />
             <path d="M12 6v3" />

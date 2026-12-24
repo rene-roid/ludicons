@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface TouchpadIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,33 +6,31 @@ export interface TouchpadIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Used: a fingertip lands on the pad, swipes across it, stretching into a streak that catches up with it, and lifts;
-// then the left button is clicked, turning solid as the pad dips. The fingertip is a very short dash with fat round
-// caps running along its track.
+// Used: a fingertip comes down on the pad, glides across it and lifts off; then the left button is pressed, turning
+// solid as the pad gives a little, and is let go.
 const css = `
-.la-touchpad .la-touchpad__fx-finger, .la-touchpad .la-touchpad__fx-button { opacity: 0; }
-.la-touchpad:hover .la-touchpad__pad, .la-touchpad.la-on .la-touchpad__pad { animation: la-touchpad-dip 1.15s steps(1, end) both; }
-.la-touchpad:hover .la-touchpad__fx-finger, .la-touchpad.la-on .la-touchpad__fx-finger { animation: la-touchpad-touch 1.15s steps(1, end) both, la-touchpad-swipe 1.15s both; }
-.la-touchpad:hover .la-touchpad__fx-button, .la-touchpad.la-on .la-touchpad__fx-button { animation: la-touchpad-click 1.15s steps(1, end) both; }
-@keyframes la-touchpad-dip {
-  0% { transform: none; }
-  66% { transform: translateY(1px); }
-  82%, 100% { transform: none; }
+.la-touchpad .la-touchpad__fx-finger { opacity: 0; }
+.la-touchpad .la-touchpad__fx-button { transform-box: view-box; transform-origin: 7px 17px; transform: scale(0); }
+.la-touchpad:hover .la-touchpad__pad, .la-touchpad.la-on .la-touchpad__pad { animation: la-touchpad-pad 1.1s both; }
+.la-touchpad:hover .la-touchpad__fx-finger, .la-touchpad.la-on .la-touchpad__fx-finger { animation: la-touchpad-finger 1.1s both; }
+.la-touchpad:hover .la-touchpad__fx-button, .la-touchpad.la-on .la-touchpad__fx-button { animation: la-touchpad-button 1.1s both; }
+@keyframes la-touchpad-pad {
+  0%, 55.45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.55%, 71.82% { transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.55%, 100% { transform: none; }
 }
-@keyframes la-touchpad-touch {
-  0% { opacity: 0; }
-  6% { opacity: 1; }
-  58%, 100% { opacity: 0; }
+@keyframes la-touchpad-finger {
+  0%, 0% { opacity: 1; stroke-width: 0px; stroke-dasharray: .01 30; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  10% { opacity: 1; stroke-width: 5px; stroke-dasharray: .01 30; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.55% { opacity: 1; stroke-width: 5px; stroke-dasharray: 6 30; stroke-dashoffset: -2.2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  39.09%, 41.82% { opacity: 1; stroke-width: 5px; stroke-dasharray: .01 30; stroke-dashoffset: -10.35; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.64% { opacity: 1; stroke-width: 0px; stroke-dasharray: .01 30; stroke-dashoffset: -10.35; animation-timing-function: steps(1, end); }
+  53.73%, 100% { opacity: 0; stroke-width: 0px; }
 }
-@keyframes la-touchpad-swipe {
-  0%, 14% { stroke-dasharray: .01 30; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, .6, 1); }
-  28% { stroke-dasharray: 7 30; stroke-dashoffset: -1.5; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  46%, 100% { stroke-dasharray: .01 30; stroke-dashoffset: -10.35; }
-}
-@keyframes la-touchpad-click {
-  0% { opacity: 0; }
-  66% { opacity: 1; }
-  82%, 100% { opacity: 0; }
+@keyframes la-touchpad-button {
+  0%, 55.45% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.36%, 71.82% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94.55%, 100% { transform: scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-touchpad .la-touchpad__pad, .la-touchpad .la-touchpad__fx-finger, .la-touchpad .la-touchpad__fx-button { animation: none !important; } }
 `
@@ -57,7 +55,7 @@ export function TouchpadIcon({ size = 24, animate, className, ...props }: Touchp
         <rect width="20" height="16" x="2" y="4" rx="2" />
         <path d="M2 14h20" />
         <path d="M12 20v-6" />
-        <path className="la-touchpad__fx-button" fill="currentColor" d="M3 15h8v4H4a1 1 0 0 1-1-1z" />
+        <path className="la-touchpad__fx-button" fill="currentColor" stroke="none" d="M2 14h10v6H4a2 2 0 0 1-2-2z" />
         <path className="la-touchpad__fx-finger" strokeWidth={5} d="M6.8 9h10.4" />
       </g>
     </svg>

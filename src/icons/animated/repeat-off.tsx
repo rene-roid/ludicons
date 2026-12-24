@@ -27,9 +27,9 @@ const css = `
 .la-repeat-off:hover .la-repeat-off__gate, .la-repeat-off.la-on .la-repeat-off__gate { animation: la-repeat-off-gate 1.1s both; }
 .la-repeat-off:hover .la-repeat-off__slash, .la-repeat-off.la-on .la-repeat-off__slash { animation: la-repeat-off-slash 1.1s both; }
 @keyframes la-repeat-off-knock {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  71.82% { transform: translate(1px, 1px); animation-timing-function: steps(1, end); }
-  83.64%, 100% { transform: none; }
+  0%, 71% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  76% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96%, 100% { transform: none; }
 }
 @keyframes la-repeat-off-fit {
   0%, 10.91% { transform: none; stroke-width: 2; animation-timing-function: ease-in-out; }
@@ -42,9 +42,12 @@ const css = `
   71.82%, 100% { opacity: 1; }
 }
 @keyframes la-repeat-off-heal {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10% { opacity: 1; animation-timing-function: steps(1, end); }
-  15.45%, 100% { opacity: 0; }
+  0% { opacity: 1; stroke-dasharray: 0 1 0 5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  14% { opacity: 1; stroke-dasharray: .5 0 .5 5; animation-timing-function: steps(1, end); }
+  15.45% { opacity: 0; stroke-dasharray: .5 0 .5 5; animation-timing-function: steps(1, end); }
+  71.82% { opacity: 1; stroke-dasharray: .5 0 .5 5; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90% { opacity: 1; stroke-dasharray: 0 1 0 5; animation-timing-function: steps(1, end); }
+  90.1%, 100% { opacity: 0; stroke-dasharray: 0 1 0 5; }
 }
 @keyframes la-repeat-off-line {
   0% { opacity: 0; stroke-dasharray: 21.283px 200px; stroke-dashoffset: 0px; animation-timing-function: steps(1, end); }
@@ -114,7 +117,8 @@ export function RepeatOffIcon({ size = 24, animate, className, ...props }: Repea
           <path className="la-repeat-off__real" d="m21 6-4 4" />
           <path className="la-repeat-off__real" d="M3 11v-1a4 4 0 0 1 3.102-3.898" />
           <path className="la-repeat-off__real" d="m7 22-4-4" />
-          <path className="la-repeat-off__fx-heal" d="M6.102 6.102A4 4 0 0 1 7 6h4.656M20.829 15.159a4 4 0 0 1-2.931 2.739" />
+          <path className="la-repeat-off__fx-heal" pathLength={1} d="M6.102 6.102A4 4 0 0 1 7 6h4.656" />
+          <path className="la-repeat-off__fx-heal" pathLength={1} d="M20.829 15.159a4 4 0 0 1-2.931 2.739" />
           <path className="la-repeat-off__fx-line" d="M3 11v-1a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h14" />
           <path className="la-repeat-off__fx-line la-repeat-off__turned" d="M3 11v-1a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h14" />
           <path className="la-repeat-off__fx-pull-a" d="m17 2 4 4-4 4" />

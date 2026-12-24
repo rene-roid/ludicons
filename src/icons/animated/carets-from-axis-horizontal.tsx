@@ -6,8 +6,8 @@ export interface CaretsFromAxisHorizontalIconProps extends Omit<SVGProps<SVGSVGE
   animate?: boolean
 }
 
-// Loaded and fired from the axis: both carets press up against it and ink runs out of it into them until they are
-// solid; then they are shot off to their places, and the ink runs on out through their tips.
+// Charged at the axis and sent out: both carets draw in towards it and fill up from its side, move out solid a little
+// past their places, and empty through their tips as they settle back.
 const css = `
 .la-carets-from-axis-horizontal .la-carets-from-axis-horizontal__fx-ink-lo, .la-carets-from-axis-horizontal .la-carets-from-axis-horizontal__fx-ink-hi { opacity: 0; }
 .la-carets-from-axis-horizontal:hover .la-carets-from-axis-horizontal__axis, .la-carets-from-axis-horizontal.la-on .la-carets-from-axis-horizontal__axis { animation: la-carets-from-axis-horizontal-axis 0.92s both; }
@@ -17,18 +17,18 @@ const css = `
 .la-carets-from-axis-horizontal:hover .la-carets-from-axis-horizontal__fx-ink-hi, .la-carets-from-axis-horizontal.la-on .la-carets-from-axis-horizontal__fx-ink-hi { animation: la-carets-from-axis-horizontal-ink-hi 0.92s both; }
 @keyframes la-carets-from-axis-horizontal-axis {
   0%, 19.57% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45.65%, 47.83% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  45.65%, 47.83% { stroke-width: 2.6px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   60.87%, 100% { stroke-width: 2px; }
 }
 @keyframes la-carets-from-axis-horizontal-lo {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  22.83%, 46.74% { transform: translateY(2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  22.83%, 46.74% { transform: translateY(1.1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   58.7%, 69.57% { transform: translateY(-0.95px); animation-timing-function: ease-in-out; }
   95.65%, 100% { transform: none; }
 }
 @keyframes la-carets-from-axis-horizontal-hi {
   0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  22.83%, 46.74% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  22.83%, 46.74% { transform: translateY(-1.1px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
   58.7%, 69.57% { transform: translateY(0.95px); animation-timing-function: ease-in-out; }
   95.65%, 100% { transform: none; }
 }

@@ -7,7 +7,8 @@ export interface PowerOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
 }
 
 // Powered on, then cut off: the slash pulls back, the healed power key boots like its sibling (the upright goes in,
-// the ring spins, the button lights up solid), and the slash strikes through it and kills the light.
+// the ring spins, the button lights up solid), and the slash strikes through it: the light
+// opens up from the middle and is gone.
 const css = `
 .la-power-off .la-power-off__fx-on, .la-power-off .la-power-off__fx-light { opacity: 0; }
 .la-power-off .la-power-off__fx-ring, .la-power-off .la-power-off__fx-stem { opacity: 0; }
@@ -20,6 +21,8 @@ const css = `
 .la-power-off:hover .la-power-off__fx-stem, .la-power-off.la-on .la-power-off__fx-stem { animation: la-power-off-fx-stem 1.2s both; }
 .la-power-off:hover .la-power-off__fx-ring, .la-power-off.la-on .la-power-off__fx-ring { animation: la-power-off-fx-ring 1.2s both; }
 .la-power-off:hover .la-power-off__fx-light, .la-power-off.la-on .la-power-off__fx-light { animation: la-power-off-fx-light 1.2s both; }
+.la-power-off .la-power-off__hole { transform-box: view-box; transform-origin: 12px 13px; }
+.la-power-off:hover .la-power-off__hole, .la-power-off.la-on .la-power-off__hole { animation: la-power-off-hole 1.2s both; }
 @keyframes la-power-off-slash {
   0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   14% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; opacity: 1; animation-timing-function: steps(1, end); }
@@ -35,12 +38,12 @@ const css = `
 @keyframes la-power-off-off {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   14% { opacity: 0; animation-timing-function: steps(1, end); }
-  76%, 100% { opacity: 1; }
+  67%, 100% { opacity: 1; }
 }
 @keyframes la-power-off-fx-on {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   14% { opacity: 1; animation-timing-function: steps(1, end); }
-  76%, 100% { opacity: 0; }
+  98%, 100% { opacity: 0; }
 }
 @keyframes la-power-off-fx-stem {
   0%, 14% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
@@ -55,10 +58,14 @@ const css = `
 @keyframes la-power-off-fx-light {
   0% { opacity: 0; transform: scale(.45); animation-timing-function: steps(1, end); }
   51% { opacity: 1; transform: scale(.45); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 76% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  76.1%, 100% { opacity: 0; transform: none; }
+  58%, 97% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-power-off .la-power-off__slash, .la-power-off .la-power-off__cut, .la-power-off .la-power-off__off, .la-power-off .la-power-off__fx-on, .la-power-off .la-power-off__fx-stem, .la-power-off .la-power-off__fx-ring, .la-power-off .la-power-off__fx-light { animation: none !important; } }
+@keyframes la-power-off-hole {
+  0%, 72% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-power-off .la-power-off__slash, .la-power-off .la-power-off__cut, .la-power-off .la-power-off__off, .la-power-off .la-power-off__fx-on, .la-power-off .la-power-off__fx-stem, .la-power-off .la-power-off__fx-ring, .la-power-off .la-power-off__fx-light, .la-power-off .la-power-off__hole { animation: none !important; } }
 `
 
 export function PowerOffIcon({ size = 24, animate, className, ...props }: PowerOffIconProps) {
@@ -85,6 +92,7 @@ export function PowerOffIcon({ size = 24, animate, className, ...props }: PowerO
         <mask id={stemId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" stroke="none" />
           <path d="M12 0v12" stroke="black" strokeWidth={5.6} />
+          <circle className="la-power-off__hole" cx="12" cy="13" r="10.5" fill="black" stroke="none" />
         </mask>
         <mask id={cutId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="white" stroke="none" />

@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SpaceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,59 +6,38 @@ export interface SpaceIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Two letters are typed too close together; the space bar is hit hard, sinks and lights up, and the thump throws them
-// apart, one to each end of it, with a proper space in between. Then they are deleted and the key comes back up.
+// The space bar: two letters come up side by side, the bar is pressed and they move apart to leave a space between
+// them; then they sink back behind it.
 const css = `
-.la-space .la-space__fx-a, .la-space .la-space__fx-b, .la-space .la-space__fx-key { opacity: 0; }
-.la-space:hover .la-space__key, .la-space.la-on .la-space__key { animation: la-space-key 1.12s both; }
-.la-space:hover .la-space__fx-key, .la-space.la-on .la-space__fx-key { animation: la-space-prop-key 1.12s both; }
-.la-space:hover .la-space__fx-a, .la-space.la-on .la-space__fx-a { animation: la-space-prop-a 1.12s both; }
-.la-space:hover .la-space__fx-b, .la-space.la-on .la-space__fx-b { animation: la-space-prop-b 1.12s both; }
-@keyframes la-space-key {
-  0% { transform: none; animation-timing-function: linear; }
-  24.11% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  30.36% { transform: translateY(2.6px); animation-timing-function: linear; }
-  41.96% { transform: translateY(2.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  57.14%, 100% { transform: none; }
+.la-space .la-space__fx-a { opacity: 0; }
+.la-space .la-space__fx-b { opacity: 0; }
+.la-space:hover .la-space__bar, .la-space.la-on .la-space__bar { animation: la-space-bar 1.05s both; }
+.la-space:hover .la-space__fx-a, .la-space.la-on .la-space__fx-a { animation: la-space-fx-a 1.05s both; }
+.la-space:hover .la-space__fx-b, .la-space.la-on .la-space__fx-b { animation: la-space-fx-b 1.05s both; }
+@keyframes la-space-bar {
+  0%, 31.43% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  40%, 45.71% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68.57%, 100% { transform: none; }
 }
-@keyframes la-space-prop-key {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  29.46% { opacity: 1; animation-timing-function: steps(1, end); }
-  50% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-space-fx-a {
+  0% { opacity: 1; transform: translate(0px, 12px); animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  24.76%, 36.19% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.19%, 68.57% { opacity: 1; transform: translate(-3px, 0px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  93.33% { opacity: 1; transform: translate(-3px, 12px); animation-timing-function: steps(1, end); }
+  93.81%, 100% { opacity: 0; transform: translate(-3px, 12px); }
 }
-@keyframes la-space-prop-a {
-  0% { opacity: 0; transform: translate(0px, 0px); animation-timing-function: steps(1, end); }
-  4.46%, 30.36% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: linear; }
-  32.81% { opacity: 1; transform: translate(-1.45px, -0.92px); animation-timing-function: linear; }
-  35.27% { opacity: 1; transform: translate(-2.54px, -1.57px); animation-timing-function: linear; }
-  37.72% { opacity: 1; transform: translate(-3.33px, -1.97px); animation-timing-function: linear; }
-  40.18% { opacity: 1; transform: translate(-3.85px, -2.1px); animation-timing-function: linear; }
-  42.63% { opacity: 1; transform: translate(-4.17px, -1.97px); animation-timing-function: linear; }
-  45.09% { opacity: 1; transform: translate(-4.33px, -1.57px); animation-timing-function: linear; }
-  47.54% { opacity: 1; transform: translate(-4.39px, -0.92px); animation-timing-function: linear; }
-  50% { opacity: 1; transform: translate(-4.4px, 0px); animation-timing-function: linear; }
-  85.71% { opacity: 1; transform: translate(-4.4px, 0px); animation-timing-function: steps(1, end); }
-  85.8%, 100% { opacity: 0; transform: translate(-4.4px, 0px); }
+@keyframes la-space-fx-b {
+  0% { opacity: 1; transform: translate(0px, 12px); animation-timing-function: cubic-bezier(.3, .3, .3, 1); }
+  24.76%, 36.19% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56.19%, 68.57% { opacity: 1; transform: translate(3px, 0px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  93.33% { opacity: 1; transform: translate(3px, 12px); animation-timing-function: steps(1, end); }
+  93.81%, 100% { opacity: 0; transform: translate(3px, 12px); }
 }
-@keyframes la-space-prop-b {
-  0% { opacity: 0; transform: translate(0px, 0px); animation-timing-function: steps(1, end); }
-  13.39%, 30.36% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: linear; }
-  32.81% { opacity: 1; transform: translate(1.39px, -0.92px); animation-timing-function: linear; }
-  35.27% { opacity: 1; transform: translate(2.43px, -1.57px); animation-timing-function: linear; }
-  37.72% { opacity: 1; transform: translate(3.17px, -1.97px); animation-timing-function: linear; }
-  40.18% { opacity: 1; transform: translate(3.68px, -2.1px); animation-timing-function: linear; }
-  42.63% { opacity: 1; transform: translate(3.98px, -1.97px); animation-timing-function: linear; }
-  45.09% { opacity: 1; transform: translate(4.13px, -1.57px); animation-timing-function: linear; }
-  47.54% { opacity: 1; transform: translate(4.19px, -0.92px); animation-timing-function: linear; }
-  50% { opacity: 1; transform: translate(4.2px, 0px); animation-timing-function: linear; }
-  78.57% { opacity: 1; transform: translate(4.2px, 0px); animation-timing-function: steps(1, end); }
-  78.66%, 100% { opacity: 0; transform: translate(4.2px, 0px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-space .la-space__key, .la-space .la-space__fx-key, .la-space .la-space__fx-a, .la-space .la-space__fx-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-space .la-space__bar, .la-space .la-space__fx-a, .la-space .la-space__fx-b { animation: none !important; } }
 `
 
 export function SpaceIcon({ size = 24, animate, className, ...props }: SpaceIconProps) {
+  const id = `la-space-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -74,12 +53,16 @@ export function SpaceIcon({ size = 24, animate, className, ...props }: SpaceIcon
       {...props}
     >
       <style>{css}</style>
-      <g className="la-space__key">
-        <path d="M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1" />
-        <path className="la-space__fx-key" fill="currentColor" d="M22 16.4V18c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1.6z" />
+      <defs>
+        <clipPath id={`${id}-above`}>
+          <rect y="2" width="24" height="13.6" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${id}-above)`}>
+        <path className="la-space__fx-a" d="m4.8 13.5 3-8 3 8M5.9 10.8h3.8" />
+        <path className="la-space__fx-b" d="M14 5.5v8h2.6a2.1 2.1 0 0 0 0-4.2H14h2.2a1.9 1.9 0 0 0 0-3.8z" />
       </g>
-      <path className="la-space__fx-a" d="m6.4 12.6 2.5-7.8 2.5 7.8M7.2 10.2h3.4" />
-      <path className="la-space__fx-b" d="M13.8 4.8h1.8a1.9 1.9 0 0 1 0 3.8h-1.8zM13.8 8.6h2.2a2 2 0 0 1 0 4h-2.2z" />
+      <path className="la-space__bar" d="M22 17v1c0 .5-.5 1-1 1H3c-.5 0-1-.5-1-1v-1" />
     </svg>
   )
 }

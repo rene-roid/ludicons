@@ -40,7 +40,7 @@ const css = `
 }
 @keyframes la-shield-lock-hole {
   0% { transform: scale(0); animation-timing-function: steps(1, end); }
-  66% { transform: scale(.35); animation-timing-function: cubic-bezier(.4, 0, .7, 1); }
+  62% { transform: scale(.24); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
   88%, 100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { .la-shield-lock .la-shield-lock__body, .la-shield-lock .la-shield-lock__shackle, .la-shield-lock .la-shield-lock__fx-solid, .la-shield-lock .la-shield-lock__flood, .la-shield-lock .la-shield-lock__hole { animation: none !important; } }

@@ -6,8 +6,9 @@ export interface EarthLockIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Locked in place: the shackle swings open and the Earth, let go, leans over and turns freely; the shackle snaps shut and
-// the Earth is stopped dead, back upright, with a clunk (shared with globe-lock).
+// Locked in place: the shackle swings open and the Earth, let go, leans over and turns once all the way round, the
+// continents drifting across it; it comes to rest upright and the shackle clicks shut. The map is one unrolled lap,
+// 30 units long, repeated and clipped by the disc.
 const css = `
 .la-earth-lock .la-earth-lock__fx-globe, .la-earth-lock .la-earth-lock__fx-line, .la-earth-lock .la-earth-lock__fx-map { opacity: 0; }
 .la-earth-lock .la-earth-lock__axis { transform-box: view-box; transform-origin: 12px 12px; }
@@ -16,47 +17,39 @@ const css = `
 .la-earth-lock:hover .la-earth-lock__fx-line, .la-earth-lock.la-on .la-earth-lock__fx-line { animation: la-earth-lock-fx-globe 1.15s steps(1, end) both; }
 .la-earth-lock:hover .la-earth-lock__axis, .la-earth-lock.la-on .la-earth-lock__axis { animation: la-earth-lock-tilt 1.15s both; }
 .la-earth-lock:hover .la-earth-lock__fx-map, .la-earth-lock.la-on .la-earth-lock__fx-map { animation: la-earth-lock-turn 1.15s both; }
-.la-earth-lock:hover .la-earth-lock__body, .la-earth-lock.la-on .la-earth-lock__body { animation: la-earth-lock-jolt 1.15s both; }
 .la-earth-lock:hover .la-earth-lock__lock, .la-earth-lock.la-on .la-earth-lock__lock { animation: la-earth-lock-lock 1.15s both; }
 .la-earth-lock .la-earth-lock__shackle { transform-box: view-box; transform-origin: 20px 6px; }
 .la-earth-lock:hover .la-earth-lock__shackle, .la-earth-lock.la-on .la-earth-lock__shackle { animation: la-earth-lock-shackle 1.15s both; }
 @keyframes la-earth-lock-art {
   0% { opacity: 1; }
-  6% { opacity: 0; }
-  73%, 100% { opacity: 1; }
+  5% { opacity: 0; }
+  85%, 100% { opacity: 1; }
 }
 @keyframes la-earth-lock-fx-globe {
   0% { opacity: 0; }
-  6% { opacity: 1; }
-  73%, 100% { opacity: 0; }
+  5% { opacity: 1; }
+  85%, 100% { opacity: 0; }
 }
 @keyframes la-earth-lock-tilt {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  42%, 70% { transform: rotate(13deg); animation-timing-function: linear; }
-  73%, 100% { transform: none; }
+  0%, 10.43% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  36.52%, 50.43% { transform: rotate(13deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  82.61%, 100% { transform: none; }
 }
 @keyframes la-earth-lock-turn {
-  0%, 5% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
-  18% { opacity: 1; transform: translateX(-2px); animation-timing-function: cubic-bezier(.45, 0, .75, .75); }
-  72%, 100% { opacity: 1; transform: translateX(30px); }
-}
-@keyframes la-earth-lock-jolt {
-  0%, 71% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: translate(-1px, 1px); animation-timing-function: steps(1, end); }
-  80%, 100% { transform: none; }
+  0%, 7.83% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  83.48%, 100% { opacity: 1; transform: translateX(30px); }
 }
 @keyframes la-earth-lock-lock {
-  0%, 71% { transform: none; animation-timing-function: steps(1, end); }
-  72% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  80% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  94%, 100% { transform: none; }
+  0%, 86.96% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.3% { transform: translateY(.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  98.26%, 100% { transform: none; }
 }
 @keyframes la-earth-lock-shackle {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16%, 63% { transform: rotate(36deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  72%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15.65%, 73.91% { transform: rotate(36deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  88.7%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-earth-lock .la-earth-lock__art, .la-earth-lock .la-earth-lock__fx-globe, .la-earth-lock .la-earth-lock__fx-line, .la-earth-lock .la-earth-lock__axis, .la-earth-lock .la-earth-lock__fx-map, .la-earth-lock .la-earth-lock__body, .la-earth-lock .la-earth-lock__lock, .la-earth-lock .la-earth-lock__shackle { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-earth-lock .la-earth-lock__art, .la-earth-lock .la-earth-lock__fx-globe, .la-earth-lock .la-earth-lock__fx-line, .la-earth-lock .la-earth-lock__axis, .la-earth-lock .la-earth-lock__fx-map, .la-earth-lock .la-earth-lock__lock, .la-earth-lock .la-earth-lock__shackle { animation: none !important; } }
 `
 
 export function EarthLockIcon({ size = 24, animate, className, ...props }: EarthLockIconProps) {

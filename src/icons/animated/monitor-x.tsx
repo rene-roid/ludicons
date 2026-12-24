@@ -25,8 +25,8 @@ const css = `
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   11.58% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
   11.68% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.95; animation-timing-function: steps(1, end); }
-  42.11% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.4, 0, .7, 1); }
-  52.63%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  40% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  54%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-monitor-x-size {
   0% { transform: none; animation-timing-function: steps(1, end); }
@@ -35,12 +35,12 @@ const css = `
   92.63%, 100% { transform: none; }
 }
 @keyframes la-monitor-x-knock {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  33.68% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.58% { transform: none; animation-timing-function: steps(1, end); }
-  51.58% { transform: translateY(1px); animation-timing-function: linear; }
-  58.95% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75.79%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: linear; }
+  27% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, 1); }
+  35% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .7, 1); }
+  53%, 60% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  78%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-monitor-x .la-monitor-x__one, .la-monitor-x .la-monitor-x__two, .la-monitor-x .la-monitor-x__x, .la-monitor-x .la-monitor-x__monitor { animation: none !important; } }
 `

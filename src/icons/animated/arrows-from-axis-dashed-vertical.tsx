@@ -6,82 +6,55 @@ export interface ArrowsFromAxisDashedVerticalIconProps extends Omit<SVGProps<SVG
   animate?: boolean
 }
 
-// A lit fuse: the dashes burn down from both ends toward the centre while the arrows tremble, then it blows: the arrows are blasted out into the edges and squash against them, and the fuse grows back from the middle.
+// Out of the axis: both arrows are drawn back until they stand on the axis as its dashes close up; then each head shoots out
+// pulling its shaft from the axis, and the shaft lets go behind it.
 const css = `
-.la-arrows-from-axis-dashed-vertical__arrow-a { transform-box: fill-box; transform-origin: 0% 50%; }
-.la-arrows-from-axis-dashed-vertical__arrow-b { transform-box: fill-box; transform-origin: 100% 50%; }
-.la-arrows-from-axis-dashed-vertical__dash-o1, .la-arrows-from-axis-dashed-vertical__dash-i1 { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-arrows-from-axis-dashed-vertical__dash-o2, .la-arrows-from-axis-dashed-vertical__dash-i2 { transform-box: fill-box; transform-origin: 50% 0%; }
-.la-arrows-from-axis-dashed-vertical__fx-spark, .la-arrows-from-axis-dashed-vertical__fx-spark-a, .la-arrows-from-axis-dashed-vertical__fx-spark-b, .la-arrows-from-axis-dashed-vertical__fx-boom { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__arrow-a, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__arrow-a { animation: la-arrows-from-axis-dashed-vertical-blast-a 1.15s both; }
-.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__arrow-b, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__arrow-b { animation: la-arrows-from-axis-dashed-vertical-blast-b 1.15s both; }
-.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-o1, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-o1, .la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-o2, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-o2 { animation: la-arrows-from-axis-dashed-vertical-burn-outer 1.15s both; }
-.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-i1, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-i1, .la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-i2, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-i2 { animation: la-arrows-from-axis-dashed-vertical-burn-inner 1.15s both; }
-.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__fx-spark-a, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__fx-spark-a { animation: la-arrows-from-axis-dashed-vertical-spark-a 1.15s linear both; }
-.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__fx-spark-b, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__fx-spark-b { animation: la-arrows-from-axis-dashed-vertical-spark-b 1.15s linear both; }
-.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__fx-boom, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__fx-boom { animation: la-arrows-from-axis-dashed-vertical-boom 1.15s ease-out both; }
-@keyframes la-arrows-from-axis-dashed-vertical-blast-a {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  8% { transform: translateX(0.35px); animation-timing-function: ease-in-out; }
-  12% { transform: translateX(-0.25px); animation-timing-function: ease-in-out; }
-  16% { transform: translateX(0.35px); animation-timing-function: ease-in-out; }
-  20% { transform: translateX(-0.25px); animation-timing-function: ease-in-out; }
-  24% { transform: translateX(0.35px); animation-timing-function: ease-in-out; }
-  28% { transform: translateX(-0.25px); animation-timing-function: ease-in-out; }
-  32% { transform: translateX(0.4px); animation-timing-function: ease-in-out; }
-  36% { transform: translateX(0.7px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  39% { transform: translateX(0.1px) scale(1.22, 0.88); animation-timing-function: linear; }
-  43% { transform: translateX(-0.8px) scale(0.72, 1.16); animation-timing-function: ease-out; }
-  62%, 100% { transform: none; }
+.la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__fx-shaft { opacity: 0; }
+.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__arrow-a, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__arrow-a { animation: la-arrows-from-axis-dashed-vertical-arrow-a 0.9s both; }
+.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__arrow-b, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__arrow-b { animation: la-arrows-from-axis-dashed-vertical-arrow-b 0.9s both; }
+.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__fx-shaft, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__fx-shaft { animation: la-arrows-from-axis-dashed-vertical-shaft 0.9s both; }
+.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-a, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-a { animation: la-arrows-from-axis-dashed-vertical-dash-a 0.9s both; }
+.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-b, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-b { animation: la-arrows-from-axis-dashed-vertical-dash-b 0.9s both; }
+.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-c, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-c { animation: la-arrows-from-axis-dashed-vertical-dash-c 0.9s both; }
+.la-arrows-from-axis-dashed-vertical:hover .la-arrows-from-axis-dashed-vertical__dash-d, .la-arrows-from-axis-dashed-vertical.la-on .la-arrows-from-axis-dashed-vertical__dash-d { animation: la-arrows-from-axis-dashed-vertical-dash-d 0.9s both; }
+@keyframes la-arrows-from-axis-dashed-vertical-arrow-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25%, 35% { transform: translateX(4px); animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-arrows-from-axis-dashed-vertical-blast-b {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  8% { transform: translateX(-0.35px); animation-timing-function: ease-in-out; }
-  12% { transform: translateX(0.25px); animation-timing-function: ease-in-out; }
-  16% { transform: translateX(-0.35px); animation-timing-function: ease-in-out; }
-  20% { transform: translateX(0.25px); animation-timing-function: ease-in-out; }
-  24% { transform: translateX(-0.35px); animation-timing-function: ease-in-out; }
-  28% { transform: translateX(0.25px); animation-timing-function: ease-in-out; }
-  32% { transform: translateX(-0.4px); animation-timing-function: ease-in-out; }
-  36% { transform: translateX(-0.7px); animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
-  39% { transform: translateX(-0.1px) scale(1.22, 0.88); animation-timing-function: linear; }
-  43% { transform: translateX(0.8px) scale(0.72, 1.16); animation-timing-function: ease-out; }
-  62%, 100% { transform: none; }
+@keyframes la-arrows-from-axis-dashed-vertical-arrow-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25%, 35% { transform: translateX(-4px); animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-arrows-from-axis-dashed-vertical-burn-outer {
-  0%, 4% { transform: none; animation-timing-function: linear; }
-  16%, 46% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  64%, 100% { transform: none; }
+@keyframes la-arrows-from-axis-dashed-vertical-shaft {
+  0% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  30% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: linear; }
+  52% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  88% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: -1.05; animation-timing-function: steps(1, end); }
+  88.2%, 100% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: -1.05; }
 }
-@keyframes la-arrows-from-axis-dashed-vertical-burn-inner {
-  0%, 18% { transform: none; animation-timing-function: linear; }
-  32%, 40% { transform: scaleY(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56%, 100% { transform: none; }
+@keyframes la-arrows-from-axis-dashed-vertical-dash-a {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25%, 35% { transform: translateY(2px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-arrows-from-axis-dashed-vertical-spark-a {
-  0%, 4% { transform: scale(0.85); opacity: 0; }
-  5% { transform: scale(1.25); opacity: 1; }
-  16% { transform: translate(0px, 2px) scale(0.85); opacity: 1; }
-  18% { transform: translate(0px, 6px) scale(1.25); opacity: 1; }
-  32% { transform: translate(0px, 8px) scale(0.85); opacity: 1; }
-  35% { transform: translate(0px, 7.2px) scale(1.25); opacity: 1; }
-  37%, 100% { transform: translate(0px, 7.2px) scale(0.85); opacity: 0; }
+@keyframes la-arrows-from-axis-dashed-vertical-dash-b {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25%, 35% { transform: translateY(1px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-arrows-from-axis-dashed-vertical-spark-b {
-  0%, 4% { transform: scale(0.85); opacity: 0; }
-  5% { transform: scale(1.25); opacity: 1; }
-  16% { transform: translate(0px, -2px) scale(0.85); opacity: 1; }
-  18% { transform: translate(0px, -6px) scale(1.25); opacity: 1; }
-  32% { transform: translate(0px, -8px) scale(0.85); opacity: 1; }
-  35% { transform: translate(0px, -7.2px) scale(1.25); opacity: 1; }
-  37%, 100% { transform: translate(0px, -7.2px) scale(0.85); opacity: 0; }
+@keyframes la-arrows-from-axis-dashed-vertical-dash-c {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25%, 35% { transform: translateY(-1px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  66%, 100% { transform: none; }
 }
-@keyframes la-arrows-from-axis-dashed-vertical-boom {
-  0%, 34% { transform: scale(.3); opacity: 0; }
-  37% { transform: scale(.5); opacity: 1; }
-  56%, 100% { transform: scale(1.3); opacity: 0; }
+@keyframes la-arrows-from-axis-dashed-vertical-dash-d {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  25%, 35% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  66%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__arrow-a, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__arrow-b, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-i1, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-i2, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-o1, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-o2, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__fx-boom, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__fx-spark-a, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__fx-spark-b { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__arrow-a, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__arrow-b, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__fx-shaft, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-a, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-b, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-c, .la-arrows-from-axis-dashed-vertical .la-arrows-from-axis-dashed-vertical__dash-d { animation: none !important; } }
 `
 
 export function ArrowsFromAxisDashedVerticalIcon({ size = 24, animate, className, ...props }: ArrowsFromAxisDashedVerticalIconProps) {
@@ -100,18 +73,17 @@ export function ArrowsFromAxisDashedVerticalIcon({ size = 24, animate, className
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-arrows-from-axis-dashed-vertical__fx-spark la-arrows-from-axis-dashed-vertical__fx-spark-a" cx="12" cy="2" r="1.2" fill="currentColor" stroke="none" />
-      <circle className="la-arrows-from-axis-dashed-vertical__fx-spark la-arrows-from-axis-dashed-vertical__fx-spark-b" cx="12" cy="22" r="1.2" fill="currentColor" stroke="none" />
-      <circle className="la-arrows-from-axis-dashed-vertical__fx-boom" cx="12" cy="12" r="1.5" strokeWidth={1.5} />
-      <path className="la-arrows-from-axis-dashed-vertical__dash-o1" d="M12 4V2" />
-      <path className="la-arrows-from-axis-dashed-vertical__dash-i1" d="M12 10V8" />
-      <path className="la-arrows-from-axis-dashed-vertical__dash-i2" d="M12 16v-2" />
-      <path className="la-arrows-from-axis-dashed-vertical__dash-o2" d="M12 22v-2" />
-      <g className="la-arrows-from-axis-dashed-vertical__arrow la-arrows-from-axis-dashed-vertical__arrow-a">
+      <path className="la-arrows-from-axis-dashed-vertical__dash-a" d="M12 4V2" />
+      <path className="la-arrows-from-axis-dashed-vertical__dash-b" d="M12 10V8" />
+      <path className="la-arrows-from-axis-dashed-vertical__dash-c" d="M12 16v-2" />
+      <path className="la-arrows-from-axis-dashed-vertical__dash-d" d="M12 22v-2" />
+      <path className="la-arrows-from-axis-dashed-vertical__fx-shaft" pathLength={1} d="M12 12H8" />
+      <path className="la-arrows-from-axis-dashed-vertical__fx-shaft" pathLength={1} d="M12 12h4" />
+      <g className="la-arrows-from-axis-dashed-vertical__arrow-a">
         <path d="M8 12H2" />
         <path d="m5 15-3-3 3-3" />
       </g>
-      <g className="la-arrows-from-axis-dashed-vertical__arrow la-arrows-from-axis-dashed-vertical__arrow-b">
+      <g className="la-arrows-from-axis-dashed-vertical__arrow-b">
         <path d="M22 12h-6" />
         <path d="m19 15 3-3-3-3" />
       </g>

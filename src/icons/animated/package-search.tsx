@@ -35,9 +35,9 @@ const css = `
 @keyframes la-package-search-found {
   0% { opacity: 0; transform: scale(.05); animation-timing-function: steps(1, end); }
   44.76% { opacity: 1; transform: scale(.05); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60.95%, 80% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  96.19% { opacity: 1; transform: scale(.05); animation-timing-function: steps(1, end); }
-  96.29%, 100% { opacity: 0; transform: scale(.05); }
+  60.95%, 70% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  97% { opacity: 1; transform: scale(.05); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: scale(.05); }
 }
 @media (prefers-reduced-motion: reduce) { .la-package-search .la-package-search__lens, .la-package-search .la-package-search__cut, .la-package-search .la-package-search__fx-whole, .la-package-search .la-package-search__fx-found { animation: none !important; } }
 `

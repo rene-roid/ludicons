@@ -7,17 +7,16 @@ export interface BookUserPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>, 
 }
 
 // The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). The
-// person on it comes up close to see who is there, until their face fills the cover, breaks into a smile, winks at
+// person on it comes up close to see who is there, until their face fills the cover, winks at
 // you and steps back into the picture.
 const css = `
-.la-book-user-playful .la-book-user-playful__fx-body, .la-book-user-playful .la-book-user-playful__fx-face, .la-book-user-playful .la-book-user-playful__fx-eyes, .la-book-user-playful .la-book-user-playful__fx-smile { opacity: 0; }
+.la-book-user-playful .la-book-user-playful__fx-body, .la-book-user-playful .la-book-user-playful__fx-face, .la-book-user-playful .la-book-user-playful__fx-eyes { opacity: 0; }
 .la-book-user-playful .la-book-user-playful__fx-face { transform-box: view-box; transform-origin: 12px 9.3px; }
 .la-book-user-playful:hover .la-book-user-playful__dip, .la-book-user-playful.la-on .la-book-user-playful__dip { animation: la-book-user-playful-dip 1.25s both; }
 .la-book-user-playful:hover .la-book-user-playful__person, .la-book-user-playful.la-on .la-book-user-playful__person { animation: la-book-user-playful-person 1.25s both; }
 .la-book-user-playful:hover .la-book-user-playful__fx-face, .la-book-user-playful.la-on .la-book-user-playful__fx-face { animation: la-book-user-playful-face 1.25s both; }
 .la-book-user-playful:hover .la-book-user-playful__fx-body, .la-book-user-playful.la-on .la-book-user-playful__fx-body { animation: la-book-user-playful-body 1.25s both; }
 .la-book-user-playful:hover .la-book-user-playful__fx-eyes, .la-book-user-playful.la-on .la-book-user-playful__fx-eyes { animation: la-book-user-playful-eyes 1.25s both; }
-.la-book-user-playful:hover .la-book-user-playful__fx-smile, .la-book-user-playful.la-on .la-book-user-playful__fx-smile { animation: la-book-user-playful-smile 1.25s both; }
 .la-book-user-playful:hover .la-book-user-playful__fx-eyes-wink, .la-book-user-playful.la-on .la-book-user-playful__fx-eyes-wink { animation: la-book-user-playful-eyes-wink 1.25s both; }
 .la-book-user-playful:hover .la-book-user-playful__fx-eyes-open, .la-book-user-playful.la-on .la-book-user-playful__fx-eyes-open { animation: la-book-user-playful-eyes-open 1.25s both; }
 @keyframes la-book-user-playful-dip {
@@ -51,11 +50,6 @@ const css = `
   21.6% { opacity: 1; animation-timing-function: steps(1, end); }
   72.8%, 100% { opacity: 0; }
 }
-@keyframes la-book-user-playful-smile {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  29.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  72.8%, 100% { opacity: 0; }
-}
 @keyframes la-book-user-playful-eyes-wink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   44.8% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -66,7 +60,7 @@ const css = `
   44.8% { opacity: 0; animation-timing-function: steps(1, end); }
   59.2%, 100% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-user-playful .la-book-user-playful__dip, .la-book-user-playful .la-book-user-playful__person, .la-book-user-playful .la-book-user-playful__fx-face, .la-book-user-playful .la-book-user-playful__fx-body, .la-book-user-playful .la-book-user-playful__fx-eyes, .la-book-user-playful .la-book-user-playful__fx-smile, .la-book-user-playful .la-book-user-playful__fx-eyes-wink, .la-book-user-playful .la-book-user-playful__fx-eyes-open { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-book-user-playful .la-book-user-playful__dip, .la-book-user-playful .la-book-user-playful__person, .la-book-user-playful .la-book-user-playful__fx-face, .la-book-user-playful .la-book-user-playful__fx-body, .la-book-user-playful .la-book-user-playful__fx-eyes, .la-book-user-playful .la-book-user-playful__fx-eyes-wink, .la-book-user-playful .la-book-user-playful__fx-eyes-open { animation: none !important; } }
 `
 
 export function BookUserPlayfulIcon({ size = 24, animate, className, ...props }: BookUserPlayfulIconProps) {
@@ -108,7 +102,6 @@ export function BookUserPlayfulIcon({ size = 24, animate, className, ...props }:
           <path className="la-book-user-playful__fx-eyes-open" d="M13.7 8.5v.4" />
           <path className="la-book-user-playful__fx-eyes-wink" strokeWidth="1.5" d="M13.1 8.8h1.3" />
         </g>
-        <path className="la-book-user-playful__fx-smile" strokeWidth="1.5" d="M10.3 11.1a2.4 2.4 0 0 0 3.4 0" />
       </g>
     </svg>
   )

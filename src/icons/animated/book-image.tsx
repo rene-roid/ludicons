@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from 'react'
+import { useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface BookImageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,41 +8,37 @@ export interface BookImageIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
 }
 
 // The book stays shut and its cover tells the story, dipping under every knock (shared by the closed books). A day
-// in the picture: the sun sets behind the hill, the moon comes up and goes down again, and the sun rises, shining.
+// in the picture: the sun sets behind the hill and rises again, bigger and shining, then settles back into its
+// place in the drawing.
 const css = `
-.la-book-image .la-book-image__fx-shine, .la-book-image .la-book-image__fx-moon { opacity: 0; }
-.la-book-image:hover .la-book-image__dip, .la-book-image.la-on .la-book-image__dip { animation: la-book-image-dip 1.25s both; }
-.la-book-image:hover .la-book-image__sun, .la-book-image.la-on .la-book-image__sun { animation: la-book-image-sun 1.25s both; }
-.la-book-image:hover .la-book-image__fx-moon, .la-book-image.la-on .la-book-image__fx-moon { animation: la-book-image-moon 1.25s both; }
-.la-book-image:hover .la-book-image__fx-shine, .la-book-image.la-on .la-book-image__fx-shine { animation: la-book-image-shine 1.25s both; }
-@keyframes la-book-image-dip {
-  0%, 80% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  83.6% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  95.2%, 100% { transform: none; }
-}
+.la-book-image .la-book-image__fx-shine { opacity: 0; }
+.la-book-image .la-book-image__fx-hole { transform: scale(0); }
+.la-book-image .la-book-image__sun, .la-book-image .la-book-image__fx-hole { transform-box: view-box; transform-origin: 10px 8px; }
+.la-book-image:hover .la-book-image__sun, .la-book-image.la-on .la-book-image__sun { animation: la-book-image-sun 1.05s both; }
+.la-book-image:hover .la-book-image__fx-shine, .la-book-image.la-on .la-book-image__fx-shine { animation: la-book-image-shine 1.05s both; }
+.la-book-image:hover .la-book-image__fx-hole, .la-book-image.la-on .la-book-image__fx-hole { animation: la-book-image-hole 1.05s both; }
 @keyframes la-book-image-sun {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  16.8%, 63.2% { transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  80%, 100% { transform: none; }
-}
-@keyframes la-book-image-moon {
-  0% { opacity: 0; transform: translateY(12px); animation-timing-function: steps(1, end); }
-  18.4% { opacity: 1; transform: translateY(12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.4%, 48% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  61.6% { opacity: 1; transform: translateY(12px); animation-timing-function: steps(1, end); }
-  62%, 100% { opacity: 0; transform: translateY(12px); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  25.71%, 31.43% { transform: translateY(11px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  59.05%, 72.38% { transform: scale(1.42); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  95.24%, 100% { transform: none; }
 }
 @keyframes la-book-image-shine {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; animation-timing-function: steps(1, end); }
-  93.6%, 100% { opacity: 0; }
+  27.62% { opacity: 1; animation-timing-function: steps(1, end); }
+  93.33%, 100% { opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-book-image .la-book-image__dip, .la-book-image .la-book-image__sun, .la-book-image .la-book-image__fx-moon, .la-book-image .la-book-image__fx-shine { animation: none !important; } }
+@keyframes la-book-image-hole {
+  0%, 72.38% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  92.38%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-book-image .la-book-image__sun, .la-book-image .la-book-image__fx-shine, .la-book-image .la-book-image__fx-hole { animation: none !important; } }
 `
 
 export function BookImageIcon({ size = 24, animate, className, ...props }: BookImageIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const skyId = `la-book-image-sky-${uid}`
+  const holeId = `la-book-image-hole-${uid}`
 
   return (
     <svg
@@ -62,15 +59,20 @@ export function BookImageIcon({ size = 24, animate, className, ...props }: BookI
         <clipPath id={skyId}>
           <path d="M5 3h14v8.3l-.4-.4a3 3 0 0 0-4.2 0L8.8 16.5H5z" />
         </clipPath>
+        <mask id={holeId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+          <circle className="la-book-image__fx-hole" cx="10" cy="8" r="1.6" fill="#000" stroke="none" />
+        </mask>
       </defs>
-      <g className="la-book-image__dip">
+      <g>
         <path d="m20 13.7-2.1-2.1a2 2 0 0 0-2.8 0L9.7 17" />
         <g clipPath={`url(#${skyId})`}>
           <g className="la-book-image__sun">
             <circle cx="10" cy="8" r="2" />
-            <circle className="la-book-image__fx-shine" cx="10" cy="8" r="2.6" fill="currentColor" />
+            <g mask={`url(#${holeId})`}>
+              <circle className="la-book-image__fx-shine" cx="10" cy="8" r="1.6" fill="currentColor" stroke="none" />
+            </g>
           </g>
-          <path className="la-book-image__fx-moon" fill="currentColor" stroke="none" d="M11.4 4.1a4.3 4.3 0 1 0 3.7 6.3 3.9 3.9 0 0 1-3.7-6.3z" />
         </g>
         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
       </g>

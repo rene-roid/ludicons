@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface SquareActivityIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,39 +6,18 @@ export interface SquareActivityIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// On the monitor: the screen is switched on and lights up from the middle, solid black, with the heartbeat in
-// white, and the trace runs along, beat after beat after beat; then it is switched off, the picture collapses into
-// a line, and the last beat stays on the glass.
+// Heart monitor: a wide blank sweeps across the trace from left to right, wiping the old heartbeat away while the new
+// one is drawn right behind it.
 const css = `
-.la-square-activity .la-square-activity__fx-glow { transform-box: view-box; transform-origin: 12px 12px; }
-.la-square-activity .la-square-activity__fx-glow { opacity: 0; }
-.la-square-activity:hover .la-square-activity__fx-glow, .la-square-activity.la-on .la-square-activity__fx-glow { animation: la-square-activity-show-glow 1.4s both; }
-.la-square-activity:hover .la-square-activity__run, .la-square-activity.la-on .la-square-activity__run { animation: la-square-activity-run 1.4s both; }
-.la-square-activity:hover .la-square-activity__beat, .la-square-activity.la-on .la-square-activity__beat { animation: la-square-activity-beat 1.4s both; }
-@keyframes la-square-activity-show-glow {
-  0% { opacity: 0; transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  2.143% { opacity: 1; transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  13.571% { opacity: 1; transform: none; animation-timing-function: linear; }
-  84.286% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  92.857% { opacity: 1; transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  92.929%, 100% { opacity: 0; transform: none; }
+.la-square-activity:hover .la-square-activity__line, .la-square-activity.la-on .la-square-activity__line { animation: la-square-activity-line 0.95s both; }
+@keyframes la-square-activity-line {
+  0% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, .15, .6, .85); }
+  100% { stroke-dasharray: 1.05 .5; stroke-dashoffset: 1.55; }
 }
-@keyframes la-square-activity-run {
-  0% { transform: none; animation-timing-function: linear; }
-  12.143% { transform: none; animation-timing-function: cubic-bezier(.2, 0, .7, 1); }
-  85% { transform: translateX(-36px); animation-timing-function: steps(1, end); }
-  92.929%, 100% { transform: none; }
-}
-@keyframes la-square-activity-beat {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  2.143% { opacity: 0; animation-timing-function: steps(1, end); }
-  92.929%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-activity .la-square-activity__fx-glow, .la-square-activity .la-square-activity__run, .la-square-activity .la-square-activity__beat { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-activity .la-square-activity__line { animation: none !important; } }
 `
 
 export function SquareActivityIcon({ size = 24, animate, className, ...props }: SquareActivityIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -54,17 +33,8 @@ export function SquareActivityIcon({ size = 24, animate, className, ...props }: 
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-square-activity-trace-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path className="la-square-activity__run" stroke="#000" strokeWidth="2.2" d="M53 12h-2l-2 5-2-10-2 5h-4h-2l-2 5-2-10-2 5h-4h-2l-2 5-2-10-2 5h-4h-2l-2 5-2-10-2 5h-4h-2l-2 5-2-10-2 5h-4" />
-        </mask>
-      </defs>
-      <g mask={`url(#la-square-activity-trace-${uid})`}>
-        <rect className="la-square-activity__fx-glow" width="18" height="18" x="3" y="3" rx="2" fill="currentColor" stroke="none" />
-      </g>
       <rect width="18" height="18" x="3" y="3" rx="2" />
-      <path className="la-square-activity__beat" d="M17 12h-2l-2 5-2-10-2 5H7" />
+      <path className="la-square-activity__line" pathLength={1} d="M17 12h-2l-2 5-2-10-2 5H7" />
     </svg>
   )
 }

@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface TrashOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,85 +6,68 @@ export interface TrashOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Return to sender: the slash pulls out, the bin heals and flips its lid up as in trash, and a crumpled ball of
-// paper is lobbed at it; but the slash strikes, the lid slams, and the paper is batted back where it came from.
+// Not for the bin: the slash pulls out, the can closes up whole and its lid lifts on the hinge as in trash; then the
+// slash strikes through it again, the lid drops shut with the blow, and the lines part on both sides of the cut.
 const css = `
 .la-trash-off { overflow: visible; }
-.la-trash-off .la-trash-off__fx-whole { opacity: 0; }
-.la-trash-off .la-trash-off__fx-whole-lid { transform-box: view-box; transform-origin: 21px 6px; }
-.la-trash-off .la-trash-off__fx-litter { opacity: 0; }
-.la-trash-off .la-trash-off__fx-litter-spin { transform-box: view-box; transform-origin: 0px 0px; }
-.la-trash-off:hover .la-trash-off__slash, .la-trash-off.la-on .la-trash-off__slash { animation: la-trash-off-slash 1.06s both; }
-.la-trash-off:hover .la-trash-off__jolt, .la-trash-off.la-on .la-trash-off__jolt { animation: la-trash-off-jolt 1.06s both; }
-.la-trash-off:hover .la-trash-off__fx-whole, .la-trash-off.la-on .la-trash-off__fx-whole { animation: la-trash-off-whole-show 1.06s both; }
-.la-trash-off:hover .la-trash-off__cut, .la-trash-off.la-on .la-trash-off__cut { animation: la-trash-off-cut-hide 1.06s both; }
-.la-trash-off:hover .la-trash-off__fx-whole-lid, .la-trash-off.la-on .la-trash-off__fx-whole-lid { animation: la-trash-off-lid 1.06s both; }
-.la-trash-off:hover .la-trash-off__fx-litter, .la-trash-off.la-on .la-trash-off__fx-litter { animation: la-trash-off-litter-show 1.06s both; }
-.la-trash-off:hover .la-trash-off__fx-litter-toss, .la-trash-off.la-on .la-trash-off__fx-litter-toss { animation: la-trash-off-toss 1.06s both; }
-.la-trash-off:hover .la-trash-off__fx-litter-arc, .la-trash-off.la-on .la-trash-off__fx-litter-arc { animation: la-trash-off-arc 1.06s both; }
-.la-trash-off:hover .la-trash-off__fx-litter-spin, .la-trash-off.la-on .la-trash-off__fx-litter-spin { animation: la-trash-off-spin 1.06s both; }
+.la-trash-off .la-trash-off__lid { transform-box: view-box; transform-origin: 21px 6px; }
+.la-trash-off .la-trash-off__fx-gap-1, .la-trash-off .la-trash-off__fx-gap-2, .la-trash-off .la-trash-off__fx-gap-3, .la-trash-off .la-trash-off__fx-gap-4 { opacity: 0; }
+.la-trash-off:hover .la-trash-off__slash, .la-trash-off.la-on .la-trash-off__slash { animation: la-trash-off-slash 1s both; }
+.la-trash-off:hover .la-trash-off__lid, .la-trash-off.la-on .la-trash-off__lid { animation: la-trash-off-lid 1s both; }
+.la-trash-off:hover .la-trash-off__fx-gap-1, .la-trash-off.la-on .la-trash-off__fx-gap-1 { animation: la-trash-off-gap-1 1s both; }
+.la-trash-off:hover .la-trash-off__fx-gap-2, .la-trash-off.la-on .la-trash-off__fx-gap-2 { animation: la-trash-off-gap-2 1s both; }
+.la-trash-off:hover .la-trash-off__fx-gap-3, .la-trash-off.la-on .la-trash-off__fx-gap-3 { animation: la-trash-off-gap-3 1s both; }
+.la-trash-off:hover .la-trash-off__fx-gap-4, .la-trash-off.la-on .la-trash-off__fx-gap-4 { animation: la-trash-off-gap-4 1s both; }
+.la-trash-off:hover .la-trash-off__jolt, .la-trash-off.la-on .la-trash-off__jolt { animation: la-trash-off-jolt 1s both; }
 @keyframes la-trash-off-slash {
-  0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
-  10.38% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .96; animation-timing-function: steps(1, end); }
-  10.47% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .96; animation-timing-function: steps(1, end); }
-  45.28% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .96; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51.89%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
-}
-@keyframes la-trash-off-jolt {
-  0% { transform: none; animation-timing-function: linear; }
-  51.89% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  56.6% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75.47%, 100% { transform: none; }
-}
-@keyframes la-trash-off-whole-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  10.38% { opacity: 1; animation-timing-function: steps(1, end); }
-  51.89%, 100% { opacity: 0; }
-}
-@keyframes la-trash-off-cut-hide {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  10.38% { opacity: 0; animation-timing-function: steps(1, end); }
-  51.89%, 100% { opacity: 1; }
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .8, .7); }
+  17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  17.1% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: steps(1, end); }
+  47% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.99; animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  60%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-trash-off-lid {
-  0% { transform: none; animation-timing-function: linear; }
-  11.32% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28.3% { transform: rotate(48deg); animation-timing-function: linear; }
-  42.92% { transform: rotate(48deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51.89%, 100% { transform: none; }
+  0%, 15% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  34%, 46% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.5, 0, .7, .8); }
+  57.5%, 100% { transform: none; }
 }
-@keyframes la-trash-off-litter-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  12.26% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.02%, 100% { opacity: 0; }
+@keyframes la-trash-off-gap-1 {
+  0% { opacity: 0; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  9% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19%, 48% { opacity: 1; stroke-dasharray: 1.05 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  60% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  60.1%, 100% { opacity: 0; stroke-dasharray: .02 9; }
 }
-@keyframes la-trash-off-toss {
-  0% { transform: translate(-4.4px, 13px); animation-timing-function: linear; }
-  16.98% { transform: translate(-4.4px, 13px); animation-timing-function: linear; }
-  53.77% { transform: translate(2px, 13px); animation-timing-function: linear; }
-  83.02%, 100% { transform: translate(-7px, 13px); }
+@keyframes la-trash-off-gap-2 {
+  0% { opacity: 0; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  7% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18%, 50% { opacity: 1; stroke-dasharray: 1.05 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  62% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  62.1%, 100% { opacity: 0; stroke-dasharray: .02 9; }
 }
-@keyframes la-trash-off-arc {
-  0% { transform: none; animation-timing-function: linear; }
-  16.98% { transform: none; animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
-  40.57% { transform: translate(0px, -19.5px); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
-  53.77% { transform: translate(0px, -15.6px); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
-  61.32% { transform: translate(0px, -18.4px); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
-  83.02%, 100% { transform: translate(0px, 5px); }
+@keyframes la-trash-off-gap-3 {
+  0% { opacity: 0; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  4% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15%, 53% { opacity: 1; stroke-dasharray: 1.05 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  65% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  65.1%, 100% { opacity: 0; stroke-dasharray: .02 9; }
 }
-@keyframes la-trash-off-spin {
-  0% { transform: scale(0.3); animation-timing-function: linear; }
-  12.26% { transform: scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  17.92% { transform: rotate(-20deg); animation-timing-function: linear; }
-  53.77% { transform: rotate(190deg); animation-timing-function: linear; }
-  74.53% { transform: rotate(20deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83.02%, 100% { transform: rotate(-40deg) scale(0.3); }
+@keyframes la-trash-off-gap-4 {
+  0% { opacity: 0; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  1% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13%, 56% { opacity: 1; stroke-dasharray: 1.05 9; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  68% { opacity: 1; stroke-dasharray: .02 9; animation-timing-function: steps(1, end); }
+  68.1%, 100% { opacity: 0; stroke-dasharray: .02 9; }
 }
-@media (prefers-reduced-motion: reduce) { .la-trash-off .la-trash-off__slash, .la-trash-off .la-trash-off__jolt, .la-trash-off .la-trash-off__fx-whole, .la-trash-off .la-trash-off__cut, .la-trash-off .la-trash-off__fx-whole-lid, .la-trash-off .la-trash-off__fx-litter, .la-trash-off .la-trash-off__fx-litter-toss, .la-trash-off .la-trash-off__fx-litter-arc, .la-trash-off .la-trash-off__fx-litter-spin { animation: none !important; } }
+@keyframes la-trash-off-jolt {
+  0%, 59% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  65% { transform: translate(0.9px, 0.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  93%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-trash-off .la-trash-off__slash, .la-trash-off .la-trash-off__lid, .la-trash-off .la-trash-off__fx-gap-1, .la-trash-off .la-trash-off__fx-gap-2, .la-trash-off .la-trash-off__fx-gap-3, .la-trash-off .la-trash-off__fx-gap-4, .la-trash-off .la-trash-off__jolt { animation: none !important; } }
 `
 
 export function TrashOffIcon({ size = 24, animate, className, ...props }: TrashOffIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -100,38 +83,21 @@ export function TrashOffIcon({ size = 24, animate, className, ...props }: TrashO
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`la-trash-off-crease-${uid}`} maskUnits="userSpaceOnUse" x="-5" y="-5" width="10" height="10">
-          <path fill="#fff" stroke="none" d="M-5-5H5V5H-5z" />
-          <path stroke="#000" strokeWidth={1} d="M-2-.7-.5-1.3.5.1 2.1-.6M-1.1 1.4.2 1.7 1.2 1.1" />
-        </mask>
-      </defs>
       <g className="la-trash-off__jolt">
-        <g className="la-trash-off__cut">
-          <path d="M10 11v6" />
-          <path d="M14 17v-3" />
+        <path d="M10 11v6" />
+        <path d="M14 17v-3" />
+        <path d="M19 6v7.344" />
+        <path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" />
+        <path className="la-trash-off__fx-gap-3" pathLength={1} d="M14 14v-3" />
+        <path className="la-trash-off__fx-gap-4" pathLength={1} d="M19 19v-5.656" />
+        <g className="la-trash-off__lid">
           <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-1.576.768" />
-          <path d="M19 6v7.344" />
           <path d="M21 6h-9.344" />
           <path d="M3 6h3" />
-          <path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" />
-        </g>
-        <g className="la-trash-off__fx-whole">
-          <path className="la-trash-off__fx-whole-can" d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6zM10 11v6M14 11v6" />
-          <g className="la-trash-off__fx-whole-lid">
-            <path className="la-trash-off__fx-whole-top" d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-          </g>
+          <path className="la-trash-off__fx-gap-1" pathLength={1} d="M8.424 2.768A2 2 0 0 0 8 4v2" />
+          <path className="la-trash-off__fx-gap-2" pathLength={1} d="M11.656 6H6" />
         </g>
         <path className="la-trash-off__slash" pathLength={1} d="m2 2 20 20" />
-      </g>
-      <g className="la-trash-off__fx-litter">
-        <g className="la-trash-off__fx-litter-toss">
-          <g className="la-trash-off__fx-litter-arc">
-            <g className="la-trash-off__fx-litter-spin" mask={`url(#la-trash-off-crease-${uid})`}>
-              <path className="la-trash-off__fx-litter-ball" fill="currentColor" strokeWidth={1} d="M-1.9-2.6-.4-3.2 1.3-2.5 2.6-2.4 2.8-.6 3.3.9 1.9 2.2.9 3.2-.9 2.7-2.3 2.6-2.7.9-3.3-.7z" />
-            </g>
-          </g>
-        </g>
       </g>
     </svg>
   )

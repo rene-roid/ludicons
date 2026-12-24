@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface SquareChartGanttIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,33 +6,34 @@ export interface SquareChartGanttIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// The plan runs: a "today" line drops in at the end of the schedule, is dragged back to the start, unrolling the task bars
-// as it goes, then time runs forward and every bar fills in as the line passes it. The line leaves at the end.
-// The bars are clipped at the line, and the clip moves with it on the same keyframes.
+// The plan runs: the tasks draw in to their start dates, then each runs out to its full length as a bold bar, one
+// starting as the one before it finishes, and in the same order they slim down again.
 const css = `
-.la-square-chart-gantt .la-square-chart-gantt__fx-today { opacity: 0; }
-.la-square-chart-gantt:hover .la-square-chart-gantt__until, .la-square-chart-gantt.la-on .la-square-chart-gantt__until { animation: la-square-chart-gantt-run 1.2s both; }
-.la-square-chart-gantt:hover .la-square-chart-gantt__line, .la-square-chart-gantt.la-on .la-square-chart-gantt__line { animation: la-square-chart-gantt-run 1.2s both; }
-.la-square-chart-gantt:hover .la-square-chart-gantt__fx-today, .la-square-chart-gantt.la-on .la-square-chart-gantt__fx-today { animation: la-square-chart-gantt-today 1.2s both; }
-@keyframes la-square-chart-gantt-run {
-  0%, 7% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  34%, 37% { transform: translateX(-11px); animation-timing-function: cubic-bezier(.3, .1, .5, 1); }
-  84%, 100% { transform: none; }
+.la-square-chart-gantt:hover .la-square-chart-gantt__a, .la-square-chart-gantt.la-on .la-square-chart-gantt__a { animation: la-square-chart-gantt-a 0.96s both; }
+.la-square-chart-gantt:hover .la-square-chart-gantt__b, .la-square-chart-gantt.la-on .la-square-chart-gantt__b { animation: la-square-chart-gantt-b 0.96s both; }
+.la-square-chart-gantt:hover .la-square-chart-gantt__c, .la-square-chart-gantt.la-on .la-square-chart-gantt__c { animation: la-square-chart-gantt-c 0.96s both; }
+@keyframes la-square-chart-gantt-a {
+  0% { stroke-dasharray: 7.1 99; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 22.4% { stroke-dasharray: .1 99; stroke-width: 2.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  40.63%, 59.38% { stroke-dasharray: 7.1 99; stroke-width: 2.6px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  88.54%, 100% { stroke-dasharray: 7.1 99; stroke-width: 2px; }
 }
-@keyframes la-square-chart-gantt-today {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  1% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: .9; animation-timing-function: ease-out; }
-  12%, 84% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: ease-in; }
-  88% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -.7; animation-timing-function: steps(1, end); }
-  88.1%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: -1.05; }
+@keyframes la-square-chart-gantt-b {
+  0% { stroke-dasharray: 6.1 99; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 38.54% { stroke-dasharray: .1 99; stroke-width: 2.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.21%, 64.58% { stroke-dasharray: 6.1 99; stroke-width: 2.6px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  93.75%, 100% { stroke-dasharray: 6.1 99; stroke-width: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .la-square-chart-gantt .la-square-chart-gantt__until, .la-square-chart-gantt .la-square-chart-gantt__line, .la-square-chart-gantt .la-square-chart-gantt__fx-today { animation: none !important; } }
+@keyframes la-square-chart-gantt-c {
+  0% { stroke-dasharray: 5.1 99; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 51.04% { stroke-dasharray: .1 99; stroke-width: 2.6px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.67%, 69.79% { stroke-dasharray: 5.1 99; stroke-width: 2.6px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  98.96%, 100% { stroke-dasharray: 5.1 99; stroke-width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .la-square-chart-gantt .la-square-chart-gantt__a, .la-square-chart-gantt .la-square-chart-gantt__b, .la-square-chart-gantt .la-square-chart-gantt__c { animation: none !important; } }
 `
 
 export function SquareChartGanttIcon({ size = 24, animate, className, ...props }: SquareChartGanttIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const clipId = `la-square-chart-gantt-until-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -48,20 +49,10 @@ export function SquareChartGanttIcon({ size = 24, animate, className, ...props }
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
-          <rect className="la-square-chart-gantt__until" x="-6" y="3" width="23.5" height="18" />
-        </clipPath>
-      </defs>
       <rect width="18" height="18" x="3" y="3" rx="2" />
-      <g clipPath={`url(#${clipId})`}>
-        <path d="M9 8h7" />
-        <path d="M8 12h6" />
-        <path d="M11 16h5" />
-      </g>
-      <g className="la-square-chart-gantt__line">
-        <path className="la-square-chart-gantt__fx-today" pathLength={1} d="M17.5 7v10" />
-      </g>
+      <path className="la-square-chart-gantt__a" d="M9 8h7" />
+      <path className="la-square-chart-gantt__b" d="M8 12h6" />
+      <path className="la-square-chart-gantt__c" d="M11 16h5" />
     </svg>
   )
 }

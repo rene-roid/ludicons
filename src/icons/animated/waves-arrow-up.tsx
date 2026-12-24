@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { type SVGProps } from 'react'
 
 export interface WavesArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,79 +6,41 @@ export interface WavesArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// The tide comes in: the arrow drops into the sea and a little sailing boat bobs up in its place on the ebb; the water swells
-// and lifts it, higher and higher, right up to the top; then the boat goes down behind a wave and the arrow shoots up out of it.
+// High water: the arrow draws back and rises, and the water rolls on and comes up under it before both settle.
+// Lucide's line is hidden meanwhile and a longer copy runs through the same window.
 const css = `
-.la-waves-arrow-up .la-waves-arrow-up__fx-roll, .la-waves-arrow-up .la-waves-arrow-up__fx-roll-far, .la-waves-arrow-up .la-waves-arrow-up__fx-boat { opacity: 0; }
-.la-waves-arrow-up .la-waves-arrow-up__fx-boat { transform-box: view-box; transform-origin: 12px 12px; }
-.la-waves-arrow-up:hover .la-waves-arrow-up__line, .la-waves-arrow-up.la-on .la-waves-arrow-up__line { animation: la-waves-arrow-up-line 1.3s both; }
-.la-waves-arrow-up:hover .la-waves-arrow-up__fx-roll, .la-waves-arrow-up.la-on .la-waves-arrow-up__fx-roll { animation: la-waves-arrow-up-roll 1.3s both; }
-.la-waves-arrow-up:hover .la-waves-arrow-up__fx-roll-far, .la-waves-arrow-up.la-on .la-waves-arrow-up__fx-roll-far { animation: la-waves-arrow-up-roll-far 1.3s both; }
-.la-waves-arrow-up:hover .la-waves-arrow-up__surf, .la-waves-arrow-up.la-on .la-waves-arrow-up__surf { animation: la-waves-arrow-up-surf 1.3s both; }
-.la-waves-arrow-up:hover .la-waves-arrow-up__level, .la-waves-arrow-up.la-on .la-waves-arrow-up__level { animation: la-waves-arrow-up-level 1.3s both; }
-.la-waves-arrow-up:hover .la-waves-arrow-up__arrow, .la-waves-arrow-up.la-on .la-waves-arrow-up__arrow { animation: la-waves-arrow-up-arrow 1.3s both; }
-.la-waves-arrow-up:hover .la-waves-arrow-up__fx-boat, .la-waves-arrow-up.la-on .la-waves-arrow-up__fx-boat { animation: la-waves-arrow-up-boat 1.3s both; }
-@keyframes la-waves-arrow-up-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  0.8% { opacity: 0; animation-timing-function: steps(1, end); }
-  99.2% { opacity: 1; }
-  100% { opacity: 1; }
-}
-@keyframes la-waves-arrow-up-roll {
-  0% { opacity: 0; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  0.8% { opacity: 1; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  2.3% { opacity: 1; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.35, 0, .65, 1); }
-  95.4% { opacity: 1; transform: translateX(-20px); stroke-dasharray: 20 300; stroke-dashoffset: -20; animation-timing-function: steps(1, end); }
-  99.2% { opacity: 0; transform: translateX(-20px); stroke-dasharray: 20 300; stroke-dashoffset: -20; }
-  100% { opacity: 0; transform: translateX(-20px); stroke-dasharray: 20 300; stroke-dashoffset: -20; }
-}
-@keyframes la-waves-arrow-up-roll-far {
-  0% { opacity: 0; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  0.8% { opacity: 1; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  2.3% { opacity: 1; transform: none; stroke-dasharray: 20 300; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.35, 0, .65, 1); }
-  95.4% { opacity: 1; transform: translateX(-10px); stroke-dasharray: 20 300; stroke-dashoffset: -10; animation-timing-function: steps(1, end); }
-  99.2% { opacity: 0; transform: translateX(-10px); stroke-dasharray: 20 300; stroke-dashoffset: -10; }
-  100% { opacity: 0; transform: translateX(-10px); stroke-dasharray: 20 300; stroke-dashoffset: -10; }
-}
-@keyframes la-waves-arrow-up-surf {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  2.3% { transform: none; animation-timing-function: cubic-bezier(.35, 0, .65, 1); }
-  95.4% { transform: translateX(-20px); animation-timing-function: steps(1, end); }
-  99.6% { transform: none; }
-  100% { transform: none; }
-}
-@keyframes la-waves-arrow-up-level {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  23.1% { transform: translate(0px, 1.9px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  49.2% { transform: translate(0px, -2.2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  64.6% { transform: translate(0px, -1.4px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  86.2% { transform: none; }
-  100% { transform: none; }
-}
+.la-waves-arrow-up .la-waves-arrow-up__fx-run-1, .la-waves-arrow-up .la-waves-arrow-up__fx-run-2 { opacity: 0; }
+.la-waves-arrow-up:hover .la-waves-arrow-up__arrow, .la-waves-arrow-up.la-on .la-waves-arrow-up__arrow { animation: la-waves-arrow-up-arrow 1s both; }
+.la-waves-arrow-up:hover .la-waves-arrow-up__water, .la-waves-arrow-up.la-on .la-waves-arrow-up__water { animation: la-waves-arrow-up-water 1s both; }
+.la-waves-arrow-up:hover .la-waves-arrow-up__waves, .la-waves-arrow-up.la-on .la-waves-arrow-up__waves { animation: la-waves-arrow-up-waves 1s both; }
+.la-waves-arrow-up:hover .la-waves-arrow-up__fx-run-1, .la-waves-arrow-up.la-on .la-waves-arrow-up__fx-run-1, .la-waves-arrow-up:hover .la-waves-arrow-up__fx-run-2, .la-waves-arrow-up.la-on .la-waves-arrow-up__fx-run-2 { animation: la-waves-arrow-up-fx-run-1 1s both; }
 @keyframes la-waves-arrow-up-arrow {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  14.6% { transform: translate(0px, 12px); animation-timing-function: steps(1, end); }
-  77.7% { transform: translate(0px, 12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  97.7% { transform: none; }
-  100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  23% { transform: translateY(2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  47%, 54% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  80%, 100% { transform: none; }
 }
-@keyframes la-waves-arrow-up-boat {
-  0% { opacity: 0; transform: translate(0px, 12px); animation-timing-function: steps(1, end); }
-  13.1% { opacity: 1; transform: translate(0px, 12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  27.7% { opacity: 1; transform: rotate(5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  37.7% { opacity: 1; transform: translate(0px, 0.3px) rotate(-5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  49.2% { opacity: 1; transform: rotate(5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  59.2% { opacity: 1; transform: translate(0px, 0.3px) rotate(-4deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  66.9% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  81.5% { opacity: 0; transform: translate(0px, 13px); }
-  100% { opacity: 0; transform: translate(0px, 13px); }
+@keyframes la-waves-arrow-up-water {
+  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29% { transform: translateY(1.4px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54%, 60% { transform: translateY(-2px); animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  86%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-waves-arrow-up .la-waves-arrow-up__line, .la-waves-arrow-up .la-waves-arrow-up__fx-roll, .la-waves-arrow-up .la-waves-arrow-up__fx-roll-far, .la-waves-arrow-up .la-waves-arrow-up__surf, .la-waves-arrow-up .la-waves-arrow-up__level, .la-waves-arrow-up .la-waves-arrow-up__arrow, .la-waves-arrow-up .la-waves-arrow-up__fx-boat { animation: none !important; } }
+@keyframes la-waves-arrow-up-waves {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  0.1% { opacity: 0; animation-timing-function: steps(1, end); }
+  96.2%, 100% { opacity: 1; }
+}
+@keyframes la-waves-arrow-up-fx-run-1 {
+  0% { opacity: 0; transform: none; stroke-dasharray: 2.01 9; stroke-dashoffset: -1.005; animation-timing-function: steps(1, end); }
+  0.1%, 0.2% { opacity: 1; transform: none; stroke-dasharray: 2.01 9; stroke-dashoffset: -1.005; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  96% { opacity: 1; transform: translateX(10px); stroke-dasharray: 2.01 9; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  96.4%, 100% { opacity: 0; transform: translateX(10px); stroke-dasharray: 2.01 9; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-waves-arrow-up .la-waves-arrow-up__arrow, .la-waves-arrow-up .la-waves-arrow-up__water, .la-waves-arrow-up .la-waves-arrow-up__waves, .la-waves-arrow-up .la-waves-arrow-up__fx-run-1, .la-waves-arrow-up .la-waves-arrow-up__fx-run-2 { animation: none !important; } }
 `
 
 export function WavesArrowUpIcon({ size = 24, animate, className, ...props }: WavesArrowUpIconProps) {
-  const id = `la-waves-arrow-up-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -94,24 +56,17 @@ export function WavesArrowUpIcon({ size = 24, animate, className, ...props }: Wa
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <mask id={`${id}-sea`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" stroke="none">
-          <rect width="24" height="24" fill="#fff" />
-          <path className="la-waves-arrow-up__surf" d="M2 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1V40H2z" fill="#000" stroke="#000" strokeWidth={3.4} />
-        </mask>
-      </defs>
-      <g className="la-waves-arrow-up__level">
-        <g mask={`url(#${id}-sea)`}>
-          <path className="la-waves-arrow-up__fx-boat" fill="currentColor" stroke="none" d="M6 10.3h12.2a.7.7 0 0 1 .6 1L16.5 16h-9L5.4 11.3a.7.7 0 0 1 .6-1ZM11.3 3.9a.6.6 0 0 1 1.1-.3L16.5 9.3H11.3ZM9.9 5.3v4H7.3Z" />
-          <g className="la-waves-arrow-up__arrow">
-            <path d="M12 3v6" />
-            <path d="m9 6 3-3 3 3" />
-          </g>
+      <g className="la-waves-arrow-up__arrow">
+        <path d="M12 3v6" />
+        <path d="m9 6 3-3 3 3" />
+      </g>
+      <g className="la-waves-arrow-up__water">
+        <g className="la-waves-arrow-up__waves">
+          <path d="M2 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
         </g>
-        <path className="la-waves-arrow-up__line" d="M2 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-        <path className="la-waves-arrow-up__line" d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-        <path className="la-waves-arrow-up__fx-roll" pathLength={40} d="M2 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-        <path className="la-waves-arrow-up__fx-roll-far" pathLength={30} d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        <path className="la-waves-arrow-up__fx-run-1" pathLength={3} d="M-8 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        <path className="la-waves-arrow-up__fx-run-2" pathLength={3} d="M-8 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
       </g>
     </svg>
   )

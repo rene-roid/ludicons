@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface FaceSlightlySmilingIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,62 +6,41 @@ export interface FaceSlightlySmilingIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// Love at first sight: its eyes blink wide at you, then turn into two big solid hearts that go boom, boom, and its little
-// smile drops open into a happy gasp. Then the hearts melt back into eyes and it keeps the smile.
+// Pleased: the eyes close into two soft arches as the smile spreads a little wider, and after a moment they open
+// again.
 const css = `
-.la-face-slightly-smiling .la-face-slightly-smiling__eyes { transform-box: fill-box; transform-origin: center; }
-.la-face-slightly-smiling .la-face-slightly-smiling__fx-love { opacity: 0; }
-.la-face-slightly-smiling .la-face-slightly-smiling__fx-love-grin { transform-box: view-box; transform-origin: 12px 14px; }
-.la-face-slightly-smiling .la-face-slightly-smiling__fx-love-heart { transform-box: view-box; transform-origin: 0px 0px; }
-.la-face-slightly-smiling:hover .la-face-slightly-smiling__face, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__face { animation: la-face-slightly-smiling-face 1.2s both; }
-.la-face-slightly-smiling:hover .la-face-slightly-smiling__eyes, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__eyes { animation: la-face-slightly-smiling-eyes 1.2s both; }
-.la-face-slightly-smiling:hover .la-face-slightly-smiling__calm, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__calm { animation: la-face-slightly-smiling-calm 1.2s steps(1, end) both; }
-.la-face-slightly-smiling:hover .la-face-slightly-smiling__fx-love, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__fx-love { animation: la-face-slightly-smiling-fx-love 1.2s steps(1, end) both; }
-.la-face-slightly-smiling:hover .la-face-slightly-smiling__fx-love-heart, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__fx-love-heart { animation: la-face-slightly-smiling-fx-love-heart 1.2s both; }
-.la-face-slightly-smiling:hover .la-face-slightly-smiling__fx-love-grin, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__fx-love-grin { animation: la-face-slightly-smiling-fx-love-grin 1.2s both; }
-@keyframes la-face-slightly-smiling-face {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  10.83% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { transform: translateY(-.6px); animation-timing-function: steps(1, end); }
-  75% { transform: translateY(-.6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.33%, 100% { transform: none; }
+.la-face-slightly-smiling .la-face-slightly-smiling__fx-arch, .la-face-slightly-smiling .la-face-slightly-smiling__fx-wide { opacity: 0; }
+.la-face-slightly-smiling:hover .la-face-slightly-smiling__eye, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__eye { animation: la-face-slightly-smiling-eye 0.95s both; }
+.la-face-slightly-smiling:hover .la-face-slightly-smiling__fx-arch, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__fx-arch { animation: la-face-slightly-smiling-fx-arch 0.95s both; }
+.la-face-slightly-smiling:hover .la-face-slightly-smiling__smile, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__smile { animation: la-face-slightly-smiling-smile 0.95s both; }
+.la-face-slightly-smiling:hover .la-face-slightly-smiling__fx-wide, .la-face-slightly-smiling.la-on .la-face-slightly-smiling__fx-wide { animation: la-face-slightly-smiling-fx-wide 0.95s both; }
+@keyframes la-face-slightly-smiling-eye {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  9.47% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; opacity: 1; animation-timing-function: steps(1, end); }
+  9.58% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; opacity: 0; animation-timing-function: steps(1, end); }
+  77.89% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.96; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  91.58%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; }
 }
-@keyframes la-face-slightly-smiling-eyes {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  8.33% { transform: scaleY(.1); animation-timing-function: steps(1, end); }
-  13.33% { transform: scaleY(.1); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  20.83%, 100% { transform: none; }
+@keyframes la-face-slightly-smiling-fx-arch {
+  0% { stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; opacity: 0; animation-timing-function: steps(1, end); }
+  9.47% { stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  27.37%, 58.95% { stroke-dasharray: 1 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  77.89% { stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; opacity: 1; animation-timing-function: steps(1, end); }
+  78%, 100% { stroke-dasharray: 0.02 2.1; stroke-dashoffset: -0.49; opacity: 0; }
 }
-@keyframes la-face-slightly-smiling-calm {
-  0% { opacity: 1; }
-  22.5% { opacity: 0; }
-  81.67%, 100% { opacity: 1; }
+@keyframes la-face-slightly-smiling-smile {
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  6.32% { opacity: 0; animation-timing-function: steps(1, end); }
+  90.63%, 100% { opacity: 1; }
 }
-@keyframes la-face-slightly-smiling-fx-love {
-  0% { opacity: 0; }
-  22.5% { opacity: 1; }
-  81.67%, 100% { opacity: 0; }
+@keyframes la-face-slightly-smiling-fx-wide {
+  0% { opacity: 0; stroke-dasharray: 0.6381 2.1; stroke-dashoffset: -0.1809; animation-timing-function: steps(1, end); }
+  6.32% { opacity: 1; stroke-dasharray: 0.6381 2.1; stroke-dashoffset: -0.1809; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  31.58%, 58.95% { opacity: 1; stroke-dasharray: 1 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90.53% { opacity: 1; stroke-dasharray: 0.6381 2.1; stroke-dashoffset: -0.1809; animation-timing-function: steps(1, end); }
+  90.63%, 100% { opacity: 0; stroke-dasharray: 0.6381 2.1; stroke-dashoffset: -0.1809; }
 }
-@keyframes la-face-slightly-smiling-fx-love-heart {
-  0% { transform: scale(.3); animation-timing-function: steps(1, end); }
-  22.5% { transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.67% { transform: none; animation-timing-function: steps(1, end); }
-  35.83% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.67% { transform: scale(.78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.17% { transform: scale(1.08); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.67% { transform: scale(.78); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  65% { transform: scale(1.08); animation-timing-function: steps(1, end); }
-  71.67% { transform: scale(1.08); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  81.67%, 100% { transform: scale(.3); }
-}
-@keyframes la-face-slightly-smiling-fx-love-grin {
-  0% { transform: scaleY(.3); animation-timing-function: steps(1, end); }
-  22.5% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  33.33% { transform: none; animation-timing-function: steps(1, end); }
-  71.67% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  81.67%, 100% { transform: scaleY(.35); }
-}
-@media (prefers-reduced-motion: reduce) { .la-face-slightly-smiling .la-face-slightly-smiling__face, .la-face-slightly-smiling .la-face-slightly-smiling__eyes, .la-face-slightly-smiling .la-face-slightly-smiling__calm, .la-face-slightly-smiling .la-face-slightly-smiling__fx-love, .la-face-slightly-smiling .la-face-slightly-smiling__fx-love-heart, .la-face-slightly-smiling .la-face-slightly-smiling__fx-love-grin { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-face-slightly-smiling .la-face-slightly-smiling__eye, .la-face-slightly-smiling .la-face-slightly-smiling__fx-arch, .la-face-slightly-smiling .la-face-slightly-smiling__smile, .la-face-slightly-smiling .la-face-slightly-smiling__fx-wide { animation: none !important; } }
 `
 
 export function FaceSlightlySmilingIcon({ size = 24, animate, className, ...props }: FaceSlightlySmilingIconProps) {
@@ -80,18 +59,12 @@ export function FaceSlightlySmilingIcon({ size = 24, animate, className, ...prop
       {...props}
     >
       <style>{css}</style>
-      <g className="la-face-slightly-smiling__face">
-        <g className="la-face-slightly-smiling__calm">
-          <path className="la-face-slightly-smiling__eyes" d="M15 10V9" />
-          <path d="M16.472 15a6 6 0 0 1-8.943 0" />
-          <path className="la-face-slightly-smiling__eyes" d="M9 10V9" />
-        </g>
-        <g className="la-face-slightly-smiling__fx-love" fill="currentColor" stroke="none">
-          <g transform="translate(8 9)"><path className="la-face-slightly-smiling__fx-love-heart" d="M0 3.1C-3.9.7-3.6-2.4-1.7-2.4-.8-2.4-.3-1.9 0-1.3.3-1.9.8-2.4 1.7-2.4 3.6-2.4 3.9.7 0 3.1z" /></g>
-          <g transform="translate(16 9)"><path className="la-face-slightly-smiling__fx-love-heart" d="M0 3.1C-3.9.7-3.6-2.4-1.7-2.4-.8-2.4-.3-1.9 0-1.3.3-1.9.8-2.4 1.7-2.4 3.6-2.4 3.9.7 0 3.1z" /></g>
-          <path className="la-face-slightly-smiling__fx-love-grin" d="M7.4 14.2h9.2a.6.6 0 0 1 .6.7 5.3 5.3 0 0 1-10.4 0 .6.6 0 0 1 .6-.7z" />
-        </g>
-      </g>
+      <path className="la-face-slightly-smiling__eye" pathLength={1} d="M15 10V9" />
+      <path className="la-face-slightly-smiling__eye" pathLength={1} d="M9 10V9" />
+      <path className="la-face-slightly-smiling__fx-arch" pathLength={1} d="M13.1 10.4C14 8.53 16 8.53 16.9 10.4" />
+      <path className="la-face-slightly-smiling__fx-arch" pathLength={1} d="M7.1 10.4C8 8.53 10 8.53 10.9 10.4" />
+      <path className="la-face-slightly-smiling__smile" d="M16.472 15a6 6 0 0 1-8.943 0" />
+      <path className="la-face-slightly-smiling__fx-wide" pathLength={1} d="M17.81 12.5a6 6 0 0 1-11.62 0" />
       <circle cx="12" cy="12" r="10" />
     </svg>
   )

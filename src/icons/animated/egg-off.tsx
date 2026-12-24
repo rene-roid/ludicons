@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface EggOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,84 +6,70 @@ export interface EggOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// No eggs: the slash pulls back and the cuts in the shell heal; the egg cracks open and the chick pops up to look, sees the
-// slash coming and ducks, and it slices down across the shut egg.
+// No eggs: the slash pulls back and the shell is whole, it is cracked open to show the yolk and closed again, and the
+// slash comes down across it.
 const css = `
-.la-egg-off .la-egg-off__fx-whole { opacity: 0; }
-.la-egg-off .la-egg-off__fx-crack { opacity: 0; }
-.la-egg-off .la-egg-off__fx-open { opacity: 0; }
-.la-egg-off .la-egg-off__hat { transform-box: view-box; transform-origin: 12px 6px; }
-.la-egg-off:hover .la-egg-off__sign, .la-egg-off.la-on .la-egg-off__sign { animation: la-egg-off-sign 1s both; }
-.la-egg-off:hover .la-egg-off__cut, .la-egg-off.la-on .la-egg-off__cut { animation: la-egg-off-cut 1s both; }
-.la-egg-off:hover .la-egg-off__slash, .la-egg-off.la-on .la-egg-off__slash { animation: la-egg-off-slash 1s both; }
-.la-egg-off:hover .la-egg-off__fx-whole, .la-egg-off.la-on .la-egg-off__fx-whole { animation: la-egg-off-fx-whole 1s both; }
-.la-egg-off:hover .la-egg-off__fx-crack, .la-egg-off.la-on .la-egg-off__fx-crack { animation: la-egg-off-fx-crack 1s both; }
-.la-egg-off:hover .la-egg-off__fx-open, .la-egg-off.la-on .la-egg-off__fx-open { animation: la-egg-off-fx-open 1s both; }
-.la-egg-off:hover .la-egg-off__chick, .la-egg-off.la-on .la-egg-off__chick { animation: la-egg-off-chick 1s both; }
-.la-egg-off:hover .la-egg-off__hat, .la-egg-off.la-on .la-egg-off__hat { animation: la-egg-off-hat 1s both; }
-@keyframes la-egg-off-sign {
-  0% { transform: none; }
-  64% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  68% { transform: translate(0.7px, 0.7px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80% { transform: none; }
-  100% { transform: none; }
+.la-egg-off { overflow: visible; }
+.la-egg-off .la-egg-off__fx-open-yolk { transform-box: view-box; transform-origin: 12px 17.2px; }
+.la-egg-off .la-egg-off__fx-crack, .la-egg-off .la-egg-off__fx-open, .la-egg-off .la-egg-off__fx-tl, .la-egg-off .la-egg-off__fx-br { opacity: 0; }
+.la-egg-off:hover .la-egg-off__slash, .la-egg-off.la-on .la-egg-off__slash { animation: la-egg-off-slash 1.1s both; }
+.la-egg-off:hover .la-egg-off__fx-tl, .la-egg-off.la-on .la-egg-off__fx-tl { animation: la-egg-off-fx-tl 1.1s both; }
+.la-egg-off:hover .la-egg-off__fx-br, .la-egg-off.la-on .la-egg-off__fx-br { animation: la-egg-off-fx-br 1.1s both; }
+.la-egg-off:hover .la-egg-off__cut, .la-egg-off.la-on .la-egg-off__cut { animation: la-egg-off-cut 1.1s both; }
+.la-egg-off:hover .la-egg-off__fx-open, .la-egg-off.la-on .la-egg-off__fx-open { animation: la-egg-off-fx-open 1.1s both; }
+.la-egg-off:hover .la-egg-off__fx-crack, .la-egg-off.la-on .la-egg-off__fx-crack { animation: la-egg-off-fx-crack 1.1s both; }
+.la-egg-off:hover .la-egg-off__fx-open-cap, .la-egg-off.la-on .la-egg-off__fx-open-cap { animation: la-egg-off-fx-open-cap 1.1s both; }
+.la-egg-off:hover .la-egg-off__fx-open-yolk, .la-egg-off.la-on .la-egg-off__fx-open-yolk { animation: la-egg-off-fx-open-yolk 1.1s both; }
+@keyframes la-egg-off-slash {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  10% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; animation-timing-function: steps(1, end); }
+  10.09% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.02; opacity: 0; animation-timing-function: steps(1, end); }
+  70.91% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.98; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  83.64%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+}
+@keyframes la-egg-off-fx-tl {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  8.18% { opacity: 1; animation-timing-function: steps(1, end); }
+  72.73%, 100% { opacity: 0; }
+}
+@keyframes la-egg-off-fx-br {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  1.36% { opacity: 1; animation-timing-function: steps(1, end); }
+  81.36%, 100% { opacity: 0; }
 }
 @keyframes la-egg-off-cut {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  8% { opacity: 0; animation-timing-function: steps(1, end); }
-  64% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-egg-off-slash {
-  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  11% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
-  56% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.85; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  64% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
-}
-@keyframes la-egg-off-fx-whole {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  8% { opacity: 1; animation-timing-function: steps(1, end); }
-  27% { opacity: 0; animation-timing-function: steps(1, end); }
-  60% { opacity: 1; animation-timing-function: steps(1, end); }
-  64% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@keyframes la-egg-off-fx-crack {
-  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; animation-timing-function: steps(1, end); }
-  13% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.8; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  27% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  29.09% { opacity: 0; animation-timing-function: steps(1, end); }
+  67.27%, 100% { opacity: 1; }
 }
 @keyframes la-egg-off-fx-open {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  27% { opacity: 1; animation-timing-function: steps(1, end); }
-  60% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  29.09% { opacity: 1; animation-timing-function: steps(1, end); }
+  67.27%, 100% { opacity: 0; }
 }
-@keyframes la-egg-off-chick {
-  0% { transform: translateY(9px); }
-  28% { transform: translateY(9px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39% { transform: none; }
-  53% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60% { transform: translateY(9px); animation-timing-function: steps(1, end); }
-  60.1% { transform: none; }
-  100% { transform: none; }
+@keyframes la-egg-off-fx-crack {
+  0% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.94; opacity: 0; animation-timing-function: steps(1, end); }
+  11.82% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.94; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  28.18%, 66.36% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  81.82% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.98; opacity: 1; animation-timing-function: steps(1, end); }
+  81.91%, 100% { stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.98; opacity: 0; }
 }
-@keyframes la-egg-off-hat {
-  0% { transform: none; }
-  28% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  39% { transform: rotate(9deg); }
-  53% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60% { transform: none; }
-  100% { transform: none; }
+@keyframes la-egg-off-fx-open-cap {
+  0%, 29.55% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  44.55%, 51.82% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.82%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-egg-off .la-egg-off__sign, .la-egg-off .la-egg-off__cut, .la-egg-off .la-egg-off__slash, .la-egg-off .la-egg-off__fx-whole, .la-egg-off .la-egg-off__fx-crack, .la-egg-off .la-egg-off__fx-open, .la-egg-off .la-egg-off__chick, .la-egg-off .la-egg-off__hat { animation: none !important; } }
+@keyframes la-egg-off-fx-open-yolk {
+  0%, 30.45% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.45%, 51.82% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  64.55%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) { .la-egg-off .la-egg-off__slash, .la-egg-off .la-egg-off__fx-tl, .la-egg-off .la-egg-off__fx-br, .la-egg-off .la-egg-off__cut, .la-egg-off .la-egg-off__fx-open, .la-egg-off .la-egg-off__fx-crack, .la-egg-off .la-egg-off__fx-open-cap, .la-egg-off .la-egg-off__fx-open-yolk { animation: none !important; } }
 `
 
 export function EggOffIcon({ size = 24, animate, className, ...props }: EggOffIconProps) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const id = `la-egg-off-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -100,38 +86,34 @@ export function EggOffIcon({ size = 24, animate, className, ...props }: EggOffIc
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-egg-off-shell-${id}`}><path d="M0 24V13.6L4.01 13.6L6.67 14.8L9.34 12.4L12 14.8L14.66 12.4L17.33 14.8L19.99 13.6L24 13.6V24z" /></clipPath>
-        <clipPath id={`la-egg-off-cap-${id}`}><path d="M0 0V5.6L6.6 5.6L9.3 4.6L12 6.6L14.7 4.6L17.4 5.6L24 5.6V0z" /></clipPath>
-        <clipPath id={`la-egg-off-gap-${id}`}><path d="M0 5.6L6.6 5.6L9.3 4.6L12 6.6L14.7 4.6L17.4 5.6L24 5.6V13.6L19.99 13.6L17.33 14.8L14.66 12.4L12 14.8L9.34 12.4L6.67 14.8L4.01 13.6L0 13.6z" /></clipPath>
+        <clipPath id={`${id}-cap`}>
+          <path d="M0-9V13.2H4.02L6.7 12.2L9.35 13.7L12 12L14.65 13.7L17.3 12.2L19.98 13.2H24V-9z" />
+        </clipPath>
+        <clipPath id={`${id}-shell`}>
+          <path d="M0 24V13.2H4.02L6.7 12.2L9.35 13.7L12 12L14.65 13.7L17.3 12.2L19.98 13.2H24V24z" />
+        </clipPath>
       </defs>
-      <g className="la-egg-off__sign">
-        <path className="la-egg-off__slash" pathLength={1} d="m2 2 20 20" />
-        <g className="la-egg-off__cut">
-          <path d="M20 14.347V14c0-6-4-12-8-12-1.078 0-2.157.436-3.157 1.19" />
-          <path d="M6.206 6.21C4.871 8.4 4 11.2 4 14a8 8 0 0 0 14.568 4.568" />
+      <g className="la-egg-off__cut">
+        <path d="M20 14.347V14c0-6-4-12-8-12-1.078 0-2.157.436-3.157 1.19" />
+        <path d="M6.206 6.21C4.871 8.4 4 11.2 4 14a8 8 0 0 0 14.568 4.568" />
+        <path className="la-egg-off__fx-tl" d="M8.843 3.19C7.86 3.93 6.96 4.97 6.206 6.21" />
+        <path className="la-egg-off__fx-br" d="M20 14.347a8 8 0 0 1-1.432 4.221" />
+      </g>
+      <path className="la-egg-off__fx-crack" pathLength={1} d="M4.02 13.2L6.7 12.2L9.35 13.7L12 12L14.65 13.7L17.3 12.2L19.98 13.2" />
+      <g className="la-egg-off__fx-open">
+        <circle className="la-egg-off__fx-open-yolk" cx="12" cy="17.2" r="2.9" fill="currentColor" stroke="none" />
+        <g clipPath={`url(#${id}-shell)`}>
+          <path className="la-egg-off__fx-open-shell" d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12" />
         </g>
-        <path className="la-egg-off__fx-whole" d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12" />
-        {/* the hatched egg: the bottom shell, the top of the shell worn as a hat, and the chick between them */}
-        <path className="la-egg-off__fx-crack" pathLength={1} d="M4.01 13.6L6.67 14.8L9.34 12.4L12 14.8L14.66 12.4L17.33 14.8L19.99 13.6" />
-        <g className="la-egg-off__fx-open">
-          <g clipPath={`url(#la-egg-off-gap-${id})`}>
-            <g className="la-egg-off__chick">
-              <path className="la-egg-off__fx-open-head" d="M7 5C6.4 7.5 6.3 10 6.3 22M17 5c.6 2.5.7 5 .7 17" />
-              <g>
-                <circle className="la-egg-off__fx-open-eye-l" cx="9.7" cy="9.8" r="1.25" fill="currentColor" stroke="none" />
-                <circle className="la-egg-off__fx-open-eye-r" cx="14.3" cy="9.8" r="1.25" fill="currentColor" stroke="none" />
-              </g>
-              <path className="la-egg-off__fx-open-beak" d="M11.2 11.6h1.6l-.8 1z" fill="currentColor" strokeWidth={1} />
-            </g>
+        <path className="la-egg-off__fx-open-edge" d="M4.02 13.2L6.7 12.2L9.35 13.7L12 12L14.65 13.7L17.3 12.2L19.98 13.2" />
+        <g className="la-egg-off__fx-open-cap">
+          <g clipPath={`url(#${id}-cap)`}>
+            <path className="la-egg-off__fx-open-cap-line" d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12" />
           </g>
-          <g clipPath={`url(#la-egg-off-shell-${id})`}><path className="la-egg-off__fx-open-shell" d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12" /></g>
-          <path className="la-egg-off__fx-open-edge" d="M4.01 13.6L6.67 14.8L9.34 12.4L12 14.8L14.66 12.4L17.33 14.8L19.99 13.6" />
-          <g className="la-egg-off__hat">
-            <g clipPath={`url(#la-egg-off-cap-${id})`}><path className="la-egg-off__fx-open-cap" d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12" /></g>
-            <path className="la-egg-off__fx-open-brim" d="M6.6 5.6L9.3 4.6L12 6.6L14.7 4.6L17.4 5.6" />
-          </g>
+          <path className="la-egg-off__fx-open-cap-edge" d="M4.02 13.2L6.7 12.2L9.35 13.7L12 12L14.65 13.7L17.3 12.2L19.98 13.2" />
         </g>
       </g>
+      <path className="la-egg-off__slash" pathLength={1} d="m2 2 20 20" />
     </svg>
   )
 }

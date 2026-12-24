@@ -6,8 +6,8 @@ export interface StarXIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Rejected: the star tips back and springs up shining as the X lifts off it, tilted; the X slams back down, the
-// light goes out at the blow and the star is knocked aside, then eases upright.
+// Rejected: the star tips back and springs up shining as the X lifts off it, tilted; the X slams back down, knocks
+// the star aside and drives the light out of it, away from where it hit, and the star eases upright.
 const css = `
 .la-star-x .la-star-x__star { transform-box: view-box; transform-origin: 12px 12px; }
 .la-star-x .la-star-x__fx-lit { opacity: 0; }
@@ -35,12 +35,14 @@ const css = `
 @keyframes la-star-x-cut {
   0%, 12% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   34%, 43% { transform: translate(-.4px, -3.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51%, 100% { transform: none; }
+  51% { transform: translate(0px, 0px) scale(1); animation-timing-function: cubic-bezier(.35, 0, .55, 1); }
+  74% { transform: translate(0px, 0px) scale(4.2); animation-timing-function: steps(1, end); }
+  75%, 100% { transform: none; }
 }
 @keyframes la-star-x-lit {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   16% { opacity: 1; animation-timing-function: steps(1, end); }
-  51%, 100% { opacity: 0; }
+  74%, 100% { opacity: 0; }
 }
 @keyframes la-star-x-reveal {
   0%, 16% { transform: scale(.4); animation-timing-function: cubic-bezier(.3, .5, .3, 1); }

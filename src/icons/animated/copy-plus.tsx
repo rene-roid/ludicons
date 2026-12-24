@@ -6,73 +6,37 @@ export interface CopyPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// One more copy: the front sheet slides onto the original, so the two are one page; the plus is pressed in like a
-// button and ink spreads from it, and two copies come out at once, the solid one in front and an extra one behind,
-// three sheets in all; then the extra slips back and the ink runs out.
+// One more copy: the front sheet slides onto the one behind, so the two are one page; the plus is pressed in like a
+// button as ink runs down over the page, and the new copy is pulled off solid and laid in its place, where the ink
+// runs out.
 const css = `
-.la-copy-plus { overflow: visible; }
-.la-copy-plus__sheet { transform-box: view-box; transform-origin: 15px 15px; }
-.la-copy-plus__plus { transform-box: view-box; transform-origin: 15px 15px; }
-.la-copy-plus__fx-more { opacity: 0; }
-.la-copy-plus__fx-ink, .la-copy-plus__fx-dry { opacity: 0; }
-.la-copy-plus__spread { transform-box: view-box; transform-origin: 15px 15px; }
-.la-copy-plus:hover .la-copy-plus__sheet, .la-copy-plus.la-on .la-copy-plus__sheet { animation: la-copy-plus-sheet 1.25s both; }
-.la-copy-plus:hover .la-copy-plus__plus, .la-copy-plus.la-on .la-copy-plus__plus { animation: la-copy-plus-plus 1.25s both; }
-.la-copy-plus:hover .la-copy-plus__fx-ink, .la-copy-plus.la-on .la-copy-plus__fx-ink { animation: la-copy-plus-ink 1.25s both; }
-.la-copy-plus:hover .la-copy-plus__spread, .la-copy-plus.la-on .la-copy-plus__spread { animation: la-copy-plus-spread 1.25s both; }
-.la-copy-plus:hover .la-copy-plus__drain, .la-copy-plus.la-on .la-copy-plus__drain { animation: la-copy-plus-drain 1.25s both; }
-.la-copy-plus:hover .la-copy-plus__line, .la-copy-plus.la-on .la-copy-plus__line { animation: la-copy-plus-line 1.25s both; }
-.la-copy-plus:hover .la-copy-plus__fx-dry, .la-copy-plus.la-on .la-copy-plus__fx-dry { animation: la-copy-plus-dry 1.25s both; }
-.la-copy-plus:hover .la-copy-plus__fx-more, .la-copy-plus.la-on .la-copy-plus__fx-more { animation: la-copy-plus-more 1.25s both; }
+.la-copy-plus .la-copy-plus__fx-ink { opacity: 0; }
+.la-copy-plus .la-copy-plus__mark { transform-box: view-box; transform-origin: 15px 15px; }
+.la-copy-plus:hover .la-copy-plus__sheet, .la-copy-plus.la-on .la-copy-plus__sheet { animation: la-copy-plus-sheet 1.05s both; }
+.la-copy-plus:hover .la-copy-plus__fx-ink, .la-copy-plus.la-on .la-copy-plus__fx-ink { animation: la-copy-plus-ink 1.05s both; }
+.la-copy-plus:hover .la-copy-plus__mark, .la-copy-plus.la-on .la-copy-plus__mark { animation: la-copy-plus-mark 1.05s both; }
 @keyframes la-copy-plus-sheet {
-  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
-  11.2% { transform: translate(-2px, -2px); animation-timing-function: steps(1, end); }
-  11.28% { transform: translate(-6px, -6px); animation-timing-function: steps(1, end); }
-  44.8% { transform: translate(-1.6px, -1.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.6%, 100% { transform: none; }
-}
-@keyframes la-copy-plus-plus {
-  0%, 13.6% { transform: scale(1); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  20.8%, 24.8% { transform: scale(0.68); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32%, 100% { transform: scale(1); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  24.35%, 41.5% { transform: translate(-6px, -6px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  65%, 100% { transform: none; }
 }
 @keyframes la-copy-plus-ink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  26.4% { opacity: 1; animation-timing-function: steps(1, end); }
-  90.8%, 100% { opacity: 0; }
+  0% { opacity: 0; transform: translateY(-15px); animation-timing-function: steps(1, end); }
+  23.48% { opacity: 1; transform: translateY(-15px); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  41.5%, 67% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  91% { opacity: 1; transform: translateY(15px); animation-timing-function: steps(1, end); }
+  91.2%, 100% { opacity: 0; transform: translateY(15px); }
 }
-@keyframes la-copy-plus-spread {
-  0%, 26.4% { transform: scale(0.05); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  36.8%, 100% { transform: scale(1); }
+@keyframes la-copy-plus-mark {
+  0%, 20% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  29.57% { transform: scale(.6); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  45.22%, 100% { transform: none; }
 }
-@keyframes la-copy-plus-drain {
-  0%, 74.4% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90.4% { transform: translateY(15px); animation-timing-function: steps(1, end); }
-  96%, 100% { transform: none; }
-}
-@keyframes la-copy-plus-line {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  29.76% { opacity: 0; animation-timing-function: steps(1, end); }
-  90.4%, 100% { opacity: 1; }
-}
-@keyframes la-copy-plus-dry {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  74.4% { opacity: 1; animation-timing-function: steps(1, end); }
-  90.4%, 100% { opacity: 0; }
-}
-@keyframes la-copy-plus-more {
-  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  44.8% { opacity: 1; transform: translate(-2.6px, -2.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.6% { opacity: 1; transform: translate(-5px, -5px); }
-  74.4% { opacity: 1; transform: translate(-5px, -5px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  88.8% { opacity: 1; transform: translate(-2.6px, -2.6px); animation-timing-function: steps(1, end); }
-  88.88%, 100% { opacity: 0; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-copy-plus .la-copy-plus__sheet, .la-copy-plus .la-copy-plus__plus, .la-copy-plus .la-copy-plus__fx-ink, .la-copy-plus .la-copy-plus__spread, .la-copy-plus .la-copy-plus__drain, .la-copy-plus .la-copy-plus__line, .la-copy-plus .la-copy-plus__fx-dry, .la-copy-plus .la-copy-plus__fx-more { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-copy-plus .la-copy-plus__sheet, .la-copy-plus .la-copy-plus__fx-ink, .la-copy-plus .la-copy-plus__mark { animation: none !important; } }
 `
 
 export function CopyPlusIcon({ size = 24, animate, className, ...props }: CopyPlusIconProps) {
-  const id = `la-copy-plus-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const id = `la-copy-plus-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -89,30 +53,41 @@ export function CopyPlusIcon({ size = 24, animate, className, ...props }: CopyPl
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`${id}-lit`}><circle className="la-copy-plus__spread" cx="15" cy="15" r="14" /></clipPath>
-        <clipPath id={`${id}-left`}><rect className="la-copy-plus__drain" x="7" y="7" width="16" height="16" /></clipPath>
-        <clipPath id={`${id}-above`}><rect className="la-copy-plus__drain" x="7" y="-9" width="16" height="16" /></clipPath>
-        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="6" y="6" width="18" height="18">
-          <rect x="6" y="6" width="18" height="18" fill="#fff" stroke="none" />
-          <path d="M15 12v6M12 15h6" stroke="#000" />
-        </mask>
-      </defs>
-      <path className="la-copy-plus__fx-more" d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-      <g className="la-copy-plus__sheet">
-        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-        <g clipPath={`url(#${id}-lit)`}>
-          <g clipPath={`url(#${id}-left)`}>
-            <rect className="la-copy-plus__fx-ink" mask={`url(#${id}-bare)`} x="8" y="8" width="14" height="14" rx="2" fill="currentColor" stroke="none" />
+        <mask id={`${id}-behind`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g className="la-copy-plus__sheet">
+            <rect x="8" y="8" width="14" height="14" rx="2" fill="#000" stroke="#000" strokeWidth={5} />
           </g>
-        </g>
-        <g clipPath={`url(#${id}-above)`}>
-          <path className="la-copy-plus__fx-dry" d="M15 12v6M12 15h6" />
-        </g>
-        <g className="la-copy-plus__line">
-          <g className="la-copy-plus__plus">
+        </mask>
+        <clipPath id={`${id}-page`}>
+          <rect x="8" y="8" width="14" height="14" rx="2" />
+        </clipPath>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g className="la-copy-plus__mark" stroke="#000">
             <line x1="15" x2="15" y1="12" y2="18" />
             <line x1="12" x2="18" y1="15" y2="15" />
+          </g>
+        </mask>
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path className="la-copy-plus__fx-ink" fill="#000" stroke="none" d="M7 8h16v14H7z" />
+        </mask>
+      </defs>
+      <g mask={`url(#${id}-behind)`}>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </g>
+      <g className="la-copy-plus__sheet">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <g mask={`url(#${id}-bare)`}>
+          <g className="la-copy-plus__mark">
+            <line x1="15" x2="15" y1="12" y2="18" />
+            <line x1="12" x2="18" y1="15" y2="15" />
+          </g>
+        </g>
+        <g mask={`url(#${id}-ink)`}>
+          <g clipPath={`url(#${id}-page)`}>
+            <path className="la-copy-plus__fx-ink" fill="currentColor" stroke="none" d="M7 8h16v14H7z" />
           </g>
         </g>
       </g>

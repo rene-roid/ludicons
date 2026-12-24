@@ -6,48 +6,32 @@ export interface InfoIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Here is the information: the i unfolds into lines of text. Its dot stretches into the first line and its stem
-// comes apart into two more; they are held long enough to read and fold back up into the i.
+// Here to help: the "i" ducks down, its dot sinking onto its stem, then stands up tall and bold with its dot held
+// high, and settles.
 const css = `
-.la-info .la-info__fx-stem, .la-info .la-info__fx-one, .la-info .la-info__fx-two, .la-info .la-info__fx-three { opacity: 0; }
-.la-info:hover .la-info__stem, .la-info.la-on .la-info__stem { animation: la-info-stem .95s both; }
-.la-info:hover .la-info__fx-stem, .la-info.la-on .la-info__fx-stem { animation: la-info-fold .95s both; }
-.la-info:hover .la-info__fx-one, .la-info.la-on .la-info__fx-one { animation: la-info-one .95s both; }
-.la-info:hover .la-info__fx-two, .la-info.la-on .la-info__fx-two { animation: la-info-two .95s both; }
-.la-info:hover .la-info__fx-three, .la-info.la-on .la-info__fx-three { animation: la-info-three .95s both; }
+.la-info .la-info__fx-stem { opacity: 0; }
+.la-info:hover .la-info__stem, .la-info.la-on .la-info__stem { animation: la-info-stem 0.82s both; }
+.la-info:hover .la-info__fx-stem, .la-info.la-on .la-info__fx-stem { animation: la-info-fx-stem 0.82s both; }
+.la-info:hover .la-info__dot, .la-info.la-on .la-info__dot { animation: la-info-dot 0.82s both; }
 @keyframes la-info-stem {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  97.89%, 100% { opacity: 1; }
+  100% { opacity: 1; }
 }
-@keyframes la-info-fold {
-  0% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  12.63% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: linear; }
-  81.05% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.79% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: steps(1, end); }
-  97.89%, 100% { opacity: 0; stroke-dasharray: 1.05 3; }
+@keyframes la-info-fx-stem {
+  0%, 0.12% { opacity: 1; transform: none; stroke-width: 2px; stroke-dasharray: 0.714 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.73%, 25.61% { opacity: 1; transform: translateY(0.4px); stroke-width: 2.6px; stroke-dasharray: 0.18 3; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  45.12%, 63.41% { opacity: 1; transform: translateY(0.7px); stroke-width: 3.2px; stroke-dasharray: 1.05 3; animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  95.12% { opacity: 1; transform: none; stroke-width: 2px; stroke-dasharray: 0.714 3; animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: none; stroke-width: 2px; stroke-dasharray: 0.714 3; }
 }
-@keyframes la-info-one {
-  0% { opacity: 0; stroke-dasharray: .01 3; animation-timing-function: steps(1, end); }
-  4.21% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
-  24.21%, 65.26% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.16% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: steps(1, end); }
-  83.26%, 100% { opacity: 0; stroke-dasharray: .01 3; }
+@keyframes la-info-dot {
+  0%, 0.12% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.73%, 25.61% { transform: translateY(4px); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  45.12%, 63.41% { transform: translateY(-1.5px); stroke-width: 3.6px; animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  95.12% { transform: none; stroke-width: 2px; }
+  100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-info-two {
-  0% { opacity: 0; stroke-dasharray: .01 3; animation-timing-function: steps(1, end); }
-  12.63% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
-  33.68%, 68.42% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  86.32% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: steps(1, end); }
-  86.42%, 100% { opacity: 0; stroke-dasharray: .01 3; }
-}
-@keyframes la-info-three {
-  0% { opacity: 0; stroke-dasharray: .01 3; animation-timing-function: steps(1, end); }
-  21.05% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: cubic-bezier(.4, 0, .1, 1); }
-  42.11%, 71.58% { opacity: 1; stroke-dasharray: 1.05 3; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.47% { opacity: 1; stroke-dasharray: .01 3; animation-timing-function: steps(1, end); }
-  89.58%, 100% { opacity: 0; stroke-dasharray: .01 3; }
-}
-@media (prefers-reduced-motion: reduce) { .la-info .la-info__stem, .la-info .la-info__fx-stem, .la-info .la-info__fx-one, .la-info .la-info__fx-two, .la-info .la-info__fx-three { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-info .la-info__stem, .la-info .la-info__fx-stem, .la-info .la-info__dot { animation: none !important; } }
 `
 
 export function InfoIcon({ size = 24, animate, className, ...props }: InfoIconProps) {
@@ -68,15 +52,8 @@ export function InfoIcon({ size = 24, animate, className, ...props }: InfoIconPr
       <style>{css}</style>
       <circle cx="12" cy="12" r="10" />
       <path className="la-info__stem" d="M12 16v-4" />
-      <path d="M12 8h.01" />
-      <path className="la-info__fx-stem" pathLength={1} d="M12 12v2" />
-      <path className="la-info__fx-stem" pathLength={1} d="M12 16v-2" />
-      <path className="la-info__fx-one" pathLength={1} d="M12 8h4.5" />
-      <path className="la-info__fx-one" pathLength={1} d="M12 8H7.5" />
-      <path className="la-info__fx-two" pathLength={1} d="M12 12h4.5" />
-      <path className="la-info__fx-two" pathLength={1} d="M12 12H7.5" />
-      <path className="la-info__fx-three" pathLength={1} d="M12 16h2.5" />
-      <path className="la-info__fx-three" pathLength={1} d="M12 16H9.5" />
+      <path className="la-info__fx-stem" pathLength={1} d="M12 16v-5.6" />
+      <path className="la-info__dot" d="M12 8h.01" />
     </svg>
   )
 }

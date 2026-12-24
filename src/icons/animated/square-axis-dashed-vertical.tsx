@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface SquareAxisDashedVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,60 +6,32 @@ export interface SquareAxisDashedVerticalIconProps extends Omit<SVGProps<SVGSVGE
   animate?: boolean
 }
 
-// Perforated: the dashed axis is wound back to the top dash by dash while the two halves reach out to each other and close into one
-// whole square; then the dashes are punched down through it one after another, and on the last one the halves break
-// apart, jump clear of the axis and ease back.
-// The missing stretches of the square are stand-in arms, each hidden inside its half's round cap when short.
+// Mirrored: the axis is drawn off and the two halves close up into one shape; then the axis is drawn across it again
+// and the halves part evenly to both sides of the line.
 const css = `
-.la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__fx-arm { opacity: 0; }
-.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__a, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__a { animation: la-square-axis-dashed-vertical-part-a 1.1s both; }
-.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__b, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__b { animation: la-square-axis-dashed-vertical-part-b 1.1s both; }
-.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__fx-arm, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__fx-arm { animation: la-square-axis-dashed-vertical-close 1.1s both; }
-.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__d1, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__d1 { animation: la-square-axis-dashed-vertical-punch-1 1.1s both; }
-.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__d2, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__d2 { animation: la-square-axis-dashed-vertical-punch-2 1.1s both; }
-.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__d3, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__d3 { animation: la-square-axis-dashed-vertical-punch-3 1.1s both; }
-.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__d4, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__d4 { animation: la-square-axis-dashed-vertical-punch-4 1.1s both; }
-@keyframes la-square-axis-dashed-vertical-part-a {
-  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 64% { transform: translateX(-2px); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__first, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__first { animation: la-square-axis-dashed-vertical-first 0.96s both; }
+.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__second, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__second { animation: la-square-axis-dashed-vertical-second 0.96s both; }
+.la-square-axis-dashed-vertical:hover .la-square-axis-dashed-vertical__wipe, .la-square-axis-dashed-vertical.la-on .la-square-axis-dashed-vertical__wipe { animation: la-square-axis-dashed-vertical-wipe 0.96s both; }
+@keyframes la-square-axis-dashed-vertical-first {
+  0%, 7.29% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.38%, 44.79% { transform: translate(4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .15, 1); }
+  95.83%, 100% { transform: none; }
 }
-@keyframes la-square-axis-dashed-vertical-part-b {
-  0%, 48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58%, 64% { transform: translateX(2px); animation-timing-function: ease-in-out; }
-  92%, 100% { transform: none; }
+@keyframes la-square-axis-dashed-vertical-second {
+  0%, 7.29% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34.38%, 44.79% { transform: translate(-4px, 0px); animation-timing-function: cubic-bezier(.4, 0, .15, 1); }
+  95.83%, 100% { transform: none; }
 }
-@keyframes la-square-axis-dashed-vertical-close {
-  0% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; animation-timing-function: steps(1, end); }
-  5% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  26%, 48% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
-  58%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
+@keyframes la-square-axis-dashed-vertical-wipe {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  20.83%, 40.63% { transform: translate(0px, -23px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.67%, 100% { transform: none; }
 }
-@keyframes la-square-axis-dashed-vertical-punch-1 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  18% { opacity: 0; animation-timing-function: steps(1, end); }
-  38%, 100% { opacity: 1; }
-}
-@keyframes la-square-axis-dashed-vertical-punch-2 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  14% { opacity: 0; animation-timing-function: steps(1, end); }
-  41.5%, 100% { opacity: 1; }
-}
-@keyframes la-square-axis-dashed-vertical-punch-3 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  10% { opacity: 0; animation-timing-function: steps(1, end); }
-  45%, 100% { opacity: 1; }
-}
-@keyframes la-square-axis-dashed-vertical-punch-4 {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  6% { opacity: 0; animation-timing-function: steps(1, end); }
-  48.5%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__a, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__b, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__fx-arm, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__d1, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__d2, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__d3, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__d4 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__first, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__second, .la-square-axis-dashed-vertical .la-square-axis-dashed-vertical__wipe { animation: none !important; } }
 `
 
 export function SquareAxisDashedVerticalIcon({ size = 24, animate, className, ...props }: SquareAxisDashedVerticalIconProps) {
+  const id = `la-square-axis-dashed-vertical-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -75,19 +47,18 @@ export function SquareAxisDashedVerticalIcon({ size = 24, animate, className, ..
       {...props}
     >
       <style>{css}</style>
-      <path className="la-square-axis-dashed-vertical__d1" d="M12 2v2" />
-      <path className="la-square-axis-dashed-vertical__d2" d="M12 8v2" />
-      <path className="la-square-axis-dashed-vertical__d3" d="M12 14v2" />
-      <path className="la-square-axis-dashed-vertical__d4" d="M12 20v2" />
-      <g className="la-square-axis-dashed-vertical__a">
-        <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
-        <path className="la-square-axis-dashed-vertical__fx-arm" pathLength={1} d="M8 3H12" />
-        <path className="la-square-axis-dashed-vertical__fx-arm" pathLength={1} d="M8 21H12" />
-      </g>
-      <g className="la-square-axis-dashed-vertical__b">
-        <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
-        <path className="la-square-axis-dashed-vertical__fx-arm" pathLength={1} d="M16 3H12" />
-        <path className="la-square-axis-dashed-vertical__fx-arm" pathLength={1} d="M16 21H12" />
+      <defs>
+        <clipPath id={`${id}-drawn`}>
+          <path className="la-square-axis-dashed-vertical__wipe" d="M.5.5h23v23H.5z" />
+        </clipPath>
+      </defs>
+      <path className="la-square-axis-dashed-vertical__first" d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
+      <path className="la-square-axis-dashed-vertical__second" d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+      <g clipPath={`url(#${id}-drawn)`}>
+        <path d="M12 14v2" />
+        <path d="M12 20v2" />
+        <path d="M12 2v2" />
+        <path d="M12 8v2" />
       </g>
     </svg>
   )

@@ -6,20 +6,20 @@ export interface TypeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Typing a letter: the arms draw in until the T is a text cursor, the cursor blinks, and the T is typed as the arms shoot
+// Typing a letter: the arms draw in until the T is a text cursor, the cursor blinks, and the T is typed as the arms run
 // back out.
 const css = `
-.la-type:hover .la-type__caret, .la-type.la-on .la-type__caret { animation: la-type-caret 1.05s both; }
-.la-type:hover .la-type__arms, .la-type.la-on .la-type__arms { animation: la-type-arms 1.05s both; }
+.la-type:hover .la-type__caret, .la-type.la-on .la-type__caret { animation: la-type-caret 1s both; }
+.la-type:hover .la-type__arms, .la-type.la-on .la-type__arms { animation: la-type-arms 1s both; }
 @keyframes la-type-caret {
-  0%, 41.9% { opacity: 1; animation-timing-function: step-end; }
-  42%, 51.9% { opacity: 0; animation-timing-function: step-end; }
-  52%, 100% { opacity: 1; }
+  0%, 34% { opacity: 1; animation-timing-function: linear; }
+  39%, 46% { opacity: .2; animation-timing-function: linear; }
+  51%, 100% { opacity: 1; }
 }
 @keyframes la-type-arms {
   0% { stroke-dasharray: 1.06 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  28%, 64% { stroke-dasharray: .284 3; stroke-dashoffset: -.358; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  90%, 100% { stroke-dasharray: 1.06 3; stroke-dashoffset: 0; }
+  28%, 57% { stroke-dasharray: .284 3; stroke-dashoffset: -.358; animation-timing-function: cubic-bezier(.35, 0, .2, 1); }
+  94%, 100% { stroke-dasharray: 1.06 3; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-type .la-type__caret, .la-type .la-type__arms { animation: none !important; } }
 `

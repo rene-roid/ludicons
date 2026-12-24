@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import type { SVGProps } from 'react'
 
 export interface UserRoundQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,35 +6,38 @@ export interface UserRoundQuestionMarkIconProps extends Omit<SVGProps<SVGSVGElem
   animate?: boolean
 }
 
-// Unknown user: the person drops out of view and the question mark takes their place, full size; then it goes back to
-// its corner and the person comes up again, head first.
+// Who is it? The person fades to a dashed outline that turns slowly round the head while the question mark is written again
+// from the top; then the dashes close up into a person.
 const css = `
-.la-user-round-question-mark .la-user-round-question-mark__mark { transform-box: view-box; transform-origin: 20px 17px; }
-.la-user-round-question-mark:hover .la-user-round-question-mark__mark, .la-user-round-question-mark.la-on .la-user-round-question-mark__mark { animation: la-user-round-question-mark-mark 1s both; }
-.la-user-round-question-mark:hover .la-user-round-question-mark__head, .la-user-round-question-mark.la-on .la-user-round-question-mark__head { animation: la-user-round-question-mark-head 1s both; }
-.la-user-round-question-mark:hover .la-user-round-question-mark__shoulders, .la-user-round-question-mark.la-on .la-user-round-question-mark__shoulders { animation: la-user-round-question-mark-shoulders 1s both; }
-@keyframes la-user-round-question-mark-mark {
-  0%, 11% { transform: none; stroke-width: 2; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31%, 50% { transform: translate(-9px, -5px) scale(2.1); stroke-width: 1.15; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  69%, 100% { transform: none; stroke-width: 2; }
-}
-@keyframes la-user-round-question-mark-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  17%, 61% { transform: translateY(20px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  88%, 100% { transform: none; }
+.la-user-round-question-mark:hover .la-user-round-question-mark__hook, .la-user-round-question-mark.la-on .la-user-round-question-mark__hook { animation: la-user-round-question-mark-hook 1.05s both; }
+.la-user-round-question-mark:hover .la-user-round-question-mark__shoulders, .la-user-round-question-mark.la-on .la-user-round-question-mark__shoulders { animation: la-user-round-question-mark-shoulders 1.05s both; }
+.la-user-round-question-mark:hover .la-user-round-question-mark__head, .la-user-round-question-mark.la-on .la-user-round-question-mark__head { animation: la-user-round-question-mark-head 1.05s both; }
+@keyframes la-user-round-question-mark-hook {
+  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  16.19% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: .99; animation-timing-function: steps(1, end); }
+  16.29% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.99; animation-timing-function: steps(1, end); }
+  21.9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -.99; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.33%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-user-round-question-mark-shoulders {
-  0% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  17%, 65% { transform: translateY(20px); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
-  97%, 100% { transform: none; }
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  3.81% { stroke-width: 2; stroke-dasharray: 5.233 0; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.05%, 62.86% { stroke-width: 1.4; stroke-dasharray: 1.5 3.733; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.19% { stroke-width: 2; stroke-dasharray: 5.233 0; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  96.29%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-user-round-question-mark .la-user-round-question-mark__mark, .la-user-round-question-mark .la-user-round-question-mark__head, .la-user-round-question-mark .la-user-round-question-mark__shoulders { animation: none !important; } }
+@keyframes la-user-round-question-mark-head {
+  0% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  3.81% { stroke-width: 2; stroke-dasharray: 5.236 0; stroke-dashoffset: -1.309; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  19.05% { stroke-width: 1.4; stroke-dasharray: 1.4 3.836; stroke-dashoffset: -3.227; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  62.86% { stroke-width: 1.4; stroke-dasharray: 1.4 3.836; stroke-dashoffset: -8.463; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  96.19% { stroke-width: 2; stroke-dasharray: 5.236 0; stroke-dashoffset: -6.545; animation-timing-function: steps(1, end); }
+  96.29%, 100% { stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-user-round-question-mark .la-user-round-question-mark__hook, .la-user-round-question-mark .la-user-round-question-mark__shoulders, .la-user-round-question-mark .la-user-round-question-mark__head { animation: none !important; } }
 `
 
 export function UserRoundQuestionMarkIcon({ size = 24, animate, className, ...props }: UserRoundQuestionMarkIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const floorId = `la-user-round-question-mark-floor-${uid}`
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -50,19 +53,10 @@ export function UserRoundQuestionMarkIcon({ size = 24, animate, className, ...pr
       {...props}
     >
       <style>{css}</style>
-      <defs>
-        <clipPath id={floorId}>
-          <rect x="0" y="0" width="24" height="22" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${floorId})`}>
-        <path className="la-user-round-question-mark__shoulders" d="M3 21a8 8 0 0 1 11.021-7.408" />
-        <circle className="la-user-round-question-mark__head" cx="11" cy="8" r="5" />
-      </g>
-      <g className="la-user-round-question-mark__mark">
-        <path d="M19.99 21H20" />
-        <path d="M20 17.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />
-      </g>
+      <path className="la-user-round-question-mark__shoulders" d="M3 21a8 8 0 0 1 11.021-7.408" />
+      <path d="M19.99 21H20" />
+      <path className="la-user-round-question-mark__hook" pathLength={1} d="M20 17.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />
+      <circle className="la-user-round-question-mark__head" cx="11" cy="8" r="5" />
     </svg>
   )
 }

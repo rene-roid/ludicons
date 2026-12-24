@@ -6,51 +6,34 @@ export interface BananaIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Banana launcher: the peel squeezes down and fires the whole banana out of itself, up and out through the
-// top of the frame, spinning (breaking out is the story, so overflow is visible). The empty peel stays put and
-// recoils, then a fresh banana grows up out of it, swaying upright.
+// Pulled in and grown again: the banana slides down into its peel until only the peel is left, and grows back up out of it,
+// swinging upright to its full length.
 // While it plays, the fruit outline is split along the peel's edge into two clipped __fx stand-ins (the peel's
-// cup, which stays, and the fruit above it, which regrows); together they are exactly the original path.
+// cup, which stays, and the fruit above it, which moves); together they are exactly the original path.
 const css = `
-.la-banana { overflow: visible; }
-.la-banana .la-banana__crouch { transform-box: view-box; transform-origin: 12px 22px; }
-.la-banana .la-banana__fx-shot { transform-box: view-box; transform-origin: 12px 12px; opacity: 0; }
 .la-banana .la-banana__fx-peel { opacity: 0; }
 .la-banana .la-banana__fx-fruit { transform-box: view-box; transform-origin: 14px 15px; opacity: 0; }
-.la-banana:hover .la-banana__crouch, .la-banana.la-on .la-banana__crouch { animation: la-banana-crouch 1.2s both; }
-.la-banana:hover .la-banana__whole, .la-banana.la-on .la-banana__whole { animation: la-banana-hide 1.2s both; }
-.la-banana:hover .la-banana__fx-peel, .la-banana.la-on .la-banana__fx-peel { animation: la-banana-show 1.2s both; }
-.la-banana:hover .la-banana__fx-shot, .la-banana.la-on .la-banana__fx-shot { animation: la-banana-shot 1.2s both; }
-.la-banana:hover .la-banana__fx-fruit, .la-banana.la-on .la-banana__fx-fruit { animation: la-banana-grow 1.2s both; }
-@keyframes la-banana-crouch {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  13% { transform: scale(1.05, .86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28%, 100% { transform: none; }
-}
+.la-banana:hover .la-banana__whole, .la-banana.la-on .la-banana__whole { animation: la-banana-hide 1.1s both; }
+.la-banana:hover .la-banana__fx-peel, .la-banana.la-on .la-banana__fx-peel { animation: la-banana-show 1.1s both; }
+.la-banana:hover .la-banana__fx-fruit, .la-banana.la-on .la-banana__fx-fruit { animation: la-banana-grow 1.1s both; }
 @keyframes la-banana-hide {
-  0%, 12% { opacity: 1; animation-timing-function: steps(1, end); }
-  13%, 88% { opacity: 0; animation-timing-function: steps(1, end); }
-  89%, 100% { opacity: 1; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  1%, 93% { opacity: 0; animation-timing-function: steps(1, end); }
+  94%, 100% { opacity: 1; }
 }
 @keyframes la-banana-show {
-  0%, 12% { opacity: 0; animation-timing-function: steps(1, end); }
-  13%, 88% { opacity: 1; animation-timing-function: steps(1, end); }
-  89%, 100% { opacity: 0; }
-}
-@keyframes la-banana-shot {
-  0%, 12% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  13% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.3, .6, .5, 1); }
-  25% { opacity: 1; transform: translate(2px, -4px) rotate(16deg); animation-timing-function: linear; }
-  34% { opacity: 0; transform: translate(3px, -8px) rotate(36deg) scale(.65); animation-timing-function: steps(1, end); }
-  35%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  1%, 93% { opacity: 1; animation-timing-function: steps(1, end); }
+  94%, 100% { opacity: 0; }
 }
 @keyframes la-banana-grow {
-  0%, 12% { opacity: 0; transform: translateY(11px) scale(.6) rotate(-14deg); animation-timing-function: steps(1, end); }
-  13%, 36% { opacity: 1; transform: translateY(11px) scale(.6) rotate(-14deg); animation-timing-function: cubic-bezier(.3, .7, .5, 1); }
-  72%, 88% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  89%, 100% { opacity: 0; transform: none; }
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  1% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .7, .8); }
+  34%, 42% { opacity: 1; transform: translateY(11px) scale(.6) rotate(-14deg); animation-timing-function: cubic-bezier(.25, .5, .25, 1); }
+  90% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  94%, 100% { opacity: 0; transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-banana .la-banana__crouch, .la-banana .la-banana__whole, .la-banana .la-banana__fx-peel, .la-banana .la-banana__fx-shot, .la-banana .la-banana__fx-fruit { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-banana .la-banana__whole, .la-banana .la-banana__fx-peel, .la-banana .la-banana__fx-fruit { animation: none !important; } }
 `
 
 const FRUIT = 'M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11'
@@ -81,16 +64,13 @@ export function BananaIcon({ size = 24, animate, className, ...props }: BananaIc
           <path d="M0 13L4 13L6.76 11.9L9.56 11.75L12.08 12.72L14 15L15.08 14.59L16.5 14.4L19.25 15.14L21.26 17.15L22 20H24V24H0Z" />
         </clipPath>
       </defs>
-      <g className="la-banana__crouch">
-        <path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5" />
-        <path className="la-banana__whole" d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11" />
-        <g clipPath={`url(#${id}-peel)`}>
-          <path className="la-banana__fx-peel" d={FRUIT} />
-        </g>
-        <g clipPath={`url(#${id}-fruit)`}>
-          <path className="la-banana__fx-fruit" d={FRUIT} />
-        </g>
-        <path className="la-banana__fx-shot" d={FRUIT} />
+      <path d="M4 13c3.5-2 8-2 10 2a5.5 5.5 0 0 1 8 5" />
+      <path className="la-banana__whole" d="M5.15 17.89c5.52-1.52 8.65-6.89 7-12C11.55 4 11.5 2 13 2c3.22 0 5 5.5 5 8 0 6.5-4.2 12-10.49 12C5.11 22 2 22 2 20c0-1.5 1.14-1.55 3.15-2.11" />
+      <g clipPath={`url(#${id}-peel)`}>
+        <path className="la-banana__fx-peel" d={FRUIT} />
+      </g>
+      <g clipPath={`url(#${id}-fruit)`}>
+        <path className="la-banana__fx-fruit" d={FRUIT} />
       </g>
     </svg>
   )

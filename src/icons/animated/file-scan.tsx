@@ -6,9 +6,9 @@ export interface FileScanIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// Copied: the beam of the scanner comes down over the whole page, and as it passes the brackets a solid little copy of the page is
-// burnt in between them; they snap shut on it, got it; then the beam runs back up and wipes the glass clean.
-// A mask riding with the beam keeps the page clear of it, and the copy is only drawn above the beam.
+// Copied: the beam of the scanner comes down over the whole page, and as it passes the brackets a solid little copy
+// of the page is burnt in between them; they close on it, got it, and the copy is wiped away again. A mask riding
+// with the beam keeps the page clear of it, and the copy is only drawn above the beam.
 const css = `
 .la-file-scan__fx-beam, .la-file-scan__fx-gap, .la-file-scan__fx-page { opacity: 0; }
 .la-file-scan:hover .la-file-scan__tl, .la-file-scan.la-on .la-file-scan__tl { animation: la-file-scan-tl 1.2s both; }
@@ -19,18 +19,17 @@ const css = `
 .la-file-scan:hover .la-file-scan__fx-gap, .la-file-scan.la-on .la-file-scan__fx-gap { animation: la-file-scan-beam 1.2s both, la-file-scan-show 1.2s both; }
 .la-file-scan:hover .la-file-scan__fx-page-level, .la-file-scan.la-on .la-file-scan__fx-page-level { animation: la-file-scan-copied 1.2s both; }
 .la-file-scan:hover .la-file-scan__fx-page, .la-file-scan.la-on .la-file-scan__fx-page { animation: la-file-scan-page 1.2s both; }
+.la-file-scan .la-file-scan__fx-beam, .la-file-scan .la-file-scan__fx-gap { transform-box: view-box; transform-origin: 12px 12px; }
 @keyframes la-file-scan-beam {
-  0%, 4% { transform: translateY(-9.5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  42%, 70% { transform: translateY(9.5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  95%, 100% { transform: translateY(-9.5px); }
+  0% { transform: translateY(-9.5px) scaleX(.02); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  9% { transform: translateY(-9.5px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  46% { transform: translateY(9.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  56%, 100% { transform: translateY(9.5px) scaleX(.02); }
 }
 @keyframes la-file-scan-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  4% { opacity: 1; animation-timing-function: steps(1, end); }
-  42% { opacity: 0; animation-timing-function: steps(1, end); }
-  70% { opacity: 1; animation-timing-function: steps(1, end); }
-  95% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+  .5% { opacity: 1; animation-timing-function: steps(1, end); }
+  56%, 100% { opacity: 0; }
 }
 @keyframes la-file-scan-page {
   0%, 3.9% { opacity: 0; }
@@ -62,9 +61,9 @@ const css = `
   64%, 100% { transform: none; }
 }
 @keyframes la-file-scan-copied {
-  0%, 4% { transform: translateY(-9.5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  42%, 70% { transform: translateY(9.5px); animation-timing-function: cubic-bezier(.4, 0, .7, .8); }
-  95%, 100% { transform: translateY(-9.5px); }
+  0%, 9% { transform: translateY(-9.5px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  46%, 74% { transform: translateY(9.5px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95%, 100% { transform: translateY(1px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-file-scan .la-file-scan__tl, .la-file-scan .la-file-scan__bl, .la-file-scan .la-file-scan__tr, .la-file-scan .la-file-scan__br, .la-file-scan .la-file-scan__fx-beam, .la-file-scan .la-file-scan__fx-gap, .la-file-scan .la-file-scan__fx-page-level, .la-file-scan .la-file-scan__fx-page { animation: none !important; } }
 `

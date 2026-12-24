@@ -6,32 +6,30 @@ export interface DrumstickIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Roasted over the fire: a flame catches under the drumstick and licks up at it, the meat browns from the bottom up until
-// it is done through, and the fire goes out.
+// Roasted over the fire: a flame catches under the drumstick and licks up at it, the meat browns from the bottom up
+// until it is done through, the fire dies down and the colour runs out again.
 const css = `
 .la-drumstick .la-drumstick__fx-flame { opacity: 0; transform-box: view-box; transform-origin: 18.5px 23px; }
 .la-drumstick .la-drumstick__fx-brown { opacity: 0; }
 .la-drumstick:hover .la-drumstick__fx-flame, .la-drumstick.la-on .la-drumstick__fx-flame { animation: la-drumstick-fx-flame 1.15s both; }
 .la-drumstick:hover .la-drumstick__fx-brown, .la-drumstick.la-on .la-drumstick__fx-brown { animation: la-drumstick-fx-brown 1.15s both; }
 @keyframes la-drumstick-fx-flame {
-  0% { opacity: 0; transform: scale(.4); animation-timing-function: steps(1, end); }
-  2.61% { opacity: 1; transform: scale(.4); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  0% { opacity: 0; transform: scale(0); animation-timing-function: steps(1, end); }
+  2.61% { opacity: 1; transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   13.91% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   24.35% { opacity: 1; transform: scale(.86, .78); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   34.78% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   45.22% { opacity: 1; transform: scale(.86, .78); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   55.65% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   64.35% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  74.78% { opacity: 1; transform: scale(.3); animation-timing-function: steps(1, end); }
-  74.87% { opacity: 0; transform: scale(.3); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.3); }
+  74.78%, 100% { opacity: 1; transform: scale(0); }
 }
 @keyframes la-drumstick-fx-brown {
   0% { opacity: 0; transform: translateY(17px); animation-timing-function: steps(1, end); }
   11.3% { opacity: 1; transform: translateY(17px); animation-timing-function: cubic-bezier(.4, 0, .5, 1); }
-  57.39% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  85.22% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: none; }
+  57.39%, 72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97% { opacity: 1; transform: translateY(17px); animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; transform: translateY(17px); }
 }
 @media (prefers-reduced-motion: reduce) { .la-drumstick .la-drumstick__fx-flame, .la-drumstick .la-drumstick__fx-brown { animation: none !important; } }
 `

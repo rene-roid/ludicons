@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface ParkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,49 +6,34 @@ export interface ParkIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Picnic in the park: the sun climbs and comes out bright, a hamper is dropped on the picnic table, which gives under
-// it, and it stays there for lunch; then it is taken away and the sun comes down again.
+// A day in the park: the sun goes down behind the table, comes up again shining, solid, climbs back to its
+// place and dims to its outline.
 const css = `
-.la-park { overflow: visible; }
-.la-park .la-park__fx-basket, .la-park .la-park__fx-sun { opacity: 0; }
-.la-park:hover .la-park__sun, .la-park.la-on .la-park__sun { animation: la-park-sun 1.2s both; }
-.la-park:hover .la-park__fx-sun, .la-park.la-on .la-park__fx-sun { animation: la-park-prop-sun 1.2s both; }
-.la-park:hover .la-park__table, .la-park.la-on .la-park__table { animation: la-park-table 1.2s both; }
-.la-park:hover .la-park__fx-basket, .la-park.la-on .la-park__fx-basket { animation: la-park-prop-basket 1.2s both; }
+.la-park .la-park__fx-shine { opacity: 0; }
+.la-park .la-park__sun, .la-park .la-park__dim { transform-box: view-box; transform-origin: 19px 6px; }
+.la-park:hover .la-park__sun, .la-park.la-on .la-park__sun { animation: la-park-sun 1.15s both; }
+.la-park:hover .la-park__dim, .la-park.la-on .la-park__dim { animation: la-park-dim 1.15s both; }
+.la-park:hover .la-park__fx-shine, .la-park.la-on .la-park__fx-shine { animation: la-park-show 1.15s both; }
 @keyframes la-park-sun {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.67% { transform: translate(2px, -3px); animation-timing-function: linear; }
-  77.5% { transform: translate(2px, -3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98.33%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .7, .7); }
+  30%, 35% { transform: translateY(10.5px) scale(1); animation-timing-function: cubic-bezier(.3, .3, .2, 1); }
+  66%, 70% { transform: translateY(0px) scale(1.3); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  96%, 100% { transform: none; }
 }
-@keyframes la-park-prop-sun {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  16.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.33% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
+@keyframes la-park-dim {
+  0% { transform: none; animation-timing-function: steps(1, end); }
+  33% { transform: scale(0); animation-timing-function: steps(1, end); }
+  66% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  97%, 100% { transform: none; }
 }
-@keyframes la-park-table {
-  0% { transform: none; animation-timing-function: linear; }
-  39.17% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.33% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53.33%, 100% { transform: none; }
+@keyframes la-park-show {
+  0%, 100% { opacity: 1; }
 }
-@keyframes la-park-prop-basket {
-  0% { opacity: 0; transform: translate(-3px, -13px); animation-timing-function: steps(1, end); }
-  20% { opacity: 1; transform: translate(-3px, -13px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  33.33% { opacity: 1; transform: translate(-2px, -4px); animation-timing-function: linear; }
-  39.17% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  43.33% { opacity: 1; transform: translate(0px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  53.33% { opacity: 1; transform: none; animation-timing-function: linear; }
-  68.33% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  75% { opacity: 1; transform: translate(-2px, -4px); animation-timing-function: linear; }
-  84.17% { opacity: 1; transform: translate(-3px, -13px); animation-timing-function: steps(1, end); }
-  84.25%, 100% { opacity: 0; transform: translate(-3px, -13px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-park .la-park__sun, .la-park .la-park__fx-sun, .la-park .la-park__table, .la-park .la-park__fx-basket { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-park .la-park__sun, .la-park .la-park__dim, .la-park .la-park__fx-shine { animation: none !important; } }
 `
 
 export function ParkIcon({ size = 24, animate, className, ...props }: ParkIconProps) {
+  const id = `la-park-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -64,20 +49,28 @@ export function ParkIcon({ size = 24, animate, className, ...props }: ParkIconPr
       {...props}
     >
       <style>{css}</style>
+      <defs>
+        <clipPath id={`${id}-sky`}><path d="M0 0h24v13H0z" /></clipPath>
+        <mask id={`${id}-rim`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+        <circle className="la-park__dim" cx="19" cy="6" r="2" fill="#000" stroke="none" />
+        </mask>
+      </defs>
+      <path d="M12 18h10" />
       <path d="M13.248 9.998A4.5 4.5 0 0 0 11.75 8.6V8a1 1 0 0 0-7.5 0 4.9 4.9 0 0 0 2.25 9H8" />
+      <path d="m15 14-2 6" />
+      <path d="m19 14 2 6" />
+      <path d="M21 14h-8" />
       <path d="M8 20v-5.922a2 2 0 0 0-.586-1.414L6.5 11.75" />
       <path d="M9.205 12.795 8 14" />
-      <g className="la-park__table">
-        <path d="M12 18h10" />
-        <path d="m15 14-2 6" />
-        <path d="m19 14 2 6" />
-        <path d="M21 14h-8" />
+      <g clipPath={`url(#${id}-sky)`}>
+        <g className="la-park__sun">
+          <circle cx="19" cy="6" r="2" />
+          <g mask={`url(#${id}-rim)`}>
+            <circle className="la-park__fx-shine" cx="19" cy="6" r="2" fill="currentColor" stroke="none" />
+          </g>
+        </g>
       </g>
-      <g className="la-park__sun">
-        <circle cx="19" cy="6" r="2" />
-        <circle className="la-park__fx-sun" cx="19" cy="6" r="2" fill="currentColor" />
-      </g>
-      <path className="la-park__fx-basket" fill="currentColor" fillRule="evenodd" stroke="none" d="M14.2 9.6h.5a3.4 3 0 0 1 6.6 0h.5a.5.5 0 0 1 .5.6l-.9 3h-6.8l-.9-3a.5.5 0 0 1 .5-.6zM16 9.6h4a2.2 1.8 0 0 0-4 0zM14.9 11v.7h6.2V11z" />
     </svg>
   )
 }

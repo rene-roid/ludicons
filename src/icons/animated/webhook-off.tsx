@@ -7,7 +7,7 @@ export interface WebhookOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
 }
 
 // Nobody picks up: the slash pulls out and the hooks heal, the first node lights up and calls the second, which
-// calls the third like on webhook; the slash strikes just before the call gets there, and call and lights are dead.
+// calls the third like on webhook; the slash strikes just before the call gets there, and the lights shrink away.
 const css = `
 .la-webhook-off .la-webhook-off__fx-ping { offset-path: path("M6 17L9.13 11.22c.53-.97.1-2.18-.23-3.62A3.5 3.5 0 1 1 15.3 4.9L12 6L15.13 11.73C15.66 12.7 16.9 13.5 18 13.5A3.5 3.5 0 0 1 18 20.5L18 16.98L12.01 16.98c-1.1 0-1.95.94-2.91 1.67A3.5 3.5 0 1 1 2.97 15.25L6 17"); offset-rotate: 0deg; opacity: 0; }
 .la-webhook-off .la-webhook-off__fx-lit-1 { transform-box: view-box; transform-origin: 6px 17px; }
@@ -15,60 +15,59 @@ const css = `
 .la-webhook-off .la-webhook-off__fx-lit-2 { transform-box: view-box; transform-origin: 12px 6px; }
 .la-webhook-off .la-webhook-off__fx-lit-2 { opacity: 0; }
 .la-webhook-off .la-webhook-off__fx-whole { opacity: 0; }
-.la-webhook-off:hover .la-webhook-off__fx-ping, .la-webhook-off.la-on .la-webhook-off__fx-ping { animation: la-webhook-off-ping 1.04s both; }
-.la-webhook-off:hover .la-webhook-off__fx-lit-1, .la-webhook-off.la-on .la-webhook-off__fx-lit-1 { animation: la-webhook-off-lit-1 1.04s both; }
-.la-webhook-off:hover .la-webhook-off__fx-lit-2, .la-webhook-off.la-on .la-webhook-off__fx-lit-2 { animation: la-webhook-off-lit-2 1.04s both; }
-.la-webhook-off:hover .la-webhook-off__slash, .la-webhook-off.la-on .la-webhook-off__slash { animation: la-webhook-off-slash 1.04s both; }
-.la-webhook-off:hover .la-webhook-off__halo, .la-webhook-off.la-on .la-webhook-off__halo { animation: la-webhook-off-slash 1.04s both; }
-.la-webhook-off:hover .la-webhook-off__jolt, .la-webhook-off.la-on .la-webhook-off__jolt { animation: la-webhook-off-jolt 1.04s both; }
-.la-webhook-off:hover .la-webhook-off__parts, .la-webhook-off.la-on .la-webhook-off__parts { animation: la-webhook-off-parts-hide 1.04s both; }
-.la-webhook-off:hover .la-webhook-off__fx-whole, .la-webhook-off.la-on .la-webhook-off__fx-whole { animation: la-webhook-off-whole-show 1.04s both; }
+.la-webhook-off:hover .la-webhook-off__fx-ping, .la-webhook-off.la-on .la-webhook-off__fx-ping { animation: la-webhook-off-ping 1.05s both; }
+.la-webhook-off:hover .la-webhook-off__fx-lit-1, .la-webhook-off.la-on .la-webhook-off__fx-lit-1 { animation: la-webhook-off-lit-1 1.05s both; }
+.la-webhook-off:hover .la-webhook-off__fx-lit-2, .la-webhook-off.la-on .la-webhook-off__fx-lit-2 { animation: la-webhook-off-lit-2 1.05s both; }
+.la-webhook-off:hover .la-webhook-off__slash, .la-webhook-off.la-on .la-webhook-off__slash { animation: la-webhook-off-slash 1.05s both; }
+.la-webhook-off:hover .la-webhook-off__halo, .la-webhook-off.la-on .la-webhook-off__halo { animation: la-webhook-off-slash 1.05s both; }
+.la-webhook-off:hover .la-webhook-off__jolt, .la-webhook-off.la-on .la-webhook-off__jolt { animation: la-webhook-off-jolt 1.05s both; }
+.la-webhook-off:hover .la-webhook-off__parts, .la-webhook-off.la-on .la-webhook-off__parts { animation: la-webhook-off-parts-hide 1.05s both; }
+.la-webhook-off:hover .la-webhook-off__fx-whole, .la-webhook-off.la-on .la-webhook-off__fx-whole { animation: la-webhook-off-whole-show 1.05s both; }
 @keyframes la-webhook-off-ping {
   0% { opacity: 0; offset-distance: 0%; animation-timing-function: steps(1, end); }
-  16.35% { opacity: 1; offset-distance: 0%; animation-timing-function: cubic-bezier(.45, .1, .6, .95); }
-  42.31% { opacity: 1; offset-distance: 34.58%; animation-timing-function: cubic-bezier(.45, .1, .6, .95); }
-  66.35% { opacity: 1; offset-distance: 61.09%; animation-timing-function: linear; }
-  80.77% { opacity: 1; offset-distance: 61.09%; animation-timing-function: steps(1, end); }
-  80.87%, 100% { opacity: 0; offset-distance: 61.09%; }
+  15.07% { opacity: 1; offset-distance: 0%; animation-timing-function: cubic-bezier(.45, .1, .6, .95); }
+  33.99% { opacity: 1; offset-distance: 34.58%; animation-timing-function: cubic-bezier(.45, .1, .6, .95); }
+  54.93% { opacity: 1; offset-distance: 61.09%; animation-timing-function: linear; }
+  64% { opacity: 1; offset-distance: 61.09%; animation-timing-function: steps(1, end); }
+  64.26%, 100% { opacity: 0; offset-distance: 61.09%; }
 }
 @keyframes la-webhook-off-lit-1 {
   0% { opacity: 0; transform: scale(0.4); animation-timing-function: steps(1, end); }
-  12.5% { opacity: 1; transform: scale(0.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  21.15% { opacity: 1; transform: none; animation-timing-function: linear; }
-  80.77% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  91.35% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  91.44%, 100% { opacity: 0; transform: scale(0.2); }
+  12.26% { opacity: 1; transform: scale(0.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  18.57% { opacity: 1; transform: none; animation-timing-function: linear; }
+  64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
+  92.1%, 100% { opacity: 0; transform: scale(0.2); }
 }
 @keyframes la-webhook-off-lit-2 {
   0% { opacity: 0; transform: scale(0.4); animation-timing-function: steps(1, end); }
-  41.83% { opacity: 1; transform: scale(0.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50.48% { opacity: 1; transform: none; animation-timing-function: linear; }
-  80.77% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  91.35% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
-  91.44%, 100% { opacity: 0; transform: scale(0.2); }
+  33.64% { opacity: 1; transform: scale(0.5); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  39.94% { opacity: 1; transform: none; animation-timing-function: linear; }
+  64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92% { opacity: 1; transform: scale(0.2); animation-timing-function: steps(1, end); }
+  92.1%, 100% { opacity: 0; transform: scale(0.2); }
 }
 @keyframes la-webhook-off-slash {
   0% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
   11.54% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
   11.63% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.96; animation-timing-function: steps(1, end); }
-  61.54% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  67.79%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
+  48% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0.96; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  57%, 100% { opacity: 1; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 0; }
 }
 @keyframes la-webhook-off-jolt {
-  0% { transform: none; animation-timing-function: linear; }
-  67.31% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  72.12% { transform: translate(1px, 1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.9%, 100% { transform: none; }
+  0%, 54% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  63% { transform: translate(.6px, .6px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  92%, 100% { transform: none; }
 }
 @keyframes la-webhook-off-parts-hide {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   7.21% { opacity: 0; animation-timing-function: steps(1, end); }
-  67.31%, 100% { opacity: 1; }
+  56.31%, 100% { opacity: 1; }
 }
 @keyframes la-webhook-off-whole-show {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   7.21% { opacity: 1; animation-timing-function: steps(1, end); }
-  67.31%, 100% { opacity: 0; }
+  56.31%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-webhook-off .la-webhook-off__fx-ping, .la-webhook-off .la-webhook-off__fx-lit-1, .la-webhook-off .la-webhook-off__fx-lit-2, .la-webhook-off .la-webhook-off__slash, .la-webhook-off .la-webhook-off__halo, .la-webhook-off .la-webhook-off__jolt, .la-webhook-off .la-webhook-off__parts, .la-webhook-off .la-webhook-off__fx-whole { animation: none !important; } }
 `

@@ -41,8 +41,8 @@ const css = `
   53%, 100% { opacity: 0; stroke-dasharray: 1.05 1.05; stroke-dashoffset: 1.05; }
 }
 @keyframes la-squares-intersect-wipe {
-  0%, 66% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
-  88%, 97% { transform: translate(24px, 24px); animation-timing-function: steps(1, end); }
+  0%, 62% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  94%, 97% { transform: translate(24px, 24px); animation-timing-function: steps(1, end); }
   98%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-squares-intersect .la-squares-intersect__fx-ink-a, .la-squares-intersect .la-squares-intersect__fx-ink-b, .la-squares-intersect .la-squares-intersect__fx-gap, .la-squares-intersect .la-squares-intersect__wipe { animation: none !important; } }

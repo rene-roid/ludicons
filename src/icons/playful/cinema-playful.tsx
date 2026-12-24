@@ -30,8 +30,8 @@ const css = `
 @keyframes la-cinema-playful-fx-dark {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   10.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  83.33% { opacity: 0; }
-  100% { opacity: 0; }
+  83.33% { opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  95%, 100% { opacity: 0; }
 }
 @keyframes la-cinema-playful-eyes {
   0% { transform: scale(1, .05); opacity: 0; animation-timing-function: steps(1, end); }

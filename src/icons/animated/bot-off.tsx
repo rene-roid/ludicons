@@ -6,82 +6,70 @@ export interface BotOffIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Curious robot (shared by the bots): it cocks its head to one side with a servo jerk, the bent antenna whipping
-// after it, blinks, and straightens up. Power cut: the slash, which had pulled back into its corner, strikes
-// through it, and the robot shuts down on the spot: eyes flat, antenna hanging. Then the emergency light in its one
-// good eye comes back on.
+// Power cut: the slash pulls back into its corner and the robot wakes up and blinks; the slash strikes through
+// it, and it shuts down on the spot: eyes flat, antenna hanging. Then the emergency light in its one good eye
+// comes back on.
 const css = `
 .la-bot-off .la-bot-off__fx-top, .la-bot-off .la-bot-off__fx-flag, .la-bot-off .la-bot-off__fx-side, .la-bot-off .la-bot-off__fx-eye { opacity: 0; }
-.la-bot-off .la-bot-off__head { transform-box: view-box; transform-origin: 12px 14px; }
 .la-bot-off .la-bot-off__antenna { transform-box: view-box; transform-origin: 12px 8px; }
 .la-bot-off .la-bot-off__fx-eye { transform-box: fill-box; transform-origin: center; }
 .la-bot-off .la-bot-off__eye { transform-box: fill-box; transform-origin: center; }
-.la-bot-off:hover .la-bot-off__head, .la-bot-off.la-on .la-bot-off__head { animation: la-bot-off-head 1.25s both; }
-.la-bot-off:hover .la-bot-off__antenna, .la-bot-off.la-on .la-bot-off__antenna { animation: la-bot-off-antenna 1.25s both; }
-.la-bot-off:hover .la-bot-off__hop, .la-bot-off.la-on .la-bot-off__hop { animation: la-bot-off-hop 1.25s both; }
-.la-bot-off:hover .la-bot-off__slash, .la-bot-off.la-on .la-bot-off__slash { animation: la-bot-off-slash 1.25s both; }
-.la-bot-off:hover .la-bot-off__fx-side, .la-bot-off.la-on .la-bot-off__fx-side { animation: la-bot-off-side 1.25s both; }
-.la-bot-off:hover .la-bot-off__fx-eye, .la-bot-off.la-on .la-bot-off__fx-eye { animation: la-bot-off-fx-eye 1.25s both; }
-.la-bot-off:hover .la-bot-off__fx-top, .la-bot-off.la-on .la-bot-off__fx-top { animation: la-bot-off-top 1.25s both; }
-.la-bot-off:hover .la-bot-off__fx-flag, .la-bot-off.la-on .la-bot-off__fx-flag { animation: la-bot-off-flag 1.25s both; }
-.la-bot-off:hover .la-bot-off__eye, .la-bot-off.la-on .la-bot-off__eye { animation: la-bot-off-eye 1.25s both; }
-@keyframes la-bot-off-head {
-  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  8.8% { transform: rotate(5deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  17.6% { transform: rotate(-13deg); animation-timing-function: ease-in-out; }
-  32.8% { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.5, 0, .15, 1); }
-  44.8%, 100% { transform: none; }
-}
+.la-bot-off:hover .la-bot-off__antenna, .la-bot-off.la-on .la-bot-off__antenna { animation: la-bot-off-antenna 1s both; }
+.la-bot-off:hover .la-bot-off__hop, .la-bot-off.la-on .la-bot-off__hop { animation: la-bot-off-hop 1s both; }
+.la-bot-off:hover .la-bot-off__slash, .la-bot-off.la-on .la-bot-off__slash { animation: la-bot-off-slash 1s both; }
+.la-bot-off:hover .la-bot-off__fx-side, .la-bot-off.la-on .la-bot-off__fx-side { animation: la-bot-off-side 1s both; }
+.la-bot-off:hover .la-bot-off__fx-eye, .la-bot-off.la-on .la-bot-off__fx-eye { animation: la-bot-off-fx-eye 1s both; }
+.la-bot-off:hover .la-bot-off__fx-top, .la-bot-off.la-on .la-bot-off__fx-top { animation: la-bot-off-top 1s both; }
+.la-bot-off:hover .la-bot-off__fx-flag, .la-bot-off.la-on .la-bot-off__fx-flag { animation: la-bot-off-flag 1s both; }
+.la-bot-off:hover .la-bot-off__eye, .la-bot-off.la-on .la-bot-off__eye { animation: la-bot-off-eye 1s both; }
 @keyframes la-bot-off-antenna {
-  0%, 8.8% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  18.4% { transform: rotate(26deg); animation-timing-function: ease-in-out; }
-  25.6% { transform: rotate(-10deg); animation-timing-function: ease-in-out; }
-  32.8%, 56% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  63.2%, 80.8% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  92%, 100% { transform: none; }
+  0%, 4.8% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 47.2% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  59.68%, 73.6% { transform: rotate(28deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  95.2%, 100% { transform: none; }
 }
 @keyframes la-bot-off-hop {
-  0%, 57.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  60.8% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.4%, 100% { transform: none; }
+  0%, 48.64% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  52.96% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  66.88%, 100% { transform: none; }
 }
 @keyframes la-bot-off-slash {
   0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  8.4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
-  8.8% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
-  49.6% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  57.2%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  10.08% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
+  10.56% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
+  39.52% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  48.64%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-bot-off-side {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  3.6% { opacity: 1; animation-timing-function: steps(1, end); }
-  56.64%, 100% { opacity: 0; }
+  4.32% { opacity: 1; animation-timing-function: steps(1, end); }
+  47.97%, 100% { opacity: 0; }
 }
 @keyframes la-bot-off-fx-eye {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
-  4.96%, 20.8% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23.2%, 27.2% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  55.84%, 100% { opacity: 0; transform: none; }
+  5.95%, 24.96% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27.84%, 32.64% { opacity: 1; transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  35.52% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
+  47.01%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-bot-off-top {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  6.4% { opacity: 1; animation-timing-function: steps(1, end); }
-  54.56%, 100% { opacity: 0; }
+  7.68% { opacity: 1; animation-timing-function: steps(1, end); }
+  45.47%, 100% { opacity: 0; }
 }
 @keyframes la-bot-off-flag {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7.36% { opacity: 1; animation-timing-function: steps(1, end); }
-  53.76%, 100% { opacity: 0; }
+  8.83% { opacity: 1; animation-timing-function: steps(1, end); }
+  44.51%, 100% { opacity: 0; }
 }
 @keyframes la-bot-off-eye {
-  0%, 20.8% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  23.2%, 27.2% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  29.6%, 56% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  60%, 80.8% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  88%, 100% { transform: none; }
+  0%, 24.96% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  27.84%, 32.64% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  35.52%, 47.2% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
+  52%, 76.96% { transform: scaleY(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  85.6%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bot-off .la-bot-off__head, .la-bot-off .la-bot-off__antenna, .la-bot-off .la-bot-off__hop, .la-bot-off .la-bot-off__slash, .la-bot-off .la-bot-off__fx-side, .la-bot-off .la-bot-off__fx-eye, .la-bot-off .la-bot-off__fx-top, .la-bot-off .la-bot-off__fx-flag, .la-bot-off .la-bot-off__eye { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bot-off .la-bot-off__antenna, .la-bot-off .la-bot-off__hop, .la-bot-off .la-bot-off__slash, .la-bot-off .la-bot-off__fx-side, .la-bot-off .la-bot-off__fx-eye, .la-bot-off .la-bot-off__fx-top, .la-bot-off .la-bot-off__fx-flag, .la-bot-off .la-bot-off__eye { animation: none !important; } }
 `
 
 export function BotOffIcon({ size = 24, animate, className, ...props }: BotOffIconProps) {
@@ -101,7 +89,7 @@ export function BotOffIcon({ size = 24, animate, className, ...props }: BotOffIc
     >
       <style>{css}</style>
       <g className="la-bot-off__hop">
-        <g className="la-bot-off__head">
+        <g>
           <g className="la-bot-off__antenna">
             <path d="M9.67 4H12v2.33" />
             <path className="la-bot-off__fx-top" d="M12 6.33V8" />

@@ -6,73 +6,44 @@ export interface MousePointerBanIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// Access denied: the slash steps aside and the ring looks like a button, the pointer cannot resist, dashes over and clicks it, solid;
-// then the slash slams down through it, white on ink, no!, and the pointer is thrown out head over heels, back into its corner.
-// The pointer, drawn fatter in a mask, keeps a clear edge while it is on the button.
+// Not allowed: the pointer draws back and darts forward to click, and at the hit the sign answers: ink closes in
+// until it is solid and its bar is struck across in white; after a beat it opens up again from the middle.
 const css = `
-.la-mouse-pointer-ban .la-mouse-pointer-ban__tumble { transform-box: view-box; transform-origin: 6.2px 6.2px; }
-.la-mouse-pointer-ban .la-mouse-pointer-ban__button { transform-box: view-box; transform-origin: 16px 16px; }
-.la-mouse-pointer-ban .la-mouse-pointer-ban__fx-ink, .la-mouse-pointer-ban .la-mouse-pointer-ban__fx-no { opacity: 0; }
-.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__pointer, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__pointer { animation: la-mouse-pointer-ban-pointer 1.35s both; }
-.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__tumble, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__tumble { animation: la-mouse-pointer-ban-tumble 1.35s both; }
-.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__press, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__press { animation: la-mouse-pointer-ban-press 1.35s both; }
-.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__button, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__button { animation: la-mouse-pointer-ban-button 1.35s both; }
-.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__fx-ink, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__fx-ink { animation: la-mouse-pointer-ban-ink 1.35s both; }
-.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__slash, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__slash { animation: la-mouse-pointer-ban-slash 1.35s both; }
-.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__fx-no, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__fx-no { animation: la-mouse-pointer-ban-no 1.35s both; }
+.la-mouse-pointer-ban .la-mouse-pointer-ban__hole { transform-box: view-box; transform-origin: 16px 16px; }
+.la-mouse-pointer-ban .la-mouse-pointer-ban__fx-ink, .la-mouse-pointer-ban .la-mouse-pointer-ban__fx-bar { opacity: 0; }
+.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__pointer, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__pointer { animation: la-mouse-pointer-ban-pointer 1.05s both; }
+.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__hole, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__hole { animation: la-mouse-pointer-ban-hole 1.05s both; }
+.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__fx-ink, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__fx-ink { animation: la-mouse-pointer-ban-ink 1.05s both; }
+.la-mouse-pointer-ban:hover .la-mouse-pointer-ban__fx-bar, .la-mouse-pointer-ban.la-on .la-mouse-pointer-ban__fx-bar { animation: la-mouse-pointer-ban-bar 1.05s both; }
 @keyframes la-mouse-pointer-ban-pointer {
-  0%, 13.33% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17.04% { transform: translate(-.4px, -.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29.63%, 51.11% { transform: translate(11.2px, 11.2px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  71.11%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  21.9% { transform: translate(1.8px, 1.8px); animation-timing-function: linear; }
+  25.71% { transform: translate(1.8px, 1.8px); animation-timing-function: cubic-bezier(.6, 0, .6, 1); }
+  36.19% { transform: translate(-0.9px, -0.9px); animation-timing-function: linear; }
+  53.33% { transform: translate(-0.9px, -0.9px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  81.9%, 100% { transform: none; }
 }
-@keyframes la-mouse-pointer-ban-tumble {
-  0%, 29.63% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32.59% { transform: scale(.86); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.52%, 51.11% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74.81% { transform: rotate(-360deg); animation-timing-function: steps(1, end); }
-  74.89%, 100% { transform: none; }
-}
-@keyframes la-mouse-pointer-ban-press {
-  0% { fill: transparent; animation-timing-function: steps(1, end); }
-  29.63% { fill: currentColor; animation-timing-function: steps(1, end); }
-  71.11%, 100% { fill: transparent; }
-}
-@keyframes la-mouse-pointer-ban-button {
-  0%, 31.11% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  34.07% { transform: scale(.9); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  41.48% { transform: none; animation-timing-function: steps(1, end); }
-  51.11% { transform: scale(1.08); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.67%, 100% { transform: none; }
+@keyframes la-mouse-pointer-ban-hole {
+  0% { transform: none; animation-timing-function: linear; }
+  31.43% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .6, 1); }
+  45.71% { transform: scale(0); animation-timing-function: linear; }
+  72.38% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.14%, 100% { transform: none; }
 }
 @keyframes la-mouse-pointer-ban-ink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  32.59% { opacity: 1; animation-timing-function: steps(1, end); }
-  41.48% { opacity: 0; animation-timing-function: steps(1, end); }
-  51.11% { opacity: 1; animation-timing-function: steps(1, end); }
-  80.74%, 100% { opacity: 0; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.24%, 100% { opacity: 0; }
 }
-@keyframes la-mouse-pointer-ban-slash {
-  0% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  11.11% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
-  11.19% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.03; animation-timing-function: steps(1, end); }
-  46.67% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.9; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  51.04% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  51.11% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  80.74%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+@keyframes la-mouse-pointer-ban-bar {
+  0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
+  44.76% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.45, 0, .4, 1); }
+  57.14%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-mouse-pointer-ban-no {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  51.11% { opacity: 1; animation-timing-function: steps(1, end); }
-  80.74%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-mouse-pointer-ban .la-mouse-pointer-ban__pointer, .la-mouse-pointer-ban .la-mouse-pointer-ban__tumble, .la-mouse-pointer-ban .la-mouse-pointer-ban__press, .la-mouse-pointer-ban .la-mouse-pointer-ban__button, .la-mouse-pointer-ban .la-mouse-pointer-ban__fx-ink, .la-mouse-pointer-ban .la-mouse-pointer-ban__slash, .la-mouse-pointer-ban .la-mouse-pointer-ban__fx-no { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-mouse-pointer-ban .la-mouse-pointer-ban__pointer, .la-mouse-pointer-ban .la-mouse-pointer-ban__hole, .la-mouse-pointer-ban .la-mouse-pointer-ban__fx-ink, .la-mouse-pointer-ban .la-mouse-pointer-ban__fx-bar { animation: none !important; } }
 `
 
 export function MousePointerBanIcon({ size = 24, animate, className, ...props }: MousePointerBanIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const haloId = `la-mouse-pointer-ban-halo-${uid}`
-  const noId = `la-mouse-pointer-ban-no-${uid}`
+  const id = `la-mouse-pointer-ban-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
 
   return (
     <svg
@@ -90,32 +61,24 @@ export function MousePointerBanIcon({ size = 24, animate, className, ...props }:
     >
       <style>{css}</style>
       <defs>
-        <mask id={haloId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <g className="la-mouse-pointer-ban__pointer">
-            <g className="la-mouse-pointer-ban__tumble">
-              <path fill="black" stroke="black" strokeWidth={5} d="M2.034 2.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.944L8.204 7.545a1 1 0 0 0-.66.66l-1.066 3.443a.5.5 0 0 1-.944.033z" />
-            </g>
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <g stroke="#000">
+            <path className="la-mouse-pointer-ban__fx-bar" pathLength={1} d="M12.5 12.5l7 7" />
+            <path className="la-mouse-pointer-ban__hole" fill="#000" d="M16 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" />
           </g>
         </mask>
-        <mask id={noId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white" stroke="none" />
-          <path className="la-mouse-pointer-ban__fx-no" stroke="black" strokeWidth={2.4} d="m11.8 11.8 8.4 8.4" />
+        <mask id={`${id}-bare`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" >
+          <path className="la-mouse-pointer-ban__hole" fill="#fff" stroke="#fff" d="M16 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" />
         </mask>
       </defs>
-      <g className="la-mouse-pointer-ban__button">
-        <g mask={`url(#${haloId})`}>
-          <circle cx="16" cy="16" r="6" />
-          <g mask={`url(#${noId})`}>
-            <circle className="la-mouse-pointer-ban__fx-ink" cx="16" cy="16" r="6" fill="currentColor" stroke="none" />
-          </g>
-        </g>
-        <path className="la-mouse-pointer-ban__slash" pathLength={1} d="m11.8 11.8 8.4 8.4" />
+      <path className="la-mouse-pointer-ban__pointer" d="M2.034 2.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.944L8.204 7.545a1 1 0 0 0-.66.66l-1.066 3.443a.5.5 0 0 1-.944.033z" />
+      <circle cx="16" cy="16" r="6" />
+      <g mask={`url(#${id}-bare)`}>
+        <path d="m11.8 11.8 8.4 8.4" />
       </g>
-      <g className="la-mouse-pointer-ban__pointer">
-        <g className="la-mouse-pointer-ban__tumble">
-          <path className="la-mouse-pointer-ban__press" d="M2.034 2.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.944L8.204 7.545a1 1 0 0 0-.66.66l-1.066 3.443a.5.5 0 0 1-.944.033z" />
-        </g>
+      <g mask={`url(#${id}-ink)`}>
+        <path className="la-mouse-pointer-ban__fx-ink" fill="currentColor" stroke="none" d="M16 10a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" />
       </g>
     </svg>
   )

@@ -6,22 +6,21 @@ export interface CircleDollarSignIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Struck like a coin: the bar is pulled out and the S runs off and is written again right behind itself in one
-// bold sweep, the bar strikes down through it, and the rim of the coin takes the blow and stands out thick with
-// it before both settle.
+// Struck like a coin: the bar is pulled out and the S runs off and is written again right behind itself in one bold
+// sweep, the bar strikes down through it, and the rim of the coin swells with the blow and eases back to its line.
 const css = `
 .la-circle-dollar-sign:hover .la-circle-dollar-sign__sign, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__sign { animation: la-circle-dollar-sign-weight 0.95s both; }
 .la-circle-dollar-sign:hover .la-circle-dollar-sign__rim, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__rim { animation: la-circle-dollar-sign-rim 0.95s both; }
 .la-circle-dollar-sign:hover .la-circle-dollar-sign__s, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__s { animation: la-circle-dollar-sign-s 0.95s both; }
 .la-circle-dollar-sign:hover .la-circle-dollar-sign__bar, .la-circle-dollar-sign.la-on .la-circle-dollar-sign__bar { animation: la-circle-dollar-sign-bar 0.95s both; }
 @keyframes la-circle-dollar-sign-weight {
-  0%, 21.05% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  26.32%, 77.89% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 18% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  34%, 58% { stroke-width: 2.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.89%, 100% { stroke-width: 2px; }
 }
 @keyframes la-circle-dollar-sign-rim {
-  0%, 63.16% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69.47%, 77.89% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 54% { stroke-width: 2px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  72% { stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.89%, 100% { stroke-width: 2px; }
 }
 @keyframes la-circle-dollar-sign-s {

@@ -15,8 +15,8 @@ const css = `
 .la-saudi-riyal:hover .la-saudi-riyal__long, .la-saudi-riyal.la-on .la-saudi-riyal__long { animation: la-saudi-riyal-long 0.9s both; }
 .la-saudi-riyal:hover .la-saudi-riyal__short, .la-saudi-riyal.la-on .la-saudi-riyal__short { animation: la-saudi-riyal-short 0.9s both; }
 @keyframes la-saudi-riyal-weight {
-  0%, 24.44% { stroke-width: 2px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  30%, 81.11% { stroke-width: 2.9px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  0%, 18.95% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 63% { stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   97.78%, 100% { stroke-width: 2px; }
 }
 @keyframes la-saudi-riyal-left {
@@ -33,15 +33,15 @@ const css = `
   0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   12.22% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
   12.33% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
-  51.11% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  64.44%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+  51.11% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  70%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes la-saudi-riyal-short {
   0% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
   15.56% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 1; animation-timing-function: steps(1, end); }
   15.67% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 1.03; opacity: 0; animation-timing-function: steps(1, end); }
-  63.33% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
-  74.44%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
+  63.33% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0.95; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82%, 100% { stroke-dasharray: 1.05 2.2; stroke-dashoffset: 0; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .la-saudi-riyal .la-saudi-riyal__sign, .la-saudi-riyal .la-saudi-riyal__left, .la-saudi-riyal .la-saudi-riyal__right, .la-saudi-riyal .la-saudi-riyal__long, .la-saudi-riyal .la-saudi-riyal__short { animation: none !important; } }
 `

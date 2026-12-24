@@ -19,9 +19,9 @@ const css = `
 .la-notepad-text-dashed:hover .la-notepad-text-dashed__fx-gap3, .la-notepad-text-dashed.la-on .la-notepad-text-dashed__fx-gap3 { animation: la-notepad-text-dashed-gap3 1.2s both; }
 .la-notepad-text-dashed:hover .la-notepad-text-dashed__fx-tick, .la-notepad-text-dashed.la-on .la-notepad-text-dashed__fx-tick { animation: la-notepad-text-dashed-tick 1.2s both; }
 @keyframes la-notepad-text-dashed-dip {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  48% { transform: translateY(1px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55% { transform: none; animation-timing-function: steps(1, end); }
+  0%, 45% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  51% { transform: translateY(1px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64% { transform: none; }
   100% { transform: none; }
 }
 @keyframes la-notepad-text-dashed-line1 {

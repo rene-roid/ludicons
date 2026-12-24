@@ -6,30 +6,24 @@ export interface BoneIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Fetch!: the bone is cocked back like an arm winding up (tilted back and dipped toward the bottom-left),
-// then hurled away along the diagonal toward the top-right, spinning end over end and shrinking into the
-// distance; it comes back the same way, spinning and growing, and lands in its place with a clatter: impact
-// ticks clack off both ends. The bone is 180°-symmetric about its centre, so two full turns land it exactly in
-// place and a steps() hands back to `none`.
+// Tossed: the bone dips back, flips once end over end in the air and glides back into its place.
 const css = `
-.la-bone .la-bone__bone, .la-bone .la-bone__fx-ticks { transform-box: view-box; transform-origin: 12px 12px; }
-.la-bone .la-bone__fx-ticks { opacity: 0; }
-.la-bone:hover .la-bone__bone, .la-bone.la-on .la-bone__bone { animation: la-bone-fetch 1.2s both; }
-.la-bone:hover .la-bone__fx-ticks, .la-bone.la-on .la-bone__fx-ticks { animation: la-bone-clack 1.2s both; }
-@keyframes la-bone-fetch {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  14% { transform: translate(-1px, 1px) rotate(-25deg) scale(.85); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
-  36% { transform: translate(5px, -5px) rotate(330deg) scale(.45); animation-timing-function: cubic-bezier(.55, 0, 1, .55); }
-  58% { transform: translate(0, 0) rotate(720deg) scale(1); animation-timing-function: steps(1, end); }
-  58.1%, 100% { transform: none; }
+.la-bone .la-bone__toss, .la-bone .la-bone__bone { transform-box: view-box; transform-origin: 12px 12px; }
+.la-bone:hover .la-bone__toss, .la-bone.la-on .la-bone__toss { animation: la-bone-toss 0.9s both; }
+.la-bone:hover .la-bone__bone, .la-bone.la-on .la-bone__bone { animation: la-bone-bone 0.9s both; }
+@keyframes la-bone-toss {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15% { transform: scale(.94); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  46% { transform: translateY(-1.5px) scale(.78); animation-timing-function: cubic-bezier(.5, 0, .4, 1); }
+  92%, 100% { transform: none; }
 }
-@keyframes la-bone-clack {
-  0% { transform: none; opacity: 0; animation-timing-function: steps(1, end); }
-  58% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66% { transform: scale(1.06); opacity: 1; animation-timing-function: ease-in; }
-  73%, 100% { transform: scale(1.08); opacity: 0; }
+@keyframes la-bone-bone {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.4, .1, .3, 1); }
+  92% { transform: rotate(360deg); animation-timing-function: steps(1, end); }
+  92.5%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-bone .la-bone__bone, .la-bone .la-bone__fx-ticks { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-bone .la-bone__toss, .la-bone .la-bone__bone { animation: none !important; } }
 `
 
 export function BoneIcon({ size = 24, animate, className, ...props }: BoneIconProps) {
@@ -48,12 +42,9 @@ export function BoneIcon({ size = 24, animate, className, ...props }: BoneIconPr
       {...props}
     >
       <style>{css}</style>
-      <path
-        className="la-bone__bone"
-        d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"
-      />
-      {/* landing clack: two ticks off each end of the bone */}
-      <path className="la-bone__fx-ticks" strokeWidth={1.5} d="M3.12 12.11 2.27 9.44M11.89 20.88l2.67.85M20.88 11.89l.85 2.67M12.11 3.12l-2.67-.85" />
+      <g className="la-bone__toss">
+        <path className="la-bone__bone" d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z" />
+      </g>
     </svg>
   )
 }

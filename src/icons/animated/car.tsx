@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface CarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,40 +6,29 @@ export interface CarIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Speed bump: a road appears under the wheels and a hump in it comes in from the front as the car drives; the
-// front wheel rides up over it, tipping the car back on its rear wheel, and drops off; then the rear wheel
-// rides over it, tipping the car forward on its front wheel, and the bump runs out behind as the road fades.
+// Out for a drive: the car settles back a little as it pulls away, the dashes of the road run past under its wheels,
+// and it levels out again as it slows down.
 const css = `
-.la-car__front-up { transform-box: view-box; transform-origin: 7px 17px; }
-.la-car__rear-up { transform-box: view-box; transform-origin: 17px 17px; }
-.la-car__fx-road { opacity: 0; transform-box: view-box; }
-.la-car:hover .la-car__front-up, .la-car.la-on .la-car__front-up { animation: la-car-front-up 1.1s both; }
-.la-car:hover .la-car__rear-up, .la-car.la-on .la-car__rear-up { animation: la-car-rear-up 1.1s both; }
-.la-car:hover .la-car__fx-road, .la-car.la-on .la-car__fx-road { animation: la-car-road 1.1s linear both, la-car-bump 1.1s linear both; }
-@keyframes la-car-front-up {
-  0%, 25.1% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
-  34.8% { transform: rotate(-9deg); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  44.4%, 100% { transform: none; }
+.la-car .la-car__body { transform-box: view-box; transform-origin: 6px 19px; }
+.la-car .la-car__fx-road { opacity: 0; }
+.la-car:hover .la-car__body, .la-car.la-on .la-car__body { animation: la-car-body 1.1s both; }
+.la-car:hover .la-car__fx-road, .la-car.la-on .la-car__fx-road { animation: la-car-fx-road 1.1s both; }
+@keyframes la-car-body {
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  20.91%, 50.91% { transform: rotate(-3.5deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  87.27%, 100% { transform: none; }
 }
-@keyframes la-car-rear-up {
-  0%, 53.5% { transform: none; animation-timing-function: cubic-bezier(.3, .4, .5, 1); }
-  63.2% { transform: rotate(9deg); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
-  72.9%, 100% { transform: none; }
+@keyframes la-car-fx-road {
+  0% { opacity: 0; transform: translateX(27px); animation-timing-function: steps(1, end); }
+  0.91% { opacity: 1; transform: translateX(27px); animation-timing-function: cubic-bezier(.4, 0, .5, .9); }
+  98.18% { opacity: 1; transform: translateX(-38px); animation-timing-function: steps(1, end); }
+  99.09%, 100% { opacity: 0; transform: none; }
 }
-@keyframes la-car-road {
-  0% { opacity: 0; }
-  10%, 88% { opacity: 1; }
-  98%, 100% { opacity: 0; }
-}
-@keyframes la-car-bump {
-  0%, 12% { transform: translateX(25px); }
-  86%, 100% { transform: translateX(-1px); }
-}
-@media (prefers-reduced-motion: reduce) { .la-car .la-car__front-up, .la-car .la-car__rear-up, .la-car .la-car__fx-road { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-car .la-car__body, .la-car .la-car__fx-road { animation: none !important; } }
 `
 
 export function CarIcon({ size = 24, animate, className, ...props }: CarIconProps) {
-  const roadId = `la-car-road-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const id = `la-car-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -55,22 +44,19 @@ export function CarIcon({ size = 24, animate, className, ...props }: CarIconProp
       {...props}
     >
       <style>{css}</style>
-      <g className="la-car__rear-up">
-        <g className="la-car__front-up">
-          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
-          <circle cx="7" cy="17" r="2" />
-          <path d="M9 17h6" />
-          <circle cx="17" cy="17" r="2" />
-        </g>
-      </g>
       <defs>
-        <clipPath id={roadId}>
-          <rect x="1" y="16" width="22" height="7" />
+        <clipPath id={`${id}-road`}>
+          <path d="M.6 20h22.8v4H.6z" />
         </clipPath>
       </defs>
-      {/* the road under the wheels, with a speed bump travelling along it from the front to the back */}
-      <g clipPath={`url(#${roadId})`}>
-        <path className="la-car__fx-road" strokeWidth={1.5} d="M-26 20.75H-2.2c.6-1.9 3.8-1.9 4.4 0H26" />
+      <g className="la-car__body">
+        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+        <circle cx="7" cy="17" r="2" />
+        <path d="M9 17h6" />
+        <circle cx="17" cy="17" r="2" />
+      </g>
+      <g clipPath={`url(#${id}-road)`}>
+        <path className="la-car__fx-road" strokeWidth="1.6" d="M0 22.6h4M8 22.6h4M16 22.6h4M24 22.6h4M32 22.6h4" />
       </g>
     </svg>
   )

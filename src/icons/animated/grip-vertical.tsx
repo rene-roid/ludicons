@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface GripVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,31 +6,52 @@ export interface GripVerticalIconProps extends Omit<SVGProps<SVGSVGElement>, 're
   animate?: boolean
 }
 
-// Dragging the handle: its dots are hauled up in a bunch, the top pair leading and the others catching up, then
-// dragged down to the other end with the bottom pair leading, and let go to spread out again.
+// Picked up by the handle: the six dots are drawn together as if gripped, dragged a little way up as one block, and
+// let go: they glide home and spread out again.
 const css = `
-.la-grip-vertical:hover .la-grip-vertical__top, .la-grip-vertical.la-on .la-grip-vertical__top { animation: la-grip-vertical-top 1.2s both; }
-.la-grip-vertical:hover .la-grip-vertical__middle, .la-grip-vertical.la-on .la-grip-vertical__middle { animation: la-grip-vertical-middle 1.2s both; }
-.la-grip-vertical:hover .la-grip-vertical__bottom, .la-grip-vertical.la-on .la-grip-vertical__bottom { animation: la-grip-vertical-bottom 1.2s both; }
-@keyframes la-grip-vertical-top {
-  0%, 6% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  26%, 52% { transform: translate(0px, -2.5px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  74%, 80% { transform: translate(0px, 5.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98%, 100% { transform: none; }
+.la-grip-vertical:hover .la-grip-vertical__dot-middle-left, .la-grip-vertical.la-on .la-grip-vertical__dot-middle-left { animation: la-grip-vertical-dot-middle-left 0.98s both; }
+.la-grip-vertical:hover .la-grip-vertical__dot-top-left, .la-grip-vertical.la-on .la-grip-vertical__dot-top-left { animation: la-grip-vertical-dot-top-left 0.98s both; }
+.la-grip-vertical:hover .la-grip-vertical__dot-bottom-left, .la-grip-vertical.la-on .la-grip-vertical__dot-bottom-left { animation: la-grip-vertical-dot-bottom-left 0.98s both; }
+.la-grip-vertical:hover .la-grip-vertical__dot-middle-right, .la-grip-vertical.la-on .la-grip-vertical__dot-middle-right { animation: la-grip-vertical-dot-middle-right 0.98s both; }
+.la-grip-vertical:hover .la-grip-vertical__dot-top-right, .la-grip-vertical.la-on .la-grip-vertical__dot-top-right { animation: la-grip-vertical-dot-top-right 0.98s both; }
+.la-grip-vertical:hover .la-grip-vertical__dot-bottom-right, .la-grip-vertical.la-on .la-grip-vertical__dot-bottom-right { animation: la-grip-vertical-dot-bottom-right 0.98s both; }
+@keyframes la-grip-vertical-dot-middle-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.49%, 30.61% { transform: translate(1.08px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.06%, 59.18% { transform: translate(1.08px, -4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { transform: none; }
 }
-@keyframes la-grip-vertical-middle {
-  0%, 11% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  31%, 47% { transform: translate(0px, -4px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  69%, 77% { transform: translate(0px, 4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98%, 100% { transform: none; }
+@keyframes la-grip-vertical-dot-top-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.49%, 30.61% { transform: translate(1.08px, 2.52px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.06%, 59.18% { transform: translate(1.08px, -1.48px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { transform: none; }
 }
-@keyframes la-grip-vertical-bottom {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  36%, 42% { transform: translate(0px, -5.5px); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  64%, 74% { transform: translate(0px, 2.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  98%, 100% { transform: none; }
+@keyframes la-grip-vertical-dot-bottom-left {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.49%, 30.61% { transform: translate(1.08px, -2.52px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.06%, 59.18% { transform: translate(1.08px, -6.52px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-grip-vertical .la-grip-vertical__top, .la-grip-vertical .la-grip-vertical__middle, .la-grip-vertical .la-grip-vertical__bottom { animation: none !important; } }
+@keyframes la-grip-vertical-dot-middle-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.49%, 30.61% { transform: translate(-1.08px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.06%, 59.18% { transform: translate(-1.08px, -4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { transform: none; }
+}
+@keyframes la-grip-vertical-dot-top-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.49%, 30.61% { transform: translate(-1.08px, 2.52px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.06%, 59.18% { transform: translate(-1.08px, -1.48px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { transform: none; }
+}
+@keyframes la-grip-vertical-dot-bottom-right {
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  24.49%, 30.61% { transform: translate(-1.08px, -2.52px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  53.06%, 59.18% { transform: translate(-1.08px, -6.52px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  95.92%, 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .la-grip-vertical .la-grip-vertical__dot-middle-left, .la-grip-vertical .la-grip-vertical__dot-top-left, .la-grip-vertical .la-grip-vertical__dot-bottom-left, .la-grip-vertical .la-grip-vertical__dot-middle-right, .la-grip-vertical .la-grip-vertical__dot-top-right, .la-grip-vertical .la-grip-vertical__dot-bottom-right { animation: none !important; } }
 `
 
 export function GripVerticalIcon({ size = 24, animate, className, ...props }: GripVerticalIconProps) {
@@ -49,18 +70,12 @@ export function GripVerticalIcon({ size = 24, animate, className, ...props }: Gr
       {...props}
     >
       <style>{css}</style>
-      <g className="la-grip-vertical__top">
-        <circle cx="9" cy="5" r="1" />
-        <circle cx="15" cy="5" r="1" />
-      </g>
-      <g className="la-grip-vertical__middle">
-        <circle cx="9" cy="12" r="1" />
-        <circle cx="15" cy="12" r="1" />
-      </g>
-      <g className="la-grip-vertical__bottom">
-        <circle cx="9" cy="19" r="1" />
-        <circle cx="15" cy="19" r="1" />
-      </g>
+      <circle className="la-grip-vertical__dot-middle-left" cx="9" cy="12" r="1" />
+      <circle className="la-grip-vertical__dot-top-left" cx="9" cy="5" r="1" />
+      <circle className="la-grip-vertical__dot-bottom-left" cx="9" cy="19" r="1" />
+      <circle className="la-grip-vertical__dot-middle-right" cx="15" cy="12" r="1" />
+      <circle className="la-grip-vertical__dot-top-right" cx="15" cy="5" r="1" />
+      <circle className="la-grip-vertical__dot-bottom-right" cx="15" cy="19" r="1" />
     </svg>
   )
 }

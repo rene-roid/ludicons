@@ -1,4 +1,4 @@
-import { type SVGProps, useId } from 'react'
+import { useId, type SVGProps } from 'react'
 
 export interface MapPinHouseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,77 +6,47 @@ export interface MapPinHouseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Home is here: the pin is plucked up, hangs, drops and sticks by its tip right beside the house; the hit sends
-// the ink shooting up the pin and then over the house, and both stand there solid, the lit front door shining
-// white; then the ink runs out.
+// Home is here. The pin is lifted off the map and set down again, and as it lands it fills with ink from the edge
+// inwards: marked. The house beside it fills up too, all but its white door; then the ink opens up again from the
+// middle, like all map-pin-* icons.
 const css = `
 .la-map-pin-house .la-map-pin-house__pin { transform-box: view-box; transform-origin: 10px 22px; }
-.la-map-pin-house .la-map-pin-house__fx-ink, .la-map-pin-house .la-map-pin-house__fx-night { opacity: 0; }
-.la-map-pin-house:hover .la-map-pin-house__pin, .la-map-pin-house.la-on .la-map-pin-house__pin { animation: la-map-pin-house-pin 1.15s both; }
-.la-map-pin-house:hover .la-map-pin-house__dot, .la-map-pin-house.la-on .la-map-pin-house__dot { animation: la-map-pin-house-dot 1.15s both; }
-.la-map-pin-house:hover .la-map-pin-house__level, .la-map-pin-house.la-on .la-map-pin-house__level { animation: la-map-pin-house-level 1.15s both; }
-.la-map-pin-house:hover .la-map-pin-house__fx-ink, .la-map-pin-house.la-on .la-map-pin-house__fx-ink { animation: la-map-pin-house-show-ink 1.15s both; }
-.la-map-pin-house:hover .la-map-pin-house__evening, .la-map-pin-house.la-on .la-map-pin-house__evening { animation: la-map-pin-house-evening 1.15s both; }
-.la-map-pin-house:hover .la-map-pin-house__fx-night, .la-map-pin-house.la-on .la-map-pin-house__fx-night { animation: la-map-pin-house-show-night 1.15s both; }
-.la-map-pin-house:hover .la-map-pin-house__door, .la-map-pin-house.la-on .la-map-pin-house__door { animation: la-map-pin-house-door 1.15s both; }
-.la-map-pin-house:hover .la-map-pin-house__house, .la-map-pin-house.la-on .la-map-pin-house__house { animation: la-map-pin-house-house 1.15s both; }
+.la-map-pin-house .la-map-pin-house__hole { transform-box: view-box; transform-origin: 10px 10px; }
+.la-map-pin-house .la-map-pin-house__fx-ink { opacity: 0; }
+.la-map-pin-house .la-map-pin-house__room { transform-box: view-box; transform-origin: 18px 19px; }
+.la-map-pin-house .la-map-pin-house__fx-night { opacity: 0; }
+.la-map-pin-house:hover .la-map-pin-house__pin, .la-map-pin-house.la-on .la-map-pin-house__pin { animation: la-map-pin-house-pin 1.05s both; }
+.la-map-pin-house:hover .la-map-pin-house__hole, .la-map-pin-house.la-on .la-map-pin-house__hole { animation: la-map-pin-house-hole 1.05s both; }
+.la-map-pin-house:hover .la-map-pin-house__fx-ink, .la-map-pin-house.la-on .la-map-pin-house__fx-ink { animation: la-map-pin-house-ink 1.05s both; }
+.la-map-pin-house:hover .la-map-pin-house__room, .la-map-pin-house.la-on .la-map-pin-house__room { animation: la-map-pin-house-room 1.05s both; }
+.la-map-pin-house:hover .la-map-pin-house__fx-night, .la-map-pin-house.la-on .la-map-pin-house__fx-night { animation: la-map-pin-house-ink 1.05s both; }
 @keyframes la-map-pin-house-pin {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  20.87% { transform: translateY(-4px) rotate(-10deg) scale(.85); stroke-width: 2.35px; animation-timing-function: ease-in-out; }
-  29.565% { transform: translateY(-4px) rotate(-12deg) scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  38.261% { transform: rotate(-4.5deg); stroke-width: 2px; animation-timing-function: linear; }
-  44.348% { transform: rotate(-4.5deg); stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  74.783%, 100% { transform: none; stroke-width: 2px; }
+  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  18.1%, 25.71% { transform: translateY(-4px) scale(.85); stroke-width: 2.35px; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  35.24%, 100% { transform: none; stroke-width: 2px; }
 }
-@keyframes la-map-pin-house-dot {
-  0% { transform: none; animation-timing-function: linear; }
-  29.565% { transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  37.391% { transform: translateY(-1.8px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  44.348% { transform: translateY(1.8px); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
-  71.304%, 100% { transform: none; }
+@keyframes la-map-pin-house-hole {
+  0%, 33.33% { transform: scale(1.06); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  47.62%, 68.57% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.14% { transform: scale(1.06); animation-timing-function: steps(1, end); }
+  99.05%, 100% { transform: none; }
 }
-@keyframes la-map-pin-house-level {
-  0% { transform: translateY(24px); animation-timing-function: linear; }
-  38.261% { transform: translateY(24px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.565% { transform: none; animation-timing-function: linear; }
-  73.913% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  91.304% { transform: translateY(24px); animation-timing-function: steps(1, end); }
-  94.783%, 100% { transform: none; }
-}
-@keyframes la-map-pin-house-show-ink {
+@keyframes la-map-pin-house-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  38.261% { opacity: 1; animation-timing-function: steps(1, end); }
-  91.304%, 100% { opacity: 0; }
+  33.33% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.14%, 100% { opacity: 0; }
 }
-@keyframes la-map-pin-house-evening {
-  0% { transform: translateY(10px); animation-timing-function: linear; }
-  46.957% { transform: translateY(10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57.391% { transform: none; animation-timing-function: linear; }
-  73.913% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  91.304% { transform: translateY(10px); animation-timing-function: steps(1, end); }
-  94.783%, 100% { transform: none; }
+@keyframes la-map-pin-house-room {
+  0%, 40.95% { transform: scale(1.1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54.29%, 68.57% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97.14% { transform: scale(1.1); animation-timing-function: steps(1, end); }
+  99.05%, 100% { transform: none; }
 }
-@keyframes la-map-pin-house-show-night {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  46.957% { opacity: 1; animation-timing-function: steps(1, end); }
-  91.304%, 100% { opacity: 0; }
-}
-@keyframes la-map-pin-house-door {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  52.174% { opacity: 0; animation-timing-function: steps(1, end); }
-  83.478%, 100% { opacity: 1; }
-}
-@keyframes la-map-pin-house-house {
-  0% { transform: none; animation-timing-function: linear; }
-  46.957% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  51.304% { transform: translateY(-1.4px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  66.087%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-map-pin-house .la-map-pin-house__pin, .la-map-pin-house .la-map-pin-house__dot, .la-map-pin-house .la-map-pin-house__level, .la-map-pin-house .la-map-pin-house__fx-ink, .la-map-pin-house .la-map-pin-house__evening, .la-map-pin-house .la-map-pin-house__fx-night, .la-map-pin-house .la-map-pin-house__door, .la-map-pin-house .la-map-pin-house__house { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-map-pin-house .la-map-pin-house__pin, .la-map-pin-house .la-map-pin-house__hole, .la-map-pin-house .la-map-pin-house__fx-ink, .la-map-pin-house .la-map-pin-house__room, .la-map-pin-house .la-map-pin-house__fx-night { animation: none !important; } }
 `
 
 export function MapPinHouseIcon({ size = 24, animate, className, ...props }: MapPinHouseIconProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const id = `la-map-pin-house-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -93,46 +63,41 @@ export function MapPinHouseIcon({ size = 24, animate, className, ...props }: Map
     >
       <style>{css}</style>
       <defs>
-        <clipPath id={`la-map-pin-house-level-${uid}`}>
-          <path className="la-map-pin-house__level" d="M0-6h24v32H0z" />
-        </clipPath>
-        <mask id={`la-map-pin-house-eye-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <circle className="la-map-pin-house__dot" cx="10" cy="10" r="2.6" fill="#000" stroke="none" />
+        <mask id={`${id}-ink`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <circle cx="10" cy="10" r="2.2" fill="#000" stroke="none" />
+          <path className="la-map-pin-house__hole" fill="#000" stroke="#000" d="M18 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C7.539 20.193 2 14.993 2 10a8 8 0 0 1 16 0z" />
         </mask>
-        <mask id={`la-map-pin-house-beside-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+        <mask id={`${id}-beside`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
           <path fill="#000" stroke="#000" strokeWidth="5" d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" />
         </mask>
-        <clipPath id={`la-map-pin-house-evening-${uid}`}>
-          <path className="la-map-pin-house__evening" d="M12 13h12v11H12z" />
-        </clipPath>
-        <mask id={`la-map-pin-house-lit-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
-          <path stroke="#000" strokeWidth="2.2" d="M18 22v-2.6" />
+        <mask id={`${id}-night`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="#fff" stroke="none" />
+          <path stroke="#000" d="M18 23v-4" />
+          <path className="la-map-pin-house__room" fill="#000" stroke="#000" d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" />
+        </mask>
+        <mask id={`${id}-day`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <path className="la-map-pin-house__room" fill="#fff" stroke="#fff" d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" />
         </mask>
       </defs>
       <g className="la-map-pin-house__pin">
         <path d="M18 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 .601.2" />
-        <circle className="la-map-pin-house__dot" cx="10" cy="10" r="3" />
+        <circle cx="10" cy="10" r="3" />
       </g>
-      <g mask={`url(#la-map-pin-house-beside-${uid})`}>
+      <g mask={`url(#${id}-beside)`}>
         <g className="la-map-pin-house__pin">
-          <g mask={`url(#la-map-pin-house-eye-${uid})`}>
-            <g clipPath={`url(#la-map-pin-house-level-${uid})`}>
-              <path className="la-map-pin-house__fx-ink" fill="currentColor" d="M18 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C7.539 20.193 2 14.993 2 10a8 8 0 0 1 16 0z" />
-            </g>
-          </g>
+        <g mask={`url(#${id}-ink)`}>
+          <path className="la-map-pin-house__fx-ink" fill="currentColor" d="M18 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C7.539 20.193 2 14.993 2 10a8 8 0 0 1 16 0z" />
         </g>
       </g>
-      <g className="la-map-pin-house__house">
-        <path d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" />
-        <path className="la-map-pin-house__door" d="M18 22v-3" />
-        <g mask={`url(#la-map-pin-house-lit-${uid})`}>
-          <g clipPath={`url(#la-map-pin-house-evening-${uid})`}>
-            <path className="la-map-pin-house__fx-night" fill="currentColor" d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" />
-          </g>
-        </g>
+      </g>
+      <path d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" />
+      <g mask={`url(#${id}-day)`}>
+        <path d="M18 22v-3" />
+      </g>
+      <g mask={`url(#${id}-night)`}>
+        <path className="la-map-pin-house__fx-night" fill="currentColor" d="M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z" />
       </g>
     </svg>
   )

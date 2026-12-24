@@ -6,29 +6,29 @@ export interface ChartNoAxesGanttIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// The plan runs: the tasks draw in to their start dates, then each runs out to its full length as a bold bar,
-// one starting as the one before it finishes.
+// The plan runs: the tasks draw in to their first days, then each runs out to its full length as a bold bar, one
+// starting as the one before it finishes, and in the same order they slim down again.
 const css = `
 .la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__a, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__a { animation: la-chart-no-axes-gantt-a 0.95s both; }
 .la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__b, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__b { animation: la-chart-no-axes-gantt-b 0.95s both; }
 .la-chart-no-axes-gantt:hover .la-chart-no-axes-gantt__c, .la-chart-no-axes-gantt.la-on .la-chart-no-axes-gantt__c { animation: la-chart-no-axes-gantt-c 0.95s both; }
 @keyframes la-chart-no-axes-gantt-a {
   0% { stroke-dasharray: 12.1 99; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.05%, 22.63% { stroke-dasharray: .1 99; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  41.05%, 81.05% { stroke-dasharray: 12.1 99; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.89%, 100% { stroke-dasharray: 12.1 99; stroke-width: 2px; }
+  21.05%, 22.63% { stroke-dasharray: 4.6 99; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  41.05%, 59% { stroke-dasharray: 12.1 99; stroke-width: 3px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  89%, 100% { stroke-dasharray: 12.1 99; stroke-width: 2px; }
 }
 @keyframes la-chart-no-axes-gantt-b {
   0% { stroke-dasharray: 10.1 99; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.05%, 38.95% { stroke-dasharray: .1 99; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  55.79%, 81.05% { stroke-dasharray: 10.1 99; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.89%, 100% { stroke-dasharray: 10.1 99; stroke-width: 2px; }
+  21.05%, 38.95% { stroke-dasharray: 3.8 99; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  55.79%, 64% { stroke-dasharray: 10.1 99; stroke-width: 3px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  94%, 100% { stroke-dasharray: 10.1 99; stroke-width: 2px; }
 }
 @keyframes la-chart-no-axes-gantt-c {
   0% { stroke-dasharray: 8.1 99; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  21.05%, 53.68% { stroke-dasharray: .1 99; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  68.42%, 81.05% { stroke-dasharray: 8.1 99; stroke-width: 3.2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  97.89%, 100% { stroke-dasharray: 8.1 99; stroke-width: 2px; }
+  21.05%, 51% { stroke-dasharray: 3 99; stroke-width: 3px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  67%, 69.5% { stroke-dasharray: 8.1 99; stroke-width: 3px; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  99.5%, 100% { stroke-dasharray: 8.1 99; stroke-width: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .la-chart-no-axes-gantt .la-chart-no-axes-gantt__a, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__b, .la-chart-no-axes-gantt .la-chart-no-axes-gantt__c { animation: none !important; } }
 `

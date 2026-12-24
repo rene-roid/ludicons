@@ -6,41 +6,33 @@ export interface ArchiveArrowUpIconProps extends Omit<SVGProps<SVGSVGElement>, '
   animate?: boolean
 }
 
-// Bursting out: the arrow punches up from inside and knocks the lid flying with a puff of air, then punches again weaker; the lid lands back on each time.
+// Bursting out: the arrow pushes up from inside and lifts the lid off with a puff of air; it sinks back and the lid closes.
 const css = `
 .la-archive-arrow-up { overflow: visible; }
 .la-archive-arrow-up__lid { transform-box: fill-box; transform-origin: center; }
 .la-archive-arrow-up__box { transform-box: view-box; transform-origin: 12px 21px; }
 .la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up__fx-puff-r, .la-archive-arrow-up__fx-puff-l2, .la-archive-arrow-up__fx-puff-r2 { opacity: 0; }
 .la-archive-arrow-up__arrow { transform-box: fill-box; transform-origin: 50% 100%; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__arrow, .la-archive-arrow-up.la-on .la-archive-arrow-up__arrow { animation: la-archive-arrow-up-punch 1s both; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__lid, .la-archive-arrow-up.la-on .la-archive-arrow-up__lid { animation: la-archive-arrow-up-knock 1s both; }
-.la-archive-arrow-up:hover .la-archive-arrow-up__box, .la-archive-arrow-up.la-on .la-archive-arrow-up__box { animation: la-archive-arrow-up-box 1s ease-in-out both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__arrow, .la-archive-arrow-up.la-on .la-archive-arrow-up__arrow { animation: la-archive-arrow-up-punch .9s both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__lid, .la-archive-arrow-up.la-on .la-archive-arrow-up__lid { animation: la-archive-arrow-up-knock .9s both; }
+.la-archive-arrow-up:hover .la-archive-arrow-up__box, .la-archive-arrow-up.la-on .la-archive-arrow-up__box { animation: la-archive-arrow-up-box .9s ease-in-out both; }
 .la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-l, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-l { animation: la-archive-arrow-up-wisp-l .26s .15s ease-out both; }
 .la-archive-arrow-up:hover .la-archive-arrow-up__fx-puff-r, .la-archive-arrow-up.la-on .la-archive-arrow-up__fx-puff-r { animation: la-archive-arrow-up-wisp-r .26s .17s ease-out both; }
 @keyframes la-archive-arrow-up-punch {
-  0%   { transform: none; animation-timing-function: ease-in; }
-  8%   { transform: translateY(.8px) scaleY(.92); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  18%  { transform: translateY(-3px); animation-timing-function: ease-in-out; }
-  36%  { transform: none; animation-timing-function: ease-in; }
-  50%  { transform: translateY(-2.2px); animation-timing-function: ease-in-out; }
-  68%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: ease-in; }
+  10% { transform: translateY(.8px) scaleY(.92); animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
+  30%, 44% { transform: translateY(-3px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  90%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-up-knock {
-  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  28% { transform: translateY(-4.5px) rotate(11deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  40% { transform: none; animation-timing-function: ease-out; }
-  48% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  57% { transform: translateY(-2.4px) rotate(-7deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  67%, 100% { transform: none; }
+  0%, 16% { transform: none; animation-timing-function: cubic-bezier(.3, .5, .3, 1); }
+  36%, 46% { transform: translateY(-4.5px) rotate(11deg); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-archive-arrow-up-box {
-  0%, 36%, 66%, 100% { transform: none; }
-  8% { transform: scale(1.03, .96); }
-  18% { transform: scale(.98, 1.03); }
-  41% { transform: scale(1.03, .96); }
-  71% { transform: scale(1.02, .97); }
-  84% { transform: none; }
+  0%, 40%, 100% { transform: none; }
+  10% { transform: scale(1.03, .96); }
+  22% { transform: scale(.98, 1.03); }
 }
 @keyframes la-archive-arrow-up-wisp-l {
   0%   { opacity: 0; transform: none; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 1.1; }

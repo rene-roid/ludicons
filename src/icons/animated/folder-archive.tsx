@@ -6,7 +6,7 @@ export interface FolderArchiveIconProps extends Omit<SVGProps<SVGSVGElement>, 'r
   animate?: boolean
 }
 
-// Unzipped: the pull runs up the teeth, the folder swings open along the zip like a jacket, hangs open a beat, falls shut, and is zipped back down with a thud.
+// Unzipped: the pull runs up the teeth, the folder swings open along the zip like a jacket, hangs open a beat, falls shut, and is zipped back down.
 const css = `
 .la-folder-archive { overflow: visible; }
 .la-folder-archive__gap { transform-box: view-box; transform-origin: 15px 19px; }
@@ -20,7 +20,6 @@ const css = `
 .la-folder-archive:hover .la-folder-archive__above, .la-folder-archive.la-on .la-folder-archive__above { animation: la-folder-archive-zip 1.2s both; }
 .la-folder-archive:hover .la-folder-archive__below, .la-folder-archive.la-on .la-folder-archive__below { animation: la-folder-archive-zip 1.2s both; }
 .la-folder-archive:hover .la-folder-archive__gap, .la-folder-archive.la-on .la-folder-archive__gap { animation: la-folder-archive-gap 1.2s both; }
-.la-folder-archive:hover .la-folder-archive__folder, .la-folder-archive.la-on .la-folder-archive__folder { animation: la-folder-archive-thud 1.2s both; }
 @keyframes la-folder-archive-swap {
   0% { opacity: 1; }
   3% { opacity: 0; }
@@ -46,12 +45,7 @@ const css = `
   20%, 66% { transform: scale(0); animation-timing-function: cubic-bezier(.5, 0, .9, .7); }
   82%, 100% { transform: none; }
 }
-@keyframes la-folder-archive-thud {
-  0%, 81% { transform: none; animation-timing-function: steps(1, end); }
-  82% { transform: translateY(1.5px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  96%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-folder-archive .la-folder-archive__closed, .la-folder-archive .la-folder-archive__fx-half, .la-folder-archive .la-folder-archive__fx-flap, .la-folder-archive .la-folder-archive__pull, .la-folder-archive .la-folder-archive__hole, .la-folder-archive .la-folder-archive__above, .la-folder-archive .la-folder-archive__below, .la-folder-archive .la-folder-archive__gap, .la-folder-archive .la-folder-archive__folder { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-folder-archive .la-folder-archive__closed, .la-folder-archive .la-folder-archive__fx-half, .la-folder-archive .la-folder-archive__fx-flap, .la-folder-archive .la-folder-archive__pull, .la-folder-archive .la-folder-archive__hole, .la-folder-archive .la-folder-archive__above, .la-folder-archive .la-folder-archive__below, .la-folder-archive .la-folder-archive__gap { animation: none !important; } }
 `
 
 export function FolderArchiveIcon({ size = 24, animate, className, ...props }: FolderArchiveIconProps) {
@@ -89,7 +83,7 @@ export function FolderArchiveIcon({ size = 24, animate, className, ...props }: F
           <circle className="la-folder-archive__gap" cx="15" cy="19" r="4.9" fill="black" />
         </mask>
       </defs>
-      <g className="la-folder-archive__folder">
+      <g>
         <g className="la-folder-archive__closed">
           <path d="M20.9 19.8A2 2 0 0 0 22 18V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5.1" />
         </g>

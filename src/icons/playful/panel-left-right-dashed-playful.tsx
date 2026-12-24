@@ -28,12 +28,12 @@ const css = `
 @keyframes la-panel-left-right-dashed-playful-whole {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   27.97% { opacity: 0; animation-timing-function: steps(1, end); }
-  94.41%, 100% { opacity: 1; }
+  88%, 100% { opacity: 1; }
 }
 @keyframes la-panel-left-right-dashed-playful-right-dashes {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   54.55% { opacity: 0; animation-timing-function: steps(1, end); }
-  94.41%, 100% { opacity: 1; }
+  88%, 100% { opacity: 1; }
 }
 @keyframes la-panel-left-right-dashed-playful-joined {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -43,21 +43,21 @@ const css = `
 @keyframes la-panel-left-right-dashed-playful-page {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   54.55% { opacity: 1; animation-timing-function: steps(1, end); }
-  94.41%, 100% { opacity: 0; }
+  88%, 100% { opacity: 0; }
 }
 @keyframes la-panel-left-right-dashed-playful-strip-l {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   27.97% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   41.96%, 79.02% { opacity: 1; transform: translate(-3.4px, .6px) rotate(-5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.71% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  94.41%, 100% { opacity: 0; transform: none; }
+  88% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  99%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-panel-left-right-dashed-playful-strip-r {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   54.55% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
   68.53%, 79.02% { opacity: 1; transform: translate(3.4px, .6px) rotate(5deg); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  93.71% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  94.41%, 100% { opacity: 0; transform: none; }
+  88% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  99%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-panel-left-right-dashed-playful-scissors {
   0% { opacity: 0; transform: translate(9px, -4.76px); animation-timing-function: steps(1, end); }

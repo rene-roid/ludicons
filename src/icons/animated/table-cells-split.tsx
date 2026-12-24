@@ -6,11 +6,12 @@ export interface TableCellsSplitIconProps extends Omit<SVGProps<SVGSVGElement>, 
   animate?: boolean
 }
 
-// One cell becomes two: the middle cell is lit from wall to wall and the divider is hauled up out of it like a
-// blade; it hangs a moment, chops down through the cell and the halves jump apart. The table is knocked by the
-// blow, and the halves go out one by one.
+// One cell becomes two: the middle cell is lit from wall to wall and the divider is drawn up out of it like a blade;
+// it comes down through the cell and stands between the halves as they part, and each half draws back to its own
+// wall.
 const css = `
 .la-table-cells-split .la-table-cells-split__fx-one, .la-table-cells-split .la-table-cells-split__fx-left, .la-table-cells-split .la-table-cells-split__fx-right, .la-table-cells-split .la-table-cells-split__fx-lit { opacity: 0; }
+.la-table-cells-split .la-table-cells-split__fx-lit { transform-box: view-box; transform-origin: 12px 12px; }
 .la-table-cells-split .la-table-cells-split__fx-left { transform-box: view-box; transform-origin: 4px 12px; }
 .la-table-cells-split .la-table-cells-split__fx-right { transform-box: view-box; transform-origin: 20px 12px; }
 .la-table-cells-split:hover .la-table-cells-split__blade, .la-table-cells-split.la-on .la-table-cells-split__blade { animation: la-table-cells-split-blade 1.1s both; }
@@ -26,9 +27,10 @@ const css = `
   32.73%, 100% { transform: none; }
 }
 @keyframes la-table-cells-split-lit {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  2.73% { opacity: 1; animation-timing-function: steps(1, end); }
-  80.91%, 100% { opacity: 0; }
+  0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
+  2.73%, 34% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  56% { opacity: 1; transform: scaleY(0); animation-timing-function: steps(1, end); }
+  56.1%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-table-cells-split-one {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -38,22 +40,21 @@ const css = `
 @keyframes la-table-cells-split-left {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   32.82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.91%, 47.27% { opacity: 1; transform: scaleX(.6); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  58.18%, 70.91% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  71%, 100% { opacity: 0; transform: none; }
+  44%, 62% { opacity: 1; transform: scaleX(.75); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  88% { opacity: 1; transform: scaleX(0); animation-timing-function: steps(1, end); }
+  88.1%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-table-cells-split-right {
   0% { opacity: 0; transform: none; animation-timing-function: steps(1, end); }
   32.82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40.91%, 47.27% { opacity: 1; transform: scaleX(.6); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  58.18%, 80.91% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  81%, 100% { opacity: 0; transform: none; }
+  44%, 62% { opacity: 1; transform: scaleX(.75); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  88% { opacity: 1; transform: scaleX(0); animation-timing-function: steps(1, end); }
+  88.1%, 100% { opacity: 0; transform: none; }
 }
 @keyframes la-table-cells-split-all {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  32.82% { transform: translateY(2px); animation-timing-function: steps(1, end); }
-  36.91% { transform: translateY(1px); animation-timing-function: steps(1, end); }
-  41%, 100% { transform: none; }
+  0%, 32% { transform: none; animation-timing-function: ease-out; }
+  37% { transform: translateY(1px); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  60%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-table-cells-split .la-table-cells-split__blade, .la-table-cells-split .la-table-cells-split__cut, .la-table-cells-split .la-table-cells-split__fx-lit, .la-table-cells-split .la-table-cells-split__fx-one, .la-table-cells-split .la-table-cells-split__fx-left, .la-table-cells-split .la-table-cells-split__fx-right, .la-table-cells-split .la-table-cells-split__all { animation: none !important; } }
 `

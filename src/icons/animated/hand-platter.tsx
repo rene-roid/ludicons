@@ -7,7 +7,7 @@ export interface HandPlatterIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
 }
 
 // Dinner is served: the cloche swings open on its right rim to show the pudding on the platter, is held open a
-// moment, then claps shut and the waiter's hand gives under it. The pudding is masked by the inside of the lid.
+// moment, then is lowered again without a sound. The pudding is masked by the inside of the lid.
 const css = `
 .la-hand-platter { overflow: visible; }
 .la-hand-platter .la-hand-platter__lid, .la-hand-platter .la-hand-platter__mask-lid { transform-box: view-box; transform-origin: 19px 10px; }
@@ -18,18 +18,18 @@ const css = `
 .la-hand-platter:hover .la-hand-platter__fx-pudding, .la-hand-platter.la-on .la-hand-platter__fx-pudding { animation: la-hand-platter-show 1.1s steps(1, end) both; }
 @keyframes la-hand-platter-open {
   0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  30%, 58% { transform: rotate(46deg); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  70%, 100% { transform: none; }
+  28%, 50% { transform: rotate(46deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  80%, 100% { transform: none; }
 }
 @keyframes la-hand-platter-give {
-  0%, 69% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  74%, 80% { transform: translateY(.9px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  96%, 100% { transform: none; }
+  0%, 74% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  83% { transform: translateY(.5px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-hand-platter-show {
   0% { opacity: 0; }
   2% { opacity: 1; }
-  69%, 100% { opacity: 0; }
+  80%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-hand-platter .la-hand-platter__all, .la-hand-platter .la-hand-platter__lid, .la-hand-platter .la-hand-platter__mask-lid, .la-hand-platter .la-hand-platter__fx-pudding { animation: none !important; } }
 `

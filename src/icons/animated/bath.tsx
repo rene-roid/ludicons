@@ -8,7 +8,7 @@ export interface BathIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 
 // Running a bath: the tap coughs and splutters, then pours one steady stream into the tub (it runs out from
 // the top when the tap shuts off); the tub settles under the weight of the water, and big bubbles foam up over
-// the rim one after another, swell and pop.
+// the rim one after another, and shrink away.
 const css = `
 .la-bath__tub { transform-box: view-box; transform-origin: 12px 21px; }
 .la-bath__spout { transform-box: fill-box; transform-origin: center; }
@@ -47,8 +47,8 @@ const css = `
   38% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
   58% { opacity: 1; transform: translateY(-.8px) scale(1.08, .94); animation-timing-function: ease-in-out; }
   76% { opacity: 1; transform: translateY(-1.2px); animation-timing-function: ease-in; }
-  86% { opacity: 1; transform: translateY(-1.2px) scale(1.35); animation-timing-function: steps(1, end); }
-  87%, 100% { opacity: 0; transform: translateY(-1.2px) scale(1.35); }
+  99% { opacity: 1; transform: translateY(-1.2px) scale(0); animation-timing-function: steps(1, end); }
+  100% { opacity: 0; transform: translateY(-1.2px) scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-bath .la-bath__tub, .la-bath .la-bath__spout, .la-bath .la-bath__fx-stream, .la-bath .la-bath__fx-bubble-0, .la-bath .la-bath__fx-bubble-1, .la-bath .la-bath__fx-bubble-2 { animation: none !important; } }
 `

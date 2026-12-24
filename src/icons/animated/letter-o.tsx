@@ -6,25 +6,23 @@ export interface LetterOIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Written afresh in bold: the far end reels in while the pen is already on its way, round the ring from the
-// top, one full lap; it holds, bold, and slims back to normal weight.
+// The letter is written over in bold, in one sweep in the order a hand would write it, stands there bold for a
+// beat, and slims back down to its normal weight. The thin line stays whole underneath all the time.
 const css = `
 .la-letter-o .la-letter-o__fx-ink { opacity: 0; }
-.la-letter-o:hover .la-letter-o__thin, .la-letter-o.la-on .la-letter-o__thin { animation: la-letter-o-thin .91s both; }
-.la-letter-o:hover .la-letter-o__fx-ink, .la-letter-o.la-on .la-letter-o__fx-ink { animation: la-letter-o-ink .91s both; }
-@keyframes la-letter-o-thin {
-  0% { stroke-dasharray: 1 0; stroke-dashoffset: .25; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  16.48% { stroke-dasharray: .55 .45; stroke-dashoffset: -.2; animation-timing-function: steps(1, end); }
-  63.74%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+.la-letter-o:hover .la-letter-o__fx-ink, .la-letter-o.la-on .la-letter-o__fx-ink { animation: la-letter-o-write 0.94s both, la-letter-o-weight 0.94s both; }
+@keyframes la-letter-o-write {
+  0% { opacity: 0; animation-timing-function: steps(1, end); }
+  4.26% { opacity: 1; stroke-dasharray: .001 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  45.74%, 95.74% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
+  95.76%, 100% { opacity: 0; }
 }
-@keyframes la-letter-o-ink {
-  0% { opacity: 0; stroke-width: 2; stroke-dasharray: 0 1; stroke-dashoffset: -.75; animation-timing-function: steps(1, end); }
-  4.4% { opacity: 1; stroke-width: 2.4; stroke-dasharray: 0 1; stroke-dashoffset: -.75; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  63.74%, 78.02% { opacity: 1; stroke-width: 4.4; stroke-dasharray: 1 0; stroke-dashoffset: .25; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-  98.9% { opacity: 1; stroke-width: 1.4; stroke-dasharray: 1 0; stroke-dashoffset: .25; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; stroke-width: 1.4; stroke-dasharray: 1 0; stroke-dashoffset: .25; }
+@keyframes la-letter-o-weight {
+  0%, 4.26% { stroke-width: 2; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  13.83%, 65.96% { stroke-width: 4.2; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  95.74%, 100% { stroke-width: 1.7; }
 }
-@media (prefers-reduced-motion: reduce) { .la-letter-o .la-letter-o__thin, .la-letter-o .la-letter-o__fx-ink { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-letter-o .la-letter-o__fx-ink { animation: none !important; } }
 `
 
 export function LetterOIcon({ size = 24, animate, className, ...props }: LetterOIconProps) {
@@ -43,8 +41,8 @@ export function LetterOIcon({ size = 24, animate, className, ...props }: LetterO
       {...props}
     >
       <style>{css}</style>
-      <circle className="la-letter-o__thin" pathLength={1} cx="12" cy="12" r="8" />
-      <circle className="la-letter-o__fx-ink" pathLength={1} cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="8" />
+      <path className="la-letter-o__fx-ink" pathLength={1} d="M12 4a8 8 0 0 0 0 16 8 8 0 0 0 0-16" />
     </svg>
   )
 }

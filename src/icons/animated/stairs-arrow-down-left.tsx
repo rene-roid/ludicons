@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react'
+import type { SVGProps } from 'react'
 
 export interface StairsArrowDownLeftIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,92 +6,34 @@ export interface StairsArrowDownLeftIconProps extends Omit<SVGProps<SVGSVGElemen
   animate?: boolean
 }
 
-// Down you go: the arrow shoots off, and a little figure turns up on the top step and leaps down the stairs, one,
-// two, three, throws up its arms at the bottom and is gone as the arrow comes back.
+// Down the stairs: the flight runs back to its top step and the arrow draws back with it; then it comes down again
+// one step at a time, and with every step the arrow reaches further down.
 const css = `
-.la-stairs-arrow-down-left { overflow: visible; }
-.la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-man, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-stand, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-leap, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-cheer { opacity: 0; }
-.la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-man { transform-box: view-box; transform-origin: 0 0; }
-.la-stairs-arrow-down-left .la-stairs-arrow-down-left__head { transform-box: view-box; transform-origin: 3px 9px; }
-.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__fx-man, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__fx-man { animation: la-stairs-arrow-down-left-prop-man 1.2s both; }
-.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__fx-stand, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__fx-stand { animation: la-stairs-arrow-down-left-prop-stand 1.2s both; }
-.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__fx-leap, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__fx-leap { animation: la-stairs-arrow-down-left-prop-leap 1.2s both; }
-.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__fx-cheer, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__fx-cheer { animation: la-stairs-arrow-down-left-prop-cheer 1.2s both; }
-.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__shaft, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__shaft { animation: la-stairs-arrow-down-left-shaft 1.2s both; }
-.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__head, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__head { animation: la-stairs-arrow-down-left-head 1.2s both; }
-@keyframes la-stairs-arrow-down-left-prop-man {
-  0% { opacity: 0; transform: translate(20px, 5px) scale(0.3); animation-timing-function: steps(1, end); }
-  9.17% { opacity: 1; transform: translate(20px, 5px) scale(0.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  16.67%, 20.83% { opacity: 1; transform: translate(20px, 5px); animation-timing-function: linear; }
-  22.92% { opacity: 1; transform: translate(18.68px, 4.61px); animation-timing-function: linear; }
-  25% { opacity: 1; transform: translate(17.49px, 4.7px); animation-timing-function: linear; }
-  27.08% { opacity: 1; transform: translate(16.44px, 5.29px); animation-timing-function: linear; }
-  29.17% { opacity: 1; transform: translate(15.56px, 6.37px); animation-timing-function: linear; }
-  31.25% { opacity: 1; transform: translate(14.87px, 7.94px); animation-timing-function: linear; }
-  33.33%, 36.67% { opacity: 1; transform: translate(14.5px, 10px); animation-timing-function: linear; }
-  38.75% { opacity: 1; transform: translate(13.3px, 9.61px); animation-timing-function: linear; }
-  40.83% { opacity: 1; transform: translate(12.22px, 9.7px); animation-timing-function: linear; }
-  42.92% { opacity: 1; transform: translate(11.27px, 10.29px); animation-timing-function: linear; }
-  45% { opacity: 1; transform: translate(10.46px, 11.37px); animation-timing-function: linear; }
-  47.08% { opacity: 1; transform: translate(9.84px, 12.94px); animation-timing-function: linear; }
-  49.17%, 52.5% { opacity: 1; transform: translate(9.5px, 15px); animation-timing-function: linear; }
-  54.58% { opacity: 1; transform: translate(8.18px, 14.61px); animation-timing-function: linear; }
-  56.67% { opacity: 1; transform: translate(6.99px, 14.7px); animation-timing-function: linear; }
-  58.75% { opacity: 1; transform: translate(5.94px, 15.29px); animation-timing-function: linear; }
-  60.83% { opacity: 1; transform: translate(5.06px, 16.37px); animation-timing-function: linear; }
-  62.92% { opacity: 1; transform: translate(4.37px, 17.94px); animation-timing-function: linear; }
-  65% { opacity: 1; transform: translate(4px, 20px); animation-timing-function: linear; }
-  69.17% { opacity: 1; transform: translate(4px, 20px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  75% { opacity: 1; transform: translate(4px, 18.4px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  80.83% { opacity: 1; transform: translate(4px, 20px); animation-timing-function: linear; }
-  86.67% { opacity: 1; transform: translate(4px, 20px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  93.33% { opacity: 1; transform: translate(4px, 20px) scale(0.3); animation-timing-function: steps(1, end); }
-  93.42%, 100% { opacity: 0; transform: translate(4px, 20px) scale(0.3); }
-}
-@keyframes la-stairs-arrow-down-left-prop-stand {
-  0% { opacity: 1; animation-timing-function: steps(1, end); }
-  20.83% { opacity: 0; animation-timing-function: steps(1, end); }
-  33.33% { opacity: 1; animation-timing-function: steps(1, end); }
-  36.67% { opacity: 0; animation-timing-function: steps(1, end); }
-  49.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  52.5% { opacity: 0; animation-timing-function: steps(1, end); }
-  65% { opacity: 1; animation-timing-function: steps(1, end); }
-  69.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  84.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; }
-}
-@keyframes la-stairs-arrow-down-left-prop-leap {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  20.83% { opacity: 1; animation-timing-function: steps(1, end); }
-  33.33% { opacity: 0; animation-timing-function: steps(1, end); }
-  36.67% { opacity: 1; animation-timing-function: steps(1, end); }
-  49.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  52.5% { opacity: 1; animation-timing-function: steps(1, end); }
-  65% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@keyframes la-stairs-arrow-down-left-prop-cheer {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  69.17% { opacity: 1; animation-timing-function: steps(1, end); }
-  84.17% { opacity: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 0; }
-}
-@keyframes la-stairs-arrow-down-left-shaft {
-  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  10% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: -0.98; animation-timing-function: steps(1, end); }
-  10.08% { opacity: 0; stroke-dasharray: 1.05 3; stroke-dashoffset: -0.98; animation-timing-function: steps(1, end); }
-  78.33% { opacity: 1; stroke-dasharray: 0.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  91.67%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
+.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__steps, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__steps { animation: la-stairs-arrow-down-left-steps 0.9s both; }
+.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__head, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__head { animation: la-stairs-arrow-down-left-head 0.9s both; }
+.la-stairs-arrow-down-left:hover .la-stairs-arrow-down-left__shaft, .la-stairs-arrow-down-left.la-on .la-stairs-arrow-down-left__shaft { animation: la-stairs-arrow-down-left-shaft 0.9s both; }
+@keyframes la-stairs-arrow-down-left-steps {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  24.44%, 30% { stroke-dasharray: 0.158 2; stroke-dashoffset: -0.872; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  44.44%, 48.89% { stroke-dasharray: 0.435 2; stroke-dashoffset: -0.595; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  63.33%, 67.78% { stroke-dasharray: 0.717 2; stroke-dashoffset: -0.313; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  91.11%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
 }
 @keyframes la-stairs-arrow-down-left-head {
-  0% { opacity: 1; transform: none; animation-timing-function: linear; }
-  5.83% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  14.17% { opacity: 1; transform: scale(.2); animation-timing-function: steps(1, end); }
-  14.25% { opacity: 0; transform: scale(.2); animation-timing-function: steps(1, end); }
-  83.33% { opacity: 1; transform: scale(.2); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  94.17%, 100% { opacity: 1; transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  24.44%, 30% { transform: translate(3px, -3px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  44.44%, 48.89% { transform: translate(2.01px, -2.01px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  63.33%, 67.78% { transform: translate(1.02px, -1.02px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  91.11%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-man, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-stand, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-leap, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__fx-cheer, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__shaft, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__head { animation: none !important; } }
+@keyframes la-stairs-arrow-down-left-shaft {
+  0% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0; animation-timing-function: cubic-bezier(.45, 0, .5, 1); }
+  24.44%, 30% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.5; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  44.44%, 48.89% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.335; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  63.33%, 67.78% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0.17; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  91.11%, 100% { stroke-dasharray: 1.05 2; stroke-dashoffset: -0; }
+}
+@media (prefers-reduced-motion: reduce) { .la-stairs-arrow-down-left .la-stairs-arrow-down-left__steps, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__head, .la-stairs-arrow-down-left .la-stairs-arrow-down-left__shaft { animation: none !important; } }
 `
 
 export function StairsArrowDownLeftIcon({ size = 24, animate, className, ...props }: StairsArrowDownLeftIconProps) {
@@ -110,15 +52,9 @@ export function StairsArrowDownLeftIcon({ size = 24, animate, className, ...prop
       {...props}
     >
       <style>{css}</style>
-      <path d="M2 21h4a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1V7a1 1 0 0 1 1-1h4" />
-      <path className="la-stairs-arrow-down-left__head" d="M7 9H3V5" />
+      <path className="la-stairs-arrow-down-left__steps" pathLength={1} d="M2 21h4a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1V7a1 1 0 0 1 1-1h4" />
       <path className="la-stairs-arrow-down-left__shaft" pathLength={1} d="m3 9 6-6" />
-      <g className="la-stairs-arrow-down-left__fx-man">
-        <path className="la-stairs-arrow-down-left__fx-man-face" fill="currentColor" stroke="none" d="M-1.6-6.7a1.6 1.6 0 0 1 3.2 0 1.6 1.6 0 0 1-3.2 0z" />
-        <path className="la-stairs-arrow-down-left__fx-stand" strokeWidth={1.6} d="M0-4.4V-2.6L-.9-.8M0-2.6.9-.8" />
-        <path className="la-stairs-arrow-down-left__fx-leap" strokeWidth={1.5} d="M0-4.4v1.6L2.2-1M0-2.8-1.9-2.6V-.9M2.1-3.3 0-4.3-2.2-4.9" />
-        <path className="la-stairs-arrow-down-left__fx-cheer" strokeWidth={1.5} d="M0-4.2v1.4L-1.3-.8M0-2.8 1.3-.8M-2.8-6.2 0-4.1 2.8-6.2" />
-      </g>
+      <path className="la-stairs-arrow-down-left__head" d="M7 9H3V5" />
     </svg>
   )
 }

@@ -7,48 +7,27 @@ export interface BatteryPlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Topping it up: the plus is pressed three times, and each press adds a third to the charge, which rises solid
-// behind it until the battery is full and hops; then the charge settles away again. The plus shows white where the
-// charge covers it.
+// Topping it up: the plus is pressed in and as it comes back out the charge rises solid from the bottom until the battery is full,
+// then it settles away again. The plus shows white where the charge covers it.
 const css = `
 .la-battery-plus .la-battery-plus__fx-charge { opacity: 0; }
 .la-battery-plus .la-battery-plus__plus { transform-box: view-box; transform-origin: 10px 12px; }
-.la-battery-plus:hover .la-battery-plus__cell, .la-battery-plus.la-on .la-battery-plus__cell { animation: la-battery-plus-cell 1250ms both; }
-.la-battery-plus:hover .la-battery-plus__plus, .la-battery-plus.la-on .la-battery-plus__plus { animation: la-battery-plus-plus 1250ms both; }
-.la-battery-plus:hover .la-battery-plus__fx-charge, .la-battery-plus.la-on .la-battery-plus__fx-charge { animation: la-battery-plus-fx-charge 1250ms both; }
-@keyframes la-battery-plus-cell {
-  0% { transform: none; animation-timing-function: steps(1, end); }
-  51.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  58.4% { transform: translate(0, -2.6px); animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  68% { transform: none; animation-timing-function: steps(1, end); }
-  100% { transform: none; }
-}
+.la-battery-plus:hover .la-battery-plus__plus, .la-battery-plus.la-on .la-battery-plus__plus { animation: la-battery-plus-plus 1.05s both; }
+.la-battery-plus:hover .la-battery-plus__fx-charge, .la-battery-plus.la-on .la-battery-plus__fx-charge { animation: la-battery-plus-fx-charge 1.05s both; }
 @keyframes la-battery-plus-plus {
-  0% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  4.8% { transform: scale(0.68); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.4% { transform: none; animation-timing-function: steps(1, end); }
-  18.4% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  23.2% { transform: scale(0.68); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32% { transform: none; animation-timing-function: steps(1, end); }
-  35.2% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  40% { transform: scale(0.68); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.6% { transform: none; }
-  100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  13% { transform: scale(.6); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  38% { transform: scale(1.15); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  54%, 100% { transform: none; }
 }
 @keyframes la-battery-plus-fx-charge {
   0% { opacity: 1; transform: translate(0, 12px); animation-timing-function: steps(1, end); }
-  4.8% { opacity: 1; transform: translate(0, 12px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  14.4% { opacity: 1; transform: translate(0, 7.6px); animation-timing-function: steps(1, end); }
-  23.2% { opacity: 1; transform: translate(0, 7.6px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  32% { opacity: 1; transform: translate(0, 3.8px); animation-timing-function: steps(1, end); }
-  40% { opacity: 1; transform: translate(0, 3.8px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  49.6% { opacity: 1; transform: none; animation-timing-function: steps(1, end); }
-  72% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  89.6% { opacity: 1; transform: translate(0, 12px); animation-timing-function: steps(1, end); }
-  89.68% { opacity: 0; transform: translate(0, 12px); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: translate(0, 12px); }
+  11% { opacity: 1; transform: translate(0, 12px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42%, 60% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  94% { opacity: 1; transform: translate(0, 12px); animation-timing-function: steps(1, end); }
+  94.1%, 100% { opacity: 0; transform: translate(0, 12px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-battery-plus .la-battery-plus__cell, .la-battery-plus .la-battery-plus__plus, .la-battery-plus .la-battery-plus__fx-charge { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-battery-plus .la-battery-plus__plus, .la-battery-plus .la-battery-plus__fx-charge { animation: none !important; } }
 `
 
 export function BatteryPlusIcon({ size = 24, animate, className, ...props }: BatteryPlusIconProps) {
@@ -73,7 +52,7 @@ export function BatteryPlusIcon({ size = 24, animate, className, ...props }: Bat
         <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-battery-plus-sign-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><path className="la-battery-plus__plus" stroke="#000" d="M10 9v6M7 12h6" /></mask>
         <mask maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48" id={`la-battery-plus-dry-${id}`}><rect x="-12" y="-12" width="48" height="48" fill="#fff" stroke="none" /><g clipPath={`url(#la-battery-plus-cell-${id})`}><rect className="la-battery-plus__fx-charge" fill="#000" stroke="none" x="2" y="6" width="16" height="12" /></g></mask>
       </defs>
-      <g className="la-battery-plus__cell">
+      <g>
         <g mask={`url(#la-battery-plus-dry-${id})`}>
           <g className="la-battery-plus__plus">
             <path d="M10 9v6" />

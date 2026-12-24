@@ -6,10 +6,10 @@ export interface SunMediumPlayfulIconProps extends Omit<SVGProps<SVGSVGElement>,
   animate?: boolean
 }
 
-// Good morning: the sun swells up into a round face, fast asleep; it gives a big yawn, opens its eyes, and with a smile
+// Good morning: the sun swells up into a round face, fast asleep; it gives a big yawn, opens its eyes, and
 // its rays spring open from the top down both sides.
 const css = `
-.la-sun-medium-playful .la-sun-medium-playful__fx-ray-0, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-1, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-2, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-3, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-4, .la-sun-medium-playful .la-sun-medium-playful__fx-shut, .la-sun-medium-playful .la-sun-medium-playful__fx-eyes, .la-sun-medium-playful .la-sun-medium-playful__fx-smile, .la-sun-medium-playful .la-sun-medium-playful__fx-yawn { opacity: 0; }
+.la-sun-medium-playful .la-sun-medium-playful__fx-ray-0, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-1, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-2, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-3, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-4, .la-sun-medium-playful .la-sun-medium-playful__fx-shut, .la-sun-medium-playful .la-sun-medium-playful__fx-eyes, .la-sun-medium-playful .la-sun-medium-playful__fx-yawn { opacity: 0; }
 .la-sun-medium-playful .la-sun-medium-playful__fx-yawn { transform-box: view-box; transform-origin: 12px 15px; }
 .la-sun-medium-playful:hover .la-sun-medium-playful__rays, .la-sun-medium-playful.la-on .la-sun-medium-playful__rays { animation: la-sun-medium-playful-rays 1.2s both; }
 .la-sun-medium-playful:hover .la-sun-medium-playful__disc, .la-sun-medium-playful.la-on .la-sun-medium-playful__disc { animation: la-sun-medium-playful-disc 1.2s both; }
@@ -20,7 +20,6 @@ const css = `
 .la-sun-medium-playful:hover .la-sun-medium-playful__fx-ray-4, .la-sun-medium-playful.la-on .la-sun-medium-playful__fx-ray-4 { animation: la-sun-medium-playful-ray-4 1.2s both; }
 .la-sun-medium-playful:hover .la-sun-medium-playful__fx-shut, .la-sun-medium-playful.la-on .la-sun-medium-playful__fx-shut { animation: la-sun-medium-playful-shut 1.2s both; }
 .la-sun-medium-playful:hover .la-sun-medium-playful__fx-eyes, .la-sun-medium-playful.la-on .la-sun-medium-playful__fx-eyes { animation: la-sun-medium-playful-eyes 1.2s both; }
-.la-sun-medium-playful:hover .la-sun-medium-playful__fx-smile, .la-sun-medium-playful.la-on .la-sun-medium-playful__fx-smile { animation: la-sun-medium-playful-eyes 1.2s both; }
 .la-sun-medium-playful:hover .la-sun-medium-playful__fx-yawn, .la-sun-medium-playful.la-on .la-sun-medium-playful__fx-yawn { animation: la-sun-medium-playful-yawn 1.2s both; }
 @keyframes la-sun-medium-playful-rays {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
@@ -111,7 +110,7 @@ const css = `
   46.7% { opacity: 0; transform: scale(0.5); }
   100% { opacity: 0; transform: scale(0.5); }
 }
-@media (prefers-reduced-motion: reduce) { .la-sun-medium-playful .la-sun-medium-playful__rays, .la-sun-medium-playful .la-sun-medium-playful__disc, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-0, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-1, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-2, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-3, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-4, .la-sun-medium-playful .la-sun-medium-playful__fx-shut, .la-sun-medium-playful .la-sun-medium-playful__fx-eyes, .la-sun-medium-playful .la-sun-medium-playful__fx-smile, .la-sun-medium-playful .la-sun-medium-playful__fx-yawn { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-sun-medium-playful .la-sun-medium-playful__rays, .la-sun-medium-playful .la-sun-medium-playful__disc, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-0, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-1, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-2, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-3, .la-sun-medium-playful .la-sun-medium-playful__fx-ray-4, .la-sun-medium-playful .la-sun-medium-playful__fx-shut, .la-sun-medium-playful .la-sun-medium-playful__fx-eyes, .la-sun-medium-playful .la-sun-medium-playful__fx-yawn { animation: none !important; } }
 `
 
 export function SunMediumPlayfulIcon({ size = 24, animate, className, ...props }: SunMediumPlayfulIconProps) {
@@ -134,7 +133,6 @@ export function SunMediumPlayfulIcon({ size = 24, animate, className, ...props }
       <path className="la-sun-medium-playful__fx-shut" strokeWidth={1.7} d="M8.3 10.6q1.2 1.2 2.4 0M13.3 10.6q1.2 1.2 2.4 0" />
       <ellipse className="la-sun-medium-playful__fx-yawn" cx="12" cy="14.7" rx="1.7" ry="2" fill="currentColor" stroke="none" />
       <path className="la-sun-medium-playful__fx-eyes" strokeWidth={2.2} d="M9.7 10.3v.6M14.3 10.3v.6" />
-      <path className="la-sun-medium-playful__fx-smile" strokeWidth={1.7} d="M9 14a3.6 3.6 0 0 0 6 0" />
       <g className="la-sun-medium-playful__rays">
         <path d="M12 3v1" />
         <path d="M12 20v1" />

@@ -124,7 +124,7 @@ export function RussianRublePlayfulIcon({ size = 24, animate, className, ...prop
         <g className="la-russian-ruble-playful__fx-big-in">
           <g className="la-russian-ruble-playful__fx-big-top1">
             <g clipPath={`url(#${id}-top)`}><path className="la-russian-ruble-playful__fx-big-top1-art" mask={`url(#${id}-doll)`} fill="currentColor" stroke="none" d="M12 1.2c3.1 0 5.2 2.2 5.2 5 0 2.6 3.2 4.4 3.2 9.4 0 3-1 5.2-2.2 6.4a1.6 1.6 0 0 1-1.1.5H6.9a1.6 1.6 0 0 1-1.1-.5c-1.2-1.2-2.2-3.4-2.2-6.4 0-5 3.2-6.8 3.2-9.4 0-2.8 2.1-5 5.2-5z" /></g>
-            <path className="la-russian-ruble-playful__fx-big-top1-art" strokeWidth={1.2} d="M10.6 6v.2M13.4 6v.2M10.9 8.1q1.1.8 2.2 0" />
+            <path className="la-russian-ruble-playful__fx-big-top1-art" strokeWidth={1.2} d="M10.6 6v.2M13.4 6v.2" />
           </g>
           <g className="la-russian-ruble-playful__fx-big-bot1"><g clipPath={`url(#${id}-bottom)`}><path className="la-russian-ruble-playful__fx-big-bot1-art" mask={`url(#${id}-doll)`} fill="currentColor" stroke="none" d="M12 1.2c3.1 0 5.2 2.2 5.2 5 0 2.6 3.2 4.4 3.2 9.4 0 3-1 5.2-2.2 6.4a1.6 1.6 0 0 1-1.1.5H6.9a1.6 1.6 0 0 1-1.1-.5c-1.2-1.2-2.2-3.4-2.2-6.4 0-5 3.2-6.8 3.2-9.4 0-2.8 2.1-5 5.2-5z" /></g></g>
         </g>
@@ -133,7 +133,7 @@ export function RussianRublePlayfulIcon({ size = 24, animate, className, ...prop
         <g className="la-russian-ruble-playful__fx-small-in">
           <g className="la-russian-ruble-playful__fx-small-top2">
             <g clipPath={`url(#${id}-top)`}><path className="la-russian-ruble-playful__fx-small-top2-art" mask={`url(#${id}-doll)`} fill="currentColor" stroke="none" d="M12 1.2c3.1 0 5.2 2.2 5.2 5 0 2.6 3.2 4.4 3.2 9.4 0 3-1 5.2-2.2 6.4a1.6 1.6 0 0 1-1.1.5H6.9a1.6 1.6 0 0 1-1.1-.5c-1.2-1.2-2.2-3.4-2.2-6.4 0-5 3.2-6.8 3.2-9.4 0-2.8 2.1-5 5.2-5z" /></g>
-            <path className="la-russian-ruble-playful__fx-small-top2-art" strokeWidth={1.2} d="M10.6 6v.2M13.4 6v.2M10.9 8.1q1.1.8 2.2 0" />
+            <path className="la-russian-ruble-playful__fx-small-top2-art" strokeWidth={1.2} d="M10.6 6v.2M13.4 6v.2" />
           </g>
           <g className="la-russian-ruble-playful__fx-small-bot2"><g clipPath={`url(#${id}-bottom)`}><path className="la-russian-ruble-playful__fx-small-bot2-art" mask={`url(#${id}-doll)`} fill="currentColor" stroke="none" d="M12 1.2c3.1 0 5.2 2.2 5.2 5 0 2.6 3.2 4.4 3.2 9.4 0 3-1 5.2-2.2 6.4a1.6 1.6 0 0 1-1.1.5H6.9a1.6 1.6 0 0 1-1.1-.5c-1.2-1.2-2.2-3.4-2.2-6.4 0-5 3.2-6.8 3.2-9.4 0-2.8 2.1-5 5.2-5z" /></g></g>
         </g>

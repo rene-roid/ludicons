@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface LampDeskIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,41 +6,38 @@ export interface LampDeskIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> 
   animate?: boolean
 }
 
-// A plant lamp: the desk lamp flickers on and throws a solid beam onto the desk, and in its light a seedling, cut out
-// of the beam, pushes up and unfolds one leaf and then the other before the lamp is switched off.
+// Switched on: the shade fills with light from its opening back and a solid beam pours out of it; it stays on for
+// a beat, then the light is drawn back up into the shade and the shade empties.
 const css = `
-.la-lamp-desk .la-lamp-desk__fx-beam { opacity: 0; }
-.la-lamp-desk .la-lamp-desk__leaf-l { transform-box: fill-box; transform-origin: 100% 100%; }
-.la-lamp-desk .la-lamp-desk__leaf-r { transform-box: fill-box; transform-origin: 0 100%; }
-.la-lamp-desk:hover .la-lamp-desk__fx-beam, .la-lamp-desk.la-on .la-lamp-desk__fx-beam { animation: la-lamp-desk-beam 1.35s both; }
-.la-lamp-desk:hover .la-lamp-desk__stem, .la-lamp-desk.la-on .la-lamp-desk__stem { animation: la-lamp-desk-stem 1.35s both; }
-.la-lamp-desk:hover .la-lamp-desk__leaf-l, .la-lamp-desk.la-on .la-lamp-desk__leaf-l { animation: la-lamp-desk-leaf-l 1.35s both; }
-.la-lamp-desk:hover .la-lamp-desk__leaf-r, .la-lamp-desk.la-on .la-lamp-desk__leaf-r { animation: la-lamp-desk-leaf-r 1.35s both; }
+.la-lamp-desk .la-lamp-desk__fx-ink, .la-lamp-desk .la-lamp-desk__fx-beam { opacity: 0; }
+.la-lamp-desk:hover .la-lamp-desk__fx-ink, .la-lamp-desk.la-on .la-lamp-desk__fx-ink { animation: la-lamp-desk-ink 1s both; }
+.la-lamp-desk:hover .la-lamp-desk__fx-beam, .la-lamp-desk.la-on .la-lamp-desk__fx-beam { animation: la-lamp-desk-beam 1s both; }
+.la-lamp-desk:hover .la-lamp-desk__edge, .la-lamp-desk.la-on .la-lamp-desk__edge { animation: la-lamp-desk-edge 1s both; }
+@keyframes la-lamp-desk-ink {
+  0% { opacity: 1; transform: translate(10px, 10px); animation-timing-function: linear; }
+  10% { opacity: 1; transform: translate(10px, 10px); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  24% { opacity: 1; transform: none; animation-timing-function: linear; }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  94% { opacity: 1; transform: translate(10px, 10px); animation-timing-function: steps(1, end); }
+  95%, 100% { opacity: 0; transform: translate(10px, 10px); }
+}
 @keyframes la-lamp-desk-beam {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  7% { opacity: 1; animation-timing-function: steps(1, end); }
-  12% { opacity: 0; animation-timing-function: steps(1, end); }
   17% { opacity: 1; animation-timing-function: steps(1, end); }
-  88%, 100% { opacity: 0; }
+  83%, 100% { opacity: 0; }
 }
-@keyframes la-lamp-desk-stem {
-  0% { opacity: 0; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  23% { opacity: 1; stroke-dasharray: .1 2; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  46%, 100% { opacity: 1; stroke-dasharray: 1.05 2; stroke-dashoffset: 0; }
+@keyframes la-lamp-desk-edge {
+  0%, 17% { transform: translate(-9.5px, -9.5px); animation-timing-function: cubic-bezier(.35, 0, .1, 1); }
+  48%, 58% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  84% { transform: translate(-9.5px, -9.5px); animation-timing-function: steps(1, end); }
+  85%, 100% { transform: none; }
 }
-@keyframes la-lamp-desk-leaf-l {
-  0%, 36% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  50%, 100% { transform: none; }
-}
-@keyframes la-lamp-desk-leaf-r {
-  0%, 47% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  62%, 100% { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .la-lamp-desk .la-lamp-desk__fx-beam, .la-lamp-desk .la-lamp-desk__stem, .la-lamp-desk .la-lamp-desk__leaf-l, .la-lamp-desk .la-lamp-desk__leaf-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-lamp-desk .la-lamp-desk__fx-ink, .la-lamp-desk .la-lamp-desk__fx-beam, .la-lamp-desk .la-lamp-desk__edge { animation: none !important; } }
 `
 
 export function LampDeskIcon({ size = 24, animate, className, ...props }: LampDeskIconProps) {
-  const id = `la-lamp-desk-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const id = `la-lamp-desk-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -58,18 +54,21 @@ export function LampDeskIcon({ size = 24, animate, className, ...props }: LampDe
     >
       <style>{css}</style>
       <defs>
-        <mask id={`${id}-plant`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="#fff" stroke="none" />
-          <path className="la-lamp-desk__stem" stroke="#000" strokeWidth={1.5} pathLength={1} d="M18.6 21.6V18" />
-          <path className="la-lamp-desk__leaf-l" fill="#000" stroke="none" d="M18.6 20.3C16.4 20.4 15.2 19 15 17.1 17.1 17 18.6 18.2 18.6 20.3Z" />
-          <path className="la-lamp-desk__leaf-r" fill="#000" stroke="none" d="M18.6 18.6C18.5 16.1 19.7 14.6 21.7 14.3 22 16.9 20.8 18.5 18.6 18.6Z" />
+        <clipPath id={`${id}-shade`}>
+          <path d="M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z" />
+        </clipPath>
+        <mask id={`${id}-lit`} maskUnits="userSpaceOnUse" x="-12" y="-12" width="48" height="48">
+          <path className="la-lamp-desk__edge" fill="#fff" stroke="none" d="M46 -12v14L0 48h-20V-12z" />
         </mask>
       </defs>
+      <g clipPath={`url(#${id}-shade)`}>
+        <path className="la-lamp-desk__fx-ink" fill="currentColor" stroke="none" d="M22 1v5L12 16H7V1z" />
+      </g>
+      <path className="la-lamp-desk__fx-beam" fill="currentColor" stroke="none" mask={`url(#${id}-lit)`} d="M22.6 10.6 23.5 22.3a.7.7 0 0 1-.7.7H12.9a.7.7 0 0 1-.7-.8L14 18.4a1 1 0 0 1 .3-.5l7.1-7.1a.7.7 0 0 1 1.2-.2z" />
       <path d="M10.293 2.293a1 1 0 0 1 1.414 0l2.5 2.5 5.994 1.227a1 1 0 0 1 .506 1.687l-7 7a1 1 0 0 1-1.687-.506l-1.227-5.994-2.5-2.5a1 1 0 0 1 0-1.414z" />
       <path d="m14.207 4.793-3.414 3.414" />
       <path d="M3 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
       <path d="m9.086 6.5-4.793 4.793a1 1 0 0 0-.18 1.17L7 18" />
-      <path className="la-lamp-desk__fx-beam" fill="currentColor" mask={`url(#${id}-plant)`} d="M21.8 10.4 22.8 22.2H13.4L14.8 17.4Z" />
     </svg>
   )
 }

@@ -6,48 +6,40 @@ export interface TableTennisIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Keepie-uppie: the rubber goes solid, the ball hops up onto the bat and is kept in the air, tock, tock, tock: seen from above, it comes at you,
-// big, and drops back, small, and the bat gives under every tap. Then it drops back to its corner.
-// The bat is cut where the ball covers it; an __fx edge closes the piece Lucide leaves out for the ball.
+// Tap: the rubber goes solid as the ball hops up onto the bat, drops on it and is tapped back up, seen from above,
+// big when it is near; then it glides home to its corner and the rubber clears. The bat is cut where the ball covers
+// it; an __fx edge closes the piece Lucide leaves out for the ball.
 const css = `
 .la-table-tennis .la-table-tennis__ball, .la-table-tennis .la-table-tennis__hole { transform-box: view-box; transform-origin: 18px 18px; }
 .la-table-tennis .la-table-tennis__bat { transform-box: view-box; transform-origin: 12px 12px; }
 .la-table-tennis .la-table-tennis__fx-edge { opacity: 0; }
 .la-table-tennis .la-table-tennis__fx-spread { transform-box: view-box; transform-origin: 12px 10px; transform: scale(0); }
-.la-table-tennis:hover .la-table-tennis__ball, .la-table-tennis.la-on .la-table-tennis__ball { animation: la-table-tennis-ball 1.2s both; }
-.la-table-tennis:hover .la-table-tennis__hole, .la-table-tennis.la-on .la-table-tennis__hole { animation: la-table-tennis-ball 1.2s both; }
-.la-table-tennis:hover .la-table-tennis__bat, .la-table-tennis.la-on .la-table-tennis__bat { animation: la-table-tennis-bat 1.2s both; }
-.la-table-tennis:hover .la-table-tennis__fx-edge, .la-table-tennis.la-on .la-table-tennis__fx-edge { animation: la-table-tennis-fx-edge 1.2s both; }
-.la-table-tennis:hover .la-table-tennis__fx-spread, .la-table-tennis.la-on .la-table-tennis__fx-spread { animation: la-table-tennis-fx-spread 1.2s both; }
+.la-table-tennis:hover .la-table-tennis__ball, .la-table-tennis.la-on .la-table-tennis__ball { animation: la-table-tennis-ball 1s both; }
+.la-table-tennis:hover .la-table-tennis__hole, .la-table-tennis.la-on .la-table-tennis__hole { animation: la-table-tennis-ball 1s both; }
+.la-table-tennis:hover .la-table-tennis__bat, .la-table-tennis.la-on .la-table-tennis__bat { animation: la-table-tennis-bat 1s both; }
+.la-table-tennis:hover .la-table-tennis__fx-edge, .la-table-tennis.la-on .la-table-tennis__fx-edge { animation: la-table-tennis-fx-edge 1s both; }
+.la-table-tennis:hover .la-table-tennis__fx-spread, .la-table-tennis.la-on .la-table-tennis__fx-spread { animation: la-table-tennis-fx-spread 1s both; }
 @keyframes la-table-tennis-ball {
-  0% { transform: none; animation-timing-function: ease-out; }
-  10.83% { transform: translate(-1px, -6px) scale(1.2); animation-timing-function: ease-in; }
-  22.5% { transform: translate(-6px, -8px) scale(.72); animation-timing-function: ease-out; }
-  33.33% { transform: translate(-5.4px, -8px) scale(1.5); animation-timing-function: ease-in; }
-  44.17% { transform: translate(-4.6px, -7.6px) scale(.72); animation-timing-function: ease-out; }
-  54.17% { transform: translate(-5px, -7.8px) scale(1.5); animation-timing-function: ease-in; }
-  64.17% { transform: translate(-5.6px, -7.8px) scale(.72); animation-timing-function: ease-out; }
-  75% { transform: translate(-1.6px, -5px) scale(1.2); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  90%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, .3, .5, 1); }
+  18% { transform: translate(-2.4px, -7px) scale(1.3); animation-timing-function: cubic-bezier(.5, 0, .8, .7); }
+  33% { transform: translate(-6px, -8px) scale(.75); animation-timing-function: cubic-bezier(.2, .3, .4, 1); }
+  55% { transform: translate(-5.2px, -8px) scale(1.45); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  92%, 100% { transform: none; }
 }
 @keyframes la-table-tennis-bat {
-  0%, 22.08% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  25% { transform: scale(.94); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  35%, 43.75% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  46.67% { transform: scale(.94); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  56.67%, 63.75% { transform: none; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  66.67% { transform: scale(.94); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  80%, 100% { transform: none; }
+  0%, 32% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  38% { transform: scale(.94); animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  56%, 100% { transform: none; }
 }
 @keyframes la-table-tennis-fx-edge {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
   1.25% { opacity: 1; animation-timing-function: steps(1, end); }
-  90.83%, 100% { opacity: 0; }
+  93%, 100% { opacity: 0; }
 }
 @keyframes la-table-tennis-fx-spread {
-  0% { transform: scale(0); animation-timing-function: ease-out; }
-  12%, 72% { transform: scale(1); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
-  83%, 100% { transform: scale(0); }
+  0% { transform: translate(0px, 0px) scale(0); animation-timing-function: ease-out; }
+  15%, 58% { transform: translate(0px, 0px) scale(1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  92%, 100% { transform: translate(6px, 8px) scale(0); }
 }
 @media (prefers-reduced-motion: reduce) { .la-table-tennis .la-table-tennis__ball, .la-table-tennis .la-table-tennis__hole, .la-table-tennis .la-table-tennis__bat, .la-table-tennis .la-table-tennis__fx-edge, .la-table-tennis .la-table-tennis__fx-spread { animation: none !important; } }
 `

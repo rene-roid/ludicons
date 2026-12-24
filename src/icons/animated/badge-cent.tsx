@@ -6,60 +6,36 @@ export interface BadgeCentIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// The badge is made of metal: its rim floods inward until it is a solid seal, something happens on it in
-// the bare metal, a gleam runs across it, and it opens up again from the middle.
-// On this one the cent sign is engraved stroke by stroke, like the face of a coin, and it twinkles: ka-ching.
+// Sealed: ink closes in from the rim until the badge is one solid seal, the cent sign is
+// drawn on it stroke by stroke in white and held, and the seal opens up again from the middle.
 const css = `
-.la-badge-cent .la-badge-cent__hole { transform-box: view-box; transform-origin: 12px 12px; }
+.la-badge-cent .la-badge-cent__hole { transform-box: view-box; transform-origin: 12px 12px;; }
 .la-badge-cent .la-badge-cent__fx-ink { opacity: 0; }
-.la-badge-cent .la-badge-cent__fx-twinkle { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.la-badge-cent .la-badge-cent__fx-cut-1, .la-badge-cent .la-badge-cent__fx-cut-2, .la-badge-cent .la-badge-cent__fx-gleam { opacity: 0; }
-.la-badge-cent:hover .la-badge-cent__hole, .la-badge-cent.la-on .la-badge-cent__hole { animation: la-badge-cent-hole 1.3s both; }
-.la-badge-cent:hover .la-badge-cent__fx-ink, .la-badge-cent.la-on .la-badge-cent__fx-ink { animation: la-badge-cent-ink 1.3s both; }
-.la-badge-cent:hover .la-badge-cent__fx-cut-1, .la-badge-cent.la-on .la-badge-cent__fx-cut-1 { animation: la-badge-cent-cut-1 1.3s both; }
-.la-badge-cent:hover .la-badge-cent__fx-cut-2, .la-badge-cent.la-on .la-badge-cent__fx-cut-2 { animation: la-badge-cent-cut-2 1.3s both; }
-.la-badge-cent:hover .la-badge-cent__fx-gleam, .la-badge-cent.la-on .la-badge-cent__fx-gleam { animation: la-badge-cent-gleam 1.3s both; }
-.la-badge-cent:hover .la-badge-cent__fx-twinkle, .la-badge-cent.la-on .la-badge-cent__fx-twinkle { animation: la-badge-cent-twinkle 1.3s both; }
+.la-badge-cent .la-badge-cent__fx-cut-1, .la-badge-cent .la-badge-cent__fx-cut-2 { opacity: 0; }
+.la-badge-cent:hover .la-badge-cent__hole, .la-badge-cent.la-on .la-badge-cent__hole { animation: la-badge-cent-hole 1.05s both; }
+.la-badge-cent:hover .la-badge-cent__fx-ink, .la-badge-cent.la-on .la-badge-cent__fx-ink { animation: la-badge-cent-ink 1.05s both; }
+.la-badge-cent:hover .la-badge-cent__fx-cut-1, .la-badge-cent.la-on .la-badge-cent__fx-cut-1 { animation: la-badge-cent-cut-1 1.05s both; }
+.la-badge-cent:hover .la-badge-cent__fx-cut-2, .la-badge-cent.la-on .la-badge-cent__fx-cut-2 { animation: la-badge-cent-cut-2 1.05s both; }
 @keyframes la-badge-cent-hole {
-  0% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
-  13% { transform: scale(0); animation-timing-function: steps(1, end); }
-  82% { transform: scale(.32); animation-timing-function: cubic-bezier(.3, .5, .7, 1); }
-  93% { transform: scale(1); }
-  100% { transform: scale(1); }
+  0% { transform: none; animation-timing-function: cubic-bezier(.3, 0, .7, .7); }
+  16%, 70% { transform: scale(0); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { transform: none; }
 }
 @keyframes la-badge-cent-ink {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  0.1% { opacity: 1; animation-timing-function: steps(1, end); }
-  93.1% { opacity: 0; }
-  100% { opacity: 0; }
+  0% { opacity: 1; animation-timing-function: steps(1, end); }
+  97.1%, 100% { opacity: 0; }
 }
 @keyframes la-badge-cent-cut-1 {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
-  15% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31.9% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  17% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  37.96%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
 @keyframes la-badge-cent-cut-2 {
   0% { opacity: 0; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: steps(1, end); }
-  33.4% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  44% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
+  39.82% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0.97; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  52.96%, 100% { opacity: 1; stroke-dasharray: 1.05 2.1; stroke-dashoffset: 0; }
 }
-@keyframes la-badge-cent-gleam {
-  0% { opacity: 1; transform: translate(-22px, 0); }
-  50% { opacity: 1; transform: translate(-22px, 0); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  72% { opacity: 1; transform: translate(22px, 0); }
-  100% { opacity: 1; transform: translate(22px, 0); }
-}
-@keyframes la-badge-cent-twinkle {
-  0% { opacity: 0; transform: scale(.3) rotate(-45deg); animation-timing-function: steps(1, end); }
-  60% { opacity: 1; transform: scale(.3) rotate(-45deg); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  69% { opacity: 1; transform: none; animation-timing-function: linear; }
-  75% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.6, 0, 1, .6); }
-  83% { opacity: 0; transform: scale(.3) rotate(45deg); animation-timing-function: steps(1, end); }
-  100% { opacity: 0; transform: scale(.3) rotate(45deg); }
-}
-@media (prefers-reduced-motion: reduce) { .la-badge-cent .la-badge-cent__hole, .la-badge-cent .la-badge-cent__fx-ink, .la-badge-cent .la-badge-cent__fx-cut-1, .la-badge-cent .la-badge-cent__fx-cut-2, .la-badge-cent .la-badge-cent__fx-gleam, .la-badge-cent .la-badge-cent__fx-twinkle { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-badge-cent .la-badge-cent__hole, .la-badge-cent .la-badge-cent__fx-ink, .la-badge-cent .la-badge-cent__fx-cut-1, .la-badge-cent .la-badge-cent__fx-cut-2 { animation: none !important; } }
 `
 
 export function BadgeCentIcon({ size = 24, animate, className, ...props }: BadgeCentIconProps) {
@@ -85,7 +61,6 @@ export function BadgeCentIcon({ size = 24, animate, className, ...props }: Badge
           <g stroke="#000">
             <path className="la-badge-cent__fx-cut-1" pathLength={1} d="M15.4 10a4 4 0 1 0 0 4" />
             <path className="la-badge-cent__fx-cut-2" pathLength={1} d="M12 7v10" />
-            <path className="la-badge-cent__fx-gleam" strokeLinecap="butt" strokeWidth={2.4} d="M5 25 19 -1" />
             <path className="la-badge-cent__hole" fill="#000" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
           </g>
         </mask>
@@ -101,7 +76,6 @@ export function BadgeCentIcon({ size = 24, animate, className, ...props }: Badge
       <g mask={`url(#${id}-ink)`}>
         <path className="la-badge-cent__fx-ink" fill="currentColor" stroke="none" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
       </g>
-      <path className="la-badge-cent__fx-twinkle" fill="currentColor" stroke="none" d="M21.2.3Q21.45 2.55 23.8 2.8 21.45 3.05 21.2 5.3 20.95 3.05 18.6 2.8 20.95 2.55 21.2.3Z" />
     </svg>
   )
 }
