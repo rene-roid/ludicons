@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { BaseIcon } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
 import { nodesOf } from './data'
@@ -416,7 +416,9 @@ export function IconDialog({ name, onClose }: { name: string; onClose: () => voi
       aria-labelledby="panel-title"
       onClick={(e) => e.target === e.currentTarget && dialog.current!.close()}
     >
-      <IconDetails key={name} name={name} onClose={() => dialog.current!.close()} />
+      <Suspense fallback={null}>
+        <IconDetails key={name} name={name} onClose={() => dialog.current!.close()} />
+      </Suspense>
     </dialog>
   )
 }
@@ -444,7 +446,9 @@ export function IconDrawer({ name, onClose }: { name: string; onClose: () => voi
 
   return (
     <aside ref={drawer} className="panel panel--drawer" aria-labelledby="panel-title" tabIndex={-1}>
-      <IconDetails key={name} name={name} onClose={onClose} />
+      <Suspense fallback={null}>
+        <IconDetails key={name} name={name} onClose={onClose} />
+      </Suspense>
     </aside>
   )
 }

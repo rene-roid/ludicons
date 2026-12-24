@@ -1,4 +1,4 @@
-import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { BaseIcon, type IconNode } from './BaseIcon'
 import { animatedIcons } from './icons/animated'
 import { categories, icons, nodesOf, version, type Icon } from './data'
@@ -94,7 +94,9 @@ const IconCard = memo(function IconCard({
         aria-label={`${name}: view code`}
         aria-current={selected || undefined}
       >
-        <Animated size={32} animate={animate} />
+        <Suspense fallback={<BaseIcon nodes={nodes} size={32} />}>
+          <Animated size={32} animate={animate} />
+        </Suspense>
         <span className="card__name">{name}</span>
         <BaseIcon className="card__open" nodes={nodesOf('arrow-up-right')} size={14} aria-hidden="true" />
       </a>
@@ -121,7 +123,11 @@ function SideItem({
   onSelect: () => void
 }) {
   const { hover, handlers } = useHover()
-  const Animated = animatedIcons[icon]
+  // these icons come from all over the alphabet, so each loads its block only once its row is hovered
+  const [hovered, setHovered] = useState(false)
+  if (hover && !hovered) setHovered(true)
+  const Animated = hovered ? animatedIcons[icon] : undefined
+  const still = <BaseIcon nodes={nodesOf(icon)} size={16} aria-hidden="true" />
   return (
     <button
       type="button"
@@ -131,7 +137,13 @@ function SideItem({
       onClick={onSelect}
       {...handlers}
     >
-      {Animated ? <Animated size={16} animate={hover} aria-hidden="true" /> : <BaseIcon nodes={nodesOf(icon)} size={16} aria-hidden="true" />}
+      {Animated ? (
+        <Suspense fallback={still}>
+          <Animated size={16} animate={hover} aria-hidden="true" />
+        </Suspense>
+      ) : (
+        still
+      )}
       <span className="side-item__label">{label}</span>
       <span className="side-item__count">{count}</span>
     </button>

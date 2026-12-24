@@ -48,6 +48,18 @@ const iconNames = () =>
     .filter((f) => f.endsWith('.tsx') && f !== 'index.tsx')
     .map((f) => f.slice(0, -4))
 
+/** The animated icons as modules, not their ?raw or ?jsx copies. */
+export const ICON_FILE = /^(?!\0)[^?]*src[\\/]icons[\\/]animated[\\/]([^?\\/]*)\.tsx$/
+const ICONS_PER_BLOCK = 24
+let order
+
+/** The chunk an icon's module goes in: 24 neighbours in the grid's A to Z order. */
+export function iconBlock(id) {
+  order ??= iconNames().sort((a, b) => a.localeCompare(b))
+  const at = order.indexOf(id.match(ICON_FILE)?.[1] ?? '')
+  return at < 0 ? null : `icons-${Math.floor(at / ICONS_PER_BLOCK)}`
+}
+
 export function iconSource() {
   return {
     name: 'ludicons:icon-source',
