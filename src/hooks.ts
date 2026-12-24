@@ -15,8 +15,8 @@ export function setPlaybackRate(el: Element | null, rate: number) {
 /**
  * Plays an icon's animation while `active`. By default once per activation, like a hover on a real page: it plays
  * through and then rests until `active` goes off and on again. With `loop` it rests REST_MS and plays again.
- * Turning `active` off never cuts a play short; the current one finishes first. Infinite animations
- * (like the rainbow border) are ignored. `rate` speeds every play up or slows it down.
+ * Turning `active` off never cuts a play short; the current one finishes first. Infinite animations are ignored.
+ * `rate` speeds every play up or slows it down.
  * `replay` starts the animation over, or plays it once if it is at rest.
  */
 export function useIconPlay<T extends HTMLElement>(active: boolean, { loop = false, rate = 1 } = {}) {

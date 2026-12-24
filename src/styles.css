@@ -115,7 +115,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .side-item:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 5%, transparent); }
 .side-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .side-item[aria-current] { color: var(--fg); font-weight: 600; background: var(--card); box-shadow: 0 0 0 1px var(--border); }
-/* the current row's count wears the rainbow, like the animated cards */
+/* the current row's count wears the rainbow */
 .side-item[aria-current] .side-item__count {
   border-color: transparent; font-weight: 600;
   background: linear-gradient(var(--card), var(--card)) padding-box, var(--rainbow) border-box;
@@ -166,7 +166,7 @@ a { color: inherit; text-underline-offset: 3px; }
   transition: border-color .15s, background-color .15s, box-shadow .2s;
 }
 .search:hover { border-color: color-mix(in srgb, var(--fg) 22%, var(--border)); }
-/* focused: the rainbow ring of the animated cards, with a soft accent glow */
+/* focused: a rainbow ring with a soft accent glow */
 .search:focus-within {
   border-color: transparent;
   /* spelled out here rather than var(--rainbow), which resolves --angle on :root and so would never turn */
@@ -322,26 +322,15 @@ a.card__inner:focus-visible { outline: 2px solid var(--accent); outline-offset: 
   .card__actions, .card__open { display: none; }
   .card:focus-within .card__name { opacity: 1; }
 }
-/* the spinning rainbow border: a conic gradient behind the card that turns with a transform, so the
-   compositor spins it without repainting; animating the gradient's angle repainted every card every frame */
-.card--animated { padding: 2px; background: none; overflow: hidden; isolation: isolate; }
-.card--animated::before {
-  content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: 160%; aspect-ratio: 1;
-  translate: -50% -50%;
-  background: conic-gradient(#ff3b3b, #ff9f1c, #ffe14d, #3ddc84, #2ec4f1, #6c5ce7, #e056fd, #ff3b3b);
-  animation: spin-turn 4s linear infinite;
-}
-@keyframes spin-turn { to { rotate: 1turn; } }
 .card--selected { outline: 2px solid var(--fg); outline-offset: 2px; }
 .card svg { pointer-events: none; }
-.card--animated .card__inner { border-radius: 12px; }
 .card--animated .card__name { color: var(--fg); }
 
 .footer { text-align: center; padding: 24px 16px 48px; color: var(--muted); font-size: 0.85rem; }
 
 @keyframes spin-angle { to { --angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
-  .card--animated::before, .play-toggle, .title__dot { animation: none !important; }
+  .play-toggle, .title__dot { animation: none !important; }
   .panel, .panel::backdrop, .sidebar--sheet, .sheet__backdrop { animation: none !important; }
 }
 

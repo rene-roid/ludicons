@@ -134,7 +134,7 @@ clashing.
 
 The repo includes a website to browse every icon: a grid of all 2,212 Lucide icons with a sidebar to
 show **All / Animated** (and **To do** when Lucide adds new ones) and to narrow down by Lucide's categories, biggest first. Ctrl/⌘+F jumps
-to the search box. Animated cards get a rainbow border and play once per hover. An icon's panel has a replay button and, where there is one, its
+to the search box. Animated icons play once per hover. An icon's panel has a replay button and, where there is one, its
 Playful variant.
 
 ```bash
