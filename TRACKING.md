@@ -2449,7 +2449,7 @@ Improved in this batch (their rows above are updated): `scan-eye`, `scan-heart`,
 
 Improved in this batch (their rows above are updated): `bed-single`, `book-open`, `boxes-linked`, `cake`, `candy-cane`, `circle-divide`, `circle-dot`, `circle-percent`, `cloud-hail`, `file-chart-column-increasing`, `file-chart-column`, `file-chart-line`, `image-sparkles`, `letter-s`, `square-dashed-kanban`, `square-divide`, `square-percent`, `cloud-moon`, `cloud-moon-rain`, `search-slash`, `map-pinned`, `scan-square`, `scan-barcode`, `text-search`, `circle-x`, `square-x`, `diamond`, `diamond-minus`, `diamond-percent`, `ticket-plus`, `square-kanban`, `square-kanban-plus`, `cloud-sun`, `cloud-sun-rain`, `warehouse-waves`, `syringe`, `database-search`, `table-tennis`, `folder-tree`, `dam`, `puzzle`, `shell`.
 
-## Batch 45 — new in Lucide 1.96.0 (2196 / 2212)
+## Batch 45 — new in Lucide 1.96.0 (2195 / 2212)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
@@ -2458,7 +2458,6 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 316 | `calendar-day-first` | `calendar-day-first.tsx` | the page and its dot are turned up over the rings, and a fat marker drops from under the header onto the first day of the new page with a thud | ✅ done |
 | 317 | `calendar-day-last` | `calendar-day-last.tsx` | the last day is pressed and the press turns the page up over the rings with its marker; a new marker drops onto the last day of the fresh page | ✅ done |
 | 319 | `calendar-dot` | `calendar-dot.tsx` | a page is turned up over the rings, and as it lands the corner badge floods solid like an unread notification, then clears | ✅ done |
-| 328 | `calendar-rss` | `calendar-rss.tsx` | the feed dot winds back and punches twice; each punch throws a wave out and turns a page up over the rings | ✅ done |
 | 334 | `camcorder` | `camcorder.tsx` | a cassette pops up out of the slot in the top, hangs and slides back in, and the moment it is home the record light comes on, blinks off and on again while it films | ✅ done |
 | 335 | `camcorder-off` | `camcorder-off.tsx` | the slash retracts and the camcorder heals and starts recording; the slash strikes, the light dies, the camera thuds and the lens shuts | ✅ done |
 | 351 | `car-plug` | `car-plug.tsx` | the plug is pulled down out of the car and shoved home with a click, charge fills the car from the bottom in three gulps, holds, and drains away | ✅ done |
