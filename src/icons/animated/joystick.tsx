@@ -113,7 +113,7 @@ export function JoystickIcon({ size = 24, animate, className, ...props }: Joysti
       </g>
       <path className="la-joystick__fx-rail" d="M13.799999999999999 1.1h8.8" />
       <path className="la-joystick__button" d="M6 15v-2" />
-      <path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
+      <rect width="18" height="6" x="3" y="15" rx="2" />
       <g className="la-joystick__stick">
         <path d="M12 15V9" />
         <circle cx="12" cy="6" r="3" />

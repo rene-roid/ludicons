@@ -113,16 +113,16 @@ export function MountainSnowIcon({ size = 24, animate, className, ...props }: Mo
       <style>{css}</style>
       <defs>
         <clipPath id={`la-mountain-snow-rock-${uid}`}>
-          <path d="m8 3 4 8 5-5 5 15H2z" />
+          <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
         </clipPath>
       </defs>
       <g className="la-mountain-snow__rock">
-        <path d="m8 3 4 8 5-5 5 15H2z" />
+        <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
         <g clipPath={`url(#la-mountain-snow-rock-${uid})`}>
-          <path className="la-mountain-snow__fx-snow" fill="currentColor" stroke="none" d="M-1 15.6 4.140 15.080q3.930-2.355 7.860.420c2.740 1.940 5.490 2 8.230.190L26 15V7L17 5.5 12 9 8 1-1 10z" />
+          <path className="la-mountain-snow__fx-snow" fill="currentColor" stroke="none" d="M-1 12.2 4.557 12.585l3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114L26 11.4V-1H-1z" />
         </g>
       </g>
-      <path className="la-mountain-snow__line" pathLength={1} d="M4.14 15.08q3.93-2.355 7.86.42c2.74 1.94 5.49 2 8.23.19" />
+      <path className="la-mountain-snow__line" pathLength={1} d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
       <g fill="currentColor" stroke="none">
         <circle className="la-mountain-snow__fx-puff-0" cx="3.5" cy="19.6" r="3" />
         <path className="la-mountain-snow__fx-puff-1" d="M3.6 17.2a3.8 3.8 0 0 1 7.6 0V22H3.6z" />

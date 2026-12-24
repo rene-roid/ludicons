@@ -121,7 +121,6 @@ export function MailSearchIcon({ size = 24, animate, className, ...props }: Mail
         </g>
       </g>
       <g className="la-mail-search__lens">
-        <path d="M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
         <circle cx="18" cy="18" r="3" />
         <path d="m22 22-1.5-1.5" />
       </g>

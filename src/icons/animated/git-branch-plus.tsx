@@ -59,10 +59,10 @@ export function GitBranchPlusIcon({ size = 24, animate, className, ...props }: G
       </defs>
       <g mask={`url(#${mask})`}>
         <path d="M6 3v12" />
-        <path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+        <circle cx="6" cy="18" r="3" />
         <path className="la-git-branch-plus__branch" pathLength={1} d="M15 6a9 9 0 0 0-9 9" />
       </g>
-      <path className="la-git-branch-plus__tip" d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+      <circle className="la-git-branch-plus__tip" cx="18" cy="6" r="3" />
       <g className="la-git-branch-plus__plus">
         <path d="M18 15v6" />
         <path d="M21 18h-6" />

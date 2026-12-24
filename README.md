@@ -7,8 +7,8 @@
 
 <!-- progress:start -->
 <p align="center">
-  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2177%20%2F%202177-ff3b3b?style=flat-square" alt="2177 of 2177 icons animated"></a>
-  <img src="https://img.shields.io/badge/lucide-1.87.0-f56565?style=flat-square" alt="Lucide 1.87.0">
+  <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2177%20%2F%202212-ff3b3b?style=flat-square" alt="2177 of 2212 icons animated"></a>
+  <img src="https://img.shields.io/badge/lucide-1.96.0-f56565?style=flat-square" alt="Lucide 1.96.0">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/runtime%20deps-0-3ddc84?style=flat-square" alt="Zero runtime dependencies">
@@ -55,7 +55,7 @@ package to install, no animation library, no runtime dependencies.
 </p>
 
 <!-- next:start -->
-**2,177** of **2,177** icons animated (100.0%). Up next: .
+**2,177** of **2,212** icons animated (98.4%). Up next: `badge-off`, `big-wave`, `calendar-day-first`, `calendar-day-last`, `calendar-dot`.
 <!-- next:end -->
 
 Icons are animated in the same alphabetical order [lucide.dev](https://lucide.dev/icons/) lists them. Every batch,

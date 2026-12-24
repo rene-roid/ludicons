@@ -77,7 +77,7 @@ export function LassoSelectIcon({ size = 24, animate, className, ...props }: Las
       <path d="M7 22a5 5 0 0 1-2-4" />
       <path className="la-lasso-select__tail" d="M7 16.93c.96.43 1.96.74 2.99.91" />
       <path className="la-lasso-select__rope" d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.2 7.2 0 0 1-.33 2" />
-      <path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4" />
+      <circle cx="5" cy="16" r="2" />
       <g className="la-lasso-select__fx-star">
         <path className="la-lasso-select__fx-star-outline" strokeWidth={1.6} d="M8.8 5.3L9.86 7.44L12.22 7.79L10.51 9.46L10.92 11.81L8.8 10.7L6.68 11.81L7.09 9.46L5.38 7.79L7.74 7.44z" />
         <path className="la-lasso-select__fx-solid" fill="currentColor" strokeWidth={1.6} d="M8.8 5.3L9.86 7.44L12.22 7.79L10.51 9.46L10.92 11.81L8.8 10.7L6.68 11.81L7.09 9.46L5.38 7.79L7.74 7.44z" />

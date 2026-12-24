@@ -72,10 +72,13 @@ export function MountainIcon({ size = 24, animate, className, ...props }: Mounta
     >
       <style>{css}</style>
       <g className="la-mountain__rock">
-        <path d="m8 3 4 8 5-5 5 15H2z" />
+        <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
         <path className="la-mountain__fx-trail" pathLength={1} d="M18 17.3H8.8a2 2 0 0 1 0-4.1Q9.8 12.8 8.4 10.7" />
-        <path className="la-mountain__fx-pole" d="M8 3V-6" />
-        <path className="la-mountain__fx-cloth" fill="currentColor" strokeWidth={1.4} d="M8.6-6 15-3.3 8.6-.6z" />
+        {/* the flag stands on the rounded summit (9, 2) */}
+        <g transform="translate(1 -1)">
+          <path className="la-mountain__fx-pole" d="M8 3V-6" />
+          <path className="la-mountain__fx-cloth" fill="currentColor" strokeWidth={1.4} d="M8.6-6 15-3.3 8.6-.6z" />
+        </g>
       </g>
     </svg>
   )
