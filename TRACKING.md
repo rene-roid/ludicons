@@ -2449,11 +2449,12 @@ Improved in this batch (their rows above are updated): `scan-eye`, `scan-heart`,
 
 Improved in this batch (their rows above are updated): `bed-single`, `book-open`, `boxes-linked`, `cake`, `candy-cane`, `circle-divide`, `circle-dot`, `circle-percent`, `cloud-hail`, `file-chart-column-increasing`, `file-chart-column`, `file-chart-line`, `image-sparkles`, `letter-s`, `square-dashed-kanban`, `square-divide`, `square-percent`, `cloud-moon`, `cloud-moon-rain`, `search-slash`, `map-pinned`, `scan-square`, `scan-barcode`, `text-search`, `circle-x`, `square-x`, `diamond`, `diamond-minus`, `diamond-percent`, `ticket-plus`, `square-kanban`, `square-kanban-plus`, `cloud-sun`, `cloud-sun-rain`, `warehouse-waves`, `syringe`, `database-search`, `table-tennis`, `folder-tree`, `dam`, `puzzle`, `shell`.
 
-## Batch 45 — new in Lucide 1.96.0 (2192 / 2212)
+## Batch 45 — new in Lucide 1.96.0 (2197 / 2212)
 
 | # | Icon | File | Animation | Status |
 |---|------|------|-----------|--------|
 | 138 | `badge-off` | `badge-off.tsx` | the slash retracts and the badge heals, floods solid like a seal, then the slash strikes back and the ink drains out of the cut | ✅ done |
+| 198 | `big-wave` | `big-wave.tsx` | the wave rears back and pitches forward over its barrel, spray flies off the lip and the swell below rolls on | ✅ done |
 | 316 | `calendar-day-first` | `calendar-day-first.tsx` | the page and its dot are turned up over the rings, and a fat marker drops from under the header onto the first day of the new page with a thud | ✅ done |
 | 317 | `calendar-day-last` | `calendar-day-last.tsx` | the last day is pressed and the press turns the page up over the rings with its marker; a new marker drops onto the last day of the fresh page | ✅ done |
 | 319 | `calendar-dot` | `calendar-dot.tsx` | a page is turned up over the rings, and as it lands the corner badge floods solid like an unread notification, then clears | ✅ done |
@@ -2466,7 +2467,11 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 523 | `circle-small-off` | `circle-small-off.tsx` | the slash retracts and the planet heals; its moon swings out in front, sees the slash coming and ducks back as it slices down | ✅ done |
 | 530 | `circles-small` | `circles-small.tsx` | the pair winds back and swings half a turn round each other, the ring behind sweeping out in front, and they land in each other's places | ✅ done |
 | 570 | `clock-x` | `clock-x.tsx` | the X rewinds off the corner, the hands race through a night, and as they land the X is slashed back in with two strokes that knock the clock | ✅ done |
+| 717 | `duck` | `duck.tsx` | the duck rears up and its bill snaps wide open twice: quack, quack | ✅ done |
+| 727 | `egg-crack` | `egg-crack.tsx` | two knocks from inside flick the crack open, then the top halves swing apart and a chick pops up between them, blinks and ducks back | ✅ done |
 | 851 | `folder-box` | `folder-box.tsx` | the cube winds back and turns a quarter turn about its upright axis, one side face narrowing as the next opens, and settles on the same view | ✅ done |
+| 974 | `hammer-ball-peen` | `hammer-ball-peen.tsx` | hammer's two blows, onto a strip of sheet metal: the first knocks its dent half flat, the second flat, sparks flying off each | ✅ done |
+| 1032 | `house-crack-ground` | `house-crack-ground.tsx` | the crack closes and the house stands up on flat ground; the ground shakes, splits and sags, and the house tips into the hollow with a thud | ✅ done |
 | 1046 | `image-exclamation-point` | `image-exclamation-point.tsx` | the ! crouches, springs to attention and stamps; the jolt knocks the sun out of the sky behind the slope, and it rises again | ✅ done |
 
 ## Conventions for an animated icon file
