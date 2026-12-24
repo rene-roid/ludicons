@@ -2464,10 +2464,10 @@ Improved in this batch (their rows above are updated): `bed-single`, `book-open`
 | 351 | `car-plug` | `car-plug.tsx` | the plug slides down out of the car and is shoved home with a click, and charge fills the car from the bottom in three gulps, then drains | ✅ done |
 | 353 | `car-zap` | `car-zap.tsx` | the bolt is drawn up out of the car and strikes back down, the car squats, and charge fills it round the bolt in three gulps, then drains | ✅ done |
 | 469 | `circle-dollar-sign-off` | `circle-dollar-sign-off.tsx` | the slash retracts and the coin's counter rolls through € and £; the slash strikes and stops it dead on the $, and the gold drains out of the cut | ✅ done |
-| 523 | `circle-small-off` | `circle-small-off.tsx` | the slash retracts and the planet heals; its moon swings out in front, sees the slash coming and ducks back as it slices down | ✅ done |
+| 523 | `circle-small-off` | `circle-small-off.tsx` | the slash pulls back and the little circle heals and lights up solid like a breakpoint; the slash strikes back through it and the light goes out along the cut | ✅ done |
 | 530 | `circles-small` | `circles-small.tsx` | the pair winds back and swings half a turn round each other, the ring behind sweeping out in front, and they land in each other's places | ✅ done |
 | 570 | `clock-x` | `clock-x.tsx` | the X rewinds off the corner, the hands race through a night, and as they land the X is slashed back in with two strokes that knock the clock | ✅ done |
-| 717 | `duck` | `duck.tsx` | the duck rears up and its bill snaps wide open twice: quack, quack | ✅ done |
+| 717 | `duck` | `duck.tsx` | the bill snaps open into a wide gape and holds it, twice, the duck lifting its front a little with each quack | ✅ done |
 | 727 | `egg-crack` | `egg-crack.tsx` | two knocks from inside flick the crack open, then the top halves swing apart and a chick pops up between them, blinks and ducks back | ✅ done |
 | 851 | `folder-box` | `folder-box.tsx` | the cube winds back and turns a quarter turn about its upright axis, one side face narrowing as the next opens, and settles on the same view | ✅ done |
 | 974 | `hammer-ball-peen` | `hammer-ball-peen.tsx` | hammer's two blows, onto a strip of sheet metal: the first knocks its dent half flat, the second flat, sparks flying off each | ✅ done |
