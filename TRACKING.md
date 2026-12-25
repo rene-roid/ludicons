@@ -227,7 +227,7 @@ alphabetical order lucide.dev/icons lists them.
 | 147 | `ball-wave` | `ball-wave.tsx` | beach ball: pushed under the water (a wave-shaped mask hides what is submerged) and held, let go so it shoots up spinning and splashes to both sides, drops back with a squash and bobs on the swell | ✅ done |
 | 148 | `balloon` | `balloon.tsx` | The balloon lets its air out and sinks down to the knot, then is blown up again in two breaths. | ✅ done |
 | 149 | `ban` | `ban.tsx` | The bar winds back, swings half a turn round the ring and slams shut across it. | ✅ done |
-| 150 | `banana` | `banana.tsx` | The banana slides down into its peel and grows back up out of it to its full length. | ✅ done |
+| 150 | `banana` | `banana.tsx` | The peel zips up until the banana is closed, then it is torn open from the tip down, a strip folding out on each side. | ✅ done |
 | 151 | `bandage` | `bandage.tsx` | The end of the plaster is rolled back to the pad, then rolled out again and pressed flat. | ✅ done |
 | 152 | `bangladeshi-taka` | `bangladeshi-taka.tsx` | A pen comes down and writes the sign in one line, then strikes the bar | ✅ done |
 
