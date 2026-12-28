@@ -6,20 +6,18 @@ export interface HouseWifiIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// Online: night comes down over the house and the signal is gone with the light; then the router blinks in the dark
-// and sends it out, the dot, the small wave, the big wave, white on black, and it reaches the attic, where the light
-// goes on; and day breaks from the ground up, as in house.
+// Online: night comes down over the house and the signal is gone with the light; then the router blinks in the
+// dark and sends it out, the dot, the small wave, the big wave, white on black; and day breaks from the ground
+// up, as in house.
 const css = `
 .la-house-wifi .la-house-wifi__fx-night { opacity: 0; transform: translate(0px, -21px); }
 .la-house-wifi .la-house-wifi__fx-dot { opacity: 0; }
 .la-house-wifi .la-house-wifi__fx-near { opacity: 0; }
 .la-house-wifi .la-house-wifi__fx-far { opacity: 0; }
-.la-house-wifi .la-house-wifi__fx-lamp { opacity: 0; }
 .la-house-wifi:hover .la-house-wifi__fx-night, .la-house-wifi.la-on .la-house-wifi__fx-night { animation: la-house-wifi-night 1.3s both; }
 .la-house-wifi:hover .la-house-wifi__fx-dot, .la-house-wifi.la-on .la-house-wifi__fx-dot { animation: la-house-wifi-dot-show 1.3s both; }
 .la-house-wifi:hover .la-house-wifi__fx-near, .la-house-wifi.la-on .la-house-wifi__fx-near { animation: la-house-wifi-near-show 1.3s both; }
 .la-house-wifi:hover .la-house-wifi__fx-far, .la-house-wifi.la-on .la-house-wifi__fx-far { animation: la-house-wifi-far-show 1.3s both; }
-.la-house-wifi:hover .la-house-wifi__fx-lamp, .la-house-wifi.la-on .la-house-wifi__fx-lamp { animation: la-house-wifi-lamp-show 1.3s both; }
 @keyframes la-house-wifi-night {
   0% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: linear; }
   1.54% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -46,12 +44,7 @@ const css = `
   58.46% { opacity: 1; animation-timing-function: steps(1, end); }
   95.38%, 100% { opacity: 0; }
 }
-@keyframes la-house-wifi-lamp-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  63.85% { opacity: 1; animation-timing-function: steps(1, end); }
-  71.54%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-house-wifi .la-house-wifi__fx-night, .la-house-wifi .la-house-wifi__fx-dot, .la-house-wifi .la-house-wifi__fx-near, .la-house-wifi .la-house-wifi__fx-far, .la-house-wifi .la-house-wifi__fx-lamp { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-house-wifi .la-house-wifi__fx-night, .la-house-wifi .la-house-wifi__fx-dot, .la-house-wifi .la-house-wifi__fx-near, .la-house-wifi .la-house-wifi__fx-far { animation: none !important; } }
 `
 
 export function HouseWifiIcon({ size = 24, animate, className, ...props }: HouseWifiIconProps) {
@@ -82,7 +75,6 @@ export function HouseWifiIcon({ size = 24, animate, className, ...props }: House
             <path className="la-house-wifi__fx-near" d="M9.5 13.866a4 4 0 0 1 5 .01" />
             <path className="la-house-wifi__fx-far" d="M7 10.754a8 8 0 0 1 10 0" />
           </g>
-          <rect className="la-house-wifi__fx-lamp" x="10.2" y="4.2" width="3.6" height="2.5" rx=".5" fill="#000" stroke="none" />
         </mask>
         <mask id={`la-house-wifi-signal-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />

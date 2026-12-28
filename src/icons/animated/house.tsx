@@ -1,5 +1,4 @@
-import { useId } from 'react'
-import type { SVGProps } from 'react'
+import { type SVGProps, useId } from 'react'
 
 export interface HouseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -7,28 +6,29 @@ export interface HouseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Home for the night: dusk comes down over the house from the roof, the light in the attic goes on and the door
-// stays bright, until day breaks and the dark lifts off again.
+// Home in the evening: dusk comes down over the house from the roof, the front door opens and light falls out
+// of it, and then day breaks and the dark lifts off again.
 const css = `
 .la-house .la-house__fx-night { opacity: 0; }
-.la-house .la-house__lamp { transform-box: view-box; transform-origin: 12px 7.6px; transform: scale(0); }
+.la-house .la-house__leaf { transform-box: view-box; transform-origin: 9px 17px; }
 .la-house:hover .la-house__fx-night, .la-house.la-on .la-house__fx-night { animation: la-house-fx-night 1.1s both; }
-.la-house:hover .la-house__lamp, .la-house.la-on .la-house__lamp { animation: la-house-lamp 1.1s both; }
+.la-house:hover .la-house__leaf, .la-house.la-on .la-house__leaf { animation: la-house-leaf 1.1s both; }
 @keyframes la-house-fx-night {
-  0%, 2.73% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  29.09%, 61.82% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96.36%, 100% { opacity: 1; transform: translate(0px, -21px); }
+  0%, 2% { opacity: 1; transform: translateY(-21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  28%, 64% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  97%, 100% { opacity: 1; transform: translateY(-21px); }
 }
-@keyframes la-house-lamp {
-  0%, 27.27% { transform: scale(0); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  38.18%, 74.55% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  87.27%, 100% { transform: scale(0); }
+@keyframes la-house-leaf {
+  0%, 27% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  48% { transform: scaleX(0); animation-timing-function: steps(1, end); }
+  99%, 100% { transform: none; }
 }
-@media (prefers-reduced-motion: reduce) { .la-house .la-house__fx-night, .la-house .la-house__lamp { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-house .la-house__fx-night, .la-house .la-house__leaf { animation: none !important; } }
 `
 
 export function HouseIcon({ size = 24, animate, className, ...props }: HouseIconProps) {
-  const id = `la-house-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const id = `la-house-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -51,7 +51,7 @@ export function HouseIcon({ size = 24, animate, className, ...props }: HouseIcon
         <mask id={`${id}-lit`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <rect width="24" height="24" fill="#fff" stroke="none" />
           <path fill="#000" stroke="none" d="M15 22v-9a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v9z" />
-          <rect className="la-house__lamp" x="10.1" y="5.7" width="3.8" height="3.8" rx=".6" fill="#000" stroke="none" />
+          <path className="la-house__leaf" fill="#fff" stroke="none" d="M9 11h6v11H9z" />
         </mask>
       </defs>
       <g mask={`url(#${id}-lit)`}>

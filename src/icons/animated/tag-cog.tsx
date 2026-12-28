@@ -7,16 +7,16 @@ export interface TagCogIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
 }
 
 // Tag settings: the cog winds back and turns in three hard clicks, each one driving the colour further across
-// the tag from its hole until it is solid, and then the colour clears from the hole outwards.
+// the tag from its hole until it is solid, and then the colour runs back into the hole.
 const css = `
 .la-tag-cog .la-tag-cog__fx-ink { opacity: 0; }
 .la-tag-cog .la-tag-cog__cog { transform-box: view-box; transform-origin: 17.998px 12.996px; }
-.la-tag-cog .la-tag-cog__fx-ink-from, .la-tag-cog .la-tag-cog__fx-ink-gone { transform-box: view-box; transform-origin: 7.5px 7.5px; }
+.la-tag-cog .la-tag-cog__fx-ink-from, .la-tag-cog .la-tag-cog__fx-ink-hole { transform-box: view-box; transform-origin: 7.5px 7.5px; }
 .la-tag-cog:hover .la-tag-cog__cog, .la-tag-cog.la-on .la-tag-cog__cog { animation: la-tag-cog-turn 1s both; }
 .la-tag-cog:hover .la-tag-cog__hole, .la-tag-cog.la-on .la-tag-cog__hole { animation: la-tag-cog-hole 1s both; }
 .la-tag-cog:hover .la-tag-cog__fx-ink, .la-tag-cog.la-on .la-tag-cog__fx-ink { animation: la-tag-cog-ink 1s both; }
 .la-tag-cog:hover .la-tag-cog__fx-ink-from, .la-tag-cog.la-on .la-tag-cog__fx-ink-from { animation: la-tag-cog-from 1s both; }
-.la-tag-cog:hover .la-tag-cog__fx-ink-gone, .la-tag-cog.la-on .la-tag-cog__fx-ink-gone { animation: la-tag-cog-gone 1s both; }
+.la-tag-cog:hover .la-tag-cog__fx-ink-hole, .la-tag-cog.la-on .la-tag-cog__fx-ink-hole { animation: la-tag-cog-cut 1s both; }
 @keyframes la-tag-cog-turn {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   10%, 12% { transform: rotate(-14deg); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
@@ -28,7 +28,7 @@ const css = `
 @keyframes la-tag-cog-hole {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
   17% { opacity: 0; animation-timing-function: steps(1, end); }
-  77%, 100% { opacity: 1; }
+  83%, 100% { opacity: 1; }
 }
 @keyframes la-tag-cog-ink {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
@@ -36,16 +36,17 @@ const css = `
   96%, 100% { opacity: 0; }
 }
 @keyframes la-tag-cog-from {
-  0%, 13% { transform: scale(0.02); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  26%, 30% { transform: scale(0.42); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  43%, 47% { transform: scale(0.7); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
-  60%, 100% { transform: none; }
+  0%, 13% { transform: scale(.02); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  26%, 30% { transform: scale(.42); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  43%, 47% { transform: scale(.7); animation-timing-function: cubic-bezier(.5, 0, .1, 1); }
+  60%, 66% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+  95%, 100% { transform: scale(.1); }
 }
-@keyframes la-tag-cog-gone {
-  0%, 74% { transform: scale(0); animation-timing-function: cubic-bezier(.5, .1, .6, 1); }
-  95%, 100% { transform: none; }
+@keyframes la-tag-cog-cut {
+  0%, 66% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  82%, 100% { transform: scale(0); }
 }
-@media (prefers-reduced-motion: reduce) { .la-tag-cog .la-tag-cog__cog, .la-tag-cog .la-tag-cog__hole, .la-tag-cog .la-tag-cog__fx-ink, .la-tag-cog .la-tag-cog__fx-ink-from, .la-tag-cog .la-tag-cog__fx-ink-gone { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-tag-cog .la-tag-cog__cog, .la-tag-cog .la-tag-cog__hole, .la-tag-cog .la-tag-cog__fx-ink, .la-tag-cog .la-tag-cog__fx-ink-from, .la-tag-cog .la-tag-cog__fx-ink-hole { animation: none !important; } }
 `
 
 export function TagCogIcon({ size = 24, animate, className, ...props }: TagCogIconProps) {
@@ -70,8 +71,7 @@ export function TagCogIcon({ size = 24, animate, className, ...props }: TagCogIc
       <defs>
         <mask maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" id={inkId}>
           <circle className="la-tag-cog__fx-ink-from" cx="7.5" cy="7.5" r="15" fill="#fff" stroke="none" />
-          <circle className="la-tag-cog__fx-ink-gone" cx="7.5" cy="7.5" r="15" fill="#000" stroke="none" />
-          <circle cx="7.5" cy="7.5" r="1.7" fill="#000" stroke="none" />
+          <circle className="la-tag-cog__fx-ink-hole" cx="7.5" cy="7.5" r="1.7" fill="#000" stroke="none" />
           <circle cx="18" cy="13" r="5.8" fill="#000" stroke="none" />
         </mask>
       </defs>

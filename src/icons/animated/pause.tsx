@@ -6,22 +6,20 @@ export interface PauseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Playing, then paused: the two bars move against each other like the levels of a sound, one stroke each way,
-// slow down and stop side by side, level. Same moves as circle-pause.
+// Stop here: the two bars stand open like a gate, and shut to their place in one firm move and stay there. Same
+// moves in circle-pause and square-pause.
 const css = `
-.la-pause:hover .la-pause__left, .la-pause.la-on .la-pause__left { animation: la-pause-left 0.88s both; }
-.la-pause:hover .la-pause__right, .la-pause.la-on .la-pause__right { animation: la-pause-right 0.88s both; }
+.la-pause:hover .la-pause__left, .la-pause.la-on .la-pause__left { animation: la-pause-left 0.8s both; }
+.la-pause:hover .la-pause__right, .la-pause.la-on .la-pause__right { animation: la-pause-right 0.8s both; }
 @keyframes la-pause-left {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  19.32% { transform: translate(0px, -2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  50% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  95.45%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translateX(-3px); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  84%, 100% { transform: none; }
 }
 @keyframes la-pause-right {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  19.32% { transform: translate(0px, 2px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  50% { transform: translate(0px, -2px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  95.45%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translateX(3px); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  84%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-pause .la-pause__left, .la-pause .la-pause__right { animation: none !important; } }
 `

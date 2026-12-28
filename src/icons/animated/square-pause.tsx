@@ -6,22 +6,20 @@ export interface SquarePauseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Running, then paused: the two bars pump up and down against each other, one long stroke each way, slow down and
-// come to rest side by side, level.
+// Stop here: the two bars stand open like a gate, and shut to their place in one firm move and stay there. As
+// in pause.
 const css = `
-.la-square-pause:hover .la-square-pause__left, .la-square-pause.la-on .la-square-pause__left { animation: la-square-pause-left 0.88s both; }
-.la-square-pause:hover .la-square-pause__right, .la-square-pause.la-on .la-square-pause__right { animation: la-square-pause-right 0.88s both; }
+.la-square-pause:hover .la-square-pause__left, .la-square-pause.la-on .la-square-pause__left { animation: la-square-pause-left 0.8s both; }
+.la-square-pause:hover .la-square-pause__right, .la-square-pause.la-on .la-square-pause__right { animation: la-square-pause-right 0.8s both; }
 @keyframes la-square-pause-left {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  19.32% { transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  50% { transform: translate(0px, 3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  95.45%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translateX(-3.5px); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  84%, 100% { transform: none; }
 }
 @keyframes la-square-pause-right {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  19.32% { transform: translate(0px, 3px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  50% { transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  95.45%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translateX(3.5px); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  84%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-square-pause .la-square-pause__left, .la-square-pause .la-square-pause__right { animation: none !important; } }
 `

@@ -6,38 +6,33 @@ export interface WifiIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// On the air: the dot beats once and sends a signal out through the waves, which draw in for it, swell bold as it
-// passes, one after another, and thin out again.
+// On the air: the dot beats once and a signal goes out through the waves, one after another: each narrows to
+// its middle and opens out wide again. The strokes keep their width, and there are never fewer or more waves
+// than the icon has.
 const css = `
-.la-wifi .la-wifi__near { transform-box: view-box; transform-origin: 12px 20px; }
-.la-wifi .la-wifi__mid { transform-box: view-box; transform-origin: 12px 20px; }
-.la-wifi .la-wifi__far { transform-box: view-box; transform-origin: 12px 20px; }
 .la-wifi:hover .la-wifi__dot, .la-wifi.la-on .la-wifi__dot { animation: la-wifi-dot 0.9s both; }
 .la-wifi:hover .la-wifi__near, .la-wifi.la-on .la-wifi__near { animation: la-wifi-near 0.9s both; }
 .la-wifi:hover .la-wifi__mid, .la-wifi.la-on .la-wifi__mid { animation: la-wifi-mid 0.9s both; }
 .la-wifi:hover .la-wifi__far, .la-wifi.la-on .la-wifi__far { animation: la-wifi-far 0.9s both; }
 @keyframes la-wifi-dot {
   0% { stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  14.44% { stroke-width: 4.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  42.22%, 100% { stroke-width: 2px; }
+  14% { stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  42%, 100% { stroke-width: 2px; }
 }
 @keyframes la-wifi-near {
-  0%, 3.33% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  15.56% { transform: scale(.86); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  31.11%, 38.89% { transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  72.22%, 100% { transform: none; stroke-width: 2px; }
+  0%, 4% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  21.25% { transform: translateY(1.2px); stroke-dasharray: 0.32 3; stroke-dashoffset: -0.34; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  59.199999999999996%, 100% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-wifi-mid {
-  0%, 14.44% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  26.67% { transform: scale(.86); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  42.22%, 50% { transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  83.33%, 100% { transform: none; stroke-width: 2px; }
+  0%, 17% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  34.25% { transform: translateY(1.2px); stroke-dasharray: 0.32 3; stroke-dashoffset: -0.34; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  72.19999999999999%, 100% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-wifi-far {
-  0%, 25.56% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  37.78% { transform: scale(.86); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
-  53.33%, 61.11% { transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  94.44%, 100% { transform: none; stroke-width: 2px; }
+  0%, 30% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  47.25% { transform: translateY(1.2px); stroke-dasharray: 0.32 3; stroke-dashoffset: -0.34; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  85.19999999999999%, 100% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-wifi .la-wifi__dot, .la-wifi .la-wifi__near, .la-wifi .la-wifi__mid, .la-wifi .la-wifi__far { animation: none !important; } }
 `
@@ -59,9 +54,9 @@ export function WifiIcon({ size = 24, animate, className, ...props }: WifiIconPr
     >
       <style>{css}</style>
       <path className="la-wifi__dot" d="M12 20h.01" />
-      <path className="la-wifi__far" d="M2 8.82a15 15 0 0 1 20 0" />
-      <path className="la-wifi__mid" d="M5 12.859a10 10 0 0 1 14 0" />
-      <path className="la-wifi__near" d="M8.5 16.429a5 5 0 0 1 7 0" />
+      <path className="la-wifi__far" pathLength={1} d="M2 8.82a15 15 0 0 1 20 0" />
+      <path className="la-wifi__mid" pathLength={1} d="M5 12.859a10 10 0 0 1 14 0" />
+      <path className="la-wifi__near" pathLength={1} d="M8.5 16.429a5 5 0 0 1 7 0" />
     </svg>
   )
 }

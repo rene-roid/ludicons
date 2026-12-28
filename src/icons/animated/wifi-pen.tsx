@@ -6,9 +6,8 @@ export interface WifiPenIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Edited: the pen makes three small strokes, and with each one the signal swells the next wave as in wifi.
+// Edited: the pen makes three small strokes, and with each one the signal opens the next wave out as in wifi.
 const css = `
-.la-wifi-pen .la-wifi-pen__near, .la-wifi-pen .la-wifi-pen__mid, .la-wifi-pen .la-wifi-pen__far { transform-box: view-box; transform-origin: 12px 20px; }
 .la-wifi-pen:hover .la-wifi-pen__pen, .la-wifi-pen.la-on .la-wifi-pen__pen { animation: la-wifi-pen-pen 1s both; }
 .la-wifi-pen:hover .la-wifi-pen__near, .la-wifi-pen.la-on .la-wifi-pen__near { animation: la-wifi-pen-near 1s both; }
 .la-wifi-pen:hover .la-wifi-pen__mid, .la-wifi-pen.la-on .la-wifi-pen__mid { animation: la-wifi-pen-mid 1s both; }
@@ -24,22 +23,19 @@ const css = `
   85%, 100% { transform: none; }
 }
 @keyframes la-wifi-pen-near {
-  0%, 6% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  17% { transform: scale(.86); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  31%, 38% { transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  68%, 100% { transform: none; stroke-width: 2px; }
+  0%, 6% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  21% { transform: translateY(1.2px); stroke-dasharray: 0.5 3; stroke-dashoffset: -0.55; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  54%, 100% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-wifi-pen-mid {
-  0%, 20% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  31% { transform: scale(.86); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  45%, 52% { transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  82%, 100% { transform: none; stroke-width: 2px; }
+  0%, 20% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  35% { transform: translateY(1.2px); stroke-dasharray: 0.4 3; stroke-dashoffset: -0.48; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  68%, 100% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-wifi-pen-far {
-  0%, 34% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  45% { transform: scale(.86); stroke-width: 2.4px; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  59%, 66% { transform: none; stroke-width: 3.8px; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  96%, 100% { transform: none; stroke-width: 2px; }
+  0%, 34% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  49% { transform: translateY(1.2px); stroke-dasharray: 0.32 3; stroke-dashoffset: -0.34; animation-timing-function: cubic-bezier(.3, .4, .3, 1); }
+  82%, 100% { transform: none; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .la-wifi-pen .la-wifi-pen__pen, .la-wifi-pen .la-wifi-pen__near, .la-wifi-pen .la-wifi-pen__mid, .la-wifi-pen .la-wifi-pen__far { animation: none !important; } }
 `
@@ -60,9 +56,9 @@ export function WifiPenIcon({ size = 24, animate, className, ...props }: WifiPen
       {...props}
     >
       <style>{css}</style>
-      <path className="la-wifi-pen__far" d="M2 8.82a15 15 0 0 1 20 0" />
-      <path className="la-wifi-pen__mid" d="M5 12.859a10 10 0 0 1 10.5-2.222" />
-      <path className="la-wifi-pen__near" d="M8.5 16.429a5 5 0 0 1 3-1.406" />
+      <path className="la-wifi-pen__far" pathLength={1} d="M2 8.82a15 15 0 0 1 20 0" />
+      <path className="la-wifi-pen__mid" pathLength={1} d="M5 12.859a10 10 0 0 1 10.5-2.222" />
+      <path className="la-wifi-pen__near" pathLength={1} d="M8.5 16.429a5 5 0 0 1 3-1.406" />
       <path className="la-wifi-pen__pen" d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
     </svg>
   )

@@ -6,22 +6,20 @@ export interface CirclePauseIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Running, then paused: the two bars pump up and down against each other, one long stroke each way, slow down and
-// come to rest side by side, level.
+// Stop here: the two bars stand open like a gate, and shut to their place in one firm move and stay there. As
+// in pause.
 const css = `
-.la-circle-pause:hover .la-circle-pause__left, .la-circle-pause.la-on .la-circle-pause__left { animation: la-circle-pause-left 0.88s both; }
-.la-circle-pause:hover .la-circle-pause__right, .la-circle-pause.la-on .la-circle-pause__right { animation: la-circle-pause-right 0.88s both; }
+.la-circle-pause:hover .la-circle-pause__left, .la-circle-pause.la-on .la-circle-pause__left { animation: la-circle-pause-left 0.8s both; }
+.la-circle-pause:hover .la-circle-pause__right, .la-circle-pause.la-on .la-circle-pause__right { animation: la-circle-pause-right 0.8s both; }
 @keyframes la-circle-pause-left {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  19.32% { transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  50% { transform: translate(0px, 3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  95.45%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translateX(-3.5px); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  84%, 100% { transform: none; }
 }
 @keyframes la-circle-pause-right {
-  0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  19.32% { transform: translate(0px, 3px); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  50% { transform: translate(0px, -3px); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-  95.45%, 100% { transform: none; }
+  0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  36%, 48% { transform: translateX(3.5px); animation-timing-function: cubic-bezier(.6, 0, .15, 1); }
+  84%, 100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .la-circle-pause .la-circle-pause__left, .la-circle-pause .la-circle-pause__right { animation: none !important; } }
 `

@@ -6,35 +6,24 @@ export interface TrendingUpIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'
   animate?: boolean
 }
 
-// The arrow draws back down the line, bold ink runs along the line from the left, up, dip and up again, and as
-// it reaches the arrow it drives it into the top corner.
+// The trend is plotted: the arrowhead folds in and the line runs back to its dip, and from there it climbs
+// again to a new high, where the arrowhead opens.
 const css = `
-.la-trending-up .la-trending-up__fx-ink { opacity: 0; }
-.la-trending-up:hover .la-trending-up__line, .la-trending-up.la-on .la-trending-up__line { animation: la-trending-up-line 0.9s both; }
-.la-trending-up:hover .la-trending-up__fx-ink, .la-trending-up.la-on .la-trending-up__fx-ink { animation: la-trending-up-ink 0.9s both; }
-.la-trending-up:hover .la-trending-up__head, .la-trending-up.la-on .la-trending-up__head { animation: la-trending-up-head 0.9s both; }
+.la-trending-up:hover .la-trending-up__line, .la-trending-up.la-on .la-trending-up__line { animation: la-trending-up-line 0.95s both; }
+.la-trending-up:hover .la-trending-up__head, .la-trending-up.la-on .la-trending-up__head { animation: la-trending-up-head 0.95s both; }
 @keyframes la-trending-up-line {
-  0% { stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  21.11%, 51.11% { stroke-dasharray: 1.1 3; stroke-dashoffset: -0.17; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
-  68.89%, 100% { stroke-dasharray: 1.1 3; stroke-dashoffset: 0; }
-}
-@keyframes la-trending-up-ink {
-  0% { opacity: 0; stroke-width: 3.4px; stroke-dasharray: 1.1 3; stroke-dashoffset: -0.97; animation-timing-function: steps(1, end); }
-  12.22% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.1 3; stroke-dashoffset: -0.97; animation-timing-function: cubic-bezier(.5, .1, .6, .8); }
-  51.11% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.1 3; stroke-dashoffset: -0.17; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
-  68.89% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  74% { opacity: 1; stroke-width: 3.4px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  97.78% { opacity: 1; stroke-width: 2px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; animation-timing-function: steps(1, end); }
-  97.89%, 100% { opacity: 0; stroke-width: 2px; stroke-dasharray: 1.1 3; stroke-dashoffset: 0; }
+  0%, 8% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
+  32%, 38% { stroke-dasharray: 1.05 3; stroke-dashoffset: -0.425; animation-timing-function: cubic-bezier(.45, 0, .5, .9); }
+  76%, 100% { stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
 @keyframes la-trending-up-head {
-  0% { transform: none; stroke-width: 2px; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
-  21.11%, 42.11% { transform: translate(-3.4px, 3.4px); stroke-width: 2px; animation-timing-function: linear; }
-  51.11% { transform: translate(-3.4px, 3.4px); stroke-width: 3.4px; animation-timing-function: cubic-bezier(.3, .6, .2, 1); }
-  68.89%, 74% { transform: none; stroke-width: 3.4px; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
-  97.78%, 100% { transform: none; stroke-width: 2px; }
+  0% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  13% { opacity: 1; stroke-dasharray: .02 3; stroke-dashoffset: -.49; animation-timing-function: steps(1, end); }
+  13.1% { opacity: 0; stroke-dasharray: .02 3; stroke-dashoffset: -.49; animation-timing-function: steps(1, end); }
+  74% { opacity: 1; stroke-dasharray: .02 3; stroke-dashoffset: -.49; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  97%, 100% { opacity: 1; stroke-dasharray: 1.05 3; stroke-dashoffset: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .la-trending-up .la-trending-up__line, .la-trending-up .la-trending-up__fx-ink, .la-trending-up .la-trending-up__head { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-trending-up .la-trending-up__line, .la-trending-up .la-trending-up__head { animation: none !important; } }
 `
 
 export function TrendingUpIcon({ size = 24, animate, className, ...props }: TrendingUpIconProps) {
@@ -53,9 +42,8 @@ export function TrendingUpIcon({ size = 24, animate, className, ...props }: Tren
       {...props}
     >
       <style>{css}</style>
-      <path className="la-trending-up__head" d="M16 7h6v6" />
+      <path className="la-trending-up__head" pathLength={1} d="M16 7h6v6" />
       <path className="la-trending-up__line" pathLength={1} d="m22 7-8.5 8.5-5-5L2 17" />
-      <path className="la-trending-up__fx-ink" pathLength={1} d="m22 7-8.5 8.5-5-5L2 17" />
     </svg>
   )
 }

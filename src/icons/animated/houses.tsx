@@ -6,15 +6,15 @@ export interface HousesIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   animate?: boolean
 }
 
-// Evening: night comes down over both houses, a light goes on in the front one and then in the one behind; they stay
-// lit for a beat, and day breaks from the ground up, as in house.
+// Evening: night comes down over both houses, the front door of the first one opens and light falls out of it,
+// and a window lights up in the one behind; then day breaks from the ground up, as in house.
 const css = `
 .la-houses .la-houses__fx-night { opacity: 0; transform: translate(0px, -21px); }
-.la-houses .la-houses__fx-near { opacity: 0; }
+.la-houses .la-houses__leaf { transform-box: view-box; transform-origin: 7.41px 18px; }
 .la-houses .la-houses__fx-far { opacity: 0; }
 .la-houses:hover .la-houses__fx-night, .la-houses.la-on .la-houses__fx-night { animation: la-houses-night 1.1s both; }
-.la-houses:hover .la-houses__fx-near, .la-houses.la-on .la-houses__fx-near { animation: la-houses-near-show 1.1s both; }
-.la-houses:hover .la-houses__fx-far, .la-houses.la-on .la-houses__fx-far { animation: la-houses-far-show 1.1s both; }
+.la-houses:hover .la-houses__leaf, .la-houses.la-on .la-houses__leaf { animation: la-houses-leaf 1.1s both; }
+.la-houses:hover .la-houses__fx-far, .la-houses.la-on .la-houses__fx-far { animation: la-houses-far 1.1s both; }
 @keyframes la-houses-night {
   0% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: linear; }
   1.48% { opacity: 1; transform: translate(0px, -21px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
@@ -22,17 +22,17 @@ const css = `
   60% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.35, 0, .6, .9); }
   91.85%, 100% { opacity: 1; transform: translate(0px, -21px); }
 }
-@keyframes la-houses-near-show {
+@keyframes la-houses-leaf {
+  0%, 24% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  42% { transform: scaleX(0); animation-timing-function: steps(1, end); }
+  99%, 100% { transform: none; }
+}
+@keyframes la-houses-far {
   0% { opacity: 0; animation-timing-function: steps(1, end); }
-  26% { opacity: 1; animation-timing-function: steps(1, end); }
+  44% { opacity: 1; animation-timing-function: steps(1, end); }
   92%, 100% { opacity: 0; }
 }
-@keyframes la-houses-far-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  40% { opacity: 1; animation-timing-function: steps(1, end); }
-  92%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .la-houses .la-houses__fx-night, .la-houses .la-houses__fx-near, .la-houses .la-houses__fx-far { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-houses .la-houses__fx-night, .la-houses .la-houses__leaf, .la-houses .la-houses__fx-far { animation: none !important; } }
 `
 
 export function HousesIcon({ size = 24, animate, className, ...props }: HousesIconProps) {
@@ -61,8 +61,8 @@ export function HousesIcon({ size = 24, animate, className, ...props }: HousesIc
         </clipPath>
         <mask id={`la-houses-litfront-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
-          <path className="la-houses__fx-near" fill="#000" stroke="none" d="M7.9 9.9h3.1v3.1H7.9z" />
           <path fill="#000" stroke="none" d="M7.41 15.5h4v6h-4z" />
+          <path className="la-houses__leaf" fill="#fff" stroke="none" d="M7.41 14.6h4v7h-4z" />
         </mask>
         <mask id={`la-houses-litback-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />

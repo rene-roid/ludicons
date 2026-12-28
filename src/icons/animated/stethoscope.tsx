@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react'
+import { type SVGProps } from 'react'
 
 export interface StethoscopeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   size?: number
@@ -6,61 +6,32 @@ export interface StethoscopeIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref
   animate?: boolean
 }
 
-// Listening: the chest piece closes into a heart, which beats lub-dub; the beat runs as one thump down the tube,
-// round the bend and up both arms to the ears, and the heart closes back into the ring.
+// Listening: the chest piece closes into a heart, the heart beats once, and it closes back into the ring.
 const css = `
-.la-stethoscope { overflow: visible; }
 .la-stethoscope .la-stethoscope__fx-dot, .la-stethoscope .la-stethoscope__fx-heart { transform-box: view-box; transform-origin: 20px 10px; transform: scale(0); }
-.la-stethoscope .la-stethoscope__fx-tube, .la-stethoscope .la-stethoscope__fx-arm-l, .la-stethoscope .la-stethoscope__fx-arm-r { opacity: 0; }
-.la-stethoscope:hover .la-stethoscope__fx-dot, .la-stethoscope.la-on .la-stethoscope__fx-dot { animation: la-stethoscope-fx-dot 1.1s both; }
-.la-stethoscope:hover .la-stethoscope__disc, .la-stethoscope.la-on .la-stethoscope__disc { animation: la-stethoscope-disc 1.1s both; }
-.la-stethoscope:hover .la-stethoscope__fx-heart, .la-stethoscope.la-on .la-stethoscope__fx-heart { animation: la-stethoscope-fx-heart 1.1s both; }
-.la-stethoscope:hover .la-stethoscope__fx-tube, .la-stethoscope.la-on .la-stethoscope__fx-tube { animation: la-stethoscope-fx-tube 1.1s both; }
-.la-stethoscope:hover .la-stethoscope__fx-arm-l, .la-stethoscope.la-on .la-stethoscope__fx-arm-l { animation: la-stethoscope-fx-arm-l 1.1s both; }
-.la-stethoscope:hover .la-stethoscope__fx-arm-r, .la-stethoscope.la-on .la-stethoscope__fx-arm-r { animation: la-stethoscope-fx-arm-r 1.1s both; }
+.la-stethoscope:hover .la-stethoscope__fx-dot, .la-stethoscope.la-on .la-stethoscope__fx-dot { animation: la-stethoscope-fx-dot 1s both; }
+.la-stethoscope:hover .la-stethoscope__disc, .la-stethoscope.la-on .la-stethoscope__disc { animation: la-stethoscope-disc 1s both; }
+.la-stethoscope:hover .la-stethoscope__fx-heart, .la-stethoscope.la-on .la-stethoscope__fx-heart { animation: la-stethoscope-fx-heart 1s both; }
 @keyframes la-stethoscope-fx-dot {
   0% { transform: scale(0); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  11.82%, 15.45% { transform: scale(1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  26.36%, 63.64% { transform: scale(.6); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  77.27%, 79.09% { transform: scale(1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  96.36%, 100% { transform: scale(0); }
+  13%, 17% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  30%, 66% { transform: scale(.6); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  80%, 82% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  98%, 100% { transform: scale(0); }
 }
 @keyframes la-stethoscope-disc {
   0% { opacity: 1; animation-timing-function: steps(1, end); }
-  12.73% { opacity: 0; animation-timing-function: steps(1, end); }
-  78.18%, 100% { opacity: 1; }
+  14% { opacity: 0; animation-timing-function: steps(1, end); }
+  81%, 100% { opacity: 1; }
 }
 @keyframes la-stethoscope-fx-heart {
-  0%, 10.91% { transform: scale(0); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  25.45% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  30.91% { transform: scale(1.02); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  40% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  46.36% { transform: scale(1.02); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  58.18%, 62.73% { transform: scale(.8); animation-timing-function: cubic-bezier(.45, 0, .6, 1); }
-  80%, 100% { transform: scale(0); }
+  0%, 12% { transform: scale(0); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  32%, 36% { transform: scale(.74); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  46% { transform: scale(.94); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  60%, 65% { transform: scale(.74); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  82%, 100% { transform: scale(0); }
 }
-@keyframes la-stethoscope-fx-tube {
-  0% { opacity: 0; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: steps(1, end); }
-  30% { opacity: 1; stroke-dashoffset: 0; stroke-width: 2px; animation-timing-function: linear; }
-  36.36% { opacity: 1; stroke-dashoffset: -.3; stroke-width: 4.2px; animation-timing-function: linear; }
-  50.91% { opacity: 1; stroke-dashoffset: -.99; stroke-width: 4.2px; animation-timing-function: steps(1, end); }
-  51%, 100% { opacity: 0; stroke-dashoffset: -.99; stroke-width: 4.2px; }
-}
-@keyframes la-stethoscope-fx-arm-l {
-  0% { opacity: 0; stroke-dashoffset: 0; stroke-width: 4.2px; animation-timing-function: steps(1, end); }
-  50.91% { opacity: 1; stroke-dashoffset: 0; stroke-width: 4.2px; animation-timing-function: linear; }
-  62.73% { opacity: 1; stroke-dashoffset: -.7; stroke-width: 4.2px; animation-timing-function: linear; }
-  69.09% { opacity: 1; stroke-dashoffset: -.98; stroke-width: 2px; animation-timing-function: steps(1, end); }
-  69.18%, 100% { opacity: 0; stroke-dashoffset: -.98; stroke-width: 2px; }
-}
-@keyframes la-stethoscope-fx-arm-r {
-  0% { opacity: 0; stroke-dashoffset: 0; stroke-width: 4.2px; animation-timing-function: steps(1, end); }
-  50.91% { opacity: 1; stroke-dashoffset: 0; stroke-width: 4.2px; animation-timing-function: linear; }
-  62.73% { opacity: 1; stroke-dashoffset: -.7; stroke-width: 4.2px; animation-timing-function: linear; }
-  69.09% { opacity: 1; stroke-dashoffset: -.98; stroke-width: 2px; animation-timing-function: steps(1, end); }
-  69.18%, 100% { opacity: 0; stroke-dashoffset: -.98; stroke-width: 2px; }
-}
-@media (prefers-reduced-motion: reduce) { .la-stethoscope .la-stethoscope__fx-dot, .la-stethoscope .la-stethoscope__disc, .la-stethoscope .la-stethoscope__fx-heart, .la-stethoscope .la-stethoscope__fx-tube, .la-stethoscope .la-stethoscope__fx-arm-l, .la-stethoscope .la-stethoscope__fx-arm-r { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-stethoscope .la-stethoscope__fx-dot, .la-stethoscope .la-stethoscope__disc, .la-stethoscope .la-stethoscope__fx-heart { animation: none !important; } }
 `
 
 export function StethoscopeIcon({ size = 24, animate, className, ...props }: StethoscopeIconProps) {
@@ -84,9 +55,6 @@ export function StethoscopeIcon({ size = 24, animate, className, ...props }: Ste
       <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
       <path d="M8 15a6 6 0 0 0 12 0v-3" />
       <circle className="la-stethoscope__disc" cx="20" cy="10" r="2" />
-      <path className="la-stethoscope__fx-tube" pathLength={1} strokeDasharray=".001 3" d="M20 13v2a6 6 0 0 1-12 0" />
-      <path className="la-stethoscope__fx-arm-l" pathLength={1} strokeDasharray=".001 3" d="M8 15a6 6 0 0 1-6-6V5a2 2 0 0 1 2-2h1" />
-      <path className="la-stethoscope__fx-arm-r" pathLength={1} strokeDasharray=".001 3" d="M8 15a6 6 0 0 0 6-6V5a2 2 0 0 0-2-2h-1" />
       <circle className="la-stethoscope__fx-dot" cx="20" cy="10" r="3" fill="currentColor" stroke="none" />
       <path className="la-stethoscope__fx-heart" fill="currentColor" stroke="none" d="M20 13.2C17.4 11 15.8 9.5 15.8 7.6A2.3 2.3 0 0 1 20 6.3 2.3 2.3 0 0 1 24.2 7.6C24.2 9.5 22.6 11 20 13.2z" />
     </svg>

@@ -6,15 +6,13 @@ export interface HousePlusIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'>
   animate?: boolean
 }
 
-// One more thing for the house: night comes down, the plus winds back and turns with a click, and a chimney rises out
-// of the roof; it clicks again and the attic lights up. Then it is day again and the chimney goes back in.
+// One more thing for the house: night comes down, the plus winds back and turns with a click, and a chimney
+// rises out of the roof and stays a moment. Then it is day again and the chimney goes back in.
 const css = `
 .la-house-plus .la-house-plus__fx-night { opacity: 0; transform: translate(0px, -21px); }
-.la-house-plus .la-house-plus__fx-lamp { opacity: 0; }
 .la-house-plus .la-house-plus__plus { transform-box: view-box; transform-origin: 18px 18px; }
 .la-house-plus .la-house-plus__fx-chimney { opacity: 0; transform: translateY(5px); }
 .la-house-plus:hover .la-house-plus__fx-night, .la-house-plus.la-on .la-house-plus__fx-night { animation: la-house-plus-night 1.1s both; }
-.la-house-plus:hover .la-house-plus__fx-lamp, .la-house-plus.la-on .la-house-plus__fx-lamp { animation: la-house-plus-lamp-show 1.1s both; }
 .la-house-plus:hover .la-house-plus__plus, .la-house-plus.la-on .la-house-plus__plus { animation: la-house-plus-click 1.1s both; }
 .la-house-plus:hover .la-house-plus__fx-chimney, .la-house-plus.la-on .la-house-plus__fx-chimney { animation: la-house-plus-chimney 1.1s both; }
 @keyframes la-house-plus-night {
@@ -24,20 +22,11 @@ const css = `
   69.23% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   88.46%, 100% { opacity: 1; transform: translate(0px, -21px); }
 }
-@keyframes la-house-plus-lamp-show {
-  0% { opacity: 0; animation-timing-function: steps(1, end); }
-  46.15% { opacity: 1; animation-timing-function: steps(1, end); }
-  66.92%, 100% { opacity: 0; }
-}
 @keyframes la-house-plus-click {
   0% { transform: none; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
-  11.54% { transform: rotate(-20deg); animation-timing-function: linear; }
-  16.15% { transform: rotate(-20deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  29.23% { transform: rotate(90deg); animation-timing-function: linear; }
-  36.15% { transform: rotate(90deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  47.69% { transform: rotate(180deg); animation-timing-function: linear; }
-  99.23% { transform: rotate(180deg); animation-timing-function: steps(1, end); }
-  100% { transform: none; }
+  12%, 18% { transform: rotate(-20deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  38% { transform: rotate(90deg); animation-timing-function: steps(1, end); }
+  39%, 100% { transform: none; }
 }
 @keyframes la-house-plus-chimney {
   0% { opacity: 1; transform: translate(0px, 5px); animation-timing-function: linear; }
@@ -46,7 +35,7 @@ const css = `
   76.92% { opacity: 1; transform: translate(0px, 0px); animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   89.23%, 100% { opacity: 1; transform: translate(0px, 5px); }
 }
-@media (prefers-reduced-motion: reduce) { .la-house-plus .la-house-plus__fx-night, .la-house-plus .la-house-plus__fx-lamp, .la-house-plus .la-house-plus__plus, .la-house-plus .la-house-plus__fx-chimney { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .la-house-plus .la-house-plus__fx-night, .la-house-plus .la-house-plus__plus, .la-house-plus .la-house-plus__fx-chimney { animation: none !important; } }
 `
 
 export function HousePlusIcon({ size = 24, animate, className, ...props }: HousePlusIconProps) {
@@ -73,7 +62,6 @@ export function HousePlusIcon({ size = 24, animate, className, ...props }: House
         <mask id={`la-house-plus-lit-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
           <path fill="#fff" stroke="none" d="M0 0h24v24h-24z" />
           <path fill="#000" stroke="none" d="M9 13h13v9H9z" />
-          <rect className="la-house-plus__fx-lamp" x="10.2" y="5.7" width="3.6" height="3.6" rx=".5" fill="#000" stroke="none" />
         </mask>
         <clipPath id={`la-house-plus-roof-${uid}`}>
           <path d="M14 0h8v9.1L14 2.3z" />
