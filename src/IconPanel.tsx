@@ -7,10 +7,11 @@ import { useHover, useIconPlay } from './hooks'
 import { highlight } from './highlight'
 import { componentName, loadSource, scaleDurations, svgMarkup } from './source'
 
-type Tab = 'tsx' | 'jsx' | 'svg' | 'shadcn'
+type Tab = 'npm' | 'tsx' | 'jsx' | 'svg' | 'shadcn'
 type Runner = 'npx' | 'pnpm' | 'bun' | 'yarn'
 
 const TABS: [Tab, string][] = [
+  ['npm', 'npm'],
   ['tsx', 'TSX'],
   ['jsx', 'JSX'],
   ['svg', 'SVG'],
@@ -23,6 +24,13 @@ const RUNNERS: Record<Runner, string> = {
   yarn: 'yarn dlx shadcn@latest add',
 }
 
+const INSTALLERS: Record<Runner, string> = {
+  npx: 'npm install ludicons',
+  pnpm: 'pnpm add ludicons',
+  bun: 'bun add ludicons',
+  yarn: 'yarn add ludicons',
+}
+
 /** The swatches: the site's rainbow. `null` keeps currentColor, so the icon follows the text around it. */
 const PALETTE = ['#ff3b3b', '#ff9f1c', '#3ddc84', '#2ec4f1', '#6c5ce7', '#e056fd']
 const DURATION = { min: 0.5, max: 2, step: 0.05 }
@@ -32,6 +40,7 @@ export const shadcnCommand = (name: string) =>
   `${RUNNERS[oneOf(localGet('ludicons:runner'), Object.keys(RUNNERS) as Runner[], 'npx')]} "${location.origin}/r/${name}.json"`
 
 const TAB_NOTE: Record<Tab, string> = {
+  npm: 'One package with every icon. Your bundler keeps only the ones you import.',
   tsx: '',
   jsx: 'The same component with the TypeScript types stripped.',
   svg: 'Paste it inline in any HTML page. It still animates on hover, no React needed.',
@@ -137,7 +146,7 @@ function Segmented<T extends string>({
 
 const usageFor = (name: string, tab: Tab, color: string | null) => {
   const Comp = componentName(name)
-  const from = tab === 'shadcn' ? `@/components/ui/${name}` : `./${name}`
+  const from = tab === 'npm' ? 'ludicons' : tab === 'shadcn' ? `@/components/ui/${name}` : `./${name}`
   if (tab === 'svg')
     return `<!-- hover the svg to play it; add class="la-on" to play it from script -->
 <button class="snooze">
@@ -329,8 +338,8 @@ function IconVersion({
 
   const command = `${RUNNERS[runner]} "${location.origin}/r/${name}.json"`
   const svg = source.svg && (color ? source.svg.replace(/^<svg/, `<svg color="${color}"`) : source.svg)
-  const raw = tab === 'shadcn' ? command : tab === 'svg' ? svg : source[tab]
-  const code = raw === undefined ? null : tab === 'shadcn' ? raw : scaleDurations(raw, duration)
+  const raw = tab === 'npm' ? INSTALLERS[runner] : tab === 'shadcn' ? command : tab === 'svg' ? svg : source[tab]
+  const code = raw === undefined ? null : tab === 'npm' || tab === 'shadcn' ? raw : scaleDurations(raw, duration)
   const file =
     tab === 'tsx' ? `${name}.tsx` : tab === 'jsx' ? `${name}.jsx` : tab === 'svg' ? `${name}.svg` : null
 
@@ -413,7 +422,7 @@ function IconVersion({
               {[
                 TAB_NOTE[tab],
                 duration !== 1 &&
-                  (tab === 'shadcn'
+                  (tab === 'npm' || tab === 'shadcn'
                     ? 'It installs the original timing; copy the TSX for the one you picked.'
                     : `Timing stretched ${duration.toFixed(2)}×.`),
               ]
@@ -422,12 +431,12 @@ function IconVersion({
             </p>
           )}
 
-          {tab === 'shadcn' && (
+          {(tab === 'npm' || tab === 'shadcn') && (
             <Segmented
-              items={Object.keys(RUNNERS).map((r) => [r as Runner, r])}
+              items={(Object.keys(RUNNERS) as Runner[]).map((r) => [r, tab === 'npm' && r === 'npx' ? 'npm' : r])}
               value={runner}
               onChange={pickRunner}
-              label="Package runner"
+              label="Package manager"
             />
           )}
 

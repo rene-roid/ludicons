@@ -7,6 +7,7 @@
 
 <!-- progress:start -->
 <p align="center">
+  <a href="https://www.npmjs.com/package/ludicons"><img src="https://img.shields.io/npm/v/ludicons?style=flat-square&color=6c5ce7" alt="npm version"></a>
   <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-2212%20%2F%202212-ff3b3b?style=flat-square" alt="2212 of 2212 icons animated"></a>
   <img src="https://img.shields.io/badge/lucide-1.96.0-f56565?style=flat-square" alt="Lucide 1.96.0">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white" alt="React 19">
@@ -35,13 +36,17 @@
 Hover it and it plays once, in about a second: the menu folds into an X and opens again, the toggle flicks on, the
 alarm clock rattles while its hands spin.
 
-Every icon ships as **one self-contained `.tsx` file**. Copy it into your project and you're done: no
-package to install, no animation library, no runtime dependencies.
+Install the package, or copy the icons you want: each one is **a single self-contained `.tsx` file**, with no animation
+library and no runtime dependencies.
+
+```bash
+npm install ludicons
+```
 
 - 🎬 **Expressive, not generic.** No pulses or nudges. Each animation is built for what the icon means on a page.
 - 🍔 **A playful side.** Hundreds of icons also have a jokier **Playful** variant: the menu that turns into a hamburger,
   the kitten in the zoom lens. Pick it in the icon's panel, or add `-playful` to the name with the shadcn CLI.
-- 📋 **Copy, paste, ship.** One file per icon with its own scoped CSS. Nothing else to install.
+- 📋 **Install or copy.** From npm, with the shadcn CLI, or by pasting one file with its own scoped CSS.
 - 📐 **Pixel-exact Lucide.** The resting icon is Lucide's exact geometry, checked by `bun run check`.
 - 🔁 **Seamless.** Each animation leaves from and lands back on the static icon, with no snap at either end.
 - 🧭 **Works in Safari too.** No animation relies on CSS that only Chrome and Firefox support.
@@ -67,6 +72,8 @@ with a one-line description of each animation, is logged in [TRACKING.md](TRACKI
 ## ⚡ Quick start
 
 1. Get the icon you want, any of these ways:
+   - **From npm**: `npm install ludicons` has every icon, Playful variants included, and your bundler keeps only the
+     ones you import. Needs React 18 or later.
    - **From the gallery**: click an animated icon to open its code. Pick a color and stretch or shorten its
      duration, then copy or download it as **TSX**, **JSX** (types stripped) or a plain **SVG** that animates
      on hover without React. Hovering a card shows one-click buttons for the TSX and the shadcn command.
@@ -77,7 +84,7 @@ with a one-line description of each animation, is logged in [TRACKING.md](TRACKI
 2. Use it like any Lucide icon:
 
 ```tsx
-import { AlarmClockIcon } from './icons/alarm-clock'
+import { AlarmClockIcon } from 'ludicons' // or from the file you copied
 
 export function SnoozeButton() {
   return (

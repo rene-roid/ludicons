@@ -136,7 +136,7 @@ export function seo() {
 <div class="prerender__icon">${svg}</div>
 <h1>Animated ${esc(label.toLowerCase())} icon</h1>
 ${story ? `<p>${esc(story)}</p>` : ''}
-<p>A hand-animated version of Lucide's <code>${name}</code> icon: one self-contained React component with its own CSS and no dependencies. Copy it as TSX, JSX or SVG, or add it with <code>npx shadcn@latest add ${SITE_URL}/r/${name}.json</code>.</p>
+<p>A hand-animated version of Lucide's <code>${name}</code> icon: one self-contained React component with its own CSS and no dependencies. Install it with <code>npm install ludicons</code>, copy it as TSX, JSX or SVG, or add it with <code>npx shadcn@latest add ${SITE_URL}/r/${name}.json</code>.</p>
 ${categories.length ? `<p>Categories: ${categories.map(esc).join(', ')}.</p>` : ''}
 ${icon.tags.length ? `<p>Tags: ${icon.tags.map(esc).join(', ')}.</p>` : ''}
 <nav aria-label="More icons">${[prev && link(prev, 'prev'), `<a href="/">All animated icons</a>`, next && link(next, 'next')].filter(Boolean).join(' · ')}</nav>

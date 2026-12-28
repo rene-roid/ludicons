@@ -323,6 +323,7 @@ const readme = readFileSync(readmePath, 'utf8')
 const next = allNames.filter((n) => !done.includes(n)).slice(0, 5)
 const block = `<!-- progress:start -->
 <p align="center">
+  <a href="https://www.npmjs.com/package/ludicons"><img src="https://img.shields.io/npm/v/ludicons?style=flat-square&color=6c5ce7" alt="npm version"></a>
   <a href="TRACKING.md"><img src="https://img.shields.io/badge/animated-${done.length}%20%2F%20${total}-ff3b3b?style=flat-square" alt="${done.length} of ${total} icons animated"></a>
   <img src="https://img.shields.io/badge/lucide-${version}-f56565?style=flat-square" alt="Lucide ${version}">
   <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white" alt="React 19">
