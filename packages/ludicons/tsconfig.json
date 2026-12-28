@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../src/icons",
+    "outDir": "dist",
+    "noEmit": false,
+    "declaration": true,
+    "types": []
+  },
+  "include": ["../../src/icons/animated/*.tsx", "../../src/icons/playful/*.tsx"]
+}

@@ -1,0 +1,19 @@
+name: Animation idea
+description: A better animation for an icon, or a Playful version
+labels: [enhancement]
+body:
+  - type: input
+    id: icon
+    attributes:
+      label: Icon
+      description: Its Lucide name
+      placeholder: alarm-clock
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What moves, and why it fits what the icon means on a page
+    validations:
+      required: true

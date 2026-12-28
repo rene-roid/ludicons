@@ -3,3 +3,4 @@ dist
 .wrangler
 *.tgz
 .filmstrip
+packages/ludicons/LICENSE*

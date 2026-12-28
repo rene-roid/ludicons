@@ -1,0 +1,23 @@
+name: Something looks wrong
+description: An animation glitches, an icon doesn't match Lucide, or the package or site breaks
+labels: [bug]
+body:
+  - type: input
+    id: icon
+    attributes:
+      label: Icon
+      description: Its Lucide name, and whether it's the Playful version. Leave empty if it isn't about one icon.
+      placeholder: alarm-clock
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see and what you expected. A screen recording helps a lot with animations.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Browser and version, how you added the icon (npm, shadcn, copy-paste), and your React version
+      placeholder: Safari 26, npm, React 19

@@ -331,7 +331,7 @@ const block = `<!-- progress:start -->
 </p>
 <!-- progress:end -->`
 const nextBlock = `<!-- next:start -->
-**${fmt(done.length)}** of **${fmt(total)}** icons animated (${pct.toFixed(1)}%). Up next: ${next.map((n) => `\`${n}\``).join(', ')}.
+**${fmt(done.length)}** of **${fmt(total)}** icons animated (${pct.toFixed(1)}%).${next.length ? ` Up next: ${next.map((n) => `\`${n}\``).join(', ')}.` : ''}
 <!-- next:end -->`
 const updated = readme
   .replace(/<!-- progress:start -->[\s\S]*?<!-- progress:end -->/, block)

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Icons match Lucide and follow the conventions
+        run: bun run check
+      - name: Lint the animations
+        run: bun run lint-anim
+      - name: Build the site
+        run: bun run build
+      - name: Build and check the npm package
+        run: bun run build:package

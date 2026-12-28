@@ -202,8 +202,8 @@ a { color: inherit; text-underline-offset: 3px; }
 @keyframes pop-in { from { transform: scale(.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .search:focus-within, .search__clear { animation: none; } }
 .btn.topbar__link { margin-left: auto; }
-.topbar__brand .theme-toggle { margin-left: auto; }
-.topbar__brand .play-toggle + .theme-toggle { margin-left: 0; }
+.topbar__brand .github-link { margin-left: auto; }
+.topbar__brand .play-toggle + .github-link { margin-left: 0; }
 
 /* sun and moon trade places: the outgoing one spins down and shrinks away as the other rises in */
 .theme-toggle { position: relative; overflow: hidden; }

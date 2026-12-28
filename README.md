@@ -58,7 +58,7 @@ package to install, no animation library, no runtime dependencies.
 </p>
 
 <!-- next:start -->
-**2,212** of **2,212** icons animated (100.0%). Up next: .
+**2,212** of **2,212** icons animated (100.0%).
 <!-- next:end -->
 
 Icons are animated in the same alphabetical order [lucide.dev](https://lucide.dev/icons/) lists them. Every batch,
@@ -71,7 +71,7 @@ with a one-line description of each animation, is logged in [TRACKING.md](TRACKI
      duration, then copy or download it as **TSX**, **JSX** (types stripped) or a plain **SVG** that animates
      on hover without React. Hovering a card shows one-click buttons for the TSX and the shadcn command.
    - **With the shadcn CLI**: every icon is a registry item at `/r/<name>.json` on the gallery site, so
-     `npx shadcn@latest add "<gallery-url>/r/alarm-clock.json"` adds it to `components/ui`.
+     `npx shadcn@latest add "https://ludicons.vercel.app/r/alarm-clock.json"` adds it to `components/ui`.
    - **From the repo**: take the file from [`src/icons/animated/`](src/icons/animated) and drop it into your project. Playful variants
      are in [`src/icons/playful/`](src/icons/playful).
 2. Use it like any Lucide icon:
@@ -149,6 +149,7 @@ bun run build        # production build -> dist/
 | --- | --- |
 | `bun run status` | Animation progress, and the next icons in line |
 | `bun run check` | Animated icons match Lucide exactly and follow the file conventions |
+| `bun run build:package` | Builds the npm package into `packages/ludicons/dist` and checks it |
 | `bun run filmstrip [names]` | Renders animation frames to `.filmstrip/filmstrip.png` in headless Chromium |
 | `bun run audit` | Frame-by-frame audit: lines sliced at the frame edge, ends that don't match the static icon |
 | `bun run audit-cuts` | Finds parts that pop or vanish in one frame instead of flowing back to the static icon |
@@ -160,18 +161,13 @@ bun run build        # production build -> dist/
 
 ## 🤝 Contributing
 
-Want to animate an icon? The bar is high: an animation has to *mean* something for its object, read clearly
-at 24px, never clip at the frame edge, and return seamlessly to the static icon.
-
-1. Pick the next icon with `bun run status` (or any icon you love).
-2. Read the playbook in [`.claude/skills/animate-lucide-icon`](.claude/skills/animate-lucide-icon/SKILL.md),
-   which covers brainstorming, the file template, and a cookbook of motion patterns.
-3. Gate it with `bun run check <name>` and look at it with `bun run filmstrip <name>`.
-4. Log it in [TRACKING.md](TRACKING.md) and commit. A pre-commit hook refreshes the progress card for you.
+Pull requests are welcome: fixes, better animations, Playful versions and site improvements.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the rules an animation has to follow and the checks CI runs. Found a
+glitch or have an idea? [Open an issue](https://github.com/rene-roid/ludicons/issues/new/choose).
 
 ## 📄 License
 
-The icon designs are [Lucide](https://lucide.dev)'s, used under the [ISC License](LICENSE-lucide).
+[ISC](LICENSE). The icon designs are [Lucide](https://lucide.dev)'s, used under the [ISC License](LICENSE-lucide).
 Ludicons is an independent project and isn't affiliated with or endorsed by Lucide.
 
 <br>
