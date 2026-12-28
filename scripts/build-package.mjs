@@ -4,7 +4,7 @@
 //   dist/index.js        ->  import { AlarmClockIcon } from 'ludicons'
 //   dist/icons/<name>.js ->  import { AlarmClockIcon } from 'ludicons/icons/alarm-clock'
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { createElement } from 'react'
@@ -20,7 +20,17 @@ execFileSync(join(root, 'node_modules/.bin/tsc'), ['-p', pkg], { stdio: 'inherit
 
 mkdirSync(join(dist, 'icons'))
 for (const dir of ['animated', 'playful']) {
-  for (const f of readdirSync(join(dist, dir))) renameSync(join(dist, dir, f), join(dist, 'icons', f))
+  for (const f of readdirSync(join(dist, dir))) {
+    const source = join(dist, dir, f)
+    const target = join(dist, 'icons', f)
+    if (f.endsWith('.d.ts')) {
+      // Early React 18 types lack React.JSX. Use the same base type as JSX.Element in both React 18 and 19.
+      const declaration = readFileSync(source, 'utf8')
+      writeFileSync(target, declaration.replace('import("react").JSX.Element', 'import("react").ReactElement<any, any>'))
+    } else {
+      renameSync(source, target)
+    }
+  }
   rmSync(join(dist, dir), { recursive: true })
 }
 

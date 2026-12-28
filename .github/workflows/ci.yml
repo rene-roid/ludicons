@@ -28,3 +28,16 @@ jobs:
         run: bun run build
       - name: Build and check the npm package
         run: bun run build:package
+      - name: Type-check the packed icons with React 18 and 19
+        run: |
+          archive=$(npm pack ./packages/ludicons --silent --pack-destination "$RUNNER_TEMP")
+          for version in 18.0.0 19.0.0; do
+            project="$RUNNER_TEMP/react-$version"
+            mkdir "$project"
+            cp scripts/check-package-types.tsx "$project/"
+            # React 18.0.0's types import scheduler/tracing, removed in newer scheduler types.
+            npm install --prefix "$project" --ignore-scripts --no-audit --no-fund \
+              "$RUNNER_TEMP/$archive" "react@$version" "@types/react@$version" @types/scheduler@0.16.8
+            node_modules/.bin/tsc --ignoreConfig --strict --noEmit --skipLibCheck false \
+              --module esnext --moduleResolution bundler --jsx react-jsx "$project/check-package-types.tsx"
+          done
